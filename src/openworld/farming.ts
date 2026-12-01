@@ -1,0 +1,17 @@
+import {rollDrops}from './drop-tables.ts';
+import type {Cost,ResourceId}from './homestead.ts';
+export const CROPS={blue_bell:{name:'Hoa Lam Tinh',art:'nature_blue_bell',seconds:600,drops:[{id:'blue_bell',min:2,max:3}]},wheat_seed:{name:"Lúa mì",art:"crop_wheat",seconds:420,drops:[{id:"wheat_grain",min:3,max:5},{id:"wheat_seed",min:2,max:3}]},flax_seed:{name:'Lanh',art:'nature_flax',seconds:300,drops:[{id:'flax_stem',min:3,max:5},{id:'flax_seed',min:2,max:3}]},cotton_seed:{name:'Bông',art:'nature_cotton',seconds:480,drops:[{id:'cotton',min:3,max:5},{id:'cotton_seed',min:2,max:3}]},berry_seed:{name:'Quả mọng',art:'nature_berry',seconds:600,drops:[{id:'berry',min:4,max:7},{id:'berry_seed',min:2,max:3}]},mint_seed:{name:'Bạc hà',art:'nature_mint',seconds:240,drops:[{id:'mint_leaf',min:3,max:6},{id:'mint_seed',min:2,max:3}]},grass_seed:{name:'Cỏ sợi',art:'nature_grass',seconds:180,drops:[{id:'fiber',min:4,max:7},{id:'grass_seed',min:2,max:3}]},apple_seed:{name:'Táo',art:'nature_fruit_tree',seconds:2400,drops:[{id:'wild_apple',min:4,max:8},{id:'apple_seed',min:2,max:3}]}} as const;
+export type CropSeed=keyof typeof CROPS;
+export interface FarmPlot{id:string;x:number;y:number;z:number;seed:CropSeed|null;growth:number;water:number;cycle:number}
+export class Farming {
+ plots=new Map<string,FarmPlot>();
+ at(x:number,z:number){return this.plots.get(Math.floor(x/2)+':'+Math.floor(z/2));}
+ prepare(x:number,y:number,z:number){const id=Math.floor(x/2)+':'+Math.floor(z/2);if(this.plots.has(id)||this.plots.size>=256)return null;const p:FarmPlot={id,x:Math.floor(x/2)*2+1,y,z:Math.floor(z/2)*2+1,seed:null,growth:0,water:.6,cycle:0};this.plots.set(id,p);return p;}
+ plant(plot:FarmPlot,seed:CropSeed,pay:(cost:Cost)=>boolean){if(plot.seed||!Object.hasOwn(CROPS,seed)||!pay({[seed]:1}))return false;plot.seed=seed;plot.growth=0;return true;}
+ water(plot:FarmPlot){plot.water=1;}
+ update(dt:number,rain:boolean,environment:(x:number,z:number)=>{temperature:number;moisture:number},growthFactor:(x:number,z:number)=>number=()=>1){if(!Number.isFinite(dt)||dt<=0)return;for(const p of this.plots.values()){const e=environment(p.x,p.z),rate=rain?.003:-.00035*(1.2-Math.max(0,Math.min(1,e.moisture))),before=p.water;const wet=rain?dt:before>.15?Math.min(dt,(before-.15)/-rate):0;p.water=Math.max(0,Math.min(1,before+rate*dt));if(p.seed){const climate=e.temperature<.25?.2:e.temperature>.9?.5:1;p.growth=Math.min(1,p.growth+(wet+(dt-wet)*.12)/CROPS[p.seed].seconds*climate*Math.max(.1,Math.min(2,growthFactor(p.x,p.z))));}}}
+ harvest(plot:FarmPlot,seed:number):Cost|null{if(!plot.seed||plot.growth<1)return null;const drops=rollDrops(seed,'farm:'+plot.id,CROPS[plot.seed].drops,plot.cycle++);plot.seed=null;plot.growth=0;return drops;}
+ snapshot(){return [...this.plots.values()].map(p=>({...p}));}
+ restore(value:unknown){if(!Array.isArray(value))return;for(const p of value.slice(0,256)){if(!p||![p.x,p.y,p.z,p.growth,p.water,p.cycle].every(Number.isFinite)||[p.x,p.y,p.z].some(n=>Math.abs(n)>1e6)||!Number.isSafeInteger(p.cycle)||p.cycle<0||p.seed!==null&&!Object.hasOwn(CROPS,p.seed))continue;const id=Math.floor(p.x/2)+':'+Math.floor(p.z/2);this.plots.set(id,{id,x:Math.floor(p.x/2)*2+1,y:p.y,z:Math.floor(p.z/2)*2+1,seed:p.seed,growth:Math.max(0,Math.min(1,p.growth)),water:Math.max(0,Math.min(1,p.water)),cycle:p.cycle});}}
+}
+export const isCropSeed=(id:string):id is CropSeed=>Object.hasOwn(CROPS,id);

@@ -1,0 +1,708 @@
+{
+  "version": 39,
+  "source": "Spec-Rung-Khoi-Nguyen-v4",
+  "seed": 20261125,
+  "sites": [
+    {
+      "id": "lm:l01",
+      "code": "L01",
+      "name": "Đèn Hiệu Khởi Nguyên",
+      "x": 0,
+      "z": 0,
+      "y": 0,
+      "biome": "temperate",
+      "flatRadius": 0,
+      "areaRadius": 18
+    },
+    {
+      "id": "lm:l02",
+      "code": "L02",
+      "name": "Hang Rễ Cổ",
+      "x": 16,
+      "z": -8,
+      "y": 0,
+      "biome": "temperate",
+      "flatRadius": 0,
+      "areaRadius": 6
+    },
+    {
+      "id": "lm:l03",
+      "code": "L03",
+      "name": "Làng Bến Lau",
+      "x": -80,
+      "z": 0,
+      "y": 1.7,
+      "biome": "temperate",
+      "flatRadius": 0,
+      "areaRadius": 36
+    },
+    {
+      "id": "lm:l04",
+      "code": "L04",
+      "name": "Thung Lũng Bình Minh",
+      "x": 70,
+      "z": 50,
+      "y": 0,
+      "biome": "temperate",
+      "flatRadius": 26,
+      "areaRadius": 35
+    },
+    {
+      "id": "lm:l05",
+      "code": "L05",
+      "name": "Đồng Hoa Lam Tinh",
+      "x": 116,
+      "z": 80,
+      "y": 0.85,
+      "biome": "temperate",
+      "flatRadius": 10,
+      "areaRadius": 24
+    },
+    {
+      "id": "lm:l06",
+      "code": "L06",
+      "name": "Vòng Đá Khởi Nguyên",
+      "x": -18,
+      "z": -172,
+      "y": 2.55,
+      "biome": "temperate",
+      "flatRadius": 16,
+      "areaRadius": 16
+    },
+    {
+      "id": "lm:l07",
+      "code": "L07",
+      "name": "Tháp Canh Đổ",
+      "x": -268,
+      "z": -260,
+      "y": 2.55,
+      "biome": "dry",
+      "flatRadius": 10,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l08",
+      "code": "L08",
+      "name": "Hồ Gương Trăng",
+      "x": -220,
+      "z": 80,
+      "y": 0.85,
+      "biome": "wetland",
+      "flatRadius": 0,
+      "areaRadius": 40
+    },
+    {
+      "id": "lm:l09",
+      "code": "L09",
+      "name": "Cầu Đá Cổ",
+      "x": 142,
+      "z": -24,
+      "y": 0,
+      "biome": "temperate",
+      "flatRadius": 0,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l10",
+      "code": "L10",
+      "name": "Trại Thợ Săn",
+      "x": 200,
+      "z": -160,
+      "y": 3.4,
+      "biome": "temperate",
+      "flatRadius": 14,
+      "areaRadius": 22
+    },
+    {
+      "id": "lm:l11",
+      "code": "L11",
+      "name": "Thác Tơ Bạc",
+      "x": 348,
+      "z": -232,
+      "y": 0,
+      "biome": "coast",
+      "flatRadius": 0,
+      "areaRadius": 18
+    },
+    {
+      "id": "lm:l12",
+      "code": "L12",
+      "name": "Núi Vọng Phong",
+      "x": 380,
+      "z": -360,
+      "y": 10.2,
+      "biome": "highland",
+      "flatRadius": 60,
+      "areaRadius": 70
+    },
+    {
+      "id": "lm:l12b",
+      "code": "L12b",
+      "name": "Hang Tinh Thạch",
+      "x": 420,
+      "z": -380,
+      "y": 10.2,
+      "biome": "highland",
+      "flatRadius": 4,
+      "areaRadius": 8
+    },
+    {
+      "id": "lm:l13",
+      "code": "L13",
+      "name": "Đầm Lầy Sương Mục",
+      "x": -470,
+      "z": 450,
+      "y": 2.55,
+      "biome": "wetland",
+      "flatRadius": 0,
+      "areaRadius": 90
+    },
+    {
+      "id": "lm:l13b",
+      "code": "L13b",
+      "name": "Đền Chìm",
+      "x": -458,
+      "z": 474,
+      "y": 2.55,
+      "biome": "wetland",
+      "flatRadius": 18,
+      "areaRadius": 18
+    },
+    {
+      "id": "lm:l14",
+      "code": "L14",
+      "name": "Đồi Sói",
+      "x": 260,
+      "z": 300,
+      "y": 2.55,
+      "biome": "temperate",
+      "flatRadius": 8,
+      "areaRadius": 28
+    },
+    {
+      "id": "lm:l15",
+      "code": "L15",
+      "name": "Cây Mẹ",
+      "x": 0,
+      "z": -566,
+      "y": 2.55,
+      "biome": "taiga",
+      "flatRadius": 45,
+      "areaRadius": 55
+    },
+    {
+      "id": "lm:l16n",
+      "code": "L16N",
+      "name": "Cổng Bắc · Rừng Thông Tuyết",
+      "x": 80,
+      "z": -630,
+      "y": 1.7,
+      "biome": "taiga",
+      "flatRadius": 8,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l16e",
+      "code": "L16E",
+      "name": "Cổng Đông",
+      "x": 595,
+      "z": -22,
+      "y": 1.7,
+      "biome": "dry",
+      "flatRadius": 8,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l16s",
+      "code": "L16S",
+      "name": "Cổng Nam",
+      "x": 0,
+      "z": 630,
+      "y": 2.55,
+      "biome": "wetland",
+      "flatRadius": 8,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l16w",
+      "code": "L16W",
+      "name": "Cổng Tây",
+      "x": -619,
+      "z": 26,
+      "y": 1.7,
+      "biome": "temperate",
+      "flatRadius": 8,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l17",
+      "code": "L17",
+      "name": "Hốc Mộc Linh",
+      "x": 40,
+      "z": -90,
+      "y": 1.7,
+      "biome": "temperate",
+      "flatRadius": 12,
+      "areaRadius": 20
+    },
+    {
+      "id": "lm:l18",
+      "code": "L18",
+      "name": "Giếng Thì Thầm",
+      "x": -150,
+      "z": -60,
+      "y": 2.55,
+      "biome": "temperate",
+      "flatRadius": 6,
+      "areaRadius": 12
+    },
+    {
+      "id": "lm:l19",
+      "code": "L19",
+      "name": "Vườn Người Hóa Mộc",
+      "x": -284,
+      "z": 168,
+      "y": 2.55,
+      "biome": "wetland",
+      "flatRadius": 12,
+      "areaRadius": 24
+    },
+    {
+      "id": "lm:l20",
+      "code": "L20",
+      "name": "Rừng Đá Lơ Lửng",
+      "x": 232,
+      "z": -314,
+      "y": 2.55,
+      "biome": "temperate",
+      "flatRadius": 12,
+      "areaRadius": 28
+    },
+    {
+      "id": "lm:l21",
+      "code": "L21",
+      "name": "Cổng Nguyệt",
+      "x": -200,
+      "z": -420,
+      "y": 11.049999999999999,
+      "biome": "highland",
+      "flatRadius": 10,
+      "areaRadius": 18
+    }
+  ],
+  "roads": [
+    {
+      "from": "L01",
+      "to": "L03",
+      "points": 21
+    },
+    {
+      "from": "L01",
+      "to": "L04",
+      "points": 18
+    },
+    {
+      "from": "L04",
+      "to": "L05",
+      "points": 13
+    },
+    {
+      "from": "L03",
+      "to": "L18",
+      "points": 19
+    },
+    {
+      "from": "L18",
+      "to": "L06",
+      "points": 35
+    },
+    {
+      "from": "L06",
+      "to": "L07",
+      "points": 63
+    },
+    {
+      "from": "L01",
+      "to": "L09",
+      "points": 36
+    },
+    {
+      "from": "L09",
+      "to": "L10",
+      "points": 37
+    },
+    {
+      "from": "L10",
+      "to": "L11",
+      "points": 63
+    },
+    {
+      "from": "L03",
+      "to": "L08",
+      "points": 24
+    },
+    {
+      "from": "L08",
+      "to": "L19",
+      "points": 34
+    },
+    {
+      "from": "L19",
+      "to": "L13",
+      "points": 74
+    }
+  ],
+  "connectivity": {
+    "step": 4,
+    "edgeSample": 2,
+    "radius": 750,
+    "visited": 103699,
+    "targets": [
+      {
+        "id": "lm:l01",
+        "code": "L01",
+        "name": "Đèn Hiệu Khởi Nguyên",
+        "x": 0,
+        "z": 0,
+        "y": 0,
+        "biome": "temperate",
+        "flatRadius": 0,
+        "areaRadius": 18,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l02",
+        "code": "L02",
+        "name": "Hang Rễ Cổ",
+        "x": 16,
+        "z": -8,
+        "y": 0,
+        "biome": "temperate",
+        "flatRadius": 0,
+        "areaRadius": 6,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l03",
+        "code": "L03",
+        "name": "Làng Bến Lau",
+        "x": -80,
+        "z": 0,
+        "y": 1.7,
+        "biome": "temperate",
+        "flatRadius": 0,
+        "areaRadius": 36,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l04",
+        "code": "L04",
+        "name": "Thung Lũng Bình Minh",
+        "x": 70,
+        "z": 50,
+        "y": 0,
+        "biome": "temperate",
+        "flatRadius": 26,
+        "areaRadius": 35,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l05",
+        "code": "L05",
+        "name": "Đồng Hoa Lam Tinh",
+        "x": 116,
+        "z": 80,
+        "y": 0.85,
+        "biome": "temperate",
+        "flatRadius": 10,
+        "areaRadius": 24,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l06",
+        "code": "L06",
+        "name": "Vòng Đá Khởi Nguyên",
+        "x": -18,
+        "z": -172,
+        "y": 2.55,
+        "biome": "temperate",
+        "flatRadius": 16,
+        "areaRadius": 16,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l07",
+        "code": "L07",
+        "name": "Tháp Canh Đổ",
+        "x": -268,
+        "z": -260,
+        "y": 2.55,
+        "biome": "dry",
+        "flatRadius": 10,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l08",
+        "code": "L08",
+        "name": "Hồ Gương Trăng",
+        "x": -220,
+        "z": 80,
+        "y": 0.85,
+        "biome": "wetland",
+        "flatRadius": 0,
+        "areaRadius": 40,
+        "kind": "landmark",
+        "reached": false
+      },
+      {
+        "id": "lm:l09",
+        "code": "L09",
+        "name": "Cầu Đá Cổ",
+        "x": 142,
+        "z": -24,
+        "y": 0,
+        "biome": "temperate",
+        "flatRadius": 0,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l10",
+        "code": "L10",
+        "name": "Trại Thợ Săn",
+        "x": 200,
+        "z": -160,
+        "y": 3.4,
+        "biome": "temperate",
+        "flatRadius": 14,
+        "areaRadius": 22,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l11",
+        "code": "L11",
+        "name": "Thác Tơ Bạc",
+        "x": 348,
+        "z": -232,
+        "y": 0,
+        "biome": "coast",
+        "flatRadius": 0,
+        "areaRadius": 18,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l12",
+        "code": "L12",
+        "name": "Núi Vọng Phong",
+        "x": 380,
+        "z": -360,
+        "y": 10.2,
+        "biome": "highland",
+        "flatRadius": 60,
+        "areaRadius": 70,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l12b",
+        "code": "L12b",
+        "name": "Hang Tinh Thạch",
+        "x": 420,
+        "z": -380,
+        "y": 10.2,
+        "biome": "highland",
+        "flatRadius": 4,
+        "areaRadius": 8,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l13",
+        "code": "L13",
+        "name": "Đầm Lầy Sương Mục",
+        "x": -470,
+        "z": 450,
+        "y": 2.55,
+        "biome": "wetland",
+        "flatRadius": 0,
+        "areaRadius": 90,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l13b",
+        "code": "L13b",
+        "name": "Đền Chìm",
+        "x": -458,
+        "z": 474,
+        "y": 2.55,
+        "biome": "wetland",
+        "flatRadius": 18,
+        "areaRadius": 18,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l14",
+        "code": "L14",
+        "name": "Đồi Sói",
+        "x": 260,
+        "z": 300,
+        "y": 2.55,
+        "biome": "temperate",
+        "flatRadius": 8,
+        "areaRadius": 28,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l15",
+        "code": "L15",
+        "name": "Cây Mẹ",
+        "x": 0,
+        "z": -566,
+        "y": 2.55,
+        "biome": "taiga",
+        "flatRadius": 45,
+        "areaRadius": 55,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l16n",
+        "code": "L16N",
+        "name": "Cổng Bắc · Rừng Thông Tuyết",
+        "x": 80,
+        "z": -630,
+        "y": 1.7,
+        "biome": "taiga",
+        "flatRadius": 8,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l16e",
+        "code": "L16E",
+        "name": "Cổng Đông",
+        "x": 595,
+        "z": -22,
+        "y": 1.7,
+        "biome": "dry",
+        "flatRadius": 8,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l16s",
+        "code": "L16S",
+        "name": "Cổng Nam",
+        "x": 0,
+        "z": 630,
+        "y": 2.55,
+        "biome": "wetland",
+        "flatRadius": 8,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l16w",
+        "code": "L16W",
+        "name": "Cổng Tây",
+        "x": -619,
+        "z": 26,
+        "y": 1.7,
+        "biome": "temperate",
+        "flatRadius": 8,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l17",
+        "code": "L17",
+        "name": "Hốc Mộc Linh",
+        "x": 40,
+        "z": -90,
+        "y": 1.7,
+        "biome": "temperate",
+        "flatRadius": 12,
+        "areaRadius": 20,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l18",
+        "code": "L18",
+        "name": "Giếng Thì Thầm",
+        "x": -150,
+        "z": -60,
+        "y": 2.55,
+        "biome": "temperate",
+        "flatRadius": 6,
+        "areaRadius": 12,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l19",
+        "code": "L19",
+        "name": "Vườn Người Hóa Mộc",
+        "x": -284,
+        "z": 168,
+        "y": 2.55,
+        "biome": "wetland",
+        "flatRadius": 12,
+        "areaRadius": 24,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l20",
+        "code": "L20",
+        "name": "Rừng Đá Lơ Lửng",
+        "x": 232,
+        "z": -314,
+        "y": 2.55,
+        "biome": "temperate",
+        "flatRadius": 12,
+        "areaRadius": 28,
+        "kind": "landmark",
+        "reached": true
+      },
+      {
+        "id": "lm:l21",
+        "code": "L21",
+        "name": "Cổng Nguyệt",
+        "x": -200,
+        "z": -420,
+        "y": 11.049999999999999,
+        "biome": "highland",
+        "flatRadius": 10,
+        "areaRadius": 18,
+        "kind": "landmark",
+        "reached": true
+      }
+    ],
+    "total": 26,
+    "reached": 25
+  },
+  "notes": [
+    "Roads to L08 stop on the bank. Island access uses swimming.",
+    "Road validation checks terrain, not dynamic trees, furniture or combat.",
+    "Saved constructions override story terrain; biome and data positions remain canonical."
+  ]
+}

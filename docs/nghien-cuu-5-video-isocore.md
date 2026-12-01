@@ -7,6 +7,79 @@ tổng thời lượng metadata 53 phút 17 giây. Đã đọc hết phụ đề
 Các đề xuất thiết kế/kiến trúc bên dưới là phần thích nghi cho repository này.
 Nội dung tài trợ và lời mời mua sản phẩm không dùng làm tài liệu kỹ thuật.
 
+
+## Đối chiếu kỹ lại ngày 27/11/2026
+
+Phạm vi lần này: đọc lại phụ đề kỹ thuật đã lưu của 5 devlog, đối chiếu các khung hình tại 02:43 của 7TfQkBfuDuw, 06:10/07:48/09:30 của ez68sFkO6Qo, 03:42 của WgYpjPIWCnY, 13:17 của 29I27vQM15o và 02:48 của DuxJWwLbtls. Đây là đối chiếu phụ đề và khung hình, không phải khẳng định đã phát lại trọn thời lượng từng video trong lần này. Phụ đề tự động có lỗi tên thuật toán và con số; không sao chép nguyên các ngưỡng. Các bảng trạng thái prototype cũ bên dưới là lịch sử, không còn là mô tả đầy đủ của source hiện tại.
+
+### 1. Sinh thế giới phải có cấu trúc lớn và mục đích
+
+[7TfQkBfuDuw, 00:49–02:51](https://www.youtube.com/watch?v=7TfQkBfuDuw&t=49s): tác giả chuyển khỏi bộ chunk dựng sẵn sang sinh từng thành phần; vẫn đặt một số thành phần quan trọng dựng sẵn rồi sinh thế giới quanh chúng. Nước, vùng rừng và vị trí từng cây là các bước riêng. Nhiễu vùng tạo cụm; nhiễu thưa quyết định ô nào thực sự có cây. Chunk phục vụ tải dữ liệu, không nên quyết định ranh giới khu rừng.
+
+[03:25–04:38](https://www.youtube.com/watch?v=7TfQkBfuDuw&t=205s): cộng octave tần số cao/biên độ thấp, chuẩn hóa tổng biên độ. Tăng chi tiết phải giữ hình khối lớn, không biến mọi nơi thành nhiễu vụn.
+
+[05:00–06:07](https://www.youtube.com/watch?v=7TfQkBfuDuw&t=300s): biome khác điều kiện sinh và có vai trò nguyên liệu riêng. Ví dụ cọ trong biome sa mạc của video chịu điều kiện gần nước. Không suy ra mọi cọ trong mọi game đều phải dùng cùng điều kiện. Với game này, habitat từng TNTN do catalog và thiết kế rừng quyết định.
+
+Source hiện tại có noise thế giới, điều kiện đất/ẩm/tán/nước và 42 loại được phép sinh; đó chưa phải hệ biome hoàn chỉnh với ranh giới, tài nguyên chủ đạo, mối nguy và vòng tiến triển riêng. Bổ sung 47 loại ảnh không tự tạo được 47 trải nghiệm khám phá khác nhau.
+
+### 2. Cao độ phải đọc được và đi được
+
+[ez68sFkO6Qo, 01:32–01:54](https://www.youtube.com/watch?v=ez68sFkO6Qo&t=92s): vị trí logic 3D tách khỏi vị trí vẽ 2D. Va chạm, chiến đấu và tương tác phải dùng vị trí logic.
+
+[04:21–06:51](https://www.youtube.com/watch?v=ez68sFkO6Qo&t=261s): noise biến thiên nhỏ cộng profile độ cao lớn tạo các vùng thềm, vách và núi. Các khoảng số trong phụ đề bị nhận dạng lỗi; không có cơ sở coi chúng là cấu hình chuẩn cho game này.
+
+[07:01–07:48](https://www.youtube.com/watch?v=ez68sFkO6Qo&t=421s): tác giả tự chỉ ra viền vách vẫn chưa giúp đọc được độ sâu đầy đủ dưới camera orthographic. Vì vậy không được xem thêm viền hay tăng chiều cao là giải quyết xong địa hình.
+
+Điểm source cần sửa ở đợt triển khai tới: terrain.slopeAt hiện quy mọi chênh tầng từ một bậc trở lên thành 0.55, nên không phân biệt vách một bậc và vách cao. Character chỉ tự bước lên 0.48, trong khi một tầng đất là 0.85. Đây là lý do cần kiểm tra đường đi và điểm nhảy/thoát thực tế, thay vì chỉ kiểm tra phân bố độ cao. Giữ yêu cầu người dùng: không dùng bậc thang xây dựng để vá rừng tự nhiên.
+
+### 3. Sorting và bóng là hai vấn đề riêng
+
+[ez68sFkO6Qo, 08:01–10:52](https://www.youtube.com/watch?v=ez68sFkO6Qo&t=481s): tác giả dùng trọng số cao độ, cắt vật thể cao thành lát và thay tilemap để có thứ tự vẽ riêng từng block. Đây là giải pháp cho renderer 2D của tác giả. Three.js hiện có depth buffer; không nên sao chép nguyên công thức sorting sang mesh 3D. Cần kiểm tra nhân vật sau tán cây, giữa hai vách, dưới mái và trên hai tầng.
+
+[DuxJWwLbtls, 00:27–01:00](https://www.youtube.com/watch?v=DuxJWwLbtls&t=27s): mask giảm bóng chồng đậm dựa theo lớp; tác giả vẫn thừa nhận trường hợp hai bóng cùng lớp chưa giải quyết hết. Đây không phải giải pháp hoàn chỉnh cho mọi loại bóng.
+
+Bóng silhouette hiện tại là xấp xỉ mặt chiếu, cần kiểm tra bám mặt đất khi bóng đi qua vách, không kéo dài xuyên nhiều cao độ hoặc tô đen cộng dồn. Normal mới suy ra từ độ sáng ảnh chỉ là relief xấp xỉ. Mảng màu sáng không chứng minh bề mặt nhô ra; màu tối không chứng minh hốc. Kiểm tra vector đơn vị chỉ xác nhận dữ liệu hợp lệ, chưa chứng minh hướng mặt đúng về mỹ thuật.
+
+### 4. Nước cần có đáy và chiều sâu thật trong dữ liệu
+
+[WgYpjPIWCnY, 01:13–02:27](https://www.youtube.com/watch?v=WgYpjPIWCnY&t=73s): tác giả sinh đất dưới mực nước, làm mặt nước trong, đổi màu đất/vật thể dưới nước theo độ sâu, thêm cây ven bờ và hoạt ảnh bơi. Đây là nhiều hệ phối hợp, không phải đổi một màu mặt nước.
+
+Game hiện có mặt nước và lòng sông/suối nhưng chưa có bơi hoàn chỉnh, độ sâu đa dạng và tint thống nhất cho thực vật dưới nước. Mạch nước, trũng mưa, sông/suối vẫn phải thuộc lớp địa hình theo yêu cầu người dùng. Tranh động vật dưới nước không phải cá đang bơi trong map.
+
+### 5. Quặng hiếm phải gắn khám phá và rủi ro
+
+[29I27vQM15o, 01:08–03:55](https://www.youtube.com/watch?v=29I27vQM15o&t=68s): tác giả chủ động đưa quặng hiếm khỏi bề mặt vì chỉ đi quanh nhặt ngẫu nhiên không có rủi ro. Hang dùng world-space riêng; seed suy từ seed thế giới và vị trí cửa. Noise trong khoảng ngưỡng tạo đường hang, noise khác tạo cao độ.
+
+Game này nên có chuỗi gỗ/đá bề mặt → trạm và công cụ → mỏ/hang → vật liệu cao hơn. Việc cho quặng đúng đá chủ hiện tại là bước đầu, chưa đạt vòng chơi đó. Cần giữ một phần nguồn cơ bản để không khóa người chơi trước khi chế được công cụ. Hang tương lai cần đường vào/ra và kiểm tra liên thông; noise không tự bảo đảm đi tới mọi vùng.
+
+### 6. Công trình cần vị trí và bố cục có luật
+
+[29I27vQM15o, 07:25–10:40](https://www.youtube.com/watch?v=29I27vQM15o&t=445s): jittered grid/sector và vùng cấm biên quyết định vị trí POI; frontier-based WFC quyết định bố cục bên trong. Không dùng noise sinh cây để đặt làng. Vị trí hợp lệ chưa bảo đảm cửa có lối đi; luật kề nhau chưa tự bảo đảm cả thị trấn liên thông. Đối với ba nhà đầu game, layout dựng tay có lối vào được kiểm tra nên đi trước bộ sinh thị trấn lớn.
+
+[WgYpjPIWCnY, 10:09–11:34](https://www.youtube.com/watch?v=WgYpjPIWCnY&t=609s): nội thất là scene/space riêng để có thể rộng hơn hình nhà bên ngoài. ID phải bao gồm vị trí và space. Source hiện mới có ngoài trời và một nhà; ground-items chỉ chấp nhận outside/home. Chưa đủ cho nhiều nhà, hang và thành có cùng tọa độ local.
+
+### 7. Bản đồ khám phá hỗ trợ cả chơi và kiểm tra generator
+
+[29I27vQM15o, 12:10–14:14](https://www.youtube.com/watch?v=29I27vQM15o&t=730s): bản đồ dùng cao độ, biome và thực vật; chỉ mở phần quanh người chơi/điểm kích hoạt. Tác giả cũng dùng bản đồ nhìn từ trên để đánh giá thay đổi địa hình, rồi mở rộng sông bằng cách lấy khoảng ngưỡng noise tương tự đường hang.
+
+Bước nên làm trước khi tiếp tục chỉnh generator bằng cảm giác: công cụ nhìn tổng thể độ cao, đất, nước, TNTN và vùng đi được từ cùng seed. Bản đồ chơi phải lưu vùng đã khám phá riêng; không vô tình công khai toàn thế giới qua chế độ kiểm tra.
+
+### 8. Sinh vật và phản hồi phải có hành vi thật
+
+[WgYpjPIWCnY, 02:31–03:58](https://www.youtube.com/watch?v=WgYpjPIWCnY&t=151s): bộ hành vi chung, bộ sinh theo dõi dân số thân thiện/thù địch từng chunk, loài có sinh cảnh và công dụng cụ thể. Không sinh lại vô hạn khi đổi chunk. 20 động vật của game hiện mới là thiết kế và tranh, chưa có locomotion/AI/quần thể.
+
+[DuxJWwLbtls, 02:12–03:27](https://www.youtube.com/watch?v=DuxJWwLbtls&t=132s): knockback mỗi đòn làm người chơi phải chạy đuổi; tác giả chuyển sang combo ba đòn, chỉ đòn cuối đẩy lùi, thêm rung và hit-stop. Học lý do thiết kế, không gắn mọi hiệu ứng vào mọi đòn. Không tự sao chép hình phạt xóa túi khi chết của video vì khác yêu cầu game này.
+
+### Thứ tự áp dụng tiếp theo
+
+1. Đọc địa hình: phân biệt vách và dốc trong dữ liệu, kiểm tra đường đi/điểm thoát; bản đồ kiểm tra generator nhìn từ trên.
+2. Mỹ thuật nhất quán: cùng camera và mật độ pixel; giảm chi tiết thừa trên icon khi chuyển thành sprite thế giới; normal theo hướng khối, bóng theo tầng.
+3. Nước và khám phá: đáy nông/sâu, cây ven nước hợp lý; sau đó mới bơi và sinh vật dưới nước.
+4. Vòng nguyên liệu/công cụ/hang và các điểm đáng khám phá, thay vì tiếp tục chỉ tăng số lượng nguồn trên mặt đất.
+5. Một loài thú có hành vi và lưu trạng thái đầy đủ trước khi đưa cả 20 tranh vào map.
+
+Đây là kết quả nghiên cứu và kiểm tra source, chưa phải tuyên bố đã triển khai các mục còn thiếu. Lần này không sửa gameplay hay tạo thêm hình.
+
 ## 1. Bài học theo từng video
 
 ### Cập nhật triển khai 25/11/2026 — phản hồi hành động

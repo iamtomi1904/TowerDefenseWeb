@@ -1,0 +1,35 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "id": "gel",
+      "name": "Lõi slime",
+      "art": "a small translucent azure blue slime core crystal bead with a bright inner nucleus, a few sticky droplets, no face, no creature",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a small translucent azure blue slime core crystal bead with a bright inner nucleus, a few sticky droplets, no face, no creature."
+    },
+    {
+      "id": "plan_hut",
+      "name": "Bản vẽ chòi lá",
+      "art": "a curled square of birch bark parchment bearing a dark charcoal pictogram of a broad thatched leaf hut and a simple two-zone floorplan, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a curled square of birch bark parchment bearing a dark charcoal pictogram of a broad thatched leaf hut and a simple two-zone floorplan, no letters or numbers."
+    },
+    {
+      "id": "plan_cabin",
+      "name": "Bản vẽ nhà gỗ",
+      "art": "a rolled rough cream paper blueprint bearing a brown charcoal pictogram of a log cabin and three-room floorplan, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a rolled rough cream paper blueprint bearing a brown charcoal pictogram of a log cabin and three-room floorplan, no letters or numbers."
+    },
+    {
+      "id": "plan_stone_house",
+      "name": "Bản vẽ nhà đá",
+      "art": "a flat rough handmade parchment with dark charcoal drawing of a fieldstone cottage and four-room floorplan, small red ochre corner marks, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a flat rough handmade parchment with dark charcoal drawing of a fieldstone cottage and four-room floorplan, small red ochre corner marks, no letters or numbers."
+    },
+    {
+      "id": "plan_forge",
+      "name": "Bản vẽ lò rèn",
+      "art": "a rough bark paper blueprint with a black charcoal drawing of a primitive stone bloomery furnace and a small hammer pictogram, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a rough bark paper blueprint with a black charcoal drawing of a primitive stone bloomery furnace and a small hammer pictogram, no letters or numbers."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "seed": 20261125,
+    "reachableCells": 3721,
+    "campToWater": true,
+    "campToCave": true,
+    "sampledCaveDoors": 1,
+    "checkMs": 280
+  },
+  {
+    "seed": 42,
+    "reachableCells": 3721,
+    "campToWater": true,
+    "campToCave": true,
+    "sampledCaveDoors": 3,
+    "checkMs": 216
+  },
+  {
+    "seed": 997,
+    "reachableCells": 3721,
+    "campToWater": true,
+    "campToCave": true,
+    "sampledCaveDoors": 5,
+    "checkMs": 171
+  },
+  {
+    "seed": 8139,
+    "reachableCells": 3721,
+    "campToWater": true,
+    "campToCave": true,
+    "sampledCaveDoors": 4,
+    "checkMs": 181
+  },
+  {
+    "seed": 117,
+    "reachableCells": 3721,
+    "campToWater": true,
+    "campToCave": true,
+    "sampledCaveDoors": 4,
+    "checkMs": 165
+  }
+]

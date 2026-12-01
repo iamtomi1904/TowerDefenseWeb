@@ -1,0 +1,276 @@
+✖ catalog has the requested counts, unique identities and one distinct image per entry (9.1866ms)
+✔ all nature yields and material sources are reciprocal; wood has many tree sources (4.1759ms)
+✔ every manufactured item has a valid nonempty recipe, a station and no dependency cycles (2.8453ms)
+✔ glass bottle is gated behind glass making; homes and equipment have complete specifications (1.0518ms)
+✔ every illustration exists as its own PNG file (215.2826ms)
+✔ repeated clicks do not reset a pending impact or produce duplicate resource commits (5.1375ms)
+✔ impact completes once at both fast and slow frame rates (15.853ms)
+✔ unloading a target cancels its pending effect and prevents a late reward (0.616ms)
+✖ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (32.1465ms)
+✔ resources and enemies reject wrong elevation, out-of-range and repeated swings; moving away cancels impact (21.9962ms)
+✔ building spends nothing for water, occupied, sloped or distant ground (3.8038ms)
+✖ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (5.3683ms)
+✔ malformed saves start clean; dead saves restore honestly; exploration streams creatures without resurrecting kills (31.5372ms)
+✔ both avatars have 48 populated frames with transparent margins and no clipped axe or feet (119.9201ms)
+✔ normal maps match albedo dimensions and encode unit-length front-facing tangent vectors (379.3858ms)
+✔ the added human and dedicated run cycles remain distinct from the retained hooded/walk assets (249.8744ms)
+✔ camera rotation preserves prop anchors, scale and hidden harvested instances (16.4909ms)
+✔ cave seeds depend on world and door; layouts reproduce with one reachable exit (239.9804ms)
+✔ cave entry, local movement bounds, reload and exit preserve the return point (223.7645ms)
+✔ cave simulation never records local coordinates as exterior or advances exterior creatures (7.8809ms)
+✔ impact pause preserves the unused fraction of a frame at different frame rates (6.121ms)
+✔ repeated events cannot stack pauses; menus clear stale feedback without advancing time (0.7812ms)
+✔ push presentation eases to exact zero independent of frame subdivision, remains frozen in menu (6.2402ms)
+✔ zero simulation delta changes no AI, swing, survival or reward state (33.2113ms)
+✔ combo requires timely contacts on same target and weapon, resets after finisher (4.5451ms)
+✔ third actual hit boosts damage and pushes only once; save does not retain combo (65.9175ms)
+✔ missed swing and harvesting reset combat; kill drops exactly one item (13.608ms)
+✔ knockback sweeps narrow walls, both cliff directions, water and safe zones (0.8896ms)
+✔ click routes detour around a house, sweep every edge and reject an enclosed destination (53.0253ms)
+✔ routes permit one natural terrace, refuse high cliff walls and never cut diagonal corners (43.975ms)
+✔ all six crops consume actual seed once and yield only valid resource identities (1.9826ms)
+✔ drying and crop growth agree for sleeping in one interval or advancing many small frames (4.3742ms)
+✔ gardening requires a sound shovel and valid terrain, saves progress and harvests to ground before pickup (36.3286ms)
+✔ watering spends clean water and imported plot data is bounded and normalized (2.3403ms)
+✔ underwater spearfishing spends stamina and durability and leaves collectible floating loot (11.8417ms)
+✔ stale tabs keep a recovery copy without overwriting the shared journey; blocked storage is safe (0.8657ms)
+✔ cave bats hear noisy players, flee close torchlight, telegraph attacks and preserve deaths (6.0867ms)
+✔ villagers commute, break for lunch, rest at night and guards patrol different points (3.9304ms)
+✔ cave bat has 24 distinct transparent registered frames and matching normal silhouettes (288.3533ms)
+✔ unarmed body sheets retain 36 complete poses, shared foot registration and binary alpha (143.2619ms)
+✔ weapons and armor are distinct transparent layers with matching linear normals (136.5809ms)
+✔ queued production pays once, serializes each station, and resumes from a checkpoint (170.7567ms)
+✔ crafting without a station or duplicated equipment does not spend materials (72.1543ms)
+✔ all four armor slots persist, wear independently and contribute to defense (1.1ms)
+✔ iron repairs require a forge and the actual recipe materials (1.2051ms)
+✔ cave drops survive save/restore and cannot be picked up from another space (4.5168ms)
+✔ renewable sources grow back by game day away from the player, without erasing old saves (17.6895ms)
+✔ drops are repeatable and a 25 percent side drop matches its distribution (17.9811ms)
+✔ climate is deterministic across 10000 samples and exposes all five biomes (275.3657ms)
+✔ distant hydrology is order independent with finite sampled shores (16.1768ms)
+✔ cave ore nodes lie in reachable floor cells with deeper ores gated by depth (197.3159ms)
+✔ wildlife follows land/water habitats, saves kills and respects respawn days (2.5987ms)
+✔ station water stays in a crafted vat, is local to nearby work and is paid once (65.0329ms)
+✔ weather preview durations and all five weather modes survive a reload (1.1267ms)
+✔ arrows sweep through targets once and stop at walls without tunnelling (0.9058ms)
+✔ bow charges ammunition and durability at launch; batching arrows survives saves (124.141ms)
+✔ ruins and camps reproduce by sector and their looted state survives saves (1.9712ms)
+✔ bag stacks have real capacity, partial pickup leaves the remaining ground item intact (4.2221ms)
+✔ two physical benches run in parallel and full-bag output drops at the original station (91.6068ms)
+✔ discovery reveals only nearby cells, handles negatives and persists through adventure saves (23.5556ms)
+✔ malformed and excessive discovery data is bounded, never reveals arbitrary coordinates (534.2352ms)
+✔ movement sweep blocks thin cliffs between clear endpoints and respects body elevation (1.697ms)
+✔ slope calculation distinguishes a single ledge from a high wall (154.3834ms)
+✔ full chests move with the same identity and contents, and cannot be packed until emptied (16.8ms)
+✔ packing, dropping, loading and replacing a furnishing never refunds or charges materials twice (33.4885ms)
+✔ a working station can move without losing its queue or fuel but cannot be packed (86.3459ms)
+✔ furniture ownership, occupied positions, entrance lanes and bag capacity are enforced before mutation (3.5711ms)
+✔ fishing is reproducible across reloads and expires without creating duplicate catches (2.4502ms)
+✔ fishing needs a crafted rod, bait and open shoreline; a successful reel drops fish before pickup (54.6798ms)
+✔ moving, changing tools, cancelling or missing the bite spends one bait and one rod durability (31.9465ms)
+✔ rod manufacture uses the actual workbench recipe and rejects a missing station without spending stock (52.3759ms)
+✔ wildlife follows the authored daytime, night and dawn activities and rests without vanishing (0.7585ms)
+✔ new wildlife never appears within fourteen steps or in a protected home clearing (1.2918ms)
+✔ quail and owl resources are collectable without harming wildlife and cannot be farmed by reload (19.184ms)
+✔ rain and headwater are actual vat ingredients, stay in containers and work in the clean-water recipe (165.8884ms)
+✔ shore sediment, shells and damp forest litter come from terrain with a saved daily cooldown (1.4876ms)
+✔ rain slows an outdoor campfire while an indoor one retains its production rate (14.5711ms)
+✔ cave hits share hurt and death events, respect invulnerability and retain inventory on revival (2.9023ms)
+✔ wild fruit restores hunger and stamina once, never health or phantom stock (21.4926ms)
+✔ full applicable stats do not consume food; cooking ingredients and materials are not edible (1.3539ms)
+✔ campfire cooking consumes two raw mushrooms and produces one real stack; healing consumes that item (3.9345ms)
+✔ old cooked counters migrate exactly once; new food stacks survive quickbar, discard, pickup and save (19.8402ms)
+✔ playable food classifications and mushroom recipe agree with authored encyclopedia (37.3012ms)
+✔ grass geometry fixes roots while leaf litter carries no bend or compression height (26.7152ms)
+✔ tree and understory shaders receive the same display clock and finite player focus (7.8938ms)
+✔ natural footings reject cliffs beneath the base while permitting canopy overhang (3.0996ms)
+✔ tree appearances remain seeded, subtle and independent from item stats (3.1896ms)
+✔ actual tree and mineral placement has stable IDs and safe bases across chunk boundaries (366.6548ms)
+✔ 50 authored resources use their own ground-registered art, excluding water terrain (1260.7486ms)
+✔ every source drops only its authored materials; pickup and save retain all new raw identities (88.4444ms)
+✔ all live nature sprites have matching, varied front-facing unit normals (2646.5471ms)
+✔ forest elevation preserves the camp and produces mountains, connected wet channels and varied stands deterministically (589.0743ms)
+✖ wildlife designs have 21 species and 41 unique materials with explicit habitats and acquisition (20.7809ms)
+✔ all 15 repainted furniture sprites are unique, full-sized, grounded and share matching normals (529.2365ms)
+✔ world seed reproduces prop layout regardless of chunk loading order, including negative coordinates (81.9311ms)
+✔ global candidate ownership is unique and minimum spacing survives neighboring chunk borders (101.3424ms)
+✔ vegetation and mineral noise are continuous across a chunk edge, independent, and spatially varied (1.0461ms)
+✔ chunk window prioritizes the center and replaces old coordinates after moving or teleporting (1.8534ms)
+✔ harvest changes survive unload/recreation and a new save-store instance, isolated by seed/preset (7.7227ms)
+✔ invalid saves and blocked browser storage do not crash the running world (1.0234ms)
+✔ understory is seeded, bounded, uniquely owned by a chunk and safely grounded (278.4392ms)
+✔ cover respects foundations/exclusion, refuses water/cliffs and stays absent from design preview (4.7966ms)
+✔ merged cover geometry remains finite, small and contains only cosmetic triangles (9.3699ms)
+✔ a tree takes five barehand hits and drops logs instead of crediting inventory (13.8093ms)
+✔ tools reduce tree hits; every impact consumes durability; a broken tool gives no bonus (22.5016ms)
+✔ discarding materials preserves counts, pickup is spatial and interior loot stays separate (12.5785ms)
+✔ discarded gear keeps its exact identity and durability, cannot stay equipped or be duplicated (21.7501ms)
+✔ ground items and partial resource damage survive reload; invalid drops are rejected (9.8184ms)
+✔ prototype water flasks are removed during migration and cannot be made from wood (3.5077ms)
+✔ without a bottle drinking requires a nearby water source and consumes no imaginary flask (1.9804ms)
+✔ an axe cannot substitute for a mining pick, and flowers drop fiber rather than logs (0.7538ms)
+✔ every TNTN has explicit bounds; impossible cave and volcanic habitats do not spawn (6.5231ms)
+✔ actual generator emits only resources allowed on that exact terrain and is seed stable (4645.6405ms)
+✔ wilderness has no constructed stairs; logical heights remain finite at cliffs (10.8803ms)
+✔ authored starter TNTN is relocated to valid habitat without giving items or resetting harvested IDs (31.1863ms)
+✔ processing and blueprints require a real station; failures spend nothing (14.2388ms)
+✔ all house upgrades need the next learned blueprint and preserve furniture identities (6.0571ms)
+✔ room placements retain an entrance lane and reject overlap and out of bounds (0.6572ms)
+✔ chest transfer survives reload without duplication and snapshots do not alias storage (6.3949ms)
+✔ legacy houses retain their starter blueprint, invalid IDs and duplicate furniture are rejected (0.8497ms)
+✔ harvest rejects distant targets, other terraces and airborne reach (2.2438ms)
+✔ camera impulse is bounded and returns exactly to zero at all frame rates (3.3244ms)
+✔ surface masks are continuous, seeded, bounded, and distinguish wet banks from uplands (11.2055ms)
+✔ neighboring chunks share vertex colors on equal-height edges and preserve gameplay heights (131.8816ms)
+✔ surface variants include soil and exposed rock without altering resource habitat rules (58.4258ms)
+✔ normal data has distinct rounded and stone face directions with matching pixel dimensions (7.8869ms)
+✔ flat/normal comparison switches only normal vectors and can restore a newly selected frame (7.3045ms)
+✔ sprite silhouette shadow stays grounded and reverses with the light; harvested sprites stay hidden (3.0327ms)
+✔ pick recipes match the codex and each held tool has its own transparent 64px layer (128.3961ms)
+✔ wrong or broken tools cannot damage an ore, consume durability or create drops (2.9371ms)
+✔ stone pick completes iron ore in two impacts; iron pick in one; gear and progress survive save (14.5233ms)
+✔ crafting picks enforces stations, exact materials and duplicate ownership (4.0458ms)
+✔ basic gathered materials lead through workbench, stone pick, forge and smelting to iron pick (34.3917ms)
+✔ painted prop sprites have binary alpha, grounded centers and transparent margins (189.2016ms)
+✔ prop normal maps match sprite dimensions and encode front-facing unit normals (243.6681ms)
+✔ town generation keeps all roads connected and every house has a road-facing entrance (133.8394ms)
+✔ starter village foundation is dry, deterministic and does not change camp heights (217.139ms)
+✔ independent homes retain furniture, room ground drops and shared player bag across reloads (26.2027ms)
+✔ NPC houses cannot be built in; house purchases and recruitment charge only on success (1.5111ms)
+✔ workers consume stored food once per game day and roles produce real stored supplies (1.3539ms)
+✔ station energy burns only while work advances and unfinished jobs resume with fuel (140.4219ms)
+✔ glass bottle requires crafting, stores clean water and survives reload without granting a free flask (22.3502ms)
+✔ consumables spend once, heal only when needed and meat recipes accept multiple hunted animals (65.7419ms)
+✔ off-thread terrain payload transfers finite geometry, preserves material slots and reconstructs without DOM (144.3746ms)
+✔ sleep advances the entire station queue within its actual fuel budget and preserves stored goods (15.1668ms)
+✔ chest withdrawal respects stack limits and leaves overflow safely in its original chest (42.445ms)
+✔ shore edges are owned once by wet cells and avoid deep water or tall cliffs (11.011ms)
+✔ actual stream banks produce stable bounded segments without duplicate chunk edges (314.3517ms)
+✔ water and shoreline shaders share display time and use world positions instead of following-plane UVs (2.1512ms)
+✔ additional shoreline plants respect habitats, existing candidates, ownership and minimum spacing (3080.934ms)
+✔ new wetland TNTN are harvestable drops, persist as removed IDs and never grant automatic inventory (15.2046ms)
+✔ supplemental plants respect excluded areas and do not enter the design preview (2.6266ms)
+✔ every natural resource has a distinct repaint in the game and encyclopedia (2423.985ms)
+✔ equipment is an owned instance; unequip, quick slot and breakage change actual stats (11.0699ms)
+✔ crafting requires the right station/materials, spends once and armor reduces damage (1.2067ms)
+✔ time/weather are frame-rate independent, persistent and do not use offline wall time (19.525ms)
+✔ needs drain, water is consumed once, thirst zero is gradual pressure, and stations provide real cooking (8.7355ms)
+✔ old adventure saves migrate without losing house/materials; v2 keeps needs, gear and clock (8.319ms)
+(node:27688) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ player walks into deep water, floats, swims across and returns to dry ground (11.5624ms)
+✔ swimming still blocks high banks and colliders, including long crossing sweeps (3.0447ms)
+✔ deep save spawns afloat; exhaustion slows swimming without trapping the player (2.8678ms)
+✔ forest surface masks and atlas coordinates cover every vertex with bounded continuous values (338.2091ms)
+✔ new material attributes agree across equal-height chunk edges (67.9774ms)
+✔ preview meshes retain their original attributes and cliff textures are shared without ownership duplication (19.0855ms)
+✔ floating leaves are deterministic, chunk-owned and limited to shallow banks (377.3865ms)
+✔ floating leaf mesh has finite upward faces above the surface and its own disposable material (7.5808ms)
+✔ river depth increases toward the center; streams are shallow; attenuation increases continuously (5.9476ms)
+✔ actual river terrain has several bed depths while preserving dry camp and saved foundations (186.8369ms)
+✔ wading cannot tunnel across a deep channel, but old saves can retreat across its flat bed (1.1993ms)
+✔ underwater sprite tint uses world height and can be disabled indoors without rebuilding materials (3.4195ms)
+✔ all twenty wildlife species have 24 registered nonempty transparent animation frames and matching normals (2156.065ms)
+ℹ tests 171
+ℹ suites 0
+ℹ pass 167
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11128.1317
+
+✖ failing tests:
+
+test at tests\forest-catalog.test.mjs:7:1
+✖ catalog has the requested counts, unique identities and one distinct image per entry (9.1866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   animal: 24,
+  +   animal_material: 42,
+  -   animal: 21,
+  -   animal_material: 41,
+      armor: 16,
+      consumable: 5,
+      furniture: 17,
+      house: 3,
+      nature: 50,
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/forest-catalog.test.mjs:8:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { nature: 50, terrain: 3, animal: 24, animal_material: 42, raw: 103, processed: 51, tool: 24, armor: 16, house: 3, furniture: 17, consumable: 5 },
+    expected: { nature: 50, terrain: 3, animal: 21, animal_material: 41, raw: 103, processed: 51, tool: 24, armor: 16, house: 3, furniture: 17, consumable: 5 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-adventure.test.mjs:15:1
+✖ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (32.1465ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      food: 4,
+      gel: 0,
+  +   stone: 19,
+  -   stone: 16,
+      wood: 18
+    }
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-adventure.test.mjs:20:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { wood: 18, stone: 19, gel: 0, food: 4 },
+    expected: { wood: 18, stone: 16, gel: 0, food: 4 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-adventure.test.mjs:72:1
+✖ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (5.3683ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  92 !== 86
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-adventure.test.mjs:80:44)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 92,
+    expected: 86,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-forest.test.mjs:70:1
+✖ wildlife designs have 21 species and 41 unique materials with explicit habitats and acquisition (20.7809ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  24 !== 21
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-forest.test.mjs:73:10)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 24,
+    expected: 21,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

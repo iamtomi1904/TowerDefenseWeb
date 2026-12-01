@@ -1,0 +1,23 @@
+✔ grass geometry fixes roots while leaf litter carries no bend or compression height (59.1863ms)
+✔ tree and understory shaders receive the same display clock and finite player focus (12.0391ms)
+✔ global species batches preserve live slots, colors and shadow sources across growth and chunk eviction (45.2133ms)
+✔ a 100,000-cell explored world rasterizes only the requested regions and preserves negative coordinates (424.0599ms)
+✔ worker scenery survives structured clone and repeated jobs reproduce the same geometry and decoration (208.7776ms)
+✔ road search rejects corner cutting and finds a narrow bank crossing without a second whole search (6.8688ms)
+(node:24196) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ player walks into deep water, floats, swims across and returns to dry ground (37.5376ms)
+✔ swimming still blocks high banks and colliders, including long crossing sweeps (14.5881ms)
+✔ deep save spawns afloat; exhaustion slows swimming without trapping the player (7.0605ms)
+✔ river depth increases toward the center; streams are shallow; attenuation increases continuously (12.3476ms)
+✔ actual river terrain has several bed depths while preserving dry camp and saved foundations (298.6095ms)
+✔ wading cannot tunnel across a deep channel, but old saves can retreat across its flat bed (2.1739ms)
+✔ underwater sprite tint uses world height and can be disabled indoors without rebuilding materials (6.7056ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2435.3213

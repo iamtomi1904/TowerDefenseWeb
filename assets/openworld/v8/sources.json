@@ -1,0 +1,98 @@
+[
+  {
+    "id": "wood",
+    "subject": "Two short cut timber logs, clearly cut round end grain, warm orange brown bark, NOT a rooted stump.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. Two short cut timber logs, clearly cut round end grain, warm orange brown bark, NOT a rooted stump. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/wood-source.png"
+  },
+  {
+    "id": "stone",
+    "subject": "Three small loose cool gray stones, chunky distinct sizes.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. Three small loose cool gray stones, chunky distinct sizes. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/stone-source.png"
+  },
+  {
+    "id": "fiber",
+    "subject": "One tied bundle of three green and tan plant fibers.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One tied bundle of three green and tan plant fibers. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/fiber-source.png"
+  },
+  {
+    "id": "food",
+    "subject": "Three small edible brown capped forest mushrooms with cream stems.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. Three small edible brown capped forest mushrooms with cream stems. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/food-source.png"
+  },
+  {
+    "id": "gel",
+    "subject": "One squat blue translucent slime core with two broad cyan highlights, NO glow.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One squat blue translucent slime core with two broad cyan highlights, NO glow. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/gel-core-source.png"
+  },
+  {
+    "id": "cooked_mushroom",
+    "subject": "Two roasted mushroom pieces on one simple brown leaf, small golden brown caps.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. Two roasted mushroom pieces on one simple brown leaf, small golden brown caps. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/cooked_mushroom-source.png"
+  },
+  {
+    "id": "rough_axe",
+    "subject": "One primitive stone axe with gray chipped stone blade tied to short brown wooden handle with two tan lashings, diagonal.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One primitive stone axe with gray chipped stone blade tied to short brown wooden handle with two tan lashings, diagonal. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/rough_axe-source.png"
+  },
+  {
+    "id": "good_axe",
+    "subject": "One forged iron axe, short warm brown handle, broad silver gray blade, diagonal. Clearly more advanced than tied stone axe.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One forged iron axe, short warm brown handle, broad silver gray blade, diagonal. Clearly more advanced than tied stone axe. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/good_axe-source.png"
+  },
+  {
+    "id": "stone_pick",
+    "subject": "One stone pickaxe with dark gray chipped narrow head, tan lashings and brown wooden handle, diagonal.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One stone pickaxe with dark gray chipped narrow head, tan lashings and brown wooden handle, diagonal. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/stone_pick-source.png"
+  },
+  {
+    "id": "iron_pick",
+    "subject": "One forged iron pickaxe with narrow silver metal head and dark brown wooden handle, diagonal.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One forged iron pickaxe with narrow silver metal head and dark brown wooden handle, diagonal. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/iron_pick-source.png"
+  },
+  {
+    "id": "workbench",
+    "subject": "One primitive wooden crafting workbench, square chunky tabletop, four short legs, a single tiny stone mallet on top. Isometric game building icon.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One primitive wooden crafting workbench, square chunky tabletop, four short legs, a single tiny stone mallet on top. Isometric game building icon. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/workbench-source.png"
+  },
+  {
+    "id": "campfire",
+    "subject": "One small lit campfire with six gray stones around crossed logs and three chunky golden orange flame clusters. No glow outside sprite.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One small lit campfire with six gray stones around crossed logs and three chunky golden orange flame clusters. No glow outside sprite. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/campfire-source.png"
+  },
+  {
+    "id": "forge",
+    "subject": "One primitive squat red clay forge, black furnace opening with orange coals, short thick chimney. Isometric.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One primitive squat red clay forge, black furnace opening with orange coals, short thick chimney. Isometric. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/forge-source.png"
+  },
+  {
+    "id": "house_hut",
+    "subject": "One small primitive survival hut with golden straw pitched roof, warm brown timber posts and woven walls, dark open doorway. Isometric 3/4, complete building.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One small primitive survival hut with golden straw pitched roof, warm brown timber posts and woven walls, dark open doorway. Isometric 3/4, complete building. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/house_hut-source.png"
+  },
+  {
+    "id": "house_cabin",
+    "subject": "One small wood cabin, orange terracotta pitched roof, light warm brown plank walls with dark timber beams, front door and one cream window. Isometric 3/4, complete building.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One small wood cabin, orange terracotta pitched roof, light warm brown plank walls with dark timber beams, front door and one cream window. Isometric 3/4, complete building. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/house_cabin-source.png"
+  },
+  {
+    "id": "house_stone_house",
+    "subject": "One small upgraded stone cottage, orange red tiled pitched roof, pale cream stone walls, brown timber trim and doorway, one small chimney. Isometric 3/4 complete building.",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production game inventory sprite. Style: cheerful isometric survival pixel art matching square tile forest, logical 32x32 sprite enlarged, LARGE crisp pixel clusters, only 5 to 7 flat colors per material. Thick dark teal brown outline, upper-left light. Very simplified silhouettes readable at 48 screen pixels. No realistic illustration, no smooth gradients, no grain, no tiny flecks. Square canvas transparent background. One small upgraded stone cottage, orange red tiled pitched roof, pale cream stone walls, brown timber trim and doorway, one small chimney. Isometric 3/4 complete building. Centered, generous transparent margins. No ground, no cast shadow, no scenery, no frame, no text or watermark. No extra objects.",
+    "source": "assets/openworld/v8/house_stone_house-source.png"
+  }
+]

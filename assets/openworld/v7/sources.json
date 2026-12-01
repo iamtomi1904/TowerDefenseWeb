@@ -1,0 +1,234 @@
+[
+  {
+    "id": "nature_oak",
+    "source": "assets/openworld/v7/nature_oak-source.png"
+  },
+  {
+    "id": "nature_pine",
+    "source": "assets/openworld/v7/nature_pine-source.png"
+  },
+  {
+    "id": "nature_boulder",
+    "source": "assets/openworld/v7/nature_boulder-source.png"
+  },
+  {
+    "id": "nature_birch",
+    "source": "assets/openworld/v7/nature_birch-source.png",
+    "prompt": "Game asset: ONE isolated resource sprite for a cheerful isometric square-tile survival game. Simplified chunky pixel art at logical 48x64 resolution enlarged sharply; large flat color clusters, 5-7 colors per material, clear silhouette, light from upper left, deep teal-green shadows and warm brown stems. Very sparse detail like classic small isometric indie farming games. NOT detailed painting, no gradients, no antialiasing, no texture noise. Subject: Birch tree, slim white trunk with three bold dark bark marks, compact oval yellow-green canopy of 8 large leaf clusters. Full subject with 8 percent transparent margin, base centered at bottom. True transparent background, no ground plane, no cast shadow, no scenery, no UI, no text, no extra props. Readable at 50 pixels tall."
+  },
+  {
+    "id": "nature_bamboo",
+    "source": "assets/openworld/v7/nature_bamboo-source.png",
+    "prompt": "Game asset: ONE isolated resource sprite for a cheerful isometric square-tile survival game. Simplified chunky pixel art at logical 48x64 resolution enlarged sharply; large flat color clusters, 5-7 colors per material, clear silhouette, light from upper left, deep teal-green shadows and warm brown stems. Very sparse detail like classic small isometric indie farming games. NOT detailed painting, no gradients, no antialiasing, no texture noise. Subject: One bamboo clump, exactly four segmented green stalks of different heights and a few broad pointed leaf fans. No tree-like solid crown. Full subject with 8 percent transparent margin, base centered at bottom. True transparent background, no ground plane, no cast shadow, no scenery, no UI, no text, no extra props. Readable at 50 pixels tall."
+  },
+  {
+    "id": "nature_palm",
+    "source": "assets/openworld/v7/nature_palm-source.png",
+    "prompt": "Game asset: ONE isolated resource sprite for a cheerful isometric square-tile survival game. Simplified chunky pixel art at logical 48x64 resolution enlarged sharply; large flat color clusters, 5-7 colors per material, clear silhouette, light from upper left, deep teal-green shadows and warm brown stems. Very sparse detail like classic small isometric indie farming games. NOT detailed painting, no gradients, no antialiasing, no texture noise. Subject: Forest palm, brown ringed slim trunk and six broad drooping green fronds, simple compact crown. Full subject with 8 percent transparent margin, base centered at bottom. True transparent background, no ground plane, no cast shadow, no scenery, no UI, no text, no extra props. Readable at 50 pixels tall."
+  },
+  {
+    "id": "nature_rubber",
+    "source": "assets/openworld/v7/nature_rubber-source.png",
+    "prompt": "ONE isolated game resource sprite, cheerful isometric square-tile survival pixel art. Chunky logical 48x64 pixels enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, dark teal-green shadows and warm brown stems, sparse simple silhouette like classic indie farming game. No detailed painting, gradients, blur, tiny texture or realistic noise. Subject: Rubber tree, rounded broad dark-green canopy, stout reddish trunk with ONE small pale latex slash on bark, no bucket. True transparent background. Full subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra objects."
+  },
+  {
+    "id": "nature_willow",
+    "source": "assets/openworld/v7/nature_willow-source.png",
+    "prompt": "ONE isolated game resource sprite, cheerful isometric square-tile survival pixel art. Chunky logical 48x64 pixels enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, dark teal-green shadows and warm brown stems, sparse simple silhouette like classic indie farming game. No detailed painting, gradients, blur, tiny texture or realistic noise. Subject: Willow tree, a dome-shaped light-green crown with six long drooping leaf masses, short forked brown trunk. True transparent background. Full subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra objects."
+  },
+  {
+    "id": "nature_maple",
+    "source": "assets/openworld/v7/nature_maple-source.png",
+    "prompt": "ONE isolated game resource sprite, cheerful isometric square-tile survival pixel art. Chunky logical 48x64 pixels enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, dark teal-green shadows and warm brown stems, sparse simple silhouette like classic indie farming game. No detailed painting, gradients, blur, tiny texture or realistic noise. Subject: Red maple tree, compact rounded crown with 9 large orange-red leaf lobes and short reddish brown trunk. True transparent background. Full subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra objects."
+  },
+  {
+    "id": "nature_fruit_tree",
+    "source": "assets/openworld/v7/nature_fruit_tree-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Small wild apple tree, compact bright-green round canopy and exactly five chunky red apples visible, short brown trunk. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_elm",
+    "source": "assets/openworld/v7/nature_elm-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Elm tree, broad vase-shaped medium-green crown with two main upward fork branches, warm brown trunk, wider than oak. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_chestnut",
+    "source": "assets/openworld/v7/nature_chestnut-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Chestnut tree, broad oval olive-green crown with exactly three small light-brown round chestnut burr clusters, strong brown trunk. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_cedar",
+    "source": "assets/openworld/v7/nature_cedar-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Cedar tree, tall tiered evergreen silhouette, three wide horizontal dark-green bough layers, a blunt conical top and brown trunk. Distinct from a narrow pine. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_grass",
+    "source": "assets/openworld/v7/nature_grass-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One harvestable fiber-grass tuft, 7 broad upright pointed light-green blades, strong compact low silhouette, no flowers. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_vine_tree",
+    "source": "assets/openworld/v7/nature_vine_tree-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Tree with compact dark-green rounded canopy, reddish trunk and exactly three thick lighter-green hanging vines. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_fallen_log",
+    "source": "assets/openworld/v7/nature_fallen_log-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One fallen tree trunk lying diagonally in isometric view, simple brown cylindrical bark with one large pale cut end showing two growth rings, one broken branch. No stump. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_deadwood",
+    "source": "assets/openworld/v7/nature_deadwood-source.png",
+    "prompt": "ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One dead standing tree, simple dark brown bare forked trunk with four broken branch stubs, no green leaves. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_flax",
+    "source": "assets/openworld/v7/nature_flax-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Wild flax clump, six delicate green upright stems with five simple pale-blue five-petal flowers, compact readable silhouette. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_hemp",
+    "source": "assets/openworld/v7/nature_hemp-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One fiber-hemp plant clump, two upright stems with three broad fan-shaped serrated leaf clusters, simple green plant with no flowers or props. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_cattail",
+    "source": "assets/openworld/v7/nature_cattail-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One cattail clump, five tall green blade leaves and three stalks with chunky dark-brown cylindrical candle-like seed heads. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_reed",
+    "source": "assets/openworld/v7/nature_reed-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One reed clump, five tall thin green stems with narrow pointed leaves and two pale beige feathery seed heads, NOT brown cattails. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_berry",
+    "source": "assets/openworld/v7/nature_berry-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact dark-green berry bush with exactly seven chunky purple-blue berries in three clusters, low rounded silhouette. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_moss",
+    "source": "assets/openworld/v7/nature_moss-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One low cushion-moss mound, three soft rounded green humps with four large lime highlights, dark-green flat base, no stone or tree underneath. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_water_grass",
+    "source": "assets/openworld/v7/nature_water_grass-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One stream aquatic grass clump, four slender wavy jade-green underwater stems with sparse paired leaves, upright roots at bottom, no water surface or bubbles. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_fern",
+    "source": "assets/openworld/v7/nature_fern-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One fern clump, five curved spreading green fronds with large paired leaflets, low arching radial silhouette. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_mint",
+    "source": "assets/openworld/v7/nature_mint-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Wild mint herb clump, three short stems with large paired rounded serrated bright-green leaves and two tiny lavender flower heads. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_cotton",
+    "source": "assets/openworld/v7/nature_cotton-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Wild cotton plant, two short brown stems, three large fluffy white cotton bolls and four dark-green leaf masses. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_rattan",
+    "source": "assets/openworld/v7/nature_rattan-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One climbing rattan plant clump, three thin looping tan-green canes with narrow feather-like green leaf fans. No supporting tree or basket. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_rose",
+    "source": "assets/openworld/v7/nature_rose-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: Wild rosehip shrub, simple thin brown branching stems, green leaf clumps and five bright red oval rosehips, two small pale-pink flowers. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_shelf_fungus",
+    "source": "assets/openworld/v7/nature_shelf_fungus-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One bracket fungus cluster, three chunky semicircular rust-orange and tan woody shelves stacked diagonally, no trunk underneath. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_oyster_mushroom",
+    "source": "assets/openworld/v7/nature_oyster_mushroom-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One cluster of four overlapping pale-cream oyster mushroom fans, broad scalloped shelves on short shared stem, no log underneath. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_glow_mushroom",
+    "source": "assets/openworld/v7/nature_glow_mushroom-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One cluster of three small teal-blue bioluminescent mushrooms, chunky cyan cap highlights and slim blue stems, no glow halo, no lighting effect. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_cap_mushroom",
+    "source": "assets/openworld/v7/nature_cap_mushroom-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One clump of three brown-cap mushrooms, simple domed chestnut caps and short cream stems, different sizes, no dots. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_flint",
+    "source": "assets/openworld/v7/nature_flint-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One low dark slate-blue flint rock node, three large angular faces and one pale fresh fracture face, no crystals. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_quartz",
+    "source": "assets/openworld/v7/nature_quartz-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact quartz node, three large off-white translucent-looking crystal points growing from one muted gray rock base, five broad tones only. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_copper",
+    "source": "assets/openworld/v7/nature_copper-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact gray-brown copper ore rock node, three large bright orange-copper embedded chunks and one small teal oxidized patch. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_iron",
+    "source": "assets/openworld/v7/nature_iron-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact dark-gray iron ore rock node, three broad rock faces with three large rusty-orange embedded ore patches, no crystals. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_tin",
+    "source": "assets/openworld/v7/nature_tin-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact cool dark-gray tin ore rock node, three large silver-white metallic patches embedded in broad flat faces. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_clay_bank",
+    "source": "assets/openworld/v7/nature_clay_bank-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One low harvestable clay deposit mound, warm terracotta-orange stepped chunks with one darker horizontal clay band. Small isolated resource node, not landscape scene. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_sand_bank",
+    "source": "assets/openworld/v7/nature_sand_bank-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One low harvestable sand deposit mound, three broad pale golden sand humps with one darker ochre side face. Small isolated resource node, not landscape scene. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_coal",
+    "source": "assets/openworld/v7/nature_coal-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact low coal seam node, three chunky irregular black charcoal-like stone lumps with broad deep blue-gray edge highlights. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_granite",
+    "source": "assets/openworld/v7/nature_granite-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One solid angular granite boulder, pinkish-gray broad faces with only five large black mineral flecks, not finely speckled. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_limestone",
+    "source": "assets/openworld/v7/nature_limestone-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One squat chalky limestone boulder, pale cream broad flat faces and two muted beige horizontal strata lines, no crystals. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_salt",
+    "source": "assets/openworld/v7/nature_salt-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact rock-salt deposit node, three large milky-white cubic chunks with faint pale-pink sides, no glitter. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_sulfur",
+    "source": "assets/openworld/v7/nature_sulfur-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One small sulfur ore node, gray-brown stone base with three chunky mustard-yellow sulfur deposits on top, no smoke or glow. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_obsidian",
+    "source": "assets/openworld/v7/nature_obsidian-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One compact obsidian node, four large black-purple glassy angular stone faces with two broad violet highlights, no glow or glitter. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  },
+  {
+    "id": "nature_peat",
+    "source": "assets/openworld/v7/nature_peat-source.png",
+    "prompt": "Square 1:1 canvas. ONE isolated game resource sprite for cheerful isometric square-tile survival. Simplified chunky pixel art: logical 48x64 enlarged, 5-7 flat colors per material, LARGE clean color clusters, upper-left light, teal-green shadows and warm brown stems. Strong simple silhouette like classic small indie farming games. No detailed painting, gradients, blur, fine texture, antialiasing or noise. Subject: One low peat resource mound, three dark chocolate-brown blocky earth clods with two short tan root strokes, no green grass cover. True transparent background. Entire subject with padding, base centered at bottom. No ground, cast shadow, scenery, UI, text or extra props."
+  }
+]

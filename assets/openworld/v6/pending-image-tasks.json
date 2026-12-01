@@ -1,0 +1,469 @@
+{
+  "status": "complete",
+  "expected": 319,
+  "generated": 319,
+  "resetAt": null,
+  "proposedFallback": {
+    "mode": "CLI/API",
+    "model": "gpt-image-1.5",
+    "requiresExplicitUserApproval": true,
+    "requiresEnvironmentVariable": "OPENAI_API_KEY",
+    "requiresInstallation": [
+      "openai"
+    ],
+    "cliScript": "C:/Users/Admin/.codex/skills/.system/imagegen/scripts/image_gen.py"
+  },
+  "completedTasks": [
+    {
+      "id": "furn_soaking_vat",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a shallow rough clay lined wooden fiber soaking vat with reed bundles. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/furn_soaking_vat.png"
+    },
+    {
+      "id": "furn_stone_bench",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a heavy flat stone slab on short timber legs with flint flakes and stone hammer. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/furn_stone_bench.png"
+    },
+    {
+      "id": "wood_bow",
+      "operation": "edit",
+      "prompt": "Background extraction for a static, isolated stylized game inventory object. No person, no use/action scene. Preserve the exact object, shape, colors, fine details and pixel-painted style. Remove all white/gray cloudy matte, checkerboard pixels, halo and backdrop outside and between the object parts. Only the object on genuinely transparent alpha; no new objects, no ground or text.",
+      "reference": "assets/openworld/v6/wood_bow-source-v1.png",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/wood_bow.png"
+    },
+    {
+      "id": "rough_axe",
+      "operation": "edit",
+      "prompt": "Background extraction for a static, isolated stylized game inventory object. No person, no use/action scene. Preserve the exact object, shape, colors, fine details and pixel-painted style. Remove all white/gray cloudy matte, checkerboard pixels, halo and backdrop outside and between the object parts. Only the object on genuinely transparent alpha; no new objects, no ground or text.",
+      "reference": "assets/openworld/v6/rough_axe-source-v1.png",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/rough_axe.png"
+    },
+    {
+      "id": "animal_deer",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a gentle chestnut deer with small branched antlers. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_deer.png"
+    },
+    {
+      "id": "deer_material_1",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: an isolated bundle of Thịt hươu. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/deer_material_1.png"
+    },
+    {
+      "id": "deer_material_2",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: an isolated bundle of Da hươu thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/deer_material_2.png"
+    },
+    {
+      "id": "animal_boar",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a stocky brown wild boar with short ivory tusks. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_boar.png"
+    },
+    {
+      "id": "boar_material_1",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: an isolated bundle of Thịt lợn rừng. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/boar_material_1.png"
+    },
+    {
+      "id": "boar_material_2",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: an isolated bundle of Lông cứng lợn rừng. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/boar_material_2.png"
+    },
+    {
+      "id": "animal_rabbit",
+      "operation": "generate",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a sandy brown forest rabbit with long upright ears. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_rabbit.png"
+    },
+    {
+      "id": "rabbit_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt thỏ. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/rabbit_material_1.png"
+    },
+    {
+      "id": "rabbit_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da thỏ thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/rabbit_material_2.png"
+    },
+    {
+      "id": "animal_squirrel",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a red squirrel with a large curled russet tail. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_squirrel.png"
+    },
+    {
+      "id": "squirrel_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt sóc. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/squirrel_material_1.png"
+    },
+    {
+      "id": "squirrel_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Lông đuôi sóc. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/squirrel_material_2.png"
+    },
+    {
+      "id": "animal_fox",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a slender orange red fox with black feet and white tail tip. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_fox.png"
+    },
+    {
+      "id": "fox_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da cáo thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/fox_material_1.png"
+    },
+    {
+      "id": "fox_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Nanh cáo. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/fox_material_2.png"
+    },
+    {
+      "id": "animal_wolf",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a gray forest wolf with pale muzzle and alert ears. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_wolf.png"
+    },
+    {
+      "id": "wolf_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da sói thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/wolf_material_1.png"
+    },
+    {
+      "id": "wolf_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Nanh sói. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/wolf_material_2.png"
+    },
+    {
+      "id": "animal_bear",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a large rounded brown bear with dark paws. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_bear.png"
+    },
+    {
+      "id": "bear_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da gấu thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/bear_material_1.png"
+    },
+    {
+      "id": "bear_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Mỡ gấu. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/bear_material_2.png"
+    },
+    {
+      "id": "animal_badger",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a low gray badger with black and white striped face. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_badger.png"
+    },
+    {
+      "id": "badger_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da lửng thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/badger_material_1.png"
+    },
+    {
+      "id": "badger_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Móng lửng. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/badger_material_2.png"
+    },
+    {
+      "id": "animal_hedgehog",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a small hedgehog with cream face and brown spines. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_hedgehog.png"
+    },
+    {
+      "id": "hedgehog_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Gai nhím. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/hedgehog_material_1.png"
+    },
+    {
+      "id": "hedgehog_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Mỡ nhím. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/hedgehog_material_2.png"
+    },
+    {
+      "id": "animal_pheasant",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a bright pheasant with bronze body green neck and long tail. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_pheasant.png"
+    },
+    {
+      "id": "pheasant_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt gà lôi. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/pheasant_material_1.png"
+    },
+    {
+      "id": "pheasant_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Lông gà lôi. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/pheasant_material_2.png"
+    },
+    {
+      "id": "animal_quail",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a small mottled brown quail with short round body. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_quail.png"
+    },
+    {
+      "id": "quail_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Trứng cút rừng. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/quail_material_1.png"
+    },
+    {
+      "id": "quail_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Lông cút. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/quail_material_2.png"
+    },
+    {
+      "id": "animal_owl",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a tawny owl with broad facial disk and warm amber eyes. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_owl.png"
+    },
+    {
+      "id": "owl_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Lông cú rụng. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/owl_material_1.png"
+    },
+    {
+      "id": "owl_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Viên nhả cú. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/owl_material_2.png"
+    },
+    {
+      "id": "animal_duck",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a mallard duck with green head brown chest and gray wings. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_duck.png"
+    },
+    {
+      "id": "duck_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt vịt trời. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/duck_material_1.png"
+    },
+    {
+      "id": "duck_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Lông vịt chống nước. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/duck_material_2.png"
+    },
+    {
+      "id": "animal_beaver",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a brown beaver with flat broad paddle tail and orange incisors. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_beaver.png"
+    },
+    {
+      "id": "beaver_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da hải ly thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/beaver_material_1.png"
+    },
+    {
+      "id": "beaver_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Răng cửa hải ly. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/beaver_material_2.png"
+    },
+    {
+      "id": "animal_otter",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a sleek brown river otter with cream throat and long tail. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_otter.png"
+    },
+    {
+      "id": "otter_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Da rái cá thô. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/otter_material_1.png"
+    },
+    {
+      "id": "otter_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Mỡ rái cá. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/otter_material_2.png"
+    },
+    {
+      "id": "animal_carp",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a golden brown freshwater carp with large scales. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_carp.png"
+    },
+    {
+      "id": "carp_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt cá chép. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/carp_material_1.png"
+    },
+    {
+      "id": "carp_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Vảy cá chép. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/carp_material_2.png"
+    },
+    {
+      "id": "animal_catfish",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a dark olive catfish with broad head and long whiskers. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_catfish.png"
+    },
+    {
+      "id": "catfish_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt cá trê. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/catfish_material_1.png"
+    },
+    {
+      "id": "catfish_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Dịch nhớt cá trê. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/catfish_material_2.png"
+    },
+    {
+      "id": "animal_trout",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a silver stream trout with pink lateral stripe and dark speckles. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_trout.png"
+    },
+    {
+      "id": "trout_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Phi lê cá suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/trout_material_1.png"
+    },
+    {
+      "id": "trout_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Trứng cá suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/trout_material_2.png"
+    },
+    {
+      "id": "animal_crab",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a small freshwater crab with reddish brown shell and broad claws. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_crab.png"
+    },
+    {
+      "id": "crab_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt cua suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/crab_material_1.png"
+    },
+    {
+      "id": "crab_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Vỏ cua suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/crab_material_2.png"
+    },
+    {
+      "id": "animal_shrimp",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: a translucent amber freshwater shrimp with long antennae. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/animal_shrimp.png"
+    },
+    {
+      "id": "shrimp_material_1",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Thịt tôm suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/shrimp_material_1.png"
+    },
+    {
+      "id": "shrimp_material_2",
+      "operation": "generate",
+      "prompt": "Match the existing game art: bright cozy hand-painted PIXEL ART, isometric 2.5D three-quarter view from slightly above, upper-left warm light, restrained natural palette, chunky readable pixel clusters and crisp silhouette, compact proportions, clear at 48-64 logical pixels. No photorealism, no smooth vector gradients, no fine hairline detail. Transparent background, one isolated subject, no text, no frame, no scenery. For raw animal materials use clean non-graphic game inventory icons, no blood or gore. Subject: an isolated bundle of Vỏ tôm suối. Must be visually distinct and specifically depict this exact subject.",
+      "transparent_background": true,
+      "output": "public/openworld-art/v6/shrimp_material_2.png"
+    }
+  ],
+  "tasks": []
+}

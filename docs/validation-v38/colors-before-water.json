@@ -1,0 +1,209 @@
+{
+  "method": "sRGB HSV; green hue 0.17–0.45; visible HUD rectangles excluded",
+  "samples": [
+    {
+      "pixels": 159562,
+      "meanValue": 0.6360657397664312,
+      "meanSaturation": 0.6026180094593475,
+      "greenPercent": 64.77858136649077,
+      "passes": true,
+      "width": 640,
+      "height": 360,
+      "context": {
+        "seed": 20261125,
+        "position": [
+          2.4,
+          0,
+          2.4
+        ],
+        "hour": 13,
+        "weather": "clear",
+        "biome": "Trại Rừng Khởi Nguyên",
+        "quality": "high",
+        "bloom": true,
+        "activeChunks": 25,
+        "pendingChunks": 0
+      },
+      "excluded": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 50.79999923706055
+        },
+        {
+          "x": 584.8812866210938,
+          "y": 6,
+          "width": 46.118751525878906,
+          "height": 19
+        },
+        {
+          "x": 9,
+          "y": 44,
+          "width": 117.5,
+          "height": 101.80000305175781
+        },
+        {
+          "x": 546.0750122070312,
+          "y": 51,
+          "width": 82.92500305175781,
+          "height": 20.950000762939453
+        },
+        {
+          "x": 320,
+          "y": 108,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 182.5,
+          "y": 268.75,
+          "width": 275,
+          "height": 87.75
+        },
+        {
+          "x": 6,
+          "y": 332.3999938964844,
+          "width": 54.33124923706055,
+          "height": 19.600000381469727
+        }
+      ]
+    },
+    {
+      "pixels": 161191,
+      "meanValue": 0.6293613921177563,
+      "meanSaturation": 0.6306222990324669,
+      "greenPercent": 59.36994000905758,
+      "passes": true,
+      "width": 640,
+      "height": 360,
+      "context": {
+        "seed": 20261125,
+        "position": [
+          -99,
+          1.7,
+          20
+        ],
+        "hour": 13.001325999999999,
+        "weather": "clear",
+        "biome": "Rừng ôn đới",
+        "quality": "high",
+        "bloom": true,
+        "activeChunks": 25,
+        "pendingChunks": 0
+      },
+      "excluded": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 50.79999923706055
+        },
+        {
+          "x": 584.8812866210938,
+          "y": 6,
+          "width": 46.118751525878906,
+          "height": 19
+        },
+        {
+          "x": 9,
+          "y": 44,
+          "width": 117.5,
+          "height": 101.80000305175781
+        },
+        {
+          "x": 629,
+          "y": 51,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 320,
+          "y": 108,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 182.5,
+          "y": 268.75,
+          "width": 275,
+          "height": 87.75
+        },
+        {
+          "x": 6,
+          "y": 332.3999938964844,
+          "width": 60.993751525878906,
+          "height": 19.600000381469727
+        }
+      ]
+    },
+    {
+      "pixels": 161305,
+      "meanValue": 0.61389789529187,
+      "meanSaturation": 0.5193772810365205,
+      "greenPercent": 84.18337931248256,
+      "passes": false,
+      "width": 640,
+      "height": 360,
+      "context": {
+        "seed": 20261125,
+        "position": [
+          128.6089637399097,
+          0,
+          21.06146745892072
+        ],
+        "hour": 13.00166,
+        "weather": "clear",
+        "biome": "Bờ sông · rừng ẩm",
+        "quality": "high",
+        "bloom": true,
+        "activeChunks": 25,
+        "pendingChunks": 0
+      },
+      "excluded": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 50.79999923706055
+        },
+        {
+          "x": 584.8812866210938,
+          "y": 6,
+          "width": 46.118751525878906,
+          "height": 19
+        },
+        {
+          "x": 9,
+          "y": 44,
+          "width": 117.5,
+          "height": 101.80000305175781
+        },
+        {
+          "x": 629,
+          "y": 51,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 320,
+          "y": 108,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "x": 182.5,
+          "y": 268.75,
+          "width": 275,
+          "height": 87.75
+        },
+        {
+          "x": 6,
+          "y": 332.3999938964844,
+          "width": 54.33124923706055,
+          "height": 19.600000381469727
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+✔ catalog has the requested counts, unique identities and one distinct image per entry (2.5985ms)
+✔ all nature yields and material sources are reciprocal; wood has many tree sources (1.046ms)
+✔ every manufactured item has a valid nonempty recipe, a station and no dependency cycles (1.1644ms)
+✔ glass bottle is gated behind glass making; homes and equipment have complete specifications (0.4013ms)
+✔ every illustration exists as its own PNG file (49.3403ms)
+✔ character preview replaces the worn item, leaves live data unchanged and ignores broken items and tools (2.9584ms)
+✔ XP carries through levels, earns one point each and rejects invalid increments; skill caps are enforced (0.4321ms)
+✔ legacy saves migrate equipped mining tools and clothes without giving a tool combat attack (2.5566ms)
+✔ weapon and tool stay equipped independently; the quick hand controls mining and only its durability wears (2.1553ms)
+✔ bag capacity, locked accessory slots, worn sets and new character progress survive a full journey save (5.5596ms)
+✔ fences join corners and T junctions, dragged rows use one axis, lights are bounded and deterministic (0.8193ms)
+✔ paving is stable with gaps in the designed range; crops expose three distinct stages (20.417ms)
+✔ wheat has a complete harvest, milling and cooking chain; forged accessories require the anvil before charging ingredients (3.1146ms)
+✔ shared wildlife population filters both newly streamed and saved slimes from town footprints (4.7665ms)
+✔ all seventeen new assets have distinct, transparent pixel icons and matching normal silhouettes (585.2648ms)
+✔ queued production pays once, serializes each station, and resumes from a checkpoint (84.3119ms)
+✔ crafting without a station or duplicated equipment does not spend materials (28.0269ms)
+✔ all four armor slots persist, wear independently and contribute to defense (0.973ms)
+✔ iron repairs require a forge and the actual recipe materials (0.4825ms)
+✔ cave drops survive save/restore and cannot be picked up from another space (1.8208ms)
+✔ renewable sources grow back by game day away from the player, without erasing old saves (2.1114ms)
+✔ drops are repeatable and a 25 percent side drop matches its distribution (6.6634ms)
+✔ climate is deterministic across 10000 samples and exposes all five biomes (145.3405ms)
+✔ distant hydrology is order independent with finite sampled shores (3.8324ms)
+✔ cave ore nodes lie in reachable floor cells with deeper ores gated by depth (87.4385ms)
+✔ wildlife follows land/water habitats, saves kills and respects respawn days (1.2318ms)
+✔ station water stays in a crafted vat, is local to nearby work and is paid once (25.2286ms)
+✔ weather preview durations and all five weather modes survive a reload (1.1648ms)
+✔ arrows sweep through targets once and stop at walls without tunnelling (0.5013ms)
+✔ bow charges ammunition and durability at launch; batching arrows survives saves (43.5109ms)
+✔ ruins and camps reproduce by sector and their looted state survives saves (1.3282ms)
+✔ bag stacks have real capacity, partial pickup leaves the remaining ground item intact (1.7209ms)
+✔ two physical benches run in parallel and full-bag output drops at the original station (25.0378ms)
+✔ equipment is an owned instance; unequip, quick slot and breakage change actual stats (6.7368ms)
+✔ crafting requires the right station/materials, spends once and armor reduces damage (2.2236ms)
+✔ time/weather are frame-rate independent, persistent and do not use offline wall time (46.6861ms)
+✔ needs drain, water is consumed once, thirst zero is gradual pressure, and stations provide real cooking (6.3147ms)
+✔ old adventure saves migrate without losing house/materials; v2 keeps needs, gear and clock (10.7326ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1206.1192

@@ -1,0 +1,92 @@
+✔ catalog has the requested counts, unique identities and one distinct image per entry (7.2649ms)
+✔ all nature yields and material sources are reciprocal; wood has many tree sources (1.537ms)
+✔ every manufactured item has a valid nonempty recipe, a station and no dependency cycles (4.3648ms)
+✔ glass bottle is gated behind glass making; homes and equipment have complete specifications (1.228ms)
+✔ every illustration exists as its own PNG file (165.7298ms)
+✔ queued production pays once, serializes each station, and resumes from a checkpoint (122.5063ms)
+✔ crafting without a station or duplicated equipment does not spend materials (37.7406ms)
+✔ all four armor slots persist, wear independently and contribute to defense (5.1968ms)
+✔ iron repairs require a forge and the actual recipe materials (2.8361ms)
+✔ cave drops survive save/restore and cannot be picked up from another space (8.3663ms)
+✔ renewable sources grow back by game day away from the player, without erasing old saves (6.4452ms)
+✔ drops are repeatable and a 25 percent side drop matches its distribution (22.0395ms)
+✔ climate is deterministic across 10000 samples and exposes all five biomes (120.2538ms)
+✔ distant hydrology is order independent with finite sampled shores (15.1127ms)
+✔ cave ore nodes lie in reachable floor cells with deeper ores gated by depth (80.7452ms)
+✔ wildlife follows land/water habitats, saves kills and respects respawn days (1.783ms)
+✔ station water stays in a crafted vat, is local to nearby work and is paid once (39.1568ms)
+✔ weather preview durations and all five weather modes survive a reload (2.5016ms)
+✔ arrows sweep through targets once and stop at walls without tunnelling (1.9111ms)
+✔ bow charges ammunition and durability at launch; batching arrows survives saves (44.1197ms)
+✔ ruins and camps reproduce by sector and their looted state survives saves (0.8126ms)
+✔ bag stacks have real capacity, partial pickup leaves the remaining ground item intact (1.2041ms)
+✔ two physical benches run in parallel and full-bag output drops at the original station (49.4026ms)
+✔ a tree takes five barehand hits and drops logs instead of crediting inventory (8.5714ms)
+✔ tools reduce tree hits; every impact consumes durability; a broken tool gives no bonus (1.3529ms)
+✔ discarding materials preserves counts, pickup is spatial and interior loot stays separate (11.6482ms)
+✔ discarded gear keeps its exact identity and durability, cannot stay equipped or be duplicated (18.2921ms)
+✔ ground items and partial resource damage survive reload; invalid drops are rejected (2.427ms)
+✔ prototype water flasks are removed during migration and cannot be made from wood (2.2094ms)
+✔ without a bottle drinking requires a nearby water source and consumes no imaginary flask (1.5344ms)
+✔ an axe cannot substitute for a mining pick, and flowers drop fiber rather than logs (0.9654ms)
+✔ town generation keeps all roads connected and every house has a road-facing entrance (280.9802ms)
+✖ starter village foundation is dry, deterministic and does not change camp heights (3.5416ms)
+✔ independent homes retain furniture, room ground drops and shared player bag across reloads (7.3263ms)
+✔ NPC houses cannot be built in; house purchases and recruitment charge only on success (0.5546ms)
+✔ workers consume stored food once per game day and roles produce real stored supplies (1.004ms)
+✖ station energy burns only while work advances and unfinished jobs resume with fuel (25.1214ms)
+✔ glass bottle requires crafting, stores clean water and survives reload without granting a free flask (3.7506ms)
+✔ consumables spend once, heal only when needed and meat recipes accept multiple hunted animals (28.3692ms)
+✔ off-thread terrain payload transfers finite geometry, preserves material slots and reconstructs without DOM (12.0744ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 38
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1284.1499
+
+✖ failing tests:
+
+test at tests\openworld-realm.test.mjs:13:1
+✖ starter village foundation is dry, deterministic and does not change camp heights (3.5416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-realm.test.mjs:13:285)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-realm.test.mjs:17:1
+✖ station energy burns only while work advances and unfinished jobs resume with fuel (25.1214ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  20 !== 8
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-realm.test.mjs:17:296)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 20,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

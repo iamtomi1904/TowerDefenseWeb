@@ -1,0 +1,49 @@
+[
+  {
+    "id": "bat_wing",
+    "subject": "one small folded purple-brown bat wing membrane, stylized non-graphic game crafting ingredient, no blood",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: one small folded purple-brown bat wing membrane, stylized non-graphic game crafting ingredient, no blood. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-8335fc23-e64c-4a0f-b01d-195e33ecdc06.png"
+  },
+  {
+    "id": "snow_berry",
+    "subject": "a small bunch of plump frosty blue berries with two dark teal leaves",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: a small bunch of plump frosty blue berries with two dark teal leaves. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-57aead7e-5217-4688-83ee-73fed922527e.png"
+  },
+  {
+    "id": "ice_shard",
+    "subject": "three pale blue jagged translucent ice shards, bright snow-white top edges",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: three pale blue jagged translucent ice shards, bright snow-white top edges. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d542aab5-67b5-442e-999f-118b9c588881.png"
+  },
+  {
+    "id": "crystal_geode",
+    "subject": "a broken gray geode revealing a few chunky violet crystals",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: a broken gray geode revealing a few chunky violet crystals. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-90ffc6bd-4c67-40e9-8f3b-ed46bdbd2da7.png"
+  },
+  {
+    "id": "nature_ice",
+    "subject": "a low natural outcrop of angular pale blue ice, thin white frost on top, no surrounding ground",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: a low natural outcrop of angular pale blue ice, thin white frost on top, no surrounding ground. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-989651b1-4035-4242-9549-902828aa1466.png"
+  },
+  {
+    "id": "nature_snow_berry",
+    "subject": "a compact dark teal blueberry bush dusted with a little white snow and many bright blue berries, no ground",
+    "prompt": "Use case: stylized-concept. One isolated production sprite for a cheerful square-tile dimetric survival game. Subject: a compact dark teal blueberry bush dusted with a little white snow and many bright blue berries, no ground. Very simple chunky pixel art with large flat color clusters, logical 24x24 icon construction, four shades per material, dark warm one-pixel outline, light from upper left, dimetric 30 degree view. Entire subject centered with generous transparent margins. Truly TRANSPARENT background. No ground tile, shadow, grain, realistic texture, 3D render, painterly gradients, text or frame.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7e15b394-9382-45b5-8b9e-61e02e1bf8c1.png"
+  },
+  {
+    "id": "animal_bat",
+    "prompt": "A production game animation spritesheet of ONE small purple-brown cave bat with amber eyes. Cheerful clean chunky PIXEL ART matching a cozy dimetric square-tile survival game, logical 32 pixel characters, four flat shades per material, dark warm outlines, no grain or realistic texture. EXACTLY 4 COLUMNS and 6 ROWS on a 1024x1536 portrait genuinely TRANSPARENT canvas, each cell 256x256. 24 complete isolated bat poses, generous clear margins, consistent size and foot/flight baseline. Rows 1,2,3 show front, right side, back view FLYING wing-flap cycles, four different frames each. Rows 4,5,6 show front, right side, back view ATTACK/swoop cycles, four frames each. Front bat face clear and friendly-dangerous, wings alternate spread and folded. Every pose stays inside its cell. No text, no dividers, no frame, no backdrop, no shadows, no ground, no extra animals.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-0c426a9f-5bf9-430b-9702-ba1c4acf07a8.png",
+    "animation": true
+  },
+  {
+    "id": "nature_crystal_geode",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-61fc6060-94ff-4912-934f-42db7eec51e5.png",
+    "prompt": "Low wide rough violet geode vein embedded in dark gray outcrop; cozy square dimetric pixel art, four flat shades per material, 24x24 logical appearance, transparent, no ground or cast shadow."
+  }
+]

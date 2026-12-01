@@ -1,0 +1,26 @@
+✔ starter area has no hostile spawns or damage; legacy camp slimes are retired safely (403.077ms)
+✔ well-fed safe rest heals a critical player in under two minutes; poison and combat block regeneration (155.4598ms)
+✔ auto pickup obeys room, height, radius, item conservation and explicit player drops (15.7628ms)
+✔ slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight (11.2799ms)
+✔ difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight (1.1396ms)
+✔ new terrain is dry and flat within the starter ring and has viable towns across five seeds (1180.1887ms)
+✔ site sampling retries rejected positions, preserves deterministic order and honours dead zones (1.9865ms)
+✔ frontier towns vary their roads, remain connected and face every entrance toward a road (38.6055ms)
+✔ caves support tiered sizes, connected floors, a modest tutorial and rare deep ore gates (518.6918ms)
+✔ cave entrances have a 40 percent sector gate and stay away from the starter area except the tutorial (7.3338ms)
+✔ 100,000 discovered cells and pins survive bitmap round trips without a discovery cap (290.1101ms)
+✔ waystone travel charges one cooldown, persists activation and provides a respawn anchor (2.4735ms)
+✔ new cave enemies telegraph attacks; exploder damage is escapable and ranged shots hit walls (8.9116ms)
+✔ cold drains energy before health; hot daytime has real thirst and temperature pressure (9.0003ms)
+✔ merchant specialties are stable, differ between towns, and cannot be flipped for free money (3.2215ms)
+✔ gamepad avoids drift and repeat toggles; dodge spends a bounded cooldown without movement teleportation (1.4525ms)
+✔ settings reject invalid numbers; the LRU evicts incrementally and retains recently used terrain (0.9833ms)
+✔ tutorial, poison duration and the new world profile persist, while dead players cannot collect (2.8794ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3749.3285

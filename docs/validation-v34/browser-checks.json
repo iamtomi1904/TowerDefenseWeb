@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-29",
+  "mode": "isolated preview test",
+  "observed": [
+    "Built a real workbench from the building UI",
+    "Workbench was detected as a nearby crafting station",
+    "Fishing rod recipe displayed bamboo, twine and flint with stock counts",
+    "Queued and finished a fishing rod; equipping showed durability 80/80",
+    "J selected the placed workbench",
+    "Packing a station with a pending job was rejected without removing the station",
+    "Shore gathering produced sediment and shell drops for R pickup",
+    "No error or warning logs captured",
+    "Mobile arrangement and realm controls have non-overlapping DOM bounds",
+    "Opened the real adventure.html play menu as the deliverable, separate from scene review"
+  ],
+  "stateTests": [
+    "Full fishing success and failure, reload, bait and rod wear",
+    "Furniture movement, packing, discard, reload, pickup and replacement",
+    "Rain/headwater/stream vat ingredients and clean-water alternatives",
+    "Day/night wildlife and passive collection",
+    "Cave damage, death and revival keep inventory"
+  ],
+  "testCount": 171
+}

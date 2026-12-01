@@ -1,0 +1,79 @@
+[
+  {
+    "id": "bandage",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: A compact roll of cream cloth bandage, one loose short end, tied with thin green plant fiber.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-732ec2c2-da1c-4c8a-9b4c-c40741fed889.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/bandage-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/bandage.png"
+  },
+  {
+    "id": "antidote",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: A small shallow handmade brown clay cup containing pale green herbal medicine, with two mint leaves beside it. No glass bottle.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-fb0ef304-5393-4d9d-a254-5f723c26e99d.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/antidote-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/antidote.png"
+  },
+  {
+    "id": "mushroom_stew",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: A small rustic clay bowl of warm mushroom and meat stew, two clear mushroom caps and a few green herbs, two tiny pixel steam curls.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-cd0d3d78-e06e-44c5-8bb9-a29936225eb7.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/mushroom_stew-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/mushroom_stew.png"
+  },
+  {
+    "id": "torch",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One simple wooden hand torch, cloth wrapped head and compact golden orange flame, upright slightly diagonal. No ground, no glow backdrop.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-88bf8003-c3fc-4575-b6ad-14e822547ed8.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/torch-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/torch.png"
+  },
+  {
+    "id": "cooked_meat",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One cooked golden-brown piece of roasted meat on a short wooden skewer, crisp simple appetizing silhouette.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-b096f04a-63f8-477e-bd06-cc75073bb706.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/cooked_meat-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/cooked_meat.png"
+  },
+  {
+    "id": "furn_glass_furnace",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One squat brick glassmaking furnace, orange arched fire opening, small dark crucible visible, short brick chimney and a few pale aqua glass chunks by its base.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-dadf3a67-95a2-4118-912e-8e277fbf6209.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/furn_glass_furnace-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/furn_glass_furnace.png"
+  },
+  {
+    "id": "furn_glass_bench",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One wooden glassmaker workbench with a simple stone mold, a narrow metal blowpipe and two small pale aqua handmade glass vessels, no modern machinery.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-da32694e-0ecf-458e-af5b-e50bcdf35cd6.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/furn_glass_bench-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/furn_glass_bench.png"
+  },
+  {
+    "id": "steel_ingot",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: Three neat silver-blue steel ingots in a small stack, cool gray sides and bright clean top facets.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-df1cd123-4b8c-41a0-85ef-81a0321765a3.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/steel_ingot-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/steel_ingot.png"
+  },
+  {
+    "id": "steel_axe",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One sturdy steel axe with broad silver-blue blade and a brown wooden handle tied with a narrow teal cord.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-5c1e954a-ad87-4d9f-bb2e-a205df67fac0.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/steel_axe-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/steel_axe.png"
+  },
+  {
+    "id": "steel_pick",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One sturdy double-ended silver-blue steel mining pickaxe on a brown wooden handle with a teal grip.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-b86b4a9e-21cc-4f44-aa9d-1f89c4122140.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/steel_pick-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/steel_pick.png"
+  },
+  {
+    "id": "steel_sword",
+    "prompt": "Use case: stylized-concept. ONE isolated production sprite for a cheerful isometric square-tile survival game. Simple chunky PIXEL ART, large crisp flat color clusters, logical 32x32 enlarged, 5 shades per material, dark warm outline, top-left light. Isometric dimetric camera 30 degrees down, front and right sides visible, compact readable silhouette. Entire object centered with generous transparent margins on a truly TRANSPARENT square canvas. No realistic textures, no painterly gradients, no grain, no tiny flecks, no 3D render, no ground tile, no cast shadow, scenery, text, frame or watermark. Subject: One simple well-forged silver-blue steel sword, straight bright blade, small bronze crossguard and a dark teal wrapped grip.",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-55e1f0bc-5727-4b11-bc77-4832e80775bb.png",
+    "workspaceSource": "D:/New world/TowerDefenseWeb/assets/openworld/v10/steel_sword-source.png",
+    "runtimeImage": "D:/New world/TowerDefenseWeb/public/openworld-art/v10/steel_sword.png"
+  }
+]

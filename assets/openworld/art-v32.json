@@ -1,0 +1,21 @@
+{
+  "provider": "built-in image_gen",
+  "groups": [
+    {
+      "version": "v10",
+      "newAssets": 11,
+      "manifest": "D:/New world/TowerDefenseWeb/assets/openworld/v10/sources.json"
+    },
+    {
+      "version": "v11",
+      "species": 20,
+      "frames": 480,
+      "manifest": "D:/New world/TowerDefenseWeb/assets/openworld/v11/sources.json"
+    },
+    {
+      "version": "v12",
+      "repaintedIcons": 217,
+      "manifest": "D:/New world/TowerDefenseWeb/assets/openworld/v12/sources.json"
+    }
+  ]
+}

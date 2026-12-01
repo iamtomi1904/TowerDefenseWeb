@@ -1,0 +1,25 @@
+✔ GPU shadows share source edits across growth, keep harvested slots hidden, and never rewrite source transforms (13.3973ms)
+✔ local sandy banks keep their warm color even inside a fully wetland biome (138.979ms)
+✔ water review finds generated water and a dry unblocked bank, rather than the obsolete fixed coordinates (1.358ms)
+✔ NPC navigation yields within budget, fairly completes routes and discards superseded schedules (7.1805ms)
+✔ scene review measures sRGB HSV and green hue, excluding HUD and transparent pixels (1.2751ms)
+✔ framebuffer bottom-up rows map to top-left HUD rectangles without changing pixels (0.3624ms)
+✔ streaming changes upload only edited slots; full camera turns still upload every changed matrix (2.2018ms)
+✔ outside light pool stays at three shader lights across day, night and torch use; crystal makes four (3.4791ms)
+✔ global species batches preserve live slots, colors and shadow sources across growth and chunk eviction (10.4793ms)
+✔ a 100,000-cell explored world rasterizes only the requested regions and preserves negative coordinates (225.9607ms)
+✔ worker scenery survives structured clone and repeated jobs reproduce the same geometry and decoration (108.314ms)
+✔ road search rejects corner cutting and finds a narrow bank crossing without a second whole search (3.1145ms)
+✔ scenery jobs respect the frame budget and cancelled work cannot commit to a departed chunk (0.959ms)
+(node:32168) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ partly installed terrain is released on cancellation and only completed chunks count as ready (46.3013ms)
+✔ working furniture visibly animates while retaining its icon, normal map and resting appearance (2.9847ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 978.9398

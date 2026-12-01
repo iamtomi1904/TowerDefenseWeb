@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import {createSpriteNormalTexture} from './sprite-lighting';
-import {detailedPropGrid, explorerGrid} from './pixel-art';
-import {avatarFrames, redrawnPine, type AvatarId, type SpriteAction} from './sprite-assets';
+import {createSpriteNormalTexture} from './sprite-lighting.ts';
+import {detailedPropGrid, explorerGrid} from './pixel-art.ts';
+import {avatarFrames, redrawnPine, redrawnProp, type AvatarId, type SpriteAction} from './sprite-assets.ts';
 
 export interface PixelSpriteFrame {map: THREE.Texture; normalMap: THREE.Texture}
 
@@ -225,6 +225,8 @@ function spriteGrid(key: string): PixelGrid {
 }
 
 export function getPixelSpriteNormalTexture(key: string): THREE.Texture {
+  const prop = redrawnProp(key);
+  if (prop) return prop.normalMap;
   const painted = redrawnPine();
   if (painted && (key === 'pine_tree' || key === 'oak_tree')) return painted.normalMap;
   let texture = normalCache.get(key);
@@ -236,6 +238,8 @@ export function getPixelSpriteNormalTexture(key: string): THREE.Texture {
 }
 
 export function getPixelSpriteTexture(key: string): THREE.Texture {
+  const prop = redrawnProp(key);
+  if (prop) return prop.map;
   const painted = redrawnPine();
   if (painted && (key === 'pine_tree' || key === 'oak_tree')) return painted.map;
   const existing = textureCache.get(key);

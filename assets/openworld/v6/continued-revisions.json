@@ -1,0 +1,33 @@
+{
+  "mode": "built-in image_gen",
+  "revisions": [
+    {
+      "id": "badger_material_2",
+      "prompt": "Bright cozy isometric 2.5D forest survival inventory PIXEL ART, chunky readable pixel clusters, compact silhouette, natural palette, warm upper-left lighting, single isolated subject readable at 48-64px, truly transparent background. No text, label, border, ground, gray matte, photorealism or extra objects. Subject: five SEPARATE extracted small dark ivory and charcoal curved badger claws, pointed curved keratin nails only, laid in a neat fan with a small simple cord tie around their bases. Absolutely no fur, paw, foot, skin or glove. Clean non-graphic harvested crafting material.",
+      "mode": "built-in image_gen"
+    },
+    {
+      "id": "catfish_material_2",
+      "prompt": "Bright cozy isometric 2.5D forest survival inventory PIXEL ART, chunky readable pixel clusters, compact silhouette, natural palette, warm upper-left lighting, single isolated subject readable at 48-64px, truly transparent background. No text, label, border, ground, gray matte, photorealism or extra objects. Subject: a small glossy translucent pale olive catfish mucus blob with thick viscous droplets on one curled green leaf. Raw sticky crafting ingredient, not a potion. Absolutely no glass jar, bottle, flask, cork, bowl, labels or manufactured vessel.",
+      "mode": "built-in image_gen"
+    },
+    {
+      "id": "duck_material_2",
+      "prompt": "Preserve the supplied pixel art bundle of white duck feathers and the water droplets exactly. Remove ALL gray white rectangular cloudy background, glow and matte, including the empty area between feather tips. Keep only the feather bundle on genuine transparent alpha. No new subject, no scenery, no text.",
+      "reference": "D:/New world/TowerDefenseWeb/public/openworld-art/v6/duck_material_2.png",
+      "mode": "built-in image_gen"
+    },
+    {
+      "id": "wood_bow",
+      "prompt": "Edit the supplied static game inventory illustration. Preserve the isolated wooden object and all its existing details, colors, shape and pixel-painted rendering exactly. Remove only the white and gray cloudy background, floor shadow and matte, including all empty space between components. The result must have genuine transparent alpha everywhere outside the object. Do not replace the background with white, gray or checkerboard. No text, border or extra objects.",
+      "reference": "assets/openworld/v6/wood_bow-source-v1.png",
+      "mode": "built-in image_gen"
+    },
+    {
+      "id": "rough_axe",
+      "prompt": "Edit the supplied static game inventory illustration. Preserve the isolated wooden object and all its existing details, colors, shape and pixel-painted rendering exactly. Remove only the white and gray cloudy background, floor shadow and matte, including all empty space between components. The result must have genuine transparent alpha everywhere outside the object. Do not replace the background with white, gray or checkerboard. No text, border or extra objects.",
+      "reference": "assets/openworld/v6/rough_axe-source-v1.png",
+      "mode": "built-in image_gen"
+    }
+  ]
+}

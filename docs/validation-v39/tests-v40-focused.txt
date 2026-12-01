@@ -1,0 +1,31 @@
+✔ chapter rewards and an unknown old blueprint cannot discard the homestead inventory on reload (14.0574ms)
+✔ repairing the old bridge gives a dry route across its real river, leaving the river bed intact (63.9824ms)
+✔ an authored crystal chamber remains connected and its ore is on actual cave floors outside the puzzle (61.4617ms)
+✔ cave Lam crystal requires the right cave and iron tool, with a saved seven-day cooldown (3.0975ms)
+✔ a bow targets a chapter boss and charges exactly one arrow, four stamina and one durability (3.1829ms)
+✔ the eel has a one-second bubble warning, cannot be hit submerged, and resurfaces at different points (2.4474ms)
+✔ a moving mud wave can be jumped and Leaf Roar breaks the shield and pushes to a valid floor (6.7285ms)
+✔ chapter creatures use habitat-specific art and stats; the shade needs a moonless night (0.4776ms)
+✔ Sen Trăng cannot regrow twice in one night across midnight (0.5541ms)
+✔ fisher delivery requires actual catches and inventory, and its good rod is rewarded once (4.6919ms)
+✔ Moon Gate records three distinct nights, not midnight duplicates, without transporting the player (1.4483ms)
+✔ firefly capture needs crafted glass, leaves a pickable item and survives reload (2.4482ms)
+✔ smith repair and the chapter-two village gate never charge before prerequisites (1.0565ms)
+✔ both dam choices lower a real tributary, expose different cave entrances and persist without duplicate rewards (17.4406ms)
+✔ the wolf den keeps slain guards dead on reload and Bind pauses a live wolf (1.7845ms)
+✔ Root Bridge retains its short lifetime and physical surface across save/load (8.4546ms)
+✔ rescuing Khải rewards his bow once; he joins as a guard only after the village has a bed (2.7781ms)
+✔ resin refining uses the actual rune bench queue and outputs the existing raw material (28.359ms)
+(node:22792) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ player walks into deep water, floats, swims across and returns to dry ground (9.0191ms)
+✔ swimming still blocks high banks and colliders, including long crossing sweeps (1.7585ms)
+✔ deep save spawns afloat; exhaustion slows swimming without trapping the player (2.3271ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 706.3696

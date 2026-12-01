@@ -1,0 +1,5 @@
+{"seed":20261125,"total":12,"connected":12,"coldMean":32.72029166666665,"warmMean":1.167008333333328}
+{"seed":42,"total":10,"connected":10,"coldMean":21.768349999999977,"warmMean":0.7124199999999974}
+{"seed":7,"total":5,"connected":5,"coldMean":29.32200000000005,"warmMean":0.6739599999999882}
+{"seed":1337,"total":8,"connected":8,"coldMean":38.48585,"warmMean":0.7597749999999621}
+{"seed":2026,"total":11,"connected":11,"coldMean":30.718045454545457,"warmMean":0.6286272727272717}

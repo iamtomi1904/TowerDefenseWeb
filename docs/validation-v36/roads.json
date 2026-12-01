@@ -1,0 +1,418 @@
+{
+  "note": "Cold includes terrain and adjacency preparation. Warm runs a fresh A* over prepared adjacency; no whole-route result cache.",
+  "rows": [
+    {
+      "seed": 20261125,
+      "total": 12,
+      "connected": 12,
+      "coldMean": 32.72029166666665,
+      "warmMean": 1.167008333333328,
+      "checks": [
+        {
+          "from": "town:origin",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 44.49000000000001,
+          "warm": 4.307000000000016,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 47.29259999999999,
+          "warm": 1.0758000000000152,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-2",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 14.952300000000037,
+          "warm": 0.6084000000000174,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-2",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 13.155399999999986,
+          "warm": 0.6487999999999943,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-2:0",
+          "connected": true,
+          "cold": 72.44029999999998,
+          "warm": 1.1572999999999638,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 39.71629999999999,
+          "warm": 0.7030999999999494,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:0",
+          "to": "town:-2:1",
+          "connected": true,
+          "cold": 22.006299999999953,
+          "warm": 0.3692999999999529,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:-1",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 14.645199999999932,
+          "warm": 0.4864000000000033,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-2",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 35.74929999999995,
+          "warm": 0.7446999999999662,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-2",
+          "to": "town:1:-2",
+          "connected": true,
+          "cold": 43.895200000000045,
+          "warm": 2.3269000000000233,
+          "deep": 0
+        },
+        {
+          "from": "town:1:-2",
+          "to": "town:1:-1",
+          "connected": true,
+          "cold": 25.861699999999928,
+          "warm": 0.8843000000000529,
+          "deep": 0
+        },
+        {
+          "from": "town:1:-1",
+          "to": "town:1:0",
+          "connected": true,
+          "cold": 18.43889999999999,
+          "warm": 0.6920999999999822,
+          "deep": 0
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "total": 10,
+      "connected": 10,
+      "coldMean": 21.768349999999977,
+      "warmMean": 0.7124199999999974,
+      "checks": [
+        {
+          "from": "town:origin",
+          "to": "town:-1:0",
+          "connected": true,
+          "cold": 7.084299999999985,
+          "warm": 0.34600000000000364,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 16.81179999999995,
+          "warm": 0.5071000000000367,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:0",
+          "connected": true,
+          "cold": 23.406000000000063,
+          "warm": 1.111099999999965,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-2",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 8.188499999999976,
+          "warm": 0.20479999999997744,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-2:0",
+          "connected": true,
+          "cold": 21.52789999999993,
+          "warm": 0.3064000000000533,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:0",
+          "to": "town:-1:0",
+          "connected": true,
+          "cold": 14.45939999999996,
+          "warm": 0.35450000000003,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:0",
+          "to": "town:0:0",
+          "connected": true,
+          "cold": 51.44629999999995,
+          "warm": 2.4109999999999445,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-2",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 9.20270000000005,
+          "warm": 0.26720000000000255,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-1",
+          "to": "town:0:0",
+          "connected": true,
+          "cold": 15.803299999999922,
+          "warm": 0.2903999999999769,
+          "deep": 0
+        },
+        {
+          "from": "town:0:0",
+          "to": "town:1:0",
+          "connected": true,
+          "cold": 49.75329999999997,
+          "warm": 1.3256999999999834,
+          "deep": 0
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "total": 5,
+      "connected": 5,
+      "coldMean": 29.32200000000005,
+      "warmMean": 0.6739599999999882,
+      "checks": [
+        {
+          "from": "town:origin",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 27.24339999999995,
+          "warm": 0.6468999999999596,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-2",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 16.5,
+          "warm": 0.5244999999999891,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-2",
+          "to": "town:-1:-2",
+          "connected": true,
+          "cold": 49.287700000000086,
+          "warm": 1.026399999999967,
+          "deep": 0
+        },
+        {
+          "from": "town:1:-1",
+          "to": "town:1:0",
+          "connected": true,
+          "cold": 48.34570000000008,
+          "warm": 1.0708999999999378,
+          "deep": 0
+        },
+        {
+          "from": "town:1:0",
+          "to": "town:1:1",
+          "connected": true,
+          "cold": 5.233200000000124,
+          "warm": 0.10110000000008768,
+          "deep": 0
+        }
+      ]
+    },
+    {
+      "seed": 1337,
+      "total": 8,
+      "connected": 8,
+      "coldMean": 38.48585,
+      "warmMean": 0.7597749999999621,
+      "checks": [
+        {
+          "from": "town:origin",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 154.08940000000007,
+          "warm": 2.641399999999976,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:-1:0",
+          "connected": true,
+          "cold": 8.183500000000095,
+          "warm": 0.3591999999998734,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 14.317900000000009,
+          "warm": 0.2141999999998916,
+          "deep": 0
+        },
+        {
+          "from": "town:-3:0",
+          "to": "town:-2:-1",
+          "connected": true,
+          "cold": 26.34629999999993,
+          "warm": 0.6452999999999065,
+          "deep": 0
+        },
+        {
+          "from": "town:-3:0",
+          "to": "town:-2:0",
+          "connected": true,
+          "cold": 48.72090000000003,
+          "warm": 1.169700000000148,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-2:0",
+          "connected": true,
+          "cold": 23.864699999999857,
+          "warm": 0.3242000000000189,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:0",
+          "to": "town:-1:0",
+          "connected": true,
+          "cold": 17.468200000000024,
+          "warm": 0.30539999999996326,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-2",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 14.895899999999983,
+          "warm": 0.41879999999991924,
+          "deep": 0
+        }
+      ]
+    },
+    {
+      "seed": 2026,
+      "total": 11,
+      "connected": 11,
+      "coldMean": 30.718045454545457,
+      "warmMean": 0.6286272727272717,
+      "checks": [
+        {
+          "from": "town:origin",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 17.493200000000115,
+          "warm": 0.2340999999998985,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 7.23720000000003,
+          "warm": 0.23060000000009495,
+          "deep": 0
+        },
+        {
+          "from": "town:origin",
+          "to": "town:0:0",
+          "connected": true,
+          "cold": 12.397600000000011,
+          "warm": 0.33169999999995525,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-1:-2",
+          "connected": true,
+          "cold": 52.824800000000096,
+          "warm": 1.2192999999999756,
+          "deep": 0
+        },
+        {
+          "from": "town:-2:-1",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 73.33950000000004,
+          "warm": 1.4780000000000655,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:-2",
+          "to": "town:-1:-1",
+          "connected": true,
+          "cold": 15.624099999999999,
+          "warm": 0.4635000000000673,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:-2",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 28.26170000000002,
+          "warm": 0.45470000000000255,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:-1",
+          "to": "town:0:-1",
+          "connected": true,
+          "cold": 42.90559999999982,
+          "warm": 0.9311000000000149,
+          "deep": 0
+        },
+        {
+          "from": "town:-1:1",
+          "to": "town:0:1",
+          "connected": true,
+          "cold": 27.975400000000036,
+          "warm": 0.4094000000000051,
+          "deep": 0
+        },
+        {
+          "from": "town:0:-1",
+          "to": "town:1:-2",
+          "connected": true,
+          "cold": 51.27639999999997,
+          "warm": 0.9240999999999531,
+          "deep": 0
+        },
+        {
+          "from": "town:0:0",
+          "to": "town:0:1",
+          "connected": true,
+          "cold": 8.562999999999874,
+          "warm": 0.23839999999995598,
+          "deep": 0
+        }
+      ]
+    }
+  ]
+}

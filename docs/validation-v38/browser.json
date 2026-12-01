@@ -1,0 +1,12 @@
+{
+  "date":"2026-11-29",
+  "method":"CUA UI on localhost, preview=1&debug=1, native keyboard holds; normal save inspected without starting gameplay",
+  "colors":{"raw":"colors.json","scenes":3,"allPass":true,"criteria":{"minimumMeanV":0.62,"maximumGreenPercent":70,"greenHueBand":[0.17,0.45]},"viewport":[1280,720],"renderSize":[640,360],"allPendingChunksZero":true,"daytimeOnly":true},
+  "performanceBeforeGpuShadows":{"frames":1200,"regions":6,"meanFps":50,"maxFrameMs":83.2,"framesOver33Ms":192,"maxCpuMs":64.7,"maxRenderSubmissionMs":55.3,"longIntervalsWithPriorCpuAndRenderUnder16Ms":102},
+  "performanceFinal":{"frames":1320,"regions":6,"meanFps":56,"maxFrameMs":83.2,"framesOver33Ms":72,"maxCpuMs":51.1,"maxRenderSubmissionMs":40.0,"longIntervalsWithPriorCpuAndRenderUnder16Ms":10,"last600":{"meanFps":59,"medianFps":60,"p95FrameMs":16.8,"maxFrameMs":50.1,"lastCpuMs":4.7,"lastRenderSubmissionMs":7.0,"lastDrawCalls":76}},
+  "performanceProtocol":{"quality":"high","viewport":[1280,720],"start":"camp after respawn, 08:00, full warmup, reset meter","controls":["Shift+D 8 seconds","Shift+W 8 seconds","W 8 seconds"],"teleportsDuringTrial":false,"testsRunningDuringTrial":false,"singleRunsNotStatisticalBenchmark":true,"strictNoFrameOver33MsPass":false,"renderTimerIsCpuSubmissionNotGpuQuery":true},
+  "gpuShadows":{"sharedInstanceTransforms":true,"visibleSceneInspected":true,"characterShadowKeptSeparate":true},
+  "oldSave":{"day":1,"clock":"13:42","wood":21,"tool":"good_axe","durability":160,"houseDistance":115,"terrainVersion":1,"startedOrUpgraded":false},
+  "physicalGamepadTested":false,
+  "cleanup":{"viewportReset":true,"qaTabsClosed":true,"originalTabsPreserved":true,"gameLeftAtMenu":true}
+}

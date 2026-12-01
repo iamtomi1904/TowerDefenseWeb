@@ -1,0 +1,2121 @@
+✔ fourteen classes have exactly Q/E/R and cannot buy other classes (16.4129ms)
+✖ windblade / Q wind-dash: learned, costs energy, cooldown and real effect (81.9494ms)
+✖ windblade / E wind-guard: learned, costs energy, cooldown and real effect (2.6129ms)
+✔ windblade / R wind-storm: learned, costs energy, cooldown and real effect (2.639ms)
+✖ vanguard / Q vanguard-charge: learned, costs energy, cooldown and real effect (2.0044ms)
+✖ vanguard / E vanguard-flurry: learned, costs energy, cooldown and real effect (1.6422ms)
+✖ vanguard / R vanguard-giant: learned, costs energy, cooldown and real effect (2.9108ms)
+✖ fallen / Q fallen-sunder: learned, costs energy, cooldown and real effect (1.7363ms)
+✖ fallen / E fallen-aura: learned, costs energy, cooldown and real effect (1.5218ms)
+✖ fallen / R fallen-doom: learned, costs energy, cooldown and real effect (1.8279ms)
+✖ paladin / Q holy-slash: learned, costs energy, cooldown and real effect (2.0792ms)
+✖ paladin / E holy-aura: learned, costs energy, cooldown and real effect (1.6083ms)
+✖ paladin / R holy-ascend: learned, costs energy, cooldown and real effect (1.2502ms)
+✖ darkelf / Q elf-piercer: learned, costs energy, cooldown and real effect (1.5326ms)
+✖ darkelf / E elf-spirit: learned, costs energy, cooldown and real effect (1.319ms)
+✔ darkelf / R elf-eclipse: learned, costs energy, cooldown and real effect (1.3494ms)
+✖ assassin / Q assassin-double: learned, costs energy, cooldown and real effect (1.9864ms)
+✖ assassin / E assassin-veil: learned, costs energy, cooldown and real effect (1.4695ms)
+✖ assassin / R assassin-flurry: learned, costs energy, cooldown and real effect (1.2868ms)
+✖ guardian / Q shield-bash: learned, costs energy, cooldown and real effect (1.374ms)
+✖ guardian / E bulwark: learned, costs energy, cooldown and real effect (2.1209ms)
+✖ guardian / R rally: learned, costs energy, cooldown and real effect (1.7919ms)
+✔ duelist / Q dash-cut: learned, costs energy, cooldown and real effect (2.4303ms)
+✖ duelist / E windstep: learned, costs energy, cooldown and real effect (2.0418ms)
+✔ duelist / R bladestorm: learned, costs energy, cooldown and real effect (5.5889ms)
+✖ ranger / Q multishot: learned, costs energy, cooldown and real effect (1.2026ms)
+✖ ranger / E venom: learned, costs energy, cooldown and real effect (13.2255ms)
+✔ ranger / R arrow-rain: learned, costs energy, cooldown and real effect (6.3326ms)
+✔ berserker / Q cleave: learned, costs energy, cooldown and real effect (1.1697ms)
+✖ berserker / E fury: learned, costs energy, cooldown and real effect (5.3189ms)
+✔ berserker / R earthquake: learned, costs energy, cooldown and real effect (2.7172ms)
+✔ ravager / Q blood-cleave: learned, costs energy, cooldown and real effect (1.169ms)
+✖ ravager / E blood-rage: learned, costs energy, cooldown and real effect (1.3896ms)
+✔ ravager / R bloodstorm: learned, costs energy, cooldown and real effect (8.7436ms)
+✖ pyromancer / Q fireburst: learned, costs energy, cooldown and real effect (1.4509ms)
+✖ pyromancer / E flamefield: learned, costs energy, cooldown and real effect (1.5592ms)
+✔ pyromancer / R meteor: learned, costs energy, cooldown and real effect (6.8285ms)
+✖ stormcaller / Q chain-lightning: learned, costs energy, cooldown and real effect (1.6762ms)
+✖ stormcaller / E thunderstrike: learned, costs energy, cooldown and real effect (3.4809ms)
+✔ stormcaller / R tempest: learned, costs energy, cooldown and real effect (8.5306ms)
+✖ tidecaller / Q frostnova: learned, costs energy, cooldown and real effect (3.872ms)
+✖ tidecaller / E healing-tide: learned, costs energy, cooldown and real effect (1.241ms)
+✖ tidecaller / R blizzard: learned, costs energy, cooldown and real effect (1.507ms)
+✔ level gates, rank cap, increasing prices and insufficient funds are enforced (0.6852ms)
+✖ cooldown, energy and learning cannot be bypassed (2.4933ms)
+✖ burn can finish a monster and pays kill reward once (3.5169ms)
+✖ shield absorbs real incoming damage before health (4.4422ms)
+✖ meteor waits for telegraph and then damages the marked area (14.56ms)
+✖ mastery unlocks class basic status and is capped (6.1186ms)
+✔ guardian keeps all attack frames after short server animation flag expires (4.7636ms)
+✔ stun and death cancel attack; haste fits the attack into its cooldown (0.7386ms)
+✔ all guardian animation sheets share centered stable foot anchor and correct frame widths (30.187ms)
+✔ empowered art covers idle, walk and attack for all warriors and restores normal after E expires (34.3201ms)
+✔ paladin foot and mounted sheets have six real action rows and stable anchors (137.4731ms)
+✖ assassin double slash resolves on two separate ticks and all gems can be bought (62.215ms)
+✖ assassin stealth drops enemy selection and next basic consumes it for real damage (5.7647ms)
+✔ assassin AOE dash is finite, damages ground enemies and cleans up on owner death (33.7428ms)
+✔ all six casting sheets contain eight usable alpha frames with valid foot anchors (117.3097ms)
+✔ boss charge and release each traverse four drawn frames, then restore normal action (1.3311ms)
+✔ server release pose starts at real skill resolution and expires, without early damage (3.6244ms)
+✔ all 21 upgraded skills render finite geometry through their full lifetime (2000.2851ms)
+✖ upgraded pulse events deduplicate, expire and clean up without old art (312.5493ms)
+✔ palette processing stays in byte range and keeps distinct elemental identities (4.0496ms)
+✔ elemental projectile art preserves monster and gem rendering paths (1.5213ms)
+✔ skill cast restarts mid attack, holds full pose, then allows movement and stun (1.9257ms)
+✖ meteor visibly descends to the exact impact point and expires after its delay (48.2657ms)
+✔ blizzard sustains one moving storm across damage ticks, then fades and releases (114.863ms)
+✔ tide waves, healing field, lift and skill weapon glow render throughout their lifetimes (111.751ms)
+✔ martial effects draw finite pixel geometry through windups, impacts and alternate form strikes (412.2045ms)
+✖ continuous arrowstorm keeps one emitter across damage ticks and renders normal and poison rain (35.2669ms)
+✔ aura radii match updated design and all 3 aura VFX layers render finite pixel geometry (163.5745ms)
+✔ easy preserves original ten maps and default difficulty; invalid input cannot inject stats (18.356ms)
+✔ normal and insane increase real enemy and boss HP, damage and wave population (120.9471ms)
+✔ difficulty carries through ten stages and forest combatants scale without changing maps (19.2201ms)
+✔ projectile damage waits for arrival and dead targets cannot pay twice (6.3698ms)
+✔ forest population uses walkable ground and does not block wave completion (155.9538ms)
+✔ forest prey awards gold once and does not attack the castle (79.5687ms)
+✔ boss exists in every wave and telegraphed skill can be dodged (12.2286ms)
+✔ all 30 boss animations and six portals render finite geometry during charge, impact and fade (189.344ms)
+✔ spawn portals use actual spawn and boss minion positions, never the temporary lane position (52.2446ms)
+✔ permanent mana regeneration changes actual energy recovery, without timed buffs (1.613ms)
+✔ all ten forests spawn the configured number of distinct neutral leaders (55.0238ms)
+✔ leaders scale each wave preserving health fraction, and scale by stage difficulty and team (1.6348ms)
+✔ all twelve leader spells warn and resolve real damage or buffs (8.141ms)
+✔ forest leaders remain neutral during waiting time and cannot block wave completion (35.371ms)
+✔ all fourteen heroes and six gems render finite weapon and target geometry across animation states (182.1692ms)
+✔ poison visual sprites reuse identities and release every expired pool (4.3621ms)
+✔ Option A free equip, 3-tier gem upgrades, sell refund and new campaign empty (13.9441ms)
+✔ gems offer real stats and never change base melee range (14.3506ms)
+✔ thunder stacks, chain stun/boss slow, lightning-mage passive boost and Tier 3 bonus bolt (4.5848ms)
+✔ ice slow, dmgReduce, freeze, tidecaller 5.5% heal synergy and Tier 3 frost aura (4.2607ms)
+✔ fire ticks 4 times, boss cap, Tier 2/3 detonation and fire-wizard Tan Hoa synergy (10.152ms)
+✔ poison 6-stack shared debuff, healCut, pools, knight-3 synergy and Tier 3 burst (9.5468ms)
+✔ dark armor debuff shared, penetration by tier, boss-hit skeleton spawn and Tier 3 commander (275.3231ms)
+✔ wind 8-stack cap, full-stack speed/range, kill cap, map retention and death preserving gem (9.8869ms)
+✔ gem melee projectile can hit only air at extended range, ground range unchanged (34.1796ms)
+✔ warrior E flag does not start an attack and real sequence plays once (1.3533ms)
+✔ dark lifesteal heals actual damage and warrior damage waits for windup without changing cooldown (8.5544ms)
+✔ a loading solo client cannot start or spend countdown before assets ready (38.3208ms)
+✔ co-op waits for all declared loading players while legacy clients stay compatible (0.8863ms)
+✖ paladin has distinct class passive and undead damage while other guardians remain unchanged (17.8793ms)
+✖ holy aura buffs nearby teammates once, stops outside range, enhanced aura heals once per second (41.4421ms)
+✖ R drains mana without regen, locks recasting and starts cooldown only after ending (2.7335ms)
+✖ mounted basic and empowered Q hit flying enemies; foot Q only hits grounded enemies (40.5164ms)
+✖ paladin Q runs 3-step Tam Thap Tu Tram and grants virtual shield on Q3 (2.3019ms)
+✖ fallen Q runs 2-step Lien Hoan Bao Tram with speed buff, flurry and Q2 X-cleave (2.9007ms)
+✔ all 14 heroes have unique available innate passives (12.4978ms)
+✔ guardian reflect wave, berserker low-HP, warrior kill stacks and Tier 2 mechanics work on server (3.7271ms)
+✔ new hit-count passives activate on hits including fire 5-stack, lightning 4-stack, water 4-stack, knight-3 4-mark and archer 10-focus (7.4528ms)
+✔ healing never revives dead units or displays fake healing at full health (0.7946ms)
+✔ aimed projectiles fire into empty space, hit intervening targets, miss off-axis and stop at walls (6.2117ms)
+✔ stunned enemies cannot walk, attack or finish an already prepared special (25.3368ms)
+✔ basic attack consumes cooldown without a target and respects explicit aim (1.4777ms)
+✖ assassin E dashes in aim direction and retains stealth; R capsule damages each ground target once (112.9228ms)
+✔ piercing arrows hit overlapping enemies once, normal shots still stop at first hit (4.2241ms)
+✖ elf Q is a real projectile and R waits for impact then leaves a damaging field (34.7626ms)
+✖ tree spirit regenerates, roots enemies, launches leaves and heals allies with real cooldowns (10.3608ms)
+✖ each elf owns one spirit, recall replaces it, pets do not proc owner gem kill loops and maps clean up (11.9952ms)
+✔ prepare allows forest combat without advancing or resetting the wave timer (17.7619ms)
+✔ large elf Q pierces a wide corridor once while excluding distant side targets (15.9738ms)
+✖ boss co-op health increases independently of solo and normal mob scaling (5.9032ms)
+✔ ten distinct navigable maps with increasing health and damage (482.6492ms)
+✖ all heroes, monsters and soldiers have valid copied animation frames (1013.7764ms)
+✔ solo start, selected hero stats and no secret in snapshot (321.8246ms)
+✔ kill grants gold and XP exactly once, including troop-owned kills (21.9859ms)
+✔ purchases enforce cost, cap, invalid items, repairs and stat upgrades (2.1576ms)
+✔ hero respawns, input is normalized, house and obstacles block movement (6.4864ms)
+✔ all ten stages clear in sequence; gold and army carry, final stage wins (81741.8345ms)
+✔ each monster species appears and stage ten has a boss (3.5124ms)
+✔ undefended maps end in defeat rather than stalling (1370.0623ms)
+✔ AI routes around a large obstacle without crossing collision (72.5452ms)
+✔ all catalog actors resolve leap, cast and hurt even when base atlas lacks those actions (28.6478ms)
+✔ missing cast uses idle metadata; existing directional actions retain row and geometry (2.7884ms)
+✔ null or missing action metadata cannot crash row resolution (0.6963ms)
+✔ standing body remains the same height when swapping passive, normal, max and mounted atlases (139.9823ms)
+✔ every troop keeps its established size and updates the foot anchor even during detached death playback (199.8446ms)
+✔ registration is absolute and never accumulates scaling across texture changes or repeated updates (1456.2044ms)
+✔ ambient decorations are deterministic, non-blocking and never mutate the collision map (391.3949ms)
+✔ birds land continuously and visibly nudge the real tree anchor (0.7947ms)
+✔ all living pixel sprites generate eight bounded animation frames (16.5585ms)
+✔ ice dry and lava rivers have distinct real map surfaces and matching terrain rules (94.1454ms)
+✔ max-level atlases preserve all36 frames, body height and stable paused scale (3094.4605ms)
+✔ normal levels keep original body and mount variants follow mount state (249.6114ms)
+✖ requested E rank-10 duration, cooldown and uptime limits (9.0529ms)
+✔ all requested damage zones stay within cooldown; R durations and sword swap match (3.8246ms)
+✖ all unmodified skills preserve every numerical output at every rank (49.0403ms)
+✔ exporter player class produces correct paladin and fallen base stats (3.7785ms)
+✔ five atlases have real alpha, transparent frame gutters, and load only for their hero (646.6199ms)
+✔ painted shots and contacts allocate no Graphics and pool images through expiration and clearing (211.9237ms)
+✔ offscreen shots age, resume at their real flight position, and still return images to the pool (142.3846ms)
+✔ the VFX limit and collision-stop release both painted images without leaking (131.5836ms)
+✔ flight points at moving targets and remains stable for vertical and zero-length shots (3.4617ms)
+✔ fire follows a restrained arc even for aimed shots and lands at the original endpoint (0.7116ms)
+✔ water sways gently to both sides of the flight direction and returns to the target (0.6974ms)
+✔ lightning descends on a straight diagonal with a constant heading in either facing direction (0.9775ms)
+✔ painted heads and wakes face the actual tangent of each mage path (1.0955ms)
+✔ simulation tags all five regular attacks and real hits without tagging active skills (2337.4067ms)
+battle-socket-stall { silenceMs: 11000, buffered: undefined }
+✔ client reconnects with same identity and forwards state through stable facade (213.6578ms)
+✔ idle lobby does not trigger snapshot watchdog; active battle still detects a stall (5.7017ms)
+✔ all gameplay biomes have a real painted material shared by the preloader and catalogue (300.1211ms)
+✔ painted regions reuse one mirrored tile per material, keep ground blending restrained and preserve fallback (93.2233ms)
+✔ every non-catalog prop has one bounded painted sprite and original Catalog-v4 entries stay independent (423.1953ms)
+✔ painted props preserve registered canvas dimensions, alpha cleanup and single texture registration (23.0572ms)
+✔ limited sprite palettes remove smooth color noise without changing transparency (42.3988ms)
+✔ baked catalog preserves every registered atlas sprite size and covers all map references (6548.9484ms)
+✔ all14 classes use finite class-specific gear effects and release them on death (10202.911ms)
+✔ archer lights follow curved bow limbs tip to tip, not a body circle or string (3.2868ms)
+✔ wind and power swords fan behind the back with distinct actual sword art (1.1552ms)
+✔ ravager energy hugs animated weapon; knight energy stays on sword; water bubbles drift freely (3.2254ms)
+✔ mirroring follows weapon side; class switching, hiding and actor disposal clear effects (962.0396ms)
+✔ client accepts HTTPS origins and exact loopback HTTP only (11.8766ms)
+✔ client rejects credential injection, remote HTTP and arbitrary schemes/paths (1.5468ms)
+✔ new ground biomes and painted ecosystem props are actually distributed into maps (11.6082ms)
+✔ road materials depend on local biome and use distinct geometry (162.5306ms)
+✔ biome transition edges use deterministic translucent pixel tiles and preserve zones (132.8052ms)
+✔ faint rectangular matte is fully removed while opaque painted details survive (7.6185ms)
+✔ alpha cleanup processes every frame separately, preserves source, and caches the uploaded texture (4.2703ms)
+✔ all39 enemy identities have six bounded attack frames (741.1983ms)
+✔ attack restarts per strike, retains scale/feet, flips left and yields to boss spells (1535.3822ms)
+✔ short server flag does not truncate a six-frame monster attack (2.8695ms)
+✔ successive enemy basic attacks publish distinct sequences (50.3075ms)
+✔ irregular Windows wake times preserve 20 simulation steps per second (17.6327ms)
+✔ catch-up is bounded after a stall and schedules a future deadline (1.1049ms)
+✔ catch-up retains all events, skips lobby and records results once (3.5036ms)
+✔ text pool stays bounded, reuses objects, resets style and clears across maps (33.197ms)
+✖ gallery finishes initialization and animates both people without creating the glow canvas twice (4007.6978ms)
+✔ Cuồng Huyết keeps axe emission throughout buff and stops on expiry or death (6.8265ms)
+✔ both sword fans open and close; wind, smoke, outward lightning and class radiance animate (7.0996ms)
+✔ grounded footprints block the trunk but allow walking under the canopy (7.4401ms)
+✔ large scenery has a small foot and decorative plants remain passable (25.951ms)
+✔ shallow crossings use walkable gravel fords and keep shallow water slowdown (1.4922ms)
+✔ guardian third attack holds 1.5 seconds before damage and cannot overlap another attack (78.9023ms)
+✖ guardian Q grants reflected shield only after ground impact and stun cancels preparation (29.2497ms)
+✔ archer draws and holds for the full second, then releases; stun never releases (6.2777ms)
+✔ warrior earthquake raises axe, holds it during jump, then drives it down and holds impact (1.272ms)
+✖ eight redesigned heroes retain alpha and have 36 complete frames and six action sequences each (183.523ms)
+✖ every action uses the new body and the dead pose holds instead of replaying (160.5489ms)
+✔ mages cast, the axe warrior swings Q, and older elf skill markers still trigger their new casting row (393.1262ms)
+✔ heavy fighters are taller than swordsmen, archers and mages; goblin stays short (5.563ms)
+✖ knights have complete transparent foot and mounted animations (159.6238ms)
+✔ roads and trails draw deterministically without mutating gameplay paths on all maps (6294.6929ms)
+✔ stone timber and hanging bridges handle narrow wide long and angled-map variants (180.3169ms)
+✔ abyss rock walls stay clipped to the fissure with finite vertical and diagonal geometry (9.2275ms)
+✔ bridge spans fit the actual river crossing and preserve gameplay bridge data (37.7926ms)
+✔ lobby social DB: personal profile, friends, room invites, and match history with roster (752.5926ms)
+✔ building resources retain only current and next maps and load missing maps once (11.9236ms)
+✔ scenery plan includes map props, normalized assets and shared scenery; unload preserves shared keys (20.4605ms)
+✔ every procedurally generated roadside texture is loaded on every map (24.8944ms)
+✖ poison enchant buffs the archer before firing and real arrows poison targets (462.9207ms)
+✖ archer Q carries poison visuals and applies poison after E runs out in flight (116.3701ms)
+✔ archer ultimate prepares for 1.5s before placing a five second rain zone (214.8765ms)
+✖ E then R then Q keeps all Q arrows poison enchanted (19.8884ms)
+✖ stun cancels arrow preparation and prevents delayed damage (23.3377ms)
+✖ katana form has more power, dual form attacks faster and uses different Q and R (570.954ms)
+✔ warrior ultimate jumps first, damages on landing, lifts, then stuns after falling (156.0958ms)
+✖ ravager has its own skill kit with two Q hits and six R pulses (691.8861ms)
+✔ moving the cursor during heavy preparation does not desynchronize the slash from its hit direction (3.4889ms)
+✖ arrow rain has continuous 0.2s hits, and E plus R poisons every rain pulse (547.0941ms)
+✔ arrows enchanted when R begins keep poison even if E expires during preparation (4.4466ms)
+✔ meteor reaches the exact spell-circle center and grows with its radius (6.5044ms)
+✔ minimap rebuilds its terrain only on map changes; resize moves cached background (11.5639ms)
+✔ nearby but separate stair entrances are not merged into one oversized sprite (10.235ms)
+✔ touching pieces form one stair and keep upper and lower floor anchors (4.0838ms)
+✔ every placed world object has an explicit orientation policy (11.9028ms)
+✔ fences follow more than one contour direction; tree views are deterministic and varied (15.7717ms)
+✔ work-area props have real collision, stable floors and clear road shoulders (600.0377ms)
+✔ all dungeon room centers and exit connect through actual circular-foot collision (866.3061ms)
+✔ acknowledged movement plus replay yields identical collision result to uninterrupted simulation (41.2882ms)
+✔ replacement ecology modules stay outside roads and do not invent terrain blockers (2210.4351ms)
+✔ plateau faces share their top and foot vertices and a continuous material coordinate (31.685ms)
+✔ camp-to-farm ramp continuously descends and can be walked back uphill without warping position (313.8849ms)
+✔ slope movement uses physical surface length and details provide real footprint collision (10.4837ms)
+✔ water crossing terrain faces stays water and deep river takes priority at confluences (9.5595ms)
+✔ all scene spawns, landmarks and portal positions are walkable (10.9745ms)
+✔ deep river and unmarked void block finite and invalid positions (0.8288ms)
+✔ portals return to the actual exterior entry point (7.3742ms)
+✔ movement is substepped and cannot tunnel through closed wall (33.1104ms)
+✔ marked-region woodland has actual root collision and keeps authored roads open (47.2084ms)
+✔ runtime terrain and every placed object originate in the editable Tiled map (404.9611ms)
+✔ all destinations are connected to spawn across actual footprint collision (19976.8006ms)
+✔ grass outside roads is explorable, deep water blocks and shallows slow (2522.9749ms)
+✔ full-sized region uses approved composition and keeps explicit old-to-new mapping (2.4952ms)
+✔ tree feet, cottage walls and bridge rails really block movement (81.6587ms)
+✔ three existing dungeons keep return locations and no remote portal interaction (4.0181ms)
+✔ unapproved gate props are removed and replacement verge stays clear of roads (113.2079ms)
+✔ all 13 authored road centerlines can actually be walked in both directions (2911.2655ms)
+✔ closed northern wall uses a curved footprint and a separate reachable arrival point (15.3501ms)
+✔ adjacent ramp triangles do not jump by a floor at former seam locations (0.9011ms)
+✔ camp has seven authored work zones and an open shared yard (64.4399ms)
+✔ north escarpment changes both shared terrain contour and actual barrier geometry (242.8296ms)
+✔ all face slices retain shared vertices after changing the north silhouette (0.9369ms)
+✔ north spring begins on the low forest floor, not in the cliff face (26.9964ms)
+✔ north stair approach retains a visible tree-free window and widened route (31.2365ms)
+✔ r008 dry decks can be crossed continuously rather than just standing at their centers (95.6154ms)
+✔ r008 gameplay uses the authored fine navigation and shoreline rather than a separate image mask (132.0453ms)
+✔ r008 banks and settlements use placed objects while leaving route gates open (2.2252ms)
+✔ north plateau follows source-image trace and no longer occupies western forest (23.5697ms)
+✔ story geography contains real terraces, farms, varied buildings and three distinct entrances (12.4435ms)
+✔ cliff cells block feet and geology provides explicit ramps and layered shoreline (48.3481ms)
+✔ Cau Lau has a dry traversable deck over shallow water (23.9601ms)
+✔ region positions follow art reference and farmland occupies a substantial continuous area (16.0138ms)
+✔ cliff changes floors only through an explicit connection, with no images or terrain tile blockers (61.8606ms)
+✔ stairs connect two logical floors in both directions and cannot be left sideways midway (50.0549ms)
+✔ collider on the lower floor does not block the upper floor at overlapping projected distance (4.7389ms)
+✔ real bridge reports its own support and the real camp has authored ramp links (228.4473ms)
+✔ pixel edge masks retain solid cores, empty holes and deterministic fringes (22.3451ms)
+✔ upgrade preserves navigation and every declared ford is shallow and actually traversable (567.4792ms)
+✔ upper and lower stair landings extend outside the run instead of overlapping it (1.2498ms)
+✔ moon descends, damages six times, lands once and leaves no field (0.05) (5.9827ms)
+✔ moon descends, damages six times, lands once and leaves no field (0.2) (9.015ms)
+✔ moon descends, damages six times, lands once and leaves no field (3) (0.8474ms)
+✔ position smoothing behaves consistently at 30, 60 and 144 FPS on both axes (3.8453ms)
+✔ local corrections settle quickly and walking ends only when the feet stop (7.1775ms)
+✔ camera follows the ground with no second smoothing pass or jump-height displacement (1.1706ms)
+✔ 20 Hz snapshots produce continuous movement targets rather than flat 50ms steps (1.0577ms)
+✔ visual continuation is bounded during packet loss, and disabled on stop, jumps and teleports (3.7537ms)
+✔ network sample timing is independent of which render frame first draws the snapshot (0.5354ms)
+✔ remote interpolation uses simulation time despite uneven delivery and never reverses (4.6644ms)
+✔ local movement responds before next packet and stops predicting during disconnect or stun (3.4607ms)
+✔ shared movement preserves normalized diagonal speed and blocks tree roots (2.2508ms)
+✔ prediction converges to authority after input stops (2.6976ms)
+✔ prepared texture bypasses pixel processing only for the exact recipe (3.9281ms)
+✔ battle loader skips unrelated hero sheets and preserves shared assets (4.3898ms)
+✔ all generated textures exist, have alpha, and fit their recipe bounds (3790.3403ms)
+✔ baked ritual and moon assets include all required runtime frames (8.0873ms)
+✔ class-specific textures load only for participating heroes; shared effects remain available (1.5678ms)
+✔ all rebuilt effects use bounded painted frame sequences and release their images (807.0284ms)
+✔ archer storm uses continuous painted arrows, ground impacts and poison only when enchanted (3130.8203ms)
+✔ every volley arrow stays planted at its own landing point inside the circular field (95.078ms)
+✔ legacy mage body orbits stay disabled while giant aura follows the body (1514.0996ms)
+✔ snowstorm has independent continuous snow motion and releases every particle (834.5484ms)
+✔ crater anchors to its ground contact (1040.5751ms)
+✔ layered water, lightning and fire retain painted detail and clean up every layer (880.3888ms)
+✔ ultimate storms and lava have persistent full-radius ground zones and never slice their component textures (1041.9913ms)
+✔ lightning ultimate has drifting weather while E has a compact cloud and synchronized flash (389.7354ms)
+✔ archer Q uses painted flight, release and impact art and keeps green poison coloration (593.1359ms)
+✔ all mage ultimates have spell circles and blizzard gains tornadoes plus denser snowfall (244.1542ms)
+✔ storm-first loading cannot alias the meteor first frame and every animation stays within its row (489.4996ms)
+✔ blizzard vortices and flying ice remain inside the marked skill radius throughout their cycles (1074.4054ms)
+✔ pooled rain impacts still cover every one of the 1000 arrow contacts (210.6551ms)
+✔ planted arrows retain their position without repeated transform updates (646.286ms)
+✔ secondary overload reduces snow particles, preserves primary art and restores detail (733.4712ms)
+✔ baked blizzard uses eight pooled images and bounded animated frames (620.9418ms)
+✔ baked lava and storm weather preserve separate bolts and clean up (1145.9123ms)
+✔ baked effects skip unchanged transforms and only switch frames at twelve Hz (1435.6068ms)
+✔ arrow trajectory cache keeps landing points stable and invalidates changed fields (0.9214ms)
+✔ passive actions use actual proc flags and exact stack/health thresholds (4.6833ms)
+✔ healing passive actually sends water to an injured ally and critical health preview uses heavy attack (1577.7808ms)
+✔ all body action atlases have alpha and scale consistently at normal/max level (460.7714ms)
+✔ every passive has distinct bounded painted frames including full-level effect scale (88.245ms)
+✔ water travels from caster to ally and shield impact uses ground contact (12.2614ms)
+✔ one proc emits one contact effect even when the same attack hits several enemies (4941.5807ms)
+✔ every hero passive preview triggers actual activation events (7020.279ms)
+✔ new passive atlases retain alpha and all six cells stay inside their source image (208.4319ms)
+✔ every passive action button resolves to a real simulation replay with the requested mastery and form (1700.217ms)
+✔ separate buttons expose both duelist bodies, shield third strike, extra arrows and two actual healing targets (991.6861ms)
+✔ FPS measures actual rendered frames and resets after tab visibility changes (3.7222ms)
+✔ ping matches the outstanding probe and ignores unrelated or stale responses (2.918ms)
+✔ lost probes retry at a bounded rate and never show a late reply as current ping (0.8082ms)
+✔ HUD throttles DOM updates and socket probes and removes its visibility handler on shutdown (4.6276ms)
+✔ radial water crest covers all four directions and never uses the old flat wave atlas (19.3962ms)
+✔ new pixel effects remain finite at birth, during animation and at expiry (80.8222ms)
+✔ mage elemental orbit grows with level and stops on death (20.4529ms)
+✔ warrior accelerates downward and lands at exactly ground height (0.8533ms)
+✔ spatial collision matches exhaustive checks on every map, at roots and cell boundaries (8550.3286ms)
+✔ index rebuilds on list changes and explicit geometry invalidation (26.8614ms)
+✔ map records create no sprites until nearby; camera return reuses images with correct depth (42.4992ms)
+✔ multiple viewports retain tall trees and idle pool has a fixed upper bound (73.7659ms)
+✔ pooled biome props reset tint and are all destroyed when maps change (1.8932ms)
+✖ new ravager sheet supplies 36 bounded frames and six complete action sequences (4.5333ms)
+✔ all ravager actions use new body even during Blood Rage, and one-shot death stays on its final frame (5.1888ms)
+✔ Blood Rage uses its roar animation with stable duration instead of the generic attack or old empowered sheet (0.7967ms)
+✔ greatsword glow follows all 36 blade positions and excludes the body center (1.1349ms)
+✔ Blood Rage glow stays on for the entire buff and ends on expiry or death (0.7126ms)
+✔ emissive image tracks actual animation frame, position, scale and left flip, then hides and releases (2.9927ms)
+✔ disconnect retains player and troops, clears input, authenticates resume (20.9159ms)
+✔ expired slots cannot resume and remove only their troops (1.2786ms)
+✔ solo pauses during grace while connected coop continues (0.9683ms)
+✔ camera fallback and multiple viewports preserve intersecting units (4.2607ms)
+✔ bounds retain large overlapping effects, projectile paths and meteor tails (1.2654ms)
+✔ dormancy hides nested owned images once and restores intentional visibility (2.4898ms)
+✔ secondary budgets share evenly, exclude offscreen effects and restore full quality (4.2947ms)
+✔ offscreen VFX age without drawing, resume current age and expire with cleanup (41.6782ms)
+✔ shore banks draw finite deterministic geometry across biomes without changing water physics (108.9108ms)
+✔ review and game share the same deterministic ground renderer and correct grass atlas row (4.1604ms)
+✔ one budget caps all weather layers and viewports together (8.7625ms)
+✔ a transient spike cannot change quality and recovery waits for sustained quiet (0.7935ms)
+✔ sustained slow frames reduce cosmetic work without requiring spell effects (1.9929ms)
+✔ static index culls distant objects and restores them on camera return (2.4234ms)
+✔ index uses whole image bounds, supports multiple cameras and preserves hidden objects (1.1814ms)
+✔ offscreen scenery leaves display list and returns once without changing depth (9.9863ms)
+✔ async asset compression deduplicates cold requests, roundtrips and bounds cache memory (492.0045ms)
+✔ SQLite worker preserves transactions and errors while main loop remains responsive (1505.7453ms)
+✔ each hero skill resolves a bounded skill-specific row at both levels and forms (49.8866ms)
+✔ new actions stop on interruption and preserve specialized ritual and shield sequences (2.7673ms)
+✔ spinning ultimates keep animating through martial lock after channel ends (1.6528ms)
+✔ all fourteen sheets have complete normal and maximum-level frame metadata (268.661ms)
+✔ knight variants use exact foot and mounted rows at each level (1.9543ms)
+✔ body scale stays fixed within normal, ascended and mounted action groups (1.8502ms)
+✔ skill pool reuses a thousand images, detaches idle objects and disposes on shutdown (106.4498ms)
+✔ moon forest summon is delayed, spends once and creates one companion (54.0905ms)
+✖ stun cancels preparation without spawning or consuming the skill (7.3133ms)
+✔ changing stage cancels queued skill preparation (1.3561ms)
+✔ wind-dash prepares before execution without a second queued cast (29.4938ms)
+✔ wind-guard prepares before execution without a second queued cast (8.5465ms)
+✔ vanguard-charge prepares before execution without a second queued cast (13.581ms)
+✔ vanguard-flurry prepares before execution without a second queued cast (16.2029ms)
+✔ vanguard-giant prepares before execution without a second queued cast (4.6629ms)
+✔ fallen-sunder prepares before execution without a second queued cast (5.871ms)
+✔ fallen-aura prepares before execution without a second queued cast (4.8017ms)
+✔ fallen-doom prepares before execution without a second queued cast (2.8228ms)
+✔ holy-slash prepares before execution without a second queued cast (4.1964ms)
+✔ holy-aura prepares before execution without a second queued cast (3.195ms)
+✔ holy-ascend prepares before execution without a second queued cast (7.192ms)
+✔ elf-piercer prepares before execution without a second queued cast (6.5171ms)
+✔ elf-spirit prepares before execution without a second queued cast (4.5567ms)
+✔ assassin-double prepares before execution without a second queued cast (3.4449ms)
+✔ assassin-veil prepares before execution without a second queued cast (7.4087ms)
+✔ assassin-flurry prepares before execution without a second queued cast (2.6562ms)
+✔ bulwark prepares before execution without a second queued cast (4.2052ms)
+✔ windstep prepares before execution without a second queued cast (3.4237ms)
+✔ multishot prepares before execution without a second queued cast (3.9602ms)
+✔ venom prepares before execution without a second queued cast (3.9881ms)
+✔ fury prepares before execution without a second queued cast (2.8594ms)
+✔ blood-rage prepares before execution without a second queued cast (9.9959ms)
+✔ fireburst prepares before execution without a second queued cast (3.6145ms)
+✔ flamefield prepares before execution without a second queued cast (6.1068ms)
+✔ chain-lightning prepares before execution without a second queued cast (3.1055ms)
+✔ thunderstrike prepares before execution without a second queued cast (3.4515ms)
+✔ frostnova prepares before execution without a second queued cast (7.4761ms)
+✔ healing-tide prepares before execution without a second queued cast (21.7116ms)
+✔ moon forest spirit retains regeneration, control, healing and replacement behavior (6.7935ms)
+✖ all hero previews are successful real casts with rank, duration and events from simulation (435.1508ms)
+✔ projectiles, meteor order, multi target arrows, buffs and dash retain real behavior (2.0793ms)
+✔ fire-wizard R waits for its preparation and releases once (86.1709ms)
+✖ fire-wizard R is interrupted before release by stun (26.9741ms)
+✔ lightning-mage R waits for its preparation and releases once (10.1516ms)
+✖ lightning-mage R is interrupted before release by stun (4.4431ms)
+✔ dark-elf R waits for its preparation and releases once (7.5701ms)
+✖ dark-elf R is interrupted before release by stun (3.8073ms)
+✔ spear flurry cone includes side targets ahead and excludes behind or outside the cone (3.0502ms)
+✔ each slash family has a distinct pixel silhouette without arc drawing (69.3955ms)
+✔ six atlas rows stay in bounds and use six chronological frames (5.6482ms)
+✔ atlas visuals expire, clear on map change, and release capped effects (79.6103ms)
+✔ slow sends coalesce state and retain every event exactly once (44.5802ms)
+✔ buffered socket retains pending events when a newer state can finally send (1.74ms)
+✔ overload is explicit, closed sockets and send errors do not keep sending (7.7563ms)
+✔ unit wire schema preserves boss pose and status but excludes AI internals (4.0612ms)
+✔ 20 simulation ticks produce 10 scheduled snapshots and preserve every event (1.2814ms)
+✔ 10 Hz interpolation stays between real samples despite packet jitter (2.1134ms)
+✔ height zones preserve map geometry and render deterministic finite relief in all stages (227.019ms)
+✔ painted surface stays clipped and biome palettes differ (7.6536ms)
+✔ raised plateaus have fifty percent more visible height while basins retain their depth (15.1875ms)
+✔ Q has 20% more reach, three distinct hits, and only triple-hit targets are lifted (40.4143ms)
+✔ E heals six small once-per-second ticks, excludes dead/outside units, protection never stacks (4.2553ms)
+✔ R uses cursor distance, clamps maximum range, works without enemies, and stage changes clear fields (2.0054ms)
+✔ standing inside Thuy Duong reduces actual incoming monster attacks by 15% (71.1812ms)
+✔ nine regular troop templates have36 bounded frames and6 complete actions (102.6769ms)
+✔ troops use ten percent larger visible height and planted origin through all actions; dead does not replay (333.7733ms)
+✔ troop gallery loads nine new troops, compares original silhouettes and replays every action (6151.5575ms)
+✔ guardian R releases aura only at apex, holds for .5s then lands with Q while aura remains (90.1541ms)
+✖ arctic storm channels for 1.5s and interruption produces no zone (52.3915ms)
+✔ warrior quake waits 1s before taking off (13.1818ms)
+✔ only bloodstorm and dual sword R allow controlled movement during their locks (24.3323ms)
+✔ meteor leaves one E zone with the learned E rank after impact (31.5005ms)
+✔ charge keeps travel range, widens impact by 30% and moves 25% slower (0.9407ms)
+✔ flow accelerates smoothly and displacement derivative matches its speed (33.9749ms)
+✔ shallow water runs faster and channel center moves faster than banks (1.1689ms)
+✔ maps combine weather layers and allow explicit empty or custom profiles (8.8624ms)
+✔ rain snow and wind render simultaneously and move with time (14.1636ms)
+✔ every weather layer renders with bounded work even on a large map viewport (34.3249ms)
+✔ toggling a layer does not reseed other weather particles (6.8536ms)
+✔ weather clears with an empty selection and remains valid across camera positions (78.9874ms)
+✔ five biome storms have distinct moving drawings and matching map presets (16.9943ms)
+✔ lightning flashes briefly and storm cells outside the camera are culled (10.9315ms)
+✔ weather retains a readable screen stroke at overview zoom without expanding storm coverage (1.9786ms)
+✔ combined weather reduces cosmetic drawing under sustained load but keeps every layer (7.8027ms)
+✔ cloud and fog textures bake once and reuse the same tile sprite across frames (60.2506ms)
+✔ catalog has the requested counts, unique identities and one distinct image per entry (32.0682ms)
+✔ all nature yields and material sources are reciprocal; wood has many tree sources (2.9093ms)
+✔ every manufactured item has a valid nonempty recipe, a station and no dependency cycles (3.8436ms)
+✔ glass bottle is gated behind glass making; homes and equipment have complete specifications (1.3519ms)
+✔ every illustration exists as its own PNG file (3382.3906ms)
+✔ repeated clicks do not reset a pending impact or produce duplicate resource commits (29.3856ms)
+✔ impact completes once at both fast and slow frame rates (12.9648ms)
+✔ unloading a target cancels its pending effect and prevents a late reward (0.988ms)
+✔ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (202.0225ms)
+✔ resources and enemies reject wrong elevation, out-of-range and repeated swings; moving away cancels impact (16.0866ms)
+✔ building spends nothing for water, occupied, sloped or distant ground (2.184ms)
+✔ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (15.6497ms)
+✔ malformed saves start clean; dead saves restore honestly; exploration streams creatures without resurrecting kills (32.1433ms)
+✔ both avatars have 48 populated frames with transparent margins and no clipped axe or feet (640.148ms)
+✔ normal maps match albedo dimensions and encode unit-length front-facing tangent vectors (669.3194ms)
+✔ the added human and dedicated run cycles remain distinct from the retained hooded/walk assets (150.8294ms)
+✔ camera rotation preserves prop anchors, scale and hidden harvested instances (115.5485ms)
+✔ five seeds meet biome shares within three points, have actual hot dry land and three exclusive resources per biome (16037.8945ms)
+✔ two hundred caves of each size retain one connected floor component and at least fifteen percent floor (4880.2589ms)
+✔ connectivity checks reject a deep barrier and recover targets through a shallow ford (12.999ms)
+✔ cache recency survives overwrites, undefined values, deletes and long streaming churn (66.4304ms)
+✔ cave seeds depend on world and door; layouts reproduce with one reachable exit (445.5847ms)
+✔ cave entry, local movement bounds, reload and exit preserve the return point (257.8802ms)
+✔ cave simulation never records local coordinates as exterior or advances exterior creatures (11.0053ms)
+✔ impact pause preserves the unused fraction of a frame at different frame rates (17.3041ms)
+✔ repeated events cannot stack pauses; menus clear stale feedback without advancing time (0.6814ms)
+✔ push presentation eases to exact zero independent of frame subdivision, remains frozen in menu (4.3201ms)
+✔ zero simulation delta changes no AI, swing, survival or reward state (29.277ms)
+✔ combo requires timely contacts on same target and weapon, resets after finisher (5.8929ms)
+✔ third actual hit boosts damage and pushes only once; save does not retain combo (184.66ms)
+✔ missed swing and harvesting reset combat; kill drops exactly one item (58.3248ms)
+✔ knockback sweeps narrow walls, both cliff directions, water and safe zones (9.3597ms)
+✔ click routes detour around a house, sweep every edge and reject an enclosed destination (134.0898ms)
+✔ routes permit one natural terrace, refuse high cliff walls and never cut diagonal corners (76.304ms)
+✔ all six crops consume actual seed once and yield only valid resource identities (4.4189ms)
+✔ drying and crop growth agree for sleeping in one interval or advancing many small frames (15.9064ms)
+✔ gardening requires a sound shovel and valid terrain, saves progress and harvests to ground before pickup (47.7254ms)
+✔ watering spends clean water and imported plot data is bounded and normalized (7.6713ms)
+✔ underwater spearfishing spends stamina and durability and leaves collectible floating loot (43.5345ms)
+✔ stale tabs keep a recovery copy without overwriting the shared journey; blocked storage is safe (1.73ms)
+✔ cave bats hear noisy players, flee close torchlight, telegraph attacks and preserve deaths (14.0582ms)
+✔ villagers commute, break for lunch, rest at night and guards patrol different points (3.5617ms)
+✔ cave bat has 24 distinct transparent registered frames and matching normal silhouettes (853.1744ms)
+✔ unarmed body sheets retain 36 complete poses, shared foot registration and binary alpha (331.8072ms)
+✔ weapons and armor are distinct transparent layers with matching linear normals (410.3825ms)
+✔ queued production pays once, serializes each station, and resumes from a checkpoint (483.0338ms)
+✔ crafting without a station or duplicated equipment does not spend materials (100.3403ms)
+✔ all four armor slots persist, wear independently and contribute to defense (2.316ms)
+✔ iron repairs require a forge and the actual recipe materials (2.0487ms)
+✔ cave drops survive save/restore and cannot be picked up from another space (9.0984ms)
+✔ renewable sources grow back by game day away from the player, without erasing old saves (48.2833ms)
+✔ drops are repeatable and a 25 percent side drop matches its distribution (39.7689ms)
+✔ climate is deterministic across 10000 samples and exposes all five biomes (796.5477ms)
+✔ distant hydrology is order independent with finite sampled shores (82.1427ms)
+✔ cave ore nodes lie in reachable floor cells with deeper ores gated by depth (490.1681ms)
+✔ wildlife follows land/water habitats, saves kills and respects respawn days (3.5183ms)
+✔ station water stays in a crafted vat, is local to nearby work and is paid once (242.8328ms)
+✔ weather preview durations and all five weather modes survive a reload (3.7034ms)
+✔ arrows sweep through targets once and stop at walls without tunnelling (2.1389ms)
+✔ bow charges ammunition and durability at launch; batching arrows survives saves (312.8847ms)
+✔ ruins and camps reproduce by sector and their looted state survives saves (6.0766ms)
+✔ bag stacks have real capacity, partial pickup leaves the remaining ground item intact (10.6834ms)
+✔ two physical benches run in parallel and full-bag output drops at the original station (131.0728ms)
+✔ discovery reveals only nearby cells, handles negatives and persists through adventure saves (61.3626ms)
+✔ malformed and excessive discovery data is bounded, never reveals arbitrary coordinates (1102.709ms)
+✔ movement sweep blocks thin cliffs between clear endpoints and respects body elevation (2.5228ms)
+✔ slope calculation distinguishes a single ledge from a high wall (192.8175ms)
+✔ full chests move with the same identity and contents, and cannot be packed until emptied (46.6861ms)
+✔ packing, dropping, loading and replacing a furnishing never refunds or charges materials twice (45.7594ms)
+✔ a working station can move without losing its queue or fuel but cannot be packed (184.519ms)
+✔ furniture ownership, occupied positions, entrance lanes and bag capacity are enforced before mutation (8.1688ms)
+✔ fishing is reproducible across reloads and expires without creating duplicate catches (2.0984ms)
+✔ fishing needs a crafted rod, bait and open shoreline; a successful reel drops fish before pickup (161.9668ms)
+✔ moving, changing tools, cancelling or missing the bite spends one bait and one rod durability (154.2383ms)
+✔ rod manufacture uses the actual workbench recipe and rejects a missing station without spending stock (229.3954ms)
+✔ wildlife follows the authored daytime, night and dawn activities and rests without vanishing (1.4355ms)
+✔ new wildlife never appears within fourteen steps or in a protected home clearing (2.5165ms)
+✔ quail and owl resources are collectable without harming wildlife and cannot be farmed by reload (14.0524ms)
+✔ rain and headwater are actual vat ingredients, stay in containers and work in the clean-water recipe (510.4122ms)
+✔ shore sediment, shells and damp forest litter come from terrain with a saved daily cooldown (2.385ms)
+✔ rain slows an outdoor campfire while an indoor one retains its production rate (29.2352ms)
+✔ cave hits share hurt and death events, respect invulnerability and retain inventory on revival (4.4603ms)
+✔ wild fruit restores hunger and stamina once, never health or phantom stock (16.7782ms)
+✔ full applicable stats do not consume food; cooking ingredients and materials are not edible (4.0598ms)
+✔ campfire cooking consumes two raw mushrooms and produces one real stack; healing consumes that item (14.5673ms)
+✔ old cooked counters migrate exactly once; new food stacks survive quickbar, discard, pickup and save (35.0433ms)
+✔ playable food classifications and mushroom recipe agree with authored encyclopedia (231.176ms)
+✔ grass geometry fixes roots while leaf litter carries no bend or compression height (21.9398ms)
+✔ tree and understory shaders receive the same display clock and finite player focus (9.8562ms)
+✔ natural footings reject cliffs beneath the base while permitting canopy overhang (10.4002ms)
+✔ tree appearances remain seeded, subtle and independent from item stats (19.442ms)
+✔ actual tree and mineral placement has stable IDs and safe bases across chunk boundaries (1329.7864ms)
+✔ 50 authored resources use their own ground-registered art, excluding water terrain (2797.3153ms)
+✔ every source drops only its authored materials; pickup and save retain all new raw identities (489.3562ms)
+✔ all live nature sprites have matching, varied front-facing unit normals (4947.0712ms)
+✔ forest elevation preserves the camp and produces mountains, connected wet channels and varied stands deterministically (2185.9982ms)
+✔ wildlife designs have 24 species and 42 unique materials with explicit habitats and acquisition (85.6727ms)
+✔ all 15 repainted furniture sprites are unique, full-sized, grounded and share matching normals (1901.5919ms)
+✔ world seed reproduces prop layout regardless of chunk loading order, including negative coordinates (210.7729ms)
+✔ global candidate ownership is unique and minimum spacing survives neighboring chunk borders (188.1484ms)
+✔ vegetation and mineral noise are continuous across a chunk edge, independent, and spatially varied (1.2201ms)
+✔ chunk window prioritizes the center and replaces old coordinates after moving or teleporting (1.987ms)
+✔ harvest changes survive unload/recreation and a new save-store instance, isolated by seed/preset (19.2931ms)
+✔ invalid saves and blocked browser storage do not crash the running world (2.4879ms)
+✔ understory is seeded, bounded, uniquely owned by a chunk and safely grounded (955.9995ms)
+✔ cover respects foundations/exclusion, refuses water/cliffs and stays absent from design preview (3.4452ms)
+✔ merged cover geometry remains finite, small and contains only cosmetic triangles (29.8889ms)
+✔ a tree takes five barehand hits and drops logs instead of crediting inventory (33.0706ms)
+✔ tools reduce tree hits; every impact consumes durability; a broken tool gives no bonus (7.5607ms)
+✔ discarding materials preserves counts, pickup is spatial and interior loot stays separate (6.7075ms)
+✔ discarded gear keeps its exact identity and durability, cannot stay equipped or be duplicated (34.4602ms)
+✔ ground items and partial resource damage survive reload; invalid drops are rejected (3.6237ms)
+✔ prototype water flasks are removed during migration and cannot be made from wood (4.7549ms)
+✔ without a bottle drinking requires a nearby water source and consumes no imaginary flask (10.1704ms)
+✔ an axe cannot substitute for a mining pick, and flowers drop fiber rather than logs (3.273ms)
+✔ every TNTN has explicit bounds; impossible cave and volcanic habitats do not spawn (16.331ms)
+✔ actual generator emits only resources allowed on that exact terrain and is seed stable (8267.8159ms)
+✔ wilderness has no constructed stairs; logical heights remain finite at cliffs (51.7757ms)
+✔ authored starter TNTN is relocated to valid habitat without giving items or resetting harvested IDs (66.099ms)
+✔ processing and blueprints require a real station; failures spend nothing (38.9766ms)
+✔ all house upgrades need the next learned blueprint and preserve furniture identities (29.6292ms)
+✔ room placements retain an entrance lane and reject overlap and out of bounds (1.3103ms)
+✔ chest transfer survives reload without duplication and snapshots do not alias storage (19.7271ms)
+✔ legacy houses retain their starter blueprint, invalid IDs and duplicate furniture are rejected (2.7875ms)
+✔ harvest rejects distant targets, other terraces and airborne reach (6.5418ms)
+✔ camera impulse is bounded and returns exactly to zero at all frame rates (8.6628ms)
+✔ surface masks are continuous, seeded, bounded, and distinguish wet banks from uplands (19.9912ms)
+✔ neighboring chunks share vertex colors on equal-height edges and preserve gameplay heights (162.5823ms)
+✔ surface variants include soil and exposed rock without altering resource habitat rules (113.6207ms)
+✔ normal data has distinct rounded and stone face directions with matching pixel dimensions (11.5472ms)
+✔ flat/normal comparison switches only normal vectors and can restore a newly selected frame (8.1481ms)
+✔ sprite silhouette shadow stays grounded and reverses with the light; harvested sprites stay hidden (3.5664ms)
+✔ pick recipes match the codex and each held tool has its own transparent 64px layer (486.9384ms)
+✔ wrong or broken tools cannot damage an ore, consume durability or create drops (7.7768ms)
+✔ stone pick completes iron ore in two impacts; iron pick in one; gear and progress survive save (23.4617ms)
+✔ crafting picks enforces stations, exact materials and duplicate ownership (8.2965ms)
+✔ basic gathered materials lead through workbench, stone pick, forge and smelting to iron pick (71.6876ms)
+✔ painted prop sprites have binary alpha, grounded centers and transparent margins (316.2058ms)
+✔ prop normal maps match sprite dimensions and encode front-facing unit normals (238.9048ms)
+✔ town generation keeps all roads connected and every house has a road-facing entrance (115.8597ms)
+✔ starter village foundation is dry, deterministic and does not change camp heights (367.3414ms)
+✔ independent homes retain furniture, room ground drops and shared player bag across reloads (106.1261ms)
+✔ NPC houses cannot be built in; house purchases and recruitment charge only on success (4.0814ms)
+✔ workers consume stored food once per game day and roles produce real stored supplies (1.732ms)
+✔ station energy burns only while work advances and unfinished jobs resume with fuel (269.0139ms)
+✔ glass bottle requires crafting, stores clean water and survives reload without granting a free flask (23.3332ms)
+✔ consumables spend once, heal only when needed and meat recipes accept multiple hunted animals (434.8103ms)
+✔ off-thread terrain payload transfers finite geometry, preserves material slots and reconstructs without DOM (271.16ms)
+✔ sleep advances the entire station queue within its actual fuel budget and preserves stored goods (7.0491ms)
+✔ chest withdrawal respects stack limits and leaves overflow safely in its original chest (63.3237ms)
+✔ shore edges are owned once by wet cells and avoid deep water or tall cliffs (50.8313ms)
+✔ actual stream banks produce stable bounded segments without duplicate chunk edges (422.1292ms)
+✔ water and shoreline shaders share display time and use world positions instead of following-plane UVs (6.1116ms)
+✔ additional shoreline plants respect habitats, existing candidates, ownership and minimum spacing (7479.1915ms)
+✔ new wetland TNTN are harvestable drops, persist as removed IDs and never grant automatic inventory (70.6444ms)
+✔ supplemental plants respect excluded areas and do not enter the design preview (9.2475ms)
+✔ every natural resource has a distinct repaint in the game and encyclopedia (6552.9449ms)
+✔ global species batches preserve live slots, colors and shadow sources across growth and chunk eviction (97.272ms)
+✔ a 100,000-cell explored world rasterizes only the requested regions and preserves negative coordinates (988.563ms)
+✔ worker scenery survives structured clone and repeated jobs reproduce the same geometry and decoration (356.8272ms)
+✔ road search rejects corner cutting and finds a narrow bank crossing without a second whole search (5.4714ms)
+✔ scenery jobs respect the frame budget and cancelled work cannot commit to a departed chunk (2.5571ms)
+(node:30516) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ partly installed terrain is released on cancellation and only completed chunks count as ready (280.1605ms)
+✔ working furniture visibly animates while retaining its icon, normal map and resting appearance (5.4531ms)
+✔ equipment is an owned instance; unequip, quick slot and breakage change actual stats (11.8589ms)
+✔ crafting requires the right station/materials, spends once and armor reduces damage (1.4187ms)
+✔ time/weather are frame-rate independent, persistent and do not use offline wall time (37.092ms)
+✔ needs drain, water is consumed once, thirst zero is gradual pressure, and stations provide real cooking (14.375ms)
+✔ old adventure saves migrate without losing house/materials; v2 keeps needs, gear and clock (25.3943ms)
+(node:17904) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ player walks into deep water, floats, swims across and returns to dry ground (31.4386ms)
+✔ swimming still blocks high banks and colliders, including long crossing sweeps (3.8444ms)
+✔ deep save spawns afloat; exhaustion slows swimming without trapping the player (18.283ms)
+✔ forest surface masks and atlas coordinates cover every vertex with bounded continuous values (653.373ms)
+✔ new material attributes agree across equal-height chunk edges (112.5735ms)
+✔ preview meshes retain their original attributes and cliff textures are shared without ownership duplication (54.1463ms)
+✔ starter area has no hostile spawns or damage; legacy camp slimes are retired safely (1104.4837ms)
+✔ missing nearby rivers do not invalidate every starter tree and stone through a distance sentinel (966.1381ms)
+✔ well-fed safe rest heals a critical player in under two minutes; poison and combat block regeneration (422.4926ms)
+✔ auto pickup obeys room, height, radius, item conservation and explicit player drops (84.9458ms)
+✔ slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight (40.1717ms)
+✔ difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight (1.363ms)
+✔ new terrain is dry and flat within the starter ring and has viable towns across five seeds (1207.5699ms)
+✔ site sampling retries rejected positions, preserves deterministic order and honours dead zones (7.0676ms)
+✔ frontier towns vary their roads, remain connected and face every entrance toward a road (186.5739ms)
+✔ caves support tiered sizes, connected floors, a modest tutorial and rare deep ore gates (1006.4097ms)
+✔ cave entrances have a 40 percent sector gate and stay away from the starter area except the tutorial (15.6686ms)
+✔ 100,000 discovered cells and pins survive bitmap round trips without a discovery cap (536.8755ms)
+✔ waystone travel charges one cooldown, persists activation and provides a respawn anchor (2.7206ms)
+✔ new cave enemies telegraph attacks; exploder damage is escapable and ranged shots hit walls (11.4697ms)
+✔ cold drains energy before health; hot daytime has real thirst and temperature pressure (14.2431ms)
+✔ merchant specialties are stable, differ between towns, and cannot be flipped for free money (4.4113ms)
+✔ gamepad avoids drift and repeat toggles; dodge spends a bounded cooldown without movement teleportation (1.4176ms)
+✔ settings reject invalid numbers; the LRU evicts incrementally and retains recently used terrain (0.9098ms)
+✔ tutorial, poison duration and the new world profile persist, while dead players cannot collect (1.9201ms)
+✔ natural soil ramps interpolate collision and mesh heights without adding constructed stairs (116.5135ms)
+✔ roads deterministically detour around deep water and reject impassable cliff barriers (43.3015ms)
+✔ zoom, ultrawide coverage, fog and low quality stay within loaded chunk bounds (13.5914ms)
+✔ all three new creatures have nonempty unique sprite frames and matching transparent normal maps (3300.2782ms)
+✔ a town recovered from saved homes retains its centre, seed, layout and foundation when terrain is upgraded (24.9486ms)
+✔ saved cave registry keeps only valid doors for the current seed and tolerates damaged saves (3.5766ms)
+✔ leaving a preview cave never removes the real journey active-cave index (81.7021ms)
+✔ remote caves scale health, attacks, drops and ore density, preserving injured monsters on reload (27.6962ms)
+✔ floating leaves are deterministic, chunk-owned and limited to shallow banks (999.7219ms)
+✔ floating leaf mesh has finite upward faces above the surface and its own disposable material (19.6528ms)
+✔ river depth increases toward the center; streams are shallow; attenuation increases continuously (30.2006ms)
+✔ actual river terrain has several bed depths while preserving dry camp and saved foundations (426.386ms)
+✔ wading cannot tunnel across a deep channel, but old saves can retreat across its flat bed (9.0312ms)
+✔ underwater sprite tint uses world height and can be disabled indoors without rebuilding materials (5.6554ms)
+✔ all twenty wildlife species have 24 registered nonempty transparent animation frames and matching normals (8091.267ms)
+✔ six enemy families have a normal monster, boss profile and five defined skills (19.0223ms)
+✔ difficulty unlocks one through five real boss skills, never more (8.8944ms)
+✔ line, cone, ring and multiple-circle warnings match damage geometry (1.9883ms)
+✔ all 30 skills resolve after warning; summons, self buffs, drain and zones have real effects (54.7601ms)
+✔ forest drops are real loot, ownership is respected and pickup is once only (4.6559ms)
+✔ forest relics permanently stack campaign stats, regenerate and never create combat buffs (6.654ms)
+✔ new maps have scaled walkable forest camps, connecting trails and valid routes (222.2705ms)
+✔ expanded dimensions, leader territories and environmental collision match each stage (6.6498ms)
+✔ all biome modifiers implement distinct movement combat and damage rules (3.6549ms)
+✔ lava ticks once per second and ice changes hero attack cooldown in real simulation (56.1097ms)
+✔ leader gold splits across entire team and distinct blessings stack without same-type duplicates (29.0384ms)
+ℹ tests 658
+ℹ suites 0
+ℹ pass 584
+ℹ fail 74
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114630.664
+
+✖ failing tests:
+
+test at abilities.test.mjs:16:23
+✖ windblade / Q wind-dash: learned, costs energy, cooldown and real effect (81.9494ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ windblade / E wind-guard: learned, costs energy, cooldown and real effect (2.6129ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ vanguard / Q vanguard-charge: learned, costs energy, cooldown and real effect (2.0044ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ vanguard / E vanguard-flurry: learned, costs energy, cooldown and real effect (1.6422ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ vanguard / R vanguard-giant: learned, costs energy, cooldown and real effect (2.9108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:22:43)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ fallen / Q fallen-sunder: learned, costs energy, cooldown and real effect (1.7363ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ fallen / E fallen-aura: learned, costs energy, cooldown and real effect (1.5218ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ fallen / R fallen-doom: learned, costs energy, cooldown and real effect (1.8279ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:21:41)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ paladin / Q holy-slash: learned, costs energy, cooldown and real effect (2.0792ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ paladin / E holy-aura: learned, costs energy, cooldown and real effect (1.6083ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ paladin / R holy-ascend: learned, costs energy, cooldown and real effect (1.2502ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:20:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ darkelf / Q elf-piercer: learned, costs energy, cooldown and real effect (1.5326ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ darkelf / E elf-spirit: learned, costs energy, cooldown and real effect (1.319ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ assassin / Q assassin-double: learned, costs energy, cooldown and real effect (1.9864ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ assassin / E assassin-veil: learned, costs energy, cooldown and real effect (1.4695ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ assassin / R assassin-flurry: learned, costs energy, cooldown and real effect (1.2868ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ guardian / Q shield-bash: learned, costs energy, cooldown and real effect (1.374ms)
+  AssertionError [ERR_ASSERTION]: Visible effect
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:25:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ guardian / E bulwark: learned, costs energy, cooldown and real effect (2.1209ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ guardian / R rally: learned, costs energy, cooldown and real effect (1.7919ms)
+  AssertionError [ERR_ASSERTION]: Visible effect
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:25:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ duelist / E windstep: learned, costs energy, cooldown and real effect (2.0418ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ ranger / Q multishot: learned, costs energy, cooldown and real effect (1.2026ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ ranger / E venom: learned, costs energy, cooldown and real effect (13.2255ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ berserker / E fury: learned, costs energy, cooldown and real effect (5.3189ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ ravager / E blood-rage: learned, costs energy, cooldown and real effect (1.3896ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ pyromancer / Q fireburst: learned, costs energy, cooldown and real effect (1.4509ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ pyromancer / E flamefield: learned, costs energy, cooldown and real effect (1.5592ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ stormcaller / Q chain-lightning: learned, costs energy, cooldown and real effect (1.6762ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ stormcaller / E thunderstrike: learned, costs energy, cooldown and real effect (3.4809ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ tidecaller / Q frostnova: learned, costs energy, cooldown and real effect (3.872ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ tidecaller / E healing-tide: learned, costs energy, cooldown and real effect (1.241ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.cooldowns[s.id]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:23:14)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:16:23
+✖ tidecaller / R blizzard: learned, costs energy, cooldown and real effect (1.507ms)
+  AssertionError [ERR_ASSERTION]: Visible effect
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:25:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:40:1
+✖ cooldown, energy and learning cannot be bypassed (2.4933ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(q>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:41:120)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:43:1
+✖ burn can finish a monster and pays kill reward once (3.5169ms)
+  TypeError: Cannot read properties of undefined (reading 'burn')
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:44:164)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at abilities.test.mjs:47:1
+✖ shield absorbs real incoming damage before health (4.4422ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 495.609756097561
+  - 520
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:48:154)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 495.609756097561,
+    expected: 520,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:50:1
+✖ meteor waits for telegraph and then damages the marked area (14.56ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:51:474)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at abilities.test.mjs:53:1
+✖ mastery unlocks class basic status and is capped (6.1186ms)
+  TypeError: Cannot read properties of undefined (reading 'poison')
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/abilities.test.mjs:54:221)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at assassin.test.mjs:3:1
+✖ assassin double slash resolves on two separate ticks and all gems can be bought (62.215ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(one<10000)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/assassin.test.mjs:3:187)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at assassin.test.mjs:4:1
+✖ assassin stealth drops enemy selection and next basic consumes it for real damage (5.7647ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.buffs.some(b=>b.stealth))
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/assassin.test.mjs:4:210)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at class-visuals.test.mjs:31:1
+✖ upgraded pulse events deduplicate, expire and clean up without old art (312.5493ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/class-visuals.test.mjs:34:125)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at class-visuals.test.mjs:53:1
+✖ meteor visibly descends to the exact impact point and expires after its delay (48.2657ms)
+  TypeError: Cannot read properties of undefined (reading 'exists')
+      at meteorEvent (file:///D:/New%20world/TowerDefenseWeb/public/meteor-painted.js:8:83)
+      at renderEvent (file:///D:/New%20world/TowerDefenseWeb/public/effects.js:82:5)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/class-visuals.test.mjs:58:61)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at class-visuals.test.mjs:89:1
+✖ continuous arrowstorm keeps one emitter across damage ticks and renders normal and poison rain (35.2669ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/class-visuals.test.mjs:93:29)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paladin.test.mjs:4:1
+✖ paladin has distinct class passive and undead damage while other guardians remain unchanged (17.8793ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  150 !== 130
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:4:226)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 150,
+    expected: 130,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paladin.test.mjs:5:1
+✖ holy aura buffs nearby teammates once, stops outside range, enhanced aura heals once per second (41.4421ms)
+  TypeError: Cannot read properties of null (reading 'armor')
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:5:375)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at paladin.test.mjs:6:1
+✖ R drains mana without regen, locks recasting and starts cooldown only after ending (2.7335ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - true
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:6:148)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paladin.test.mjs:7:1
+✖ mounted basic and empowered Q hit flying enemies; foot Q only hits grounded enemies (40.5164ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(ground.hp<10000)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:7:284)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at paladin.test.mjs:8:1
+✖ paladin Q runs 3-step Tam Thap Tu Tram and grants virtual shield on Q3 (2.3019ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:8:188)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at paladin.test.mjs:9:1
+✖ fallen Q runs 2-step Lien Hoan Bao Tram with speed buff, flurry and Q2 X-cleave (2.9007ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/paladin.test.mjs:9:440)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shadow.test.mjs:4:1
+✖ assassin E dashes in aim direction and retains stealth; R capsule damages each ground target once (112.9228ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(a.p.x-before>=190)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/shadow.test.mjs:4:266)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at shadow.test.mjs:6:1
+✖ elf Q is a real projectile and R waits for impact then leaves a damaging field (34.7626ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(e.hp<5000)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/shadow.test.mjs:6:267)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at shadow.test.mjs:7:1
+✖ tree spirit regenerates, roots enemies, launches leaves and heals allies with real cooldowns (10.3608ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(t)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/shadow.test.mjs:7:258)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at shadow.test.mjs:8:1
+✖ each elf owns one spirit, recall replaces it, pets do not proc owner gem kill loops and maps clean up (11.9952ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/shadow.test.mjs:8:363)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at shadow.test.mjs:12:1
+✖ boss co-op health increases independently of solo and normal mob scaling (5.9032ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Math.abs(boss.maxHp-solo*(1+(n-1)*.75))<=2)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/shadow.test.mjs:12:342)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at simulation.test.mjs:13:1
+✖ all heroes, monsters and soldiers have valid copied animation frames (1013.7764ms)
+  AssertionError [ERR_ASSERTION]: Missing map prop prop-ancient-oak
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/simulation.test.mjs:18:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\balance-request.test.mjs:3:1
+✖ requested E rank-10 duration, cooldown and uptime limits (9.0529ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.3 !== 0.33
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/balance-request.test.mjs:5:202)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.3,
+    expected: 0.33,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\balance-request.test.mjs:12:1
+✖ all unmodified skills preserve every numerical output at every rank (49.0403ms)
+  AssertionError [ERR_ASSERTION]: earthquake rank 1 mult
+  
+  3.5 !== 3.2
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/balance-request.test.mjs:14:276)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3.5,
+    expected: 3.2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\gallery-init.test.mjs:5:1
+✖ gallery finishes initialization and animates both people without creating the glow canvas twice (4007.6978ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/gallery-init.test.mjs:21:55)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\guardian-charge.test.mjs:6:1
+✖ guardian Q grants reflected shield only after ground impact and stun cancels preparation (29.2497ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/guardian-charge.test.mjs:6:350)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\hero-refresh-art.test.mjs:26:1
+✖ eight redesigned heroes retain alpha and have 36 complete frames and six action sequences each (183.523ms)
+  TypeError: scene.textures.exists is not a function
+      at createHeroRefreshAnimations (file:///D:/New%20world/TowerDefenseWeb/public/hero-refresh-art.js:33:46)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/hero-refresh-art.test.mjs:27:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at test\hero-refresh-art.test.mjs:30:1
+✖ every action uses the new body and the dead pose holds instead of replaying (160.5489ms)
+  TypeError: scene.textures.exists is not a function
+      at createHeroRefreshAnimations (file:///D:/New%20world/TowerDefenseWeb/public/hero-refresh-art.js:33:46)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/hero-refresh-art.test.mjs:31:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+
+test at test\knight-refresh-art.test.mjs:5:1
+✖ knights have complete transparent foot and mounted animations (159.6238ms)
+  TypeError: s.textures.exists is not a function
+      at createKnightRefresh (file:///D:/New%20world/TowerDefenseWeb/public/knight-refresh-art.js:9:44)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/knight-refresh-art.test.mjs:13:2)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test\martial-actions.test.mjs:7:1
+✖ poison enchant buffs the archer before firing and real arrows poison targets (462.9207ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(p.frames[0].players[0].buffs.some(b=>b.poisonArrows))
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:10:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:15:1
+✖ archer Q carries poison visuals and applies poison after E runs out in flight (116.3701ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 3
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:17:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:31:1
+✖ E then R then Q keeps all Q arrows poison enchanted (19.8884ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(r.zones.some(z=>z.skill==='arrow-rain'))
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:37:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:40:1
+✖ stun cancels arrow preparation and prevents delayed damage (23.3377ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:45:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:47:1
+✖ katana form has more power, dual form attacks faster and uses different Q and R (570.954ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:56:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:67:1
+✖ ravager has its own skill kit with two Q hits and six R pulses (691.8861ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(buildSkillPreview('warrior-2','E').frames[0].players[0].buffs.some(b=>b.powerMultiplier===.25))
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:71:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\martial-actions.test.mjs:79:1
+✖ arrow rain has continuous 0.2s hits, and E plus R poisons every rain pulse (547.0941ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 25
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/martial-actions.test.mjs:82:65)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 25,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\ravager-art.test.mjs:11:1
+✖ new ravager sheet supplies 36 bounded frames and six complete action sequences (4.5333ms)
+  TypeError: scene.textures.exists is not a function
+      at createRavagerAnimations (file:///D:/New%20world/TowerDefenseWeb/public/ravager-art.js:61:21)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/ravager-art.test.mjs:12:72)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at test\skill-preparation.test.mjs:5:1
+✖ stun cancels preparation without spawning or consuming the skill (7.3133ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/skill-preparation.test.mjs:5:244)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\skill-preview.test.mjs:7:1
+✖ all hero previews are successful real casts with rank, duration and events from simulation (435.1508ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(first.cooldowns[replay.skill]>0)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/skill-preview.test.mjs:13:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\skill-windups.test.mjs:14:2
+✖ fire-wizard R is interrupted before release by stun (26.9741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/skill-windups.test.mjs:16:68)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\skill-windups.test.mjs:14:2
+✖ lightning-mage R is interrupted before release by stun (4.4431ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/skill-windups.test.mjs:16:68)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\skill-windups.test.mjs:14:2
+✖ dark-elf R is interrupted before release by stun (3.8073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/skill-windups.test.mjs:16:68)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\ultimate-updates.test.mjs:9:1
+✖ arctic storm channels for 1.5s and interruption produces no zone (52.3915ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/test/ultimate-updates.test.mjs:9:304)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -162,10 +162,13 @@ const server=http.createServer(async(req,res)=>{
    json(res,200,{rooms:liveRooms});return;
   }
   if(['/defense.html','/index.html','/lobby.html','/mmorpg/index.html'].includes(path)&&!await auth.findSession(req)){res.writeHead(302,{Location:'/login.html?next='+encodeURIComponent(path)}).end();return;}
+  if(path==='/openworld-art'){res.writeHead(308,{Location:'/openworld-art/'}).end();return;}
+  const publicPath=path==='/'?'/home.html':path==='/openworld-art/'?'/openworld-art/index.html':path;
   const base=resolve(root,'public');const vendor=path==='/vendor/phaser.js';
-  const file=vendor?resolve(root,'node_modules/phaser/dist/phaser.min.js'):resolve(base,'.'+(path==='/'?'/home.html':path));
+  const file=vendor?resolve(root,'node_modules/phaser/dist/phaser.min.js'):resolve(base,'.'+publicPath);
   if(!vendor&&!file.startsWith(base+sep)){res.writeHead(403).end();return;}
   const ext=extname(file),st=statSync(file),etag=`W/"${st.size}-${Math.floor(st.mtimeMs)}"`;
+  if(!st.isFile()){res.writeHead(404).end();return;}
   const isAsset=vendor||path.startsWith('/assets/')||['.png','.webp','.svg','.jpg'].includes(ext);
   if(isAsset){
    res.setHeader('Cache-Control',/^\/assets\/optimized\/[a-f0-9]{20}\.png$/.test(path)?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate');

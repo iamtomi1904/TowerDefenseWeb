@@ -17,7 +17,7 @@ export function faceInstancesToCamera(mesh: THREE.InstancedMesh, rotation: THREE
     matrix.compose(position, rotation, scale);
     mesh.setMatrixAt(i, matrix);
   }
-  mesh.instanceMatrix.needsUpdate = true;
+  mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.needsUpdate = true;
   mesh.computeBoundingSphere();
   mesh.userData.billboardRotation = rotation.clone();
 }

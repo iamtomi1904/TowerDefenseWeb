@@ -1,0 +1,4154 @@
+{
+  "version": 4,
+  "creatures": {
+    "moss": {
+      "name": "Slime rêu",
+      "art": "monster_moss_slime",
+      "hp": 20,
+      "damage": 8,
+      "speed": 0.7
+    },
+    "bog": {
+      "name": "Slime bùn",
+      "art": "monster_bog_slime",
+      "hp": 45,
+      "damage": 16,
+      "speed": 0.85
+    },
+    "shade": {
+      "name": "Hồn Mục",
+      "art": "monster_rot_shade",
+      "hp": 35,
+      "damage": 12,
+      "speed": 0.9
+    },
+    "toad": {
+      "name": "Cóc đầm",
+      "art": "monster_swamp_toad",
+      "hp": 40,
+      "damage": 14,
+      "speed": 0.8
+    }
+  },
+  "bosses": {
+    "rot": {
+      "name": "Vua Slime Mục",
+      "art": "boss_slime_king_rot",
+      "x": -458,
+      "z": 474,
+      "hp": 400,
+      "damage": 24,
+      "size": 5
+    },
+    "roots": {
+      "name": "Thủ Hộ Rễ",
+      "art": "boss_root_guardian",
+      "x": 0,
+      "z": -558,
+      "hp": 600,
+      "damage": 28,
+      "size": 5.8
+    },
+    "eel": {
+      "name": "Lươn Chúa",
+      "art": "monster_eel_lord",
+      "x": -252,
+      "z": 84,
+      "hp": 220,
+      "damage": 20,
+      "size": 4
+    },
+    "wolf": {
+      "name": "Sói Bạch Mao",
+      "art": "monster_wolf_alpha",
+      "x": 260,
+      "z": 300,
+      "hp": 180,
+      "damage": 22,
+      "size": 3.5
+    }
+  },
+  "processes": {
+    "remelt_glass": {
+      "name": "Nấu lại bình thủy tinh",
+      "station": "glass_furnace",
+      "seconds": 25,
+      "cost": {
+        "glass_bottle": 2,
+        "charcoal": 1
+      },
+      "output": {
+        "glass": 2
+      }
+    },
+    "cut_bark_for_stoppers": {
+      "name": "Cắt vỏ khô làm nút bình",
+      "station": "workbench",
+      "seconds": 12,
+      "cost": {
+        "oak_bark": 3
+      },
+      "output": {
+        "dry_bark": 2
+      }
+    },
+    "reclaim_brick_clay": {
+      "name": "Nghiền gạch làm phụ liệu đất sét",
+      "station": "grinding_stone",
+      "seconds": 16,
+      "cost": {
+        "brick": 4,
+        "clean_water": 1
+      },
+      "output": {
+        "clay": 2
+      }
+    },
+    "refine_black_sap": {
+      "name": "Tinh lọc Nhựa Đen → Nhựa Lam",
+      "cost": {
+        "black_sap": 3,
+        "blue_bell": 1
+      },
+      "output": {
+        "lam_sap": 1
+      },
+      "station": "rune_bench",
+      "seconds": 12,
+      "count": 1
+    }
+  },
+  "chapterRecipes": [
+    {
+      "id": "furn_rune_bench",
+      "name": "Bàn Khắc Ấn",
+      "kind": "furniture",
+      "group": "Nội thất Ấn Văn",
+      "description": "Khắc Đá Ấn và chế thuốc; cần bản thiết kế Mộc Linh.",
+      "image": "/openworld-art/v40/furn_rune_bench.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "stationId": "rune_bench",
+      "recipe": {
+        "cost": {
+          "plank": 8,
+          "stone": 4,
+          "lam_crystal_shard": 2
+        },
+        "station": "workbench",
+        "seconds": 20,
+        "count": 1
+      },
+      "footprint": "2 × 1",
+      "placement": "Trong hoặc ngoài nhà; giữ lối cửa."
+    },
+    {
+      "id": "furn_rune_pillar",
+      "name": "Trụ Ấn Làng",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Nút Mạch của làng; cần hiểu Mầm và một rune khác.",
+      "image": "/openworld-art/v40/furn_rune_pillar.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "stationId": "rune_pillar",
+      "recipe": {
+        "cost": {
+          "stone": 10,
+          "lam_crystal_shard": 4,
+          "lam_sap": 2
+        },
+        "station": "rune_bench",
+        "seconds": 25,
+        "count": 1
+      },
+      "footprint": "2 × 2",
+      "placement": "Ngoài nhà, trong lãnh địa thuộc sở hữu."
+    },
+    {
+      "id": "furn_boundary_stake",
+      "name": "Cọc ranh giới",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Cọc đánh dấu đất, gắn Vụn Lam Tinh trên đầu.",
+      "image": "/openworld-art/v40/furn_boundary_stake.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "stationId": "boundary_stake",
+      "recipe": {
+        "cost": {
+          "wood": 2,
+          "lam_crystal_shard": 1
+        },
+        "station": "workbench",
+        "seconds": 5,
+        "count": 1
+      },
+      "footprint": "1 × 1",
+      "placement": "Ngoài nhà; không chiếm đất của cư dân."
+    },
+    {
+      "id": "mana_potion",
+      "name": "Thuốc Linh Lực",
+      "kind": "consumable",
+      "group": "Hồi phục Ấn Văn",
+      "description": "Hồi 20 Nguyên khí. Chỉ uống khi chưa đầy.",
+      "image": "/openworld-art/v40/mana_potion.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "blue_bell": 2,
+          "clean_water": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Hồi 20 Nguyên khí."
+    },
+    {
+      "id": "rot_antidote",
+      "name": "Thuốc giải Mục",
+      "kind": "consumable",
+      "group": "Hồi phục Ấn Văn",
+      "description": "Bảo vệ khỏi Sương Mục trong 180 giây.",
+      "image": "/openworld-art/v40/rot_antidote.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "blue_bell": 2,
+          "clean_water": 1,
+          "food": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Giải độc và chống Sương Mục 180 giây."
+    },
+    {
+      "id": "root_staff",
+      "name": "Gậy Rễ",
+      "kind": "tool",
+      "group": "Vật dẫn Ấn Văn",
+      "description": "Gậy gỗ bạc ôm Lam Tinh. Cầm gậy để thi triển bằng mana, không tiêu Đá Ấn.",
+      "image": "/openworld-art/v40/root_staff.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "slot": "weapon",
+      "attack": 5,
+      "durability": 180,
+      "power": 1,
+      "recipe": {
+        "cost": {
+          "ancient_wood": 1,
+          "lam_crystal": 1,
+          "cord": 2
+        },
+        "station": "rune_bench",
+        "seconds": 30,
+        "count": 1
+      },
+      "uses": "Nhận từ Q10; chỉ chế thêm sau khi hiểu Ấn Chú bậc 2."
+    },
+    {
+      "id": "seal_light",
+      "name": "Đá Ấn Ánh Lam",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Sao theo công thức Mộc Linh truyền lại. Hai rune đã được khắc sẵn; không tự học thêm rune.",
+      "image": "/openworld-art/v40/seal_light.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2,
+          "charcoal": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Sáng quanh người, xua Sương Mục và đốt rễ đen."
+    },
+    {
+      "id": "seal_grow",
+      "name": "Đá Ấn Gọi Mầm",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Sao theo công thức Mộc Linh truyền lại. Hai rune đã được khắc sẵn; không tự học thêm rune.",
+      "image": "/openworld-art/v40/seal_grow.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2,
+          "clean_water": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày."
+    },
+    {
+      "id": "rune_stone_mam",
+      "name": "Đá Ấn Mầm",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Mầm; ghép với Đá Ấn khác bằng Z.",
+      "image": "/openworld-art/v40/rune_stone_mam.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép ấn; dùng xong vật dẫn nứt."
+    },
+    {
+      "id": "rune_stone_hoa",
+      "name": "Đá Ấn Hỏa",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Hỏa; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_hoa.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_thuy",
+      "name": "Đá Ấn Thủy",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Thủy; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_thuy.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_thach",
+      "name": "Đá Ấn Thạch",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Thạch; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_thach.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_phong",
+      "name": "Đá Ấn Phong",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Phong; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_phong.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_re",
+      "name": "Đá Ấn Rễ",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Rễ; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_re.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_nhan",
+      "name": "Đá Ấn Nhãn",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Nhãn; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_nhan.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "rune_stone_mon",
+      "name": "Đá Ấn Môn",
+      "kind": "consumable",
+      "group": "Đá Ấn đơn",
+      "description": "Đá dẹt khắc Môn; cần hiểu rune trước khi tự khắc.",
+      "image": "/openworld-art/v40/rune_stone_mon.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 1,
+          "lam_crystal_shard": 1
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Ghép với Đá Ấn khác bằng Z. Hai vật dẫn bị tiêu hao."
+    },
+    {
+      "id": "seal_shield",
+      "name": "Đá Ấn Khiên Lá",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Khiên Lá.",
+      "image": "/openworld-art/v40/seal_shield.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Hấp thụ 25 sát thương trong tối đa 8 giây."
+    },
+    {
+      "id": "seal_bind",
+      "name": "Đá Ấn Rễ Trói",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Rễ Trói.",
+      "image": "/openworld-art/v40/seal_bind.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Giữ quái 2 giây, boss 1 giây."
+    },
+    {
+      "id": "seal_bolt",
+      "name": "Đá Ấn Tia Lửa Lam",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Tia Lửa Lam.",
+      "image": "/openworld-art/v40/seal_bolt.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "18 sát thương; gấp đôi khi trúng lõi Vua Slime Mục."
+    },
+    {
+      "id": "seal_sight",
+      "name": "Đá Ấn Mắt Mạch",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Mắt Mạch.",
+      "image": "/openworld-art/v40/seal_sight.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Thấy Linh Mạch, vật ẩn và đá bước ảo."
+    },
+    {
+      "id": "seal_gate",
+      "name": "Đá Ấn Cửa Lam",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Cửa Lam.",
+      "image": "/openworld-art/v40/seal_gate.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Về Đèn Hiệu hoặc Trụ Lam đã thức gần nhất."
+    },
+    {
+      "id": "seal_root_bridge",
+      "name": "Đá Ấn Cầu Rễ",
+      "kind": "consumable",
+      "group": "Đá Ấn khắc sẵn",
+      "description": "Đá khắc hai rune; cần học công thức Cầu Rễ.",
+      "image": "/openworld-art/v40/seal_root_bridge.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "stone": 2,
+          "lam_crystal_shard": 2
+        },
+        "station": "rune_bench",
+        "seconds": 8,
+        "count": 1
+      },
+      "uses": "Gọi một lối rễ tạm qua đoạn nước trước mặt."
+    },
+    {
+      "id": "furn_tanning_rack",
+      "name": "Khung thuộc da",
+      "kind": "furniture",
+      "group": "Gia công da",
+      "description": "Khung căng da và dụng cụ cạo. Cần bể ngâm gần đó để thuộc da.",
+      "image": "/openworld-art/v40/furn_tanning_rack.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "stationId": "tanning_rack",
+      "recipe": {
+        "cost": {
+          "wood": 8,
+          "plank": 4,
+          "cord": 4
+        },
+        "station": "workbench",
+        "seconds": 18,
+        "count": 1
+      },
+      "footprint": "2 × 1",
+      "placement": "Trong hoặc ngoài nhà."
+    },
+    {
+      "id": "tanned_leather",
+      "name": "Da đã thuộc",
+      "kind": "processed",
+      "group": "Da và vải",
+      "description": "Da mềm đã ngâm vỏ sồi, muối và nước, dùng may áo.",
+      "image": "/openworld-art/v40/tanned_leather.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 50,
+      "recipe": {
+        "cost": {
+          "deer_material_2": 1,
+          "oak_bark": 2,
+          "rock_salt": 1,
+          "clean_water": 1
+        },
+        "station": "tanning_rack",
+        "seconds": 25,
+        "count": 1,
+        "requires": [
+          "soaking_vat"
+        ]
+      },
+      "uses": "May đồ da và áo lông."
+    },
+    {
+      "id": "lotus_soup",
+      "name": "Canh Sen",
+      "kind": "consumable",
+      "group": "Món ăn",
+      "description": "Canh sen và cá làm ấm, hồi 25 Nguyên khí và 30 độ no. Học sau khi hái Sen Trăng.",
+      "image": "/openworld-art/v40/lotus_soup.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 20,
+      "recipe": {
+        "cost": {
+          "moon_lotus": 1,
+          "clean_water": 1,
+          "carp_material_1": 1
+        },
+        "station": "campfire",
+        "seconds": 12,
+        "count": 1
+      },
+      "uses": "Làm ấm 1°C, tối đa 37°C; +25 Nguyên khí, +30 no."
+    },
+    {
+      "id": "furn_firefly_jar",
+      "name": "Đèn lọ đom đóm",
+      "kind": "furniture",
+      "group": "Chiếu sáng",
+      "description": "Lọ thủy tinh treo dây, mười đom đóm tỏa ánh vàng xanh; học sau nhiệm vụ Đom Đóm Thắp Đường.",
+      "image": "/openworld-art/v40/furn_firefly_jar.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "stationId": "firefly_jar",
+      "recipe": {
+        "cost": {
+          "glass_bottle": 1,
+          "firefly": 10
+        },
+        "station": "workbench",
+        "seconds": 10,
+        "count": 1
+      },
+      "footprint": "1 × 1",
+      "placement": "Trong hoặc ngoài nhà; giữ lối cửa."
+    },
+    {
+      "id": "white_wolf_coat",
+      "name": "Áo lông Sói Bạch",
+      "kind": "armor",
+      "group": "Đồ mặc Khởi Nguyên",
+      "description": "Áo lông trắng lót da. Chỉ học sau khi hạ Sói Bạch Mao.",
+      "image": "/openworld-art/v40/white_wolf_coat.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 50,
+      "slot": "coat",
+      "defense": 6,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "warmth": 0.9
+      },
+      "recipe": {
+        "cost": {
+          "alpha_wolf_pelt": 1,
+          "tanned_leather": 2,
+          "cord": 2
+        },
+        "station": "tanning_rack",
+        "seconds": 25,
+        "count": 1
+      },
+      "uses": "Giữ ấm và bảo vệ cơ thể."
+    },
+    {
+      "id": "fishing_rod_good",
+      "name": "Cần câu của Lão Chài",
+      "kind": "tool",
+      "group": "Dụng cụ câu cá",
+      "description": "Cần gia cố xương và dây tốt; thời gian chờ cá cắn ngắn hơn 20%.",
+      "image": "/openworld-art/v40/fishing_rod_good.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "slot": "tool",
+      "attack": 4,
+      "defense": 0,
+      "durability": 180,
+      "power": 0,
+      "recipe": {
+        "cost": {
+          "bamboo_pole": 3,
+          "cord": 2,
+          "silver_scale": 1
+        },
+        "station": "workbench",
+        "seconds": 20,
+        "count": 1
+      },
+      "uses": "Thưởng nhiệm vụ Lão Chài; chỉ chế lại sau nhiệm vụ."
+    },
+    {
+      "id": "hunter_bow_good",
+      "name": "Cung của Khải",
+      "kind": "tool",
+      "group": "Vũ khí tầm xa",
+      "description": "Cung gỗ sừng bọc da; dùng cùng tên đá, có độ bền.",
+      "image": "/openworld-art/v40/hunter_bow_good.png",
+      "status": "runtime",
+      "rarity": "Linh Mạch",
+      "stack": 1,
+      "slot": "weapon",
+      "attack": 18,
+      "defense": 0,
+      "durability": 180,
+      "power": 0,
+      "recipe": {
+        "cost": {
+          "wood": 4,
+          "tanned_leather": 2,
+          "cord": 2
+        },
+        "station": "workbench",
+        "seconds": 20,
+        "count": 1
+      },
+      "uses": "Thưởng cứu Khải; chỉ chế lại sau nhiệm vụ."
+    }
+  ],
+  "names": {
+    "nature_pine": "Thông rừng",
+    "wood": "Khúc gỗ",
+    "pine_resin": "Nhựa thông",
+    "nature_oak": "Sồi già",
+    "oak_bark": "Vỏ sồi",
+    "acorn": "Hạt sồi",
+    "nature_birch": "Bạch dương",
+    "birch_bark": "Vỏ bạch dương",
+    "birch_twig": "Cành bạch dương",
+    "nature_bamboo": "Bụi tre",
+    "bamboo_pole": "Thân tre",
+    "bamboo_shoot": "Măng rừng",
+    "nature_palm": "Cọ rừng",
+    "palm_leaf": "Lá cọ",
+    "palm_fiber": "Xơ cọ",
+    "nature_rubber": "Cây nhựa mủ",
+    "latex": "Mủ cây",
+    "rubber_seed": "Hạt cây mủ",
+    "nature_willow": "Liễu ven nước",
+    "willow_rod": "Cành liễu",
+    "willow_bark": "Vỏ liễu",
+    "nature_maple": "Phong đỏ",
+    "maple_sap": "Nhựa phong",
+    "maple_seed": "Hạt phong",
+    "nature_cedar": "Tuyết tùng",
+    "cedar_wood": "Gỗ tuyết tùng",
+    "cedar_bark": "Vỏ tuyết tùng",
+    "nature_elm": "Du rừng",
+    "elm_wood": "Gỗ du",
+    "elm_bast": "Xơ vỏ du",
+    "nature_fruit_tree": "Táo rừng",
+    "wild_apple": "Táo rừng",
+    "apple_seed": "Hạt táo",
+    "nature_chestnut": "Dẻ rừng",
+    "chestnut": "Hạt dẻ",
+    "chestnut_husk": "Vỏ quả dẻ",
+    "nature_deadwood": "Cây khô",
+    "branch": "Cành khô",
+    "dry_bark": "Vỏ cây khô",
+    "nature_fallen_log": "Thân cây đổ",
+    "rotten_wood": "Gỗ mục",
+    "wood_grub": "Ấu trùng gỗ",
+    "nature_vine_tree": "Cây dây leo",
+    "vine": "Dây leo",
+    "broad_leaf": "Lá rừng bản rộng",
+    "nature_grass": "Cỏ sợi",
+    "fiber": "Sợi thực vật",
+    "grass_seed": "Hạt cỏ",
+    "nature_reed": "Sậy",
+    "reed_stem": "Thân sậy",
+    "reed_fluff": "Bông sậy",
+    "nature_cattail": "Cỏ nến",
+    "cattail_root": "Củ cỏ nến",
+    "cattail_leaf": "Lá cỏ nến",
+    "nature_flax": "Lanh rừng",
+    "flax_stem": "Thân lanh",
+    "flax_seed": "Hạt lanh",
+    "nature_hemp": "Gai sợi",
+    "ramie_stem": "Thân gai",
+    "ramie_leaf": "Lá gai",
+    "nature_fern": "Dương xỉ",
+    "fern_frond": "Lá dương xỉ",
+    "fern_spore": "Bào tử dương xỉ",
+    "nature_moss": "Rêu đệm",
+    "moss": "Rêu tươi",
+    "humus": "Mùn rừng",
+    "nature_water_grass": "Rong suối",
+    "algae": "Rong tươi",
+    "aquatic_fiber": "Sợi rong",
+    "nature_berry": "Bụi quả mọng",
+    "berry": "Quả mọng tím",
+    "berry_seed": "Hạt quả mọng",
+    "nature_rose": "Tầm xuân",
+    "rosehip": "Quả tầm xuân",
+    "thorn": "Gai cứng",
+    "nature_rattan": "Mây rừng",
+    "rattan": "Song mây",
+    "rattan_skin": "Vỏ mây",
+    "nature_cotton": "Bông dại",
+    "cotton": "Bông thô",
+    "cotton_seed": "Hạt bông",
+    "nature_mint": "Bạc hà rừng",
+    "mint_leaf": "Lá bạc hà",
+    "mint_seed": "Hạt bạc hà",
+    "nature_cap_mushroom": "Nấm mũ nâu",
+    "food": "Nấm mũ nâu",
+    "mushroom_spore": "Bào tử nấm nâu",
+    "nature_oyster_mushroom": "Nấm sò rừng",
+    "oyster": "Nấm sò",
+    "oyster_spawn": "Tơ nấm sò",
+    "nature_glow_mushroom": "Nấm đom đóm",
+    "glow_cap": "Mũ nấm phát sáng",
+    "glow_spore": "Bào tử phát sáng",
+    "nature_shelf_fungus": "Nấm tai gỗ",
+    "shelf_fungus": "Tai nấm gỗ",
+    "fungal_fiber": "Sợi nấm",
+    "nature_boulder": "Đá cuội lớn",
+    "stone": "Đá vụn",
+    "gravel": "Sỏi",
+    "nature_flint": "Đá lửa",
+    "flint": "Mảnh đá lửa",
+    "flint_core": "Lõi đá lửa",
+    "nature_quartz": "Thạch anh",
+    "quartz": "Tinh thể thạch anh",
+    "quartz_sand": "Cát thạch anh",
+    "nature_iron": "Mạch sắt",
+    "ore": "Quặng sắt",
+    "iron_sand": "Cát sắt",
+    "nature_copper": "Mạch đồng",
+    "copper_ore": "Quặng đồng",
+    "malachite": "Đá khổng tước",
+    "nature_tin": "Mạch thiếc",
+    "tin_ore": "Quặng thiếc",
+    "heavy_sand": "Cát khoáng nặng",
+    "nature_coal": "Vỉa than",
+    "coal": "Than đá",
+    "coal_dust": "Bụi than",
+    "nature_clay_bank": "Bờ đất sét",
+    "clay": "Đất sét",
+    "ochre": "Đất son",
+    "nature_sand_bank": "Bãi cát",
+    "sand": "Cát sông",
+    "fine_grit": "Hạt mài",
+    "nature_limestone": "Đá vôi",
+    "limestone": "Đá vôi thô",
+    "chalk": "Phấn đá",
+    "nature_granite": "Đá hoa cương",
+    "granite": "Khối granite",
+    "mica": "Vảy mica",
+    "nature_salt": "Mỏ muối lộ thiên",
+    "rock_salt": "Muối mỏ",
+    "salt_clay": "Đất nhiễm muối",
+    "nature_sulfur": "Mạch lưu huỳnh",
+    "sulfur": "Lưu huỳnh thô",
+    "volcanic_ash": "Tro khoáng",
+    "nature_peat": "Bãi than bùn",
+    "peat": "Than bùn ướt",
+    "bog_wood": "Gỗ ngâm bùn",
+    "nature_obsidian": "Đá núi lửa",
+    "obsidian": "Mảnh obsidian",
+    "pumice": "Đá bọt",
+    "nature_spring": "Mạch nước",
+    "spring_water": "Nước nguồn thô",
+    "wet_sediment": "Trầm tích ướt",
+    "nature_rain": "Vũng nước mưa",
+    "rain_water": "Nước mưa thô",
+    "leaf_litter": "Lá mục",
+    "nature_stream": "Suối rừng",
+    "stream_water": "Nước suối thô",
+    "river_shell": "Vỏ nhuyễn thể suối",
+    "plank": "Ván gỗ",
+    "beam": "Dầm gỗ",
+    "peg": "Chốt gỗ",
+    "cord": "Dây bện",
+    "rope": "Dây thừng",
+    "thatch": "Tấm lá lợp",
+    "reed_mat": "Chiếu sậy",
+    "charcoal": "Than củi",
+    "tinder": "Bùi nhùi",
+    "resin_glue": "Keo nhựa cây",
+    "plant_glue": "Keo tinh bột",
+    "flax_fiber": "Sợi lanh đã tước",
+    "ramie_fiber": "Sợi gai đã tước",
+    "cotton_yarn": "Chỉ bông",
+    "linen_yarn": "Chỉ lanh",
+    "rough_cloth": "Vải thô",
+    "cotton_cloth": "Vải bông",
+    "felt": "Tấm nỉ nấm",
+    "bark_sheet": "Tấm vỏ ép",
+    "paper": "Giấy sợi thô",
+    "ink": "Mực than",
+    "clay_blank": "Phôi đất sét",
+    "brick": "Gạch nung",
+    "lime": "Vôi sống",
+    "mortar": "Vữa vôi",
+    "dressed_stone": "Đá đẽo",
+    "ingot": "Thỏi sắt",
+    "copper_ingot": "Thỏi đồng",
+    "tin_ingot": "Thỏi thiếc",
+    "bronze_ingot": "Thỏi đồng thiếc",
+    "nails": "Đinh sắt",
+    "iron_plate": "Tấm sắt",
+    "iron_wire": "Dây sắt",
+    "blade_blank": "Phôi lưỡi sắt",
+    "tool_handle": "Cán gỗ",
+    "stone_blade": "Lưỡi đá",
+    "stone_head": "Đầu công cụ đá",
+    "clean_water": "Nước đã đun",
+    "dry_mushroom": "Nấm khô",
+    "cooked_mushroom": "Nấm nướng",
+    "fruit_jerky": "Táo sấy",
+    "berry_jam": "Mứt quả mọng",
+    "chestnut_flour": "Bột hạt dẻ",
+    "plant_oil": "Dầu hạt",
+    "maple_syrup": "Siro phong",
+    "refined_salt": "Muối tinh",
+    "red_pigment": "Bột màu đỏ",
+    "green_pigment": "Bột màu xanh",
+    "glass": "Thủy tinh thô",
+    "glass_bottle": "Bình thủy tinh",
+    "wood_axe": "Rìu gỗ",
+    "wood_sword": "Kiếm gỗ",
+    "rough_axe": "Rìu đá",
+    "stone_pick": "Cuốc đá",
+    "stone_knife": "Dao đá",
+    "wood_spear": "Lao gỗ",
+    "stone_spear": "Lao đá",
+    "sword": "Kiếm đá",
+    "wood_club": "Chùy gỗ",
+    "stone_hammer": "Búa đá",
+    "wood_shovel": "Xẻng gỗ",
+    "stone_sickle": "Liềm đá",
+    "wood_bow": "Cung gỗ",
+    "stone_arrow": "Mũi tên đá",
+    "wood_shield": "Khiên gỗ",
+    "good_axe": "Rìu sắt",
+    "iron_pick": "Cuốc sắt",
+    "iron_knife": "Dao sắt",
+    "iron_shovel": "Xẻng sắt",
+    "bronze_sword": "Kiếm đồng thiếc",
+    "leaf_hat": "Nón lá đan",
+    "leaf_coat": "Áo lá đan",
+    "leaf_pants": "Quần lá đan",
+    "leaf_boots": "Giày lá đan",
+    "bark_hat": "Nón vỏ cây",
+    "bark_coat": "Áo vỏ cây",
+    "bark_pants": "Quần vỏ cây",
+    "bark_boots": "Giày vỏ cây",
+    "cloth_hat": "Nón vải thô",
+    "cloth_coat": "Áo vải thô",
+    "cloth_pants": "Quần vải thô",
+    "cloth_boots": "Giày vải thô",
+    "padded_hat": "Nón vải đệm",
+    "padded_coat": "Áo vải đệm",
+    "padded_pants": "Quần vải đệm",
+    "padded_boots": "Giày vải đệm",
+    "house_hut": "Chòi lá",
+    "house_cabin": "Nhà gỗ",
+    "house_stone_house": "Nhà đá thô",
+    "furn_workbench": "Bàn thao tác",
+    "furn_campfire": "Lửa trại",
+    "furn_bed": "Giường rơm",
+    "furn_chest": "Rương gỗ",
+    "furn_weaving_rack": "Khung dệt",
+    "furn_drying_rack": "Giàn phơi",
+    "furn_clay_stove": "Bếp đất",
+    "furn_pottery_bench": "Bàn làm gốm",
+    "furn_kiln": "Lò nung đất",
+    "furn_forge": "Lò rèn thô sơ",
+    "furn_grinding_stone": "Cối nghiền đá",
+    "furn_soaking_vat": "Bể ngâm sợi",
+    "furn_stone_bench": "Bàn ghè đá",
+    "furn_seed_press": "Bàn ép hạt",
+    "furn_wall_shelf": "Kệ gỗ",
+    "animal_deer": "Hươu rừng",
+    "deer_material_1": "Thịt hươu",
+    "deer_material_2": "Da hươu thô",
+    "animal_boar": "Lợn rừng",
+    "boar_material_1": "Thịt lợn rừng",
+    "boar_material_2": "Lông cứng lợn rừng",
+    "animal_rabbit": "Thỏ rừng",
+    "rabbit_material_1": "Thịt thỏ",
+    "rabbit_material_2": "Da thỏ thô",
+    "animal_squirrel": "Sóc đỏ",
+    "squirrel_material_1": "Thịt sóc",
+    "squirrel_material_2": "Lông đuôi sóc",
+    "animal_fox": "Cáo đỏ",
+    "fox_material_1": "Da cáo thô",
+    "fox_material_2": "Nanh cáo",
+    "animal_wolf": "Sói xám",
+    "wolf_material_1": "Da sói thô",
+    "wolf_material_2": "Nanh sói",
+    "animal_bear": "Gấu nâu",
+    "bear_material_1": "Da gấu thô",
+    "bear_material_2": "Mỡ gấu",
+    "animal_badger": "Lửng rừng",
+    "badger_material_1": "Da lửng thô",
+    "badger_material_2": "Móng lửng",
+    "animal_hedgehog": "Nhím gai nhỏ",
+    "hedgehog_material_1": "Gai nhím",
+    "hedgehog_material_2": "Mỡ nhím",
+    "animal_pheasant": "Gà lôi",
+    "pheasant_material_1": "Thịt gà lôi",
+    "pheasant_material_2": "Lông gà lôi",
+    "animal_quail": "Chim cút",
+    "quail_material_1": "Trứng cút rừng",
+    "quail_material_2": "Lông cút",
+    "animal_owl": "Cú rừng",
+    "owl_material_1": "Lông cú rụng",
+    "owl_material_2": "Viên nhả cú",
+    "animal_duck": "Vịt trời",
+    "duck_material_1": "Thịt vịt trời",
+    "duck_material_2": "Lông vịt chống nước",
+    "animal_beaver": "Hải ly",
+    "beaver_material_1": "Da hải ly thô",
+    "beaver_material_2": "Răng cửa hải ly",
+    "animal_otter": "Rái cá",
+    "otter_material_1": "Da rái cá thô",
+    "otter_material_2": "Mỡ rái cá",
+    "animal_carp": "Cá chép suối",
+    "carp_material_1": "Thịt cá chép",
+    "carp_material_2": "Vảy cá chép",
+    "animal_catfish": "Cá trê rừng",
+    "catfish_material_1": "Thịt cá trê",
+    "catfish_material_2": "Dịch nhớt cá trê",
+    "animal_trout": "Cá hồi suối",
+    "trout_material_1": "Phi lê cá suối",
+    "trout_material_2": "Trứng cá suối",
+    "animal_crab": "Cua suối",
+    "crab_material_1": "Thịt cua suối",
+    "crab_material_2": "Vỏ cua suối",
+    "animal_shrimp": "Tôm suối",
+    "shrimp_material_1": "Thịt tôm suối",
+    "shrimp_material_2": "Vỏ tôm suối",
+    "furn_glass_furnace": "Lò thủy tinh",
+    "furn_glass_bench": "Bàn tạo hình thủy tinh",
+    "steel_ingot": "Thỏi thép",
+    "steel_axe": "Rìu thép",
+    "steel_pick": "Cuốc thép",
+    "steel_sword": "Kiếm thép",
+    "bandage": "Băng vải",
+    "antidote": "Thuốc giải thảo mộc",
+    "mushroom_stew": "Súp nấm",
+    "torch": "Đuốc gỗ",
+    "cooked_meat": "Thịt nướng",
+    "nature_ice": "Mỏ băng tự nhiên",
+    "nature_snow_berry": "Bụi quả tuyết",
+    "nature_crystal_geode": "Mạch tinh hốc",
+    "ice_shard": "Mảnh băng",
+    "snow_berry": "Quả tuyết",
+    "crystal_geode": "Tinh hốc thô",
+    "animal_bat": "Dơi hang",
+    "bat_wing": "Cánh dơi",
+    "fishing_rod": "Cần câu tre",
+    "animal_cave_beetle": "Bọ nổ đá",
+    "animal_cave_spitter": "Kỳ nhông tinh thể",
+    "animal_giant_eel": "Lươn sông lớn",
+    "raw_eel_meat": "Thịt lươn sống",
+    "field_pack": "Túi đeo thám hiểm",
+    "copper_ring": "Nhẫn đồng rừng",
+    "bone_pendant": "Dây chuyền xương",
+    "reed_charm": "Bùa sậy thạch anh",
+    "furn_lamp_post": "Cột đèn gỗ",
+    "furn_fence": "Hàng rào gỗ",
+    "furn_stone_path": "Đường lát đá",
+    "furn_barrel": "Thùng gỗ",
+    "furn_anvil": "Đe rèn",
+    "furn_well": "Giếng đá",
+    "furn_windmill": "Cối xay gió",
+    "wheat_seed": "Hạt lúa mì",
+    "wheat_grain": "Bó lúa mì",
+    "wheat_flour": "Bột lúa mì",
+    "wheat_bread": "Bánh mì rừng",
+    "lam_crystal_shard": "Vụn Lam Tinh",
+    "lam_crystal": "Lam Tinh",
+    "lam_sap": "Nhựa Lam",
+    "black_sap": "Nhựa Đen",
+    "blue_bell": "Hoa Lam Tinh",
+    "moon_lotus": "Sen Trăng",
+    "rot_mushroom": "Nấm Mục",
+    "ancient_wood": "Gỗ Cổ",
+    "spirit_water": "Nước Thác Linh",
+    "furn_rune_bench": "Bàn Khắc Ấn",
+    "furn_rune_pillar": "Trụ Ấn Làng",
+    "furn_boundary_stake": "Cọc ranh giới",
+    "mana_potion": "Thuốc Linh Lực",
+    "rot_antidote": "Thuốc giải Mục",
+    "root_staff": "Gậy Rễ",
+    "seal_light": "Đá Ấn Ánh Lam",
+    "seal_grow": "Đá Ấn Gọi Mầm",
+    "rune_stone_mam": "Đá Ấn Mầm",
+    "rune_stone_hoa": "Đá Ấn Hỏa",
+    "rune_stone_thuy": "Đá Ấn Thủy",
+    "rune_stone_thach": "Đá Ấn Thạch",
+    "rune_stone_phong": "Đá Ấn Phong",
+    "rune_stone_re": "Đá Ấn Rễ",
+    "rune_stone_nhan": "Đá Ấn Nhãn",
+    "rune_stone_mon": "Đá Ấn Môn",
+    "seal_shield": "Đá Ấn Khiên Lá",
+    "seal_bind": "Đá Ấn Rễ Trói",
+    "seal_bolt": "Đá Ấn Tia Lửa Lam",
+    "seal_sight": "Đá Ấn Mắt Mạch",
+    "seal_gate": "Đá Ấn Cửa Lam",
+    "seal_root_bridge": "Đá Ấn Cầu Rễ",
+    "nature_lam_crystal_s": "Cụm Lam Tinh nhỏ",
+    "nature_lam_crystal_l": "Cụm Lam Tinh lớn",
+    "nature_blue_bell": "Khóm Hoa Lam Tinh",
+    "nature_rot_mushroom": "Cụm Nấm Mục",
+    "nature_black_root": "Rễ Mục",
+    "nature_moon_lotus": "Khóm Sen Trăng",
+    "nature_giant_root_dry": "Rễ Cổ khô",
+    "lam_sap_root": "Rễ nhỏ Nhựa Lam",
+    "spirit_water_source": "Vùng Nước Thác Linh",
+    "firefly": "Đom đóm",
+    "golden_feather": "Lông Vũ Vàng",
+    "alpha_wolf_pelt": "Da Sói Bạch",
+    "silver_scale": "Vảy Bạc",
+    "eel_lord_fang": "Nanh Lươn Chúa",
+    "rot_dust": "Bụi Mục",
+    "toad_skin": "Da cóc đầm",
+    "toad_slime": "Dịch nhờn cóc",
+    "furn_tanning_rack": "Khung thuộc da",
+    "tanned_leather": "Da đã thuộc",
+    "lotus_soup": "Canh Sen",
+    "furn_firefly_jar": "Đèn lọ đom đóm",
+    "white_wolf_coat": "Áo lông Sói Bạch",
+    "fishing_rod_good": "Cần câu của Lão Chài",
+    "hunter_bow_good": "Cung của Khải"
+  },
+  "stations": {
+    "construction": "Khu xây dựng",
+    "workbench": "Bàn thao tác",
+    "campfire": "Lửa trại",
+    "weaving_rack": "Khung dệt",
+    "clay_stove": "Bếp đất",
+    "soaking_vat": "Bể ngâm sợi",
+    "pottery_bench": "Bàn làm gốm",
+    "kiln": "Lò nung đất",
+    "stone_bench": "Bàn ghè đá",
+    "forge": "Lò rèn thô sơ",
+    "grinding_stone": "Cối nghiền đá",
+    "drying_rack": "Giàn phơi",
+    "seed_press": "Bàn ép hạt",
+    "glass_furnace": "Lò thủy tinh",
+    "glass_bench": "Bàn tạo hình thủy tinh",
+    "anvil": "Đe rèn",
+    "windmill": "Cối xay gió",
+    "rune_bench": "Bàn Khắc Ấn",
+    "tanning_rack": "Khung thuộc da"
+  },
+  "main": [
+    {
+      "id": "main:01_ember",
+      "title": "Tàn Lửa Cuối Cùng",
+      "text": "G cạnh Đèn Hiệu: đọc bia Ấn Văn rồi chạm Tàn Lửa.",
+      "target": "L01",
+      "deps": []
+    },
+    {
+      "id": "main:02_village",
+      "title": "Khói Bếp Bên Sông",
+      "text": "Đến Bến Lau phía tây; G cạnh Già Lau để hỏi chuyện.",
+      "target": "L03",
+      "deps": [
+        "main:01_ember"
+      ]
+    },
+    {
+      "id": "main:03_roof",
+      "title": "Mái Nhà Đầu Tiên",
+      "text": "Dựng hoặc sở hữu một căn nhà. Bạn được tự chọn nơi ở.",
+      "target": "L04",
+      "deps": [
+        "main:02_village"
+      ]
+    },
+    {
+      "id": "main:04_spirits",
+      "title": "Tiếng Chuông Mộc Linh",
+      "text": "Theo ba ma trơi ở Hốc Mộc Linh; nhớ màu và đáp lại ba giai điệu.",
+      "target": "L17",
+      "deps": [
+        "main:03_roof"
+      ]
+    },
+    {
+      "id": "main:05_circle",
+      "title": "Vòng Đá Câm Lặng",
+      "text": "Đánh nhẹ bảy menhir theo bích họa Hang Rễ Cổ.",
+      "target": "L06",
+      "deps": [
+        "main:04_spirits"
+      ]
+    },
+    {
+      "id": "main:06_shards",
+      "title": "Ba Mảnh Ấn",
+      "text": "Tìm mảnh ở Tháp Canh, Hồ Gương Trăng, Hang Tinh Thạch; tự chọn thứ tự.",
+      "target": "L07",
+      "deps": [
+        "main:04_spirits"
+      ]
+    },
+    {
+      "id": "main:07_charter",
+      "title": "Hiến Chương Làng",
+      "text": "Lập lãnh địa, có hai cư dân, dựng Trụ Ấn; hiểu Mầm cùng một ấn khác.",
+      "target": "L04",
+      "deps": [
+        "main:04_spirits"
+      ]
+    },
+    {
+      "id": "main:08_rot",
+      "title": "Nhựa Đen Dưới Đầm",
+      "text": "Thanh tẩy ba cột ở Đền Chìm, hạ Vua Slime Mục, nhận mặt nạ trắng.",
+      "target": "L13b",
+      "deps": [
+        "main:04_spirits"
+      ]
+    },
+    {
+      "id": "main:09_dream",
+      "title": "Giấc Mơ Rễ",
+      "text": "Đặt ba Mảnh Ấn vào bàn đá trong đêm trăng tròn; bước qua ký ức.",
+      "target": "L06",
+      "deps": [
+        "main:05_circle",
+        "main:06_shards"
+      ]
+    },
+    {
+      "id": "main:10_heart",
+      "title": "Trái Tim Rừng",
+      "text": "Thắp ba Đèn Rễ bằng Ánh Lam để gỡ khiên Thủ Hộ Rễ; đánh thức Cây Mẹ.",
+      "target": "L15",
+      "deps": [
+        "main:09_dream"
+      ]
+    },
+    {
+      "id": "main:11_second_light",
+      "title": "Đèn Hiệu Thứ Hai",
+      "text": "Trồng Hạt Khởi Nguyên ở làng, Gọi Mầm ba ngày khác nhau; chờ đêm.",
+      "target": "L04",
+      "deps": [
+        "main:10_heart",
+        "main:07_charter"
+      ]
+    }
+  ],
+  "side": [
+    {
+      "id": "side:hunter_lost",
+      "title": "Dấu Chân Không Về",
+      "target": "L10",
+      "text": "Theo dấu vết đến Đồi Sói, cứu Khải."
+    },
+    {
+      "id": "side:alpha_wolf",
+      "title": "Tiếng Hú Bạch Mao",
+      "target": "L14",
+      "text": "Hạ Sói Bạch Mao trong đêm trăng tròn."
+    },
+    {
+      "id": "side:herbs",
+      "title": "Thuốc Cho Bà Mơ",
+      "target": "L03",
+      "text": "Giao 5 Hoa Lam Tinh và 3 bạc hà cho Bà Mơ."
+    },
+    {
+      "id": "side:moon_lotus",
+      "title": "Sen Nở Lúc Trăng Lên",
+      "target": "L08",
+      "text": "Hái Sen Trăng lúc 22:00–02:00."
+    },
+    {
+      "id": "side:fisher",
+      "title": "Ông Lão Và Con Lươn",
+      "target": "L03",
+      "text": "Giao 5 cá chép và 1 cá trê cho Lão Chài."
+    },
+    {
+      "id": "side:beaver_dam",
+      "title": "Đập Hải Ly",
+      "target": "L09",
+      "text": "Tìm đập nhánh sông; chọn giữ dòng tự nhiên hoặc khơi lối vào hang."
+    },
+    {
+      "id": "side:tower_diary",
+      "title": "Nhật Ký Lính Gác",
+      "target": "L07",
+      "text": "Ghép bốn trang nhật ký từ những tàn tích khác nhau."
+    },
+    {
+      "id": "side:fireflies",
+      "title": "Đom Đóm Thắp Đường",
+      "target": "L05",
+      "text": "Bắt 10 đom đóm trong đêm trời quang."
+    },
+    {
+      "id": "side:bridge",
+      "title": "Nối Lại Hai Bờ",
+      "target": "L09",
+      "text": "Góp 20 đá và 10 ván sửa Cầu Đá Cổ."
+    },
+    {
+      "id": "side:smith",
+      "title": "Lò Rèn Nguội",
+      "target": "L03",
+      "text": "Giao 10 quặng sắt và 5 than cho Đồng."
+    },
+    {
+      "id": "side:whisper",
+      "title": "Lời Thì Thầm",
+      "target": "L18",
+      "text": "Nghe bảy lời thì thầm, mỗi đêm một câu."
+    },
+    {
+      "id": "side:petrified",
+      "title": "Những Người Hóa Mộc",
+      "target": "L19",
+      "text": "Tưới Nhựa Lam cho năm cây người."
+    },
+    {
+      "id": "side:floating",
+      "title": "Đá Biết Bay",
+      "target": "L20",
+      "text": "Đánh đá cộng hưởng ở đầu lối để hạ ba bậc đá trong 10 giây. Nhảy qua bảy bậc theo nhịp gió."
+    },
+    {
+      "id": "side:moongate",
+      "title": "Cổng Của Trăng",
+      "target": "L21",
+      "text": "Ghi ba chòm sao trong ba đêm khác nhau."
+    }
+  ],
+  "runes": {
+    "mam": {
+      "name": "Mầm",
+      "glyph": "ᛉ",
+      "color": "#b5ef85"
+    },
+    "hoa": {
+      "name": "Hỏa",
+      "glyph": "△",
+      "color": "#9ff3ec"
+    },
+    "thuy": {
+      "name": "Thủy",
+      "glyph": "≋",
+      "color": "#8cdce9"
+    },
+    "thach": {
+      "name": "Thạch",
+      "glyph": "◇",
+      "color": "#c9d2e1"
+    },
+    "phong": {
+      "name": "Phong",
+      "glyph": "〰",
+      "color": "#c8ffe8"
+    },
+    "re": {
+      "name": "Rễ",
+      "glyph": "Ѱ",
+      "color": "#c5b197"
+    },
+    "nhan": {
+      "name": "Nhãn",
+      "glyph": "◈",
+      "color": "#ddd2f5"
+    },
+    "mon": {
+      "name": "Môn",
+      "glyph": "∩",
+      "color": "#8ce4db"
+    }
+  },
+  "spells": {
+    "light": {
+      "name": "Ánh Lam",
+      "runes": [
+        "hoa",
+        "nhan"
+      ],
+      "cost": 8,
+      "cooldown": 5,
+      "duration": 20,
+      "range": 6,
+      "description": "Sáng quanh người, xua Sương Mục và đốt rễ đen."
+    },
+    "grow": {
+      "name": "Gọi Mầm",
+      "runes": [
+        "mam",
+        "thuy"
+      ],
+      "cost": 15,
+      "cooldown": 1,
+      "duration": 0,
+      "range": 6,
+      "description": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày."
+    },
+    "shield": {
+      "name": "Khiên Lá",
+      "runes": [
+        "mam",
+        "thach"
+      ],
+      "cost": 12,
+      "cooldown": 8,
+      "duration": 8,
+      "range": 0,
+      "description": "Hấp thụ 25 sát thương trong tối đa 8 giây."
+    },
+    "bind": {
+      "name": "Rễ Trói",
+      "runes": [
+        "re",
+        "thach"
+      ],
+      "cost": 14,
+      "cooldown": 10,
+      "duration": 2,
+      "range": 10,
+      "description": "Giữ quái 2 giây, boss 1 giây."
+    },
+    "bolt": {
+      "name": "Tia Lửa Lam",
+      "runes": [
+        "hoa",
+        "phong"
+      ],
+      "cost": 6,
+      "cooldown": 1.2,
+      "duration": 0,
+      "range": 14,
+      "description": "18 sát thương; gấp đôi khi trúng lõi Vua Slime Mục."
+    },
+    "sight": {
+      "name": "Mắt Mạch",
+      "runes": [
+        "nhan",
+        "mon"
+      ],
+      "cost": 5,
+      "cooldown": 5,
+      "duration": 30,
+      "range": 30,
+      "description": "Thấy Linh Mạch, vật ẩn và đá bước ảo."
+    },
+    "gate": {
+      "name": "Cửa Lam",
+      "runes": [
+        "mon",
+        "phong"
+      ],
+      "cost": 20,
+      "cooldown": 300,
+      "duration": 0,
+      "range": 0,
+      "description": "Về Đèn Hiệu hoặc Trụ Lam đã thức gần nhất."
+    },
+    "root_bridge": {
+      "name": "Cầu Rễ",
+      "runes": [
+        "re",
+        "phong"
+      ],
+      "cost": 10,
+      "cooldown": 15,
+      "duration": 20,
+      "range": 12,
+      "description": "Gọi một lối rễ tạm qua đoạn nước trước mặt."
+    }
+  },
+  "moon": [
+    "Không trăng",
+    "Trăng khuyết",
+    "Bán nguyệt",
+    "Trăng tròn"
+  ],
+  "sites": [
+    {
+      "code": "L01",
+      "name": "Đèn Hiệu Khởi Nguyên",
+      "x": 0,
+      "z": 0,
+      "flatRadius": 0,
+      "areaRadius": 18,
+      "kind": "beacon",
+      "reuse": "origin",
+      "quest": "main:01_ember",
+      "id": "lm:l01",
+      "blend": 10,
+      "mapIcon": 0,
+      "image": "/openworld-art/v40/beacon_ember.png",
+      "hint": "Đọc bia bên ngọn đèn để bắt đầu hành trình của người mang Tàn Lửa.",
+      "sources": []
+    },
+    {
+      "code": "L02",
+      "name": "Hang Rễ Cổ",
+      "x": 16,
+      "z": -8,
+      "flatRadius": 0,
+      "areaRadius": 6,
+      "kind": "cave",
+      "reuse": "cave:16:-8",
+      "id": "lm:l02",
+      "blend": 10,
+      "mapIcon": 1,
+      "image": "/openworld-art/v40/lam_sap_root.png",
+      "hint": "Vào hang gần Đèn Hiệu để tìm Nhựa Lam và khám phá bích họa dưới rễ cây.",
+      "sources": []
+    },
+    {
+      "code": "L03",
+      "name": "Làng Bến Lau",
+      "x": -80,
+      "z": 0,
+      "flatRadius": 0,
+      "areaRadius": 36,
+      "kind": "village",
+      "reuse": "town:origin",
+      "quest": "main:02_village",
+      "id": "lm:l03",
+      "blend": 10,
+      "mapIcon": 2,
+      "image": "/openworld-art/v40/npc_elder_lau.png",
+      "hint": "Qua cổng tre treo đèn lam, tìm bảng việc gần chợ để xem lời nhắn của Lão Chài, Bà Mơ và Đồng. Giữa làng có bia đá khắc hình ngọn lửa. Ven sông có bến ván gỗ, nhận ra nhờ hai cụm lau cạnh lối xuống nước.",
+      "sources": []
+    },
+    {
+      "code": "L04",
+      "name": "Thung Lũng Bình Minh",
+      "x": 70,
+      "z": 50,
+      "y": 0,
+      "flatRadius": 26,
+      "blend": 10,
+      "areaRadius": 35,
+      "kind": "meadow",
+      "quest": "main:03_roof",
+      "id": "lm:l04",
+      "mapIcon": 3,
+      "image": "/openworld-art/v40/nature_lam_crystal_s.png",
+      "hint": "Giếng đá cũ và bờ ruộng phủ rêu đánh dấu nền làng. Trong vòng 12 bước quanh Lam Tinh ở giữa thung lũng, cây trồng lớn nhanh hơn 20%. Từ 05:00 đến 06:00, hạt sáng lam bay lên quanh Nút Mạch.",
+      "sources": [
+        {
+          "site": "valley",
+          "x": 70,
+          "z": 50,
+          "kind": "nature_lam_crystal_s",
+          "item": "lam_crystal_shard",
+          "number": 4,
+          "rMin": 7,
+          "rMax": 17,
+          "count": 2,
+          "days": 3,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 1,
+          "size": 1.5
+        }
+      ]
+    },
+    {
+      "code": "L05",
+      "name": "Đồng Hoa Lam Tinh",
+      "x": 116,
+      "z": 80,
+      "flatRadius": 10,
+      "areaRadius": 24,
+      "kind": "meadow",
+      "id": "lm:l05",
+      "blend": 10,
+      "mapIcon": 4,
+      "image": "/openworld-art/v40/nature_blue_bell.png",
+      "hint": "Ban ngày, bướm bay giữa hoa chuông, tầm xuân, bạc hà, bông và lanh. Đọc chữ khắc trên trụ gãy. Lúc 21:00, đứng giữa hình ấn do đom đóm kết thành để nhận Cảm ngộ Đồng Hoa.",
+      "sources": [
+        {
+          "site": "flowers",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_blue_bell",
+          "item": "blue_bell",
+          "number": 14,
+          "rMin": 3,
+          "rMax": 22,
+          "count": 1,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.2
+        },
+        {
+          "site": "flowers_mint",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_mint",
+          "item": "mint_leaf",
+          "number": 4,
+          "rMin": 6,
+          "rMax": 20,
+          "count": 2,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.8
+        },
+        {
+          "site": "flowers_rose",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_rose",
+          "item": "rosehip",
+          "number": 4,
+          "rMin": 6,
+          "rMax": 20,
+          "count": 2,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.8
+        },
+        {
+          "site": "flowers_cotton",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_cotton",
+          "item": "cotton",
+          "number": 4,
+          "rMin": 6,
+          "rMax": 20,
+          "count": 2,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.8
+        },
+        {
+          "site": "flowers_flax",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_flax",
+          "item": "flax_stem",
+          "number": 4,
+          "rMin": 6,
+          "rMax": 20,
+          "count": 2,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.8
+        }
+      ]
+    },
+    {
+      "code": "L06",
+      "name": "Vòng Đá Khởi Nguyên",
+      "x": -18,
+      "z": -172,
+      "flatRadius": 16,
+      "biome": "temperate",
+      "biomeRadius": 30,
+      "kind": "circle",
+      "quest": "main:05_circle",
+      "id": "lm:l06",
+      "areaRadius": 16,
+      "blend": 10,
+      "mapIcon": 5,
+      "image": "/openworld-art/v40/lm_council_table.png",
+      "hint": "Sau khi học chuông Mộc Linh, dùng đòn thường gõ bảy phiến đá theo bích họa ở Hang Rễ Cổ. Lúc bình minh, bóng trên sân chỉ phiến kế tiếp. Nửa đêm, ma trơi bay quanh những tảng đá đang lơ lửng.",
+      "sources": []
+    },
+    {
+      "code": "L07",
+      "name": "Tháp Canh Đổ",
+      "x": -268,
+      "z": -260,
+      "flatRadius": 10,
+      "kind": "tower",
+      "id": "lm:l07",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 6,
+      "image": "/openworld-art/v40/lm_armillary.png",
+      "hint": "Quan sát Thiên Cầu trên tháp. Bốn trang nhật ký tàn tích còn dẫn tới một rương gần chân tháp.",
+      "sources": []
+    },
+    {
+      "code": "L08",
+      "name": "Hồ Gương Trăng",
+      "x": -220,
+      "z": 80,
+      "flatRadius": 0,
+      "areaRadius": 40,
+      "blend": 12,
+      "waterBias": -3,
+      "kind": "lake",
+      "id": "lm:l08",
+      "mapIcon": 7,
+      "image": "/openworld-art/v40/lm_lake_shrine.png",
+      "hint": "Nhìn mặt gương để tìm bốn đá bước dẫn tới Lươn Chúa. Sen Trăng nở từ 22:00 đến trước 02:00.",
+      "sources": [
+        {
+          "site": "lake",
+          "x": -220,
+          "z": 80,
+          "kind": "nature_moon_lotus",
+          "item": "moon_lotus",
+          "number": 8,
+          "rMin": 8,
+          "rMax": 32,
+          "count": 1,
+          "days": 1,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.4
+        }
+      ]
+    },
+    {
+      "code": "L09",
+      "name": "Cầu Đá Cổ",
+      "x": 142,
+      "z": -24,
+      "flatRadius": 0,
+      "areaRadius": 12,
+      "kind": "bridge",
+      "id": "lm:l09",
+      "blend": 10,
+      "mapIcon": 8,
+      "image": "/openworld-art/v40/lm_bridge_broken.png",
+      "hint": "Kiểm tra nhịp giữa bị sập để biết vật liệu sửa cầu qua sông Ngân Lam.",
+      "sources": []
+    },
+    {
+      "code": "L10",
+      "name": "Trại Thợ Săn",
+      "x": 200,
+      "z": -160,
+      "flatRadius": 14,
+      "areaRadius": 22,
+      "kind": "camp",
+      "id": "lm:l10",
+      "blend": 10,
+      "mapIcon": 9,
+      "image": "/openworld-art/v39/prop_tent_torn.png",
+      "hint": "Xem dấu ấn bằng tro trên thân cây và đọc trang cuối của Khải. Nhật ký ghi lại đường đến hang sói.",
+      "sources": []
+    },
+    {
+      "code": "L11",
+      "name": "Thác Tơ Bạc",
+      "x": 348,
+      "z": -232,
+      "flatRadius": 0,
+      "areaRadius": 18,
+      "kind": "waterfall",
+      "id": "lm:l11",
+      "blend": 10,
+      "mapIcon": 10,
+      "image": "/openworld-art/v40/spirit_water_source.png",
+      "hint": "Cầu vồng hiện từ 06:00 đến trước 09:00. Từ 18:00 đến trước 18:30, nước chảy ngược và để lộ hốc đá phía bắc.",
+      "sources": [
+        {
+          "site": "waterfall",
+          "x": 348,
+          "z": -232,
+          "kind": "spirit_water_source",
+          "item": "spirit_water",
+          "number": 1,
+          "rMin": 3,
+          "rMax": 3,
+          "count": 1,
+          "days": 0,
+          "hits": 1,
+          "tool": "vessel",
+          "tier": 0,
+          "size": 1.5
+        }
+      ]
+    },
+    {
+      "code": "L12",
+      "name": "Núi Vọng Phong",
+      "x": 380,
+      "z": -360,
+      "flatRadius": 60,
+      "areaRadius": 70,
+      "blend": 20,
+      "heightBias": 8,
+      "biome": "highland",
+      "biomeRadius": 80,
+      "kind": "mountain",
+      "id": "lm:l12",
+      "mapIcon": 11,
+      "image": "/openworld-art/v39/summit-telescope.png",
+      "hint": "Đứng yên cạnh kính ngắm đồng trong năm giây để nghe giai điệu của ấn Phong.",
+      "sources": []
+    },
+    {
+      "code": "L12b",
+      "name": "Hang Tinh Thạch",
+      "x": 420,
+      "z": -380,
+      "flatRadius": 4,
+      "areaRadius": 8,
+      "kind": "cave",
+      "id": "lm:l12b",
+      "blend": 10,
+      "mapIcon": 12,
+      "image": "/openworld-art/v40/lm_crystal_mirror.png",
+      "hint": "Xoay bốn gương để dẫn tia sáng. Dùng Ánh Lam làm sạch chiếc gương bị Mục bám.",
+      "sources": []
+    },
+    {
+      "code": "L13",
+      "name": "Đầm Lầy Sương Mục",
+      "x": -470,
+      "z": 450,
+      "flatRadius": 0,
+      "areaRadius": 90,
+      "biome": "wetland",
+      "biomeRadius": 110,
+      "kind": "swamp",
+      "id": "lm:l13",
+      "blend": 10,
+      "mapIcon": 13,
+      "image": "/openworld-art/v40/nature_black_root.png",
+      "hint": "Sương tím rút thể lực và gây nhiễm độc nếu ở lâu. Ánh Lam mở khoảng trống quanh bạn và giúp la bàn chỉ đường trở lại. Thuốc kháng Mục bảo vệ bạn khi đi qua sương. Đất bùn làm bước chân chậm và lạnh hơn.",
+      "sources": [
+        {
+          "site": "swamp",
+          "x": -470,
+          "z": 450,
+          "kind": "nature_rot_mushroom",
+          "item": "rot_mushroom",
+          "number": 10,
+          "rMin": 25,
+          "rMax": 65,
+          "count": 2,
+          "days": 2,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.4
+        },
+        {
+          "site": "black_roots",
+          "x": -470,
+          "z": 450,
+          "kind": "nature_black_root",
+          "item": "black_sap",
+          "number": 8,
+          "rMin": 28,
+          "rMax": 65,
+          "count": 2,
+          "days": 3,
+          "hits": 5,
+          "tool": "axe",
+          "tier": 0,
+          "size": 2.3
+        }
+      ]
+    },
+    {
+      "code": "L13b",
+      "name": "Đền Chìm",
+      "x": -458,
+      "z": 474,
+      "flatRadius": 18,
+      "biome": "wetland",
+      "biomeRadius": 110,
+      "danger": 4,
+      "kind": "temple",
+      "quest": "main:08_rot",
+      "id": "lm:l13b",
+      "areaRadius": 18,
+      "blend": 10,
+      "mapIcon": 14,
+      "image": "/openworld-art/v40/lm_sunken_shrine.png",
+      "hint": "Tìm ba cột thanh tẩy trong đền để đối mặt với Vua Slime Mục.",
+      "sources": []
+    },
+    {
+      "code": "L14",
+      "name": "Đồi Sói",
+      "x": 260,
+      "z": 300,
+      "flatRadius": 8,
+      "areaRadius": 28,
+      "kind": "hill",
+      "id": "lm:l14",
+      "blend": 10,
+      "mapIcon": 15,
+      "image": "/openworld-art/v40/monster_wolf_alpha.png",
+      "hint": "Cửa hang sói nằm ở sườn đông, tại (270, 300). Dấu vết của Khải dẫn tới đây.",
+      "sources": []
+    },
+    {
+      "code": "L15",
+      "name": "Cây Mẹ",
+      "x": 0,
+      "z": -566,
+      "flatRadius": 45,
+      "blend": 18,
+      "areaRadius": 55,
+      "danger": 4,
+      "kind": "mother",
+      "quest": "main:10_heart",
+      "id": "lm:l15",
+      "mapIcon": 16,
+      "image": "/openworld-art/v40/lm_mother_tree_sleep.png",
+      "hint": "Theo dấu Mục Khí đến Cây Mẹ. Rễ cổ khô nằm ở rìa khu rừng quanh gốc.",
+      "sources": [
+        {
+          "site": "dried_roots",
+          "x": 0,
+          "z": -566,
+          "kind": "nature_giant_root_dry",
+          "item": "ancient_wood",
+          "number": 5,
+          "rMin": 48,
+          "rMax": 60,
+          "count": 2,
+          "days": 7,
+          "hits": 5,
+          "tool": "axe",
+          "tier": 1,
+          "size": 3
+        }
+      ]
+    },
+    {
+      "code": "L16N",
+      "name": "Cổng Bắc · Rừng Thông Tuyết",
+      "x": 80,
+      "z": -630,
+      "flatRadius": 8,
+      "biome": "taiga",
+      "biomeRadius": 40,
+      "kind": "gate",
+      "id": "lm:l16n",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 17,
+      "image": "/openworld-art/v40/lm_border_gate.png",
+      "hint": "Cổng biên giới phía bắc nằm giữa rừng thông tuyết.",
+      "sources": []
+    },
+    {
+      "code": "L16E",
+      "name": "Cổng Đông",
+      "x": 595,
+      "z": -22,
+      "flatRadius": 8,
+      "kind": "gate",
+      "quest": "main:11_second_light",
+      "id": "lm:l16e",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 18,
+      "image": "/openworld-art/v40/lm_border_gate.png",
+      "hint": "Đèn Hiệu thứ hai đánh dấu mốc mở Cổng Đông của Chương 1.",
+      "sources": []
+    },
+    {
+      "code": "L16S",
+      "name": "Cổng Nam",
+      "x": 0,
+      "z": 630,
+      "flatRadius": 8,
+      "kind": "gate",
+      "id": "lm:l16s",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 19,
+      "image": "/openworld-art/v40/lm_border_gate.png",
+      "hint": "Mốc biên giới ở rìa phía nam Rừng Khởi Nguyên.",
+      "sources": []
+    },
+    {
+      "code": "L16W",
+      "name": "Cổng Tây",
+      "x": -619,
+      "z": 26,
+      "flatRadius": 8,
+      "kind": "gate",
+      "id": "lm:l16w",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 20,
+      "image": "/openworld-art/v40/lm_border_gate.png",
+      "hint": "Mốc biên giới ở rìa phía tây Rừng Khởi Nguyên.",
+      "sources": []
+    },
+    {
+      "code": "L17",
+      "name": "Hốc Mộc Linh",
+      "x": 40,
+      "z": -90,
+      "flatRadius": 12,
+      "areaRadius": 20,
+      "kind": "hollow",
+      "quest": "main:04_spirits",
+      "id": "lm:l17",
+      "blend": 10,
+      "mapIcon": 21,
+      "image": "/openworld-art/v40/lm_spirit_hollow.png",
+      "hint": "Nghe chuông vỏ hạt rồi gõ lại từng giai điệu của Mộc Linh.",
+      "sources": []
+    },
+    {
+      "code": "L18",
+      "name": "Giếng Thì Thầm",
+      "x": -150,
+      "z": -60,
+      "flatRadius": 6,
+      "kind": "well",
+      "id": "lm:l18",
+      "areaRadius": 12,
+      "blend": 10,
+      "mapIcon": 22,
+      "image": "/openworld-art/v40/lm_whisper_well.png",
+      "hint": "Lắng nghe từ 20:00 đến trước 04:00. Dâng một Lam Tinh để xin manh mối về rương.",
+      "sources": []
+    },
+    {
+      "code": "L19",
+      "name": "Vườn Người Hóa Mộc",
+      "x": -284,
+      "z": 168,
+      "flatRadius": 12,
+      "areaRadius": 24,
+      "kind": "garden",
+      "id": "lm:l19",
+      "blend": 10,
+      "mapIcon": 23,
+      "image": "/openworld-art/v40/lm_petrified_person_b.png",
+      "hint": "Trong vòng chín cây người, năm cây có hoa lam giữ ký ức. Tưới một Nhựa Lam vào mỗi gốc ấy.",
+      "sources": []
+    },
+    {
+      "code": "L20",
+      "name": "Rừng Đá Lơ Lửng",
+      "x": 232,
+      "z": -314,
+      "flatRadius": 12,
+      "areaRadius": 28,
+      "kind": "floating",
+      "id": "lm:l20",
+      "blend": 10,
+      "mapIcon": 24,
+      "image": "/openworld-art/v40/lm_floating_stone_m.png",
+      "hint": "Đánh đá cộng hưởng để hạ ba bậc trong mười giây. Lần lượt nhảy qua bảy bậc.",
+      "sources": [
+        {
+          "site": "floating",
+          "x": 232,
+          "z": -314,
+          "kind": "nature_lam_crystal_l",
+          "item": "lam_crystal",
+          "number": 3,
+          "rMin": 17,
+          "rMax": 25,
+          "count": 1,
+          "days": 7,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 2,
+          "size": 2.7
+        }
+      ]
+    },
+    {
+      "code": "L21",
+      "name": "Cổng Nguyệt",
+      "x": -200,
+      "z": -420,
+      "flatRadius": 10,
+      "areaRadius": 18,
+      "kind": "moon",
+      "id": "lm:l21",
+      "blend": 10,
+      "mapIcon": 25,
+      "image": "/openworld-art/v40/lm_moon_gate.png",
+      "hint": "Trở lại trong ba đêm trăng tròn khác nhau, từ 19:00 đến trước 05:00, để ghi chòm sao.",
+      "sources": []
+    }
+  ],
+  "art": {
+    "furn_rune_bench": {
+      "icon": "/openworld-art/v40/furn_rune_bench.png",
+      "world": "/openworld-art/v40/world/furn_rune_bench.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9166666666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        32,
+        33,
+        277,
+        292
+      ]
+    },
+    "lm_spirit_hollow": {
+      "icon": "/openworld-art/v40/lm_spirit_hollow.png",
+      "world": "/openworld-art/v40/world/lm_spirit_hollow.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.96875,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        42,
+        14,
+        280,
+        309
+      ]
+    },
+    "npc_moc_linh": {
+      "icon": "/openworld-art/v40/npc_moc_linh.png",
+      "world": "/openworld-art/v40/world/npc_moc_linh.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.875,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_moc_linh.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        50,
+        44,
+        270,
+        279
+      ]
+    },
+    "lm_menhir_a": {
+      "icon": "/openworld-art/v40/lm_menhir_a.png",
+      "world": "/openworld-art/v40/world/lm_menhir_a.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        102,
+        45,
+        213,
+        299
+      ]
+    },
+    "lm_menhir_b": {
+      "icon": "/openworld-art/v40/lm_menhir_b.png",
+      "world": "/openworld-art/v40/world/lm_menhir_b.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8802083333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        91,
+        33,
+        219,
+        281
+      ]
+    },
+    "lm_menhir_c": {
+      "icon": "/openworld-art/v40/lm_menhir_c.png",
+      "world": "/openworld-art/v40/world/lm_menhir_c.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8489583333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        73,
+        55,
+        246,
+        272
+      ]
+    },
+    "lm_council_table": {
+      "icon": "/openworld-art/v40/lm_council_table.png",
+      "world": "/openworld-art/v40/world/lm_council_table.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8333333333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        33,
+        73,
+        286,
+        267
+      ]
+    },
+    "lam_crystal_shard": {
+      "icon": "/openworld-art/v40/lam_crystal_shard.png",
+      "world": "/openworld-art/v40/world/lam_crystal_shard.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7552083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        82,
+        80,
+        220,
+        240
+      ]
+    },
+    "lam_crystal": {
+      "icon": "/openworld-art/v40/lam_crystal.png",
+      "world": "/openworld-art/v40/world/lam_crystal.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9114583333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        96,
+        36,
+        216,
+        290
+      ]
+    },
+    "blue_bell": {
+      "icon": "/openworld-art/v40/blue_bell.png",
+      "world": "/openworld-art/v40/world/blue_bell.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8802083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        65,
+        48,
+        247,
+        280
+      ]
+    },
+    "lam_sap": {
+      "icon": "/openworld-art/v40/lam_sap.png",
+      "world": "/openworld-art/v40/world/lam_sap.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7864583333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        90,
+        245,
+        250
+      ]
+    },
+    "black_sap": {
+      "icon": "/openworld-art/v40/black_sap.png",
+      "world": "/openworld-art/v40/world/black_sap.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.78125,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        75,
+        79,
+        244,
+        249
+      ]
+    },
+    "moon_lotus": {
+      "icon": "/openworld-art/v40/moon_lotus.png",
+      "world": "/openworld-art/v40/world/moon_lotus.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8072916666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        57,
+        61,
+        262,
+        256
+      ]
+    },
+    "rot_mushroom": {
+      "icon": "/openworld-art/v40/rot_mushroom.png",
+      "world": "/openworld-art/v40/world/rot_mushroom.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.875,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        55,
+        57,
+        250,
+        279
+      ]
+    },
+    "ancient_wood": {
+      "icon": "/openworld-art/v40/ancient_wood.png",
+      "world": "/openworld-art/v40/world/ancient_wood.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7552083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        65,
+        87,
+        255,
+        240
+      ]
+    },
+    "spirit_water": {
+      "icon": "/openworld-art/v40/spirit_water.png",
+      "world": "/openworld-art/v40/world/spirit_water.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8229166666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        50,
+        231,
+        263
+      ]
+    },
+    "mana_potion": {
+      "icon": "/openworld-art/v40/mana_potion.png",
+      "world": "/openworld-art/v40/world/mana_potion.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.859375,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        81,
+        46,
+        227,
+        274
+      ]
+    },
+    "rot_antidote": {
+      "icon": "/openworld-art/v40/rot_antidote.png",
+      "world": "/openworld-art/v40/world/rot_antidote.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8697916666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        76,
+        46,
+        242,
+        277
+      ]
+    },
+    "root_staff": {
+      "icon": "/openworld-art/v40/root_staff.png",
+      "world": "/openworld-art/v40/world/root_staff.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9427083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        31,
+        249,
+        300
+      ]
+    },
+    "furn_rune_pillar": {
+      "icon": "/openworld-art/v40/furn_rune_pillar.png",
+      "world": "/openworld-art/v40/world/furn_rune_pillar.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9114583333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        100,
+        27,
+        219,
+        292
+      ]
+    },
+    "furn_boundary_stake": {
+      "icon": "/openworld-art/v40/furn_boundary_stake.png",
+      "world": "/openworld-art/v40/world/furn_boundary_stake.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.84375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        121,
+        39,
+        245,
+        269
+      ]
+    },
+    "seal_light": {
+      "icon": "/openworld-art/v40/seal_light.png",
+      "world": "/openworld-art/v40/world/seal_light.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        59,
+        45,
+        261,
+        273
+      ]
+    },
+    "seal_grow": {
+      "icon": "/openworld-art/v40/seal_grow.png",
+      "world": "/openworld-art/v40/world/seal_grow.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8177083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        64,
+        53,
+        249,
+        261
+      ]
+    },
+    "rune_stone_mam": {
+      "icon": "/openworld-art/v40/rune_stone_mam.png",
+      "world": "/openworld-art/v40/world/rune_stone_mam.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        58,
+        72,
+        257,
+        252
+      ]
+    },
+    "rune_stone_hoa": {
+      "icon": "/openworld-art/v40/rune_stone_hoa.png",
+      "world": "/openworld-art/v40/world/rune_stone_hoa.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        54,
+        70,
+        265,
+        252
+      ]
+    },
+    "rune_stone_thuy": {
+      "icon": "/openworld-art/v40/rune_stone_thuy.png",
+      "world": "/openworld-art/v40/world/rune_stone_thuy.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.765625,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        65,
+        86,
+        254,
+        244
+      ]
+    },
+    "rune_stone_thach": {
+      "icon": "/openworld-art/v40/rune_stone_thach.png",
+      "world": "/openworld-art/v40/world/rune_stone_thach.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.828125,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        47,
+        67,
+        264,
+        264
+      ]
+    },
+    "rune_stone_phong": {
+      "icon": "/openworld-art/v40/rune_stone_phong.png",
+      "world": "/openworld-art/v40/world/rune_stone_phong.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.796875,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        63,
+        79,
+        255,
+        254
+      ]
+    },
+    "rune_stone_re": {
+      "icon": "/openworld-art/v40/rune_stone_re.png",
+      "world": "/openworld-art/v40/world/rune_stone_re.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7708333333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        62,
+        86,
+        250,
+        246
+      ]
+    },
+    "rune_stone_nhan": {
+      "icon": "/openworld-art/v40/rune_stone_nhan.png",
+      "world": "/openworld-art/v40/world/rune_stone_nhan.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.78125,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        92,
+        247,
+        249
+      ]
+    },
+    "rune_stone_mon": {
+      "icon": "/openworld-art/v40/rune_stone_mon.png",
+      "world": "/openworld-art/v40/world/rune_stone_mon.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7760416666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        64,
+        77,
+        255,
+        247
+      ]
+    },
+    "seal_shield": {
+      "icon": "/openworld-art/v40/seal_shield.png",
+      "world": "/openworld-art/v40/world/seal_shield.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8802083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        59,
+        41,
+        260,
+        281
+      ]
+    },
+    "seal_bind": {
+      "icon": "/openworld-art/v40/seal_bind.png",
+      "world": "/openworld-art/v40/world/seal_bind.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        61,
+        54,
+        258,
+        271
+      ]
+    },
+    "seal_bolt": {
+      "icon": "/openworld-art/v40/seal_bolt.png",
+      "world": "/openworld-art/v40/world/seal_bolt.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8958333333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        47,
+        31,
+        268,
+        286
+      ]
+    },
+    "seal_sight": {
+      "icon": "/openworld-art/v40/seal_sight.png",
+      "world": "/openworld-art/v40/world/seal_sight.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        61,
+        39,
+        257,
+        272
+      ]
+    },
+    "seal_gate": {
+      "icon": "/openworld-art/v40/seal_gate.png",
+      "world": "/openworld-art/v40/world/seal_gate.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        50,
+        53,
+        266,
+        272
+      ]
+    },
+    "seal_root_bridge": {
+      "icon": "/openworld-art/v40/seal_root_bridge.png",
+      "world": "/openworld-art/v40/world/seal_root_bridge.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.921875,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        58,
+        29,
+        259,
+        294
+      ]
+    },
+    "nature_lam_crystal_s": {
+      "icon": "/openworld-art/v40/nature_lam_crystal_s.png",
+      "world": "/openworld-art/v40/world/nature_lam_crystal_s.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.828125,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        83,
+        55,
+        235,
+        264
+      ]
+    },
+    "nature_lam_crystal_l": {
+      "icon": "/openworld-art/v40/nature_lam_crystal_l.png",
+      "world": "/openworld-art/v40/world/nature_lam_crystal_l.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9635416666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        54,
+        16,
+        261,
+        306
+      ]
+    },
+    "nature_blue_bell": {
+      "icon": "/openworld-art/v40/nature_blue_bell.png",
+      "world": "/openworld-art/v40/world/nature_blue_bell.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        50,
+        35,
+        257,
+        299
+      ]
+    },
+    "nature_rot_mushroom": {
+      "icon": "/openworld-art/v40/nature_rot_mushroom.png",
+      "world": "/openworld-art/v40/world/nature_rot_mushroom.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.875,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        47,
+        244,
+        279
+      ]
+    },
+    "nature_black_root": {
+      "icon": "/openworld-art/v40/nature_black_root.png",
+      "world": "/openworld-art/v40/world/nature_black_root.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8333333333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        35,
+        56,
+        278,
+        266
+      ]
+    },
+    "nature_moon_lotus": {
+      "icon": "/openworld-art/v40/nature_moon_lotus.png",
+      "world": "/openworld-art/v40/world/nature_moon_lotus.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8177083333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        62,
+        65,
+        249,
+        260
+      ]
+    },
+    "nature_giant_root_dry": {
+      "icon": "/openworld-art/v40/nature_giant_root_dry.png",
+      "world": "/openworld-art/v40/world/nature_giant_root_dry.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8385416666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        10,
+        74,
+        310,
+        268
+      ]
+    },
+    "spirit_water_source": {
+      "icon": "/openworld-art/v40/spirit_water_source.png",
+      "world": "/openworld-art/v40/world/spirit_water_source.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        60,
+        55,
+        258,
+        273
+      ]
+    },
+    "spirit_wisp": {
+      "icon": "/openworld-art/v40/spirit_wisp.png",
+      "world": "/openworld-art/v40/world/spirit_wisp.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7083333333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        115,
+        93,
+        216,
+        224
+      ]
+    },
+    "lam_sap_root": {
+      "icon": "/openworld-art/v40/lam_sap_root.png",
+      "world": "/openworld-art/v40/world/lam_sap_root.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8958333333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        80,
+        33,
+        234,
+        285
+      ]
+    },
+    "boss_slime_king_rot": {
+      "icon": "/openworld-art/v40/boss_slime_king_rot.png",
+      "world": "/openworld-art/v40/world/boss_slime_king_rot.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8958333333333334,
+      "type": "boss",
+      "atlas": "/openworld-art/v40/actors/boss_slime_king_rot.png",
+      "frameSize": 128,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        38,
+        34,
+        284,
+        286
+      ]
+    },
+    "boss_root_guardian": {
+      "icon": "/openworld-art/v40/boss_root_guardian.png",
+      "world": "/openworld-art/v40/world/boss_root_guardian.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "boss",
+      "atlas": "/openworld-art/v40/actors/boss_root_guardian.png",
+      "frameSize": 128,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        30,
+        30,
+        289,
+        290
+      ]
+    },
+    "monster_wolf_alpha": {
+      "icon": "/openworld-art/v40/monster_wolf_alpha.png",
+      "world": "/openworld-art/v40/world/monster_wolf_alpha.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_wolf_alpha.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        48,
+        32,
+        273,
+        289
+      ]
+    },
+    "monster_eel_lord": {
+      "icon": "/openworld-art/v40/monster_eel_lord.png",
+      "world": "/openworld-art/v40/world/monster_eel_lord.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8854166666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_eel_lord.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        52,
+        31,
+        266,
+        282
+      ]
+    },
+    "lm_armillary": {
+      "icon": "/openworld-art/v40/lm_armillary.png",
+      "world": "/openworld-art/v40/world/lm_armillary.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9791666666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        48,
+        5,
+        269,
+        313
+      ]
+    },
+    "lm_mural_eight": {
+      "icon": "/openworld-art/v40/lm_mural_eight.png",
+      "world": "/openworld-art/v40/world/lm_mural_eight.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7447916666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        32,
+        82,
+        286,
+        237
+      ]
+    },
+    "lm_lake_shrine": {
+      "icon": "/openworld-art/v40/lm_lake_shrine.png",
+      "world": "/openworld-art/v40/world/lm_lake_shrine.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.953125,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        41,
+        15,
+        283,
+        304
+      ]
+    },
+    "lm_mirror_stepstone": {
+      "icon": "/openworld-art/v40/lm_mirror_stepstone.png",
+      "world": "/openworld-art/v40/world/lm_mirror_stepstone.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8072916666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        23,
+        62,
+        297,
+        257
+      ]
+    },
+    "lm_crystal_mirror": {
+      "icon": "/openworld-art/v40/lm_crystal_mirror.png",
+      "world": "/openworld-art/v40/world/lm_crystal_mirror.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9166666666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        70,
+        31,
+        242,
+        292
+      ]
+    },
+    "lm_rune_door": {
+      "icon": "/openworld-art/v40/lm_rune_door.png",
+      "world": "/openworld-art/v40/world/lm_rune_door.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9479166666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        42,
+        23,
+        272,
+        303
+      ]
+    },
+    "lm_purify_pillar": {
+      "icon": "/openworld-art/v40/lm_purify_pillar.png",
+      "world": "/openworld-art/v40/world/lm_purify_pillar.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9010416666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        110,
+        22,
+        208,
+        288
+      ]
+    },
+    "lm_root_lantern": {
+      "icon": "/openworld-art/v40/lm_root_lantern.png",
+      "world": "/openworld-art/v40/world/lm_root_lantern.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9270833333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        92,
+        23,
+        226,
+        296
+      ]
+    },
+    "lm_root_lantern_on": {
+      "icon": "/openworld-art/v40/lm_root_lantern_on.png",
+      "world": "/openworld-art/v40/world/lm_root_lantern_on.png",
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in; mechanical extraction of frame 6"
+    },
+    "lm_floating_stone_s": {
+      "icon": "/openworld-art/v40/lm_floating_stone_s.png",
+      "world": "/openworld-art/v40/world/lm_floating_stone_s.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.84375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        67,
+        48,
+        251,
+        268
+      ]
+    },
+    "lm_floating_stone_m": {
+      "icon": "/openworld-art/v40/lm_floating_stone_m.png",
+      "world": "/openworld-art/v40/world/lm_floating_stone_m.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8645833333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        62,
+        35,
+        255,
+        275
+      ]
+    },
+    "lm_floating_stone_l": {
+      "icon": "/openworld-art/v40/lm_floating_stone_l.png",
+      "world": "/openworld-art/v40/world/lm_floating_stone_l.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.890625,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        53,
+        27,
+        260,
+        284
+      ]
+    },
+    "lm_whisper_well": {
+      "icon": "/openworld-art/v40/lm_whisper_well.png",
+      "world": "/openworld-art/v40/world/lm_whisper_well.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9635416666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        35,
+        6,
+        285,
+        307
+      ]
+    },
+    "beacon_ember": {
+      "icon": "/openworld-art/v40/beacon_ember.png",
+      "world": "/openworld-art/v40/world/beacon_ember.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.921875,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        84,
+        28,
+        235,
+        294
+      ]
+    },
+    "seal_shard_1": {
+      "icon": "/openworld-art/v40/seal_shard_1.png",
+      "world": "/openworld-art/v40/world/seal_shard_1.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        94,
+        35,
+        222,
+        289
+      ]
+    },
+    "seal_shard_2": {
+      "icon": "/openworld-art/v40/seal_shard_2.png",
+      "world": "/openworld-art/v40/world/seal_shard_2.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8854166666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        88,
+        38,
+        221,
+        283
+      ]
+    },
+    "seal_shard_3": {
+      "icon": "/openworld-art/v40/seal_shard_3.png",
+      "world": "/openworld-art/v40/world/seal_shard_3.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        87,
+        49,
+        223,
+        273
+      ]
+    },
+    "origin_seed": {
+      "icon": "/openworld-art/v40/origin_seed.png",
+      "world": "/openworld-art/v40/world/origin_seed.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8489583333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        82,
+        40,
+        237,
+        269
+      ]
+    },
+    "rot_core_purified": {
+      "icon": "/openworld-art/v40/rot_core_purified.png",
+      "world": "/openworld-art/v40/world/rot_core_purified.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7760416666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        69,
+        67,
+        249,
+        248
+      ]
+    },
+    "journal_page": {
+      "icon": "/openworld-art/v40/journal_page.png",
+      "world": "/openworld-art/v40/world/journal_page.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8229166666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        57,
+        59,
+        258,
+        262
+      ]
+    },
+    "village_charter": {
+      "icon": "/openworld-art/v40/village_charter.png",
+      "world": "/openworld-art/v40/world/village_charter.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7864583333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        36,
+        61,
+        283,
+        250
+      ]
+    },
+    "item_white_mask": {
+      "icon": "/openworld-art/v40/item_white_mask.png",
+      "world": "/openworld-art/v40/world/item_white_mask.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9322916666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        10,
+        21,
+        309,
+        297
+      ]
+    },
+    "npc_elder_lau": {
+      "icon": "/openworld-art/v40/npc_elder_lau.png",
+      "world": "/openworld-art/v40/world/npc_elder_lau.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7395833333333334,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_elder_lau.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        108,
+        81,
+        214,
+        235
+      ]
+    },
+    "seed_origin_sprout": {
+      "icon": "/openworld-art/v40/seed_origin_sprout.png",
+      "world": "/openworld-art/v40/world/seed_origin_sprout.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.703125,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        104,
+        108,
+        204,
+        224
+      ]
+    },
+    "seed_origin_sapling": {
+      "icon": "/openworld-art/v40/seed_origin_sapling.png",
+      "world": "/openworld-art/v40/world/seed_origin_sapling.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8229166666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        91,
+        55,
+        225,
+        263
+      ]
+    },
+    "seed_origin_awake": {
+      "icon": "/openworld-art/v40/seed_origin_awake.png",
+      "world": "/openworld-art/v40/world/seed_origin_awake.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        43,
+        30,
+        276,
+        289
+      ]
+    },
+    "lm_mother_tree_sleep": {
+      "icon": "/openworld-art/v40/lm_mother_tree_sleep.png",
+      "world": "/openworld-art/v40/world/lm_mother_tree_sleep.png",
+      "width": 768,
+      "height": 960,
+      "foot": 0.9854166666666667,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        36,
+        2,
+        282,
+        314
+      ]
+    },
+    "lm_mother_tree_awake": {
+      "icon": "/openworld-art/v40/lm_mother_tree_awake.png",
+      "world": "/openworld-art/v40/world/lm_mother_tree_awake.png",
+      "width": 768,
+      "height": 960,
+      "foot": 0.984375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        38,
+        3,
+        280,
+        314
+      ]
+    },
+    "lm_sunken_shrine": {
+      "icon": "/openworld-art/v40/lm_sunken_shrine.png",
+      "world": "/openworld-art/v40/world/lm_sunken_shrine.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8645833333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        38,
+        43,
+        281,
+        276
+      ]
+    },
+    "lm_moon_gate": {
+      "icon": "/openworld-art/v40/lm_moon_gate.png",
+      "world": "/openworld-art/v40/world/lm_moon_gate.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        49,
+        5,
+        270,
+        298
+      ]
+    },
+    "lm_border_gate": {
+      "icon": "/openworld-art/v40/lm_border_gate.png",
+      "world": "/openworld-art/v40/world/lm_border_gate.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9322916666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        33,
+        26,
+        282,
+        297
+      ]
+    },
+    "lm_petrified_person_a": {
+      "icon": "/openworld-art/v40/lm_petrified_person_a.png",
+      "world": "/openworld-art/v40/world/lm_petrified_person_a.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9583333333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        61,
+        16,
+        258,
+        305
+      ]
+    },
+    "lm_petrified_person_b": {
+      "icon": "/openworld-art/v40/lm_petrified_person_b.png",
+      "world": "/openworld-art/v40/world/lm_petrified_person_b.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        73,
+        19,
+        241,
+        299
+      ]
+    },
+    "lm_petrified_person_c": {
+      "icon": "/openworld-art/v40/lm_petrified_person_c.png",
+      "world": "/openworld-art/v40/world/lm_petrified_person_c.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8854166666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        54,
+        38,
+        265,
+        282
+      ]
+    },
+    "lm_bridge_old": {
+      "icon": "/openworld-art/v40/lm_bridge_old.png",
+      "world": "/openworld-art/v40/world/lm_bridge_old.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8229166666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        49,
+        63,
+        280,
+        263
+      ]
+    },
+    "lm_watchtower_ruin": {
+      "icon": "/openworld-art/v40/lm_watchtower_ruin.png",
+      "world": "/openworld-art/v40/world/lm_watchtower_ruin.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.984375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        83,
+        3,
+        224,
+        314
+      ]
+    },
+    "lm_bridge_broken": {
+      "icon": "/openworld-art/v40/lm_bridge_broken.png",
+      "world": "/openworld-art/v40/world/lm_bridge_broken.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8020833333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        41,
+        62,
+        281,
+        256
+      ]
+    },
+    "monster_moss_slime": {
+      "icon": "/openworld-art/v40/monster_moss_slime.png",
+      "world": "/openworld-art/v40/world/monster_moss_slime.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8385416666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_moss_slime.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        40,
+        51,
+        280,
+        268
+      ]
+    },
+    "monster_bog_slime": {
+      "icon": "/openworld-art/v40/monster_bog_slime.png",
+      "world": "/openworld-art/v40/world/monster_bog_slime.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_bog_slime.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        37,
+        67,
+        283,
+        253
+      ]
+    },
+    "monster_rot_shade": {
+      "icon": "/openworld-art/v40/monster_rot_shade.png",
+      "world": "/openworld-art/v40/world/monster_rot_shade.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.890625,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_rot_shade.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        53,
+        36,
+        267,
+        284
+      ]
+    },
+    "monster_swamp_toad": {
+      "icon": "/openworld-art/v40/monster_swamp_toad.png",
+      "world": "/openworld-art/v40/world/monster_swamp_toad.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8072916666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/monster_swamp_toad.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        37,
+        60,
+        283,
+        258
+      ]
+    },
+    "lotus_soup": {
+      "icon": "/openworld-art/v40/lotus_soup.png",
+      "world": "/openworld-art/v40/world/lotus_soup.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8072916666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        68,
+        57,
+        250,
+        258
+      ]
+    },
+    "furn_firefly_jar": {
+      "icon": "/openworld-art/v40/furn_firefly_jar.png",
+      "world": "/openworld-art/v40/world/furn_firefly_jar.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9010416666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        91,
+        23,
+        224,
+        287
+      ]
+    },
+    "firefly": {
+      "icon": "/openworld-art/v40/firefly.png",
+      "world": "/openworld-art/v40/world/firefly.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        56,
+        77,
+        256,
+        251
+      ]
+    },
+    "golden_feather": {
+      "icon": "/openworld-art/v40/golden_feather.png",
+      "world": "/openworld-art/v40/world/golden_feather.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8385416666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        54,
+        55,
+        272,
+        268
+      ]
+    },
+    "alpha_wolf_pelt": {
+      "icon": "/openworld-art/v40/alpha_wolf_pelt.png",
+      "world": "/openworld-art/v40/world/alpha_wolf_pelt.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7395833333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        58,
+        76,
+        260,
+        236
+      ]
+    },
+    "white_wolf_coat": {
+      "icon": "/openworld-art/v40/white_wolf_coat.png",
+      "world": "/openworld-art/v40/world/white_wolf_coat.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.859375,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        43,
+        47,
+        269,
+        274
+      ]
+    },
+    "fishing_rod_good": {
+      "icon": "/openworld-art/v40/fishing_rod_good.png",
+      "world": "/openworld-art/v40/world/fishing_rod_good.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8802083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        35,
+        43,
+        283,
+        280
+      ]
+    },
+    "hunter_bow_good": {
+      "icon": "/openworld-art/v40/hunter_bow_good.png",
+      "world": "/openworld-art/v40/world/hunter_bow_good.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8854166666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        49,
+        36,
+        275,
+        283
+      ]
+    },
+    "silver_scale": {
+      "icon": "/openworld-art/v40/silver_scale.png",
+      "world": "/openworld-art/v40/world/silver_scale.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8125,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        46,
+        63,
+        260,
+        258
+      ]
+    },
+    "eel_lord_fang": {
+      "icon": "/openworld-art/v40/eel_lord_fang.png",
+      "world": "/openworld-art/v40/world/eel_lord_fang.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        82,
+        68,
+        248,
+        253
+      ]
+    },
+    "rot_dust": {
+      "icon": "/openworld-art/v40/rot_dust.png",
+      "world": "/openworld-art/v40/world/rot_dust.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8229166666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        71,
+        63,
+        248,
+        262
+      ]
+    },
+    "toad_skin": {
+      "icon": "/openworld-art/v40/toad_skin.png",
+      "world": "/openworld-art/v40/world/toad_skin.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.75,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        72,
+        88,
+        248,
+        239
+      ]
+    },
+    "toad_slime": {
+      "icon": "/openworld-art/v40/toad_slime.png",
+      "world": "/openworld-art/v40/world/toad_slime.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7552083333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        71,
+        86,
+        249,
+        241
+      ]
+    },
+    "npc_herbalist_mo": {
+      "icon": "/openworld-art/v40/npc_herbalist_mo.png",
+      "world": "/openworld-art/v40/world/npc_herbalist_mo.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_herbalist_mo.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        73,
+        30,
+        244,
+        290
+      ]
+    },
+    "npc_hunter_khai": {
+      "icon": "/openworld-art/v40/npc_hunter_khai.png",
+      "world": "/openworld-art/v40/world/npc_hunter_khai.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.90625,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_hunter_khai.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        92,
+        31,
+        228,
+        289
+      ]
+    },
+    "npc_hunter_khai_wounded": {
+      "icon": "/openworld-art/v40/npc_hunter_khai_wounded.png",
+      "world": "/openworld-art/v40/world/npc_hunter_khai_wounded.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8541666666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        66,
+        63,
+        255,
+        273
+      ]
+    },
+    "npc_smith_dong": {
+      "icon": "/openworld-art/v40/npc_smith_dong.png",
+      "world": "/openworld-art/v40/world/npc_smith_dong.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9010416666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_smith_dong.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        65,
+        30,
+        255,
+        289
+      ]
+    },
+    "npc_fisher_chai": {
+      "icon": "/openworld-art/v40/npc_fisher_chai.png",
+      "world": "/openworld-art/v40/world/npc_fisher_chai.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.890625,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_fisher_chai.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        69,
+        36,
+        251,
+        285
+      ]
+    },
+    "furn_tanning_rack": {
+      "icon": "/openworld-art/v40/furn_tanning_rack.png",
+      "world": "/openworld-art/v40/world/furn_tanning_rack.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8697916666666666,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        42,
+        57,
+        260,
+        278
+      ]
+    },
+    "tanned_leather": {
+      "icon": "/openworld-art/v40/tanned_leather.png",
+      "world": "/openworld-art/v40/world/tanned_leather.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7395833333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        67,
+        95,
+        248,
+        236
+      ]
+    },
+    "lm_beaver_dam": {
+      "icon": "/openworld-art/v40/lm_beaver_dam.png",
+      "world": "/openworld-art/v40/world/lm_beaver_dam.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7395833333333334,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        38,
+        67,
+        277,
+        236
+      ]
+    },
+    "lm_ley_chest": {
+      "icon": "/openworld-art/v40/lm_ley_chest.png",
+      "world": "/openworld-art/v40/world/lm_ley_chest.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.8125,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        57,
+        67,
+        262,
+        258
+      ]
+    },
+    "memory_fragment": {
+      "icon": "/openworld-art/v40/memory_fragment.png",
+      "world": "/openworld-art/v40/world/memory_fragment.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7708333333333334,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        80,
+        66,
+        249,
+        246
+      ]
+    },
+    "bone_charm": {
+      "icon": "/openworld-art/v40/bone_charm.png",
+      "world": "/openworld-art/v40/world/bone_charm.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9322916666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        96,
+        20,
+        221,
+        298
+      ]
+    },
+    "red_sand_pouch": {
+      "icon": "/openworld-art/v40/red_sand_pouch.png",
+      "world": "/openworld-art/v40/world/red_sand_pouch.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.7916666666666666,
+      "type": "item",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        88,
+        95,
+        227,
+        251
+      ]
+    },
+    "lm_moon_gate_dormant": {
+      "icon": "/openworld-art/v40/lm_moon_gate_dormant.png",
+      "world": "/openworld-art/v40/world/lm_moon_gate_dormant.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9375,
+      "type": "world",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        51,
+        5,
+        268,
+        298
+      ]
+    },
+    "spirit_deer": {
+      "icon": "/openworld-art/v40/spirit_deer.png",
+      "world": "/openworld-art/v40/world/spirit_deer.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9010416666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/spirit_deer.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        84,
+        32,
+        236,
+        288
+      ]
+    },
+    "npc_ghost_watchman": {
+      "icon": "/openworld-art/v40/npc_ghost_watchman.png",
+      "world": "/openworld-art/v40/world/npc_ghost_watchman.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.9010416666666666,
+      "type": "actor",
+      "atlas": "/openworld-art/v40/actors/npc_ghost_watchman.png",
+      "frameSize": 64,
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        66,
+        33,
+        254,
+        287
+      ]
+    },
+    "fx_light_orb": {
+      "icon": "/openworld-art/v40/fx_light_orb.png",
+      "world": "/openworld-art/v40/world/fx_light_orb.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.5677083333333334,
+      "type": "vfx",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        23,
+        137,
+        301,
+        180
+      ]
+    },
+    "fx_grow_burst": {
+      "icon": "/openworld-art/v40/fx_grow_burst.png",
+      "world": "/openworld-art/v40/world/fx_grow_burst.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.5572916666666666,
+      "type": "vfx",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        16,
+        140,
+        317,
+        177
+      ]
+    },
+    "fx_leaf_shield": {
+      "icon": "/openworld-art/v40/fx_leaf_shield.png",
+      "world": "/openworld-art/v40/world/fx_leaf_shield.png",
+      "width": 192,
+      "height": 192,
+      "foot": 0.5625,
+      "type": "vfx",
+      "source": "imagegen built-in",
+      "normal": "luminance-gradient bake; generated alpha preserved",
+      "iconBounds": [
+        3,
+        138,
+        316,
+        178
+      ]
+    }
+  }
+}

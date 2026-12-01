@@ -1,0 +1,64 @@
+✔ catalog has the requested counts, unique identities and one distinct image per entry (8.4151ms)
+✔ all nature yields and material sources are reciprocal; wood has many tree sources (2.2241ms)
+✔ every manufactured item has a valid nonempty recipe, a station and no dependency cycles (3.9388ms)
+✔ glass bottle is gated behind glass making; homes and equipment have complete specifications (1.8219ms)
+✔ every illustration exists as its own PNG file (384.435ms)
+✔ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (168.596ms)
+✔ resources and enemies reject wrong elevation, out-of-range and repeated swings; moving away cancels impact (15.7663ms)
+✔ building spends nothing for water, occupied, sloped or distant ground (3.6049ms)
+✖ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (31.5391ms)
+✔ malformed saves start clean; dead saves restore honestly; exploration streams creatures without resurrecting kills (32.8893ms)
+✔ 50 authored resources use their own ground-registered art, excluding water terrain (1461.6453ms)
+✔ every source drops only its authored materials; pickup and save retain all new raw identities (76.4264ms)
+✔ all live nature sprites have matching, varied front-facing unit normals (2941.6388ms)
+✔ forest elevation preserves the camp and produces mountains, connected wet channels and varied stands deterministically (862.342ms)
+✔ wildlife designs have 24 species and 42 unique materials with explicit habitats and acquisition (52.9619ms)
+✔ starter area has no hostile spawns or damage; legacy camp slimes are retired safely (441.4858ms)
+✔ well-fed safe rest heals a critical player in under two minutes; poison and combat block regeneration (290.7262ms)
+✔ auto pickup obeys room, height, radius, item conservation and explicit player drops (29.2126ms)
+✔ slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight (14.0407ms)
+✔ difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight (1.2063ms)
+✔ new terrain is dry and flat within the starter ring and has viable towns across five seeds (1381.7856ms)
+✔ site sampling retries rejected positions, preserves deterministic order and honours dead zones (2.0495ms)
+✔ frontier towns vary their roads, remain connected and face every entrance toward a road (50.8004ms)
+✔ caves support tiered sizes, connected floors, a modest tutorial and rare deep ore gates (658.6552ms)
+✔ cave entrances have a 40 percent sector gate and stay away from the starter area except the tutorial (8.3619ms)
+✔ 100,000 discovered cells and pins survive bitmap round trips without a discovery cap (363.9964ms)
+✔ waystone travel charges one cooldown, persists activation and provides a respawn anchor (2.6899ms)
+✔ new cave enemies telegraph attacks; exploder damage is escapable and ranged shots hit walls (9.6764ms)
+✔ cold drains energy before health; hot daytime has real thirst and temperature pressure (9.762ms)
+✔ merchant specialties are stable, differ between towns, and cannot be flipped for free money (2.593ms)
+✔ gamepad avoids drift and repeat toggles; dodge spends a bounded cooldown without movement teleportation (2.1089ms)
+✔ settings reject invalid numbers; the LRU evicts incrementally and retains recently used terrain (1.0924ms)
+✔ tutorial, poison duration and the new world profile persist, while dead players cannot collect (2.8639ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7710.2269
+
+✖ failing tests:
+
+test at tests\openworld-adventure.test.mjs:72:1
+✖ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (31.5391ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  92 !== 86
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-adventure.test.mjs:85:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 92,
+    expected: 86,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

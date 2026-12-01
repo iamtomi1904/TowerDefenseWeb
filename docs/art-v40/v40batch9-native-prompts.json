@@ -1,0 +1,27 @@
+[
+  {
+    "id": "lm_bridge_broken",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v40\\sources\\lm_bridge_old.png",
+    "prompt": "Edit this isometric pixel-art stone bridge into its RUINED, NOT YET REPAIRED state. Preserve exact view, scale, stone palette and ivy. The middle section of the walkway and arch has collapsed, leaving TWO substantial separate stone bridge ends with a broad impassable gap in the middle. Two moss-covered small animal stone finials at the ends. Keep outside footprint and transparent margins. Remove water art and any external ground. Crisp game pixel art, actual transparent alpha, one isolated bridge object, no captions."
+  },
+  {
+    "id": "monster_moss_slime",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v39\\reference-style.png",
+    "prompt": "Create one native transparent pixel-art ANIMATION SPRITE SHEET for the isometric survival game in the reference, style only. A small friendly-looking but hostile green moss slime: low rounded emerald gelatin body, lime moss tufts and tiny sprout on top, dark eyes, translucent green lower rim. EXACTLY FOUR equal columns and SIX equal rows, 24 frames total, portrait canvas 1024x1536. No additional rows, illustrations, swatches or labels. Rows 1,2,3 are walking front, right-side, back; rows 4,5,6 are attack front, right-side, back. Each row FOUR sequential poses. Identical character size in every cell, baseline consistent, generous empty alpha margins within EACH cell. Logical 64x64 per cell, dark green-black outlines, bold blocky pixel clusters, limited palette, top-left light. Transparent alpha, no backdrop, grid lines, cast shadow, text or weapons. Render only this character."
+  },
+  {
+    "id": "monster_bog_slime",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v39\\reference-style.png",
+    "prompt": "Create one native transparent pixel-art ANIMATION SPRITE SHEET for the isometric survival game in the reference, style only. A squat dark muddy brown-purple slime, asymmetrical lumpy body, black resin drips, two dim amber eyes, muddy rim. NOT green and NOT blue. EXACTLY FOUR equal columns and SIX equal rows, 24 frames total, portrait canvas 1024x1536. No additional rows, illustrations, swatches or labels. Rows 1,2,3 are walking front, right-side, back; rows 4,5,6 are attack front, right-side, back. Each row FOUR sequential poses. Identical character size in every cell, baseline consistent, generous empty alpha margins within EACH cell. Logical 64x64 per cell, dark green-black outlines, bold blocky pixel clusters, limited palette, top-left light. Transparent alpha, no backdrop, grid lines, cast shadow, text or weapons. Render only this character."
+  },
+  {
+    "id": "monster_rot_shade",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v39\\reference-style.png",
+    "prompt": "Create one native transparent pixel-art ANIMATION SPRITE SHEET for the isometric survival game in the reference, style only. A small haunted forest wraith made of dark purple rotted fog, ragged floating cloak silhouette, two pale violet eyes, thin crooked branch arms, no legs and no weapons. EXACTLY FOUR equal columns and SIX equal rows, 24 frames total, portrait canvas 1024x1536. No additional rows, illustrations, swatches or labels. Rows 1,2,3 are walking front, right-side, back; rows 4,5,6 are attack front, right-side, back. Each row FOUR sequential poses. Identical character size in every cell, baseline consistent, generous empty alpha margins within EACH cell. Logical 64x64 per cell, dark green-black outlines, bold blocky pixel clusters, limited palette, top-left light. Transparent alpha, no backdrop, grid lines, cast shadow, text or weapons. Render only this character."
+  },
+  {
+    "id": "monster_swamp_toad",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v39\\reference-style.png",
+    "prompt": "Create one native transparent pixel-art ANIMATION SPRITE SHEET for the isometric survival game in the reference, style only. A squat dark olive swamp toad with bumpy moss-green skin, pale ochre belly, broad mouth and amber eyes. Last three rows show tongue lash poses, no weapons. EXACTLY FOUR equal columns and SIX equal rows, 24 frames total, portrait canvas 1024x1536. No additional rows, illustrations, swatches or labels. Rows 1,2,3 are walking front, right-side, back; rows 4,5,6 are attack front, right-side, back. Each row FOUR sequential poses. Identical character size in every cell, baseline consistent, generous empty alpha margins within EACH cell. Logical 64x64 per cell, dark green-black outlines, bold blocky pixel clusters, limited palette, top-left light. Transparent alpha, no backdrop, grid lines, cast shadow, text or weapons. Render only this character."
+  }
+]

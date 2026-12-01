@@ -1,0 +1,21 @@
+✔ character preview replaces the worn item, leaves live data unchanged and ignores broken items and tools (4.5769ms)
+✔ XP carries through levels, earns one point each and rejects invalid increments; skill caps are enforced (0.4679ms)
+✔ legacy saves migrate equipped mining tools and clothes without giving a tool combat attack (2.6213ms)
+✔ weapon and tool stay equipped independently; the quick hand controls mining and only its durability wears (3.0113ms)
+✔ bag capacity, locked accessory slots, worn sets and new character progress survive a full journey save (7.4025ms)
+✔ fences join corners and T junctions, dragged rows use one axis, lights are bounded and deterministic (0.7891ms)
+✔ paving is stable with gaps in the designed range; crops expose three distinct stages (16.5327ms)
+✔ wheat has a complete harvest, milling and cooking chain; forged accessories require the anvil before charging ingredients (6.8884ms)
+✔ shared wildlife population filters both newly streamed and saved slimes from town footprints (5.6534ms)
+✔ slimes become eligible again after their saved respawn day once the player steps away (1.0748ms)
+✔ fence blueprints and packed resources persist while adjacent grid cells can form a continuous row (3.8086ms)
+✔ harvested wheat is actually milled and baked by jobs at the correct stations with fuel (56.9609ms)
+✔ all seventeen new assets have distinct, transparent pixel icons and matching normal silhouettes (777.2202ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1451.4115

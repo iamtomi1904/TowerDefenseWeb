@@ -1,0 +1,38 @@
+✔ cave seeds depend on world and door; layouts reproduce with one reachable exit (245.0336ms)
+✔ cave entry, local movement bounds, reload and exit preserve the return point (224.6715ms)
+✔ cave simulation never records local coordinates as exterior or advances exterior creatures (11.4799ms)
+✔ starter area has no hostile spawns or damage; legacy camp slimes are retired safely (398.1128ms)
+✔ missing nearby rivers do not invalidate every starter tree and stone through a distance sentinel (376.1795ms)
+✔ well-fed safe rest heals a critical player in under two minutes; poison and combat block regeneration (160.4867ms)
+✔ auto pickup obeys room, height, radius, item conservation and explicit player drops (24.0093ms)
+✔ slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight (12.2507ms)
+✔ difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight (0.9418ms)
+✔ new terrain is dry and flat within the starter ring and has viable towns across five seeds (437.6165ms)
+✔ site sampling retries rejected positions, preserves deterministic order and honours dead zones (1.5336ms)
+✔ frontier towns vary their roads, remain connected and face every entrance toward a road (36.607ms)
+✔ caves support tiered sizes, connected floors, a modest tutorial and rare deep ore gates (492.3414ms)
+✔ cave entrances have a 40 percent sector gate and stay away from the starter area except the tutorial (6.9228ms)
+✔ 100,000 discovered cells and pins survive bitmap round trips without a discovery cap (314.3129ms)
+✔ waystone travel charges one cooldown, persists activation and provides a respawn anchor (2.3871ms)
+✔ new cave enemies telegraph attacks; exploder damage is escapable and ranged shots hit walls (9.0541ms)
+✔ cold drains energy before health; hot daytime has real thirst and temperature pressure (10.9321ms)
+✔ merchant specialties are stable, differ between towns, and cannot be flipped for free money (2.8922ms)
+✔ gamepad avoids drift and repeat toggles; dodge spends a bounded cooldown without movement teleportation (1.2189ms)
+✔ settings reject invalid numbers; the LRU evicts incrementally and retains recently used terrain (0.9157ms)
+✔ tutorial, poison duration and the new world profile persist, while dead players cannot collect (2.0247ms)
+✔ natural soil ramps interpolate collision and mesh heights without adding constructed stairs (91.0762ms)
+✔ roads deterministically detour around deep water and reject impassable cliff barriers (17.4991ms)
+✔ zoom, ultrawide coverage, fog and low quality stay within loaded chunk bounds (3.354ms)
+✔ all three new creatures have nonempty unique sprite frames and matching transparent normal maps (2920.7909ms)
+✔ a town recovered from saved homes retains its centre, seed, layout and foundation when terrain is upgraded (46.3707ms)
+✔ saved cave registry keeps only valid doors for the current seed and tolerates damaged saves (2.6076ms)
+✔ leaving a preview cave never removes the real journey active-cave index (89.0248ms)
+✔ remote caves scale health, attacks, drops and ore density, preserving injured monsters on reload (19.0955ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6792.8145

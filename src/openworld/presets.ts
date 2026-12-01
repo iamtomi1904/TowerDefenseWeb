@@ -1,4 +1,5 @@
-export type PropKind =
+import type {NatureKind} from './forest-data.ts';
+export type PropKind = NatureKind
   | 'oak_tree'
   | 'pine_tree'
   | 'boulder'
@@ -9,7 +10,8 @@ export type PropKind =
   | 'mushroom'
   | 'blue_slime'
   | 'ruin_pillar'
-  | 'flower_patch';
+  | 'flower_patch'
+  | 'loose_branch' | 'pebble' | 'fiber_patch' | 'clay' | 'iron_ore';
 
 export interface TerrainPalette {
   deepWater: string;
@@ -36,6 +38,8 @@ export interface AtmospherePreset {
 }
 
 export interface TerrainPreset {
+  chapterOne?:boolean;
+  preservedTowns?:readonly import('./settlement-layout.ts').TownSite[];forestLandscape?: boolean;generationVersion?:1|2;
   size: number;
   segments: number;
   tileSize: number;

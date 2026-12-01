@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "method": "Native browser UI, visible DOM telemetry, screenshots and captured console. Preview journeys isolated from the real save.",
+  "browser": "ChatGPT in-app browser",
+  "viewportApprox": [527, 625],
+  "quality": "high / Đầy đủ",
+  "map100k": {
+    "cells": 100000,
+    "beforeViewportWarmFirstOpenMs": [129.7, 18.4],
+    "afterViewportWarmFirstOpenMs": 7.1,
+    "afterViewportWarmFirstDrawMs": 2,
+    "afterViewportWarmObservedRedrawMs": 1.3,
+    "guaranteedUnder16Ms": false
+  },
+  "motionStandardMaterialAndCooperativeInstalls": [
+    {"scenario":"walking near camp","samples":600,"meanFps":55,"medianFps":60,"p95Ms":33.3,"maxMs":82.8,"cpuMs":4.1,"renderMs":4.3,"drawCalls":64},
+    {"scenario":"running and jumping into new chunks","samples":600,"meanFps":46,"medianFps":60,"p95Ms":49.9,"maxMs":366.5,"cpuMs":3.7,"renderMs":10.4,"drawCalls":140}
+  ],
+  "motionMeasurementScope": "Before final paused-menu 10 FPS cap and station glow. Same Standard materials and cooperative chunk installation as final build.",
+  "checks": {
+    "mouseRespawn": "100 HP, death screen closed",
+    "enterRespawn": "100 HP, death screen closed",
+    "deathReason": "visible",
+    "deathTestButton": "hidden",
+    "normalMenuTestButton": "hidden",
+    "normalEntryGate": "disabled while loading; enabled when ready",
+    "normalSave": "day 1 13:42, wood 21, iron axe durability 160, house 115 away, terrain v1; not played or upgraded",
+    "normalUpgradeButton": "visible",
+    "finalConsoleWarningsOrErrors": []
+  },
+  "strictNoFrameOver33Ms": false,
+  "physicalGamepadTested": false
+}

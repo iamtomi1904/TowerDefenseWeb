@@ -1,0 +1,1 @@
+Chapter one: 26 coordinates, 12 terrain road links, 25/26 walkable points (lake island requires swimming); wrote docs/validation-v39/chapter-one.json

@@ -1,0 +1,90 @@
+{
+  "generator": "Built-in image_gen",
+  "assets": [
+    {
+      "id": "furn_lamp_post",
+      "prompt": "Original production game sprite, one isolated rustic wooden lantern post for a bright 2.5D isometric pixel-art forest survival game. One carved warm-brown post on a small stone foot, horizontal wooden arm, small square amber glass lantern hanging, unlit soft gold inside (no external glow). 3/4 isometric, crisp stair-step pixels, limited 24-color palette, upper-left sunlight, terracotta brown wood and creamy highlights. Simple chunky silhouette legible at 64 pixels, no realism, no painterly blur, no text, no floor tile, no surrounding scenery, no characters. Entire object centered with 12 percent transparent padding, true transparent RGBA background. Create one lantern post asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e2ffe3e2-9270-4ffb-9a6f-8b35129004aa.png"
+    },
+    {
+      "id": "field_pack",
+      "prompt": "Original production game sprite: a sturdy primitive explorer backpack, brown woven flax canvas, leather shoulder straps, rolled pale cloth flap, two side pouches, tiny wooden clasp, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d1249f9d-a887-4993-818b-582b7c02daad.png"
+    },
+    {
+      "id": "wood_shield",
+      "prompt": "Original production game sprite: a round primitive wooden buckler, three warm cedar planks, rough iron rim, small central dark iron boss, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-28007c1a-bd48-40de-bd52-d11e2f967f43.png"
+    },
+    {
+      "id": "copper_ring",
+      "prompt": "Original production game sprite: one simple thick copper ring with a small moss-green polished stone, tilted three-quarter view, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-51cb5d1a-ad66-4356-9f87-64c1ee1dfcf4.png"
+    },
+    {
+      "id": "bone_pendant",
+      "prompt": "Original production game sprite: one primitive cream bone crescent pendant on a brown braided cord necklace, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-a30d3599-860f-4b36-b803-4c83fc0573a4.png"
+    },
+    {
+      "id": "reed_charm",
+      "prompt": "Original production game sprite: one little woven reed amulet tied with a red thread around a pale quartz chip, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-3f66c68f-0220-49a5-9336-43dc51e10774.png"
+    },
+    {
+      "id": "crop_wheat",
+      "prompt": "Original production game sprite: one small dense ripe golden wheat clump with six individual upright stalks, chunky amber grain heads and pale yellow straw, roots touching one common baseline, isolated world plant sprite. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-da634ed1-c713-44f1-9b35-9d5b26137757.png"
+    },
+    {
+      "id": "furn_windmill",
+      "prompt": "Original production game sprite: one small primitive wooden grain windmill, warm terracotta red shingle roof, cream plaster body on brown timber frame, four wooden sail blades with pale linen panels, dark open doorway, full building visible, isolated world building sprite. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited palette, upper-left sunlight, warm natural colors and dark green-brown outlines. Simple chunky shapes legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no floor tile, no surrounding scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-ce5714bc-3dbe-400d-a146-58b396799aaf.png"
+    },
+    {
+      "id": "furn_fence",
+      "prompt": "Original production game sprite: one short straight rustic wooden fence segment with two square brown posts and two horizontal timber rails, isolated world prop. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-09fe7645-03a5-4ff2-9d4e-c547d35e4b8e.png"
+    },
+    {
+      "id": "furn_stone_path",
+      "prompt": "Original production game sprite: a small flat cluster of five uneven warm gray and rosy stone paving slabs, isolated ground tile with no grass or soil. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-39a8f4bb-0061-4914-96cc-8b925e187174.png"
+    },
+    {
+      "id": "furn_barrel",
+      "prompt": "Original production game sprite: one squat rustic barrel made of warm brown wooden staves with two dark iron bands, isolated world prop. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-46ded9dc-cbc2-4c7f-a1e6-309451d74346.png"
+    },
+    {
+      "id": "furn_anvil",
+      "prompt": "Original production game sprite: one primitive dark gray iron anvil sitting on a short brown timber block, isolated world prop. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-f0132150-0280-4cb1-aa2d-8972be097032.png"
+    },
+    {
+      "id": "furn_well",
+      "prompt": "Original production game sprite: one primitive round stone water well with a low wooden beam and small bucket on a rope, isolated world prop. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-75cd11a8-00f5-4e79-9d9e-1b8b96d57c04.png"
+    },
+    {
+      "id": "wheat_seed",
+      "prompt": "Original production game sprite: a tiny loose pile of seven distinct golden wheat seed kernels, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d619f4b4-9cbd-4a6e-8595-d53c2330f6e9.png"
+    },
+    {
+      "id": "wheat_grain",
+      "prompt": "Original production game sprite: a small tied bundle of harvested golden ripe wheat ears with straw stems, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d8256a99-f159-4b7c-b831-bba5153b095b.png"
+    },
+    {
+      "id": "wheat_flour",
+      "prompt": "Original production game sprite: a little open folded linen sack containing pale cream wheat flour, isolated inventory item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-daf95cc8-e97d-4234-8a81-df84532a391d.png"
+    },
+    {
+      "id": "wheat_bread",
+      "prompt": "Original production game sprite: one rustic golden-brown oval loaf of wheat bread with three score marks, isolated inventory food item. Bright 2.5D isometric pixel-art forest survival game. Crisp stair-step pixels, limited 24-color palette, upper-left sunlight, warm natural colors and dark brown outlines. Simple chunky silhouette legible at 64 pixels. Handcrafted game art, no realism, no painterly blur, no text, no labels, no square background or tile underneath, no scenery. Entire one object centered with 12 percent transparent padding, true transparent RGBA background. Create this one asset only.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-ddb1b457-6104-40a2-b783-00a7a384e649.png"
+    }
+  ]
+}

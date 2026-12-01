@@ -1,0 +1,279 @@
+{
+  "samples": 30,
+  "medianMs": 48.9,
+  "p95Ms": 82.7,
+  "maxMs": 121.6,
+  "note": "Node benchmark of the same worker function. These are generation timings, not an FPS claim. Main thread uses transferred buffers, at most two pending worker jobs and one chunk upload per frame.",
+  "rows": [
+    {
+      "seed": 20261125,
+      "cx": 0,
+      "cz": 0,
+      "milliseconds": 121.6,
+      "vertices": 836,
+      "props": 21,
+      "bytes": 54380
+    },
+    {
+      "seed": 20261125,
+      "cx": 1,
+      "cz": 0,
+      "milliseconds": 58.7,
+      "vertices": 1240,
+      "props": 10,
+      "bytes": 75784
+    },
+    {
+      "seed": 20261125,
+      "cx": -3,
+      "cz": 0,
+      "milliseconds": 67.5,
+      "vertices": 784,
+      "props": 24,
+      "bytes": 52528
+    },
+    {
+      "seed": 20261125,
+      "cx": 4,
+      "cz": -2,
+      "milliseconds": 77.7,
+      "vertices": 1012,
+      "props": 11,
+      "bytes": 64156
+    },
+    {
+      "seed": 20261125,
+      "cx": 16,
+      "cz": 12,
+      "milliseconds": 56.6,
+      "vertices": 1528,
+      "props": 7,
+      "bytes": 90472
+    },
+    {
+      "seed": 20261125,
+      "cx": -20,
+      "cz": -15,
+      "milliseconds": 43.7,
+      "vertices": 1508,
+      "props": 2,
+      "bytes": 89452
+    },
+    {
+      "seed": 42,
+      "cx": 0,
+      "cz": 0,
+      "milliseconds": 45.5,
+      "vertices": 864,
+      "props": 22,
+      "bytes": 55808
+    },
+    {
+      "seed": 42,
+      "cx": 1,
+      "cz": 0,
+      "milliseconds": 35,
+      "vertices": 1360,
+      "props": 8,
+      "bytes": 81904
+    },
+    {
+      "seed": 42,
+      "cx": -3,
+      "cz": 0,
+      "milliseconds": 39.7,
+      "vertices": 784,
+      "props": 19,
+      "bytes": 52528
+    },
+    {
+      "seed": 42,
+      "cx": 4,
+      "cz": -2,
+      "milliseconds": 73.1,
+      "vertices": 1212,
+      "props": 14,
+      "bytes": 74356
+    },
+    {
+      "seed": 42,
+      "cx": 16,
+      "cz": 12,
+      "milliseconds": 76.5,
+      "vertices": 1028,
+      "props": 20,
+      "bytes": 64972
+    },
+    {
+      "seed": 42,
+      "cx": -20,
+      "cz": -15,
+      "milliseconds": 51.5,
+      "vertices": 1600,
+      "props": 8,
+      "bytes": 94144
+    },
+    {
+      "seed": 997,
+      "cx": 0,
+      "cz": 0,
+      "milliseconds": 37.8,
+      "vertices": 844,
+      "props": 24,
+      "bytes": 54788
+    },
+    {
+      "seed": 997,
+      "cx": 1,
+      "cz": 0,
+      "milliseconds": 23.4,
+      "vertices": 1340,
+      "props": 9,
+      "bytes": 80884
+    },
+    {
+      "seed": 997,
+      "cx": -3,
+      "cz": 0,
+      "milliseconds": 76.8,
+      "vertices": 784,
+      "props": 28,
+      "bytes": 52528
+    },
+    {
+      "seed": 997,
+      "cx": 4,
+      "cz": -2,
+      "milliseconds": 75,
+      "vertices": 944,
+      "props": 31,
+      "bytes": 60688
+    },
+    {
+      "seed": 997,
+      "cx": 16,
+      "cz": 12,
+      "milliseconds": 68.6,
+      "vertices": 1740,
+      "props": 9,
+      "bytes": 101284
+    },
+    {
+      "seed": 997,
+      "cx": -20,
+      "cz": -15,
+      "milliseconds": 82.7,
+      "vertices": 1528,
+      "props": 8,
+      "bytes": 90472
+    },
+    {
+      "seed": 8139,
+      "cx": 0,
+      "cz": 0,
+      "milliseconds": 35,
+      "vertices": 852,
+      "props": 27,
+      "bytes": 55196
+    },
+    {
+      "seed": 8139,
+      "cx": 1,
+      "cz": 0,
+      "milliseconds": 15.8,
+      "vertices": 1336,
+      "props": 5,
+      "bytes": 80680
+    },
+    {
+      "seed": 8139,
+      "cx": -3,
+      "cz": 0,
+      "milliseconds": 37.8,
+      "vertices": 784,
+      "props": 28,
+      "bytes": 52528
+    },
+    {
+      "seed": 8139,
+      "cx": 4,
+      "cz": -2,
+      "milliseconds": 73.5,
+      "vertices": 900,
+      "props": 21,
+      "bytes": 58444
+    },
+    {
+      "seed": 8139,
+      "cx": 16,
+      "cz": 12,
+      "milliseconds": 47.8,
+      "vertices": 1100,
+      "props": 21,
+      "bytes": 68644
+    },
+    {
+      "seed": 8139,
+      "cx": -20,
+      "cz": -15,
+      "milliseconds": 56.9,
+      "vertices": 1392,
+      "props": 8,
+      "bytes": 83536
+    },
+    {
+      "seed": 117,
+      "cx": 0,
+      "cz": 0,
+      "milliseconds": 31.8,
+      "vertices": 860,
+      "props": 27,
+      "bytes": 55604
+    },
+    {
+      "seed": 117,
+      "cx": 1,
+      "cz": 0,
+      "milliseconds": 22.4,
+      "vertices": 1436,
+      "props": 6,
+      "bytes": 85780
+    },
+    {
+      "seed": 117,
+      "cx": -3,
+      "cz": 0,
+      "milliseconds": 23,
+      "vertices": 784,
+      "props": 14,
+      "bytes": 52528
+    },
+    {
+      "seed": 117,
+      "cx": 4,
+      "cz": -2,
+      "milliseconds": 48.9,
+      "vertices": 1716,
+      "props": 10,
+      "bytes": 100060
+    },
+    {
+      "seed": 117,
+      "cx": 16,
+      "cz": 12,
+      "milliseconds": 37.4,
+      "vertices": 1032,
+      "props": 18,
+      "bytes": 65176
+    },
+    {
+      "seed": 117,
+      "cx": -20,
+      "cz": -15,
+      "milliseconds": 39.9,
+      "vertices": 1196,
+      "props": 11,
+      "bytes": 73540
+    }
+  ]
+}

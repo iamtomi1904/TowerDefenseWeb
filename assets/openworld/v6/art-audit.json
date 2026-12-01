@@ -1,0 +1,2754 @@
+{
+  "mode": "built-in image_gen",
+  "expected": 343,
+  "complete": 343,
+  "missing": [],
+  "invalid": [],
+  "needsBackgroundCleanup": [],
+  "files": [
+    {
+      "id": "nature_pine",
+      "path": "public/openworld-art/v7/nature_pine.png",
+      "sha256": "eb0b552a6c6480680c208a0b3d7d776187091d678b52e0334ba32c431e545c2c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.698486328125
+    },
+    {
+      "id": "wood",
+      "path": "public/openworld-art/v6/wood.png",
+      "sha256": "a536d5a810247c16c08131d079e7044d623b1305798d19f4e3327b563ffec0d1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.408818359375
+    },
+    {
+      "id": "pine_resin",
+      "path": "public/openworld-art/v12/pine_resin.png",
+      "sha256": "012d721c2881ff8fc03813b8d19bb4c95a4035f0238644a22cc2a717b541f4eb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5927734375
+    },
+    {
+      "id": "nature_oak",
+      "path": "public/openworld-art/v7/nature_oak.png",
+      "sha256": "4540f290c3b27d0883a30043a41d3f17abf10398c8d05fbf576667c3ba0898dd",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.568359375
+    },
+    {
+      "id": "oak_bark",
+      "path": "public/openworld-art/v12/oak_bark.png",
+      "sha256": "6c46b8836cc71450c0639d1affd3e4b6de391daa35e2cfe1417a3cf5e7f12096",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.640625
+    },
+    {
+      "id": "acorn",
+      "path": "public/openworld-art/v12/acorn.png",
+      "sha256": "702985e4ce8ddca27f6ff60e15f7c039f1c8944fbca6df9236f9a14b0c9f8bb1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6318359375
+    },
+    {
+      "id": "nature_birch",
+      "path": "public/openworld-art/v7/nature_birch.png",
+      "sha256": "53e0912892fe295dd733747d88f1c2cb1c499abb1e6f8cd527d766740888c292",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7548828125
+    },
+    {
+      "id": "birch_bark",
+      "path": "public/openworld-art/v12/birch_bark.png",
+      "sha256": "d02ad5b8e0e787880d75afcafb659353fbb96fbe6b6c18f668df0033da35f797",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6005859375
+    },
+    {
+      "id": "birch_twig",
+      "path": "public/openworld-art/v12/birch_twig.png",
+      "sha256": "ccb8891e661e57718724af969ce0e904ef3e5c00cac6f32680bdf82dce4c545e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7587890625
+    },
+    {
+      "id": "nature_bamboo",
+      "path": "public/openworld-art/v7/nature_bamboo.png",
+      "sha256": "d493d34e2b85aae852787672b4c2f517da7165e00fb836ef076edae0cf8acc37",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.70166015625
+    },
+    {
+      "id": "bamboo_pole",
+      "path": "public/openworld-art/v12/bamboo_pole.png",
+      "sha256": "d03794357529535f727f3b41de299adac8015c020820c2cdea1854a1e833a5ae",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7578125
+    },
+    {
+      "id": "bamboo_shoot",
+      "path": "public/openworld-art/v12/bamboo_shoot.png",
+      "sha256": "8ba802e8bc94349a18c098ee27ae25de6f923dd50e80a261eb0dbb0ccf69c085",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7109375
+    },
+    {
+      "id": "nature_palm",
+      "path": "public/openworld-art/v7/nature_palm.png",
+      "sha256": "026771cb08d80eb07455e8622d143ae198a2ff0d6a90f43e50329966a9867bb3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.703369140625
+    },
+    {
+      "id": "palm_leaf",
+      "path": "public/openworld-art/v12/palm_leaf.png",
+      "sha256": "0411cffb8cb4ea559ebb927eedbfcca21796d259264115d5004d321b57126315",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65625
+    },
+    {
+      "id": "palm_fiber",
+      "path": "public/openworld-art/v12/palm_fiber.png",
+      "sha256": "430df85e90a26de1f844908f2373f382df09a20c048fd621f99f9a05f8c492ce",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6416015625
+    },
+    {
+      "id": "nature_rubber",
+      "path": "public/openworld-art/v7/nature_rubber.png",
+      "sha256": "4ca18278a15971e132d2f45880741f19bda8f7c58f876e4b3a54cbc53b25d89d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.66748046875
+    },
+    {
+      "id": "latex",
+      "path": "public/openworld-art/v12/latex.png",
+      "sha256": "86c56593a8982d5028455e69a8883d38cb36bba7632e5fe1b9d42b772b0b9569",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.572265625
+    },
+    {
+      "id": "rubber_seed",
+      "path": "public/openworld-art/v12/rubber_seed.png",
+      "sha256": "50696f532fe57a52e2dac2177cbad9bf6dc0f5645341ec5654b739cc5d008a37",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6298828125
+    },
+    {
+      "id": "nature_willow",
+      "path": "public/openworld-art/v7/nature_willow.png",
+      "sha256": "0d9df729a8b374ddb9750547a4dba95e5b19e5544be58b6e91d8857c74846e05",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.4404296875
+    },
+    {
+      "id": "willow_rod",
+      "path": "public/openworld-art/v12/willow_rod.png",
+      "sha256": "5e19523cae1035e088e3b5a569887c7072036a0c3d898806566dfb03410ea760",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7880859375
+    },
+    {
+      "id": "willow_bark",
+      "path": "public/openworld-art/v12/willow_bark.png",
+      "sha256": "18693e2fdb01b9e57c90a5b85ee23f396e6b26e1c16ea90f191ce3f7e10cd36d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6796875
+    },
+    {
+      "id": "nature_maple",
+      "path": "public/openworld-art/v7/nature_maple.png",
+      "sha256": "c9d8f153944993c0074c3e69a34d25b2f538870e510e9c840d567a28b3340f0e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.612548828125
+    },
+    {
+      "id": "maple_sap",
+      "path": "public/openworld-art/v12/maple_sap.png",
+      "sha256": "46a10f463bff8c8ca6d7e1488c0e09adb375a9df27a0b7e1931dca42f6c289b2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6201171875
+    },
+    {
+      "id": "maple_seed",
+      "path": "public/openworld-art/v12/maple_seed.png",
+      "sha256": "fe9c67aa29e99e6ac4dc3a93b8cfac06114397312af22771f9f18cd47dfb0b3f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.763671875
+    },
+    {
+      "id": "nature_cedar",
+      "path": "public/openworld-art/v7/nature_cedar.png",
+      "sha256": "a99f25b9f78802f346929d532602efe1d75d8231a372bdfbff6709e9822b4709",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.646240234375
+    },
+    {
+      "id": "cedar_wood",
+      "path": "public/openworld-art/v12/cedar_wood.png",
+      "sha256": "6141a4fd7727003ad567748245bbe178f6c66ce55b189662720ccea8b35fb278",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6279296875
+    },
+    {
+      "id": "cedar_bark",
+      "path": "public/openworld-art/v12/cedar_bark.png",
+      "sha256": "ba6828f3153be757fefc84120f20e6f4fc76c070da130a0b6f21f5f7bfb324be",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.634765625
+    },
+    {
+      "id": "nature_elm",
+      "path": "public/openworld-art/v7/nature_elm.png",
+      "sha256": "f0f8b43676630b0cd9548a5ac7a3af6897bf03952c2e13257dc1c2cf97526b6b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5419921875
+    },
+    {
+      "id": "elm_wood",
+      "path": "public/openworld-art/v12/elm_wood.png",
+      "sha256": "d12ccc47cff53a475c7173ebc11f10b94d26cba1f8ee2ead05ffc956c99c9281",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6044921875
+    },
+    {
+      "id": "elm_bast",
+      "path": "public/openworld-art/v12/elm_bast.png",
+      "sha256": "436aea6e9d5f5f340be2d345a801edc129c9830c3a1de09877455f9ae07350b7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7236328125
+    },
+    {
+      "id": "nature_fruit_tree",
+      "path": "public/openworld-art/v7/nature_fruit_tree.png",
+      "sha256": "f903ee8a0a0f7e3df35c504f4e238d8771a64adc200a43aaa796bee6a33f7e03",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.535888671875
+    },
+    {
+      "id": "wild_apple",
+      "path": "public/openworld-art/v12/wild_apple.png",
+      "sha256": "a46ba66a0f83565dcc0352dfc94ce81108e7541d10e734cd810d929f9fd42f8d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6044921875
+    },
+    {
+      "id": "apple_seed",
+      "path": "public/openworld-art/v12/apple_seed.png",
+      "sha256": "fbf06a170db5af39391dc526aa69e4d1fab4c26801d89a16ff57b225198cc9d0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.671875
+    },
+    {
+      "id": "nature_chestnut",
+      "path": "public/openworld-art/v7/nature_chestnut.png",
+      "sha256": "e1e18d2a4ea48ce667a92e4b199d1c1730afc624ae177dbc7134ca15867483d2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.57958984375
+    },
+    {
+      "id": "chestnut",
+      "path": "public/openworld-art/v12/chestnut.png",
+      "sha256": "e8618cb5278e21060d12c39e3344752f1fc811b483e27a5096d13af0e58a8516",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6025390625
+    },
+    {
+      "id": "chestnut_husk",
+      "path": "public/openworld-art/v12/chestnut_husk.png",
+      "sha256": "ca52988abd9f349e0756472c7f898c3b8c5deae745c2ffae073e865e682f24ca",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6533203125
+    },
+    {
+      "id": "nature_deadwood",
+      "path": "public/openworld-art/v7/nature_deadwood.png",
+      "sha256": "ec28748c106f4cd2a946de1fb0db5621155921476c313259fe86f661dcc39503",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.81201171875
+    },
+    {
+      "id": "branch",
+      "path": "public/openworld-art/v12/branch.png",
+      "sha256": "8c32ef8ef0a7de208b9842632281a2a178e67acde1e0eec35aaeeb0dfa1bbd73",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7421875
+    },
+    {
+      "id": "dry_bark",
+      "path": "public/openworld-art/v12/dry_bark.png",
+      "sha256": "5dde096192a4061eff17eb205b4554002e098901ec01ab7f9ffc89080fcd5a0d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6650390625
+    },
+    {
+      "id": "nature_fallen_log",
+      "path": "public/openworld-art/v7/nature_fallen_log.png",
+      "sha256": "d2d16855ac882d09f3dab1f99496104dd54e6724bd47142e03250d6095bce46f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6328125
+    },
+    {
+      "id": "rotten_wood",
+      "path": "public/openworld-art/v12/rotten_wood.png",
+      "sha256": "9eac3809f2c7b2869222b8792ac13e18337a19717ccf34a56f4a6f64963f328e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5791015625
+    },
+    {
+      "id": "wood_grub",
+      "path": "public/openworld-art/v12/wood_grub.png",
+      "sha256": "673df3e0b7f8d318e2f64739c542b67105e8bc2b803385dc3a76a0536b3c8e9c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.625
+    },
+    {
+      "id": "nature_vine_tree",
+      "path": "public/openworld-art/v7/nature_vine_tree.png",
+      "sha256": "2f48ce9b1d277ff7290a2c5535be9d53e4b1b24299e7e2d136042b7b078503c1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.60205078125
+    },
+    {
+      "id": "vine",
+      "path": "public/openworld-art/v12/vine.png",
+      "sha256": "b9e4a949ccea722bc5fb65fa80a6ff53b0750c2965b9a1c40fd59b9b4e5fc153",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5654296875
+    },
+    {
+      "id": "broad_leaf",
+      "path": "public/openworld-art/v12/broad_leaf.png",
+      "sha256": "e9875d3c4666b20615e1324f6c432259a9823ac1cca3ec0e9260d90caa7e8255",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.59375
+    },
+    {
+      "id": "nature_grass",
+      "path": "public/openworld-art/v7/nature_grass.png",
+      "sha256": "dd4601cdcab1042c728e84d9ba665d987839282afe4c7d18c71b8d7aa667393c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.599609375
+    },
+    {
+      "id": "fiber",
+      "path": "public/openworld-art/v6/fiber.png",
+      "sha256": "4799e4cf30f478905a14a2accf57422512eb49c689429264125c5170499a5c54",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.50056640625
+    },
+    {
+      "id": "grass_seed",
+      "path": "public/openworld-art/v12/grass_seed.png",
+      "sha256": "fe4e9a3135c21a4491ccd19cbba2942cc31d0d1d5f8f8886bf14627b5a742606",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7294921875
+    },
+    {
+      "id": "nature_reed",
+      "path": "public/openworld-art/v7/nature_reed.png",
+      "sha256": "92a9fe1ac980421f43ec329911937c2eea3dd3bab1a2314b738d6fd8f77a33a2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.819580078125
+    },
+    {
+      "id": "reed_stem",
+      "path": "public/openworld-art/v12/reed_stem.png",
+      "sha256": "a4ce24b3c0f497ea9fdd94c61300b4b37e7a119f18608cb1b3d48424b3f9dc7e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6728515625
+    },
+    {
+      "id": "reed_fluff",
+      "path": "public/openworld-art/v12/reed_fluff.png",
+      "sha256": "75a98040b84927e42baa8db402a19f67e23e2cd468fc0f25b112c376e1345c52",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7626953125
+    },
+    {
+      "id": "nature_cattail",
+      "path": "public/openworld-art/v7/nature_cattail.png",
+      "sha256": "14d556ec8a5c11c620230d94db3ae79573323eb8e298d20850dbeb05b63f0b7a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.68408203125
+    },
+    {
+      "id": "cattail_root",
+      "path": "public/openworld-art/v12/cattail_root.png",
+      "sha256": "4f900201c1d6d8b5f447ea58c8925fdf805182c67c98865b67e1a07ce7bad98b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6513671875
+    },
+    {
+      "id": "cattail_leaf",
+      "path": "public/openworld-art/v12/cattail_leaf.png",
+      "sha256": "11d05f41604562ba67b4ea4fbf17d72f0978f5fae45479d26529c9b1554a7148",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6845703125
+    },
+    {
+      "id": "nature_flax",
+      "path": "public/openworld-art/v7/nature_flax.png",
+      "sha256": "f64bae40520c22096957edf66c4880dbb495f2ab011604f12d32333217bf6f9c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.673583984375
+    },
+    {
+      "id": "flax_stem",
+      "path": "public/openworld-art/v12/flax_stem.png",
+      "sha256": "3bbd21b5eb286773b82fda7edff8b50b27a04e49f52639f53dd80677706cc7de",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.751953125
+    },
+    {
+      "id": "flax_seed",
+      "path": "public/openworld-art/v12/flax_seed.png",
+      "sha256": "e89be89e271fa43944dee2cef0cf986dc4efaf631360f39691989529b7a18cfd",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7412109375
+    },
+    {
+      "id": "nature_hemp",
+      "path": "public/openworld-art/v7/nature_hemp.png",
+      "sha256": "ca5a5c05b8f383a7ac1acdcf52caea7b4dad15588ce02a00df9f1dab9e9dfa6c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.68115234375
+    },
+    {
+      "id": "ramie_stem",
+      "path": "public/openworld-art/v12/ramie_stem.png",
+      "sha256": "54bd50152ef9c031402ecba3676b5538437f7b7f3d5b6545fc9f27034c79b3ab",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6044921875
+    },
+    {
+      "id": "ramie_leaf",
+      "path": "public/openworld-art/v12/ramie_leaf.png",
+      "sha256": "4178253d9cb4d17e8b926810e093880757aecf4074812d42064823ab17d86266",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5322265625
+    },
+    {
+      "id": "nature_fern",
+      "path": "public/openworld-art/v7/nature_fern.png",
+      "sha256": "0d9d7350c0348b202c90dc6d496ce96b4bad42619d7aeab33095be25a582ae8e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.64990234375
+    },
+    {
+      "id": "fern_frond",
+      "path": "public/openworld-art/v12/fern_frond.png",
+      "sha256": "6cabe566e99e62b1061e4edb1afb9cde702a36a310acb6e8fd17a25c06d9ee24",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6748046875
+    },
+    {
+      "id": "fern_spore",
+      "path": "public/openworld-art/v12/fern_spore.png",
+      "sha256": "529133f2fb4e35f3e98c6f98b313d0b249331b37c2ec433d229a10078046ce22",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.62109375
+    },
+    {
+      "id": "nature_moss",
+      "path": "public/openworld-art/v7/nature_moss.png",
+      "sha256": "8f62a7318cd3f9919f7861877fc8f8c0b463e9ad99a2117dc907c7763350c8b5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.62646484375
+    },
+    {
+      "id": "moss",
+      "path": "public/openworld-art/v12/moss.png",
+      "sha256": "58a0702bf860fa388fbb7f1d8b2d0e5596ad8efe9ddd511943a18bd4a33d027c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6103515625
+    },
+    {
+      "id": "humus",
+      "path": "public/openworld-art/v12/humus.png",
+      "sha256": "cb92e8473ca6f22a1723fde60632391d7133bed31299a1236f3659b03400073d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6318359375
+    },
+    {
+      "id": "nature_water_grass",
+      "path": "public/openworld-art/v7/nature_water_grass.png",
+      "sha256": "2f63d2e42d692c8080a211d5ccf0cfedffa98a4fa7a4b5ff591375505755354b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.819580078125
+    },
+    {
+      "id": "algae",
+      "path": "public/openworld-art/v12/algae.png",
+      "sha256": "b200f3b10945bb690835afaf51959b4d6b656ace44224b5a40ad5bceff4f98b1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6455078125
+    },
+    {
+      "id": "aquatic_fiber",
+      "path": "public/openworld-art/v12/aquatic_fiber.png",
+      "sha256": "b7cbe0e0212979c23b7510262e173f908eb89a9cffd210810aebc79021d4b5fb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.73828125
+    },
+    {
+      "id": "nature_berry",
+      "path": "public/openworld-art/v7/nature_berry.png",
+      "sha256": "33d831bbc3b82a9a4560af9c9d6a1f34c324f53d4626b2ab574e6f59308adcb5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.447509765625
+    },
+    {
+      "id": "berry",
+      "path": "public/openworld-art/v12/berry.png",
+      "sha256": "b89c03d9066ec07042b6249e777afff3deafa48dd50ce76441057188b7a02c88",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6025390625
+    },
+    {
+      "id": "berry_seed",
+      "path": "public/openworld-art/v12/berry_seed.png",
+      "sha256": "b853461cd058a79b199a8155b6dc7dc0bb12f7e06d2fed19abfdc2a13205d9db",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.61328125
+    },
+    {
+      "id": "nature_rose",
+      "path": "public/openworld-art/v7/nature_rose.png",
+      "sha256": "bca29cff8291725ce89e6bb1cf8290fa011092c4f0b2885c769ddc252ae61be9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.579345703125
+    },
+    {
+      "id": "rosehip",
+      "path": "public/openworld-art/v12/rosehip.png",
+      "sha256": "35437b97a7bd417bf227635f09d7ae6dd84bb213854812cb358def81742f612a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.599609375
+    },
+    {
+      "id": "thorn",
+      "path": "public/openworld-art/v12/thorn.png",
+      "sha256": "1b14ea68b05623f0881b562cca9434f6e7113ef0c98c76c6975f9ff48f65d7d8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6513671875
+    },
+    {
+      "id": "nature_rattan",
+      "path": "public/openworld-art/v7/nature_rattan.png",
+      "sha256": "7411b83e474174efe26a5acff8f2076acb9888d6e58004ab6e3aa9d5407f76d6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.760498046875
+    },
+    {
+      "id": "rattan",
+      "path": "public/openworld-art/v12/rattan.png",
+      "sha256": "4fcf35f655ba593683f0e1a524da0b5f04ec4494f46efc942ac107c1b0e036d8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.50390625
+    },
+    {
+      "id": "rattan_skin",
+      "path": "public/openworld-art/v12/rattan_skin.png",
+      "sha256": "c18894fbcc0fae26259cc5ee4a420597c49e86c5a54a90b3c949e93552ff0b41",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.587890625
+    },
+    {
+      "id": "nature_cotton",
+      "path": "public/openworld-art/v7/nature_cotton.png",
+      "sha256": "0cc6ff74c4c38e24c6081cc8a77fd00a1109ac13d6ba22fea41be74c48427e72",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5263671875
+    },
+    {
+      "id": "cotton",
+      "path": "public/openworld-art/v12/cotton.png",
+      "sha256": "739058e0d92effcbe26521127d2abdc6989aa31dcc9f03f25778cdbf72469088",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5751953125
+    },
+    {
+      "id": "cotton_seed",
+      "path": "public/openworld-art/v12/cotton_seed.png",
+      "sha256": "f4e15aa9906d09958709c63c4d5c2e8f43d41282b3d1732c8fff274099a785ec",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6328125
+    },
+    {
+      "id": "nature_mint",
+      "path": "public/openworld-art/v7/nature_mint.png",
+      "sha256": "0546be2f20766182be51e1492fe61a7b9e4371ec21055a2424a088b73b8516fb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.591064453125
+    },
+    {
+      "id": "mint_leaf",
+      "path": "public/openworld-art/v12/mint_leaf.png",
+      "sha256": "9abd94cd296bdfac37dbae0b9dd51c535190d1ab568f7aa5ed4e1c9138c7bcc9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5908203125
+    },
+    {
+      "id": "mint_seed",
+      "path": "public/openworld-art/v12/mint_seed.png",
+      "sha256": "b4f333043e110d9e46530c7447fc8f3cafb99d20a4f9431b412fe102c3016473",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.697265625
+    },
+    {
+      "id": "nature_cap_mushroom",
+      "path": "public/openworld-art/v7/nature_cap_mushroom.png",
+      "sha256": "5389dc40c73d455605c6ce3ea86055c224423b3435da7d1a3688d4862fe6c52f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.454833984375
+    },
+    {
+      "id": "food",
+      "path": "public/openworld-art/v6/food.png",
+      "sha256": "b6bf205532998c5312777c5be378286be2c145b0d804585d58be11dd8fa3e32e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.301865234375
+    },
+    {
+      "id": "mushroom_spore",
+      "path": "public/openworld-art/v12/mushroom_spore.png",
+      "sha256": "082b3e7c6129608576997d6d16b679a4a4b31aa01dfc973a32830d8e7b19f3c5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.671875
+    },
+    {
+      "id": "nature_oyster_mushroom",
+      "path": "public/openworld-art/v7/nature_oyster_mushroom.png",
+      "sha256": "520012a7da35b7e55d47aa6e7ff9c4e21d4c87dca210b1b4b245300b21cc55f2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.48388671875
+    },
+    {
+      "id": "oyster",
+      "path": "public/openworld-art/v12/oyster.png",
+      "sha256": "49cd8b31a7a727114d4da3783bb548ec6d22aadb70a2c868b86e9c655425dbe6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6728515625
+    },
+    {
+      "id": "oyster_spawn",
+      "path": "public/openworld-art/v12/oyster_spawn.png",
+      "sha256": "0ebecc0230c8b1d9b91c40d674607d486a495d88c26b7e7d0f9913a9d5c6953b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6484375
+    },
+    {
+      "id": "nature_glow_mushroom",
+      "path": "public/openworld-art/v7/nature_glow_mushroom.png",
+      "sha256": "83e6d4b39735b1d76b67b5fec8030fd609a70622869f9d07b01acd5a32467dd3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.55908203125
+    },
+    {
+      "id": "glow_cap",
+      "path": "public/openworld-art/v12/glow_cap.png",
+      "sha256": "85980bc51b212be1d57b47859b258f22d2ddda8e418445c488e8ca9281f887f0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6083984375
+    },
+    {
+      "id": "glow_spore",
+      "path": "public/openworld-art/v12/glow_spore.png",
+      "sha256": "3ffcbf7135116b8b5f56b93966fc9aa3bc47d0832d50841cd49659bc438bf0f2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.716796875
+    },
+    {
+      "id": "nature_shelf_fungus",
+      "path": "public/openworld-art/v7/nature_shelf_fungus.png",
+      "sha256": "bef535f9f3f156b7e5622aca877a64520236d4864c2579a13dd43626f8a30f71",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.458984375
+    },
+    {
+      "id": "shelf_fungus",
+      "path": "public/openworld-art/v12/shelf_fungus.png",
+      "sha256": "2b1a75bad1198128158e51df1a399296033c35b5234847422aef640938d8fa22",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.595703125
+    },
+    {
+      "id": "fungal_fiber",
+      "path": "public/openworld-art/v12/fungal_fiber.png",
+      "sha256": "1264ce33669114799e2aa664f45d149af99450dcd8dba2c2de4369d2fc82a723",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "nature_boulder",
+      "path": "public/openworld-art/v7/nature_boulder.png",
+      "sha256": "8a7c44ae67ec5f0b0e9e36693d898514466296e5aa45128a1b70f073b4ff63d0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.560302734375
+    },
+    {
+      "id": "stone",
+      "path": "public/openworld-art/v6/stone.png",
+      "sha256": "21cbd76ff36d538316a843eb56af1d60febef6d750d0c9bb874a617c517d6d99",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.479052734375
+    },
+    {
+      "id": "gravel",
+      "path": "public/openworld-art/v12/gravel.png",
+      "sha256": "1e545156e7ed0e4af936c44dcc017d8b535c5fc89ab7daf0adc4554566e3e7c8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.642578125
+    },
+    {
+      "id": "nature_flint",
+      "path": "public/openworld-art/v7/nature_flint.png",
+      "sha256": "23133ec076e9014b6b7ef98982ee7bbd5961c2a8af828751b40c2034d01fa6e5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.51318359375
+    },
+    {
+      "id": "flint",
+      "path": "public/openworld-art/v12/flint.png",
+      "sha256": "d30397833ed5b28720e06f7c04d7ef8f2a144d0c27f404271a4fac415d69e188",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6220703125
+    },
+    {
+      "id": "flint_core",
+      "path": "public/openworld-art/v12/flint_core.png",
+      "sha256": "373b142bda1e6c22cf000f7c27f7dd405cb9ca768c9921e4d7a94fe33f24f2c1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.533203125
+    },
+    {
+      "id": "nature_quartz",
+      "path": "public/openworld-art/v7/nature_quartz.png",
+      "sha256": "0e7e78679afdd891143b9138b3de2b0513d79cb82dfa9f3db21fec581a26dcc5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.507568359375
+    },
+    {
+      "id": "quartz",
+      "path": "public/openworld-art/v12/quartz.png",
+      "sha256": "7f9a4bc6e49b03649fb54e354b95459f8038e132bdb2f6a02df7253ce3668109",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6240234375
+    },
+    {
+      "id": "quartz_sand",
+      "path": "public/openworld-art/v12/quartz_sand.png",
+      "sha256": "30813d805d51794ae7cb439791a2d471cc3aa903aaa107f081ad6351dfc2e525",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.732421875
+    },
+    {
+      "id": "nature_iron",
+      "path": "public/openworld-art/v7/nature_iron.png",
+      "sha256": "c6b6acebe6e64830e6910363e485c88f2aa0ae6549aaf3033fe5847d74f73979",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.390869140625
+    },
+    {
+      "id": "ore",
+      "path": "public/openworld-art/v12/ore.png",
+      "sha256": "e842c3bbbfb2f6e8a321d81b1f95329023437e09168e066a4ad8aebe51ff581c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.548828125
+    },
+    {
+      "id": "iron_sand",
+      "path": "public/openworld-art/v12/iron_sand.png",
+      "sha256": "c51b6d607a6f5ee935dd92fca90ce6fe4bc0d01a2b228951181a38d975b08075",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7099609375
+    },
+    {
+      "id": "nature_copper",
+      "path": "public/openworld-art/v7/nature_copper.png",
+      "sha256": "557b74db5b503c95b4e047b72d0fe46d838e0b9c2e3e64e915f1a66058a7e7be",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.394287109375
+    },
+    {
+      "id": "copper_ore",
+      "path": "public/openworld-art/v12/copper_ore.png",
+      "sha256": "144c8e9717b1d96bb06434ba4a3cae9e5021a0de6ab708201da6c1bc1aaae893",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5263671875
+    },
+    {
+      "id": "malachite",
+      "path": "public/openworld-art/v12/malachite.png",
+      "sha256": "d0bb19ff87ef912794fef4590ecd2ac5a244b5da6c1e5f8609e63263a340dc47",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5625
+    },
+    {
+      "id": "nature_tin",
+      "path": "public/openworld-art/v7/nature_tin.png",
+      "sha256": "9f65103410aa9aeb48c4cc168e8f7fa691f3905b307f687f4d271bd02660903b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.3740234375
+    },
+    {
+      "id": "tin_ore",
+      "path": "public/openworld-art/v12/tin_ore.png",
+      "sha256": "e56c848dcb1e10cef7b793b841c8a993fa4871104892b1bae9b74f0d6423645d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5966796875
+    },
+    {
+      "id": "heavy_sand",
+      "path": "public/openworld-art/v12/heavy_sand.png",
+      "sha256": "6725afa21d9ef8ad3e230b93ea904a9c8439cee9787aba933fea6a148057b002",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7353515625
+    },
+    {
+      "id": "nature_coal",
+      "path": "public/openworld-art/v7/nature_coal.png",
+      "sha256": "a20fc6145f29cb4460b001a9217ddcfa04b2d9e6c167b4648a3ee7fb45098453",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.4921875
+    },
+    {
+      "id": "coal",
+      "path": "public/openworld-art/v12/coal.png",
+      "sha256": "3ca7679016f5be6408b8d1271fbfc328553aa35af181f138e75ca87dfd494e7b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6240234375
+    },
+    {
+      "id": "coal_dust",
+      "path": "public/openworld-art/v12/coal_dust.png",
+      "sha256": "634b7ea52056d76da9a3eae11c0fb1a044b7fe254fb4c59d523d255741a9387f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7119140625
+    },
+    {
+      "id": "nature_clay_bank",
+      "path": "public/openworld-art/v7/nature_clay_bank.png",
+      "sha256": "c61fb031fe0c76c42696c7f81fda4ba3d4f6ce26759c920a907eec50cb254600",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5126953125
+    },
+    {
+      "id": "clay",
+      "path": "public/openworld-art/v12/clay.png",
+      "sha256": "9b302232a525f414eb83b8fad9e43a8d04bb119091fe8cae340d0559a4086754",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6044921875
+    },
+    {
+      "id": "ochre",
+      "path": "public/openworld-art/v12/ochre.png",
+      "sha256": "0c375cdfaa66972f2ea28fe9ae1399a36b221dbf9a59d1dbcdaa1bc5d107fae8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.732421875
+    },
+    {
+      "id": "nature_sand_bank",
+      "path": "public/openworld-art/v7/nature_sand_bank.png",
+      "sha256": "461a40cc4a4db188ad83865675c19b818e400e3a63e53e6ea6411242d96dcd34",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.63134765625
+    },
+    {
+      "id": "sand",
+      "path": "public/openworld-art/v12/sand.png",
+      "sha256": "37c229bbdc434e2783c62004287a38144bdb8e613e21e68cde576fba2006fcb7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.705078125
+    },
+    {
+      "id": "fine_grit",
+      "path": "public/openworld-art/v12/fine_grit.png",
+      "sha256": "8103b1956cef2c68ea24d205974b2d58f0eab119e36b7fc5dade3a850e2aa3c0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7080078125
+    },
+    {
+      "id": "nature_limestone",
+      "path": "public/openworld-art/v7/nature_limestone.png",
+      "sha256": "473f4cca794c5dfe249a93dde4012de95ecea6dc1067ca69d8df60dbb820aff6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.361328125
+    },
+    {
+      "id": "limestone",
+      "path": "public/openworld-art/v12/limestone.png",
+      "sha256": "80b637c849007ae845c0cacd65ec85eeba07e035435ac2b99fe1d9c66272f46b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5224609375
+    },
+    {
+      "id": "chalk",
+      "path": "public/openworld-art/v12/chalk.png",
+      "sha256": "b541d9abbed1d014b60c3d2fa37b6b2a5c0b042a29910aa95a518226dcf8cdd5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5888671875
+    },
+    {
+      "id": "nature_granite",
+      "path": "public/openworld-art/v7/nature_granite.png",
+      "sha256": "cb56b0d11e9b018cea4a580601f93401b926f2bf5d8bba38c87b1e57353e3ade",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.39208984375
+    },
+    {
+      "id": "granite",
+      "path": "public/openworld-art/v12/granite.png",
+      "sha256": "db2cd21927fca702cd4b51a04babad0796036a0a4f909e3d1976cdde9fa5af80",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5458984375
+    },
+    {
+      "id": "mica",
+      "path": "public/openworld-art/v12/mica.png",
+      "sha256": "d02d058f5ccf7983c8ee7fa8beb2f67fd79c4e7e1660ffb6df69a15e419b04d4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.62890625
+    },
+    {
+      "id": "nature_salt",
+      "path": "public/openworld-art/v7/nature_salt.png",
+      "sha256": "d7474c013cad56f8c8d0d56e3c393ddda9ddd9d5ab2fb96dea60c98561690f79",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.369384765625
+    },
+    {
+      "id": "rock_salt",
+      "path": "public/openworld-art/v12/rock_salt.png",
+      "sha256": "a8b2c36ea25ba39d2228ef7d66a434cbf608201293ba2f3b809da0dead639bc3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6181640625
+    },
+    {
+      "id": "salt_clay",
+      "path": "public/openworld-art/v12/salt_clay.png",
+      "sha256": "3f94bd97c884a6b452a2d1d13530f6fb2a170e19f3b5072badf936f246a8a40f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5615234375
+    },
+    {
+      "id": "nature_sulfur",
+      "path": "public/openworld-art/v7/nature_sulfur.png",
+      "sha256": "3efb17a55d3b26bb46835fe1a91a1f0aea06bd90a19c05dc305828eb69171ff0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.41552734375
+    },
+    {
+      "id": "sulfur",
+      "path": "public/openworld-art/v12/sulfur.png",
+      "sha256": "afbbe5d8b2df5530ccc7e8e5a19f006ae00a42881a8fd7b02cac4ddc06554a1c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.623046875
+    },
+    {
+      "id": "volcanic_ash",
+      "path": "public/openworld-art/v12/volcanic_ash.png",
+      "sha256": "d8f8d6572d294c9f742d7fbf03febfe6ca5b5dbfbeac6e11b26b43e691e90394",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7109375
+    },
+    {
+      "id": "nature_peat",
+      "path": "public/openworld-art/v7/nature_peat.png",
+      "sha256": "54f57aac7a96c09e5db9a63a234c2ff79a04ddd3553f50cbcefb974446a333f9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.540771484375
+    },
+    {
+      "id": "peat",
+      "path": "public/openworld-art/v12/peat.png",
+      "sha256": "ceb038ddc7d667b2cf7817ebfca443faaba49b130a1a8f1663b9b25c15db4fe5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5673828125
+    },
+    {
+      "id": "bog_wood",
+      "path": "public/openworld-art/v12/bog_wood.png",
+      "sha256": "d2de18b060c83ddf73251eca7ed74d61e57d86fee91e81ac419989f296f8f7b0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.619140625
+    },
+    {
+      "id": "nature_obsidian",
+      "path": "public/openworld-art/v7/nature_obsidian.png",
+      "sha256": "fc4ae596db5f7a18b20c9e53662d09ec7bbaf5a290a1f6cb5b968842378a2384",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.430908203125
+    },
+    {
+      "id": "obsidian",
+      "path": "public/openworld-art/v12/obsidian.png",
+      "sha256": "303324e7d01dbcdf769e815781061f5c82b75278af565c787cd0e53436f462ca",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6796875
+    },
+    {
+      "id": "pumice",
+      "path": "public/openworld-art/v12/pumice.png",
+      "sha256": "732900cb98c36ec6fa19fd37a0884ff29d1033e9fd7e505f6ed70b802965bc8e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.61328125
+    },
+    {
+      "id": "nature_spring",
+      "path": "public/openworld-art/v6/nature_spring.png",
+      "sha256": "6f4a8a56b4a488650da075d4e8790958917791ddfd78ee18c0feab0390151126",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.27568359375
+    },
+    {
+      "id": "spring_water",
+      "path": "public/openworld-art/v12/spring_water.png",
+      "sha256": "65655be0b90d8f92f9efe17f356893e71e9b84465174fee69f279aa3bfd1f8bb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.705078125
+    },
+    {
+      "id": "wet_sediment",
+      "path": "public/openworld-art/v12/wet_sediment.png",
+      "sha256": "58f04090681660ed9251cb39cec1bca7423c37bfc3430f5711e08d282b369bcc",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6708984375
+    },
+    {
+      "id": "nature_rain",
+      "path": "public/openworld-art/v6/nature_rain.png",
+      "sha256": "ae6d3ffc9ac4fa9c4fc3e6a7c1a2d587a7a9ec69548eb656ef1ca015fbe6cc26",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.493369140625
+    },
+    {
+      "id": "rain_water",
+      "path": "public/openworld-art/v12/rain_water.png",
+      "sha256": "cd7653180f589772ca822ac106380ef5f1d13de9fc96c606e8453c7df4710e9f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7197265625
+    },
+    {
+      "id": "leaf_litter",
+      "path": "public/openworld-art/v12/leaf_litter.png",
+      "sha256": "438e529ccde1d8ea676a460680451459f7ab772642f186a5d02c7a563f4b4c4e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.673828125
+    },
+    {
+      "id": "nature_stream",
+      "path": "public/openworld-art/v6/nature_stream.png",
+      "sha256": "3601988e12ef94ca0a5491ce902211b0fa3cd783413c7cf746e30f8cdd4987f8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.26736328125
+    },
+    {
+      "id": "stream_water",
+      "path": "public/openworld-art/v12/stream_water.png",
+      "sha256": "8dc8e8eb912d0d772695d55344838b9668435ad7a5b8ab802a6a8164be81bf31",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.59375
+    },
+    {
+      "id": "river_shell",
+      "path": "public/openworld-art/v12/river_shell.png",
+      "sha256": "a83fb6fd9bedfb20611f6e7bc40b9f895e0333d4d959dde68e15957e8b6bd845",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6630859375
+    },
+    {
+      "id": "plank",
+      "path": "public/openworld-art/v12/plank.png",
+      "sha256": "fc7690ea5bdd701abe45ef013a268bcf8f92fb6efe237d15fc41664e65bccf0e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.640625
+    },
+    {
+      "id": "beam",
+      "path": "public/openworld-art/v12/beam.png",
+      "sha256": "ea046fe7986d8667885cb3459ffe7548d3c513072de64831c152af71fafcedd3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.619140625
+    },
+    {
+      "id": "peg",
+      "path": "public/openworld-art/v12/peg.png",
+      "sha256": "5c653b4f55838ec10aea977a479bf4e40ce854a51630a4e5cd3a474feef523d8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "cord",
+      "path": "public/openworld-art/v12/cord.png",
+      "sha256": "335c5a7c40e8c6cc17e75034fe37ae806eea8f7fe386bba5fd63470835030195",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.58203125
+    },
+    {
+      "id": "rope",
+      "path": "public/openworld-art/v12/rope.png",
+      "sha256": "e67a71965d61da86c64e3b7c2148783306b02114ef5a654616f5f6a44c65b13e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.505859375
+    },
+    {
+      "id": "thatch",
+      "path": "public/openworld-art/v12/thatch.png",
+      "sha256": "8abc1bf0a820a0cf352f8673bc426c6e245fe8e21cd8c28ccfb517558616d6ec",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.693359375
+    },
+    {
+      "id": "reed_mat",
+      "path": "public/openworld-art/v12/reed_mat.png",
+      "sha256": "19039f83bd1712584ad7d15c4219db2260b340ee2984bb962faa607477cd852a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6767578125
+    },
+    {
+      "id": "charcoal",
+      "path": "public/openworld-art/v12/charcoal.png",
+      "sha256": "0d1f9836dfe808e89b43dc9684a95a60d1a3a58be3ea3a4bc8cef03b01fc8af4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5986328125
+    },
+    {
+      "id": "tinder",
+      "path": "public/openworld-art/v12/tinder.png",
+      "sha256": "25b7f2d0795da1ca6d7f6f299535cbbcd567f580d357ee30708b4cfa5ab8ac4e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5888671875
+    },
+    {
+      "id": "resin_glue",
+      "path": "public/openworld-art/v12/resin_glue.png",
+      "sha256": "82cc183a224e7323642b41fb223b7ac1e3390c8ac8e8cf6a5c258c2a975d7326",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.783203125
+    },
+    {
+      "id": "plant_glue",
+      "path": "public/openworld-art/v12/plant_glue.png",
+      "sha256": "1d24cd481afc5d70128223010110b49b23155b3276c322b069028764f993410c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6982421875
+    },
+    {
+      "id": "flax_fiber",
+      "path": "public/openworld-art/v12/flax_fiber.png",
+      "sha256": "98f1efd453c42f0c1f8b093b8bdf1004d79e65039e4f421ec037b9a90c72a3b9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.73828125
+    },
+    {
+      "id": "ramie_fiber",
+      "path": "public/openworld-art/v12/ramie_fiber.png",
+      "sha256": "d16ed14386e2bfe0515a81d77dfcf925f5ffdd818db93ac9e46caef7d2619ca3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.732421875
+    },
+    {
+      "id": "cotton_yarn",
+      "path": "public/openworld-art/v12/cotton_yarn.png",
+      "sha256": "5a70c3b9de896771b1e4dd39f06be8f823bfdfe1644996d34a948f28f3f8e25f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.740234375
+    },
+    {
+      "id": "linen_yarn",
+      "path": "public/openworld-art/v12/linen_yarn.png",
+      "sha256": "16fc9b3dceb7dcb817990c0f80a4db1388c150bed193941e5278c3e4bb23b1bf",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.623046875
+    },
+    {
+      "id": "rough_cloth",
+      "path": "public/openworld-art/v12/rough_cloth.png",
+      "sha256": "a15aec215b94ea81497710e1288411ba79e43eb75555b6a6b16b3d2299460862",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6220703125
+    },
+    {
+      "id": "cotton_cloth",
+      "path": "public/openworld-art/v12/cotton_cloth.png",
+      "sha256": "569c783d7d8a99fd4951b4ff644a39b4acd021b4180a8817bd2c7a945521845a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6142578125
+    },
+    {
+      "id": "felt",
+      "path": "public/openworld-art/v12/felt.png",
+      "sha256": "0cd4808890d619ffd2022dd600ec4decf5c9da8b22ff9af1d31de45a615524f7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7021484375
+    },
+    {
+      "id": "bark_sheet",
+      "path": "public/openworld-art/v12/bark_sheet.png",
+      "sha256": "ca17033ffae99e3cafb94114a6d8a1abb055b9544376378a51e7c406049932c4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.72265625
+    },
+    {
+      "id": "paper",
+      "path": "public/openworld-art/v12/paper.png",
+      "sha256": "2d49fa9ce48bb1bbca4d3a598e8957d39d90b2b44615283ef0e83d987f718369",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5849609375
+    },
+    {
+      "id": "ink",
+      "path": "public/openworld-art/v12/ink.png",
+      "sha256": "edb42a810e37dfc1ce4ac6c28462e354b0417b9d7d9b4c421bdbbbea533a8bf4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6396484375
+    },
+    {
+      "id": "clay_blank",
+      "path": "public/openworld-art/v12/clay_blank.png",
+      "sha256": "1b25c182b49d6378f33a5a785bbd67c9fe42aeac56b40ff7088f1646551a32ad",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5390625
+    },
+    {
+      "id": "brick",
+      "path": "public/openworld-art/v12/brick.png",
+      "sha256": "ba589d4de833e6f4c04c8ae80d503fcbf1f9b3710163a86933be1c2bd4a09bbe",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5478515625
+    },
+    {
+      "id": "lime",
+      "path": "public/openworld-art/v12/lime.png",
+      "sha256": "191dc205f6e7c58627fecd027b07d9943496ef6864b06c12ca3193c0d2129ab7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6123046875
+    },
+    {
+      "id": "mortar",
+      "path": "public/openworld-art/v12/mortar.png",
+      "sha256": "cdbe1152c3f212724340a538a1b90e6b993509a6b36b659cc85a5f35d134e6f3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7333984375
+    },
+    {
+      "id": "dressed_stone",
+      "path": "public/openworld-art/v12/dressed_stone.png",
+      "sha256": "83d85926fe7df88af226aba66e486428388538abf898a1c139501e2215839cf6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5615234375
+    },
+    {
+      "id": "ingot",
+      "path": "public/openworld-art/v12/ingot.png",
+      "sha256": "c2ab0e87ea3c1f1e775d777b749be1a4f31aaaba1aef56a3f2a19cda280792bc",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "copper_ingot",
+      "path": "public/openworld-art/v12/copper_ingot.png",
+      "sha256": "1152510cfda8736087c8ed499a397d7f0fb290ce9823321acc2d9434da39d12f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6943359375
+    },
+    {
+      "id": "tin_ingot",
+      "path": "public/openworld-art/v12/tin_ingot.png",
+      "sha256": "e3943b90edb3b8735a91994f8ecf2ac8b359c44c51e2d53d928b58381abe69b7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7216796875
+    },
+    {
+      "id": "bronze_ingot",
+      "path": "public/openworld-art/v12/bronze_ingot.png",
+      "sha256": "1d36ecb081e24d52aa008f60ca86d9446c4d7461c64e3a6ba2b626a48f1555b5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7041015625
+    },
+    {
+      "id": "nails",
+      "path": "public/openworld-art/v12/nails.png",
+      "sha256": "69ab295f1da8a643bf34ec63478b3badc4a7d9cc5486a8ae47b6319d190be6a5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6103515625
+    },
+    {
+      "id": "iron_plate",
+      "path": "public/openworld-art/v12/iron_plate.png",
+      "sha256": "f3e15d67b6ec7d627a26a8cc050022caeab9e3b5ca47962d34c08a04947de3df",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6943359375
+    },
+    {
+      "id": "iron_wire",
+      "path": "public/openworld-art/v12/iron_wire.png",
+      "sha256": "64cb00f58881d16abc09f1ec8f5bd4284ac82986ad62b739ddd69d44113b0eed",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.56640625
+    },
+    {
+      "id": "blade_blank",
+      "path": "public/openworld-art/v12/blade_blank.png",
+      "sha256": "93402a6c43df24dd4cbc3aef97c06942bbeb103a2fc8fc17016728b3a254d5bd",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.796875
+    },
+    {
+      "id": "tool_handle",
+      "path": "public/openworld-art/v12/tool_handle.png",
+      "sha256": "8b77f39793e1ed1e5a42f2922e56319b0d3f255f59b7e2076e75cbc797a19726",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.76171875
+    },
+    {
+      "id": "stone_blade",
+      "path": "public/openworld-art/v12/stone_blade.png",
+      "sha256": "b565d2b8271cfc91311471a3bd409364964ec1852932e074181d32565ffa5173",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.751953125
+    },
+    {
+      "id": "stone_head",
+      "path": "public/openworld-art/v12/stone_head.png",
+      "sha256": "ff71ab23ad3a958f92cfc045adefce5cf89629fa980b5a7c97f6806ca3748958",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6357421875
+    },
+    {
+      "id": "clean_water",
+      "path": "public/openworld-art/v12/clean_water.png",
+      "sha256": "970c87acb52ecdf07aacbe37529be23a567872a6f4a00c336c0bfccf6e4e0c2d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7607421875
+    },
+    {
+      "id": "dry_mushroom",
+      "path": "public/openworld-art/v12/dry_mushroom.png",
+      "sha256": "9950c538506beb58bdd3822fdf7c9149da079d6a0d072c7c65b3d0f2287b6930",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.779296875
+    },
+    {
+      "id": "cooked_mushroom",
+      "path": "public/openworld-art/v6/cooked_mushroom.png",
+      "sha256": "dde1333b32641f65dcdd751c91cc7678656d40966e69228c4a8d83071cfa89fe",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.272841796875
+    },
+    {
+      "id": "fruit_jerky",
+      "path": "public/openworld-art/v12/fruit_jerky.png",
+      "sha256": "80a0ea65221e2d8aa5a1b9b328eabab3b9a1e8cb132e3be0671fe6a6753d670e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5791015625
+    },
+    {
+      "id": "berry_jam",
+      "path": "public/openworld-art/v12/berry_jam.png",
+      "sha256": "db65c0726fdd7c1fd8d3bb35596cb9b588cc467daf2c6f8c3af54634447eb1c9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6650390625
+    },
+    {
+      "id": "chestnut_flour",
+      "path": "public/openworld-art/v12/chestnut_flour.png",
+      "sha256": "010aede3f04dfccdf852febd646cac1441a5f599abbca67ded03188ce05b3caa",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.66015625
+    },
+    {
+      "id": "plant_oil",
+      "path": "public/openworld-art/v12/plant_oil.png",
+      "sha256": "b10905913dee8aec7133afe06eabc691aa73275ab4ed65b84efc4f1b6943711b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.60546875
+    },
+    {
+      "id": "maple_syrup",
+      "path": "public/openworld-art/v12/maple_syrup.png",
+      "sha256": "94d5b716dd8c6235e6018cb6b00d020bc021a6fd985f685b38ce444e4049866a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6298828125
+    },
+    {
+      "id": "refined_salt",
+      "path": "public/openworld-art/v12/refined_salt.png",
+      "sha256": "4bb32070284d59f8d511b04809ea1190f2a74403c70665f69fc37836a275e08e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.671875
+    },
+    {
+      "id": "red_pigment",
+      "path": "public/openworld-art/v12/red_pigment.png",
+      "sha256": "2c81ea2198d110fcff9408ef547cc61a2863408dc98905add35e089b351ce338",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.666015625
+    },
+    {
+      "id": "green_pigment",
+      "path": "public/openworld-art/v12/green_pigment.png",
+      "sha256": "ffab99cf196118070be0b423c8ace783494913c754dfc9984475e5ce29d7f1fe",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.716796875
+    },
+    {
+      "id": "glass",
+      "path": "public/openworld-art/v12/glass.png",
+      "sha256": "aad7cdfd8824be59eb0c5f84e3e8f778c1ef50afd7ac3bdb5e275742c1415192",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6875
+    },
+    {
+      "id": "glass_bottle",
+      "path": "public/openworld-art/v12/glass_bottle.png",
+      "sha256": "d6e59d344b9473984538ed39b92bc476eb8f352b7ca1ee58188588eb5970e927",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.75390625
+    },
+    {
+      "id": "wood_axe",
+      "path": "public/openworld-art/v12/wood_axe.png",
+      "sha256": "6af9c84cdd7510353554b48f8bf4ca6c2406d8b8375a2584e00852cbd4b1fa88",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.80859375
+    },
+    {
+      "id": "wood_sword",
+      "path": "public/openworld-art/v12/wood_sword.png",
+      "sha256": "f0d982f7bf25c0485d7895179d67a787f38b188cca31c2ad6d1013661caefd66",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7744140625
+    },
+    {
+      "id": "rough_axe",
+      "path": "public/openworld-art/v6/rough_axe.png",
+      "sha256": "111e5ca8f561062df5f1d7455566a92939631948207a3767a4a247d99887a0e4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.741435546875
+    },
+    {
+      "id": "stone_pick",
+      "path": "public/openworld-art/v6/stone_pick.png",
+      "sha256": "b7e0990662ee19a8b6fb66196343c19462498055cbec241468f97d5a555cad54",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.697978515625
+    },
+    {
+      "id": "stone_knife",
+      "path": "public/openworld-art/v12/stone_knife.png",
+      "sha256": "da86e35eae21bb90936ee44dc0aa3194630a1b073ddb812b5ffc3dc6a5a9f677",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.798828125
+    },
+    {
+      "id": "wood_spear",
+      "path": "public/openworld-art/v12/wood_spear.png",
+      "sha256": "1ebec6f4266be2fab11257d94d1e7559cb51587e1432ae99ced71bad281b60ab",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.89453125
+    },
+    {
+      "id": "stone_spear",
+      "path": "public/openworld-art/v12/stone_spear.png",
+      "sha256": "ab2237193bed8d3343892d3d1979bdefe0adaf31449058129a745ba131ff0693",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8779296875
+    },
+    {
+      "id": "sword",
+      "path": "public/openworld-art/v12/sword.png",
+      "sha256": "1791d583f309e98ce17247520b0053c62ca5c3ef8db279cce33e2e1286ccc96a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7900390625
+    },
+    {
+      "id": "wood_club",
+      "path": "public/openworld-art/v12/wood_club.png",
+      "sha256": "c362f66e24e1ef7fb3aa0a1da085135b730b432a2e9ed144d436d3dc8195bef8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.83203125
+    },
+    {
+      "id": "stone_hammer",
+      "path": "public/openworld-art/v12/stone_hammer.png",
+      "sha256": "fa838ec225ad594e9303878a065be16a83be0762fa7578a5a7187fbfbbeea8f8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.765625
+    },
+    {
+      "id": "wood_shovel",
+      "path": "public/openworld-art/v12/wood_shovel.png",
+      "sha256": "760278596fd88c9a3aa2a4f58c2e6d96cdf49492c6fad3a6f5e4efc1d75683da",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8662109375
+    },
+    {
+      "id": "stone_sickle",
+      "path": "public/openworld-art/v12/stone_sickle.png",
+      "sha256": "ab009c629760a4f8626c72163d90c120bb8862ccb967ff08758dbae6a879b745",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7978515625
+    },
+    {
+      "id": "wood_bow",
+      "path": "public/openworld-art/v12/wood_bow.png",
+      "sha256": "f7b584cde18103755c4ad30d1fa1c7c5dd49d77e95dfbd7d24bfe24867b8d7df",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8955078125
+    },
+    {
+      "id": "stone_arrow",
+      "path": "public/openworld-art/v12/stone_arrow.png",
+      "sha256": "95572870a2b32120c4813e66ce060cea58f2badc7e098acb6af3337e2ecc81c7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7001953125
+    },
+    {
+      "id": "wood_shield",
+      "path": "public/openworld-art/v12/wood_shield.png",
+      "sha256": "d12b52e15bcc617416d986ed3dc790027545c3fb225668c48780cd349f61c27c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5615234375
+    },
+    {
+      "id": "good_axe",
+      "path": "public/openworld-art/v6/good_axe.png",
+      "sha256": "3fcd89fb2e2ecb5cce1b09f17ee381f00b4b01e76ebddead47d9d832f71fbeb9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6892578125
+    },
+    {
+      "id": "iron_pick",
+      "path": "public/openworld-art/v6/iron_pick.png",
+      "sha256": "5bee6ccee754d25d2cb3f2d04f29104fa3ac8c118f30676e027b76ae8c4dfc43",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.74255859375
+    },
+    {
+      "id": "iron_knife",
+      "path": "public/openworld-art/v12/iron_knife.png",
+      "sha256": "913a856ef95663fd3dd07aa47752913064685569f0c3d7bb1eb5589116aef63a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.81640625
+    },
+    {
+      "id": "iron_shovel",
+      "path": "public/openworld-art/v12/iron_shovel.png",
+      "sha256": "8a2f3ced53414bb5c59cfda805f52a0cd1cc69d9edf0ebb36a7da67422c9570d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.88671875
+    },
+    {
+      "id": "bronze_sword",
+      "path": "public/openworld-art/v12/bronze_sword.png",
+      "sha256": "814fbfa820b1f5676ddc2da3339916e00172de7652c75ef1ab71368111f900e4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.771484375
+    },
+    {
+      "id": "leaf_hat",
+      "path": "public/openworld-art/v12/leaf_hat.png",
+      "sha256": "72086a5b3eba43e47b3254ffc9e780fde28599a853e8f186c912e4909808cec9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.67578125
+    },
+    {
+      "id": "leaf_coat",
+      "path": "public/openworld-art/v12/leaf_coat.png",
+      "sha256": "bcca2f360ddbf1aa1f8d1510dfe0a9fe43bf4b6c22eda111973b39bb29d5fe30",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6474609375
+    },
+    {
+      "id": "leaf_pants",
+      "path": "public/openworld-art/v12/leaf_pants.png",
+      "sha256": "edfd48b8094f0c5dc262e68bee92912be53620a715132942f858333c16a5767f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5810546875
+    },
+    {
+      "id": "leaf_boots",
+      "path": "public/openworld-art/v12/leaf_boots.png",
+      "sha256": "74fb17c47541c16def79472802b33a3ef61f1a3f36b2768d3952ee443b700665",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.64453125
+    },
+    {
+      "id": "bark_hat",
+      "path": "public/openworld-art/v12/bark_hat.png",
+      "sha256": "697edf8a5ed881691430984d98873d5792a5aad906aa851fe010ba8aac77d5ad",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "bark_coat",
+      "path": "public/openworld-art/v12/bark_coat.png",
+      "sha256": "17a63577a68493e8a1543023836992de45dd4a2cdb179c6fa736d2e57693ce9b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6484375
+    },
+    {
+      "id": "bark_pants",
+      "path": "public/openworld-art/v12/bark_pants.png",
+      "sha256": "c30b82d1c2bdb33b22d24b93f4c48385ea2cd85c7286627919eac30d27a58f2b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6298828125
+    },
+    {
+      "id": "bark_boots",
+      "path": "public/openworld-art/v12/bark_boots.png",
+      "sha256": "57471d01fce2f6e888f0eeb27c88d12993156bb0d0c8feba1020760ba5054e96",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6259765625
+    },
+    {
+      "id": "cloth_hat",
+      "path": "public/openworld-art/v12/cloth_hat.png",
+      "sha256": "19a9f63c87ff6c27fc67ed22449eac95718534a08cca2608ec01a7447da67e93",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6650390625
+    },
+    {
+      "id": "cloth_coat",
+      "path": "public/openworld-art/v12/cloth_coat.png",
+      "sha256": "1a090e2f7781809dc35365a4debc9b6dadb3dea3fc49cbfcf80f3b4cae129eeb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.673828125
+    },
+    {
+      "id": "cloth_pants",
+      "path": "public/openworld-art/v12/cloth_pants.png",
+      "sha256": "b08d911ed6b477602faa810201180b520084f353777ba1995538488671c1e79b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6689453125
+    },
+    {
+      "id": "cloth_boots",
+      "path": "public/openworld-art/v12/cloth_boots.png",
+      "sha256": "b5f047dc6b78290dd1692d9fb62d0417dfb9ef7e3dec5d908da8fc99cc808a19",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.583984375
+    },
+    {
+      "id": "padded_hat",
+      "path": "public/openworld-art/v12/padded_hat.png",
+      "sha256": "6edf78c609db3657a92b7d5ece66ef71f22d09c154a22521c1bf2a013c8e83c4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6435546875
+    },
+    {
+      "id": "padded_coat",
+      "path": "public/openworld-art/v12/padded_coat.png",
+      "sha256": "02e8a7d3fd109f6a614a15b95fa968b9cc4354f008bf0056d686b308e075baf4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5654296875
+    },
+    {
+      "id": "padded_pants",
+      "path": "public/openworld-art/v12/padded_pants.png",
+      "sha256": "045b59bf8670954925cb12b0d56dd05a3aebb8ac2bd78f5f95a6cb34c3453b13",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.638671875
+    },
+    {
+      "id": "padded_boots",
+      "path": "public/openworld-art/v12/padded_boots.png",
+      "sha256": "613f638c37d965294221fe8216af19967e1a2b6dd35aca522ff89ea05578e761",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.58203125
+    },
+    {
+      "id": "house_hut",
+      "path": "public/openworld-art/v6/house_hut.png",
+      "sha256": "f806db87bf1157cdfa9ad39cb5efc2c58d965863300158d4980c67c7e4456226",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.290185546875
+    },
+    {
+      "id": "house_cabin",
+      "path": "public/openworld-art/v6/house_cabin.png",
+      "sha256": "2aace70cafca2d1b93ec527963180bda8b8e286f1ff0b0d72a247c7b2e41dd4b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.234638671875
+    },
+    {
+      "id": "house_stone_house",
+      "path": "public/openworld-art/v6/house_stone_house.png",
+      "sha256": "496afef42a7a57ff6be31c16546d63ca03a226662316d72df02c088413720fc8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.263359375
+    },
+    {
+      "id": "furn_workbench",
+      "path": "public/openworld-art/v9/furn_workbench.png",
+      "sha256": "1b36eb7083c7fc59ccffd6bb473696af9881c42445f00221ce7d6e75bb86de7c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.444091796875
+    },
+    {
+      "id": "furn_campfire",
+      "path": "public/openworld-art/v9/furn_campfire.png",
+      "sha256": "38d29e329cbb71a6a7f9aa0fef3579ce828e7d7516967d1bffd5fed4a1faf795",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.493896484375
+    },
+    {
+      "id": "furn_bed",
+      "path": "public/openworld-art/v9/furn_bed.png",
+      "sha256": "84d24434ceffa33d1b77c2e555cf374893f504bddf6f39dd6acdc9d569351ec6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.549072265625
+    },
+    {
+      "id": "furn_chest",
+      "path": "public/openworld-art/v9/furn_chest.png",
+      "sha256": "38380b1344b77a4172d4baf19adfb82250071899be2d0d41ae44812c04378dc3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.378662109375
+    },
+    {
+      "id": "furn_weaving_rack",
+      "path": "public/openworld-art/v9/furn_weaving_rack.png",
+      "sha256": "a578e50c722322c21df792c6b04365f9fab36870abfc983a40dd0b548d8f876d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5654296875
+    },
+    {
+      "id": "furn_drying_rack",
+      "path": "public/openworld-art/v9/furn_drying_rack.png",
+      "sha256": "b5e678d7751f71931d539e19dadc51b4916434c863e0f076acfb76e61021c638",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.63818359375
+    },
+    {
+      "id": "furn_clay_stove",
+      "path": "public/openworld-art/v9/furn_clay_stove.png",
+      "sha256": "d6f391b75823f885f383845b2b0fb5a466af4826f7aa591537e96b03e40f7da9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.4599609375
+    },
+    {
+      "id": "furn_pottery_bench",
+      "path": "public/openworld-art/v9/furn_pottery_bench.png",
+      "sha256": "f179cac0315937a4d3437cd9ef2c145666eb501757e672f5da234c37d0d10a04",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.520751953125
+    },
+    {
+      "id": "furn_kiln",
+      "path": "public/openworld-art/v9/furn_kiln.png",
+      "sha256": "60a44120b8ec806578484f98ba79ee233bba29cdd1f0e7fe8deeead64aadbf72",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.3994140625
+    },
+    {
+      "id": "furn_forge",
+      "path": "public/openworld-art/v9/furn_forge.png",
+      "sha256": "721a00ae4d8fa01d790c9dd337e42f9a8e6350bf6162e7cf9af44751d1772c1c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.53515625
+    },
+    {
+      "id": "furn_grinding_stone",
+      "path": "public/openworld-art/v9/furn_grinding_stone.png",
+      "sha256": "c03f7cca6bd5081ac92be48489cf0d15101b28d903eaa807a380c41170037680",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.53076171875
+    },
+    {
+      "id": "furn_soaking_vat",
+      "path": "public/openworld-art/v9/furn_soaking_vat.png",
+      "sha256": "3e1e407e606b8d3cec7c4a044daac6125bc7dd243a3dbcfad8728a65ccd7bee2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5205078125
+    },
+    {
+      "id": "furn_stone_bench",
+      "path": "public/openworld-art/v9/furn_stone_bench.png",
+      "sha256": "7256c65951366731ab85cc75e67398625901d6cb95a6d99c27e1ddf4706549b9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.51025390625
+    },
+    {
+      "id": "furn_seed_press",
+      "path": "public/openworld-art/v9/furn_seed_press.png",
+      "sha256": "e9eb3cd3d18ba74e7c12310bc4735afe9ca4e7cec82798a8612e8987eba19b44",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.4296875
+    },
+    {
+      "id": "furn_wall_shelf",
+      "path": "public/openworld-art/v9/furn_wall_shelf.png",
+      "sha256": "07115b063b4d3bbc2c5d20c7eeb84dab3f9ffa1989d90f303278902ffea6b0a6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.551025390625
+    },
+    {
+      "id": "animal_deer",
+      "path": "public/openworld-art/v6/animal_deer.png",
+      "sha256": "ceebb1e7a38ef559e091b50286a636ca7af1548fcd7a0b551a39b354c71e4c48",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.691162109375
+    },
+    {
+      "id": "deer_material_1",
+      "path": "public/openworld-art/v12/deer_material_1.png",
+      "sha256": "9297c7570354543f355c577ef550d7ded652d0eca22a0dd738af06ca92ffa6db",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.587890625
+    },
+    {
+      "id": "deer_material_2",
+      "path": "public/openworld-art/v12/deer_material_2.png",
+      "sha256": "234c800f39bdb8ea11eb181b046c6ee92404035d91f7949f67ebf6c3b44f0883",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.625
+    },
+    {
+      "id": "animal_boar",
+      "path": "public/openworld-art/v6/animal_boar.png",
+      "sha256": "aca1c92c62a5d95dba98b040a9209b1e8b3fa5d45057ab501402dbbcd71b2089",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.41720703125
+    },
+    {
+      "id": "boar_material_1",
+      "path": "public/openworld-art/v12/boar_material_1.png",
+      "sha256": "ecbaa088cbb88edc15c05bdb02f324abac9c8d101c615788e62bb5ea7d24f2ec",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5478515625
+    },
+    {
+      "id": "boar_material_2",
+      "path": "public/openworld-art/v12/boar_material_2.png",
+      "sha256": "a81e9aba3e3c7fb624d0434f60451e3102bc842bbc30e44064089f5f8fce2db3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6865234375
+    },
+    {
+      "id": "animal_rabbit",
+      "path": "public/openworld-art/v6/animal_rabbit.png",
+      "sha256": "87f960f7d9083df88948a1c37a676593509c1b3b7b1215de0edbdeef2cac18d4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.556982421875
+    },
+    {
+      "id": "rabbit_material_1",
+      "path": "public/openworld-art/v12/rabbit_material_1.png",
+      "sha256": "b072907e441aaa98482735d87765238be4db48af6b2bb0e37cc56357521a10a7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6328125
+    },
+    {
+      "id": "rabbit_material_2",
+      "path": "public/openworld-art/v12/rabbit_material_2.png",
+      "sha256": "b53ff599e43f1fd2085ef268f6b6e41f0a6aa6accf0d3078f32c52c86da2f729",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5703125
+    },
+    {
+      "id": "animal_squirrel",
+      "path": "public/openworld-art/v6/animal_squirrel.png",
+      "sha256": "c97848f4c23e09568c79bafaef3f1e84088db65e464aab4f8ba42723350a9804",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.43025390625
+    },
+    {
+      "id": "squirrel_material_1",
+      "path": "public/openworld-art/v12/squirrel_material_1.png",
+      "sha256": "6449799e827cbec4b6f155a82b8257d187580270bcc66651402402a3dddd327a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5625
+    },
+    {
+      "id": "squirrel_material_2",
+      "path": "public/openworld-art/v12/squirrel_material_2.png",
+      "sha256": "d0fe384756bf96530726d9d3b1b517ef87db3ca4db1b617d03a59fd6a14acc77",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.548828125
+    },
+    {
+      "id": "animal_fox",
+      "path": "public/openworld-art/v6/animal_fox.png",
+      "sha256": "801bf4176cfe4f0994519a5b06b41554067e5fd8289540386c4bc085126bac66",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.630703125
+    },
+    {
+      "id": "fox_material_1",
+      "path": "public/openworld-art/v12/fox_material_1.png",
+      "sha256": "3b0ef300d7160a313a9cc389337eabcb93808a839f4b3a9286c9a529c9ab0622",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5927734375
+    },
+    {
+      "id": "fox_material_2",
+      "path": "public/openworld-art/v12/fox_material_2.png",
+      "sha256": "6fd463aad6dbab635f4001210303627fd276e5af3161f30841921ac55540347a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6845703125
+    },
+    {
+      "id": "animal_wolf",
+      "path": "public/openworld-art/v6/animal_wolf.png",
+      "sha256": "35c9ca7a792b13a0ae0c3073c3190ea53ced4b8a36967c47299cbd8599405b23",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.487314453125
+    },
+    {
+      "id": "wolf_material_1",
+      "path": "public/openworld-art/v12/wolf_material_1.png",
+      "sha256": "272f9e83ee4a0180ee2b3dea489095ac00d3932be1efe5058cb5539f89b6e3b3",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5810546875
+    },
+    {
+      "id": "wolf_material_2",
+      "path": "public/openworld-art/v12/wolf_material_2.png",
+      "sha256": "db1aa277ed0e1f19eb47a82ba9d1b5e5f40afcda140bfbbc8352c1e619c7d06f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5947265625
+    },
+    {
+      "id": "animal_bear",
+      "path": "public/openworld-art/v6/animal_bear.png",
+      "sha256": "5c335d96bf5f6cac3527fd70fec18415269e8da979d6939a21c656a4312299ef",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.320576171875
+    },
+    {
+      "id": "bear_material_1",
+      "path": "public/openworld-art/v12/bear_material_1.png",
+      "sha256": "f0cdb7d0d950ecde45294b655327d036c9dec12c4b2e3b4eafe7ebd06ac10023",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.625
+    },
+    {
+      "id": "bear_material_2",
+      "path": "public/openworld-art/v12/bear_material_2.png",
+      "sha256": "14c65f648fe4c57cfdf21569a0c419b559c2a9bf53a0083901df94a77ef66a5a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.576171875
+    },
+    {
+      "id": "animal_badger",
+      "path": "public/openworld-art/v6/animal_badger.png",
+      "sha256": "8307c196157d0cbe155cd078f00ba42fdea848c74ff17f53cf85f675c269b4bf",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.432138671875
+    },
+    {
+      "id": "badger_material_1",
+      "path": "public/openworld-art/v12/badger_material_1.png",
+      "sha256": "365d43ecd27a9b687f63e0af4761b9ea717807ba308e3b5404dbc98519f84a66",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5966796875
+    },
+    {
+      "id": "badger_material_2",
+      "path": "public/openworld-art/v12/badger_material_2.png",
+      "sha256": "1bff07d3e2607fda7e0afeea817b409aae9c746321427b65476e34d4898fbd51",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6357421875
+    },
+    {
+      "id": "animal_hedgehog",
+      "path": "public/openworld-art/v6/animal_hedgehog.png",
+      "sha256": "789a013734956eefc7c7ac79630178e2ae14c92bee66f493e1d1452e9cf8b0ac",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.33556640625
+    },
+    {
+      "id": "hedgehog_material_1",
+      "path": "public/openworld-art/v12/hedgehog_material_1.png",
+      "sha256": "8841c1697daea3085b1939599219dfb50bd2de67767e014c4197e4fd70b3ce3e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.658203125
+    },
+    {
+      "id": "hedgehog_material_2",
+      "path": "public/openworld-art/v12/hedgehog_material_2.png",
+      "sha256": "3d3b5329e7a5d0fe71b2590ac811152c09daeef0bd9c76d7dac5872f07e5cac9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.568359375
+    },
+    {
+      "id": "animal_pheasant",
+      "path": "public/openworld-art/v6/animal_pheasant.png",
+      "sha256": "536038ef9b30bc3a8233f472cea9a3a11af7036d7890d2e8261a6d721481885d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.732265625
+    },
+    {
+      "id": "pheasant_material_1",
+      "path": "public/openworld-art/v12/pheasant_material_1.png",
+      "sha256": "4c8ef65cf9eb91dcd537262cb745bc6b9b5d24ede5102d006ee357ca0b9b16a8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6298828125
+    },
+    {
+      "id": "pheasant_material_2",
+      "path": "public/openworld-art/v12/pheasant_material_2.png",
+      "sha256": "ec70fe9b5fc4e7969e270494baca366c6fcfb3677e935a1153fddf06a0f802f1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6533203125
+    },
+    {
+      "id": "animal_quail",
+      "path": "public/openworld-art/v6/animal_quail.png",
+      "sha256": "475538051e7121e5a35cda88406aeec00c5ce6acc86d179ca221393cccfb3dc4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.532080078125
+    },
+    {
+      "id": "quail_material_1",
+      "path": "public/openworld-art/v12/quail_material_1.png",
+      "sha256": "1121b6983f7d1d1c2495e7a7c541e574576945f86442355cb47c3c8478d8910e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5439453125
+    },
+    {
+      "id": "quail_material_2",
+      "path": "public/openworld-art/v12/quail_material_2.png",
+      "sha256": "00d6fc7b2be73c093fe382209490bad91946f06b034583d5e74a16722bfcbe07",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.650390625
+    },
+    {
+      "id": "animal_owl",
+      "path": "public/openworld-art/v6/animal_owl.png",
+      "sha256": "2040a5d474b7ab60477b69a9aec56720d8a2950a07c2c630fab7a9d6c895fe9c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.483115234375
+    },
+    {
+      "id": "owl_material_1",
+      "path": "public/openworld-art/v12/owl_material_1.png",
+      "sha256": "21848a2d1991f51a3a30b49197ac940a6709908da45b7b26677544327be1b3fb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.625
+    },
+    {
+      "id": "owl_material_2",
+      "path": "public/openworld-art/v12/owl_material_2.png",
+      "sha256": "16c47acaa13532d11eed38333b587b116ab29acc74da15dc1b97475d70846993",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6162109375
+    },
+    {
+      "id": "animal_duck",
+      "path": "public/openworld-art/v6/animal_duck.png",
+      "sha256": "5a9669b0d8a6f49d1ae85658f31766359f4ec2f945aad6dbc6e76c62e66f273f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.46794921875
+    },
+    {
+      "id": "duck_material_1",
+      "path": "public/openworld-art/v12/duck_material_1.png",
+      "sha256": "ee3a7d09377fbe23e5f0f0e4717e53ba8532e99882f2d687de246e4310b0c760",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.58984375
+    },
+    {
+      "id": "duck_material_2",
+      "path": "public/openworld-art/v12/duck_material_2.png",
+      "sha256": "312dac62a9ce7bae956363c367c6f2da20b7b615c9191f807eb32fc06e50d42c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.591796875
+    },
+    {
+      "id": "animal_beaver",
+      "path": "public/openworld-art/v6/animal_beaver.png",
+      "sha256": "72e6510dd3f9bc8bc92f31e0a1ccf01a3f0bb151d3b869ceff23d40217879932",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.587373046875
+    },
+    {
+      "id": "beaver_material_1",
+      "path": "public/openworld-art/v12/beaver_material_1.png",
+      "sha256": "79ccaceb8a8e917adfa3b9aa72c6324ce5a8276c68cb4d19ece544262b8f90f7",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.599609375
+    },
+    {
+      "id": "beaver_material_2",
+      "path": "public/openworld-art/v12/beaver_material_2.png",
+      "sha256": "429915dccbc5d34efd97b905d9bbf82cb04082d3472f8105faa191253cbaed25",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5927734375
+    },
+    {
+      "id": "animal_otter",
+      "path": "public/openworld-art/v6/animal_otter.png",
+      "sha256": "89ddf5be38979cca8737fb9e8fecccb258e202abd444210d42faccf98ef7fd8d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6980859375
+    },
+    {
+      "id": "otter_material_1",
+      "path": "public/openworld-art/v12/otter_material_1.png",
+      "sha256": "46c164318bd64c5bee9e69ceb2ac337191a5da32d5c9d686e06630496bed2291",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6201171875
+    },
+    {
+      "id": "otter_material_2",
+      "path": "public/openworld-art/v12/otter_material_2.png",
+      "sha256": "3aa546bf6d7b002092b4c3818ce661eaf00d65130d2d9ca5fe3f6130f89d9e6a",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5517578125
+    },
+    {
+      "id": "animal_carp",
+      "path": "public/openworld-art/v6/animal_carp.png",
+      "sha256": "7d291635046cc55c781a1518452a57f897416b62bbd6bb96a8a39ee1f01765c8",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.62208984375
+    },
+    {
+      "id": "carp_material_1",
+      "path": "public/openworld-art/v12/carp_material_1.png",
+      "sha256": "9ba2abdda7df8a9d0cf00f15aadaf5fedc83693ab1a84eb71b3c60f92cf8b84c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.583984375
+    },
+    {
+      "id": "carp_material_2",
+      "path": "public/openworld-art/v12/carp_material_2.png",
+      "sha256": "50b1db43dbdca68e63e78bedd1108aa843d867bed35bc78e51b7fe61e9911f09",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "animal_catfish",
+      "path": "public/openworld-art/v6/animal_catfish.png",
+      "sha256": "7d2be79108f1536b32665f0cf9c9a90a04b1c18f60d481a56b8a291d7a7674e4",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.763291015625
+    },
+    {
+      "id": "catfish_material_1",
+      "path": "public/openworld-art/v12/catfish_material_1.png",
+      "sha256": "14046d210ba4aa857b323b96cc28558d6a32b41f0729eb67d32bd9ee2bca3323",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.537109375
+    },
+    {
+      "id": "catfish_material_2",
+      "path": "public/openworld-art/v12/catfish_material_2.png",
+      "sha256": "c20c17e9da7a430b2b67bbf4938c93762ab7f76fa0bb208b7be04635dd5a87f2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.58203125
+    },
+    {
+      "id": "animal_trout",
+      "path": "public/openworld-art/v6/animal_trout.png",
+      "sha256": "cdbae9964d44f2fba4145fa9e9964737ff91109ed095a928221695ae249b42ec",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.712587890625
+    },
+    {
+      "id": "trout_material_1",
+      "path": "public/openworld-art/v12/trout_material_1.png",
+      "sha256": "0903105e48a9c4daab786f067c885916d5949312bf2859576b948c7862e29234",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.626953125
+    },
+    {
+      "id": "trout_material_2",
+      "path": "public/openworld-art/v12/trout_material_2.png",
+      "sha256": "24404e70ac5ef34e0e7f296a1c4115f9fcee1eda9672056c0dabeddb47aaed04",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.603515625
+    },
+    {
+      "id": "animal_crab",
+      "path": "public/openworld-art/v6/animal_crab.png",
+      "sha256": "b81ab98f4e8ee9061ecd8b1dcbebd6fc35a4cf8fd7b668468d8ba5937269ffc0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.561826171875
+    },
+    {
+      "id": "crab_material_1",
+      "path": "public/openworld-art/v12/crab_material_1.png",
+      "sha256": "ef499ce2d5194a8719c0164c462e04b0c5be084705ccc0c068bc38e80b3163e5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.5390625
+    },
+    {
+      "id": "crab_material_2",
+      "path": "public/openworld-art/v12/crab_material_2.png",
+      "sha256": "1dbdaaff80480033cbc326683eb86bacd49397615e718a6494c1cf58e32e5694",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.62109375
+    },
+    {
+      "id": "animal_shrimp",
+      "path": "public/openworld-art/v6/animal_shrimp.png",
+      "sha256": "e2d3c9a8d2fb861946e0b0a0ef208dc49b156f19c4790a3b72572af32b0d1fd1",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.790556640625
+    },
+    {
+      "id": "shrimp_material_1",
+      "path": "public/openworld-art/v12/shrimp_material_1.png",
+      "sha256": "8fd2cc7de8fee456e3afc8c27a14fc6a78f53e3e04a86ab929b4de7a6088b7c6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6123046875
+    },
+    {
+      "id": "shrimp_material_2",
+      "path": "public/openworld-art/v12/shrimp_material_2.png",
+      "sha256": "6b822524ed56c0e6f61ac5134eeda1bde7df7cf2cde119c3f90044d9faf597e9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.65234375
+    },
+    {
+      "id": "furn_glass_furnace",
+      "path": "public/openworld-art/v10/furn_glass_furnace.png",
+      "sha256": "a13ae8a0012746e98f8e1a02c5d9d9971bc1ade69043f5b5b03f84185adb8de6",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.56591796875
+    },
+    {
+      "id": "furn_glass_bench",
+      "path": "public/openworld-art/v10/furn_glass_bench.png",
+      "sha256": "a35f393213fde1dd71e4d28ea5ca736d24040b5df144c4795e3c8b52766c0856",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.54296875
+    },
+    {
+      "id": "steel_ingot",
+      "path": "public/openworld-art/v10/steel_ingot.png",
+      "sha256": "5ca624e8ba35ac6df1fcc2bb0c33c8ad1123498d31c2807918d8716cdc8b910c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.64013671875
+    },
+    {
+      "id": "steel_axe",
+      "path": "public/openworld-art/v10/steel_axe.png",
+      "sha256": "30b3b225a637f9587019e400e118d5fe8767b90bef4551ba491e5ef447ddf23f",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.741943359375
+    },
+    {
+      "id": "steel_pick",
+      "path": "public/openworld-art/v10/steel_pick.png",
+      "sha256": "bbaa7ac4902bf5949ff4ac4d48a9d723ac08d61d64926b290e28c7a43617a463",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.782470703125
+    },
+    {
+      "id": "steel_sword",
+      "path": "public/openworld-art/v10/steel_sword.png",
+      "sha256": "e7995889e62befd2221f84126fef65238585c8a6c51fd5e7fe2209f14f5e227e",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.799560546875
+    },
+    {
+      "id": "bandage",
+      "path": "public/openworld-art/v10/bandage.png",
+      "sha256": "1cceb64fbf3d90b1e9c3b80e2f9f7c2e22f69d2f072470785858d8acb598ff17",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.479248046875
+    },
+    {
+      "id": "antidote",
+      "path": "public/openworld-art/v10/antidote.png",
+      "sha256": "14c65e3d98dc78e5d063ef0a22d0eb050259d932028e51e1c56c9c0937690b10",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.457275390625
+    },
+    {
+      "id": "mushroom_stew",
+      "path": "public/openworld-art/v10/mushroom_stew.png",
+      "sha256": "de74e7f6fdb2d8a499a351e6b7b61a31d1d54b7e01304901b2ead68d0bc8b44c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.625
+    },
+    {
+      "id": "torch",
+      "path": "public/openworld-art/v10/torch.png",
+      "sha256": "4b56eb2499393f7663f1eccb727a2636204618a75247e149ed95135449a4167c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.841064453125
+    },
+    {
+      "id": "cooked_meat",
+      "path": "public/openworld-art/v10/cooked_meat.png",
+      "sha256": "8b8262d0734769717f58d942bf77d21ad935986a557c9645a928d7e82a474b83",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.739990234375
+    },
+    {
+      "id": "nature_ice",
+      "path": "public/openworld-art/v13/nature_ice.png",
+      "sha256": "edf9f28693de3edc30a5fe7a0f52c3eba4fff819f735f96405ee7bdfea8698cb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7451171875
+    },
+    {
+      "id": "nature_snow_berry",
+      "path": "public/openworld-art/v13/nature_snow_berry.png",
+      "sha256": "519e1b1c21fcc3348ee68d3cb428242ea65cafa494b5b197f3c9e7b0ac603b42",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.642578125
+    },
+    {
+      "id": "nature_crystal_geode",
+      "path": "public/openworld-art/v13/nature_crystal_geode.png",
+      "sha256": "0cdff0c11c04f0dbb8fe918911a41f31e2f56d1acb7a9285785ad53bf607edd5",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.763671875
+    },
+    {
+      "id": "ice_shard",
+      "path": "public/openworld-art/v13/ice_shard.png",
+      "sha256": "4c0145fbafb1f5dd6bd24c0dc449792b2afa1cdd38139c2b9e249cf8606f9679",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6708984375
+    },
+    {
+      "id": "snow_berry",
+      "path": "public/openworld-art/v13/snow_berry.png",
+      "sha256": "865a78d49f54e87aa1d76137cccf047933c1d356d129d4a814727c74544730a0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.640625
+    },
+    {
+      "id": "crystal_geode",
+      "path": "public/openworld-art/v13/crystal_geode.png",
+      "sha256": "e0e7e28da878d2c82d585874cee8abb88ead353fa2c6a6bb6d8056cec1575687",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.529296875
+    },
+    {
+      "id": "animal_bat",
+      "path": "public/openworld-art/v13/animal_bat.png",
+      "sha256": "27092365554700fb4b886e8dd86048d8ae37a7797b918b689255bc345be7e4bb",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8603515625
+    },
+    {
+      "id": "bat_wing",
+      "path": "public/openworld-art/v13/bat_wing.png",
+      "sha256": "a594282d75bd94520f9f816e4fa026dabcd1f0f9fa18718c64823bda420b1854",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.6826171875
+    },
+    {
+      "id": "fishing_rod",
+      "path": "public/openworld-art/v14/fishing_rod.png",
+      "sha256": "25a1841430a22274be8ef536bc0365b0d7453129f8985f6af90bb06b238c5cb2",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8916015625
+    },
+    {
+      "id": "animal_cave_beetle",
+      "path": "public/openworld-art/v35/animal_cave_beetle.png",
+      "sha256": "fa3f723e97899155fb7a1f1cb5cb2a3f976c448513d8b2359ed9b418605d0d14",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.7265625
+    },
+    {
+      "id": "animal_cave_spitter",
+      "path": "public/openworld-art/v35/animal_cave_spitter.png",
+      "sha256": "f035cfa34146c763c652722da1b3b874e471807487336e22f42d4ca42bffc00d",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.85546875
+    },
+    {
+      "id": "animal_giant_eel",
+      "path": "public/openworld-art/v35/animal_giant_eel.png",
+      "sha256": "f1bc7c1423272de4a07c358bd936eb936a45e36e4912f4f69d5f5f382be72ab0",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.889404296875
+    },
+    {
+      "id": "raw_eel_meat",
+      "path": "public/openworld-art/v35/raw_eel_meat.png",
+      "sha256": "51c9bea7c4dbda0307f1270f8d5a5ff7cddbb33bd039ccd1d90967795706c21b",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.8427734375
+    },
+    {
+      "id": "gel",
+      "path": "public/openworld-art/v6/gel.png",
+      "sha256": "a53ed935ddcaf77bf94c994147810addb773d093a20416bb8a30b6d081866676",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.296630859375
+    },
+    {
+      "id": "plan_hut",
+      "path": "public/openworld-art/v6/plan_hut.png",
+      "sha256": "e2b15aa1359d098678f8c425cc6db202e262f3a35faeff325e2aa29e1c759fd9",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.23140625
+    },
+    {
+      "id": "plan_cabin",
+      "path": "public/openworld-art/v6/plan_cabin.png",
+      "sha256": "f7717d5d2fbbc02c0e0a1e4133cf2a64e8558b93738672c5257910ef37b9cb5c",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.189091796875
+    },
+    {
+      "id": "plan_stone_house",
+      "path": "public/openworld-art/v6/plan_stone_house.png",
+      "sha256": "8347fb0bc5d5f45cf92d365d0eee5135e09c87890128fabf13362c945fc20aaa",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.20091796875
+    },
+    {
+      "id": "plan_forge",
+      "path": "public/openworld-art/v6/plan_forge.png",
+      "sha256": "e65e58d9d570aecd4e38d819279b52cb36736a7dda535e8538a5a3b14f93d881",
+      "width": 320,
+      "height": 320,
+      "transparentFraction": 0.17390625
+    }
+  ]
+}

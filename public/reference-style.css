@@ -1,0 +1,67 @@
+/* One visual pass for the playable forest: small HUD, warm pixel panels. */
+.game-header{padding:12px 18px;background:linear-gradient(#10231dc2,transparent);gap:12px}
+.game-brand h1{font-size:17px}.game-brand small{font-size:9px}.brand-rune{font-size:27px}
+.quest-panel{top:88px;left:18px;padding:0;max-width:250px;background:none;border:0;pointer-events:auto}
+.quest-panel summary{list-style:none;cursor:pointer;background:#1d2725d9;border:1px solid #b8a77870;padding:9px 13px;font-size:12px;color:#f1d897;box-shadow:2px 2px #10201980}
+.quest-panel summary::after{content:' ＋';float:right}.quest-panel[open] summary::after{content:' −'}
+.quest-panel>h2,.quest-panel>p,.quest-panel>span{background:#182922eb;margin:0;padding:9px 13px;display:block}
+.quest-panel>h2{font-size:13px;padding-bottom:0}.quest-panel>p{font-size:12px}.quest-panel>span{font-size:11px}
+.game-header button{background:#1a2927c9;border-color:#d0c18b66;border-radius:3px;padding:9px 12px}
+.quick-slots{background:#231e1bba;border:2px solid #9c825f;border-radius:3px;gap:4px;padding:5px;box-shadow:3px 3px #10181499}
+.item-slot{background:linear-gradient(#30241ee8,#211c19ee);border:1px solid #8c705a;border-radius:3px;box-shadow:inset 1px 1px #c1a07816}
+.item-slot:hover{background:#51402d;border-color:#e6c87d}.item-slot[aria-pressed=true]{border-color:#f4d792;box-shadow:inset 0 0 0 2px #caa369}
+.item-slot img{filter:drop-shadow(2px 2px #0c151580)}.item-slot .stack-count{bottom:3px;right:4px;font-size:14px;color:#fff6d5;text-shadow:2px 2px #151715}
+.quick-slot{height:50px}.quick-slot img{width:43px;height:43px}.quick-slot kbd{font-size:10px}
+.survival-card{background:linear-gradient(135deg,#30291ff7,#191f1cf7);border:2px solid #9b8059;border-radius:4px;box-shadow:5px 5px #111b17b3;width:min(1050px,100%)}
+.survival-card>header h2{font-family:'Segoe UI',sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em}
+.item-details,.craft-preview{background:#141e1bab;border-color:#8e795b77;border-radius:3px}
+.bag-tabs button,.recipe-card,.craft-input,.craft-output{border-radius:3px;background:#2a3025;border-color:#947e5966}
+.bag-tabs button[aria-pressed=true]{background:#d6b978;color:#243126}.bag-note{color:#d4d8bb}
+.menu-overlay{background:#0c1811a8;backdrop-filter:blur(3px)}
+.expedition-map{background:#c5ac73;color:#382d21;border:4px solid #77563b;border-radius:3px;box-shadow:inset 0 0 0 3px #e7d2a0,5px 5px #1c251c99}
+.expedition-map canvas{border:4px solid #796244;box-shadow:0 0 0 2px #e1c68c;image-rendering:pixelated}
+.expedition-map p{color:#413c28}.expedition-map button{background:#76553a;color:#fff0c9;border-color:#a58b5e;border-radius:3px}
+@media(min-width:900px){.item-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.bag-layout{grid-template-columns:minmax(0,2.2fr) minmax(210px,1fr)}.item-grid .item-slot{height:72px}.item-grid .item-slot img{width:52px;height:52px}.item-grid .item-slot small{display:none}}
+@media(max-width:760px){.game-brand small{display:none}.game-brand h1{font-size:13px}.game-brand .brand-rune{display:none}.quest-panel{top:90px;left:10px;max-width:205px}.quick-slots{grid-template-columns:repeat(9,minmax(28px,1fr));gap:3px}.game-footer{width:min(520px,calc(100% - 12px))}.quick-slot{height:43px}.quick-slot img{width:34px;height:34px}.game-header{padding:10px;gap:6px}.game-header button{padding:8px}.survival-card{padding:14px}}
+
+.expedition-map h2{color:#493324}.expedition-map canvas{border-radius:2px}
+
+/* Reference inventory uses a quiet dark overlay so the actual item art leads. */
+#survival-panel{background:#050909c9;backdrop-filter:blur(5px)}
+.survival-card{background:linear-gradient(#241f19ef,#101514f5);width:min(1000px,100%);border-color:#907956}
+.survival-card>header h2{font-size:23px;text-transform:uppercase;letter-spacing:.08em}
+.item-grid .item-slot{background:#151413cc;box-shadow:none;border-color:#6e5a46;border-radius:2px}
+.item-grid .item-slot:hover{background:#3c2a1f}.item-grid .item-slot[aria-pressed=true]{border-color:#fff3ca;box-shadow:inset 0 0 0 2px #fff3ca}
+.item-grid .item-slot.equipped{border-color:#dbc17a;background:#4d4027}
+.recipe-filters{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin:14px 0;font-size:14px}
+.recipe-filters label{display:flex;gap:8px;align-items:center}.recipe-filters select{color:#f5e7c8;background:#2d251e;border:1px solid #8d7654;padding:8px;border-radius:2px;font:inherit}
+.recipe-card{background:#211c17;border-color:#5c4b37;padding:12px;min-height:146px}.recipe-card img{width:48px;height:48px;image-rendering:pixelated}.recipe-card strong{font-size:15px}.recipe-card span{font-size:14px}.recipe-card small{font-size:13px;color:#c2b48f}
+.recipe-card.recipe-locked{border-color:#4d4435;background:#1a1916}.recipe-card:hover{border-color:#e0c080;background:#35291b}
+#craft-queue{color:#e1c580;font-size:14px;margin:12px 0}.equipment-dock{display:flex;gap:8px;margin:12px 0}.equipment-slot{display:flex;align-items:center;gap:6px;border:1px solid #75603e;background:#211c16;color:#d8c698;padding:8px;min-width:80px;min-height:48px}.equipment-slot img{width:36px;height:36px;image-rendering:pixelated}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 120px 25px rgb(130 20 10 / var(--health-vignette,0))}
+@media(min-width:900px){.recipe-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.equipment-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.equipment-slot{min-width:0;flex-direction:column;font-size:12px}.recipe-filters{gap:10px}}
+
+.item-slot.rare{border-color:#af8ad5}.audio-setting{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:#d6d4b9}
+@media(max-width:760px){
+ .game-header{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);align-items:start;gap:7px;padding:8px}
+ .game-brand{grid-column:1;grid-row:1;min-width:0}.game-brand h1{font-size:14px}.game-brand #world-clock{font-size:11px}
+ .game-header .vital{grid-column:1/-1;grid-row:2;margin:0;width:100%;min-width:0}.vital span{font-size:12px}.needs{gap:12px;margin-bottom:5px}.needs label,.needs b{font-size:12px}
+ #adventure-weather-btn,#adventure-time-btn{display:none}#pause-adventure{grid-column:2;grid-row:1}#inventory-toggle{grid-column:3;grid-row:1}#map-toggle{grid-column:4;grid-row:1}
+ .quest-panel{top:135px;left:8px}#resource-feed{top:185px;right:8px;max-width:250px}
+}
+
+.realm-dialog{width:min(720px,calc(100vw - 24px));max-height:85dvh;overflow:auto;background:#241f19;color:#eddcb0;border:3px solid #a68c58;box-shadow:0 0 0 4px #171611;padding:20px;font:15px system-ui}.realm-dialog::backdrop{background:#000a;backdrop-filter:blur(3px)}.realm-dialog h2{margin:0 0 12px}.realm-dialog p{line-height:1.6}.realm-dialog button,.realm-dialog label,.realm-dialog input,.realm-dialog select{margin:5px;max-width:100%}.realm-dialog button{background:#352b20;border-radius:2px;border-color:#9d8050}.realm-dialog input,.realm-dialog select{padding:9px;background:#161a16;color:#f1ddb0;border:1px solid #a68c58}.realm-dialog label{display:block}.realm-trades>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #9d805044;padding:8px 0}#realm-toggle{position:fixed;z-index:4;left:12px;bottom:16px;border:2px solid #9e8755;border-radius:2px;background:#221e16e8;color:#f0dca4;font-size:12px}.bloom-setting{display:block;margin-top:12px}@media(max-width:760px){#realm-toggle{left:8px;bottom:108px;padding:7px}.realm-dialog{padding:12px}.realm-trades button{font-size:12px;padding:8px}}
+/* Readable HUD and contextual help from the upgrade plan. */
+[hidden]{display:none!important}
+.footer-meta{font-size:12px!important;line-height:1.5;color:#fff2d6!important;background:#17231ef5;border:1px solid #9c825f;padding:6px 10px;text-shadow:none!important;border-radius:3px;gap:14px;flex-wrap:wrap}
+.footer-meta span{font-size:12px!important;color:#fff2d6!important;opacity:1!important}
+#health-hint{max-width:360px;background:#4b1715;color:#fff1df;border:1px solid #ffb77c;padding:8px;margin-top:8px;font-size:13px;line-height:1.5}
+#pickup-feed{position:fixed;right:18px;top:160px;z-index:7;max-width:min(320px,calc(100vw - 32px));padding:10px 14px;background:#17271ff2;border:1px solid #d5bc7d;color:#fff2c8;font-size:14px;pointer-events:none;box-shadow:2px 3px #10171080}
+#tutorial-next{display:block;width:100%;border-radius:0;border:1px solid #b8a77870;background:#293a2df5;color:#fff0bb;font:12px system-ui;padding:8px;cursor:pointer}.quest-panel>p{line-height:1.55}.quest-panel>span{font-size:12px}
+.craft-empty{grid-column:1/-1;font-size:15px;line-height:1.65;padding:18px;border:1px solid #9c825f;color:#ffedc1;background:#171e19}
+.expedition-map nav{flex-wrap:wrap}.expedition-map canvas{touch-action:none;cursor:grab}.expedition-map canvas:active{cursor:grabbing}.map-pins{display:flex;flex-wrap:wrap;gap:5px}.map-pins button{font-size:12px}
+@media(max-width:760px){#pickup-feed{top:205px;right:8px;font-size:13px}.quest-panel{max-width:200px}.quest-panel>p{font-size:12px}.footer-meta{padding:4px 7px;gap:4px}}
+.game-settings{margin:16px 0;text-align:left;border:1px solid #9c825f;padding:10px;color:#ffedc9;background:#17251e;font-size:14px}.game-settings summary{cursor:pointer}.game-settings label{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}.game-settings input[type=range]{width:45%;accent-color:#d8bb75}.game-settings select{max-width:65%;background:#242d24;color:#ffedc9;padding:6px;border:1px solid #9c825f}
+#waystone-travel{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:145px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 24px);background:#162a23f0;border:2px solid #a99765;color:#ffedb8}#waystone-travel select,#waystone-travel button{font:14px system-ui;background:#2b3c2e;color:#ffedb8;padding:8px;border:1px solid #aa9665}#performance-readout{display:block;font-size:12px;line-height:1.6;margin:10px 0;color:#ebd7ae}.seed-info{font-size:12px!important}.seed-info button{margin-left:8px;font-size:12px;padding:6px}#download-feedback{font-size:13px;background:#2b3c2e;color:#ffedb8;border:1px solid #aa9665;padding:9px;margin-top:12px}
+@media(max-width:760px){.farm-controls{bottom:112px}.arrange-controls{bottom:152px}#realm-toggle{bottom:192px}}

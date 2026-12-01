@@ -1,0 +1,1347 @@
+{
+  "mode": "built-in image_gen",
+  "prompts": [
+    {
+      "id": "nature_pine",
+      "name": "Thông rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tall conical pine tree with tiered dark green needles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood",
+      "name": "Khúc gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: transparent inventory icon for a bright cozy isometric forest survival game. Subject: three freshly chopped timber logs stacked horizontally, brown rough bark, clean golden circular end grain, a small loose bark chip. Clearly CUT LOGS, absolutely no rooted stump, no standing tree, no leaves, no ground. Polished hand-painted pixel art, readable at 64px, crisp chunky edges, warm natural palette, subtle upper-left highlights, centered object fills 80 percent square canvas. Transparent background, no text, no border, no watermark."
+    },
+    {
+      "id": "pine_resin",
+      "name": "Nhựa thông",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: amber resin droplets on a bark chip. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_oak",
+      "name": "Sồi già",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: broad round oak tree with thick twisting trunk. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "oak_bark",
+      "name": "Vỏ sồi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thick rugged oak bark strips. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "acorn",
+      "name": "Hạt sồi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown acorns with textured caps. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_birch",
+      "name": "Bạch dương",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: slender white birch tree black bark marks and small yellow green leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "birch_bark",
+      "name": "Vỏ bạch dương",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: white curled birch bark with black marks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "birch_twig",
+      "name": "Cành bạch dương",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thin pale birch twigs in a loose pile. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_bamboo",
+      "name": "Bụi tre",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dense clump of jointed emerald bamboo stalks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bamboo_pole",
+      "name": "Thân tre",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: three long green bamboo poles with joints. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bamboo_shoot",
+      "name": "Măng rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fresh conical bamboo shoots in purple husks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_palm",
+      "name": "Cọ rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: short palm tree with large fan shaped fronds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "palm_leaf",
+      "name": "Lá cọ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: two broad fan shaped palm fronds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "palm_fiber",
+      "name": "Xơ cọ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tangled golden coarse palm fibers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_rubber",
+      "name": "Cây nhựa mủ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tropical rubber tree with a shallow tapping cut, no collection bowl. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "latex",
+      "name": "Mủ cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: milky sap bead on a dark leaf. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rubber_seed",
+      "name": "Hạt cây mủ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: mottled oval rubber tree seeds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_willow",
+      "name": "Liễu ven nước",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: willow tree with long cascading green branches. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "willow_rod",
+      "name": "Cành liễu",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long flexible willow rods tied loosely. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "willow_bark",
+      "name": "Vỏ liễu",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long narrow gray brown bark strips. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_maple",
+      "name": "Phong đỏ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: maple tree with bright orange red five lobed leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "maple_sap",
+      "name": "Nhựa phong",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: golden sap droplet in a curled red leaf. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "maple_seed",
+      "name": "Hạt phong",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: paired winged maple helicopter seeds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_cedar",
+      "name": "Tuyết tùng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cedar tree with layered horizontal boughs and reddish trunk. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cedar_wood",
+      "name": "Gỗ tuyết tùng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: reddish fragrant cedar logs with fine grain. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cedar_bark",
+      "name": "Vỏ tuyết tùng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: red brown fibrous cedar bark. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_elm",
+      "name": "Du rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: elm tree with vase shaped crown and serrated green leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "elm_wood",
+      "name": "Gỗ du",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: interlocked grain pale elm timber chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "elm_bast",
+      "name": "Xơ vỏ du",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long cream colored bast fibers peeled from bark. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_fruit_tree",
+      "name": "Táo rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small wild apple tree bearing small red apples. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wild_apple",
+      "name": "Táo rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: three small mottled red wild apples. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "apple_seed",
+      "name": "Hạt táo",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small shiny dark apple seeds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_chestnut",
+      "name": "Dẻ rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: chestnut tree with green spiny seed burrs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "chestnut",
+      "name": "Hạt dẻ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown chestnuts next to an opened spiny green burr. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "chestnut_husk",
+      "name": "Vỏ quả dẻ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: split spiky chestnut husks without nuts. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_deadwood",
+      "name": "Cây khô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: standing dead leafless gray tree with broken boughs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "branch",
+      "name": "Cành khô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: bundle of dry irregular broken branches. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "dry_bark",
+      "name": "Vỏ cây khô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brittle curled dry brown tree bark flakes. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_fallen_log",
+      "name": "Thân cây đổ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: large fallen mossy tree trunk with snapped end and small shelf fungus. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rotten_wood",
+      "name": "Gỗ mục",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: soft decayed dark wood chunks with moss flecks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_grub",
+      "name": "Ấu trùng gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: three curled cream colored wood grubs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_vine_tree",
+      "name": "Cây dây leo",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small jungle tree wrapped in thick hanging vines. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "vine",
+      "name": "Dây leo",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: coiled green jungle vines with a few leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "broad_leaf",
+      "name": "Lá rừng bản rộng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: two glossy broad green leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_grass",
+      "name": "Cỏ sợi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dense tuft of long fibrous grass. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fiber",
+      "name": "Sợi thực vật",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: loose pale green plant fiber strands. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "grass_seed",
+      "name": "Hạt cỏ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tiny tan grass seeds with husks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_reed",
+      "name": "Sậy",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tall reeds with feathery beige seed plumes. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "reed_stem",
+      "name": "Thân sậy",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: hollow tan reed stems cut at an angle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "reed_fluff",
+      "name": "Bông sậy",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fluffy cream reed seed heads. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_cattail",
+      "name": "Cỏ nến",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cattail clump with dark brown sausage shaped heads. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cattail_root",
+      "name": "Củ cỏ nến",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: knobby pale rhizomes with thin roots. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cattail_leaf",
+      "name": "Lá cỏ nến",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long ribbon shaped cattail leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_flax",
+      "name": "Lanh rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wild flax plant with delicate blue flowers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "flax_stem",
+      "name": "Thân lanh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: straight golden flax stems with blue flower remnants. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "flax_seed",
+      "name": "Hạt lanh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small flat glossy brown flax seeds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_hemp",
+      "name": "Gai sợi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fibrous nettle like ramie plant with broad serrated leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ramie_stem",
+      "name": "Thân gai",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: stiff green ramie stems with peeling fiber. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ramie_leaf",
+      "name": "Lá gai",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: deep green crinkled serrated ramie leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_fern",
+      "name": "Dương xỉ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: lush arching fern with curled young fronds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fern_frond",
+      "name": "Lá dương xỉ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: feathery green fern fronds. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fern_spore",
+      "name": "Bào tử dương xỉ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown spore dust beside underside of fern leaf. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_moss",
+      "name": "Rêu đệm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: soft rounded cushion of vivid green moss on a small rock. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "moss",
+      "name": "Rêu tươi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fresh velvety green moss clump. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "humus",
+      "name": "Mùn rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: crumbly dark forest humus with leaf fragments. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_water_grass",
+      "name": "Rong suối",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: flowing freshwater aquatic plants with long waving green ribbons. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "algae",
+      "name": "Rong tươi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wet dark green freshwater algae strands. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "aquatic_fiber",
+      "name": "Sợi rong",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long glossy olive aquatic fibers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_berry",
+      "name": "Bụi quả mọng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: compact berry shrub covered with small purple berries. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "berry",
+      "name": "Quả mọng tím",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cluster of purple berries with green leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "berry_seed",
+      "name": "Hạt quả mọng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tiny dark purple berry seeds beside a berry half. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_rose",
+      "name": "Tầm xuân",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wild rose shrub with pale pink blooms and orange rose hips. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rosehip",
+      "name": "Quả tầm xuân",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: bright orange red rose hips. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "thorn",
+      "name": "Gai cứng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: curved woody brown thorns. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_rattan",
+      "name": "Mây rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: climbing rattan palm with long thorny canes. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rattan",
+      "name": "Song mây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: coiled pale yellow rattan cane. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rattan_skin",
+      "name": "Vỏ mây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long smooth glossy rattan peel strips. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_cotton",
+      "name": "Bông dại",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small wild cotton bush with open fluffy white bolls. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cotton",
+      "name": "Bông thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fluffy white raw cotton bolls. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cotton_seed",
+      "name": "Hạt bông",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark cotton seeds with white lint. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_mint",
+      "name": "Bạc hà rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wild mint clump with textured green leaves and tiny lilac flowers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "mint_leaf",
+      "name": "Lá bạc hà",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fresh mint sprigs with serrated leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "mint_seed",
+      "name": "Hạt bạc hà",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tiny black mint seeds in a dry flower head. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_cap_mushroom",
+      "name": "Nấm mũ nâu",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cluster of edible game-design brown capped mushrooms, not red fly agaric. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "food",
+      "name": "Nấm mũ nâu",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: three harvested brown capped mushrooms with pale stems. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "mushroom_spore",
+      "name": "Bào tử nấm nâu",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown spore print on a small bark square. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_oyster_mushroom",
+      "name": "Nấm sò rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cream oyster mushrooms growing in a fan cluster on bark. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "oyster",
+      "name": "Nấm sò",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: harvested cream fan shaped oyster mushrooms. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "oyster_spawn",
+      "name": "Tơ nấm sò",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: white branching fungal mycelium on a wood chip. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_glow_mushroom",
+      "name": "Nấm đom đóm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fantasy small cyan glowing mushrooms on a dark rock. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "glow_cap",
+      "name": "Mũ nấm phát sáng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: three soft cyan luminous mushroom caps. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "glow_spore",
+      "name": "Bào tử phát sáng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small pile of turquoise glowing spore grains. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_shelf_fungus",
+      "name": "Nấm tai gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown striped shelf fungi layered on a short bark fragment. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "shelf_fungus",
+      "name": "Tai nấm gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tough striped brown bracket mushroom pieces. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fungal_fiber",
+      "name": "Sợi nấm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cream felt like fungal fibers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_boulder",
+      "name": "Đá cuội lớn",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: large rounded granite boulder with moss flecks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone",
+      "name": "Đá vụn",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of irregular gray stone chunks, not a standing boulder. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "gravel",
+      "name": "Sỏi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small rounded river gravel pebbles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_flint",
+      "name": "Đá lửa",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark flint nodule with a sharp broken glassy face. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "flint",
+      "name": "Mảnh đá lửa",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sharp dark gray flint flakes with pale rind. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "flint_core",
+      "name": "Lõi đá lửa",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rounded dark flint core with fresh strike scars. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_quartz",
+      "name": "Thạch anh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: white quartz crystal vein in rough gray rock. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "quartz",
+      "name": "Tinh thể thạch anh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: cluster of clear white pointed quartz crystals. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "quartz_sand",
+      "name": "Cát thạch anh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fine pale white quartz sand pile. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_iron",
+      "name": "Mạch sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rough iron ore vein with rusty red and dark metallic inclusions. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ore",
+      "name": "Quặng sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rough rust brown iron ore chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_sand",
+      "name": "Cát sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of dark magnetic black iron sand. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_copper",
+      "name": "Mạch đồng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: copper ore rock with turquoise green malachite streaks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "copper_ore",
+      "name": "Quặng đồng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: green turquoise copper ore chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "malachite",
+      "name": "Đá khổng tước",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: banded green malachite mineral pieces. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_tin",
+      "name": "Mạch thiếc",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: tin ore vein with dark brown cassiterite crystals in pale rock. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "tin_ore",
+      "name": "Quặng thiếc",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: brown black cassiterite ore chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "heavy_sand",
+      "name": "Cát khoáng nặng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: mixed dark brown heavy mineral sand. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_coal",
+      "name": "Vỉa than",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: coal seam of jagged shiny black rocks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "coal",
+      "name": "Than đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: jagged black coal lumps. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "coal_dust",
+      "name": "Bụi than",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fine matte black coal dust pile. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_clay_bank",
+      "name": "Bờ đất sét",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: red brown moist clay deposit cut into a small river bank. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "clay",
+      "name": "Đất sét",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: moist reddish clay lumps with finger marks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ochre",
+      "name": "Đất son",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: warm red ochre mineral powder mound. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_sand_bank",
+      "name": "Bãi cát",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small natural mound of golden river sand with a few stones. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "sand",
+      "name": "Cát sông",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of pale golden river sand. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fine_grit",
+      "name": "Hạt mài",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small angular cream gritty mineral grains. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_limestone",
+      "name": "Đá vôi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: chalky white limestone outcrop with small cracks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "limestone",
+      "name": "Đá vôi thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: chalky cream limestone chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "chalk",
+      "name": "Phấn đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: white chalky mineral sticks and powder. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_granite",
+      "name": "Đá hoa cương",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: angular speckled pink gray granite outcrop. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "granite",
+      "name": "Khối granite",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pink and gray speckled rough granite blocks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "mica",
+      "name": "Vảy mica",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thin translucent silver golden mica flakes. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_salt",
+      "name": "Mỏ muối lộ thiên",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: white and pale pink rock salt crystal outcrop. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rock_salt",
+      "name": "Muối mỏ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: translucent pale pink rock salt crystals. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "salt_clay",
+      "name": "Đất nhiễm muối",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: crusty pale saline clay clod. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_sulfur",
+      "name": "Mạch lưu huỳnh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: yellow sulfur crystals in dark volcanic stone. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "sulfur",
+      "name": "Lưu huỳnh thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: bright yellow brittle sulfur crystals. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "volcanic_ash",
+      "name": "Tro khoáng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: soft gray volcanic mineral ash mound. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_peat",
+      "name": "Bãi than bùn",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark brown peat bog turf cross section with roots. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "peat",
+      "name": "Than bùn ướt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark fibrous wet peat bricks with roots. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bog_wood",
+      "name": "Gỗ ngâm bùn",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark waterlogged bogwood chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_obsidian",
+      "name": "Đá núi lửa",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: black volcanic obsidian outcrop with purple glassy broken faces. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "obsidian",
+      "name": "Mảnh obsidian",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: razor sharp black volcanic glass shards with purple glints. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "pumice",
+      "name": "Đá bọt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: light porous gray pumice stones. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_spring",
+      "name": "Mạch nước",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small clear spring emerging between mossy stones. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "spring_water",
+      "name": "Nước nguồn thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: clear water puddle and water droplets without a bottle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wet_sediment",
+      "name": "Trầm tích ướt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wet dark sand sediment with tiny pebbles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_rain",
+      "name": "Vũng nước mưa",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: shallow rainwater puddle with rain ripples among small leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rain_water",
+      "name": "Nước mưa thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pale blue rain droplets splashing into a shallow puddle, no container. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "leaf_litter",
+      "name": "Lá mục",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of damp fallen brown and golden leaves. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nature_stream",
+      "name": "Suối rừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small flowing forest stream over rounded stones. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stream_water",
+      "name": "Nước suối thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small flowing blue water splash over a pebble, no container. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "river_shell",
+      "name": "Vỏ nhuyễn thể suối",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small empty freshwater clam shells cream and brown. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "plank",
+      "name": "Ván gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: two sawn pale timber planks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "beam",
+      "name": "Dầm gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: heavy square hewn timber beam. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "peg",
+      "name": "Chốt gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: five tapered wooden joinery pegs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cord",
+      "name": "Dây bện",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small coil of braided green plant cord. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rope",
+      "name": "Dây thừng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thick tan rope coil. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "thatch",
+      "name": "Tấm lá lợp",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rectangular overlapping green palm leaf thatch panel. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "reed_mat",
+      "name": "Chiếu sậy",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rolled woven tan reed mat. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "charcoal",
+      "name": "Than củi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: charred wooden charcoal sticks with black cracked surfaces. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "tinder",
+      "name": "Bùi nhùi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: fluffy bundle of dry bark and reed fibers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "resin_glue",
+      "name": "Keo nhựa cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sticky amber resin glue lump on a wooden spatula. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "plant_glue",
+      "name": "Keo tinh bột",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pale sticky starch paste on a broad green leaf. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "flax_fiber",
+      "name": "Sợi lanh đã tước",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: combed golden flax fiber hank. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ramie_fiber",
+      "name": "Sợi gai đã tước",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long white combed ramie fiber strands. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cotton_yarn",
+      "name": "Chỉ bông",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: spindle wound with white cotton yarn. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "linen_yarn",
+      "name": "Chỉ lanh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: spindle of beige linen thread. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rough_cloth",
+      "name": "Vải thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: folded coarse beige woven fabric. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cotton_cloth",
+      "name": "Vải bông",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: folded soft off white cotton fabric. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "felt",
+      "name": "Tấm nỉ nấm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: soft cream fungal felt sheet rolled at edge. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bark_sheet",
+      "name": "Tấm vỏ ép",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: flat pressed bark panel with rough brown fibers. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "paper",
+      "name": "Giấy sợi thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: stack of rough handmade cream paper sheets. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ink",
+      "name": "Mực than",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: black ink paste on a small white mineral slab. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "clay_blank",
+      "name": "Phôi đất sét",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: unfired red clay cylindrical vessel blank without glaze. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "brick",
+      "name": "Gạch nung",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: two red fired clay bricks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "lime",
+      "name": "Vôi sống",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: chalk white quicklime mineral chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "mortar",
+      "name": "Vữa vôi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: mound of wet gray lime mortar on a trowel shaped flat stone. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "dressed_stone",
+      "name": "Đá đẽo",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: two roughly squared gray building stones. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "ingot",
+      "name": "Thỏi sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: rough dark silver iron ingot with hammer marks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "copper_ingot",
+      "name": "Thỏi đồng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: warm reddish copper ingot. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "tin_ingot",
+      "name": "Thỏi thiếc",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small dull silver tin ingot. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bronze_ingot",
+      "name": "Thỏi đồng thiếc",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: golden brown bronze ingot. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "nails",
+      "name": "Đinh sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of rough square shank iron nails. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_plate",
+      "name": "Tấm sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: small hammered dark iron plate. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_wire",
+      "name": "Dây sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: coil of thin dark iron wire. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "blade_blank",
+      "name": "Phôi lưỡi sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: unfinished unsharpened iron blade blank with tang. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "tool_handle",
+      "name": "Cán gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: smooth carved hardwood tool handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_blade",
+      "name": "Lưỡi đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: knapped gray flint blade without a handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_head",
+      "name": "Đầu công cụ đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: shaped grooved gray stone axe head without handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "clean_water",
+      "name": "Nước đã đun",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: clear steaming water droplets, no vessel or bottle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "dry_mushroom",
+      "name": "Nấm khô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: string of dried brown mushroom slices. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cooked_mushroom",
+      "name": "Nấm nướng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: roasted brown mushrooms on a wooden skewer. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "fruit_jerky",
+      "name": "Táo sấy",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of dried apple rings. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "berry_jam",
+      "name": "Mứt quả mọng",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thick purple berry jam dollop on a leaf, no jar. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "chestnut_flour",
+      "name": "Bột hạt dẻ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pale golden chestnut flour mound beside a chestnut. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "plant_oil",
+      "name": "Dầu hạt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: golden plant oil droplets on a leaf without bottle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "maple_syrup",
+      "name": "Siro phong",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: thick amber maple syrup drop beside red maple leaf. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "refined_salt",
+      "name": "Muối tinh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pile of clean white coarse salt crystals. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "red_pigment",
+      "name": "Bột màu đỏ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: vivid red ochre pigment powder pile. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "green_pigment",
+      "name": "Bột màu xanh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: deep green malachite pigment powder pile. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "glass",
+      "name": "Thủy tinh thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: irregular clear pale aqua glass chunks. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "glass_bottle",
+      "name": "Bình thủy tinh",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: empty handmade clear glass bottle with narrow neck and simple bark stopper, no water. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_axe",
+      "name": "Rìu gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: wooden wedge axe head tied to a wooden handle with plant fiber. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_sword",
+      "name": "Kiếm gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: primitive carved wooden sword with short simple guard. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "rough_axe",
+      "name": "Rìu đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: knapped gray stone axe tied to wooden handle with cord. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_pick",
+      "name": "Cuốc đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: double pointed stone pickaxe lashed to wooden handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_knife",
+      "name": "Dao đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: short sharp flint knife with wrapped bark handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_spear",
+      "name": "Lao gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long sharpened wooden hunting spear with charred tip. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_spear",
+      "name": "Lao đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: long wood spear with pointed flint tip and fiber lashing. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "sword",
+      "name": "Kiếm đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: primitive short sword of chipped gray stone with wooden grip. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_club",
+      "name": "Chùy gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: heavy knotted hardwood club with wrapped grip. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_hammer",
+      "name": "Búa đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: round stone mallet lashed to short wooden handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_shovel",
+      "name": "Xẻng gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: broad carved wooden spade with long handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_sickle",
+      "name": "Liềm đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: curved wooden sickle inset with sharp flint teeth. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_bow",
+      "name": "Cung gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple curved elm wood hunting bow with plant fiber string. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "stone_arrow",
+      "name": "Mũi tên đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: five wooden arrows with flint tips and leaf fletching. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "wood_shield",
+      "name": "Khiên gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: round primitive wooden shield with fiber straps and central wood boss. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "good_axe",
+      "name": "Rìu sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple forged dark iron axe with wooden handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_pick",
+      "name": "Cuốc sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: forged iron pickaxe with long ash wood handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_knife",
+      "name": "Dao sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple iron utility knife with dark wooden handle. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "iron_shovel",
+      "name": "Xẻng sắt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: dark iron shovel blade on a wooden shaft. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bronze_sword",
+      "name": "Kiếm đồng thiếc",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: short bronze leaf shaped sword with fiber wrapped hilt. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "leaf_hat",
+      "name": "Nón lá đan",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple brimmed cap made of green overlapping woven broad leaves, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "leaf_coat",
+      "name": "Áo lá đan",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sleeveless tunic vest made of green overlapping woven broad leaves, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "leaf_pants",
+      "name": "Quần lá đan",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: loose primitive trousers made of green overlapping woven broad leaves, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "leaf_boots",
+      "name": "Giày lá đan",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pair of ankle shoes made of green overlapping woven broad leaves, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bark_hat",
+      "name": "Nón vỏ cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple brimmed cap made of brown layered bark panels tied with fiber, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bark_coat",
+      "name": "Áo vỏ cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sleeveless tunic vest made of brown layered bark panels tied with fiber, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bark_pants",
+      "name": "Quần vỏ cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: loose primitive trousers made of brown layered bark panels tied with fiber, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "bark_boots",
+      "name": "Giày vỏ cây",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pair of ankle shoes made of brown layered bark panels tied with fiber, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cloth_hat",
+      "name": "Nón vải thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple brimmed cap made of beige coarse woven linen fabric, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cloth_coat",
+      "name": "Áo vải thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sleeveless tunic vest made of beige coarse woven linen fabric, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cloth_pants",
+      "name": "Quần vải thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: loose primitive trousers made of beige coarse woven linen fabric, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "cloth_boots",
+      "name": "Giày vải thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pair of ankle shoes made of beige coarse woven linen fabric, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "padded_hat",
+      "name": "Nón vải đệm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: simple brimmed cap made of quilted tan cotton fabric with cream fungal felt padding, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "padded_coat",
+      "name": "Áo vải đệm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: sleeveless tunic vest made of quilted tan cotton fabric with cream fungal felt padding, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "padded_pants",
+      "name": "Quần vải đệm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: loose primitive trousers made of quilted tan cotton fabric with cream fungal felt padding, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "padded_boots",
+      "name": "Giày vải đệm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: pair of ankle shoes made of quilted tan cotton fabric with cream fungal felt padding, standalone garment no body or mannequin. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "house_hut",
+      "name": "Chòi lá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive broad palm thatch hut with woven leaf walls, timber posts, raised dirt foundation, wide open doorway, no glass windows. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "house_cabin",
+      "name": "Nhà gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a simple log cabin with split wooden shingle roof, stone footings, wooden shutter windows without glass, open front door. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "house_stone_house",
+      "name": "Nhà đá thô",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a rough fieldstone cottage with heavy timber beams, hand made clay tile roof, wooden shutters without glass and broad open door. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_workbench",
+      "name": "Bàn thao tác",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a rough timber woodworking workbench with simple stone tools and timber pegs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_campfire",
+      "name": "Lửa trại",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a ring of rough stones around burning split logs. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_bed",
+      "name": "Giường rơm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a low rough wooden bed frame with straw mattress and rolled leaf pillow. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_chest",
+      "name": "Rương gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive plank storage chest with rope hinges, no metal hardware. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_weaving_rack",
+      "name": "Khung dệt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive wooden loom with beige cloth and hanging fiber spindles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_drying_rack",
+      "name": "Giàn phơi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a simple wooden A frame drying rack with hanging mushroom slices and grass bundles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_clay_stove",
+      "name": "Bếp đất",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive earthen clay stove with wood fire and a simple clay cooking bowl, no glass. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_pottery_bench",
+      "name": "Bàn làm gốm",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a low wooden pottery table with wet clay lumps and a hand formed clay vessel. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_kiln",
+      "name": "Lò nung đất",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a small dome shaped red clay kiln with a glowing lower fire mouth. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_forge",
+      "name": "Lò rèn thô sơ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive rough stone and red clay bloomery forge with small leather free wooden bellows. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_grinding_stone",
+      "name": "Cối nghiền đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a rough gray stone mortar with heavy stone pestle and a few chestnuts. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_soaking_vat",
+      "name": "Bể ngâm sợi",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a shallow rough clay lined wooden fiber soaking vat with reed bundles. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_stone_bench",
+      "name": "Bàn ghè đá",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a heavy flat stone slab on short timber legs with flint flakes and stone hammer. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_seed_press",
+      "name": "Bàn ép hạt",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a primitive wooden screwless wedge seed press with a shallow carved oil channel. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "furn_wall_shelf",
+      "name": "Kệ gỗ",
+      "prompt": "Use case: stylized-concept. Asset type: unique game codex and inventory illustration. Bright cozy isometric forest survival game, polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left soft light, readable at 64px. Single centered isolated subject fills 78 percent of square canvas. Transparent background. No text, labels, numbers, border, UI, watermark, mannequin or extra unrelated objects. Subject: a simple three tier rough wooden wall shelf with empty woven baskets. Must be visually distinct and specifically depict this exact subject."
+    },
+    {
+      "id": "gel",
+      "name": "Lõi slime",
+      "art": "a small translucent azure blue slime core crystal bead with a bright inner nucleus, a few sticky droplets, no face, no creature",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a small translucent azure blue slime core crystal bead with a bright inner nucleus, a few sticky droplets, no face, no creature."
+    },
+    {
+      "id": "plan_hut",
+      "name": "Bản vẽ chòi lá",
+      "art": "a curled square of birch bark parchment bearing a dark charcoal pictogram of a broad thatched leaf hut and a simple two-zone floorplan, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a curled square of birch bark parchment bearing a dark charcoal pictogram of a broad thatched leaf hut and a simple two-zone floorplan, no letters or numbers."
+    },
+    {
+      "id": "plan_cabin",
+      "name": "Bản vẽ nhà gỗ",
+      "art": "a rolled rough cream paper blueprint bearing a brown charcoal pictogram of a log cabin and three-room floorplan, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a rolled rough cream paper blueprint bearing a brown charcoal pictogram of a log cabin and three-room floorplan, no letters or numbers."
+    },
+    {
+      "id": "plan_stone_house",
+      "name": "Bản vẽ nhà đá",
+      "art": "a flat rough handmade parchment with dark charcoal drawing of a fieldstone cottage and four-room floorplan, small red ochre corner marks, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a flat rough handmade parchment with dark charcoal drawing of a fieldstone cottage and four-room floorplan, small red ochre corner marks, no letters or numbers."
+    },
+    {
+      "id": "plan_forge",
+      "name": "Bản vẽ lò rèn",
+      "art": "a rough bark paper blueprint with a black charcoal drawing of a primitive stone bloomery furnace and a small hammer pictogram, no letters or numbers",
+      "prompt": "Use case: stylized-concept. Asset type: unique transparent inventory illustration for a bright cozy isometric forest survival game. Polished hand-painted pixel art, crisp chunky silhouette, natural colors, upper-left light, readable at 64px, single centered subject fills 80 percent square canvas, transparent background, no text, letters, watermark, border or UI. Subject: a rough bark paper blueprint with a black charcoal drawing of a primitive stone bloomery furnace and a small hammer pictogram, no letters or numbers."
+    }
+  ],
+  "revisions": [
+    {
+      "id": "birch_twig",
+      "prompt": "Use case: background-extraction. Edit target: the provided birch twig inventory illustration. Preserve the exact birch twigs, small green leaves, colors, arrangement, proportions and hand-painted pixel-art style. Remove ALL of the white and gray cloudy backdrop, matte, haze, checkerboard, shadows and edge noise around and between the twigs. The result must be ONLY the isolated birch twigs and leaves on genuinely transparent alpha, including every gap between twigs. No background pixels, no white halo, no checkerboard painted into the image, no ground, no text. Keep every twig and leaf intact.",
+      "input": "assets/openworld/v6/birch_twig-source-v1.png",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-0821f0cb-7309-42c8-a3a2-6d3f65052793.png",
+      "selected": "assets/openworld/v6/birch_twig-source.png",
+      "mode": "built-in image_gen edit"
+    },
+    {
+      "id": "bamboo_shoot",
+      "prompt": "Use case: background-extraction. Edit only the backdrop of this bamboo-shoot game inventory illustration. Preserve the three purple-and-gold bamboo shoots, green leaves, cut section, water droplets, exact colors and pixel-painted style. Completely remove the white haze, checkerboard pattern, gray matte and all background/shadow pixels, including gaps. Output only the subject on genuinely transparent alpha. No checkerboard drawn into the image, no white halo, no ground, no new objects or text.",
+      "input": "assets/openworld/v6/bamboo_shoot-source-v1.png",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-619056f5-015f-4504-aedc-2b5586204a8c.png",
+      "selected": "assets/openworld/v6/bamboo_shoot-source.png",
+      "mode": "built-in image_gen edit"
+    },
+    {
+      "id": "elm_wood",
+      "prompt": "Use case: precise-object-edit. This is RAW elm wood gathered from a tree, not manufactured lumber. Keep the warm pale elm grain and hand-painted pixel-art palette/style, but redraw the three pieces as irregular freshly split trunk chunks: rugged broken fibrous ends, uneven split surfaces, curved remaining gray-brown bark on the outside. Clearly unprocessed wood. Remove all planed square-cut beams, boards, smooth rectangular milling. Three compact raw split chunks centered as one readable inventory icon. Genuinely transparent alpha background, no ground, no shadow backdrop, no checkerboard, no text.",
+      "input": "assets/openworld/v6/elm_wood-source-v1.png",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-27618897-fac5-4725-84f3-ae9d735aca56.png",
+      "selected": "assets/openworld/v6/elm_wood-source.png",
+      "mode": "built-in image_gen edit"
+    },
+    {
+      "id": "glow_cap",
+      "prompt": "Use case: precise-object-edit. This icon must show harvested mushroom CAPS, not a living mushroom cluster. Keep the same luminous turquoise/cyan colors, speckles and crisp hand-painted pixel-art style. Remove ALL stems, leaves, moss, soil and rocks. Depict three freshly cut bioluminescent caps loosely piled; one cap turned over to show radial gills and a tiny cut center. No stems remain. This must read as a raw crafting ingredient in a bag. Centered isolated icon, genuinely transparent alpha background. No halo/backdrop/checkerboard/text.",
+      "input": "assets/openworld/v6/glow_cap-source-v1.png",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-8f201623-d777-4ba5-87ed-702aafca402c.png",
+      "selected": "assets/openworld/v6/glow_cap-source.png",
+      "mode": "built-in image_gen edit"
+    },
+    {
+      "id": "ramie_fiber",
+      "mode": "built-in image_gen edit",
+      "recoveredAfterInterruptedCall": true,
+      "input": "assets/openworld/v6/ramie_fiber-source-v1.png",
+      "selected": "assets/openworld/v6/ramie_fiber-source.png",
+      "prompt": "Use case: background-extraction. Edit the supplied inventory illustration. Preserve the exact bundle of white combed ramie fibers, fine individual strands, cream highlights and tan tie and the crisp hand-painted pixel-art style. Remove the entire white/gray cloudy matte and backdrop, every halo and shadow outside the subject. Preserve fine edges and internal gaps. Output ONLY the isolated object on genuinely transparent alpha. No white or gray backdrop, no checkerboard drawn into pixels, no cloudy glow, no ground, no new objects, no text."
+    }
+  ]
+}

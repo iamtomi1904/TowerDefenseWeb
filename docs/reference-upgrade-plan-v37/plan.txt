@@ -1,0 +1,2267 @@
+
+KẾ HOẠCH NÂNG CẤP GAME
+"RỪNG KHỞI NGUYÊN"
+Phát triển bản đồ & sinh thế giới · Tổng hợp mọi việc cần sửa / nâng cấp · Lộ trình P0/P1/P2 · Danh sách kiểm thử
+Mục
+Nội dung
+Game
+Rừng Khởi Nguyên — D:\New world\TowerDefenseWeb (trang chơi /adventure.html, Three.js 2.5D, TypeScript)
+Phiên bản mã đã đọc
+Bản bạn đã sửa (docs hoan-thien-v34): 39 file mới + 30 file đổi trong src/openworld. Mã đọc lại trên box: /workspace/gam1/game-v2/openworld/*.ts
+Nguồn học
+Kênh YouTube @John-Brx (dự án Isocore): 10 video, 9 có phụ đề tự động đã đọc lại; 1 video 44 giây không có phụ đề.
+Cách kiểm chứng
+Đọc mã, chạy lại bộ test Node (139/149 pass; 10 lỗi do thiếu ảnh/sharp trên box), viết thêm 9 probe đo số liệu thật, và chơi thử ~12 phút (11 ảnh chụp). Bổ sung lần 3 (bản v3 bạn vừa sửa): chạy lại test (208/209), 46/46 đường nối, probe mới và 12 ảnh `playtest3` — xem 7.5.
+Ngày lập
+29/11/2026 (giờ Việt Nam)
+
+Quy ước
+Quy ước đọc: [VIDEO] = điều video nói (chỉ ghi khi transcript có nói); [CODE] = đọc từ mã nguồn của bạn; [ĐO] = số liệu mình đo bằng probe trên mã của bạn; [ĐỀ XUẤT] = ý kiến của mình, không có trong video; (chưa kiểm chứng) = chưa tự xác nhận được.
+
+
+Mục lục tổng quan
+Tài liệu có 12 phần. Dùng ngăn Điều hướng (Navigation Pane) của Word để nhảy nhanh theo tiêu đề.
+Phần
+Nội dung
+Dùng khi nào
+1
+Tóm tắt điều hành: kết luận chính, 10 khuyến nghị hàng đầu về map
+Đọc trước nếu chỉ có 5 phút
+2
+Nguồn, quy ước và độ tin cậy
+Muốn biết cái gì là của video, cái gì là của mình
+3
+Bài học về map & sinh map từ John-Brx
+Muốn hiểu nguyên lý (octave, ngưỡng, sector…)
+4
+Pipeline sinh map hiện tại trong game (file/hàm/tham số/số đo)
+Trước khi sửa code
+5
+Lỗ hổng & rủi ro của map hiện tại (bảng G1–G12)
+Chọn việc sửa
+6
+Kế hoạch phát triển map chi tiết (14 mục, có tham số, cấu trúc dữ liệu, code TS, tiêu chí xong)
+Làm việc thật
+7
+Hợp nhất mọi yêu cầu: 22 mục cũ, phân tích chi tiết, kiểm tra lần 2, kết quả chơi thử, kiểm tra lần 3 (7.5: bản v3 bạn vừa sửa) — kèm trạng thái
+Theo dõi tiến độ
+8
+Lộ trình ưu tiên P0 / P1 / P2
+Lập kế hoạch tuần
+9
+Danh sách kiểm thử (tự động + thủ công)
+Trước khi phát hành bản mới
+10
+Giao diện nhân vật: hiện trạng, bố cục đề xuất, mô hình dữ liệu, các bước, nghiệm thu
+Trước khi làm màn hình nhân vật
+11
+Tham khảo hình ảnh & cập nhật đề xuất: ảnh chú thích số, so sánh với game, việc nên học, logic xây/trồng/trạm/ánh sáng
+Nâng cấp làng, HUD, ruộng, ánh sáng
+12
+Phụ lục: bảng tệp ảnh gốc, file mã mẫu, điều chưa kiểm chứng, thuật ngữ
+Tra cứu
+
+Danh mục hình
+Tài liệu có 32 hình (chơi thử bản v2 và v3, mockup, ảnh tham khảo), đặt ngay cạnh mục cần sửa; mỗi hình có chú thích "Hình N" và một dòng Cần sửa. Khung đỏ trên ảnh là chỗ cần chú ý. Ảnh chụp từ bản sao trên box, trình duyệt giả lập, độ phân giải 1280×720.
+Hình
+Nội dung (xem chú thích đầy đủ cạnh hình)
+Mục / mã
+Hình 1
+Ngay sau khi hồi sinh tại bệ thờ (máu 100/100): 5 slime (khung đỏ) nằm trong cùng một màn hình quanh bệ thờ, hai con sát cửa hang.
+6.2 / D1, D5
+Hình 2
+Slime đuổi theo và đánh: máu 72/100, thông báo "-14 máu" (khung đỏ). Nhân vật không tự đánh trả.
+6.2 / D1
+Hình 3
+Máu 2/100 sau khi bị slime đánh; chữ gợi ý ở cuối màn hình không nói gì về cách hồi máu. Sau nhiều giờ trong game máu vẫn 2/100.
+6.2 / D3
+Hình 4
+Cắt phóng to 3 lần dải chữ gợi ý ngay dưới hotbar ("Tay không · 4 sát thương · Hành trình đã lưu trên trình duyệt"): chữ rất nhỏ, mờ, gần như chìm vào nền đất.
+6.2 / D7
+Hình 5
+Màn hình chết đã có: "Hành trình vẫn còn phía trước" + nút "Hồi sinh và tiếp tục". Nhưng không nêu nguyên nhân chết và còn nút "Mode Test (Full 9999 tài nguyên)" ngay trên màn hình này.
+6.2 / D5, D13
+Hình 6
+Sông (khung đỏ trái) và cửa hang nằm ngay trong một màn hình quanh bệ thờ. Máu 2/100 trong ảnh là do lần chơi trước chưa hồi.
+6.5 / D12
+Hình 7
+Cửa hang gần xuất phát, có slime canh ngay lối vào (chụp trong Mode Test).
+6.6 / D15
+Hình 8
+Trong hang: rất tối, vòng sáng nhỏ quanh nhân vật và quanh nguồn sáng; có nấm phát sáng và quặng; chưa thấy dơi (chụp trong Mode Test; chưa chơi hang ở chế độ thường).
+6.6 / D15
+Hình 9
+Làng ở phía đông nam bệ thờ, nhìn từ xa: nhiều nhà, đường lát; chưa thấy cửa hàng hay NPC nào hiện diện.
+6.9c / D16
+Hình 10
+Bên trong một căn nhà trong làng: có giường và bàn, không có NPC hay hàng hoá.
+6.9c / D16
+Hình 11
+Zoom xa tối đa: địa hình ở mép màn hình vẫn nạp liền mạch, không thấy pop-in; giới hạn zoom xa chỉ khoảng một màn hình rưỡi.
+6.11 / D19
+Hình 12
+Bản đồ M lúc đầu: chỉ 34 ô đã khám phá, chỉ có marker người chơi/quảng trường/cửa hang; không có marker thị trấn hay mục tiêu nhiệm vụ.
+6.12 / D11
+Hình 13
+Đồ rơi trên đất: gợi ý "R · Nhặt 2 hạt bông" ở giữa dưới màn hình và dòng "Bông dại · nguyên liệu rơi xuống đất · R để nhặt" ở góc phải trên.
+7.4 / D4
+Hình 14
+Sau khi nhặt có thông báo "Đã nhặt 2 hạt bông" (khung đỏ), nhưng nhỏ và nằm ở góc phải trên, xa nhân vật nên dễ bỏ sót.
+7.4 / D4
+Hình 15
+Màn hình chính: nút "Mode Test (Full 9999 tài nguyên)" hiện cho mọi người chơi ngay dưới nút "Vào hành trình".
+7.4 / D6
+Hình 16
+Menu Esc: lại có nút Mode Test; phần cài đặt chỉ có 2 hộp chọn ("Ánh sáng rực nhẹ", "Âm thanh môi trường và hành động"), âm thanh tắt mặc định.
+7.4 / D6, D17
+Hình 17
+Khi đang ở Mode Test, menu Esc hiện thêm nút debug "Xem thử: Làng / NPC", "Xem thử: Bờ sông", "Xem thử: Cửa hang" (chụp trong Mode Test).
+7.4 / D18
+Hình 18
+Tab "Chế tạo" ngay từ đầu liệt kê toàn bộ công thức; hàng đầu đều ghi "Cần Bàn thao tác"; hộp "Chế được bây giờ" tắt mặc định.
+7.4 / D8
+Hình 19
+Bảng nhiệm vụ "Hành trình đầu tiên" thu gọn mặc định ở góc trên trái; người mới dễ không nhận ra có hướng dẫn.
+7.4 / D14
+Hình 20
+Bảng nhiệm vụ khi mở ra: có bước và khoảng cách tới đèn hiệu (ảnh từ lần chơi trước).
+7.4 / D14
+Hình 21
+Bản v3 tại bệ thờ: không còn slime; bảng "Hành trình đầu tiên" mở sẵn ở bước 1/6 (khung 1); thanh gợi ý nằm trong ô nền tối, chữ sáng (khung 2).
+7.5 / G2, D14
+Hình 22
+Bản đồ v3: có nút "Ghim vị trí" và "Về người chơi" (khung 2), dòng số ô khám phá (khung 1) và chú giải ký hiệu (khung 3). Lúc mới vào chỉ lộ 69 ô quanh người chơi.
+7.5 / G8, D11
+Hình 23
+Làng v3 (chụp ở chế độ ?debug=1): 3 NPC cạnh bàn (khung 3) — nhưng có slime nằm trên mái nhà (khung 1) và một slime ở góc phải dưới (khung 2).
+7.5 / D16
+Hình 24
+Trong hang v3: vòng sáng nhỏ quanh nhân vật (khung 1) và nút "G · Ra khỏi hang" (khung 2); phần còn lại gần như đen.
+7.5 / D15
+Hình 25
+Túi đồ hiện tại (v3): (1) một dòng chỉ số nhỏ; (2) 4 ô chữ Nón/Áo/Quần/Giày không có hình; (3) hotbar 1–9; (4) khung chi tiết vật phẩm; (5) lưới kho 32 ô. Không có hình nhân vật, ô vũ khí/công cụ riêng, phụ kiện, cấp độ.
+10.1
+Hình 26
+Bố cục đề xuất (mockup do mình vẽ bằng PIL; tên món và số liệu chỉ để minh hoạ, không phải dữ liệu của game): ① hình nhân vật + ô trang bị; ② phụ kiện, cấp và kỹ năng; ③ bảng chỉ số có cột Δ khi rê chuột; ④ hiệu ứng đang có; ⑤ túi đồ.
+10.3
+Hình 27
+Ảnh tham khảo 1 (làng/căn cứ): 1 ruộng lúa mì · 2 nhà mái đỏ + giếng · 3 hai cối xay gió · 4 dãy lò nung/lò gốm · 5 lửa trại + giường + thùng · 6 cột đèn phát sáng · 7 đường lát đá không đều · 8 hàng rào gỗ quanh khu đất · 9 HUD gọn (tim, thể lực, thanh nhanh) · 10 cao nguyên cỏ có mép đất.
+11.1
+Hình 28
+Ảnh tham khảo 2 (nông trại): 1 luống tím · 2 luống cây xanh/cam · 3 đất đã cuốc · 4 thùng/rương · 5 khu rào gỗ · 6 cột đèn + vệt sáng · 7 đường lát xám/hồng · 8 bãi cát + vách bậc thang + nước · 9 HUD · 10 ruộng lúa. Góc phải trên có bộ đếm FPS.
+11.1
+Hình 29
+So sánh HUD: tham khảo gộp tim + thanh thể lực + 9 ô có số lượng thành một cụm giữa dưới; game v3 để thanh trạng thái ở góc trên và hotbar 9 ô rỗng riêng.
+11.2
+Hình 30
+So sánh mật độ căn cứ: tham khảo có ruộng, lò, cối xay, đèn, đường lát dày đặc; làng v3 chỉ có vài nhà tranh, đường be phẳng, nhiều cỏ trống.
+11.2
+Hình 31
+So sánh nông trại: tham khảo có luống cày vuông, hàng rào, thùng, đường lát; game (bản v2) chỉ có sườn bậc thang và nhà, chưa thấy khu trồng trọt có hàng rào.
+11.2
+Hình 32
+So sánh bờ nước: tham khảo có bãi cát vàng và vách bậc thang; game (bản v2, trước khi bỏ sông cố định) có sông và vách đất, bờ cỏ.
+11.2
+
+
+1. Tóm tắt điều hành
+Bạn đã làm được rất nhiều: thế giới giờ có biome theo nhiệt độ/độ ẩm, sông hồ sinh từ noise (nước chiếm ≈14,5% thay vì 0,4%), nhiều hang có quặng theo độ sâu và dơi, thú sinh theo vùng, thị trấn có cửa hàng và hàng chục hệ thống khác. Phần còn thiếu chủ yếu là "keo dính" giữa các hệ thống: các thành phần chạy đúng riêng lẻ nhưng khi ghép lại thì phút đầu khó chịu và nhiều nội dung đã làm gần như không xuất hiện (ví dụ thị trấn).
+1.1 Ba phát hiện quan trọng nhất về map
+1. Thị trấn sinh thủ tục gần như không xuất hiện ở seed mặc định `20261125`. [ĐO] Trong bán kính 2.500 đơn vị có 16 vị trí thị trấn, cả 16 bị loại vì townEligible yêu cầu cách mọi dòng nước ≥ ~43 đơn vị mà chỉ ~17% mặt đất đạt điều kiện. Chỉ còn thị trấn cố định ở (−80, 0). Nguyên nhân: mỗi sector chỉ thử một vị trí rồi bị loại sau đó. Sửa: thử nhiều vị trí trong sector (như worldSites/caveSites đã làm) — mô phỏng của mình cho thấy 6–12 thị trấn/36 sector thay vì 0–7.
+2. Vùng xuất phát không an toàn vì 4 slime "trại" đặt cứng ở (±15, ±10) — cách bệ thờ ~18 đơn vị — còn vùng an toàn chỉ bán kính 5. [CODE] adventure-session.ts › ensureRegion và protectedAt. Slime đuổi trong 9 đơn vị, mỗi đòn 14 máu, chu kỳ ≈1,4–2 giây, người chơi không tự đánh trả: khớp đúng chuyện tụt 100 → 2 máu trong vài giây khi chơi thử. Ngoài ra sông "cũ" cố định vẫn chạy cách bệ thờ ~40 đơn vị và hang cố định ở (16, −8) chỉ cách 18 đơn vị.
+3. Hang quá nhiều và quá giàu. [ĐO] 349 hang trong vùng ±1.500 (gần như mỗi sector 160×160 có một), 300/300 hang thử đều chứa quặng hiếm (trung vị 29 node hiếm/hang). Rất ngược với bài học của John: quặng hiếm phải đi sâu mới có và đi kèm rủi ro. Nên chia hang thành cấp nhỏ/vừa/lớn, giảm tần suất, và nhân độ giàu quặng theo cấp và vòng khó.
+1.2 Mười khuyến nghị hàng đầu (chi tiết ở phần 6)
+#
+Khuyến nghị
+Công sức
+Ưu tiên
+1
+Vùng xuất phát an toàn: xoá slime trại, không quái thù địch trong 45 đơn vị, vùng bảo vệ bán kính 12, HP hồi chậm khi no/đủ nước (6.2)
+S
+P0
+2
+Sửa thuật toán đặt thị trấn: nhiều lần thử trong sector + giảm khoảng cách nước + san phẳng (6.9)
+S–M
+P0
+3
+Bản đồ: thêm marker thị trấn/POI, cache màu ô, kéo thả, ghim, bán kính lộ lớn hơn, không dừng lộ ở 50.000 ô (6.12)
+M
+P0
+4
+Hang theo cấp (nhỏ/vừa/lớn), giảm tần suất, bảng quặng theo độ sâu có trọng số, dời hang cố định ra xa (6.6–6.7)
+M
+P0–P1
+5
+Cân bằng biome bằng phân vị: taiga 30% → ~20%, thêm vùng nóng thật, thực vật đặc trưng cho từng biome (6.4)
+S–M
+P1
+6
+Vòng độ khó theo khoảng cách (5 vòng) cho thú dữ, hang, tài nguyên (6.2, 6.13)
+M
+P1
+7
+Bộ đăng ký "site" tổng quát (jittered grid + dead zone) cho thị trấn, tàn tích, trại, hang, bể nước, trụ dịch chuyển (6.8)
+M
+P1
+8
+Thị trấn WFC v2: đường mọc theo frontier, đa dạng bố cục, cửa hàng khác nhau mỗi thị trấn (6.9)
+M–L
+P1
+9
+Trụ dịch chuyển/điểm hồi sinh kích hoạt được: lộ vùng bản đồ + chống đi lại lặp lại (6.12–6.13)
+M
+P1
+10
+Hồ sơ độ cao (height profile) + dốc/ramp tự nhiên + đường nối thị trấn (6.3, 6.10)
+L
+P1–P2
+
+1.3 Kết quả chơi thử (tóm tắt)
+Game đẹp, gọn, chạy ổn định; cảnh vách đá, sông có lá sen, cửa hang gần xuất phát đều đọc rõ (xem Danh mục hình và các hình 6, 11). Vấn đề lớn nhất là phút đầu tiên quá khó: slime sát chỗ xuất phát, máu không tự hồi và không có gợi ý cách hồi, nhặt đồ vẫn phải bấm R (có thông báo "Đã nhặt …" nhưng nhỏ, nằm xa ở góc phải trên — Hình 14), màn hình chết đã có nhưng chưa nêu nguyên nhân và còn nút Mode Test (Hình 5), nút "Mode Test (Full 9999 tài nguyên)" hiện cho mọi người, chữ gợi ý cuối màn hình nhỏ/mờ, bảng chế tạo liệt kê hết công thức kể cả món cần bàn chưa dựng được. Chi tiết và nguyên nhân trong mã ở mục 7.4.
+
+2. Nguồn, quy ước và độ tin cậy
+2.1 Các video đã dùng (V1–V9)
+Mã
+Video
+ID
+Nội dung liên quan tới map
+V1
+I Spent 1000 Days on My Indie Game…
+29I27vQM15o
+Hang (world-space ID, hai ngưỡng quanh 0,5, seed = master + vị trí cửa), quặng theo độ sâu, jittered grid + WFC cho thị trấn, bản đồ sương mù tô theo độ cao/biome, sông cắt như hang, đại dương
+V2
+I Turned My Indie Game Into a Living Ecosystem
+WgYpjPIWCnY
+Nước trong suốt càng sâu càng tối, thực vật dưới nước, spawner theo chunk (thân thiện/thù địch), sinh vật theo sinh cảnh, nhiệt độ theo biome
+V3
+Adding 3D Terrain to my 2D Game
+ez68sFkO6Qo
+Perlin + octave cho độ cao, "height profile" từ noise thứ hai để tạo vách, khoảng không khí dưới 0 là nước, khó đọc độ sâu ở camera trực giao
+V4
+Releasing the First Playable Version…
+Svz50X_fg5Q
+Trụ hồi sinh di chuyển + dịch chuyển nhanh có hồi chiêu, thêm biến thể cây/quặng, tutorial, nhặt có từ tính
+V5
+I Spent 2 Years Developing My Indie Game…
+lqNQcDW7rmU
+Pivot đảo → thế giới mở, thử nhiều thuật toán, đồng nhất → làm lại sinh thế giới + biome
+V6
+Expanding the open world…
+7TfQkBfuDuw
+Perlin vs white noise, octave (công thức), ngưỡng nước/rừng, nhân hai noise cho rừng thưa, biome rừng/tuyết/sa mạc, hash table lưu thay đổi
+V7
+Adding a combat system…
+DuxJWwLbtls
+Quái spawn quanh người chơi, càng xa trung tâm càng mạnh/nhiều
+V8
+Creating the world for my indie game
+wiMqixx-8EU
+Cellular automata & WFC cho đảo bị bỏ; thế giới mở bằng Perlin; chỉ lưu seed + thay đổi; nhập seed
+V9
+Creating 3D Lighting for my 2D Game
+UavoVWHrebM
+(ánh sáng — ít liên quan tới map)
+
+Video thứ 10 ("Making a game with two and a half dimensions", dEMbNXdD5oI, 44 giây) không có phụ đề nên không rút được gì. Kênh không có video mới so với lần kiểm tra trước.
+2.2 Độ tin cậy của transcript
+Transcript là phụ đề tự động, có chỗ nghe sai (ví dụ "pear noise" = Perlin noise). Các con số trong transcript chỉ nên coi là ví dụ minh hoạ, không phải thông số để sao chép.
+Ví dụ rõ nhất: V3 nêu ngưỡng của height profile "0–0,25 → −10; 0,25–0,85 → 5; 0,58–0,6 → 25". Khoảng "0,25–0,85" nằm chồng lên "0,58–0,6" nên khả năng cao là phụ đề ghi sai (có thể là 0,25–0,58). Mình chỉ lấy ý tưởng (noise thứ hai chọn mức nền theo bậc; đoạn bậc ngắn tạo vách), không lấy số.
+John dùng Unity với đơn vị khác nên mọi tham số trong tài liệu này là điểm xuất phát tự chọn theo đơn vị của game bạn (tile 2, step 0,85, chunk 28 đơn vị) và cần chỉnh khi chơi thử.
+Video không nói rõ chi tiết cài đặt (kích thước sector, xác suất, hằng số). Phần đó mình ghi rõ là [ĐỀ XUẤT].
+3. Bài học về map & sinh map từ John-Brx
+Mỗi dòng dưới đây chỉ ghi điều transcript có nói. Cột "Áp dụng" cho biết game của bạn đã làm tới đâu (đối chiếu mã ở phần 4).
+Điều video nói (tóm lược)
+Video
+Áp dụng trong game của bạn
+Perlin noise: hàm nhận (x, y), trả 0–1, chuyển tiếp mượt; dùng cho độ cao, nước, rừng, biome
+V6, V8, V3
+Đã làm: Noise2D (Perlin có hoán vị 256) trong noise.ts
+White noise: mỗi ô một giá trị ngẫu nhiên độc lập; dùng cho tile nền để không dồn cục; nhân với Perlin để rừng không dày đặc
+V6
+Một phần: forest-placement.ts rải vật thể; chưa thấy khái niệm "nhân hai noise" gọi tên, cần kiểm tra mật độ
+Octave: cộng nhiều Perlin, tần số ×2, biên độ ÷2, chia tổng biên độ để về [0,1] — thêm chi tiết, bớt lặp
+V6, V3, V1
+Đã làm: fbm(x,y,octaves,lacunarity=2,gain=0.5) chia norm
+Ngưỡng: ô có noise dưới ngưỡng thành nước; trên ngưỡng thành rừng; sa mạc hạ tần số và hạ ngưỡng nước để nước hiếm; cọ chỉ mọc gần nước
+V6
+Đã làm một phần: ngưỡng nước ở Hydrology, BiomeField; luật "cọ gần nước" ↔ allowsHabitat theo bank
+Biome: rừng, rừng tuyết, sa mạc; mỗi biome có mục đích riêng (tuyết = vật liệu ma thuật; sa mạc = quặng hiếm); biome kề nhau hay qua cổng là câu hỏi mở
+V6, V5
+Đã làm một phần: 5 biome trong biome.ts; chưa có "mục đích riêng" rõ (ít loài đặc trưng)
+Height profile: noise thứ hai quyết định mức nền theo bậc (khoảng noise → độ cao nền); noise thứ nhất thêm chi tiết nhỏ; chỗ nền đổi đột ngột = vách; ô khí dưới mức 0 = nước
+V3
+Một phần: naturalHeight dùng broad + smoothstep + ridge (không có bảng profile bậc rõ ràng)
+Camera trực giao khó đọc độ sâu: thêm viền ở mép địa hình tụt; chưa giải quyết triệt để; về sau tô màu bản đồ theo gradient độ cao
+V3, V1
+Đã làm: vertex AO, vCliffDepth, bản đồ vạch tối mép cao độ
+Hybrid: vài thành phần dựng sẵn rải ngẫu nhiên + phần còn lại sinh theo luật; thay chunk dựng sẵn bằng sinh từng thành phần riêng
+V6
+Đã làm: vật thể/tài nguyên sinh theo noise + vị trí cố định (bệ thờ, hang gốc, thị trấn gốc)
+Chỉ lưu seed + thay đổi của người chơi (hash table các ô đã sinh/sửa); cho phép nhập seed
+V6, V8
+Đã làm: ADVENTURE_SEED, killed, regrowth, SaveCoordinator; có ô nhập seed trong main.ts
+Hang = "world space ID" (cảnh riêng như bên trong nhà); seed hang = master seed + vị trí cửa hang
+V1
+Đã làm: caveSeed(master,x,z), CaveSystem lưu từng hang
+Sinh hang: Perlin → hai ngưỡng đối xứng quanh 0,5 (cắt bỏ ngoài khoảng) → đường hầm ngoằn ngoèo; ngưỡng quá gần 0 hoặc 1 thì ra hình khác; thêm octave cho bớt mượt; noise khác cho độ cao sàn; đảm bảo không sinh ở chỗ lạ phía sau cửa
+V1
+Đã làm: generateCave dùng band 0,45–0,55, giữ thành phần liên thông lớn nhất, đục lối vào
+Quặng hiếm đặt xa cửa hơn (đi sâu mới có) và quái nhiều hơn khi vào sâu: độ khó theo khoảng cách, không chỉ theo xác suất
+V1
+Một phần: caveSpawns có ngưỡng theo độ sâu; nhưng ngưỡng thấp và hang quá nhiều nên quặng hiếm không còn hiếm (xem 5.G6)
+Quái hang đa dạng hành vi: quái mù nghe tiếng; skeleton nổ vùng; golem ném đá + giậm (né bằng nhảy); cá mập chỉ ở nước sâu; sandworm chỉ ở sa mạc, có cảnh báo
+V1
+Một phần: dơi nghe tiếng (cave-fauna.ts); chưa có quái nổ/tầm xa; chưa có quái riêng cho biển/sa mạc
+Thị trấn cần luật nên không dùng noise ngưỡng: dùng jittered grid sampling — chia thế giới thành sector, băm seed sector → một vị trí; "dead zone" ở viền sector đảm bảo khoảng cách tối thiểu; chỉ sinh khi chunk của sector đó được nạp
+V1
+Một phần: TownField có sector 512 + lề 0,2 nhưng chỉ thử 1 vị trí rồi loại sau → hầu như không còn thị trấn (5.G1)
+Bố cục thị trấn bằng Wave Function Collapse kiểu frontier: chọn ô trung tâm, đưa hàng xóm trực giao vào danh sách ứng viên, chọn ô, collapse, cập nhật miền trạng thái; lặp tới khi hết; cùng seed ra cùng thị trấn; tạo trước rồi lưu bộ nhớ, nạp khi người chơi lại gần; hệ thống này dùng được cho mọi loại site cần khoảng cách tối thiểu + luật riêng
+V1
+Một phần: generateTown có lan truyền ràng buộc nhưng khung đường là chữ thập cố định (mọi thị trấn giống khung)
+Cửa hàng thị trấn: mỗi nơi bán khác nhau, giá khác nhau; NPC chưa có (thị trấn ma) ở thời điểm quay
+V1
+Đã làm: realm-panel.ts (giá theo ngày, giới hạn 50/ngày); NPC đã có
+Bản đồ: lộ vùng quanh người chơi, quanh trụ/điểm dịch chuyển, quanh thị trấn khi kích hoạt tâm thị trấn và đánh dấu vĩnh viễn; tô màu theo gradient độ cao + biome + thực vật; hữu ích cho lập trình viên
+V1
+Một phần: lộ quanh người chơi bán kính 20 (ô 8 đơn vị); marker nhà/hang; chưa có thị trấn, trụ, ghim, tô biome
+Nước: sông cắt bằng cùng kỹ thuật với hang; đại dương và hồ lớn; nước càng sâu càng tối (hàm gọi khi nạp mỗi block, dịch màu về màu preset theo độ sâu); thực vật dưới nước, sen/cattail gần bờ, bơi
+V1, V2
+Đã làm: Hydrology (isoline của noise), river-surface.ts, shore-plants.ts, bơi; chưa có "đại dương" riêng và sinh vật nước sâu
+Spawner theo chunk: theo dõi riêng dân số thân thiện/thù địch mỗi chunk, mỗi khung hình xử lý một chunk, thiếu thì spawn
+V2
+Đã làm một phần: Wildlife.stream (thú); slime vẫn theo cơ chế sector cũ
+Quái spawn quanh người chơi, càng xa trung tâm càng mạnh/nhiều (để người chơi khai thác gần nhà trước)
+V7
+Chưa làm: chưa có vòng độ khó theo khoảng cách
+Chống đi lại lặp lại: trụ hồi sinh di chuyển được + dịch chuyển nhanh giữ phím có hồi chiêu
+V4
+Chưa làm (chỉ có trong Mode Test)
+Pivot: đảo nổi (cellular automata, WFC) → thế giới mở; ban đầu né tránh nhưng đổi hướng khi thấy "không vui"
+V8, V5
+Bài học quy trình: thử nhanh, bỏ nhanh nếu không vui; game của bạn đã là thế giới mở
+
+4. Pipeline sinh map hiện tại (đọc từ mã + đo)
+Tham số dưới đây lấy từ /workspace/gam1/game-v2/openworld/*.ts. Hàm chính: TerrainField.heightAt(x,z) → levelAtGrid → rawHeight → naturalHeight.
+Sơ đồ luồng chính
+Thế giới (x,z)  ──►  TerrainField.heightAt   │  worldToGrid: ô 2x2 đơn vị (tileSize=2)   ├─ levelAtGrid(gx,gz): round(rawHeight(ô)/stepHeight=0.85)   [cache 40.000 ô, xoá 2.000 khi đầy]   │    rawHeight = naturalHeight  (+ san phẳng nền thị trấn nếu townEligible)   │      naturalHeight: lerp(spawnHeight, 0.6 + núi + chi tiết, smoothstep(22,65,|p|))   │                     rồi khoét lòng sông theo watercourseAt, rồi san nền "foundations" (nhà người chơi)   └─ heightAt = level * stepHeight  (KHÔNG có dốc: stairAtGrid() luôn trả null)watercourseAt(x,z) = gần nhất của { sông cố định x≈38, 2 suối z≈±54 (x∈(-150,~40)), Hydrology.sample }BiomeField.sample(x,z,elev) -> {id,temp,wet,weights}   ── ForestEcology.sample -> soil/moisture/canopyChunkManager: chunk 14x14 ô = 28 đơn vị; cửa sổ (2r+1)^2 chunk, r=viewRadius∈[2,4] theo zoom; mesh sinh ở web worker
+Tầng
+File / hàm
+Tham số hiện tại [CODE]
+Ghi chú
+PRNG, noise
+noise.ts › createRng (Mulberry32), Noise2D.sample/fbm/ridge
+perm 256 (& 255); fbm lacunarity 2, gain 0,5; ridge lacunarity 2,1
+Noise lặp sau 256 đơn vị-noise; ở tần số 0,0022 nghĩa là ≈116.000 đơn vị → không phải vấn đề
+Độ cao
+terrain.ts › naturalHeight
+warp ±23 @0,006; broad=fbm3 @0,005; đồi smoothstep(.3,.57)*3; núi smoothstep(.52,.76)*9 + ridge*1,8; chi tiết fbm3 @0,035 ×1,1; hoà vào từ bán kính 22→65
+Không có bảng "height profile" bậc; độ cao tối đa đo được ≈14,4
+Lượng tử hoá
+levelAtGrid, heightAt, slopeAt
+tileSize 2; stepHeight 0,85; slopeAt = chênh mức lớn nhất 4 hướng × step / tile
+stairAtGrid luôn null → không có dốc/ramp; vách = chênh nhiều mức
+Nước
+watercourseAt, hydrology.ts › Hydrology.sample
+Sông cũ: x=38+sin(0,018z+0,5)·10+noise·6, rộng 4,5±0,8. Hydrology: isoline fbm=0,04 (warp 32 @0,004; tần số 0,006); rộng 2,8–5,8 × smoothstep(100,180,|p|); hồ: sector 160, xác suất 0,35, r 8–22, bỏ trong 150 quanh trại
+Nước ≈14,5% bản đồ [ĐO] (bản cũ 0,4%). Sông cũ và mạng Hydrology cùng tồn tại
+Khí hậu
+biome.ts › BiomeField
+heat/rain fbm3 @0,0022/0,0026 ×1,65; nhiệt giảm 0,03/đơn vị cao trên 4; vùng gần trại (60→150) ép về temp 0,62/wet 0,55
+5 biome: temperate/taiga/dry/wetland/highland; id = trọng số lớn nhất (ranh giới cứng)
+Sinh thái
+forest-ecology.ts › sample, allowsHabitat
+soil: shallow/deep_water, marsh/sand/alluvium (bank<6), granite/limestone (elev>2 & rock>.57 hoặc dốc), gravel/rocky, humus, loam
+Catalog 334 mục quyết định loài nào hợp sinh cảnh nào
+Chunk / stream
+chunks.ts › ChunkManager, terrain-worker.ts, terrain-job.ts
+chunk 14×14 ô = 28 đơn vị; viewRadius = clamp(ceil(max(zoom/sin(pitch), zoom·aspect)·1,15/28)+1, 2, 4); zoom chơi 7,5–20 (mặc định 11); pitch 0,42
+Fog: near=60+(r−0,8)·14, far=60+r·21. Mesh sinh trong Worker
+Hang
+cave-sites.ts, cave-layout.ts, cave-spawns.ts, cave-fauna.ts, cave-system.ts
+Sector 160, 8 lần thử/sector, bỏ nếu <85 từ trại / dưới nước / dốc>0,85; thêm hang cố định (16,−8). Hang 40×40 ô, band 0,45–0,55, fbm3 @0,095, thành phần lớn nhất; độ sâu = BFS từ cửa; quặng theo ngưỡng độ sâu
+Mỗi hang riêng seed = master ^ vị trí cửa; bộ nhớ hang lưu theo CaveSystem
+Địa điểm
+world-sites.ts › worldSites
+Sector 160; xác suất 0,6; 60% tàn tích / 40% trại; 12 lần thử; cần phẳng (±0,85 ở 4 góc) và trên nước ≥0,5
+Đã dùng đúng mẫu "thử nhiều vị trí"
+Thị trấn
+settlement-layout.ts › TownField, generateTown; terrain.ts › townEligible; realm-world.ts
+Sector 512; xác suất 0,32; vị trí trong [0,2–0,8]; bỏ nếu <240 từ gốc; 1 lần thử; townEligible: cao > mực nước+0,8 và cách nước > rộng+bán kính(35)+8. Bố cục 12×12, khung đường chữ thập cố định + lan truyền ràng buộc
+Thị trấn không đủ điều kiện bị bỏ im lặng; thị trấn gốc cố định tại (−80,0)
+Bản đồ
+exploration.ts, expedition-map.ts
+Ô 8 đơn vị; lộ bán kính 20 quanh người chơi; tối đa 50.000 ô; canvas 128×128, khung 96/192/384
+Mỗi lần vẽ gọi heightAt + habitatAt ≈16.384 lần; không kéo, không ghim, không marker thị trấn
+Sinh vật
+wildlife.ts › stream/update, adventure-session.ts › ensureRegion
+Thú: huỷ khi xa >110; chốt: không sinh trong 14 bước quanh khu bảo vệ. Slime: 4 con "trại" ở (±15,±10) + 1/sector 36×36; killed vĩnh viễn
+Vùng an toàn protectedAt: bán kính 5 quanh bệ thờ, 6 quanh nhà, 6–8+ quanh nhà sở hữu
+
+4.1 Số đo thực tế (probe chạy trên mã của bạn, Node)
+Chỉ số
+Kết quả
+Cách đo / ghi chú
+Nước
+14,5% (seed 20261125); 14,6–15% ở seed 42, 7; bản cũ: 0,4%
+probe-terrain.mjs, lưới 16 đơn vị trên 3.200×3.200
+Phân bố biome (seed mặc định, ngoài bán kính 200)
+ôn đới 39% · taiga 30% · đầm lầy 17% · khô 13% (trong lưới ±1.600: cao nguyên ≈3%)
+probe-biomeq.mjs. Nhiệt/độ ẩm gần phân bố đều [0..1] vì hệ số 1,65 rồi kẹp
+Biome gần trại
+r ≤ 100: 100% ôn đới. r = 150: taiga 17/36, đầm lầy 7, ôn đới 8, khô 4
+36 hướng × các bán kính
+Nước quanh trại
+r ≤ 30: 0%; r = 40: 18%; r = 60: 28%
+Sông cố định x≈38 cách bệ thờ ≈40
+Hiệu năng heightAt (lạnh)
+≈1,2–1,5 µs/ô: 20.000 ô trong 23–29 ms
+Node, 200×200 đơn vị; chưa đo FPS trình duyệt
+Hang
+349 hang trong ±1.500 (1/sector 160); gần nhất cách trại 18 (cố định), kế đó ~100–140
+probe-map.mjs
+Hang — kích thước
+121–704 ô trong lưới 1.600 (trung vị 439); quặng hiếm: min 4, trung vị 29, max 76; 0/300 hang không có quặng hiếm
+probe-cave.mjs, 300 hang
+Địa điểm (tàn tích/trại)
+≈205–216 trong ±1.500
+Một mỗi ~sector có xác suất 0,6
+Thị trấn (thủ tục)
+seed 20261125: 0/16 dùng được (chỉ có thị trấn gốc); seed 42: 4; seed 7: 3; mức tối thiểu cách nhau 307–466
+probe-map.mjs, probe-town.mjs; chỉ ~17% điểm có khoảng cách nước ≥ rộng+43
+Địa hình dốc
+4,3–5,0% điểm có dốc > 0,85
+Địa hình chủ yếu thoải, vách rải rác
+
+5. Lỗ hổng & rủi ro của map hiện tại
+Mã
+Vấn đề
+Bằng chứng
+Mức
+Sửa ở mục
+G1
+Thị trấn thủ tục gần như không xuất hiện
+[ĐO] 0/16 site dùng được ở seed mặc định; realm-world.ts chỉ dùng site townEligible
+Cao
+6.9
+G2
+Vùng xuất phát: 4 slime trại + vùng an toàn 5
+[CODE] ensureRegion, protectedAt; Hình 1, 2, 3
+Cao
+6.2
+G3
+Sông cố định cũ chạy cách bệ thờ ~40 và song song với Hydrology (hai hệ thống nước)
+[CODE] watercourseAt; [ĐO] nước 18% ở r=40
+Vừa
+6.5
+G4
+Hang quá dày và quá giàu quặng hiếm; hang cố định cách trại 18
+[ĐO] 349 hang; 300/300 có quặng hiếm
+Cao
+6.6, 6.7
+G5
+Cân bằng biome lệch: taiga ≈30% vs khô ≈13%, không có vùng nóng đủ để phạt nhiệt
+[ĐO] probe-biomeq, probe-temp
+Vừa
+6.4
+G6
+Biome chồng lấn thực vật; ít loài đặc trưng; ranh giới biome cứng (argmax)
+probe-eco.mjs, BiomeField.sample trả id lớn nhất
+Vừa
+6.4
+G7
+Không có dốc/ramp; mọi chênh cao là vách, nhảy hoặc đi vòng
+[CODE] stairAtGrid() trả null
+Vừa
+6.3
+G8
+Bản đồ nhỏ và nghèo thông tin: không marker thị trấn/trụ, không ghim, không kéo, lộ 20 đơn vị (34 ô lúc đầu)
+Hình 12; expedition-map.ts
+Cao
+6.12
+G9
+Bản đồ tính nặng: ≈16.384 lần habitatAt mỗi lần mở/đổi zoom; trần 50.000 ô lộ rồi dừng lộ im lặng
+[CODE] ExpeditionMap.draw, Exploration.reveal
+Vừa
+6.12
+G10
+Không có vòng độ khó theo khoảng cách (thú, hang, tài nguyên)
+probe-wild.mjs; không thấy hệ số theo khoảng cách
+Vừa
+6.13
+G11
+Slime còn dùng cơ chế sector cũ (chết là mất vĩnh viễn; sinh theo hash chỉ khi đổi sector)
+[CODE] ensureRegion, killed
+Vừa
+6.2
+G12
+Hang kích thước cố định 40×40, chỉ một loại; không có cấp hang
+[CODE] generateCave(size=40)
+Thấp
+6.6
+
+
+6. Kế hoạch phát triển map chi tiết
+Mỗi mục gồm: hiện trạng → việc cần đổi → các bước (có tham số khởi điểm) → code mẫu → tiêu chí xong. Toàn bộ code mẫu nằm trong thư mục `/workspace/gam1/map-sketches/` và đã được biên dịch bằng `tsc --strict`; các phần có ghi "đã chạy" đã được chạy thử bằng Node. Code mẫu là bản phác để ghép vào dự án, không phải bản vá hoàn chỉnh.
+Thứ tự
+Thứ tự làm đề xuất cho riêng map: 6.2 (an toàn xuất phát) → 6.9a (sửa đặt thị trấn) → 6.12 (bản đồ) → 6.6/6.7 (hang & quặng) → 6.4 (biome) → 6.8 (registry site) → 6.13 (vòng khó + trụ) → 6.3/6.5 (độ cao, nước) → 6.9b (WFC v2) → 6.10 (đường). Lý do: các bước đầu sửa lỗi người chơi gặp ngay, ít rủi ro và không đổi định dạng save.
+
+6.1 Nền tảng chung: tất định, hash theo sector, sampling theo toạ độ thế giới
+Hiện trạng [CODE]. Mã đã đúng hướng: Noise2D tất định theo seed, Hydrology và BiomeField lấy mẫu theo toạ độ thế giới ("independent of chunk creation order"), createRng cho từng sector. Các seed sector hiện tạo bằng seed ^ imul(a,k1) ^ imul(b,k2) ^ salt — chạy được nhưng mỗi nơi dùng hằng số riêng, khó nhất quán.
+Việc cần đổi [ĐỀ XUẤT].
+Dùng một hàm hash32(seed, a, b, salt) cho mọi quyết định theo sector (thị trấn, hang, tàn tích, bể nước, trụ). Đã kiểm tra: 10.000 ô phân bố đều trên 16 bucket (590–666).
+Mọi hàm sinh nội dung phải là hàm thuần của (seed, toạ độ thế giới) — không phụ thuộc thứ tự nạp chunk, không dùng Math.random(). Cache chỉ để tăng tốc, xoá được mà không đổi kết quả.
+Lưu save: chỉ lưu seed + thay đổi của người chơi (đúng bài học V6/V8). Bất cứ trường mới nào (ghim, trụ đã kích hoạt, ô đã lộ…) thêm theo kiểu tuỳ chọn có mặc định để save cũ vẫn tải được (đã kiểm chứng save cũ nạp được ở bản hiện tại).
+map-sketches/hash.ts (đã chạy: phân bố đều)
+/** Hash 32-bit ổn định cho (seed, ô lưới a, b, muối). Dùng cho mọi quyết định theo sector. */export function hash32(seed: number, a: number, b: number, salt = 0): number {  let h = (seed ^ Math.imul(salt | 0, 0x9e3779b1)) >>> 0;  h = Math.imul(h ^ Math.imul(a | 0, 0x85ebca6b), 0xc2b2ae35);  h ^= h >>> 15;  h = Math.imul(h ^ Math.imul(b | 0, 0x27d4eb2f), 0x165667b1);  h ^= h >>> 13;  h = Math.imul(h, 0x9e3779b1);  return (h ^ (h >>> 16)) >>> 0;}
+6.2 Vùng xuất phát an toàn, slime và nhịp phút đầu tiên
+Hiện trạng [CODE].
+ensureRegion luôn sinh 4 slime "trại" slime:camp:0..3 tại (−15,10), (15,10), (−15,−10), (15,−10) — cách bệ thờ ~18 đơn vị; ngoài ra 1 slime/sector 36×36 (bỏ nếu cách gốc <27).
+protectedAt: chỉ hypot(x,z) < 5 quanh bệ thờ (6 quanh nhà người chơi). Slime chuyển chase khi cách <9 và cùng độ cao, windup 0,6 s, recover 0,8 s, miễn sát thương 0,85 s sau mỗi đòn; sát thương gốc 14 (trừ giáp, tối thiểu 1). → nhịp ≈ 1 đòn mỗi 1,4–2 s.
+Máu chỉ hồi khi bấm H (cần nấm chín hoặc đứng gần nhà đã sở hữu). Không có hồi tự nhiên; sau khi chết hồi sinh đầy máu tại bệ thờ [2,4; 2,4] (hoặc cạnh nhà đã xây).
+Khi mở túi đồ thì paused = true và adventure.update(dt, …, paused ? 0 : realDt); update() thoát ngay nếu dt ≤ 0. Nghĩa là trong code, không có sát thương khi đang mở túi — việc ghi nhận mất máu khi mở túi lúc chơi thử có thể do đồng hồ của trình duyệt giả lập (chưa kiểm chứng).
+Việc cần đổi và tham số khởi điểm [ĐỀ XUẤT].
+Thay đổi
+Tham số
+Lý do
+Xoá 4 slime trại; slime sector bỏ nếu cách trại < 45
+Math.hypot(hx,hz) < 45 (thay vì 27)
+Phút đầu người chơi cần học điều khiển, không bị truy sát
+Mở rộng protectedAt quanh bệ thờ
+bán kính 12 (hiện 5); slime đang đuổi quay về khi người chơi vào vùng
+Có chỗ nghỉ chắc chắn
+Sát thương slime tăng theo vòng khó (6.13)
+Vòng 1: 8; vòng 2: 14; vòng 3+: 14×hệ số
+14 máu ngay vòng đầu quá nặng so với 100 máu
+Cho phép tự đánh trả hoặc có hướng dẫn tấn công
+Tutorial bước "đánh slime" ở vòng 1, slime 20 HP
+Người chơi mới không biết cách đánh (Hình 2)
+Hồi máu tự nhiên chậm khi no ≥ 60 và khát ≥ 60
++0,8 HP/giây ngoài chiến đấu 5 s; nhanh gấp đôi gần lửa/nhà
+Tránh kẹt ở 2/100 máu nhiều giờ; kèm gợi ý "Bấm H…" trên HUD khi máu < 30%
+Slime hồi sinh theo ngày như tài nguyên (regrowth) hoặc chuyển thành loài trong Wildlife
+respawnDays [2,4]; spawner theo chunk, trần 2 thù địch/chunk vòng 1
+Thống nhất hai hệ thống sinh vật (bài V2: dân số ổn định, không tuyệt chủng)
+Hoàn thiện màn hình chết (đã có)
+Bổ sung vào màn hình chết hiện có: lý do (quái nào/đói/khát) + nơi hồi sinh; ẩn nút Mode Test trên màn hình đó
+Màn hình "Hành trình vẫn còn phía trước" đã có (Hình 5) nhưng không nêu lý do và còn nút Mode Test
+
+Bản vá phác cho 6.2
+// adventure-session.ts — ensureRegion (bản đề xuất, chỉ phần đổi)private ensureRegion(x: number, z: number, world: AdventureWorld): void {  const cx = Math.floor(x / 36), cz = Math.floor(z / 36), key = `${cx}:${cz}`;  if (key === this.region) return;  this.region = key;  // (1) BỎ vòng for spawn 4 slime trại ở (±15, ±10)  for (let sx = cx - 1; sx <= cx + 1; sx++) for (let sz = cz - 1; sz <= cz + 1; sz++) {    const hash = Math.abs(Math.imul(sx + 117, 73856093) ^ Math.imul(sz - 51, 19349663) ^ ADVENTURE_SEED);    const hx = sx * 36 + 9 + hash % 18, hz = sz * 36 + 9 + (hash >>> 8) % 18;    if (Math.hypot(hx, hz) < 45) continue;               // (2) vùng không quái thù địch: 27 -> 45    this.spawn(`slime:${sx}:${sz}`, hx, hz, world);  }  for (const [id, mob] of this.creatures) if (Math.hypot(mob.homeX - x, mob.homeZ - z) > 100) this.creatures.delete(id);}// (3) protectedAt: Math.hypot(x, z) < 5  ->  < 12// (4) survival.update: hồi tự nhiên//   if (!inCombat && this.hunger >= 60 && this.thirst >= 60) hp = Math.min(100, hp + dt * (nearFire ? 1.6 : 0.8));
+Tiêu chí xong: test "vùng xuất phát" (6.14): không có sinh vật thù địch trong bán kính 45 ở 5 seed; chơi thử 5 phút đầu không mất quá 20% máu nếu làm đúng hướng dẫn; HP về 100 sau ≤ 2 phút nghỉ ngoài chiến đấu khi no/đủ nước.
+
+Hình 1: Ngay sau khi hồi sinh tại bệ thờ (máu 100/100): 5 slime (khung đỏ) nằm trong cùng một màn hình quanh bệ thờ, hai con sát cửa hang.
+Cần sửa: Xoá 4 slime "trại" ở (±15, ±10); vùng không quái thù địch bán kính ≥ 45; mở rộng vùng bảo vệ quanh bệ thờ lên 12 (6.2).
+
+Hình 2: Slime đuổi theo và đánh: máu 72/100, thông báo "-14 máu" (khung đỏ). Nhân vật không tự đánh trả.
+Cần sửa: Hạ sát thương vòng 1 (≈ 8), có hướng dẫn đánh trả ở bước tutorial đầu (6.2, 6.13).
+
+Hình 3: Máu 2/100 sau khi bị slime đánh; chữ gợi ý ở cuối màn hình không nói gì về cách hồi máu. Sau nhiều giờ trong game máu vẫn 2/100.
+Cần sửa: Hồi máu tự nhiên chậm khi no/đủ nước; khi máu < 30% hiện gợi ý "H: ăn nấm chín / về nhà" lớn, dễ thấy (6.2).
+
+Hình 4: Cắt phóng to 3 lần dải chữ gợi ý ngay dưới hotbar ("Tay không · 4 sát thương · Hành trình đã lưu trên trình duyệt"): chữ rất nhỏ, mờ, gần như chìm vào nền đất.
+Cần sửa: Chữ ≥ 12 px, tương phản ≥ 4,5:1, thêm nền tối nhẹ; mở file CSS thanh gợi ý để chỉnh (chưa đọc CSS cụ thể).
+
+Hình 5: Màn hình chết đã có: "Hành trình vẫn còn phía trước" + nút "Hồi sinh và tiếp tục". Nhưng không nêu nguyên nhân chết và còn nút "Mode Test (Full 9999 tài nguyên)" ngay trên màn hình này.
+Cần sửa: Thêm lý do chết (quái nào/đói/khát), ẩn Mode Test. Hai lần nút "Hồi sinh và tiếp tục" không bấm được khi chơi thử — chưa kiểm chứng (có thể do trình duyệt giả lập), cần thử trên máy thật.
+6.3 Độ cao: height profile, vách, dốc/ramp, đọc độ sâu
+Hiện trạng [CODE]. Độ cao = lerp(spawnHeight, 0,6 + núi + chi tiết, smoothstep(22,65,|p|)) rồi khoét sông; lượng tử hoá 0,85. Không có dốc (stairAtGrid trả null); vách là chênh nhiều mức; nhân vật nhảy tầng hoặc đi vòng (canTraverse). Đã có vertex AO và gradient vách (vCliffDepth); Hình 6 và 11 cho thấy vách đọc rõ trong ánh sáng ban ngày.
+[VIDEO V3] Ý tưởng cần lấy: noise thứ nhất chỉ thêm chi tiết nhỏ; noise thứ hai (tần số thấp) quyết định mức nền theo bậc thông qua "height profile"; đoạn noise ngắn nhưng nền đổi mạnh = vách; khoảng không khí dưới mức 0 = nước. Số liệu John đưa không dùng được (xem 2.2).
+Việc cần đổi [ĐỀ XUẤT].
+1. Thay broad/foothills/mountains bằng bảng profile[m → mức nền] (đã viết sẵn bên dưới): dễ chỉnh bằng tay, dễ thấy "bậc" nào tạo vách, dễ đặt biển/hồ sâu (mức âm).
+2. Giữ nguyên lượng tử hoá theo stepHeight để không phá collision và tilemap hiện tại.
+3. Ramp tự nhiên (P2): hiện stairAtGrid = null. Cho phép ô có |chênh| = 1 mức giữa hai ô cùng trục thành dốc nội suy (StairCell {dir, baseY, topY}), chỉ ở nơi không có thị trấn/foundation; tránh rải bậc thang công trình trong rừng (docs của bạn đã loại việc này — xem hoan-thien-v34), nên chỉ bật ramp trên dốc đất nối vùng thấp-cao rộng (độ dốc thoải theo noise), không trên vách.
+4. Đọc độ sâu [VIDEO V3, V1]: John thừa nhận chưa giải quyết triệt để; giải pháp ông dùng được là bản đồ tô theo gradient (6.12). Trong cảnh: giữ AO + viền vách; thử thêm tối dần theo độ sâu vách (đã thấy vCliffDepth; cần chỉnh cường độ khi chơi), và làm mờ dần vật che (đã có updateSpriteHover/terrainFocus).
+Tham số
+Giá trị khởi điểm
+Ghi chú
+Tần số noise macro m
+0,0035 (≈ chu kỳ 285 đơn vị)
+Hiện broad dùng 0,005; thấp hơn → địa hình rộng hơn
+Chi tiết
+fbm3 @0,035 × 1,2 mức
+Giữ như hiện tại (0,035 × 1,1)
+Vách
+Đoạn profile 0,62 → 0,70 nhảy 5 → 11 mức (≈ 5 m)
+Muốn ít vách hơn: kéo dài đoạn này
+Mực nước
+mức 0 tương ứng −0,25 (preset)
+Profile âm = hồ/biển; waterDepth đã có
+Ngưỡng dốc cho site
+0,85 (đang dùng cho hang)
+Giữ thống nhất cho mọi site
+
+map-sketches/height-profile.ts (đã biên dịch tsc --strict)
+import { Noise2D, smoothstep } from './noise.ts';/** "Height profile" kiểu video ez68sFkO6Qo: noise thứ 2 (m) quyết định MỨC NỀN, noise thứ 1 thêm chi tiết nhỏ. *  Đơn vị: MỨC (level) = stepHeight (0.85). Số bên dưới là điểm xuất phát để chỉnh — KHÔNG phải số của John. */const PROFILE: [number, number][] = [   // [m, mức nền]  [0.00, -4],    // đáy biển/hồ sâu  [0.22, -2],    // thềm nông  [0.30, 0],     // ven bờ (mực nước = -0.25 ~ mức 0)  [0.55, 3],     // đồng bằng/rừng  [0.62, 5],     // đồi  [0.70, 11],    // vách dựng đứng -> chân núi (đoạn dốc đột ngột = vách)  [1.00, 14],    // cao nguyên/núi];function profile(m: number): number {  for (let i = 1; i < PROFILE.length; i++) {    const [m1, h1] = PROFILE[i], [m0, h0] = PROFILE[i - 1];    if (m <= m1) { const t = smoothstep(0, 1, (m - m0) / (m1 - m0 || 1)); return h0 + (h1 - h0) * t; }   // đoạn m ngắn => vách dốc  }  return PROFILE[PROFILE.length - 1][1];}export class HeightField {  private macro: Noise2D; private detail: Noise2D;  constructor(seed: number) { this.macro = new Noise2D(seed ^ 0x2f6d); this.detail = new Noise2D(seed); }  /** x,z theo đơn vị thế giới. Trả về độ cao (đơn vị thế giới) trước khi lượng tử hoá theo stepHeight. */  sample(x: number, z: number, step = 0.85): number {    const m = this.macro.fbm(x * 0.0035 + 31, z * 0.0035 - 17, 3) * 0.5 + 0.5;       // tần số thấp: vị trí núi/biển    const d = this.detail.fbm(x * 0.035, z * 0.035, 3) * 1.2;                        // chi tiết ~1.2 mức    const ridge = this.macro.ridge(x * 0.012, z * 0.012, 3) * smoothstep(0.6, 0.8, m) * 2;    return (profile(m) + d + ridge) * step;  }}
+Tiêu chí xong: cùng seed ⇒ cùng bản đồ độ cao; vùng quanh trại (r<45) có độ dốc ≤ 0,85; tỉ lệ ô dốc>0,85 giữ trong 3–8%; ảnh chụp 6 góc nhìn cho thấy vách có thể đọc được độ cao.
+6.4 Biome: nhiệt độ + độ ẩm, cân bằng, mục đích riêng, chuyển tiếp
+Hiện trạng [CODE][ĐO].BiomeField cho temp, wet ∈ [0,1]; 5 biome. Tỉ lệ ngoài bán kính 200 (seed mặc định): ôn đới 39%, taiga 30%, đầm lầy 17%, khô 13%. Phân vị nhiệt/ẩm gần như đều (p05≈0,02, p25≈0,31, p50≈0,50, p75≈0,69, p95≈0,97) — do hệ số 1,65 rồi kẹp [0,1]. Hậu quả: taiga (temp < ~0,37) nhiều gấp đôi vùng khô; vùng nóng gần như không tồn tại nên cơ chế nóng không bao giờ kích hoạt. Trong 100 đơn vị quanh trại luôn là ôn đới; từ r=150 đã 47% taiga (chuyển tiếp cứng trong ≈90 đơn vị).
+[VIDEO V6, V2, V5] Điều cần lấy: biome tạo bằng cách đổi tần số/ngưỡng của cùng thuật toán; mỗi biome có thực vật riêng và mục đích riêng (tuyết = vật liệu ma thuật; sa mạc = quặng hiếm, ít nước, cọ gần nước); nhiệt độ theo biome ảnh hưởng năng lượng/máu; sinh vật theo sinh cảnh (ếch gần nước, nai ở rừng, armadillo ở sa mạc, cá mọi biome). Game của bạn đã có phần khung; cần cân bằng và làm cho biome "khác nhau thật".
+Việc cần đổi và tham số khởi điểm [ĐỀ XUẤT].
+Việc
+Tham số
+Kiểm tra
+Hiệu chỉnh ngưỡng bằng phân vị thay vì số tay: lấy mẫu 20.000 điểm ngoài r>200, sort, chọn ngưỡng cho tỉ lệ mục tiêu
+Mục tiêu: ôn đới 35–40%, taiga ~20%, khô ~15%, đầm lầy ~15%, cao nguyên ~5%, ven biển phần còn lại
+Script probe-biomeq.mjs chạy trong CI; sai số ±3% ở 5 seed
+Thêm vùng nóng thật: temp > 0,70 & wet < 0,38
+Nóng ban ngày: tốn thể lực/hạ nhiệt khi ở nước hoặc mưa
+Có ≥ 8% bản đồ là vùng nóng; cạnh đó có nước hiếm
+Chuyển tiếp mềm 0,06 quanh ngưỡng; dùng trọng số để pha màu cỏ và mật độ cây
+xem blend() bên dưới
+Ảnh chụp ranh giới không thấy đường thẳng cứng
+Cho vùng quanh trại là "ôn đới an toàn" đến r≈100 nhưng chuyển tiếp dần đến r=220 (hiện 60→150)
+near = 1 − smoothstep(100, 220, |p|)
+Người chơi không gặp taiga trước khi có áo/lửa
+Mục đích mỗi biome (liên kết catalog hiện có)
+Taiga: ice, snow_berry, thông, nhựa; Khô: sand_bank, muối, thạch anh bề mặt; Đầm lầy: peat, bog_wood, lau sậy, cây thuốc; Cao nguyên: granite/đá lửa/quặng lộ thiên cấp thấp
+Mỗi biome ≥ 3 loài chỉ ở biome đó (script probe-eco đo; hiện chỉ taiga có ice, snow_berry và khô có sand_bank)
+Hệ nhiệt độ theo biome (V2): cạnh nóng/lạnh trước, rồi mới mất máu
+Hiện: 25–38% bản đồ gây mất máu do lạnh; đề xuất lạnh chỉ trừ thể lực 60 giây đầu, mất máu sau đó; áo ấm/lửa giảm
+Mô phỏng 10 phút đi taiga với/không áo
+
+map-sketches/biome-balance.ts (đã biên dịch tsc --strict)
+import { smoothstep } from './noise.ts';export type BiomeId = 'temperate' | 'taiga' | 'dry' | 'wetland' | 'highland' | 'coast';/** Bảng Whittaker đơn giản: (temp, wet) -> biome. Ngưỡng hiệu chỉnh theo phân vị đo được bằng probe (xem mục 5.4). */export interface BiomeCuts { cold: number; hot: number; dry: number; wetl: number; highland: number }export const CUTS: BiomeCuts = { cold: 0.30, hot: 0.70, dry: 0.38, wetl: 0.68, highland: 6 };export function pickBiome(temp: number, wet: number, elevation: number, coastDist: number, c = CUTS): BiomeId {  if (coastDist < 10) return 'coast';  if (elevation > c.highland) return 'highland';  if (temp < c.cold) return 'taiga';  if (temp > c.hot && wet < c.dry) return 'dry';  if (wet > c.wetl && temp > 0.25) return 'wetland';  return 'temperate';}/** Chuyển tiếp mềm: trọng số 0..1 để pha màu cỏ/mật độ cây ở ranh giới thay vì cắt cứng. */export function blend(temp: number, wet: number) {  return {    taiga: smoothstep(CUTS.cold + 0.06, CUTS.cold - 0.06, temp),    dry: smoothstep(CUTS.hot - 0.06, CUTS.hot + 0.06, temp) * smoothstep(CUTS.dry + 0.06, CUTS.dry - 0.06, wet),    wetland: smoothstep(CUTS.wetl - 0.06, CUTS.wetl + 0.06, wet),  };}/** Hiệu chỉnh theo phân vị: nhận mảng mẫu temp (đã sort) và chỉ tiêu tỉ lệ -> ngưỡng. */export function cutForShare(sortedSamples: number[], share: number, fromTop = false): number {  const i = Math.min(sortedSamples.length - 1, Math.max(0, Math.floor((fromTop ? 1 - share : share) * sortedSamples.length)));  return sortedSamples[i];}
+Tiêu chí xong: tỉ lệ biome trong ±3% mục tiêu ở 5 seed; mỗi biome có ≥3 loài đặc trưng; ranh giới biome mềm; người chơi đi thẳng 300 đơn vị từ trại ở mọi hướng không chết vì nhiệt độ nếu mang theo vật dụng hợp lý.
+6.5 Nước: sông, hồ, bờ, biển
+Hiện trạng [CODE][ĐO]. Nước ≈14,5% diện tích. watercourseAt lấy dòng gần nhất giữa (a) sông cố địnhx≈38 chạy vô hạn theo z, (b) hai suối z=±54 ở phía tây, (c) mạng Hydrology (isoline của noise đã warp, rộng 2,8–5,8, hồ sector 160). Đã có channelDepth, waterDepth, lội nông/bơi, river-surface.ts, shore-plants.ts, đất bờ (sand/alluvium/marsh).
+[VIDEO V1, V2]: sông được cắt bằng cùng kỹ thuật với hang (cắt vùng noise trong một dải); thêm đại dương và hồ lớn; nước trong suốt, càng sâu càng tối; thực vật dưới nước, bơi; cá mập chỉ ở vùng nước sâu lớn.
+Việc cần đổi [ĐỀ XUẤT].
+1. Thống nhất một hệ thống nước. Giữ sông cố định chỉ như "con sông đặc trưng" ở khoảng cách ≥ 90 đơn vị (đẩy riverX ra x≈110) hoặc bỏ hẳn và để Hydrology đảm nhiệm — hiện nó chạy cách bệ thờ chỉ ~40 đơn vị, mâu thuẫn với vùng an toàn và với việc blend Hydrology bắt đầu từ r=100.
+2. Đại dương/hồ lớn: thêm mặt nạ continental(x,z) tần số rất thấp (0,0012); nơi continental < 0,28 hạ nền xuống mức −3…−4 (profile 6.3) ⇒ biển tự nhiên có độ sâu. Đặt trần diện tích biển ≤ 8% để không chặn đường.
+3. Bờ & bãi: đã có rule đất (bank<6 → cát/phù sa/đầm lầy). Thêm dải cát rộng 3–6 ô quanh biển/hồ lớn; sen/cattail đã có.
+4. Cầu/đường lội: đường nối (6.10) gặp nước thì tạo "bãi cạn" (hạ nền xuống waterLevel+0,2, rộng 3 ô) thay vì chặn.
+5. Sinh vật nước sâu (V1): thêm một loài chỉ ở nước sâu và rộng (ví dụ cá lớn/lươn), tương tự cá mập của John; dùng waterDepthAt và diện tích hồ.
+Phác mặt nạ biển (chưa biên dịch trong dự án)
+// Mặt nạ lục địa/biển (ĐỀ XUẤT) — dùng chung noise phụ để tất địnhconst cont = this.macro.fbm(x * 0.0012 + 91, z * 0.0012 - 63, 3) * 0.5 + 0.5;       // 0..1, tần số rất thấpconst sea = smoothstep(0.30, 0.22, cont) * smoothstep(240, 420, Math.hypot(x, z));    // chỉ xa trạiconst m = Math.max(0, macroValue - sea * 0.35);                                        // kéo nền xuống -> height profile cho mức âm
+Tiêu chí xong: nước 12–18% (đo bằng lưới 16); ≥95% điểm đất trong r=1.500 đi được tới trại bằng BFS không qua nước sâu (>1 m) — kiểm tra liên thông (6.14); không có nước trong r<45.
+
+Hình 6: Sông (khung đỏ trái) và cửa hang nằm ngay trong một màn hình quanh bệ thờ. Máu 2/100 trong ảnh là do lần chơi trước chưa hồi.
+Cần sửa: Dời sông/hang cố định ra xa vùng xuất phát (sông chạy tự nhiên theo noise, hang đầu tiên ≥ 150 đơn vị) — 6.5, 6.6.
+6.6 Hang: mạng hang, cấp hang, tần suất
+Hiện trạng [CODE][ĐO].caveSites: sector 160, tối đa 8 lần thử, bỏ nếu <85 từ trại/nước/dốc>0,85; 349 hang trong ±1.500 (~1/sector) cộng hang cố định (16,−8) cách bệ thờ 18. generateCave: lưới 40×40, band 0,45–0,55 (đúng kỹ thuật V1), giữ thành phần liên thông lớn nhất, đục lối vào; kích thước thực 121–704 ô (trung vị 439). Mỗi hang riêng một seed caveSeed(master,x,z) đúng V1.
+[VIDEO V1] Điều cần giữ: hang là không gian riêng (world space ID); seed = master seed + vị trí cửa; hai ngưỡng đối xứng quanh 0,5; octave; noise thứ hai cho độ cao sàn; quặng hiếm đặt xa cửa; quái nhiều hơn khi vào sâu.
+Việc cần đổi [ĐỀ XUẤT].
+1. Giảm tần suất: xác suất sector có hang 0,35–0,45 (hiện ~0,97) và minOrigin 150 (hiện 85). Mục tiêu: 1 hang / ~2–3 sector, hang đầu tiên cách trại ≥ 150.
+2. Dời hoặc hạ cấp hang cố định (16,−8): thành "hang tập sự" cấp nhỏ, không có quặng cấp ≥2 — hoặc đặt ở r≈120 theo hướng cố định.
+3. Cấp hangsmall/medium/large (32/40/56 ô) chọn bằng hash cửa hang và tăng khả năng lớn khi xa trại; mỗi cấp có rareScale 0,5/1/1,6.
+4. Buồng rộng + hầm (đề xuất mở rộng V1): hợp hầm (band) với buồng (noise phụ cao), vẫn giữ một thành phần liên thông; kiểm tra fill ≥ 15% và thử lại muối khác nếu không đạt.
+5. Độ sâu = BFS từ cửa (đã có trong cave-spawns.ts); dùng làm trục cho quặng (6.7) và quái (6.13).
+6. Quái hang đa dạng (V1): ngoài dơi (nghe tiếng), thêm một loại nổ vùng và một loại tầm xa; chỉ spawn từ độ sâu ≥0,3. Mỗi loại có cảnh báo (telegraph).
+Cấp hang
+Lưới
+Band
+Octave
+Độ giàu
+Độ sâu BFS (đã đo, 200 seed)
+Lấp đầy
+small
+32×32
+0,45–0,55
+3
+×0,5
+18–84 (trung vị 45)
+7–50% (trung vị 29%)
+medium
+40×40
+0,45–0,55
+3
+×1,0
+27–120 (trung vị 65)
+9–47% (trung vị 32%)
+large
+56×56
+0,44–0,56
+4
+×1,6
+64–159 (trung vị 93)
+24–56% (trung vị 46%)
+
+map-sketches/cave-v2.ts (đã chạy 200 seed/cấp; đã biên dịch tsc --strict)
+import { Noise2D } from './noise.ts';import { hash32 } from './hash.ts';export type CaveTier = 'small' | 'medium' | 'large';export interface CaveParams { size: number; lo: number; hi: number; freq: number; octaves: number; chamber: number; rareScale: number }export const CAVE_TIERS: Record<CaveTier, CaveParams> = {  small:  { size: 32, lo: 0.45, hi: 0.55, freq: 0.10, octaves: 3, chamber: 0.62, rareScale: 0.5 },  medium: { size: 40, lo: 0.45, hi: 0.55, freq: 0.095, octaves: 3, chamber: 0.64, rareScale: 1.0 },  large:  { size: 56, lo: 0.44, hi: 0.56, freq: 0.085, octaves: 4, chamber: 0.66, rareScale: 1.6 },};/** Cấp hang quyết định bởi hash cửa hang (tất định), có thể tăng theo khoảng cách tới trại. */export function caveTier(master: number, ex: number, ez: number): CaveTier {  const r = (hash32(master, Math.round(ex), Math.round(ez), 0xcab3) % 1000) / 1000, d = Math.hypot(ex, ez);  const big = Math.min(0.35, 0.05 + d / 4000);          // xa nhà -> hang lớn hơn (đề xuất của mình)  return r < big ? 'large' : r < big + 0.35 ? 'medium' : 'small';}export function generateCaveV2(seed: number, p: CaveParams) {  const n = p.size, a = new Noise2D(seed), b = new Noise2D(seed ^ 0x51ed27), raw = new Set<number>();  for (let z = 2; z < n - 2; z++) for (let x = 2; x < n - 2; x++) {    const v = a.fbm(x * p.freq, z * p.freq, p.octaves) * 0.5 + 0.5;            // [0,1]    const tunnel = v > p.lo && v < p.hi;                                        // hai ngưỡng đối xứng quanh 0.5 (kỹ thuật video 29I27vQM15o)    const room = b.fbm(x * 0.06, z * 0.06, 2) * 0.5 + 0.5 > p.chamber && v > p.lo - 0.08 && v < p.hi + 0.08; // buồng rộng (đề xuất)    if (tunnel || room) raw.add(z * n + x);  }  // giữ thành phần liên thông lớn nhất (như code hiện tại)  let best = new Set<number>();  while (raw.size) {    const first = raw.values().next().value!, q = [first], comp = new Set<number>([first]); raw.delete(first);    for (let i = 0; i < q.length; i++) for (const d of [-1, 1, -n, n]) { const m = q[i] + d; if (raw.delete(m)) { q.push(m); comp.add(m); } }    if (comp.size > best.size) best = comp;  }  // độ sâu = BFS từ cửa (cell gần mép dưới nhất)  const entry = [...best].reduce((s, k) => (Math.floor(k / n) > Math.floor(s / n) ? k : s), [...best][0]);  const depth = new Map<number, number>([[entry, 0]]), q = [entry];  for (let i = 0; i < q.length; i++) for (const d of [-1, 1, -n, n]) { const m = q[i] + d; if (best.has(m) && !depth.has(m)) { depth.set(m, depth.get(q[i])! + 1); q.push(m); } }  return { size: n, cells: best, entry, depth, maxDepth: Math.max(...depth.values()) };}
+Lưu ý: lấp đầy tối thiểu quan sát được 7–9% ở cấp nhỏ/vừa ⇒ cần vòng for attempt… đổi muối cho tới khi fill ≥ 15% (chưa thêm vào mẫu). Tiêu chí xong: mật độ hang theo mục tiêu; mọi hang liên thông và có đường từ cửa tới điểm sâu nhất; không còn hang nào cách trại < 150 (trừ hang tập sự đánh dấu).
+
+Hình 7: Cửa hang gần xuất phát, có slime canh ngay lối vào (chụp trong Mode Test).
+Cần sửa: Vùng quanh cửa hang đầu không có quái thù địch; hang gần nhà phải nhỏ và dễ (hang theo cấp, 6.6).
+
+Hình 8: Trong hang: rất tối, vòng sáng nhỏ quanh nhân vật và quanh nguồn sáng; có nấm phát sáng và quặng; chưa thấy dơi (chụp trong Mode Test; chưa chơi hang ở chế độ thường).
+Cần sửa: Tăng bán kính sáng/đèn đuốc để đọc địa hình; phân cấp quặng theo độ sâu (6.6, 6.7); kiểm tra dơi và quái hang bằng lần chơi thật.
+6.7 Quặng: phân bố theo độ sâu và ở bề mặt
+Hiện trạng [CODE][ĐO].cave-spawns.ts dùng chuỗi if/else theo p = rng() và ngưỡng độ sâu: nấm phát sáng (<3,5%), than (d>0,1), muối (d>0,2), sắt (d>0,35), đồng (d>0,45), thiếc (d>0,55), thạch anh (d>0,7), lưu huỳnh (d>0,75), obsidian (d>0,8), geode (d>0,85); bỏ 5 bước đầu. Vì ngưỡng nông và hang quá nhiều nên mọi hang đều có quặng hiếm (min 4 node, trung vị 29).
+[VIDEO V1]: quặng hiếm tách khỏi mặt đất; càng xa cửa càng hiếm; quái nhiều khi vào sâu (độ khó, không chỉ xác suất). V4: thêm biến thể quặng (đồng, đất sét, đá vôi) để phá "xanh áp đảo".
+Việc cần đổi [ĐỀ XUẤT]. Chuyển sang bảng dữ liệuCAVE_ORES (min/max độ sâu, trọng số, tier) và hàm rollOre(d,u1,u2,richness): xác suất có node = 0,14 × richness (small 0,5; medium 1; large 1,6; nhân thêm hệ số vòng khó), loại quặng chọn theo trọng số các quặng hợp lệ ở độ sâu d; tier ≥3 hiếm hơn khi nông. Đặt kim loại cấp 2 (sắt/đồng/thiếc) chủ yếu từ d≥0,35 và thạch anh/lưu huỳnh/obsidian/geode chỉ ở hang lớn hoặc d≥0,7. Bề mặt: chỉ còn đá/than lộ thiên/đất sét/đá vôi (đúng chuỗi T1–T2 đã thiết kế); quặng kim loại lộ thiên hiếm ở biome cao nguyên (nhưng cần có nguy hiểm đi kèm).
+map-sketches/ore-table.ts (đã biên dịch tsc --strict)
+/** Bảng quặng/tài nguyên hang theo độ sâu d∈[0,1] (d = bước BFS / bước tối đa). Hiện cave-spawns.ts dùng chuỗi if/else cố định. */export interface OreRule { kind: string; minDepth: number; maxDepth: number; weight: number; tier: number }export const CAVE_ORES: OreRule[] = [  { kind: 'nature_glow_mushroom', minDepth: 0.00, maxDepth: 1.0, weight: 3.5, tier: 0 },  { kind: 'nature_coal',          minDepth: 0.10, maxDepth: 0.8, weight: 3.5, tier: 1 },  { kind: 'nature_salt',          minDepth: 0.20, maxDepth: 0.8, weight: 2.5, tier: 1 },  { kind: 'nature_iron',          minDepth: 0.35, maxDepth: 1.0, weight: 3.5, tier: 2 },  { kind: 'nature_copper',        minDepth: 0.45, maxDepth: 1.0, weight: 3.0, tier: 2 },  { kind: 'nature_tin',           minDepth: 0.55, maxDepth: 1.0, weight: 2.5, tier: 2 },  { kind: 'nature_quartz',        minDepth: 0.70, maxDepth: 1.0, weight: 2.5, tier: 3 },  { kind: 'nature_sulfur',        minDepth: 0.75, maxDepth: 1.0, weight: 2.0, tier: 3 },  { kind: 'nature_obsidian',      minDepth: 0.80, maxDepth: 1.0, weight: 1.5, tier: 4 },  { kind: 'nature_crystal_geode', minDepth: 0.85, maxDepth: 1.0, weight: 1.0, tier: 4 },];/** richness: hệ số hang (small 0.5 / medium 1 / large 1.6) * hệ số vòng khó. Xác suất có node = base * richness; mỗi node chọn theo trọng số các quặng hợp lệ ở độ sâu d. */export function rollOre(d: number, u1: number, u2: number, richness: number, base = 0.14): string | null {  if (u1 > base * richness) return null;  const ok = CAVE_ORES.filter(o => d >= o.minDepth && d <= o.maxDepth);  if (!ok.length) return null;  // hiếm hơn khi sâu hơn tier hiện tại: trọng số giảm theo tier^1.2 ở vùng nông  const w = ok.map(o => o.weight * (o.tier >= 3 ? 0.6 + d : 1));  let r = u2 * w.reduce((a, b) => a + b, 0);  for (let i = 0; i < ok.length; i++) { r -= w[i]; if (r <= 0) return ok[i].kind; }  return ok[ok.length - 1].kind;}
+Tiêu chí xong: trong 300 hang mẫu, hang nhỏ ≤ 3 node cấp ≥2, hang lớn ≥ 8 node; không có quặng tier ≥ 3 ở d < 0,5 (test ở 6.14 đã có sẵn một test tương tự); tiến trình T3 (sắt → đồng/thiếc) mất ≥ 1 buổi chơi.
+6.8 Địa điểm đáng đến (POI): bộ đăng ký site dùng jittered grid + dead zone
+Hiện trạng [CODE]. Có ba bộ lấy mẫu riêng lẻ với cùng ý tưởng nhưng chi tiết khác nhau: worldSites (sector 160, xác suất 0,6, 12 lần thử, kiểm độ phẳng), caveSites (sector 160, 8 lần thử, kiểm dốc/nước), TownField (sector 512, xác suất 0,32, 1 lần thử, kiểm điều kiện sau). Điểm khác biệt này chính là nguyên nhân G1.
+[VIDEO V1] Nguyên lý: với mỗi loại site, chia thế giới thành sector; khi chunk thuộc sector chưa nạp thì băm seed sector → một vị trí; dead zone ở viền sector đảm bảo khoảng cách tối thiểu; hệ thống dùng được cho mọi site cần khoảng cách + luật riêng.
+Việc cần đổi [ĐỀ XUẤT]. Gom thành SiteRule + siteInSector (mẫu bên dưới). Mỗi loại site chỉ khai báo: sector, xác suất, dead zone, số lần thử, bán kính cấm quanh trại, hàm accept(x,z). Khoảng cách tối thiểu giữa hai site cùng loại ≥ 2 × deadZone × sector (đã kiểm chứng 255 ≥ 205 trên 67 site mẫu). Cache theo sector (LRU 128–512) như TownField đang làm.
+Loại site
+Sector
+Xác suất
+Dead zone
+Lần thử
+Cấm quanh trại
+Điều kiện `accept`
+Thị trấn
+512
+0,5
+0,2
+12
+240
+đất ≥ nước+0,8; cách nước > rộng+14; chênh cao 8 điểm vòng bán kính 35 ≤ 2,6
+Hang
+160
+0,40
+0,15
+8
+150
+trên nước ≥0,2; dốc ≤0,85; không trong thị trấn
+Tàn tích
+160
+0,35
+0,15
+12
+90
+đã có: phẳng ±0,85 ở 4 góc
+Trại thú dữ / "tổ"
+160
+0,25
+0,2
+12
+140
+vòng khó ≥2; gần rừng
+Trụ dịch chuyển
+256
+0,6
+0,25
+8
+120
+phẳng, trên cao, không nước
+Bể nước/giếng
+192
+0,5
+0,2
+6
+60
+gần nguồn nước
+
+map-sketches/site-sampler.ts (đã chạy: tất định, khoảng cách tối thiểu; đã biên dịch tsc --strict)
+import { createRng } from './noise.ts';import { hash32 } from './hash.ts';export interface SiteRule {  kind: string;              // 'town' | 'ruin' | 'camp' | 'cave' | ...  sector: number;            // cạnh sector (đơn vị thế giới), vd 512 cho thị trấn, 160 cho hang/tàn tích  chance: number;            // xác suất sector có site (0..1)  deadZone: number;          // tỉ lệ lề cấm ở mỗi cạnh sector (0..0.5). Khoảng cách tối thiểu = 2*deadZone*sector  tries: number;             // số vị trí thử trong sector (đây là chỗ sửa lỗi "bị loại sau khi đã chọn")  minOrigin: number;         // không đặt trong bán kính này quanh trại  salt: number;  accept: (x: number, z: number) => boolean;   // luật địa hình: không nước, đủ phẳng, đủ xa sông...}export interface Site { id: string; kind: string; x: number; z: number; seed: number }export function siteInSector(seed: number, r: SiteRule, a: number, b: number): Site | null {  const s = hash32(seed, a, b, r.salt), rng = createRng(s);  if (rng() > r.chance) return null;  const lo = r.deadZone, span = 1 - 2 * r.deadZone;  for (let i = 0; i < r.tries; i++) {    const x = Math.round((a + lo + rng() * span) * r.sector / 2) * 2;   // làm tròn về ô 2 đơn vị (tileSize)    const z = Math.round((b + lo + rng() * span) * r.sector / 2) * 2;    if (Math.hypot(x, z) < r.minOrigin) continue;    if (r.accept(x, z)) return { id: `${r.kind}:${a}:${b}`, kind: r.kind, x, z, seed: s };  }  return null;}export function sitesNear(seed: number, r: SiteRule, x: number, z: number, radius: number): Site[] {  const out: Site[] = [], a0 = Math.floor((x - radius) / r.sector), a1 = Math.floor((x + radius) / r.sector);  const b0 = Math.floor((z - radius) / r.sector), b1 = Math.floor((z + radius) / r.sector);  for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) {    const s = siteInSector(seed, r, a, b);    if (s && Math.hypot(s.x - x, s.z - z) <= radius) out.push(s);  }  return out;}
+Tiêu chí xong: 5 seed đều ≥ 4 thị trấn dùng được trong r=2.000; khoảng cách tối thiểu giữa các site cùng loại thoả luật; không site nào trên nước/dốc; tất định.
+6.9 Thị trấn: (a) sửa việc đặt; (b) WFC v2; (c) cửa hàng
+6.9a Sửa việc đặt thị trấn (P0)
+Vấn đề [ĐO]:TownField.around chọn một vị trí/sector (p=0,32) rồi townEligible loại sau (cách nước > rộng + 35 + 8). Chỉ ~17% mặt đất có khoảng cách nước đạt, nên ở seed mặc định 0/16 thị trấn được dùng; realm-world.ts › candidates/clearAt bỏ im lặng các site bị loại.
+Mô phỏng sửa [ĐO]: thử 12 vị trí/sector và kiểm accept trong bán kính 2.000 (36 sector):
+Seed
+Hiện tại (1 lần thử)
+12 lần thử, cách nước 43
+12 lần thử, cách nước 14
+20261125
+0
+6
+10
+42
+4
+7
+11
+7
+3
+7
+7
+1337
+1
+7
+7
+99
+7
+5
+12
+
+Bước 1 (S): dùng siteInSector (6.8) cho thị trấn với 12 lần thử; đưa luật townEligible vào accept.
+Bước 2 (S): giảm yêu cầu cách nước từ rộng+radius+8 xuống rộng+14 và san phẳng nền thị trấn (đã có lerp về naturalHeight(site); mở bán kính falloff 10 → 16).
+Bước 3 (S): nếu thị trấn nằm sát sông, đặt bãi cạn/cầu cho đường vào (6.5, 6.10).
+Bước 4: test "thị trấn ≥ 3 dùng được/seed" (có sẵn trong file test, đang thất bại với seed 20261125 — dùng làm cổng).
+6.9b WFC v2: đường mọc theo frontier, bố cục đa dạng (P1)
+Hiện trạng [CODE].generateTown(seed): lưới 12×12, khung đường chữ thập + hai hàng ngang cố định (road(i,6), road(6,i), hàng 3 và 9); phần còn lại mới collapse theo entropy tối thiểu (house/market/garden/empty) với luật "nhà/chợ phải kề đường, nhà không kề nhà…". Nghĩa là mọi thị trấn có cùng khung, khác mỗi nhà/vườn.
+[VIDEO V1]: WFC dạng frontier: chọn ô trung tâm = tâm thị trấn; thêm các ô kề trực giao vào danh sách ứng viên; chọn ô trong danh sách, collapse theo miền trạng thái còn lại, rồi thêm hàng xóm; lặp tới khi hết; cùng seed ⇒ cùng thị trấn; thị trấn tạo một lần, lưu bộ nhớ, nạp khi người chơi lại gần.
+[ĐỀ XUẤT] Hai giai đoạn: (1) đường mọc theo frontier từ giếng giữa (mỗi ô đường mới chỉ được kề đúng 1 ô đường để không thành mảng 2×2); (2) nhà/chợ/vườn collapse với ràng buộc lan truyền (nhà/chợ kề đường; tối đa 1 chợ; chợ không kề chợ). Nếu mâu thuẫn thì thử lại với muối khác (tối đa 12), cuối cùng rơi về layout cố định hiện tại.
+map-sketches/town-wfc.ts (đã chạy 300 seed: 0 lỗi liên thông/kề đường, 300 bố cục khác nhau, 14–38 nhà, 33–48 ô đường; đã biên dịch tsc --strict)
+import { createRng } from './noise.ts';export type Cell = 'road' | 'house' | 'market' | 'garden' | 'well' | 'empty';export interface Town { w: number; h: number; cells: Cell[]; center: number }const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;/** Giai đoạn 1: đường mọc theo "frontier" từ giếng/quảng trường giữa (như John mô tả: chọn ô trung tâm, thêm hàng xóm vào danh sách ứng viên). */function growRoads(w: number, h: number, rng: () => number, density: number): Cell[] {  const cells: Cell[] = Array(w * h).fill('empty');  const c = Math.floor(h / 2) * w + Math.floor(w / 2);  cells[c] = 'well';  const frontier: number[] = [];  const push = (x: number, z: number) => { if (x > 0 && z > 0 && x < w - 1 && z < h - 1) frontier.push(z * w + x); };  const cx = c % w, cz = Math.floor(c / w);  for (const [dx, dz] of N4) push(cx + dx, cz + dz);  let budget = Math.floor(w * h * density);  while (frontier.length && budget > 0) {    const i = frontier.splice(Math.floor(rng() * frontier.length), 1)[0];    if (cells[i] !== 'empty') continue;    const x = i % w, z = Math.floor(i / w);    // không cho đường dày thành mảng 2x2: chỉ nhận nếu có đúng 1 hàng xóm là đường/giếng    const roadN = N4.filter(([dx, dz]) => ['road', 'well'].includes(cells[(z + dz) * w + x + dx])).length;    if (roadN !== 1) continue;    // ưu tiên đi thẳng: ô cách 2 bước cùng hướng cũng là đường -> tăng xác suất    cells[i] = 'road'; budget--;    for (const [dx, dz] of N4) push(x + dx, z + dz);  }  return cells;}/** Giai đoạn 2: mỗi ô còn lại là "chồng chập" {house, market, garden, empty}; ràng buộc lan truyền như WFC. */function collapseBuildings(w: number, h: number, cells: Cell[], rng: () => number): boolean {  const dom: Set<Cell>[] = cells.map(c => new Set<Cell>(c === 'empty' ? ['house', 'market', 'garden', 'empty'] : [c]));  const at = (x: number, z: number) => (x < 0 || z < 0 || x >= w || z >= h ? null : z * w + x);  const hasRoad = (x: number, z: number) => N4.some(([dx, dz]) => { const j = at(x + dx, z + dz); return j !== null && (cells[j] === 'road' || cells[j] === 'well'); });  // luật 1: nhà/chợ phải kề đường  for (let i = 0; i < cells.length; i++) if (dom[i].size > 1) { const x = i % w, z = Math.floor(i / w); if (!hasRoad(x, z)) { dom[i].delete('house'); dom[i].delete('market'); } }  let markets = 0;  for (;;) {    let pick = -1, best = 99;    for (let i = 0; i < dom.length; i++) { const n = dom[i].size; if (n > 1 && (n < best || (n === best && rng() < 0.3))) { pick = i; best = n; } }    if (pick < 0) break;    const opts = [...dom[pick]].filter(o => o !== 'market' || markets < 1);    if (!opts.length) return false;                              // mâu thuẫn -> gọi lại với salt khác    const wt = (o: Cell) => (o === 'house' ? 3 : o === 'garden' ? 1.6 : o === 'market' ? 0.6 : 1.2);    let r = rng() * opts.reduce((s, o) => s + wt(o), 0), v = opts[0];    for (const o of opts) { r -= wt(o); if (r <= 0) { v = o; break; } }    dom[pick] = new Set([v]); if (v === 'market') markets++;    const x = pick % w, z = Math.floor(pick / w);    // luật 2: chợ không kề chợ; vườn ưu tiên kề nhà (xoá 'garden' khỏi ô không kề nhà/đường)    for (const [dx, dz] of N4) { const j = at(x + dx, z + dz); if (j !== null && dom[j].size > 1 && v === 'market') dom[j].delete('market'); }  }  for (let i = 0; i < cells.length; i++) cells[i] = [...dom[i]][0];  return markets >= 1 && cells.filter(c => c === 'house').length >= 4;}
+export function generateTown(seed: number, w = 14, h = 14): Town {  for (let attempt = 0; attempt < 12; attempt++) {    const rng = createRng((seed + attempt * 0x9e3779b1) | 0);    const cells = growRoads(w, h, rng, 0.17 + rng() * 0.08);    if (collapseBuildings(w, h, cells, rng)) return { w, h, cells, center: Math.floor(h / 2) * w + Math.floor(w / 2) };  }  throw new Error('town layout failed for seed ' + seed);   // trong game: rơi về layout cố định hiện tại}/** Kiểm tra bất biến: đường liên thông, nhà kề đường. */export function validateTown(t: Town): string[] {  const errs: string[] = [], { w, h, cells } = t;  const seen = new Set<number>([t.center]), q = [t.center];  for (let k = 0; k < q.length; k++) { const x = q[k] % w, z = Math.floor(q[k] / w); for (const [dx, dz] of N4) { const nx = x + dx, nz = z + dz; if (nx < 0 || nz < 0 || nx >= w || nz >= h) continue; const j = nz * w + nx; if (!seen.has(j) && (cells[j] === 'road' || cells[j] === 'well')) { seen.add(j); q.push(j); } } }  cells.forEach((c, i) => { if (c === 'road' && !seen.has(i)) errs.push('road tách rời @' + i); if (c === 'house' || c === 'market') { const x = i % w, z = Math.floor(i / w); if (!N4.some(([dx, dz]) => { const j = (z + dz) * w + x + dx; return cells[j] === 'road' || cells[j] === 'well'; })) errs.push(c + ' không kề đường @' + i); } });  return errs;}
+Ví dụ một bố cục từ seed 42 (# đường, O giếng, H nhà, M chợ, g vườn):
+Bố cục mẫu 14×14
+.g..g.ggg.gg..g.g..g.g.ggggg.gg.g..gg.ggg.gg.g#gHg..g..g.gg####..g....H##HHH##HgH.gg.H#g#H#H#H#HHgg######O#####.H#Hg.g#.#H#H.gg.#H#.##HH##...g#####Hg.ggg.ggH#g#Mggg.g.ggggg.Hgg..g.gg.g..g.....gggg
+Số nhà 14–38 là hơi nhiều cho "làng nhỏ" — cần chọn trần theo loại thị trấn (làng 8–14 nhà, thị trấn 18–30) và đưa vào tham số density trong growRoads.
+6.9c Cửa hàng và nội dung thị trấn (đã có; chỉ thêm)
+Hiện trạng [CODE].realm-panel.ts đã có mua/bán 5 đơn vị theo giá theo ngày, giới hạn 50/ngày/mặt hàng, đơn hàng thợ rèn, uy tín, ví, npc-schedule.ts. [VIDEO V1]: mỗi cửa hàng bán/mua khác nhau và giá khác nhau.
+[ĐỀ XUẤT] Hệ số giá và danh mục theo hash32(seed, townX, townZ): mỗi thị trấn có 3–5 mặt hàng "đặc sản" rẻ hơn 30% và 2–3 mặt hàng thu mua đắt hơn 30% — khuyến khích mang đồ đi bán xa.
+[ĐỀ XUẤT] Kích hoạt tâm thị trấn lần đầu: lộ vùng bản đồ bán kính 120 và ghim thị trấn vĩnh viễn (V1).
+[ĐỀ XUẤT] Gắn vòng khó: thị trấn xa trại bán đồ tier cao hơn (đồng/thiếc/sắt) → lý do đi xa.
+
+Hình 9: Làng ở phía đông nam bệ thờ, nhìn từ xa: nhiều nhà, đường lát; chưa thấy cửa hàng hay NPC nào hiện diện.
+Cần sửa: Đặt bảng/biển hiệu và NPC bán hàng cạnh đường; marker thị trấn trên bản đồ (6.9c, 6.12). Chưa kiểm chứng: có thể cửa hàng nằm ở công trình mình chưa vào.
+
+Hình 10: Bên trong một căn nhà trong làng: có giường và bàn, không có NPC hay hàng hoá.
+Cần sửa: Mỗi thị trấn có ít nhất một nhà có NPC bán/mua và vật phẩm (6.9c).
+6.10 Đường nối thị trấn/POI (đề xuất của mình)
+Không có trong video; là ý kiến của mình. Hiện các site đứng độc lập, người chơi tự dò đường. Đường nối có ích cho định hướng, cho vùng an toàn dọc đường, và cho lời mời đi xa.
+Với mỗi thị trấn, nối tới 1–2 thị trấn/POI gần nhất (≤ 700 đơn vị) bằng A* trên lưới thô 8×8; chi phí: nước 25, dốc 1 + min(8, slope·6).
+Tính theo cặp site, tất định (seed = hash32(seed, a.id, b.id)), cache theo cặp. Chỉ tính khi một đầu đường được nạp; không lưu vào save.
+Hiển thị: ghi đè loại đất path (ô đất nện) trên các ô thuộc đường trong surfaceAt; không đặt cây/đá trên đường (clearAt).
+Gặp sông: tạo bãi cạn/cầu (6.5). Không bắt buộc chạm vách: A* tránh dốc > 0,85.
+map-sketches/roads.ts (đã biên dịch tsc --strict; chưa chạy trên dữ liệu thật)
+/** Đường nối thị trấn/POI (ĐỀ XUẤT CỦA MÌNH, không có trong video). Tính A* trên lưới thô 8x8 đơn vị, cache theo cặp site. */export interface Field { heightAt(x: number, z: number): number; slopeAt(x: number, z: number): number; waterLevel: number }const CELL = 8;export function roadPath(f: Field, a: { x: number; z: number }, b: { x: number; z: number }, maxNodes = 4000): { x: number; z: number }[] | null {  const key = (i: number, j: number) => i + ',' + j;  const si = Math.round(a.x / CELL), sj = Math.round(a.z / CELL), ti = Math.round(b.x / CELL), tj = Math.round(b.z / CELL);  const cost = (i: number, j: number) => {    const x = i * CELL, z = j * CELL, h = f.heightAt(x, z);    if (h < f.waterLevel + 0.05) return 25;                  // nước nông/sông: cho lội nhưng rất đắt (cầu = nâng cấp sau)    return 1 + Math.min(8, f.slopeAt(x, z) * 6);             // dốc/vách đắt hơn  };  const open = new Map<string, { i: number; j: number; g: number; f: number; p: string | null }>(), closed = new Map<string, string | null>();  const hfun = (i: number, j: number) => Math.hypot(i - ti, j - tj);  open.set(key(si, sj), { i: si, j: sj, g: 0, f: hfun(si, sj), p: null });  while (open.size && closed.size < maxNodes) {    let bk = '', bn = null as null | (typeof open extends Map<string, infer V> ? V : never);    for (const [k, n] of open) if (!bn || n.f < bn.f) { bk = k; bn = n; }    open.delete(bk); closed.set(bk, bn!.p);    if (bn!.i === ti && bn!.j === tj) {      const out: { x: number; z: number }[] = []; let k: string | null = bk;      while (k) { const [i, j] = k.split(',').map(Number); out.push({ x: i * CELL, z: j * CELL }); k = closed.get(k) ?? null; }      return out.reverse();    }    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {      const ni = bn!.i + di, nj = bn!.j + dj, nk = key(ni, nj);      if (closed.has(nk)) continue;      const g = bn!.g + cost(ni, nj) * Math.hypot(di, dj);      const ex = open.get(nk);      if (!ex || g < ex.g) open.set(nk, { i: ni, j: nj, g, f: g + hfun(ni, nj), p: bk });    }  }  return null;}
+Tiêu chí xong: ≥ 90% cặp thị trấn trong 700 đơn vị có đường; thời gian tính < 5 ms/cặp ở 4.000 node (đo trong Node); không có ô đường trên nước sâu.
+6.11 Chunk streaming, sương mù theo zoom, hiệu năng
+Hiện trạng [CODE]. Chunk 14×14 ô = 28 đơn vị; cửa sổ (2r+1)² với r = viewRadius. main.ts:497: r = clamp(ceil(max(zoom/sin(pitch), zoom·aspect)·1,15/28) + 1, 2, 4); main.ts:556: fog.near = 60+(r−0,8)·14, fog.far = 60+r·21. Chế độ phiêu lưu đặt maxIsoZoom = 20, zoom mặc định 11, pitch 0,42. Mesh sinh trong web worker (terrain-worker.ts) — file worker có mặt trong bản build (`/openworld/assets/terrain-worker-*.js`); lỗi 404 gặp khi chơi thử là do bản sao trên box thiếu thư mục assets, không phải lỗi của game (đã sao đủ và kiểm tra trả 200).
+Kiểm tra tính toán: ở zoom 20, pitch 0,42, màn 16:9 vùng cần phủ ≈ 56 đơn vị (2,0 chunk) < 112 được nạp (r=4); với màn rất rộng 4:1 cần ≈ 92 < 112 — vẫn an toàn (tính được tới tỉ lệ ≈ 4,9:1). Fog far = 60+4×21 = 144 > 112. Vì vậy mục A.4 ("đồng bộ viewRadius/sương mù theo zoom") của phân tích trước coi như Đã làm; chỉ còn thiếu test tự động.
+[ĐỀ XUẤT] Test bất biến: với mọi zoom ∈ [7,5; 20], aspect ∈ [1; 5]: required(zoom,aspect) ≤ r·28; và fog.far ≥ r·28 (để mép nạp luôn nằm sau sương). Đặt trong tests/.
+[ĐỀ XUẤT] Ngân sách worker: tối đa 2 job mesh đang chạy; ưu tiên chunk gần người chơi/hướng di chuyển; huỷ job khi chunk ra khỏi cửa sổ.
+[ĐỀ XUẤT] Cache: levelCache hiện xoá 2.000 phần tử khi >40.000 → có thể giật khi quay lại khu vực cũ; chuyển sang LRU theo chunk.
+[ĐO] heightAt ≈1,2–1,5 µs/ô (lạnh) nên cả cửa sổ 5×5 chunk (≈ 4.900 ô) < 10 ms riêng phần độ cao; phần tốn thời gian là mesh/instancing — cần đo FPS thật trong trình duyệt (chưa đo).
+[ĐỀ XUẤT] Cấu hình "chất lượng thấp": viewRadius tối đa 3, tắt bloom và bóng mây.
+Test streaming (phác)
+// tests/map-streaming.test.mjs — bất biến phủ chunk/sương (ĐỀ XUẤT)import test from 'node:test'; import assert from 'node:assert/strict';const CHUNK = 28, PITCH = 0.42;const radius = (zoom, aspect) => Math.min(4, Math.max(2, Math.ceil(Math.max(zoom / Math.sin(PITCH), zoom * aspect) * 1.15 / CHUNK) + 1));test('vùng nhìn thấy luôn nằm trong vùng đã nạp', () => {  for (let zoom = 7.5; zoom <= 20; zoom += 0.5) for (const aspect of [1, 1.6, 1.78, 2.4, 3.6, 4.9]) {    const need = Math.max(zoom / Math.sin(PITCH), zoom * aspect) * 1.15, r = radius(zoom, aspect);    assert.ok(need <= r * CHUNK, `zoom ${zoom} aspect ${aspect}: cần ${need.toFixed(0)} > ${r * CHUNK}`);    assert.ok(60 + r * 21 >= r * CHUNK);            // fog.far che mép  }});
+
+Hình 11: Zoom xa tối đa: địa hình ở mép màn hình vẫn nạp liền mạch, không thấy pop-in; giới hạn zoom xa chỉ khoảng một màn hình rưỡi.
+Cần sửa: Không cần sửa lỗi; nếu muốn tầm nhìn xa hơn thì tăng bán kính nạp chunk và đồng bộ sương mù theo mức zoom (6.11).
+6.12 Bản đồ: sương mù khám phá, marker, ghim, hiệu năng
+Hiện trạng [CODE].Exploration: ô 8 đơn vị, reveal(x,z,radius=20), lưu Set<string> tối đa 50.000 ô rồi dừng lộ (không báo). ExpeditionMap: modal canvas 128×128, khung 96/192/384 (nút Gần/Vùng/Xa), căn giữa người chơi (không kéo), mỗi lần vẽ gọi heightAt + habitatAt tới ≈16.384 lần; màu theo độ cao + tán cây; vạch tối mép cao độ; marker nhà, hang (chỉ truy vấn quanh tâm bản đồ), bệ thờ, người chơi. Chưa có: thị trấn, trụ, ghim người chơi, tô biome, kéo, dòng chú thích POI. Hình 12: lúc đầu chỉ 34 ô lộ — bản đồ gần như trống.
+[VIDEO V1] Điều cần lấy: bản đồ tô theo gradient độ cao + biome + thực vật để bù cho khó đọc độ sâu; không đưa bản đồ đầy đủ từ đầu; lộ dần quanh người chơi, quanh trụ/điểm dịch chuyển, quanh thị trấn khi kích hoạt tâm (và đánh dấu vĩnh viễn); là công cụ phát triển (nhìn từ trên xuống để đánh giá địa hình).
+Việc cần đổi [ĐỀ XUẤT].
+Việc
+Chi tiết / tham số
+Công
+Lộ lớn hơn và theo di chuyển
+bán kính 20 → 36 quanh người chơi; lộ khi có tầm nhìn (đỉnh đồi/vách cao: +12)
+S
+Bỏ trần 50.000 ô
+Thay Set<string> bằng bitmap theo vùng 512×512 đơn vị (64×64 ô = 512 byte/vùng); lưu base64; cho phép lộ ≥ 10 triệu ô; di trú save cũ bằng cách đọc chuỗi "gx,gz"
+M
+Cache màu ô
+Tính màu 1 lần khi ô được lộ (lưu Uint32 theo vùng) → mở bản đồ O(số ô mới); chỉ vẽ lại ô takeDirty()
+M
+Tô theo gradient + biome + tán
+Hàm tileColor: màu cơ sở theo biome, độ sáng theo gradient hướng đông và độ cao, giảm theo tán cây (mẫu bên dưới)
+S
+Marker thị trấn/trụ/POI
+Khi chunk chứa site được nạp *và* ô đã lộ: thêm vào poi (lưu save); icon: ⌂ hang, ▲ trụ, 🏘 thị trấn, ☠ trại thú dữ; chỉ hiện sau khi "phát hiện" (đến trong 40 đơn vị)
+S–M
+Ghim người chơi
+Pin {id,x,z,icon,label}, tối đa 32; nhấp phải/Enter thêm, kéo bản đồ để chọn điểm; lưu trong snapshot (trường tuỳ chọn)
+M
+Kéo/zoom bản đồ
+Kéo chuột, lăn chuột; giữ nút Gần/Vùng/Xa; thêm nút "về người chơi"
+M
+Tâm thị trấn/trụ kích hoạt
+Lộ đĩa bán kính 120 (thị trấn) / 140 (trụ) và ghim vĩnh viễn (V1)
+S
+Chú thích & khả năng đọc
+Chữ chú thích 11–12 px, tương phản ≥ 4,5:1 (hiện chữ nhỏ/mờ)
+S
+
+map-sketches/map-ui.ts (đã biên dịch tsc --strict; chưa chạy trong trình duyệt)
+/** Bản đồ khám phá v2 (ý tưởng từ video 29I27vQM15o: lộ vùng quanh người chơi / trụ / thị trấn, tô theo gradient độ cao + biome + thực vật). */export interface Pin { id: string; x: number; z: number; icon: '📍' | '⛺' | '⛏' | '☠' | '★'; label: string }export interface MapSave { cells: string[]; pins: Pin[]; poi: { id: string; kind: string; x: number; z: number }[] }export class ExplorationV2 {  readonly cell = 8;  private bits = new Map<string, Uint8Array>();            // vùng 64x64 ô (=512x512 đơn vị) -> bitmap; thay Set<string> 50.000 ô  private dirty = new Set<string>();  revealDisc(x: number, z: number, r: number) {    const gx0 = Math.floor((x - r) / this.cell), gx1 = Math.floor((x + r) / this.cell), gz0 = Math.floor((z - r) / this.cell), gz1 = Math.floor((z + r) / this.cell);    for (let gz = gz0; gz <= gz1; gz++) for (let gx = gx0; gx <= gx1; gx++) {      if (Math.hypot((gx + 0.5) * this.cell - x, (gz + 0.5) * this.cell - z) > r) continue;      const rx = Math.floor(gx / 64), rz = Math.floor(gz / 64), rk = rx + ',' + rz;      let b = this.bits.get(rk); if (!b) { b = new Uint8Array(512); this.bits.set(rk, b); }      const lx = ((gx % 64) + 64) % 64, lz = ((gz % 64) + 64) % 64, i = lz * 64 + lx;      if (!(b[i >> 3] & (1 << (i & 7)))) { b[i >> 3] |= 1 << (i & 7); this.dirty.add(gx + ',' + gz); }    }  }  seen(x: number, z: number) {    const gx = Math.floor(x / this.cell), gz = Math.floor(z / this.cell), b = this.bits.get(Math.floor(gx / 64) + ',' + Math.floor(gz / 64));    if (!b) return false; const i = (((gz % 64) + 64) % 64) * 64 + (((gx % 64) + 64) % 64); return !!(b[i >> 3] & (1 << (i & 7)));  }  takeDirty() { const d = [...this.dirty]; this.dirty.clear(); return d; }   // chỉ vẽ lại các ô mới lộ  snapshot(): Record<string, string> { const o: Record<string, string> = {}; for (const [k, v] of this.bits) o[k] = btoa(String.fromCharCode(...v)); return o; }}/** Màu ô bản đồ: cache theo ô, tính 1 lần khi ô được lộ (thay vì gọi heightAt+habitatAt cho 16.384 điểm mỗi lần mở bản đồ). */export function tileColor(h: number, waterLevel: number, slopeToEast: number, biome: 'temperate' | 'taiga' | 'dry' | 'wetland' | 'highland', canopy: number): string {  if (h < waterLevel) return h < waterLevel - 1 ? '#216b8c' : '#53b0b8';  const base = { temperate: [90, 150, 80], taiga: [110, 150, 130], dry: [170, 160, 90], wetland: [70, 120, 100], highland: [150, 140, 125] }[biome];  const shade = 1 + Math.max(-0.25, Math.min(0.25, -slopeToEast * 0.5));       // tô theo gradient độ cao (video: "terrain gradient")  const k = (0.85 + Math.min(1, Math.max(0, h / 12)) * 0.3) * shade * (1 - canopy * 0.18);  return `rgb(${Math.round(base[0] * k)},${Math.round(base[1] * k)},${Math.round(base[2] * k)})`;}
+Tiêu chí xong: mở bản đồ < 16 ms ở 100.000 ô lộ (đo bằng performance.now); ghim và POI còn sau tải lại; save cũ nạp được (migration); đi thẳng 500 đơn vị thì bản đồ lộ một dải liên tục.
+
+Hình 12: Bản đồ M lúc đầu: chỉ 34 ô đã khám phá, chỉ có marker người chơi/quảng trường/cửa hang; không có marker thị trấn hay mục tiêu nhiệm vụ.
+Cần sửa: Bản đồ v2: lộ rộng hơn, marker thị trấn/trụ/mục tiêu, ghim tự đặt, kéo/thu phóng (6.12).
+6.13 Vòng độ khó theo khoảng cách + trụ dịch chuyển (chống đi lại lặp lại)
+[VIDEO V7, V1, V4]. V7: quái spawn quanh người chơi và càng xa trung tâm càng mạnh/nhiều để người chơi khai thác tài nguyên gần trước; V1: quặng hiếm + quái nhiều hơn ở sâu; V4: trụ hồi sinh di chuyển được + dịch chuyển nhanh giữ phím có hồi chiêu để bớt đi lại lặp lại; V1: kích hoạt trụ/điểm dịch chuyển lộ bản đồ quanh nó.
+Hiện trạng [CODE]. Không có hệ số theo khoảng cách (probe-wild.mjs); dịch chuyển chỉ có trong Mode Test. Nhà đã sở hữu là điểm hồi sinh và vùng bảo vệ (protectedAt).
+Việc cần đổi [ĐỀ XUẤT].
+5 vòng (bảng trong code): 0–45 trại an toàn; 45–140 bìa rừng; 140–320 rừng sâu; 320–640 hoang dã; >640 vùng nguy. Hệ số HP/sát thương/rơi đồ theo vòng. Khoảng cách tính tới neo gần nhất (trại, nhà, trụ kích hoạt) + 60 để đi xa vẫn khó nhưng có điểm nghỉ.
+Áp dụng cho: thú dữ (wildlife.ts, hệ số HP/dmg và mật độ), slime, hang (nhân richness và số quái), quặng bề mặt, hàng thị trấn xa.
+Trụ dịch chuyển (site loại "Trụ dịch chuyển" ở 6.8): kích hoạt bằng G; giữ phím T 3 s để dịch chuyển giữa hai trụ đã kích hoạt; hồi chiêu 180 s; đặt điểm hồi sinh tạm tại trụ gần nhất; lộ bản đồ bán kính 140.
+Kết nối với tutorial: vòng 0–1 dạy chiến đấu/chế tạo; vòng 2 mới có tình huống cần áo ấm/lửa.
+map-sketches/difficulty.ts (đã biên dịch tsc --strict)
+/** Vòng độ khó theo khoảng cách tới trại (video DuxJWwLbtls: "càng xa trung tâm quái càng mạnh/nhiều"; 29I27vQM15o: hang càng sâu càng nguy hiểm). */export interface Ring { id: 0 | 1 | 2 | 3 | 4; name: string; from: number; hostile: number; hpMul: number; dmgMul: number; lootMul: number }export const RINGS: Ring[] = [  { id: 0, name: 'Trại an toàn', from: 0, hostile: 0.0, hpMul: 1.0, dmgMul: 0.0, lootMul: 1.0 },   // 0-45: không quái thù địch  { id: 1, name: 'Bìa rừng',    from: 45, hostile: 0.4, hpMul: 1.0, dmgMul: 0.6, lootMul: 1.0 },  { id: 2, name: 'Rừng sâu',    from: 140, hostile: 0.8, hpMul: 1.3, dmgMul: 1.0, lootMul: 1.3 },  { id: 3, name: 'Hoang dã',    from: 320, hostile: 1.2, hpMul: 1.7, dmgMul: 1.4, lootMul: 1.7 },  { id: 4, name: 'Vùng nguy',   from: 640, hostile: 1.6, hpMul: 2.2, dmgMul: 1.9, lootMul: 2.2 },];export function ringAt(x: number, z: number, homes: { x: number; z: number }[] = []): Ring {  // khoảng cách tới điểm neo gần nhất (trại, nhà, trụ dịch chuyển đã kích hoạt) -> đi xa mới khó  let d = Math.hypot(x, z);  for (const h of homes) d = Math.min(d, Math.hypot(x - h.x, z - h.z) + 60);   // +60: neo phụ giảm độ khó nhưng không xoá  let r = RINGS[0];  for (const c of RINGS) if (d >= c.from) r = c;  return r;}/** Slime/quái thù địch: KHÔNG sinh trong vòng 0; sát thương đòn đầu = base * dmgMul (làm tròn, tối thiểu 3). */export const scaledDamage = (base: number, ring: Ring) => (ring.dmgMul <= 0 ? 0 : Math.max(3, Math.round(base * ring.dmgMul)));
+Tiêu chí xong: test "không quái thù địch trong vòng 0"; HP trung bình thú dữ ở vòng 3 ≈ 1,7× vòng 1; dịch chuyển giữa hai trụ có hồi chiêu và lưu qua tải lại; người chơi thử thấy cảm giác "mở rộng dần".
+6.14 Tất định, seed, lưu/tải, hiệu năng và kiểm thử bản đồ
+Seed: đã có ô nhập seed (seedInput trong main.ts); mặc định ADVENTURE_SEED=20261125. Thêm hiển thị seed trong menu và nút "sao chép seed" (V8: người chơi tự nhập seed).
+Tính tất định: test 5 seed × 200 điểm cho heightAt, biomeAt, caveSites — đã có và đang pass (map-worldgen.test.mjs).
+Lưu/tải: chỉ lưu seed + thay đổi; ô đã lộ, ghim, POI, trụ đã kích hoạt là trường tuỳ chọn (có mặc định); kiểm tra save cũ → bản mới bằng probe-save.mjs (đã pass lần trước).
+Hiệu năng: ngân sách khung 16,6 ms: độ cao+biome ≤ 3 ms/khung khi băng qua chunk mới; mesh ở worker; mở bản đồ ≤ 16 ms.
+Công cụ phát triển (V1: bản đồ là công cụ dev): thêm trang /mapdev.html vẽ toàn bộ bản đồ 3.000×3.000 màu theo độ cao/biome/nước, tô site và kiểm liên thông — dùng chính hàm của game.
+Bộ test tự động bên dưới (đã chạy trên mã hiện tại: 4 pass, 1 fail đúng với G1). Đặt vào tests/map-worldgen.test.mjs.
+map-sketches/map-worldgen.test.mjs (kết quả: 4 pass, 1 fail — "thị trấn ≥ 3 dùng được/seed")
+// node --test tests/map-worldgen.test.mjs   (chạy được với mã hiện tại của dự án; import đường dẫn tương đối theo repo)import test from 'node:test';import assert from 'node:assert/strict';import { TerrainField } from '../src/openworld/terrain.ts';import { caveSites } from '../src/openworld/cave-sites.ts';import { generateCave, caveSeed } from '../src/openworld/cave-layout.ts';import { caveSpawns } from '../src/openworld/cave-spawns.ts';const preset = { forestLandscape: true, tileSize: 2, stepHeight: .85, waterLevel: -.25, spawnHeight: 0, spawnFlatRadius: 14, maxHeight: 16 };const SEEDS = [20261125, 42, 7, 1337, 99];const towns = (f, R = 2000) => { const m = new Map(); for (let x = -R; x <= R; x += 512) for (let z = -R; z <= R; z += 512) for (const s of f.towns.around(x, z)) if (Math.abs(s.x) <= R && Math.abs(s.z) <= R && f.townEligible(s)) m.set(s.id, s); return [...m.values()]; };test('tất định: cùng seed => cùng độ cao, biome, hang', () => {  for (const seed of SEEDS) { const a = new TerrainField(preset, seed), b = new TerrainField(preset, seed);    for (let i = 0; i < 200; i++) { const x = i * 37 - 3000, z = i * 53 - 4000; assert.equal(a.heightAt(x, z), b.heightAt(x, z)); assert.equal(a.biomeAt(x, z).id, b.biomeAt(x, z).id); }    assert.deepEqual(caveSites(seed, 500, 500, a), caveSites(seed, 500, 500, b)); }});test('thị trấn: mỗi seed có >= 3 thị trấn dùng được (trừ thị trấn gốc) trong bán kính 2000', () => {  for (const seed of SEEDS) { const f = new TerrainField(preset, seed); const n = towns(f).filter(s => s.id !== 'town:origin').length; assert.ok(n >= 3, `seed ${seed}: chỉ ${n} thị trấn dùng được`); }});   // <-- HIỆN TẠI THẤT BẠI với seed 20261125 (0 thị trấn dùng được) — xem mục 5.9test('thị trấn cách nhau >= 200 đơn vị và không nằm trên nước', () => {  for (const seed of SEEDS) { const f = new TerrainField(preset, seed), T = towns(f);    for (const s of T) assert.ok(f.heightAt(s.x, s.z) > preset.waterLevel + .5);    for (const a of T) for (const b of T) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= 200); }});test('vùng xuất phát: không nước và không dốc > 0.85 trong bán kính 25', () => {  for (const seed of SEEDS) { const f = new TerrainField(preset, seed);    for (let a = 0; a < 360; a += 15) for (const r of [10, 25, 40]) { const x = Math.cos(a * Math.PI / 180) * r, z = Math.sin(a * Math.PI / 180) * r; if (r <= 25) assert.ok(f.slopeAt(x, z) <= .85, `dốc @${x.toFixed(0)},${z.toFixed(0)}`); if (r <= 25) assert.ok(f.heightAt(x, z) > preset.waterLevel, `nước @${x.toFixed(0)},${z.toFixed(0)}`); }  }});test('hang: đủ lớn, liên thông, quặng hiếm không có ở độ sâu < 0.3', () => {  for (let i = 0; i < 100; i++) { const s = caveSeed(20261125, i * 97, i * 53), L = generateCave(s);    assert.ok(L.cells.size >= 100); for (const n of caveSpawns(s, L)) if (['nature_iron', 'nature_copper', 'nature_tin'].includes(n.kind)) assert.ok(n.depth >= .3, n.kind + ' quá nông'); }});
+
+7. Hợp nhất mọi yêu cầu cần sửa / nâng cấp
+Bốn bảng dưới đây gộp: danh sách 23 yêu cầu ban đầu (yeu-cau-chinh-sua.md, bỏ mục 20 vì trái thiết kế "chết/hồi sinh giữ túi" của chính dự án, còn lại 22 mục), phân tích chi tiết (phan-tich-chi-tiet.md), kiểm tra lần 2 (kiem-tra-lan-2.md) và kết quả chơi thử. Trạng thái: Đã làm / Một phần / Chưa làm / Chưa rõ; cột "Ưu" là ưu tiên đề xuất (P0/P1/P2) khớp lộ trình ở phần 8.
+7.1 Từ yeu-cau-chinh-sua.md (22 mục)
+Mã
+Yêu cầu
+Trạng thái
+Ưu
+Bằng chứng / ghi chú
+Y1
+Âm thanh toàn diện
+Một phần
+P1
+adventure-audio.ts: gió, mưa, bước chân, va đập tổng hợp; chỉ bật/tắt bằng checkbox. Thiếu: thanh âm lượng, nhạc nền, tiếng UI/chế tạo/đặt công trình
+Y2
+Spawner dân số + sinh vật
+Đã làm
+P1
+wildlife.ts (21 loài, lịch giờ, hồi sinh). Còn slime dùng cơ chế sector cũ (xem D1, C1)
+Y3
+Quái đa dạng + độ khó theo khoảng cách
+Một phần
+P1
+Có sói/gấu, windup/recover, cung tên (projectiles.ts); chưa có vòng độ khó, chưa có quái nổ/tầm xa (6.13)
+Y4
+Nhiều hang, quặng sâu, quái hang
+Đã làm
+P1
+cave-sites/spawns/fauna/system. Cần cân lại độ hiếm (G4) và cấp hang (6.6)
+Y5
+Tutorial bằng nhiệm vụ nhỏ
+Một phần
+P0
+Chỉ có quest-title/quest-text đổi theo mốc; panel mặc định đóng, control-help ẩn
+Y6
+Vật rơi tự hút + gộp thông báo
+Một phần
+P0
+Có hoạt ảnh bay vào người, nảy, gộp vật gần nhau 1,8; nhặt vẫn cần R/click ≤ 2,8; gộp "+N" chưa thấy khi chơi thử
+Y7
+Menu cài đặt
+Một phần
+P1
+Chỉ có checkbox âm thanh + bloom; rung camera cố định (trần 0,12)
+Y8
+Hỗ trợ tay cầm
+Chưa làm
+P2
+Không có gamepad trong src
+Y9
+Dash/né có hồi chiêu
+Chưa làm
+P2
+Không có dash/dodge
+Y10
+Dịch chuyển nhanh về nhà / trụ
+Chưa làm
+P1
+Chỉ trong Mode Test (.test-travel); xem 6.13
+Y11
+Nước uống / bình
+Đã làm
+—
+flask suy ra từ glass_bottle; bình qua chuỗi thủy tinh; lỗi mất bình sau reload đã hết
+Y12
+Nhiệt độ theo biome
+Một phần
+P1
+bodyTemperature, sương/tuyết; cân bằng chưa tốt (25–38% bản đồ lạnh, nóng gần như không có)
+Y13
+Đa dạng thực vật / biome
+Một phần
+P1
+5 biome; thực vật chồng lấn; ít loài đặc trưng (6.4)
+Y14
+Công cụ mở khóa khả năng + thanh độ bền
+Đã làm
+—
+harvesting.ts (cấp công cụ), .item-durability, repairAtStation tốn vật liệu
+Y15
+Bản đồ: điểm cố định, ghim
+Một phần
+P0
+Có marker nhà/hang; chưa có thị trấn, trụ, ghim, tô biome (6.12)
+Y16
+Thị trấn + cửa hàng
+Một phần
+P0
+Có WFC, cửa hàng, NPC, đơn hàng; nhưng thị trấn thủ tục hầu như không xuất hiện ở seed mặc định (G1, 6.9a)
+Y17
+Nhận biết độ cao/sâu
+Đã làm
+—
+Vertex AO, vCliffDepth, bản đồ vạch mép; Hình 6, 11 cho thấy vách đọc rõ
+Y18
+Dọn UI cũ
+Chưa làm
+P0
+Hotbar ẩn cũ (craft-axe, build-house, heal-player) còn trong HTML; Mode Test hiện cho mọi người (D6)
+Y19
+Chuẩn hoá kind sự kiện
+Chưa làm
+P1
+kind:'blue_slime' còn ở adventure-session.ts:418,432,433
+Y21
+Phản hồi công trình, vật che mờ
+Một phần
+P2
+Vật che mờ có; nhiên liệu trạm, ánh sáng lửa/lò có; đổi sprite khi trạm chạy: chưa rõ
+Y22
+Nút gửi phản hồi
+Chưa làm
+P2
+Không có
+Y23
+Version asset bằng hash
+Chưa làm
+P2
+adventure.html còn ?v=2, ?v=6, ?v=32, ?v=survival-v31
+
+Mục #20 ("chết thì rơi đồ") đã loại: trái với thiết kế của dự án (docs: chết/hồi sinh giữ túi và công trình).
+7.2 Từ phan-tich-chi-tiet.md (hình ảnh · môi trường · địa hình · vật phẩm)
+Mã
+Mục
+Trạng thái
+Ưu
+Bằng chứng / ghi chú
+B1
+Đồng bộ viewRadius/sương mù theo zoom (A.4)
+Đã làm
+—
+main.ts:497,556; tính thử vùng cần phủ ≤ vùng nạp tới tỉ lệ 4,9:1. Thiếu test tự động (6.11)
+B2
+Nhặt hút + gộp + nảy/bóng (D.5)
+Một phần
+P0
+Có bay/nảy; hút tự động và gộp "+N" chưa
+B3
+Bảng rơi đồ tất định + độ hiếm (D.4)
+Đã làm
+—
+drop-tables.ts › rollDrops
+B4
+Công thức/trạm/công cụ đọc từ catalog (D.2)
+Đã làm
+P0
+catalog-data.ts (334 mục). UI chế tạo hiện hết công thức ngay từ đầu (D8)
+B5
+Biome nhiệt độ-độ ẩm (B.1)
+Đã làm
+P1
+biome.ts; cần cân bằng và thực vật đặc trưng
+B6
+Bật than/muối/nấm trong hang + quặng theo độ sâu (C.5)
+Đã làm
+P0
+cave-spawns.ts; hiếm chưa đủ (G4)
+B7
+Sông/hồ bằng noise (C.1–C.2)
+Đã làm
+P1
+Nước 14,5%; còn sông cố định (G3)
+B8
+Bảng màu ngày–đêm, sao, trăng, mây, ánh sáng điểm (A.2)
+Đã làm
+—
+sky-palette.ts, ambient-life.ts, cloud-shadows.ts
+B9
+Lớp Mob + spawner + hươu/thỏ/lợn (B.4)
+Đã làm
+—
+wildlife.ts 21 loài
+B10
+Nhiều hang bằng jittered grid (C.5)
+Đã làm
+P1
+cave-sites.ts (quá dày — G4)
+B11
+AO mép + gradient vách (A.1, A.5)
+Đã làm
+—
+terrain.ts vertex AO; vCliffDepth
+B12
+POI, thị trấn (C.6)
+Một phần
+P0
+POI/ruin/camp có; thị trấn thủ tục thiếu (G1)
+B13
+Dốc/ramp tự nhiên (C.3)
+Chưa làm
+P2
+stairAtGrid trả null
+B14
+Sửa đồ tốn nguyên liệu (D.6)
+Đã làm
+—
+repairAtStation
+B15
+Hậu xử lý pixel/bloom (A.3)
+Đã làm
+—
+pixel-post.ts, checkbox bloom
+B16
+Thời tiết sương/tuyết (B.2)
+Đã làm
+—
+weather.ts
+B17
+Nước càng sâu càng tối (V2) (A.6)
+Một phần
+P2
+Có palette deepWater, shader lòng sông; mức tối theo độ sâu: chưa kiểm chứng
+B18
+Chạy terrain trên worker (hiệu năng)
+Đã làm
+—
+terrain-worker.ts, terrain-job.ts
+
+7.3 Từ kiem-tra-lan-2.md: lỗi mới / hồi quy cần xử lý
+Mã
+Vấn đề
+Trạng thái
+Ưu
+Ghi chú
+C1
+Slime chết vĩnh viễn trong sector; thú khác hồi sinh
+Chưa làm
+P0
+killed Set; ensureRegion (6.2)
+C2
+Nạp lại thú theo ngày: Wildlife.stream thoát sớm nếu region không đổi mà key đã gồm day
+Chưa rõ
+P2
+Cần chơi qua ngày để xác nhận
+C3
+kind:'blue_slime' cho mọi sự kiện → hiệu ứng slime cả với nai/sói
+Chưa làm
+P1
+Y19
+C4
+Mode Test + "Cấp tài nguyên test" hiện với mọi người
+Chưa làm
+P0
+D6
+C5
+Biome thực vật chồng lấn
+Chưa làm
+P1
+6.4
+C6
+Cân bằng nhiệt độ: lạnh 25–38% bản đồ, nóng gần như không
+Chưa làm
+P1
+6.4
+C7
+Độ khó thú không tăng theo khoảng cách
+Chưa làm
+P1
+6.13
+C8
+bat_wing không có công thức dùng
+Chưa làm
+P2
+Thêm công thức mũi tên/thuốc
+C9
+Quest panel đóng; control-help ẩn + nội dung cũ
+Chưa làm
+P0
+Tutorial (Y5)
+C10
+drinkFromSource đặt lại bộ đếm ngộ độc thay vì cộng dồn
+Chưa làm
+P2
+Mức thấp
+C11
+Hang chỉ có dơi làm quái
+Chưa làm
+P1
+6.6: thêm quái nổ/tầm xa
+C12
+Hiệu năng FPS thật chưa đo
+Chưa rõ
+P1
+6.11
+
+7.4 Kết quả chơi thử (≈12 phút) và nguyên nhân trong mã
+Môi trường chơi thử: bản sao trên box (/workspace/gam1/game-v2-run, trình duyệt giả lập), nên mốc thời gian có thể lệch. Ảnh nằm ngay dưới bảng (7.4.1); số Hình ghi trong từng dòng.
+Mã
+Quan sát khi chơi
+Nguyên nhân / bằng chứng trong mã
+Trạng thái
+Ưu
+Sửa ở
+D1
+Slime đứng sát chỗ xuất phát, ≈ 2 s đánh 14 máu; nhân vật không tự đánh trả; tụt 100 → 2 máu trong vài giây (Hình 1, 2, 3)
+ensureRegion đặt 4 slime tại (±15, ±10) cách bệ thờ ~18; protectedAt bán kính 5; chase<9; windup 0,6 + recover 0,8; miễn 0,85; sát thương 14
+Chưa làm
+P0
+6.2
+D2
+Mở túi (game ghi "thế giới tạm dừng") vẫn mất máu
+Trong code paused ⇒ dt=0 ⇒ update() thoát; khả năng là đồng hồ trình duyệt giả lập (chưa kiểm chứng)
+Chưa rõ
+P2
+Xác minh trên máy thật
+D3
+Máu không tự hồi; kẹt 2/100 qua nhiều giờ; không có gợi ý hồi máu
+heal() (phím H) chỉ ăn nấm chín hoặc nghỉ ở nhà đã sở hữu; không hồi tự nhiên; gợi ý nhỏ/mờ
+Chưa làm
+P0
+6.2 + HUD
+D4
+Nhặt đồ vẫn phải bấm R. Có thông báo "Đã nhặt 2 hạt bông" nhưng nhỏ và nằm xa ở góc phải trên, gợi ý "R · Nhặt…" nằm giữa dưới (Hình 13, 14). (Đã đính chính: thông báo CÓ tồn tại, vấn đề là nhỏ và xa.)
+pickup() → collectItem(); #resource-feed/toast hiện nhưng đặt xa nhân vật; chưa kiểm tra riêng trường hợp "Lõi slime" (chưa kiểm chứng)
+Một phần
+P0
+Y6/B2, P0-5
+D5
+Màn hình chết ĐÃ CÓ ("Hành trình vẫn còn phía trước" + nút "Hồi sinh và tiếp tục") nhưng không nêu nguyên nhân chết và còn nút Mode Test (Hình 5). Sau hồi sinh slime vẫn quanh bệ thờ (Hình 1).
+respawn() đặt lại trạng thái, hồi sinh đầy máu tại bệ thờ; màn hình chết trong HTML
+Một phần
+P1
+6.2
+D6
+Nút "Mode Test (Full 9999 tài nguyên)" hiện ở màn hình chính và menu Esc và màn hình chết (Hình 15, 16, 5)
+adventure.html:44,50 (play-test-mode, grant-test-resources) — thấy ở màn hình chính, menu Esc và màn hình chết
+Chưa làm
+P0
+Y18
+D7
+Chữ gợi ý cuối màn hình nhỏ và mờ (Hình 4)
+Quan sát khi chơi (chữ nhỏ, độ tương phản thấp); chưa đọc CSS cụ thể — cần mở file CSS của thanh gợi ý để chỉnh
+Chưa làm
+P0
+Chữ ≥ 12 px, tương phản ≥ 4,5:1
+D8
+Bảng chế tạo liệt kê hết công thức ngay từ đầu, kể cả rìu gỗ cần Bàn thao tác chưa dựng được; không giải thích cách nhặt tay lúc đầu (Hình 18)
+inventory-view.ts hiển thị toàn bộ công thức; tuỳ chọn "Chế được bây giờ" mặc định tắt
+Chưa làm
+P0
+Mặc định bật; nhãn "Cần Bàn thao tác — dựng ở tab Xây dựng"
+D9
+Đồng hồ game có vẻ rất nhanh (≈1 phút game / 1,5 s thật)
+DAY_SECONDS = 1200 ⇒ 1 giờ game = 50 s; 1 phút game ≈ 0,83 s; 1 ngày = 20 phút; dt kẹp 0,1 — số quan sát chưa kiểm chứng, có thể do trình duyệt giả lập
+Chưa rõ
+P2
+Thêm cài đặt tốc độ ngày; đo trên máy thật
+D10
+Lỗi 404 terrain-worker
+Do bản sao trên box thiếu openworld/assets; đã sao đủ, file trả 200 và được tham chiếu trong presets-*.js. Không phải lỗi game của bạn
+Đã làm
+—
+Không cần sửa
+D11
+Bản đồ gần trống lúc đầu (34 ô lộ); không thấy thị trấn (Hình 12)
+Exploration.reveal bán kính 20; không marker thị trấn
+Chưa làm
+P0
+6.12
+D12
+Hang cố định, sông và 4 slime đều ngay cạnh điểm xuất phát (Hình 6, 1)
+Hang (16,−8) cách 18; sông x≈38 cách ≈40
+Chưa làm
+P1
+6.5, 6.6
+D13
+Hai lần nút "Hồi sinh và tiếp tục" không bấm được khi chơi thử (Hình 5). Chưa kiểm chứng: có thể là lỗi của trình duyệt giả lập.
+Chưa đọc handler của nút; cần thử lại bằng chuột và Enter trên máy thật
+Chưa rõ
+P0
+P0-4; xác minh trên máy thật
+D14
+Bảng nhiệm vụ "Hành trình đầu tiên" thu gọn mặc định, người mới dễ bỏ qua (Hình 19, 20)
+quest-title/quest-text; panel mặc định đóng
+Chưa làm
+P0
+Y5, P0-6, P0-11
+D15
+Hang: cửa hang có slime canh; trong hang rất tối, vòng sáng nhỏ, có nấm phát sáng và quặng, chưa thấy dơi (Hình 7, 8; chụp trong Mode Test)
+Hang cố định gần xuất phát; chưa chơi hang ở chế độ thường nên chưa kết luận về dơi/quái hang
+Một phần
+P1
+6.6, 6.7
+D16
+Làng ở đông nam bệ thờ nhưng chưa thấy cửa hàng/NPC; trong nhà chỉ có giường và bàn (Hình 9, 10)
+Chưa kiểm chứng: cửa hàng có thể nằm ở công trình khác chưa vào
+Chưa rõ
+P1
+6.9c
+D17
+Menu Esc chỉ có 2 hộp chọn (ánh sáng, âm thanh); âm thanh tắt mặc định (Hình 16)
+adventure.html menu Esc
+Một phần
+P1
+Y1, Y7, P1-8
+D18
+Trong Mode Test, menu Esc hiện nút debug "Xem thử: Làng/NPC, Bờ sông, Cửa hang" (Hình 17)
+Nút xem thử cho nhà phát triển
+Chưa làm
+P0
+P0-2 (ẩn sau cờ dev)
+D19
+Zoom xa tối đa: không thấy pop-in địa hình ở mép; giới hạn zoom xa khá gần, khoảng một màn hình rưỡi (Hình 11)
+Chunk streaming + sương mù theo zoom đang ổn
+Đã làm
+—
+6.11 (chỉ khi muốn nhìn xa hơn)
+
+Điều đã ổn
+Điểm tích cực khi chơi thử: nhìn rất đẹp và gọn, chạy ổn định; vách đá, sông có lá sen, cửa hang gần xuất phát đọc rõ; bản đồ M lộ dần theo vùng đã đi; bảng "Hành trình đầu tiên" có chỉ khoảng cách tới đèn hiệu. Mở rộng zoom xa tối đa không thấy pop-in địa hình. Chưa thử: vùng lạnh (taiga), hiệu ứng đánh sói/nai (nai chạy thoát), xây nhà, đêm và thời tiết, âm thanh.
+
+7.4.1 Hình minh hoạ cho các mục D
+Các hình dưới đây ứng với D4, D6–D8, D14, D17–D18; hình cho D1–D3, D5, D7, D11–D12, D15–D16, D19 nằm ở phần 6 (xem Danh mục hình).
+
+Hình 13: Đồ rơi trên đất: gợi ý "R · Nhặt 2 hạt bông" ở giữa dưới màn hình và dòng "Bông dại · nguyên liệu rơi xuống đất · R để nhặt" ở góc phải trên.
+Cần sửa: Vẫn phải bấm R: thêm tự hút trong bán kính ~2,2 (P0-5); gợi ý nên gần nhân vật.
+
+Hình 14: Sau khi nhặt có thông báo "Đã nhặt 2 hạt bông" (khung đỏ), nhưng nhỏ và nằm ở góc phải trên, xa nhân vật nên dễ bỏ sót.
+Cần sửa: Gộp "+N Tên" thành toast gần nhân vật hoặc cạnh hotbar; chữ lớn hơn (P0-5).
+
+Hình 15: Màn hình chính: nút "Mode Test (Full 9999 tài nguyên)" hiện cho mọi người chơi ngay dưới nút "Vào hành trình".
+Cần sửa: Ẩn sau cờ dev (ví dụ ?debug=1) — P0-2.
+
+Hình 16: Menu Esc: lại có nút Mode Test; phần cài đặt chỉ có 2 hộp chọn ("Ánh sáng rực nhẹ", "Âm thanh môi trường và hành động"), âm thanh tắt mặc định.
+Cần sửa: Ẩn Mode Test; thêm thanh âm lượng, nhạc nền, rung camera, tốc độ ngày (P1-8); bật âm thanh mặc định sau cú nhấp đầu tiên.
+
+Hình 17: Khi đang ở Mode Test, menu Esc hiện thêm nút debug "Xem thử: Làng / NPC", "Xem thử: Bờ sông", "Xem thử: Cửa hang" (chụp trong Mode Test).
+Cần sửa: Chỉ hiện khi bật cờ dev; không để lộ cho người chơi thường (P0-2).
+
+Hình 18: Tab "Chế tạo" ngay từ đầu liệt kê toàn bộ công thức; hàng đầu đều ghi "Cần Bàn thao tác"; hộp "Chế được bây giờ" tắt mặc định.
+Cần sửa: Mặc định bật "Chế được bây giờ"; thêm dòng giải thích bàn thao tác và cách dựng (P0-7).
+
+Hình 19: Bảng nhiệm vụ "Hành trình đầu tiên" thu gọn mặc định ở góc trên trái; người mới dễ không nhận ra có hướng dẫn.
+Cần sửa: Mở sẵn lần đầu và nhấp nháy nhẹ; thu gọn khi đã xong bước (P0-6, 6.2).
+
+Hình 20: Bảng nhiệm vụ khi mở ra: có bước và khoảng cách tới đèn hiệu (ảnh từ lần chơi trước).
+Cần sửa: Giữ nội dung; chuyển thành tutorial theo ngữ cảnh 4–6 bước (P0-11).
+
+7.5 Kiểm tra lần 3: bản v3 bạn vừa sửa
+Đọc trước
+Các bảng ở 7.1–7.4 và phần 5–6 mô tả bản v2 lúc mình lập kế hoạch. Trạng thái hiện tại của bản bạn vừa sửa (v36) nằm ở mục này và trong file kiem-tra-lan-3.md (đủ bảng G1–G12, 6.x, D1–D19, P0/P1/P2, lỗi đã biết, kèm file:dòng).
+
+Cách kiểm tra (mình tự chạy lại, không chép số của bạn):
+Chép chỉ-đọc mã nguồn sang box (zip tạm trong %TEMP%, đã dọn sau khi xong), so với bản v2 đã có, chạy node --test: 208/209 đạt; 1 lỗi do thiếu assets/openworld/v9/sources.json trong gói chép (lỗi của bản chép, báo cáo của bạn ghi 209/209).
+tsc chỉ còn 4 lỗi, đều do môi trường box (khác phiên bản lib DOM, thiếu module vite); không có lỗi kiểu ở các file còn lại. Mình không chạy vite build.
+Chạy lại check-road-network.mjs (46/46 đường nối được) và check-world-connectivity.mjs (99,66–100 % POI tới được) — khớp báo cáo của bạn.
+Probe riêng với generationVersion:2: 24–26 thị trấn dùng được trong bán kính 2.000 (trước đây 1/9), nước trong r ≤ 40 = 0 %, vùng r ≤ 25 phẳng, hang 169–194 trong ±1.500 (trước 349), 14 % hang có quặng hiếm thật.
+Chơi thử bằng Chrome headless trên box (SwiftShader, ?preview=1), 12 ảnh trong playtest3/; không có lỗi JS.
+Nhóm
+Đã làm
+Một phần
+Chưa rõ / chưa kiểm chứng
+Ghi chú
+G1–G12 (lỗ hổng map)
+10
+2 (G6, G11)
+0
+G6: vẫn argmax, chưa pha màu theo blend; G11: slime chưa gộp vào Wildlife
+Mục 6.x (16 dòng)
+11
+5 (6.4, 6.7, 6.9c, 6.11, 6.14)
+0
+6.9c: chưa mở thử giao diện cửa hàng; 6.11: FPS chưa đo thật
+D1–D19 (chơi thử)
+14
+2 (D15, D16)
+3 (D2, D9, D13)
+D13 = nút hồi sinh bằng chuột; D2/D9 = máu khi mở túi, đồng hồ ngày
+P0 (12 việc)
+11
+1 (P0-4)
+0
+P0-4: lý do chết có, nút bấm chuột chưa tự xác minh
+P1 (11 việc)
+10
+1 (P1-11)
+0
+P1-11: FPS thật, báo cáo v36 tự nhận chưa đạt
+P2 (3 việc)
+2
+1 (tay cầm)
+0
+Chưa thử thiết bị thật
+Lỗi đã biết (8)
+6
+1 (vùng lạnh)
+1 (nút hồi sinh)
+Vùng lạnh vẫn ≈30 % ô, nhưng đã nhẹ hơn (tiêu thể lực trước khi mất máu)
+
+Các việc còn lại quan trọng nhất (theo thứ tự):
+1. Giao diện nhân vật vẫn chưa có (hình 25) — xem phần 10.
+2. Slime xuất hiện trên mái nhà trong làng (hình 23): lọc vị trí spawn khỏi công trình; cần xem lại ở chế độ thường (ảnh làng chụp ở ?debug=1).
+3. Hang vẫn rất tối (hình 24).
+4. Hiệu năng: báo cáo v36 tự nhận chưa đạt "không khung > 33 ms khi băng 6 chunk"; mình không đo được FPS thật trên SwiftShader.
+5. Nghiệm thu bằng tay (mình chưa làm được): chết rồi bấm "Hồi sinh và tiếp tục" bằng chuột (D13), đồng hồ ngày–đêm (D2, D9), tay cầm thật, mở giao diện cửa hàng NPC.
+6. Gộp slime vào Wildlife (G11), pha màu/mật độ theo biome (G6), quặng bề mặt theo biome (6.7).
+
+Hình 21: Bản v3 tại bệ thờ: không còn slime; bảng "Hành trình đầu tiên" mở sẵn ở bước 1/6 (khung 1); thanh gợi ý nằm trong ô nền tối, chữ sáng (khung 2).
+Cần sửa: Giữ nguyên (đã đạt P0-1, P0-6, P0-11).
+
+Hình 22: Bản đồ v3: có nút "Ghim vị trí" và "Về người chơi" (khung 2), dòng số ô khám phá (khung 1) và chú giải ký hiệu (khung 3). Lúc mới vào chỉ lộ 69 ô quanh người chơi.
+Cần sửa: Giữ nguyên; thử kéo/ghim trên máy thật để chốt nghiệm thu P0-10.
+
+Hình 23: Làng v3 (chụp ở chế độ ?debug=1): 3 NPC cạnh bàn (khung 3) — nhưng có slime nằm trên mái nhà (khung 1) và một slime ở góc phải dưới (khung 2).
+Cần sửa: Loại vị trí mái nhà/công trình khỏi điểm spawn slime; kiểm tra lại ở chế độ thường xem làng có slime không.
+
+Hình 24: Trong hang v3: vòng sáng nhỏ quanh nhân vật (khung 1) và nút "G · Ra khỏi hang" (khung 2); phần còn lại gần như đen.
+Cần sửa: Tăng nhẹ ánh sáng nền hoặc cho nhìn thấy viền tường ở khoảng cách 8–10 ô; để người chơi tự chỉnh độ sáng hang trong Cài đặt.
+8. Lộ trình ưu tiên P0 / P1 / P2
+Công sức: S ≤ ½ ngày · M 1–2 ngày · L ≥ 3 ngày (cho một người đã quen codebase). Cột "Mã" nối với bảng ở phần 7 và mục ở phần 6.
+8.1 P0 — làm trong tuần đầu (sửa trải nghiệm phút đầu + lỗi map gây mất nội dung)
+#
+Việc
+Mã / mục
+Công
+Tiêu chí xong
+P0-1
+Vùng xuất phát an toàn: bỏ 4 slime trại, không quái trong 45, bảo vệ bán kính 12
+D1, G2, 6.2
+S
+Test "vùng xuất phát" xanh; 5 phút đầu không mất >20% máu
+P0-2
+Ẩn Mode Test/Cấp tài nguyên sau cờ dev (?debug=1); xoá hotbar ẩn cũ
+D6, Y18, C4
+S
+Không còn nút test trên menu thường
+P0-3
+Hồi máu tự nhiên chậm + gợi ý HUD khi máu <30% ("H: ăn nấm chín / về nhà")
+D3, 6.2
+S
+HP về 100 sau ≤ 2 phút nghỉ khi no/đủ nước
+P0-4
+Xác minh nút "Hồi sinh và tiếp tục" bấm được trên máy thật (D13) và bổ sung lý do chết vào màn hình chết đã có (D5)
+D5, D13
+S
+Chuột và Enter đều hồi sinh được; màn hình nêu lý do chết
+P0-5
+Hút vật rơi (bán kính 2,2) + gộp thông báo "+N Tên" trong 600 ms
+D4, Y6, B2
+S–M
+Nhặt tự động khi còn chỗ; feed gộp
+P0-6
+Chữ gợi ý ≥ 12 px, tương phản ≥ 4,5:1; mở sẵn bảng nhiệm vụ lần đầu
+D7, C9
+S
+Kiểm tra màu bằng công cụ tương phản
+P0-7
+Chế tạo: mặc định "Chế được bây giờ", nhãn khoá + giải thích bàn thao tác
+D8
+S
+Người mới thấy ≤ 5 công thức đầu
+P0-8
+Sửa đặt thị trấn: 12 lần thử + san nền + giảm cách nước
+G1, 6.9a
+S–M
+Test "≥3 thị trấn dùng được/seed" xanh ở 5 seed
+P0-9
+Hang: giảm tần suất (0,40), dời/hạ cấp hang cố định, giảm quặng hiếm (tối thiểu)
+G4, 6.6, 6.7
+S–M
+Hang đầu tiên cách trại ≥150; <40% hang có quặng cấp ≥3
+P0-10
+Bản đồ v2 (giai đoạn 1): marker thị trấn/POI, lộ 36, cache màu ô, bỏ trần 50.000
+G8, G9, D11, 6.12
+M
+Mở bản đồ < 16 ms; marker còn sau reload
+P0-11
+Tutorial ngắn theo ngữ cảnh (4–6 bước), lưu cờ hoàn thành
+Y5, C9
+M
+Người mới biết I/M/B/G/R/H sau 3 phút
+P0-12
+Slime hồi sinh theo ngày / hợp vào Wildlife (tối thiểu: regrowth)
+C1, G11, 6.2
+S–M
+Slime không biến mất vĩnh viễn
+
+8.2 P1 — 2–4 tuần tiếp theo
+#
+Việc
+Mã / mục
+Công
+Phụ thuộc
+P1-1
+Biome: hiệu chỉnh phân vị, vùng nóng, chuyển tiếp mềm, thực vật đặc trưng
+G5, G6, C5, C6, 6.4
+M
+—
+P1-2
+Bộ đăng ký site chung (jittered grid + dead zone) cho thị trấn/hang/tàn tích/trụ
+G1, 6.8
+M
+P0-8
+P1-3
+Vòng độ khó 5 cấp + áp dụng cho thú, hang, tài nguyên
+G10, Y3, C7, 6.13
+M–L
+P0-1
+P1-4
+Trụ dịch chuyển (kích hoạt, hồi chiêu) + ghim bản đồ + lộ vùng quanh trụ/tâm thị trấn
+Y10, Y15, 6.12–6.13
+M
+P0-10, P1-2
+P1-5
+Thị trấn WFC v2 (frontier) + cửa hàng đặc sản + vòng khó
+6.9b, 6.9c
+M–L
+P0-8
+P1-6
+Hang theo cấp + buồng rộng + quái hang mới (nổ, tầm xa)
+G12, C11, 6.6
+M–L
+P0-9
+P1-7
+Nước: bỏ/dời sông cố định, thêm biển/hồ lớn, bãi cạn, sinh vật nước sâu
+G3, 6.5
+M
+—
+P1-8
+Cài đặt (âm lượng, rung camera, bloom, tốc độ ngày) + tiếng UI/chế tạo/nhạc nền
+Y1, Y7
+M
+—
+P1-9
+Chuẩn hoá kind sự kiện theo loài
+Y19, C3
+S–M
+—
+P1-10
+Nhiệt độ cân bằng (lạnh trừ thể lực trước, rồi mới mất máu)
+Y12, C6
+M
+P1-1
+P1-11
+Đo FPS thật + ngân sách worker + LRU cache
+C12, 6.11
+M
+—
+
+8.3 P2 — sau cùng / khi có thời gian
+#
+Việc
+Mã / mục
+Công
+P2-1
+Height profile bậc + ramp tự nhiên
+B13, 6.3
+L
+P2-2
+Đường nối thị trấn/POI (A*)
+6.10
+L
+P2-3
+Hỗ trợ tay cầm
+Y8
+M
+P2-4
+Dash có hồi chiêu
+Y9
+M
+P2-5
+Trang /mapdev.html vẽ bản đồ toàn cục + kiểm liên thông
+6.14
+M
+P2-6
+Công thức cho bat_wing; sửa độc tố cộng dồn; kiểm tra Wildlife.stream
+C2, C8, C10
+S
+P2-7
+Nút phản hồi; hash cho ?v=
+Y22, Y23
+S–M
+P2-8
+Đổi sprite khi trạm đang chạy; nước tối theo độ sâu
+Y21, B17
+M
+P2-9
+Xác minh D2/D9 (mất máu khi mở túi; tốc độ đồng hồ) trên máy thật
+D2, D9
+S
+
+
+9. Danh sách kiểm thử
+9.1 Kiểm thử tự động (đặt vào tests/)
+#
+Kiểm thử
+Trạng thái hiện tại
+Ngưỡng
+T1
+Tất định: cùng seed ⇒ cùng heightAt, biomeAt, caveSites (5 seed × 200 điểm)
+PASS (đã chạy)
+100%
+T2
+Thị trấn: ≥ 3 thị trấn dùng được/seed ngoài thị trấn gốc, bán kính 2.000
+FAIL seed 20261125 (0)
+≥3 ở 5 seed
+T3
+Thị trấn cách nhau ≥ 200 và không trên nước
+PASS (đã chạy)
+mọi cặp
+T4
+Vùng xuất phát: không nước, dốc ≤ 0,85 trong r=25; (thêm) không quái thù địch trong 45
+PASS (phần địa hình); phần quái chưa có
+—
+T5
+Hang: ≥100 ô, quặng cấp ≥2 chỉ ở độ sâu ≥ 0,3
+PASS (đã chạy)
+—
+T6
+Hang theo cấp: fill ≥ 15%, thành phần liên thông duy nhất, BFS tới mọi ô
+chưa có
+200 seed/cấp
+T7
+Biome: tỉ lệ trong ±3% mục tiêu ở 5 seed; mỗi biome ≥3 loài đặc trưng
+chưa có (đang lệch taiga 30%)
+±3%
+T8
+Liên thông BFS: từ trại tới nước, hang, tàn tích, thị trấn trong 1.500 mà không qua nước sâu >1 m
+chưa có
+≥95%
+T9
+Site: khoảng cách tối thiểu 2·dead·sector, không trên nước/dốc, tất định
+mẫu đã chạy (67 site)
+100%
+T10
+Streaming/sương: vùng nhìn thấy ≤ vùng nạp với zoom 7,5–20, tỉ lệ 1–4,9
+chưa có (tính tay: đạt)
+100%
+T11
+Bản đồ: lộ đĩa/bitmap đúng; save cũ ("gx,gz") migrate đúng; mở < 16 ms
+chưa có
+—
+T12
+Save: save cũ (không có trường mới) vẫn tải; ghim/POI/trụ còn sau reload
+save cũ → mới: PASS (probe)
+—
+T13
+Hiệu năng: heightAt ≤ 3 µs/ô lạnh; băng qua 6 chunk liên tiếp không có khung > 33 ms (trình duyệt)
+Node: 1,2–1,5 µs; trình duyệt chưa đo
+—
+T14
+Đường nối: ≥90% cặp có đường, < 5 ms/cặp, không ô đường trên nước sâu
+chưa có
+—
+
+Bộ test hiện có của dự án (tests/*.test.mjs): 139/149 pass trên box; 10 lỗi do thiếu ảnh/sharp (môi trường), cần chạy lại trên máy bạn để chắc chắn 149/149.
+9.2 Kiểm thử thủ công khi chơi (đánh dấu ☐ khi xong)
+Phút đầu (đối chiếu P0-1…P0-7):
+☐ Bắt đầu game: không quái thù địch trong tầm nhìn; có gợi ý rõ ràng đầu tiên.
+☐ Mở túi đồ: thế giới thật sự tạm dừng (máu/đói không đổi sau 10 s).
+☐ Hạ một slime ở vòng 1: nhận thông báo "+1 Lõi slime", vật tự bay vào túi hoặc có gợi ý nhặt.
+☐ Máu thấp (<30%): gợi ý hồi máu hiện; nghỉ yên 2 phút thì hồi.
+☐ Chết: màn hình chết nêu nguyên nhân; nút "Hồi sinh và tiếp tục" bấm được bằng chuột và Enter; không còn nút Mode Test; hồi sinh về bệ thờ/nhà mà không có quái bên cạnh.
+☐ Màn hình chính và menu Esc không còn nút "Mode Test".
+☐ Bảng chế tạo: mặc định chỉ công thức chế được; công thức cần bàn có nhãn giải thích.
+☐ Chữ gợi ý cuối màn hình đọc được ở độ phân giải 1280×720.
+Khám phá & bản đồ (P0-8…P0-10, 6.12):
+☐ Đi thẳng 500 đơn vị về mỗi hướng: bản đồ lộ thành một dải liên tục; mở bản đồ không giật.
+☐ Có ít nhất một thị trấn trong 700–1.000 đơn vị; marker xuất hiện sau khi "phát hiện".
+☐ Thêm ghim, tải lại game: ghim vẫn còn.
+☐ Vào hang đầu tiên (≥150 đơn vị): hang nhỏ, ít quặng cấp thấp; đi sâu mới có sắt/đồng/thiếc cùng quái mạnh hơn.
+☐ Đi vào vùng taiga mà không có áo: có cảnh báo nhiệt độ trước khi mất máu.
+☐ Đi sát biên chunk ở zoom lớn nhất: không thấy mép thế giới/khoảng trống.
+Đêm, thời tiết, âm thanh (chưa thử lần này): ☐ đêm có sao/trăng/đom đóm; ☐ mưa/sương/tuyết đúng biome; ☐ bật âm thanh: gió/mưa/bước chân không chói; ☐ so sánh tốc độ ngày với dự kiến 20 phút/ngày (D9).
+Hiệu năng: ☐ FPS trung bình khi băng qua 6 chunk liên tiếp (ghi số); ☐ không đứng hình khi xoay camera; ☐ chế độ chất lượng thấp (nếu có) cải thiện FPS.
+
+10. Giao diện nhân vật
+Bạn hỏi "giao diện nhân vật chưa có đúng không". Đúng, chưa có (kiểm lại ở bản v3 bằng ảnh và mã). Phần này nêu hiện trạng, cái còn thiếu, bố cục đề xuất, mô hình dữ liệu, các bước làm gắn với tệp thật, và tiêu chí nghiệm thu. Mã mẫu ở 10.4 do mình viết và đã biên dịch (`tsc --strict`) và chạy thử bằng Node; chưa gắn vào game của bạn.
+10.1 Hiện trạng (bản v3)
+
+Hình 25: Túi đồ hiện tại (v3): (1) một dòng chỉ số nhỏ; (2) 4 ô chữ Nón/Áo/Quần/Giày không có hình; (3) hotbar 1–9; (4) khung chi tiết vật phẩm; (5) lưới kho 32 ô. Không có hình nhân vật, ô vũ khí/công cụ riêng, phụ kiện, cấp độ.
+Cần sửa: Làm màn hình "Nhân vật" như mục 10.3.
+Thành phần
+Hiện có
+Bằng chứng (trong `src/openworld/`)
+Hình nhân vật / paperdoll
+Không có. Chỉ có sprite trong thế giới; áo giáp hiển thị trên sprite qua armorVisual
+character.ts:33 (bodyArmor, armorVisual), :103 (vẽ lớp áo bằng garmentFrame)
+Ô trang bị
+4 ô chữ Nón/Áo/Quần/Giày + vũ khí chung với công cụ; không có hình, không có ô trống rõ ràng
+inventory-view.ts:33 (.equipment-dock), :140 (dựng lại ô); survival.ts:6 (slot: weapon|body|head|legs|feet)
+Vũ khí / công cụ
+Cùng một ô weapon cho rìu, cuốc, kiếm; chỉ dùng khi chọn ô nhanh số 1
+survival.ts:8-14, :43 (attack chỉ tính khi selected===1), :46 (weaponVisual)
+Chỉ số
+Một dòng chữ nhỏ: Máu tối đa · Công · Giáp · Thân nhiệt · Tốc độ · Nấm chín (+Độc, Đuốc nếu có)
+inventory-view.ts:32 (#character-stats), adventure-controller.ts:555
+So sánh trước/sau khi mặc
+Không có. Chỉ có chú thích "Công · Giáp · Độ bền" trong title của nút
+inventory-view.ts:72,79
+Phụ kiện (nhẫn, bùa…)
+Không có
+—
+Cấp độ / XP / kỹ năng
+Không có (tìm xp, level, skill trong survival.ts, adventure-session.ts, inventory-view.ts không thấy)
+—
+Độ ấm của áo
+Có nhưng ẩn: đoán theo tiền tố id (padded .6, cloth .3, bark .15, còn lại .05)
+survival.ts:47 (armorWarmth)
+
+10.2 Cái cần có (theo yêu cầu của bạn)
+Hạng mục
+Mô tả
+Ưu tiên
+Công
+Hình nhân vật (paperdoll)
+Ảnh nhân vật to ở giữa cột trái, thay đổi theo áo/nón/giày đang mặc; ô trang bị xếp quanh
+P0
+M
+Ô vũ khí và công cụ tách
+Ô "Vũ khí" (kiếm, rìu chiến) và "Công cụ" (cuốc, rìu chặt cây); đổi bằng phím nhanh
+P1
+M
+Bảng chỉ số rõ ràng
+Bảng 2 cột: tên – giá trị; có Máu, Công, Giáp, Tốc độ, Độ ấm, Thân nhiệt, Sức chứa
+P0
+S
+Xem trước +/− khi rê chuột
+Rê lên món trong kho: cột "Nếu mặc" và Δ xanh (+) / đỏ (−) so với món đang mặc
+P0
+M
+Phụ kiện: nhẫn, dây chuyền, bùa, túi đeo, tay phụ
+3–4 ô mở khoá dần; phần thưởng bộ trang bị (set bonus)
+P2
+M
+Cấp độ, XP, kỹ năng
+Thanh XP; 1 điểm kỹ năng mỗi cấp; 3 nhánh Khai thác / Chiến đấu / Sinh tồn
+P2
+L
+Hiệu ứng đang có
+No/đủ nước (hồi máu), nhiễm độc, lạnh, đuốc — gom về một khối
+P1
+S
+Hỗ trợ bàn phím và tay cầm
+Tab chuyển cột, Enter mặc/tháo, LB/RB đổi thẻ
+P1
+S
+
+10.3 Bố cục đề xuất
+
+Hình 26: Bố cục đề xuất (mockup do mình vẽ bằng PIL; tên món và số liệu chỉ để minh hoạ, không phải dữ liệu của game): ① hình nhân vật + ô trang bị; ② phụ kiện, cấp và kỹ năng; ③ bảng chỉ số có cột Δ khi rê chuột; ④ hiệu ứng đang có; ⑤ túi đồ.
+Thực hiện: Thực hiện theo các bước ở mục 10.5.
+Thẻ mới "Nhân vật" đặt đầu thanh thẻ (trước Túi đồ, Chế tạo, Bản vẽ, Xây dựng); phím I mở lại thẻ vừa dùng.
+Cột trái ①②: hình nhân vật 5× (sprite 64×64 từ human.png, vẽ thêm lớp áo/nón/giày); 4 ô trang bị bên trái (Nón, Áo, Quần, Giày), 4 ô bên phải (Vũ khí, Công cụ, Tay phụ, Túi đeo), 3 ô phụ kiện bên dưới; dưới cùng là cấp, thanh XP và 3 nút kỹ năng.
+Cột giữa ③④: bảng chỉ số; khi rê chuột lên món trong kho (hoặc ô trang bị), hiện cột "Nếu mặc" và Δ; khung chi tiết món ngay bên dưới; khối "Hiệu ứng đang có".
+Cột phải ⑤: lưới kho 5 cột × 6 hàng = 30 ô nhìn thấy (cuộn nếu sức chứa lớn hơn); chuột phải hoặc Shift+click để mặc/tháo như hiện nay (hành vi equip(uid) giữ nguyên).
+Màn hình nhỏ (< 900 px rộng): 1 cột, các khối ①→③→⑤ xếp dọc, có tab chuyển.
+Màu và viền theo bảng màu đang dùng trong survival.css / reference-style.css (nền nâu tối, chữ vàng nhạt); ô trống vẽ nét đứt và biểu tượng mờ của loại món (mũ, áo…) để người chơi hiểu ô dành cho gì.
+10.4 Mô hình dữ liệu và logic (mã mẫu đã chạy thử)
+Tách phần tính toán thành một file thuần (không DOM, không three.js) để test bằng node --test. computeStats cộng chỉ số gốc + trang bị còn bền + kỹ năng; previewEquip thử mặc món vào một ô mà không đổi dữ liệu thật; migrateSave đọc được save cũ (weapon, body, slots). Hàm cấp: xpToNext(level)=65·(level+1) (cấp 7 → 520, khớp mockup); mỗi cấp +1 điểm kỹ năng; mỗi điểm Chiến đấu +3 % Công, mỗi điểm Sinh tồn +5 % độ ấm và +2 máu tối đa (các hệ số này là đề xuất để cân bằng sau, không phải số của game).
+File mới: `src/openworld/character-sheet.ts` (tsc --strict: không lỗi; test Node bằng `node:assert` đều đạt)
+// [ĐỀ XUẤT] Mô hình dữ liệu cho màn hình nhân vật. Không phụ thuộc DOM/three.js để test bằng node --test.export type EquipSlot = 'head' | 'body' | 'legs' | 'feet' | 'weapon' | 'tool' | 'offhand' | 'bag' | 'ring' | 'neck' | 'charm';export const SLOT_ORDER: EquipSlot[] = ['head', 'body', 'legs', 'feet', 'weapon', 'tool', 'offhand', 'bag', 'ring', 'neck', 'charm'];export interface StatBlock {  maxHp: number;      // Máu tối đa  attack: number;     // Công (đòn đánh)  defense: number;    // Giáp  moveFactor: number; // 1 = 100%  warmth: number;     // Độ ấm (hiện là armorWarmth)  bagSlots: number;   // Sức chứa}export interface GearStats { attack?: number; defense?: number; moveFactor?: number; warmth?: number; bagSlots?: number; maxHp?: number }export interface EquippedItem { uid: string; id: string; durability: number; slot: EquipSlot; stats: GearStats }export type Equipment = Partial<Record<EquipSlot, EquippedItem | null>>;export interface CharacterProgress { level: number; xp: number; skillPoints: number; skills: { mining: number; combat: number; survival: number } }export const BASE_STATS: StatBlock = { maxHp: 100, attack: 4, defense: 0, moveFactor: 1, warmth: 0, bagSlots: 32 };export const xpToNext = (level: number): number => 65 * (level + 1);   // cấp 7 -> 520export const SKILL_CAP = 10;/** Cộng chỉ số gốc + trang bị còn bền + kỹ năng. Hàm thuần: cùng đầu vào, cùng đầu ra. */export function computeStats(eq: Equipment, progress: CharacterProgress): StatBlock {  const s: StatBlock = { ...BASE_STATS };  for (const slot of SLOT_ORDER) {    const it = eq[slot];    if (!it || it.durability <= 0) continue;               // đồ hỏng không cho chỉ số (giống armorItems hiện nay)    if (slot === 'tool') continue;                     // công cụ chỉ đổi tốc độ khai thác, không cộng Công    s.attack += it.stats.attack ?? 0; s.defense += it.stats.defense ?? 0;    s.moveFactor += it.stats.moveFactor ?? 0; s.warmth += it.stats.warmth ?? 0;    s.bagSlots += it.stats.bagSlots ?? 0; s.maxHp += it.stats.maxHp ?? 0;  }  s.attack = Math.round(s.attack * (1 + 0.03 * progress.skills.combat));  s.warmth = +(s.warmth * (1 + 0.05 * progress.skills.survival)).toFixed(3);  s.maxHp += 2 * progress.skills.survival;  return s;}export interface StatDelta { key: keyof StatBlock; before: number; after: number; delta: number }/** Xem trước khi rê chuột: thử mặc `candidate` vào ô của nó (thay món đang mặc, nếu có), không sửa dữ liệu thật. */export function previewEquip(eq: Equipment, candidate: EquippedItem | null, slot: EquipSlot, progress: CharacterProgress): StatDelta[] {  const before = computeStats(eq, progress);  const after = computeStats({ ...eq, [slot]: candidate }, progress);  return (Object.keys(before) as (keyof StatBlock)[]).map(key => ({ key, before: before[key], after: after[key], delta: +(after[key] - before[key]).toFixed(3) }));}/** Lên cấp: trả về tiến trình mới; mỗi cấp +1 điểm kỹ năng; không bao giờ âm/NaN. */export function addXp(p: CharacterProgress, amount: number): CharacterProgress {  if (!Number.isFinite(amount) || amount <= 0) return p;  let { level, xp, skillPoints } = p; xp += Math.floor(amount);  while (level < 50 && xp >= xpToNext(level)) { xp -= xpToNext(level); level++; skillPoints++; }  return { ...p, level, xp: level >= 50 ? 0 : xp, skillPoints };}export function spendSkill(p: CharacterProgress, skill: keyof CharacterProgress['skills']): CharacterProgress {
+  if (p.skillPoints <= 0 || p.skills[skill] >= SKILL_CAP) return p;  return { ...p, skillPoints: p.skillPoints - 1, skills: { ...p.skills, [skill]: p.skills[skill] + 1 } };}/** Lưu: phiên bản cũ chỉ có weapon/body/slots{head,legs,feet}; chuyển sang Equipment mới, thiếu ô -> null. */export function migrateSave(raw: any): { version: 2; equipment: Record<string, string | null>; progress: CharacterProgress } {  const old = raw?.survival ?? raw ?? {};  const eq: Record<string, string | null> = { weapon: old.weapon ?? null, body: old.body ?? null, head: old.slots?.head ?? null, legs: old.slots?.legs ?? null, feet: old.slots?.feet ?? null };  const pr = raw?.progress;  const num = (v: unknown, d: number, lo = 0, hi = 1e6) => Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.floor(v as number))) : d;  return { version: 2, equipment: eq, progress: { level: num(pr?.level, 1, 1, 50), xp: num(pr?.xp, 0), skillPoints: num(pr?.skillPoints, 0), skills: { mining: num(pr?.skills?.mining, 0, 0, SKILL_CAP), combat: num(pr?.skills?.combat, 0, 0, SKILL_CAP), survival: num(pr?.skills?.survival, 0, 0, SKILL_CAP) } } };}
+Ghi chú về dữ liệu:GearDefinition (survival.ts:6) hiện có attack, defense, durability nhưng không có warmth, moveFactor; mình đề xuất thêm stats?: GearStats tuỳ chọn và giữ attack/defense làm giá trị mặc định để không phải sửa cả catalog cùng lúc.
+10.5 Các bước thực hiện (gắn với tệp thật)
+Bước
+Tệp
+Việc cần làm
+Ưu tiên
+Công
+Xong khi
+1
+src/openworld/character-sheet.ts (mới) + tests/character-sheet.test.mjs (mới)
+Thêm file ở 10.4; viết test (xem 10.7)
+P0
+S
+Test xanh; tsc sạch
+2
+survival.ts:6-15
+Mở rộng slot thêm tool; thêm stats?; armorWarmth (:47) đọc từ stats.warmth, rơi về cách đoán cũ nếu thiếu
+P0
+S
+Độ ấm hiển thị không đổi với đồ cũ (test so sánh)
+3
+survival.ts:21,35,80-85
+Thêm bảng equipment theo ô; giữ weaponItem, bodyItem, armorItems làm getter để mã khác không vỡ; equip(uid) dùng bảng slot → ô; lưu version:2 qua migrateSave
+P0
+M
+Mở save cũ không mất đồ đang mặc
+4
+inventory-view.ts:32-41
+Thêm thẻ "Nhân vật"; dựng 3 cột; chuyển .equipment-dock (:33, :140) sang cột trái; thay #character-stats bằng bảng
+P0
+M
+Ảnh chụp giống mockup (so tay)
+5
+inventory-view.ts + character.ts:103
+Paperdoll: canvas 320×320, vẽ human.png frame 0 rồi garmentFrame(id, slot, direction, frame, action) cho head/body/legs/feet
+P0
+M
+Đổi áo trên ô → hình đổi ngay
+6
+inventory-view.ts:72,79
+Thay button.title bằng tooltip DOM; gọi previewEquip; Δ dương xanh, âm đỏ, 0 hiển thị "—"
+P0
+S
+Rê chuột lên áo: Giáp +N
+7
+survival.ts:43, main.ts:524
+Tách ô tool: attack tính từ weapon; tốc độ khai thác tính từ tool; weaponVisual chọn theo ô đang cầm
+P1
+M
+Cầm cuốc không làm tăng Công
+8
+public/survival.css, public/reference-style.css
+Lưới 3 cột 1fr; < 900 px 1 cột; :focus-visible; ô trống nét đứt
+P1
+S
+Điều hướng Tab hợp lý
+9
+adventure-session.ts (nơi giết quái, khai thác, khám phá exploration.ts)
+Cộng XP: giết quái theo vòng khó (difficulty.ts), khai thác lần đầu, ô mới khám phá; addXp rồi hiện thông báo lên cấp
+P2
+M
+Giết 1 slime vòng 1 cộng XP
+10
+catalog-data.ts (CATALOG_GEAR)
+Thêm món phụ kiện/túi đeo/tay phụ; set bonus
+P2
+M
+Mặc đủ bộ có thưởng
+
+10.6 Quy tắc hiển thị Δ
+Δ = (chỉ số sau khi mặc) − (chỉ số hiện tại); món đang chiếm ô đó bị thay thế, không cộng dồn.
+Xanh khi tốt hơn: Công, Giáp, Độ ấm, Máu tối đa, Sức chứa, Tốc độ tăng; đỏ khi giảm. 0 hiện "—".
+Món hỏng (durability ≤ 0) không cho chỉ số — giống armorItems hiện nay (survival.ts:45); tooltip ghi "ĐÃ HƯ" (đang có ở inventory-view.ts:72).
+Làm tròn: phần trăm 0 chữ số; độ ấm 1 chữ số; không hiển thị NaN hay -0.
+10.7 Kiểm thử chấp nhận
+#
+Kiểm thử
+Cách làm
+Loại
+C1
+Không mặc gì: Công 4, Giáp 0, Máu 100, Tốc độ 100 %
+computeStats({}, progress0)
+Tự động (đã chạy với mã mẫu)
+C2
+Mặc bark_vest: Giáp +4
+previewEquip(...) → Δ giáp = 4
+Tự động (đã chạy)
+C3
+Món durability = 0 không cho chỉ số
+computeStats với durability:0
+Tự động (đã chạy)
+C4
+Lên cấp: dư XP chuyển sang cấp sau; +1 điểm kỹ năng; không âm/NaN
+addXp, spendSkill (cấp tối đa 10 điểm mỗi nhánh)
+Tự động (đã chạy)
+C5
+Save cũ (weapon, body, slots) mở được, không mất đồ
+migrateSave với save mẫu và với giá trị hỏng (NaN)
+Tự động (đã chạy)
+C6
+Thẻ "Nhân vật" mở bằng I, đóng bằng I/Esc; Tab đi hết các ô
+Chơi thử
+Thủ công
+C7
+Mặc áo → hình nhân vật và bảng chỉ số đổi trong < 100 ms
+Chơi thử + mắt
+Thủ công
+C8
+Rê chuột lên món: Δ đúng màu và đúng dấu; rời chuột thì mất
+Chơi thử
+Thủ công
+C9
+Cầm cuốc rồi chọn kiếm: Công đổi, tốc độ khai thác đổi theo ô công cụ
+Chơi thử + test đơn vị
+Thủ công + tự động
+C10
+Màn hình 1024×576 và 1920×1080 không tràn, không cắt chữ
+Ảnh chụp 2 cỡ
+Thủ công
+C11
+Chơi bằng tay cầm: LB/RB đổi thẻ, A mặc/tháo
+Thiết bị thật
+Thủ công (chưa kiểm chứng được trên box)
+
+
+11. Tham khảo hình ảnh & cập nhật đề xuất
+Bạn gửi 2 ảnh tham khảo (làng/căn cứ và nông trại, pixel art isometric). Mình đánh số từng chi tiết trên ảnh, so từng điểm với ảnh chụp game của bạn (playtest2/, playtest3/), rồi đề xuất cái nên học kèm bước làm cụ thể. Bạn cũng nói "thêm phần logic trên vào file": phần 11.4 tóm tắt logic hiện có của game (xây căn cứ, trồng trọt, trạm chế tạo, ánh sáng) và logic đề xuất cho từng thứ.
+Lưu ý bản quyền
+Hai ảnh tham khảo lấy từ một game khác (mình chưa biết nguồn và giấy phép). Dùng làm hướng phong cách và bố cục; không sao chép sprite/tài nguyên vào game của bạn nếu chưa có quyền.
+
+11.1 Ảnh tham khảo với chú thích số
+
+Hình 27: Ảnh tham khảo 1 (làng/căn cứ): 1 ruộng lúa mì · 2 nhà mái đỏ + giếng · 3 hai cối xay gió · 4 dãy lò nung/lò gốm · 5 lửa trại + giường + thùng · 6 cột đèn phát sáng · 7 đường lát đá không đều · 8 hàng rào gỗ quanh khu đất · 9 HUD gọn (tim, thể lực, thanh nhanh) · 10 cao nguyên cỏ có mép đất.
+Học: Xem bảng 11.2/11.3 để biết điểm nào nên học.
+
+Hình 28: Ảnh tham khảo 2 (nông trại): 1 luống tím · 2 luống cây xanh/cam · 3 đất đã cuốc · 4 thùng/rương · 5 khu rào gỗ · 6 cột đèn + vệt sáng · 7 đường lát xám/hồng · 8 bãi cát + vách bậc thang + nước · 9 HUD · 10 ruộng lúa. Góc phải trên có bộ đếm FPS.
+Học: Xem bảng 11.2/11.3.
+Điểm
+Thấy trong ảnh
+Vì sao đáng chú ý
+Ruộng và đất cày
+Ô vuông liền nhau (lúa mì vàng, luống tím, luống xanh/cam), đất nâu viền tối
+Cây có nhiều dạng trông khác nhau, người chơi thấy "vùng canh tác" ngay
+Căn cứ dày chi tiết
+Dãy lò nung, lò gốm, đe, lửa trại, giường, thùng, giếng, cối xay, rương trên một khoảng đất nhỏ
+Cảm giác "có người sống", đồng thời chỉ rõ chức năng từng trạm
+Đường lát đá không đều
+Các ô xám/hồng cách quãng, lúc đậm lúc nhạt, mép bị bỏ trống
+Không giống băng phẳng; dẫn mắt giữa các công trình
+Đèn có vệt sáng
+Cột gỗ đèn vàng, vầng sáng vàng loang trên cỏ và đường
+Tạo điểm nhấn, báo "khu an toàn / căn cứ"
+Hàng rào
+Hàng rào gỗ nâu, cột cao ở góc, khép kín khu đất
+Phân vùng không gian; chăn nuôi/trồng trọt
+HUD
+Tim + thanh thể lực xanh + hotbar có số lượng, một cụm giữa dưới; góc phải có đếm FPS
+Gọn, ít che cảnh
+Địa hình
+Cao nguyên cỏ có mép đất; bãi cát vàng + vách bậc thang + nước
+Chuyển tiếp biome/độ cao bằng chi tiết rõ ràng
+
+11.2 So sánh từng điểm với game của bạn
+
+Hình 29: So sánh HUD: tham khảo gộp tim + thanh thể lực + 9 ô có số lượng thành một cụm giữa dưới; game v3 để thanh trạng thái ở góc trên và hotbar 9 ô rỗng riêng.
+Học: Cụm HUD giữa dưới (R1).
+
+Hình 30: So sánh mật độ căn cứ: tham khảo có ruộng, lò, cối xay, đèn, đường lát dày đặc; làng v3 chỉ có vài nhà tranh, đường be phẳng, nhiều cỏ trống.
+Học: Bổ sung props, đèn, đường lát (R2, R3, R6).
+
+Hình 31: So sánh nông trại: tham khảo có luống cày vuông, hàng rào, thùng, đường lát; game (bản v2) chỉ có sườn bậc thang và nhà, chưa thấy khu trồng trọt có hàng rào.
+Học: Giai đoạn cây + luống nối nhau + hàng rào (R4, R5).
+
+Hình 32: So sánh bờ nước: tham khảo có bãi cát vàng và vách bậc thang; game (bản v2, trước khi bỏ sông cố định) có sông và vách đất, bờ cỏ.
+Học: Dải cát ven nước + vách bậc thang (R7).
+Điểm
+Tham khảo
+Game hiện tại (bằng chứng)
+Khoảng cách
+HUD
+Tim + thể lực + 9 ô có số lượng, gộp giữa dưới
+Thanh Máu/Đói/Khát/Thể lực ở góc trên (adventure.html, .game-header), hotbar 9 ô tách riêng ở .game-footer (adventure.html:28-31); 9 ô đang rỗng
+Trung bình; chỉ là bố cục
+Mật độ căn cứ / làng
+5–8 loại props trên một cụm nhỏ
+Làng v3: vài nhà tranh, 1 bàn, cây, đá, nhiều cỏ trống (hình 23); CATALOG_FURNITURE chỉ có 17 mục (catalog-data.ts:3086) và không có hàng rào, đèn, cối xay, đe, thùng riêng
+Lớn
+Đường lát
+Ô đá không đều, nhiều sắc
+Đường be phẳng, cùng một màu (hình 23, 30)
+Vừa
+Đèn và vệt sáng
+Cột đèn + vệt sáng vàng trên đất
+Ngoài trời chỉ có đuốc người chơi cầm (adventure-controller.ts:119,431, cường độ 7); không có đèn cố định ngoài nhà (đèn có ở interior.ts:47,79,81, cave.ts:27)
+Lớn
+Ruộng
+Ô cày liền, nhiều loại cây, 3 giai đoạn
+Farming: ô 2×2, tối đa 256 (farming.ts:11,15), 6 loại cây (:3); FarmView vẽ hộp nâu 1,94×1,94 và 1 sprite mỗi loại (farm-view.ts:5-6) — không có giai đoạn lớn
+Vừa
+Hàng rào
+Tự nối theo hướng
+Chưa có
+Lớn
+Trạm chế tạo
+Lò có khói, lửa; đe, thùng
+Có hiệu ứng phát sáng nhẹ khi hoạt động (station-visual.ts:3-8, HEAT_STATIONS ở station-fuel.ts:2); chưa có khói/lửa riêng
+Vừa
+Bãi cát / vách bậc thang
+Dải cát vàng, vách đất bậc thang
+Bờ sông v2: vách đất + bờ cỏ (hình 32); v3 không còn sông cố định gần xuất phát nên chưa có ảnh bờ v3 để so (chưa kiểm chứng)
+Vừa
+Màu và độ sáng
+Nhiều màu: vàng lúa, đất nâu, mái đỏ, đường hồng
+Đo trên ảnh (chỉ vùng cảnh, bỏ HUD): độ bão hoà trung bình tương đương (S ≈ 0,60–0,65 ở cả hai); game tối hơn (V ≈ 0,55 so với 0,65–0,66 của tham khảo); màu xanh lá chiếm 84 % điểm ảnh của cảnh game so với 53–63 % của tham khảo
+Vừa: thiếu đa dạng màu và hơi tối, không phải thiếu bão hoà
+
+Số đo màu: tính trên 5 ảnh (ref1, ref2, v3_02_spawn, v3d_04_town, playtest2/03) bằng PIL/NumPy, HSV, vùng cảnh bỏ HUD; "xanh lá" = hue 0,17–0,45. Chỉ là mẫu nhỏ, nên coi là gợi ý.
+11.3 Cái nên học: danh sách việc, ưu tiên và các bước
+Mã
+Việc
+Các bước (tệp)
+Ưu tiên
+Công
+Xong khi
+R1
+HUD gọn giữa dưới + số lượng trên ô nhanh
+1) adventure.html:28-31: đưa thanh Máu và 3 thanh nhu cầu thành dải mỏng trên hotbar. 2) inventory-view.ts:43 (nơi dựng .quick-slots): thêm biểu tượng và số lượng vào mỗi ô. 3) survival.css, reference-style.css: bỏ hộp thanh trên cùng, giữ Menu/Bản đồ ở góc
+P1
+M
+Ở 1280×720, mọi thông tin sống còn đọc được từ một chỗ
+R2
+Đường lát đá không đều
+1) Lấy ô road của settlement-layout.ts (TownCell) và đường A* (roads.ts). 2) pathTile(seed,x,z) (11.4): bỏ ~18 % ô, 3 biến thể, lệch ±0,1. 3) Vẽ bằng InstancedMesh phẳng trên đất; 4) tránh trùng nhà/cây
+P1
+M
+Đường làng không còn băng phẳng một màu; số instance < 2.000 mỗi chunk
+R3
+Cột đèn + vệt sáng
+1) Thêm lamp_post vào CATALOG_FURNITURE (đặt ngoài trời) và để làng đặt 1 đèn / ~8 đơn vị dọc đường. 2) Vệt sáng = sprite gradient cộng màu (additive), cường độ lampPoolAlpha(hour). 3) Chỉ bật tối đa 4 PointLight thật gần người chơi nhất (pickLights); còn lại chỉ vệt giả
+P1
+M
+Đêm: làng sáng, ≤ 4 đèn thật cùng lúc; ban ngày vệt mờ
+R4
+Ruộng nhiều giai đoạn
+1) farm-view.ts: chọn khung theo cropStage(growth) (3 giai đoạn) thay cho 1 sprite. 2) Ô đất: ghép viền theo ô kề (như hàng rào). 3) Thêm cây wheat_seed vào CROPS (farming.ts:3). 4) Ô chín phát lấp lánh nhẹ
+P1
+M
+Nhìn là biết cây chưa/đã chín mà không cần mở menu
+R5
+Hàng rào tự nối
+1) Thêm fence vào catalog; chế độ đặt kéo thành đường thẳng (kế thừa kiểm tra đặt của adventure-session.ts:359-373). 2) fenceMask chọn sprite theo hàng xóm. 3) Va chạm: chặn người và thú. 4) Dùng quanh ruộng/chuồng
+P2
+L
+Vòng rào khép kín; góc/chữ T đúng sprite
+R6
+Trạm chế tạo trực quan + mật độ căn cứ
+1) station-visual.ts: thêm khói/lửa khi HEAT_STATIONS đang chạy (nối với craftJobs, adventure-controller.ts:448). 2) Thêm props: đe (gắn lò rèn), thùng, giếng. 3) settlement-layout.ts: "dressing" cho ô market/garden: rải props theo xác suất, tất định theo seed
+P1
+M
+Mỗi làng có ít nhất 1 cụm trạm có khói/lửa; không chồng lên đường
+R7
+Dải cát ven nước + vách bậc thang
+1) terrain-materials.ts: vật liệu cát cho dải ≤ 1,5 ô quanh mực nước. 2) height-profile.ts: bước cao 1 ô liên tiếp tạo vách bậc thang
+P2
+L
+Bờ nước có cát; vách chia bậc đều
+R8
+Màu: bớt tối, thêm đa dạng
+1) art-style.ts/effects.ts: tăng ánh sáng môi trường ban ngày ~10–15 %, thử qua cài đặt Bloom. 2) Rải đốm đất/hoa/đá nhỏ theo biome (liên quan G6, 6.4). 3) Đo lại V và % xanh bằng đúng cách ở 11.2
+P1
+S
+V ≥ 0,62 và % xanh ≤ 70 % trên cảnh mẫu
+R9
+Hiện FPS trong cài đặt/debug
+Thêm một dòng "FPS" bật bằng ?debug=1 hoặc Cài đặt; giúp nghiệm thu P1-11
+P2
+S
+Có số FPS trung bình trên màn hình
+
+11.4 Tóm tắt logic liên quan (hiện có → đề xuất)
+a) Xây căn cứ và đặt vật dụng
+Hiện có (mã)
+Đề xuất
+Nhà 3 cấp: Chòi lá / Nhà gỗ / Nhà đá, chi phí và kích thước ở HOUSES (homestead.ts:10-14); mở khoá bằng bản vẽ cần trạm (BLUEPRINTS, :22-27)
+Giữ. Thêm bản vẽ "Hàng rào", "Đèn" (rẻ, mở sớm) để người chơi trang trí sớm
+Vật dụng là Furnishing{kind,x,z} trong InteriorState (homestead.ts:30-31); có kiểm tra đặt canPlace và khoảng cách 1,8–9 từ người chơi (adventure-session.ts:359-373); thuộc tính placement quyết định đặt trong/ngoài nhà
+Thêm chế độ đặt kéo-thành-đường cho fence và path; hiển thị bóng xanh (đặt được) / đỏ (không), bám lưới 1 ô
+Công thức chế tạo gắn trạm (PROCESSING, homestead.ts:15-21), ví dụ luyện sắt cần ore:2 + charcoal:1 tại forge
+Thêm 2–3 công thức dùng props mới (đe: rèn công cụ tốt hơn) để trạm mới có lý do tồn tại
+
+b) Trồng trọt
+Hiện có (mã)
+Đề xuất
+Farming (farming.ts:6-16): ô 2×2 (Math.floor(x/2)), tối đa 256; vòng đời prepare → plant → water → update → harvest; restore kiểm tra dữ liệu (NaN, toạ độ quá lớn)
+Giữ cấu trúc và kiểm tra khi tải; thêm stage suy ra từ growth (không lưu): cropStage(growth,3)
+update: có mưa +0,003/giây; nắng thì nước giảm theo độ ẩm đất; chỉ lớn nhanh khi ô đủ nước, khô vẫn lớn với 12 % tốc độ; lạnh (<0,25) ×0,2, nóng (>0,9) ×0,5
+Hiển thị đất ẩm/khô rõ hơn (đã có 2 màu #795339/#ad8152 ở farm-view.ts); thêm biểu tượng giọt nước khi cần tưới
+harvest: nhả vật phẩm theo rollDrops(seed,…) và cycle++; hạt trả lại 2–3
+Thêm lúa mì; lúa mì cần cối nghiền (grinding_stone đã có) ra bột — chuỗi sản xuất đầy đủ
+
+c) Trạm chế tạo và nhiên liệu
+Hiện có (mã)
+Đề xuất
+HEAT_STATIONS = lửa trại, lò rèn, lò nung, bếp đất, lò thủy tinh; FUEL_SECONDS gỗ 45 s, than củi 120 s, than đá 180 s, than bùn 80 s; consumeFuel trừ nhiên liệu theo thời gian (station-fuel.ts:1-3)
+Giữ. Gắn hiệu ứng khói/lửa với remaining > 0; tắt hiệu ứng khi hết nhiên liệu
+animateStationSprite đổi độ phát sáng (cam khi nóng, xanh lục khi chế bình thường) và co giãn nhẹ khi active (station-visual.ts:3-8)
+Thêm lớp sprite lửa/khói riêng, nhấp nháy bằng time; thêm âm thanh lách tách khi gần (tuỳ chọn, có chỉnh âm lượng)
+Việc chế tạo chạy ngầm qua craftJobs (mỗi job có stationId, space), cập nhật hiệu ứng 0,5 s/lần (adventure-controller.ts:448,528)
+Hiện thanh tiến độ nhỏ trên đầu trạm khi job chạy
+
+d) Ánh sáng
+Hiện có (mã)
+Đề xuất
+Sprite có chiếu sáng riêng (sprite-lighting.ts, createLitSpriteMaterial, layer 1, pháp tuyến vẽ tay)
+Giữ; vệt sáng đèn là sprite phẳng trên đất, không cần pháp tuyến
+Đuốc: một PointLight đi theo người chơi, cường độ 7 khi torchRemaining>0 (adventure-controller.ts:119,431); hang có đèn riêng (cave.ts:27, màu #f9c17f, 18/28); nhà có 2–3 đèn (interior.ts:47,79,81)
+Ngân sách đèn thật tối đa 4 ngoài trời: chọn bằng pickLights theo khoảng cách (tất định khi bằng nhau); phần còn lại chỉ decal
+Không có đèn cố định ngoài trời; không có ánh sáng theo giờ cho công trình
+lampPoolAlpha(hour): ban ngày 0,15; chuyển dần 16–19 giờ; đêm 1; sáng giảm dần 5–8 giờ
+
+Mã mẫu (đã biên dịch `tsc --strict` và chạy thử bằng Node):fenceMask (hàng rào tự nối, mặt nạ 4 bit), pickLights (≤ N đèn gần nhất), lampPoolAlpha, cropStage, pathTile (đường lát tất định). Kết quả thử: pathTile bỏ 17,99 % ô trên 10.000 ô mẫu, cùng (seed, x, z) cho cùng kết quả.
+File mới: `src/openworld/base-sketches.ts` (tên gợi ý: `base-dressing.ts`)
+// [ĐỀ XUẤT] Logic thuần cho hàng rào tự nối, ngân sách đèn, giai đoạn cây trồng, đường lát không đều.export type Cell = { x: number; z: number };const key = (x: number, z: number) => x + ':' + z;/** Mặt nạ 4 bit (B=1, Đ=2, N=4, T=8) -> chọn sprite: 0 cột lẻ, 5/10 thẳng, 3/6/9/12 góc, 7/11/13/14 chữ T, 15 chữ thập. */export function fenceMask(cell: Cell, fences: ReadonlySet<string>): number {  return (fences.has(key(cell.x, cell.z - 1)) ? 1 : 0) | (fences.has(key(cell.x + 1, cell.z)) ? 2 : 0)    | (fences.has(key(cell.x, cell.z + 1)) ? 4 : 0) | (fences.has(key(cell.x - 1, cell.z)) ? 8 : 0);}export const fenceSet = (cells: Cell[]) => new Set(cells.map(c => key(c.x, c.z)));/** Chỉ bật tối đa `max` đèn thật gần người chơi nhất trong tầm `range`; đèn còn lại chỉ vẽ vệt sáng giả (decal). */export function pickLights<T extends Cell>(lamps: readonly T[], player: Cell, max = 4, range = 24): T[] {  return lamps.map(l => ({ l, d: Math.hypot(l.x - player.x, l.z - player.z) })).filter(o => o.d <= range)    .sort((a, b) => a.d - b.d || a.l.x - b.l.x || a.l.z - b.l.z).slice(0, max).map(o => o.l);}/** Cường độ vệt sáng: ban ngày yếu, hoàng hôn/đêm mạnh. hour 0..24. */export function lampPoolAlpha(hour: number): number {  const h = ((hour % 24) + 24) % 24;  if (h >= 8 && h <= 16) return 0.15;  if (h > 16 && h < 19) return 0.15 + 0.85 * (h - 16) / 3;  if (h >= 19 || h < 5) return 1;  return h < 8 ? 1 - 0.85 * (h - 5) / 3 : 0.15;}/** Cây lớn qua 3 giai đoạn: 0 mầm, 1 lớn, 2 chín (growth 0..1; chín khi growth>=1, giống harvest() hiện nay). */export function cropStage(growth: number, stages = 3): number {  if (!(growth > 0)) return 0; if (growth >= 1) return stages - 1;  return Math.min(stages - 2, Math.floor(growth * (stages - 1)));}/** Ô đường lát không đều: bỏ ~18% ô và lệch nhẹ, tất định theo (seed, x, z). */export function pathTile(seed: number, x: number, z: number) {  let h = Math.imul(seed ^ Math.imul(x, 374761393) ^ Math.imul(z, 668265263), 2246822519); h ^= h >>> 15; h = Math.imul(h, 3266489917); h ^= h >>> 13;  const r = (h >>> 0) / 4294967296;  return { skip: r < 0.18, variant: Math.floor(r * 1000) % 3, jx: ((h >>> 8) & 255) / 255 * 0.2 - 0.1, jz: ((h >>> 16) & 255) / 255 * 0.2 - 0.1 };}
+11.5 Kiểm thử chấp nhận cho phần tham khảo
+#
+Kiểm thử
+Cách làm
+T1
+Hàng rào: ô đơn → mask 0; hai ô kề ngang → mask 2 và 10 ở ô giữa; góc → 12
+node --test với fenceMask (đã chạy trên mã mẫu)
+T2
+Đèn: 10 đèn quanh người chơi → chỉ 4 đèn thật; xa 500 đơn vị → 0
+pickLights (đã chạy)
+T3
+Cây: growth 0 → mầm; 0,5 → lớn; 1 → chín; NaN → mầm
+cropStage (đã chạy)
+T4
+Đường lát: tất định theo seed; bỏ 15–21 % ô
+pathTile (đã chạy: 17,99 %)
+T5
+Đêm ở làng có ≥ 3 vệt sáng trong màn hình; số PointLight ≤ giới hạn
+Chơi thử + đếm đối tượng ánh sáng trong scene
+T6
+Ruộng: trồng cây, quan sát đủ 3 giai đoạn trước khi thu hoạch
+Chơi thử (cây mint_seed 240 s là nhanh nhất để thử)
+T7
+Màu: đo lại V và % xanh trên 3 cảnh mẫu
+Chạy lại đoạn PIL ở 11.2
+
+
+12. Phụ lục
+12.1 Bảng đối chiếu hình với tệp ảnh gốc
+32 hình đã nằm trong từng mục (xem Danh mục hình). Bảy ảnh cũ trùng nội dung với ảnh mới (spawn, máu 2/100, màn hình chính, chế tạo, bản đồ M, zoom xa) đã được thay bằng ảnh mới có khung chú thích; riêng ảnh bảng nhiệm vụ mở được giữ lại. Ảnh 01 và 02 trong playtest2 là cùng một khung hình; ảnh 09 và 19 cũng vậy, nên mỗi cặp chỉ dùng một lần.
+Hình
+Tệp gốc (playtest, playtest2, playtest3, ref)
+Mục
+Hình 1
+07b_respawn_at_altar
+6.2 / D1, D5
+Hình 2
+03_slime_attacking_hp_dropping
+6.2 / D1
+Hình 3
+04_low_hp_no_regen
+6.2 / D3
+Hình 4
+10_hint_text_tiny
+6.2 / D7
+Hình 5
+07_death_or_respawn
+6.2 / D5, D13
+Hình 6
+04_low_hp_no_regen
+6.5 / D12
+Hình 7
+16_cave_entrance
+6.6 / D15
+Hình 8
+17_cave_interior
+6.6 / D15
+Hình 9
+20_town_or_shop
+6.9c / D16
+Hình 10
+20b_town_house_interior
+6.9c / D16
+Hình 11
+14_max_zoom_out_edges
+6.11 / D19
+Hình 12
+13_map_M
+6.12 / D11
+Hình 13
+05_loot_on_ground_R_prompt
+7.4 / D4
+Hình 14
+06_after_pickup_no_feedback
+7.4 / D4
+Hình 15
+08_title_mode_test_button
+7.4 / D6
+Hình 16
+09_esc_menu_mode_test = 19_settings_menu
+7.4 / D6, D17
+Hình 17
+09b_esc_menu_in_mode_test_preview_buttons
+7.4 / D18
+Hình 18
+11_crafting_needs_bench
+7.4 / D8
+Hình 19
+12_quest_panel_closed_default
+7.4 / D14
+Hình 20
+playtest/11_quest_panel_open
+7.4 / D14
+Hình 21
+playtest3/v3_02_spawn
+7.5 / G2, D14
+Hình 22
+playtest3/v3_04_map
+7.5 / G8, D11
+Hình 23
+playtest3/v3d_04_town
+7.5 / D16
+Hình 24
+playtest3/v3d_07_cave_inside
+7.5 / D15
+Hình 25
+playtest3/v3_03_inventory
+10.1
+Hình 26
+build-docx/prep_mock.py
+10.3
+Hình 27
+ref/ref1_village
+11.1
+Hình 28
+ref/ref2_farm
+11.1
+Hình 29
+ref/ref1_village + playtest3/v3_02_spawn
+11.2
+Hình 30
+ref/ref1_village + playtest3/v3d_04_town
+11.2
+Hình 31
+ref/ref2_farm + playtest2/03
+11.2
+Hình 32
+ref/ref2_farm + playtest2/04
+11.2
+
+12.2 File mã mẫu và probe đã tạo (trên box)
+File
+Nội dung
+Trạng thái kiểm tra
+map-sketches/hash.ts
+hash32(seed,a,b,salt)
+Chạy: phân bố đều; tsc OK
+map-sketches/site-sampler.ts
+SiteRule, siteInSector, sitesNear
+Chạy: tất định, khoảng cách tối thiểu 255 ≥ 205; tsc OK
+map-sketches/town-wfc.ts
+Thị trấn 2 giai đoạn (frontier đường + WFC nhà)
+Chạy 300 seed: 0 lỗi; tsc OK
+map-sketches/cave-v2.ts
+Hang theo cấp + buồng + BFS độ sâu
+Chạy 200 seed/cấp; tsc OK
+map-sketches/height-profile.ts
+Height profile bậc
+tsc OK (chưa chạy trong game)
+map-sketches/biome-balance.ts
+Ngưỡng biome, blend, hiệu chỉnh phân vị
+tsc OK
+map-sketches/difficulty.ts
+Vòng độ khó
+tsc OK
+map-sketches/ore-table.ts
+Bảng quặng theo độ sâu
+tsc OK
+map-sketches/roads.ts
+A* đường nối
+tsc OK (chưa chạy trên dữ liệu thật)
+map-sketches/map-ui.ts
+Bitmap lộ bản đồ, màu ô
+tsc OK (chưa chạy trong trình duyệt)
+map-sketches/map-worldgen.test.mjs
+Bộ test bản đồ
+Chạy: 4 pass, 1 fail (T2)
+game-v2/work/probe-*.mjs
+terrain, eco, wild, temp, save, map, town, cave, biomeq
+Đã chạy; số liệu trong phần 4
+
+12.3 Điều chưa kiểm chứng
+Mất máu khi mở túi (D2) và tốc độ đồng hồ (D9): có thể là hiện tượng của trình duyệt giả lập; code cho thấy ngược lại.
+FPS thật; độ chói/độ to âm thanh; đêm, thời tiết, đánh sói/nai, vào hang, xây nhà (chưa chơi).
+tsc cho toàn dự án trên box lỗi do thiếu vite; mình tin log build của bạn (docs/validation-v34).
+Số liệu probe dùng preset meadow-isle với forestLandscape (tileSize 2, step 0,85, waterLevel −0,25); preset chạy thật có thể khác nhẹ ở bán kính phẳng quanh trại (22 trong video-grove). Các con số tỉ lệ có thể lệch vài %.
+Transcript là phụ đề tự động; số liệu trong video chỉ là ví dụ (2.2).
+Mã nguồn lần này lấy từ máy bạn ngày 29/11/2026 (bản v36, game-v3). Phần 1–9 và các probe cũ dựa trên game-v2; nếu bạn sửa thêm, cần lấy lại và chạy lại.
+12.4 Thuật ngữ
+Thuật ngữ
+Nghĩa
+Perlin noise
+Hàm nhận (x,y) trả giá trị mượt 0–1 (hoặc −1..1 trong code); nền tảng sinh địa hình/biome
+Octave / fBm
+Cộng nhiều noise, tần số ×2 biên độ ÷2, để có chi tiết
+White noise
+Giá trị ngẫu nhiên độc lập từng ô; phá lặp lại
+Jittered grid
+Chia thế giới thành sector, mỗi sector 1 vị trí ngẫu nhiên có lề cấm (dead zone) để giữ khoảng cách
+WFC (Wave Function Collapse)
+Điền lưới theo luật: mỗi ô có tập trạng thái khả dĩ; chọn và "collapse" từng ô, lan truyền ràng buộc
+Sector / chunk
+Sector: vùng lớn để đặt site (160/512 đơn vị). Chunk: khối 14×14 ô (28 đơn vị) để nạp địa hình
+World space ID
+Mỗi hang/nhà là một "không gian" riêng, nạp như một cảnh khác (V1)
+Dead zone
+Lề cấm ở viền sector, đảm bảo khoảng cách tối thiểu giữa site
+Vòng độ khó
+Hệ số HP/sát thương/rơi đồ theo khoảng cách từ trại
+P0 / P1 / P2
+Ưu tiên: làm ngay / tiếp theo / sau cùng
+

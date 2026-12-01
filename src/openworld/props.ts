@@ -1,5 +1,7 @@
+import {forestResource} from './forest-data.ts';
 import * as THREE from 'three';
 import {getPixelSpriteTexture, getPixelSpriteNormalTexture} from './pixel-sprites';
+import {redrawnProp} from './sprite-assets';
 import {createLitSpriteMaterial, createSpriteShadowMaterial} from './sprite-lighting';
 import {createRng} from './noise';
 import type {PropKind, PropRule} from './presets';
@@ -131,17 +133,21 @@ export function buildPropTemplate(kind: PropKind, rule: PropRule): PropTemplate 
   const spriteSizes: Partial<Record<PropKind, [number, number]>> = {
     pine_tree: [2.7, 3.9], oak_tree: [3.1, 3.9], boulder: [1.9, 1.4],
     stump: [1.5, 1.0], fallen_log: [2.8, 0.9], mushroom: [0.9, 0.8], blue_slime: [1.3, 0.85],
-    bush: [1.8, 1.4], flower_patch: [1.1, 0.85], hedge_block: [2.2, 1.7]
+    bush: [1.8, 1.4], flower_patch: [1.1, 0.85], hedge_block: [2.2, 1.7], ruin_pillar: [2.1, 3.4],
+    loose_branch: [1.4, 0.8], pebble: [1.1, 0.6], fiber_patch: [1.3, 1.5], clay: [1.7, 0.9], iron_ore: [1.9, 1.5]
   };
-  const size = spriteSizes[kind];
+  const nature = forestResource(kind);
+  const size = nature ? [nature.extent, nature.extent] : spriteSizes[kind];
   if (size) {
     const textureKey = kind === 'hedge_block' ? 'bush' : kind;
-    const geometry = new THREE.PlaneGeometry(size[0], size[1]);
-    geometry.translate(0, size[1] / 2, 0);
+    const extent = Math.max(...size);
+    const width = redrawnProp(kind) ? extent : size[0], height = redrawnProp(kind) ? extent : size[1];
+    const geometry = new THREE.PlaneGeometry(width, height);
+    geometry.translate(0, height / 2, 0);
     const map = getPixelSpriteTexture(textureKey);
     return {parts: [
       {geometry, billboard: true, material: createLitSpriteMaterial(map, getPixelSpriteNormalTexture(textureKey),
-        kind === 'blue_slime' ? 2 : ['pine_tree', 'oak_tree', 'bush', 'hedge_block', 'flower_patch'].includes(kind) ? 1 : 0)},
+        kind === 'blue_slime' ? 2 : nature ? (nature.mineral ? 0 : 1) : ['pine_tree', 'oak_tree', 'bush', 'hedge_block', 'flower_patch'].includes(kind) ? 1 : 0)},
       {geometry, groundShadow: true, material: createSpriteShadowMaterial(map)}
     ]};
   }

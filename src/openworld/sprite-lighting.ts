@@ -1,11 +1,18 @@
+import {forestTime,forestWind} from './forest-motion.ts';
 import * as THREE from 'three';
 
 export const SPRITE_LIGHT_LAYER = 1;
-const focusUniform = {value: new THREE.Vector4(-10000, -10000, 1, 1)};
-const focusDepthUniform = {value: -10000};
+export const focusUniform = {value: new THREE.Vector4(-10000, -10000, 1, 1)};
+export const focusDepthUniform = {value: -10000};
+const hoverUniform={value:new THREE.Vector3(-10000,-10000,0)};
+export function updateSpriteHover(p:{x:number;z:number}|null){hoverUniform.value.set(p?.x??-10000,p?.z??-10000,p?1:0);}
 const focusCenter = new THREE.Vector3(), focusEdge = new THREE.Vector3(), focusUp = new THREE.Vector3(), focusRight = new THREE.Vector3();
 const focusRotation = new THREE.Quaternion();
-const timeUniform = {value: 0};
+const timeUniform = forestTime;
+const simpleStyle={value:0};
+export function setSimpleSpriteStyle(enabled:boolean):void{simpleStyle.value=enabled?1:0;}
+const waterUniform = {value:new THREE.Vector2(-1000,0)};
+export function updateSpriteWater(level:number,enabled:boolean):void{waterUniform.value.set(level,enabled?1:0);}
 export function updateSpriteMotion(time: number): void {timeUniform.value = time;}
 
 /** Pixel dither only in the small part of a foreground card covering the explorer. */
@@ -74,16 +81,20 @@ export function createSpriteNormalTexture(grid: readonly string[]): THREE.DataTe
 
 export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Texture, motion = 0): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
-    map, normalMap, normalScale: new THREE.Vector2(1, 1), alphaTest: 0.5,
+    map, normalMap, normalScale: new THREE.Vector2(simpleStyle.value?0.25:1,simpleStyle.value?0.25:1), alphaTest: 0.5,
     side: THREE.DoubleSide, roughness: 1, metalness: 0
   });
   material.userData.spriteNormalMap = normalMap;
+  material.userData.surfaceClip=new THREE.Vector2();
   material.onBeforeCompile = shader => {
-    shader.uniforms.spriteFocus = focusUniform;
+    shader.uniforms.spriteFocus = focusUniform;shader.uniforms.spriteHover=hoverUniform;
     shader.uniforms.spriteFocusDepth = focusDepthUniform;
-    shader.uniforms.spriteTime = timeUniform;
+    shader.uniforms.spriteTime = timeUniform;shader.uniforms.spriteWind=forestWind;
     shader.uniforms.spriteMotion = {value: motion};
-    shader.vertexShader = 'uniform float spriteTime;\nuniform float spriteMotion;\nvarying float vSpriteAnchorDepth;\n' + shader.vertexShader;
+    shader.uniforms.spriteWater=waterUniform;
+    shader.uniforms.spriteSimple=simpleStyle;
+    shader.uniforms.spriteSurfaceClip={value:material.userData.surfaceClip??new THREE.Vector2()};
+    shader.vertexShader = 'uniform float spriteWind;\nuniform float spriteTime;\nuniform float spriteMotion;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
       #include <begin_vertex>
       float spritePhase = 0.0;
@@ -95,7 +106,13 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
         transformed.y = position.y * (0.92 - bounce * 0.08) + max(bounce, 0.0) * 0.16;
         transformed.x *= 1.0 + bounce * 0.06;
       } else if (spriteMotion > 0.5) {
-        transformed.x += sin(spriteTime * 1.7 + spritePhase) * 0.018 * position.y * position.y;
+        vec2 windAnchor=modelMatrix[3].xz;
+        #ifdef USE_INSTANCING
+          windAnchor+=instanceMatrix[3].xz;
+        #endif
+        float gust=0.65+0.35*sin(spriteTime*0.8-windAnchor.x*0.045-windAnchor.y*0.035);
+        transformed.x += (sin(spriteTime*1.5-windAnchor.x*0.045-windAnchor.y*0.035)*0.008*gust
+          +sin(spriteTime*3.1+spritePhase)*0.002)*min(position.y*position.y,12.0)*spriteWind;
       }
     `);
     shader.vertexShader = shader.vertexShader.replace('#include <project_vertex>', `
@@ -104,9 +121,33 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
       #ifdef USE_INSTANCING
         spriteAnchor = instanceMatrix * spriteAnchor;
       #endif
-      vSpriteAnchorDepth = -(modelViewMatrix * spriteAnchor).z;
+      vSpriteAnchorDepth = -(modelViewMatrix * spriteAnchor).z;vSpriteAnchorXZ=(modelMatrix*spriteAnchor).xz;
+      vec4 spriteWorld=vec4(transformed,1.0);
+      #ifdef USE_INSTANCING
+        spriteWorld=instanceMatrix*spriteWorld;
+      #endif
+      vSpriteWorldY=(modelMatrix*spriteWorld).y;
     `);
-    shader.fragmentShader = 'uniform vec4 spriteFocus;\nuniform float spriteFocusDepth;\nvarying float vSpriteAnchorDepth;\n' + shader.fragmentShader;
+    shader.fragmentShader = 'uniform vec3 spriteHover;\nuniform vec2 spriteSurfaceClip;\nuniform float spriteSimple;\nuniform vec4 spriteFocus;\nuniform float spriteFocusDepth;\nuniform vec2 spriteWater;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.fragmentShader;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
+      bool spriteOutline=false;
+      #ifdef USE_MAP
+        vec2 artUV=vMapUv;
+        if(spriteSimple>0.5)artUV=(floor(artUV*64.0)+0.5)/64.0;
+        vec4 sampledDiffuseColor=texture2D(map,artUV);
+        diffuseColor*=sampledDiffuseColor;
+        if(spriteHover.z>.5&&distance(vSpriteAnchorXZ,spriteHover.xy)<.08&&sampledDiffuseColor.a<.5){float pixel=1.0/64.0;float edge=max(max(texture2D(map,artUV+vec2(pixel,0.)).a,texture2D(map,artUV-vec2(pixel,0.)).a),max(texture2D(map,artUV+vec2(0.,pixel)).a,texture2D(map,artUV-vec2(0.,pixel)).a));if(edge>.5){spriteOutline=true;diffuseColor=vec4(1.0);}}
+      #endif
+    `);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(spriteOutline)totalEmissiveRadiance=vec3(1.0);');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      if(spriteSimple>0.5){vec3 palette=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(1.0/2.2));diffuseColor.rgb=pow(floor(palette*24.0+0.5)/24.0,vec3(2.2));}
+      if(spriteSurfaceClip.y>0.5&&vSpriteWorldY<spriteSurfaceClip.x)discard;
+      float submerged=max(0.0,spriteWater.x-vSpriteWorldY)*spriteWater.y;
+      float attenuation=1.0-exp(-submerged*0.55);
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.25,0.57,0.67),attenuation);
+    `);
     shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #include <alphatest_fragment>
       vec2 focusDelta = (gl_FragCoord.xy - spriteFocus.xy) / spriteFocus.zw;
@@ -115,7 +156,7 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
       }
     `);
   };
-  material.customProgramCacheKey = () => 'pixel-sprite-focus-motion-v2';
+  material.customProgramCacheKey = () => 'pixel-sprite-simple-art-v6';
   return material;
 }
 

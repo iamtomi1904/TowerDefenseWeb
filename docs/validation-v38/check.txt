@@ -1,0 +1,7 @@
+
+> openworld:check
+> node scripts/build-catalog-runtime.mjs && tsc -p tsconfig.openworld.json --noEmit && node scripts/check-openworld-world.mjs && node scripts/check-catalog-progression.mjs
+
+Validated 353 unique entries, art, ingredients, stations and acyclic recipes; generated runtime.
+[{"seed":20261125,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":1,"checkMs":122},{"seed":42,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":3,"checkMs":123},{"seed":997,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":5,"checkMs":133},{"seed":8139,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":4,"checkMs":90},{"seed":117,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":4,"checkMs":111}]
+Progression reaches iron pick and 271 identities; locked recipes: .

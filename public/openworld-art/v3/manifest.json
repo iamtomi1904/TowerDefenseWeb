@@ -1,0 +1,118 @@
+{
+  "version": 3,
+  "frameSize": [
+    64,
+    64
+  ],
+  "footPivot": [
+    32,
+    62
+  ],
+  "assets": {
+    "mushroom": {
+      "source": "mushroom-source.png",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        184,
+        124,
+        927,
+        1016
+      ],
+      "renderedSize": [
+        55,
+        60
+      ],
+      "offset": [
+        4,
+        2
+      ]
+    },
+    "slime": {
+      "source": "slime-source.png",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        220,
+        153,
+        1066,
+        783
+      ],
+      "renderedSize": [
+        60,
+        44
+      ],
+      "offset": [
+        2,
+        18
+      ]
+    },
+    "boulder": {
+      "source": "boulder-source.png",
+      "sourceSize": [
+        1536,
+        1024
+      ],
+      "bounds": [
+        285,
+        178,
+        961,
+        744
+      ],
+      "renderedSize": [
+        60,
+        46
+      ],
+      "offset": [
+        2,
+        16
+      ]
+    },
+    "stump": {
+      "source": "stump-source.png",
+      "sourceSize": [
+        1312,
+        1199
+      ],
+      "bounds": [
+        121,
+        188,
+        1076,
+        868
+      ],
+      "renderedSize": [
+        60,
+        48
+      ],
+      "offset": [
+        2,
+        14
+      ]
+    },
+    "pillar": {
+      "source": "pillar-source.png",
+      "sourceSize": [
+        1199,
+        1312
+      ],
+      "bounds": [
+        347,
+        172,
+        472,
+        991
+      ],
+      "renderedSize": [
+        29,
+        60
+      ],
+      "offset": [
+        17,
+        2
+      ]
+    }
+  }
+}

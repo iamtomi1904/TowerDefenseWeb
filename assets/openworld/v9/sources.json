@@ -1,0 +1,77 @@
+[
+  {
+    "id": "furn_workbench",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: A squat primitive wooden workbench with four sturdy legs, thick plank top, one small stone hammer and two timber pegs on top; no metal.",
+    "source": "assets/openworld/v9/furn_workbench-source.png"
+  },
+  {
+    "id": "furn_campfire",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One small campfire: ring of six chunky gray stones surrounding three split wooden logs and a compact orange yellow flame. No smoke cloud, no background glow.",
+    "source": "assets/openworld/v9/furn_campfire-source.png"
+  },
+  {
+    "id": "furn_bed",
+    "prompt": "Use case: stylized-concept. Asset: ONE standalone production sprite for a cheerful isometric square-tile survival game, not a scene. Subject: a primitive low wooden BED with sturdy simple brown frame, warm golden STRAW mattress and a rolled green LEAF pillow; no cloth, no metal. Isometric dimetric camera 30 degrees down, front and right side visible, readable silhouette. Simple genuine chunky PIXEL ART, designed as a 32 by 32 logical sprite enlarged, large clean flat color clusters, about 5 shades per material, dark warm outline, top-left light. Match cozy survival game reference: compact forms, bright warm colors, clean material planes, no photoreal texture, no tiny decorative flecks or noise, no painterly gradients, no 3D render. Center entire bed on square TRANSPARENT canvas with generous margins, no crop, no ground tile, no cast shadow, no frame, no text, no watermark. Only this one bed.",
+    "source": "assets/openworld/v9/furn_bed-source.png"
+  },
+  {
+    "id": "furn_chest",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One primitive brown plank storage chest, closed lid, clearly visible simple green plant-fiber rope hinges and latch, no metal fittings.",
+    "source": "assets/openworld/v9/furn_chest-source.png"
+  },
+  {
+    "id": "furn_weaving_rack",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One primitive upright small wooden hand loom with a broad cream unfinished cloth panel and just two hanging green fiber bundles.",
+    "source": "assets/openworld/v9/furn_weaving_rack-source.png"
+  },
+  {
+    "id": "furn_drying_rack",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One simple brown wooden A-frame drying rack with one crossbar, three hanging brown mushroom slices and two green grass bundles.",
+    "source": "assets/openworld/v9/furn_drying_rack-source.png"
+  },
+  {
+    "id": "furn_clay_stove",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One squat red clay earthen stove with dark arched wood-fire opening glowing orange and a simple rounded brown clay cooking bowl sitting on top; no glass or metal.",
+    "source": "assets/openworld/v9/furn_clay_stove-source.png"
+  },
+  {
+    "id": "furn_pottery_bench",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One low wooden pottery table with two wet red clay lumps and one simple unfinished clay pot. No modern potter wheel.",
+    "source": "assets/openworld/v9/furn_pottery_bench-source.png"
+  },
+  {
+    "id": "furn_kiln",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One small domed red clay kiln with squat round body, open arched lower fire mouth glowing orange, a short round top vent; no tall modern chimney.",
+    "source": "assets/openworld/v9/furn_kiln-source.png"
+  },
+  {
+    "id": "furn_forge",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One primitive bloomery forge made from chunky gray stone blocks and red clay, a small orange fire opening and a simple wooden bellows attached on the right. No metal anvil.",
+    "source": "assets/openworld/v9/furn_forge-source.png"
+  },
+  {
+    "id": "furn_grinding_stone",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One heavy coarse gray stone mortar bowl with thick blunt stone pestle leaning in it and two small tan chestnuts beside the base.",
+    "source": "assets/openworld/v9/furn_grinding_stone-source.png"
+  },
+  {
+    "id": "furn_soaking_vat",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One shallow primitive rectangular wooden soaking vat lined with gray clay, teal water inside and a compact bundle of green reed fibers resting across the rim. No metal.",
+    "source": "assets/openworld/v9/furn_soaking_vat-source.png"
+  },
+  {
+    "id": "furn_stone_bench",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One heavy flat cool gray stone slab supported by two short sturdy wooden trestles, with two cream flint flakes and one short stone hammer.",
+    "source": "assets/openworld/v9/furn_stone_bench-source.png"
+  },
+  {
+    "id": "furn_seed_press",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One primitive compact wooden wedge seed press, two upright posts holding a sloped wooden wedge pressing a shallow seed tray, small carved oil channel and wooden bowl. No screw or metal.",
+    "source": "assets/openworld/v9/furn_seed_press-source.png"
+  },
+  {
+    "id": "furn_wall_shelf",
+    "prompt": "Use case: stylized-concept. Asset: ONE isolated production sprite for a cheerful isometric square-tile survival game. Genuine simple chunky PIXEL ART designed as a 32x32 logical sprite enlarged, large crisp flat color clusters, about 5 shades per material, dark warm brown outline, bright warm colors, top-left light. Isometric dimetric 30 degrees down, front and right sides visible. Compact forms, clear silhouette readable at 40 screen pixels. No realistic textures, tiny flecks, smooth gradients, painterly detail, grain, or 3D render. Square truly TRANSPARENT canvas; centered entire object with generous margins. No ground tile, cast shadow, scenery, frame, letters, labels or watermark. Exactly ONE object: One simple freestanding three-tier brown wooden shelf with chunky posts and two empty tan woven baskets. No wall or background.",
+    "source": "assets/openworld/v9/furn_wall_shelf-source.png"
+  }
+]

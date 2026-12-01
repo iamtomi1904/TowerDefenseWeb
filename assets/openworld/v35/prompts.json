@@ -1,0 +1,34 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "animal_cave_beetle",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-c86630be-8c87-4475-af22-b431814dd01f.png",
+      "prompt": "Production game sprite atlas, original bright but restrained pixel art for an isometric survival game, similar to small 48-pixel hand-painted sprites. Transparent alpha background, no ground, no labels, no text, no grid lines. EXACT layout 4 equal columns by 6 equal rows on a square canvas. Every cell contains the SAME character fully inside with 20% transparent padding, feet on common baseline. Rows 1-2 face southeast, rows 3-4 face southwest, rows 5-6 face north. Columns animate idle, small movement, attack wind-up with clearly brighter accent, attack release. Crisp pixel clusters, dark outline, limited palette, light upper left. No realistic details or blur. Subject: A squat subterranean beetle with a charcoal stone shell, amber-orange glowing cracks and two short legs on either side. It charges slowly and inflates glowing amber before a small explosive attack. Charming but dangerous cave monster; no fire explosion outside its own body.",
+      "workspaceSource": "assets/openworld/v35/animal_cave_beetle-source.png",
+      "runtime": "public/openworld-art/v35/animal_cave_beetle-atlas.png"
+    },
+    {
+      "id": "animal_cave_spitter",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-364beb94-2b0b-4e2a-91fa-3d0483eddc50.png",
+      "prompt": "Production game sprite atlas, original bright but restrained pixel art for an isometric survival game, similar to small 48-pixel hand-painted sprites. Transparent alpha background, no ground, no labels, no text, no grid lines. EXACT layout 4 equal columns by 6 equal rows on a square canvas. Every cell contains the SAME character fully inside with 20% transparent padding, feet on common baseline. Rows 1-2 face southeast, rows 3-4 face southwest, rows 5-6 face north. Columns animate idle, small movement, attack wind-up with clearly brighter accent, attack release. Crisp pixel clusters, dark outline, limited palette, light upper left. No realistic details or blur. Subject: A pale lavender cave salamander with teal crystal spines, long tail, four short legs and a wide mouth that spits violet projectiles. Small creature with readable silhouette, mouth glows during wind-up. No projectile drawn outside the character.",
+      "workspaceSource": "assets/openworld/v35/animal_cave_spitter-source.png",
+      "runtime": "public/openworld-art/v35/animal_cave_spitter-atlas.png"
+    },
+    {
+      "id": "animal_giant_eel",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-8817a06f-241d-44a4-aab5-b13b2fa21a34.png",
+      "prompt": "Production game sprite atlas, original bright but restrained pixel art for an isometric survival game, similar to small 48-pixel hand-painted sprites. Transparent alpha background, no ground, no labels, no text, no grid lines. EXACT layout 4 equal columns by 6 equal rows on a square canvas. Every cell contains the SAME character fully inside with 20% transparent padding, feet on common baseline. Rows 1-2 face southeast, rows 3-4 face southwest, rows 5-6 face north. Columns animate idle, small movement, attack wind-up with clearly brighter accent, attack release. Crisp pixel clusters, dark outline, limited palette, light upper left. No realistic details or blur. Subject: A freshwater giant eel, dark teal back and light turquoise belly, elegant S-curved body and two small gold eyes. Seen from slightly above, each frame the tail curves differently; swimming under clear water. Draw the entire eel only, with no water surface or bubbles.",
+      "workspaceSource": "assets/openworld/v35/animal_giant_eel-source.png",
+      "runtime": "public/openworld-art/v35/animal_giant_eel-atlas.png"
+    },
+    {
+      "id": "raw_eel_meat",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d8cf1b1a-0388-4cad-ad57-7d635eb64d05.png",
+      "prompt": "Single original game inventory icon: one raw freshwater eel meat fillet, pale peach ivory cut flesh, dark teal narrow skin strip, no animal head or eyes. Pixel art in 32x32 logical pixel clusters, dark clean outline, two or three flat shades, light upper left. Centered on truly transparent alpha background, isolated, no floor, no lettering, no border, no other objects. Clear readable small survival game material icon. Match restrained hand-painted isometric pixel survival game.",
+      "workspaceSource": "assets/openworld/v35/raw_eel_meat-source.png",
+      "runtime": "public/openworld-art/v35/raw_eel_meat.png"
+    }
+  ]
+}

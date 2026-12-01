@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lm_beaver_dam",
+    "description": "ONE small natural beaver dam: irregular interlocked thin chewed branches, a few short chopped logs with pointed gnawed ends, reeds and twigs, low curved mound with a little side water channel. No beaver, no manmade walls, no wide scenery or tile.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. ONE small natural beaver dam: irregular interlocked thin chewed branches, a few short chopped logs with pointed gnawed ends, reeds and twigs, low curved mound with a little side water channel. No beaver, no manmade walls, no wide scenery or tile. ONE single isolated sprite centered on square canvas with generous alpha margins, logical 64x64 pixel design. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  },
+  {
+    "id": "lm_ley_chest",
+    "description": "ONE closed ancient blue-gray stone and bronze chest with thick lid, moss at corners, silver bands and ONE cyan rune on its latch. Isometric three-quarter view, no floor tile or treasure outside it.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. ONE closed ancient blue-gray stone and bronze chest with thick lid, moss at corners, silver bands and ONE cyan rune on its latch. Isometric three-quarter view, no floor tile or treasure outside it. ONE single isolated sprite centered on square canvas with generous alpha margins, logical 64x64 pixel design. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  },
+  {
+    "id": "memory_fragment",
+    "description": "ONE leaf-shaped translucent amber-and-ice fragment, sepia light inside, warm ivory and pale gold veins, dark ochre outline, one tiny cyan edge spark. No scene or characters.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. ONE leaf-shaped translucent amber-and-ice fragment, sepia light inside, warm ivory and pale gold veins, dark ochre outline, one tiny cyan edge spark. No scene or characters. ONE single isolated sprite centered on square canvas with generous alpha margins, logical 64x64 pixel design. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  },
+  {
+    "id": "bone_charm",
+    "description": "ONE small primitive bone charm: three ivory animal bones threaded on a dark cord, four red clay beads, a carved ivory fang pendant. No hand, blood, skull or background.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. ONE small primitive bone charm: three ivory animal bones threaded on a dark cord, four red clay beads, a carved ivory fang pendant. No hand, blood, skull or background. ONE single isolated sprite centered on square canvas with generous alpha margins, logical 64x64 pixel design. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  },
+  {
+    "id": "red_sand_pouch",
+    "description": "ONE small rough brown leather pouch tied with a red cord, open slightly at top, rust-red fine sand visible and a few spilled red grains. No floor or hand.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. ONE small rough brown leather pouch tied with a red cord, open slightly at top, rust-red fine sand visible and a few spilled red grains. No floor or hand. ONE single isolated sprite centered on square canvas with generous alpha margins, logical 64x64 pixel design. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  },
+  {
+    "id": "lm_moon_gate_dormant",
+    "ref": "D:\\New world\\TowerDefenseWeb\\docs\\art-v40\\sources\\lm_moon_gate.png",
+    "prompt": "Edit the attached isometric pixel-art moon gate into its DORMANT DAYTIME STATE. Preserve exactly the ivory stone circular arch, carved silver constellations, crescent ornament, twin bird pedestals and seven constructed steps, same view and proportions. REMOVE the entire starry portal surface so the circular central opening is completely transparent alpha. REMOVE all floating gold feathers and golden aura. Constellation carvings remain dull silver, no glow. Actual alpha background, no new scenery, no labels. Crisp blocky game pixel art, same style and original silhouette."
+  },
+  {
+    "id": "spirit_deer",
+    "actor": true,
+    "description": "An elegant magical ghost deer, delicate silver-white body with translucent pale cyan shading, branching antlers like silver sapling twigs with tiny cyan rune dots, bright gentle cyan eyes, no armor, saddle or weapons. Last three rows: calmly approaches, lowers antlered head and offers a tiny cyan sparkle, raises head again.",
+    "prompt": "Transparent native pixel-art sprite for the survival game reference, style only. An elegant magical ghost deer, delicate silver-white body with translucent pale cyan shading, branching antlers like silver sapling twigs with tiny cyan rune dots, bright gentle cyan eyes, no armor, saddle or weapons. Last three rows: calmly approaches, lowers antlered head and offers a tiny cyan sparkle, raises head again. EXACTLY FOUR equal columns and SIX equal rows, 24 animation frames total, portrait 1024x1536. Rows 1/2/3 walk front/right-side/back, rows 4/5/6 calm action front/right-side/back, four sequential frames each row. Same scale, proportions and baseline throughout, generous clear alpha margins in EACH cell, logical 64x64 pixel tiles. No additional row, portrait or annotations. Bold readable silhouette, crisp blocky pixel clusters, limited palette, dark green-black outlines, light upper-left. Actual transparent alpha, no external shadow, scenery, floor tile, text, grid or watermark. No soft painting."
+  }
+]

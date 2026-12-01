@@ -1,0 +1,23 @@
+
+> openworld:build
+> node scripts/build-catalog-runtime.mjs && node scripts/build-chapter-codex.mjs && tsc -p tsconfig.openworld.json --noEmit && vite build --config vite.openworld.config.ts && node scripts/version-openworld-assets.mjs
+
+Validated 408 unique entries, art, ingredients, stations and acyclic recipes; generated runtime.
+Chapter codex: 11 main quests, 14 side quests, 8 runes and 123 prepared art entries.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 143 modules transformed.
+rendering chunks...
+computing gzip size...
+public/openworld/assets/map-worker-D9MATVRE.js           115.07 kB
+public/openworld/assets/navigation-worker-CgqDC7Dy.js    115.31 kB
+public/openworld/assets/terrain-worker-CvkE6yL2.js       219.46 kB
+public/openworld/cave-sites-DywwGDGh.js                    2.62 kB │ gzip:   1.16 kB
+public/openworld/mapdev.js                                 5.19 kB │ gzip:   2.37 kB
+public/openworld/scenes.js                                 5.78 kB │ gzip:   2.74 kB
+public/openworld/openworld.js                            272.93 kB │ gzip:  81.32 kB
+public/openworld/landmarks-Cr1tz0Yr.js                   425.63 kB │ gzip: 102.56 kB
+public/openworld/chunks-WFk_vnnO.js                    1,033.39 kB │ gzip: 231.58 kB
+
+✓ built in 675ms
+Versioned openworld entry scripts and styles by SHA-256 content.

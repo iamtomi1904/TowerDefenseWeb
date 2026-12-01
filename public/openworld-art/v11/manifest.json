@@ -1,0 +1,402 @@
+[
+  {
+    "id": "animal_deer",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_boar",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_rabbit",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_squirrel",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_fox",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_wolf",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_bear",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_badger",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_hedgehog",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_pheasant",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_quail",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_owl",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_duck",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_beaver",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_otter",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_carp",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_catfish",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_trout",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_crab",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  },
+  {
+    "id": "animal_shrimp",
+    "frames": 24,
+    "columns": 4,
+    "rows": 6,
+    "cell": 64,
+    "pivot": [
+      32,
+      54
+    ],
+    "actions": [
+      "walk",
+      "action"
+    ],
+    "directions": [
+      "front",
+      "right",
+      "back"
+    ]
+  }
+]

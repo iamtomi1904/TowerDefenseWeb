@@ -1,0 +1,37 @@
+✔ queued production pays once, serializes each station, and resumes from a checkpoint (131.3975ms)
+✔ crafting without a station or duplicated equipment does not spend materials (33.2707ms)
+✔ all four armor slots persist, wear independently and contribute to defense (3.3472ms)
+✔ iron repairs require a forge and the actual recipe materials (2.3602ms)
+✔ cave drops survive save/restore and cannot be picked up from another space (4.58ms)
+✔ renewable sources grow back by game day away from the player, without erasing old saves (5.2158ms)
+✔ drops are repeatable and a 25 percent side drop matches its distribution (28.2726ms)
+✔ climate is deterministic across 10000 samples and exposes all five biomes (186.3671ms)
+✔ distant hydrology is order independent with finite sampled shores (9.5707ms)
+✔ cave ore nodes lie in reachable floor cells with deeper ores gated by depth (116.8106ms)
+✔ wildlife follows land/water habitats, saves kills and respects respawn days (2.2373ms)
+✔ station water stays in a crafted vat, is local to nearby work and is paid once (27.6146ms)
+✔ weather preview durations and all five weather modes survive a reload (3.9074ms)
+✔ arrows sweep through targets once and stop at walls without tunnelling (2.8404ms)
+✔ bow charges ammunition and durability at launch; batching arrows survives saves (40.5755ms)
+✔ ruins and camps reproduce by sector and their looted state survives saves (3.3414ms)
+✔ 47 authored resources use their own ground-registered art, excluding water terrain (1260.1674ms)
+✔ every source drops only its authored materials; pickup and save retain all new raw identities (52.2116ms)
+✔ all live nature sprites have matching, varied front-facing unit normals (2565.5827ms)
+✔ forest elevation preserves the camp and produces mountains, connected wet channels and varied stands deterministically (412.4305ms)
+✔ wildlife designs have 20 species and 40 unique materials with explicit habitats and acquisition (11.8321ms)
+✔ a tree takes five barehand hits and drops logs instead of crediting inventory (23.0611ms)
+✔ tools reduce tree hits; every impact consumes durability; a broken tool gives no bonus (4.3726ms)
+✔ discarding materials preserves counts, pickup is spatial and interior loot stays separate (7.6399ms)
+✔ discarded gear keeps its exact identity and durability, cannot stay equipped or be duplicated (16.6409ms)
+✔ ground items and partial resource damage survive reload; invalid drops are rejected (2.9946ms)
+✔ prototype water flasks are removed during migration and cannot be made from wood (2.2169ms)
+✔ without a bottle drinking requires a nearby water source and consumes no imaginary flask (3.2625ms)
+✔ an axe cannot substitute for a mining pick, and flowers drop fiber rather than logs (3.8111ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6102.69

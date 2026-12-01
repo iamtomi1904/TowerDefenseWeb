@@ -1,0 +1,22 @@
+
+> openworld:build
+> node scripts/build-catalog-runtime.mjs && tsc -p tsconfig.openworld.json --noEmit && vite build --config vite.openworld.config.ts && node scripts/version-openworld-assets.mjs
+
+Validated 338 unique entries, art, ingredients, stations and acyclic recipes; generated runtime.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 112 modules transformed.
+rendering chunks...
+computing gzip size...
+public/openworld/assets/map-worker-Chb1UVqr.js         108.88 kB
+public/openworld/assets/navigation-worker-BUHJeN7d.js  109.11 kB
+public/openworld/assets/terrain-worker-vPCFsl0F.js     211.54 kB
+public/openworld/cave-sites-D7_MQC-E.js                  2.26 kB │ gzip:   1.04 kB
+public/openworld/mapdev.js                               3.53 kB │ gzip:   1.72 kB
+public/openworld/scenes.js                               5.77 kB │ gzip:   2.74 kB
+public/openworld/openworld.js                          167.05 kB │ gzip:  50.29 kB
+public/openworld/landmarks-BMFdPC2D.js                 374.06 kB │ gzip:  89.12 kB
+public/openworld/chunks-Bzc-qOaW.js                    826.03 kB │ gzip: 182.32 kB
+
+✓ built in 1.00s
+Versioned openworld entry scripts and styles by SHA-256 content.

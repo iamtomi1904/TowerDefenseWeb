@@ -1,0 +1,41 @@
+[
+  {
+    "id": "npc_herbalist_mo",
+    "actor": true,
+    "description": "A middle-aged herbalist woman, dark hair in a bun with moss-green headscarf, warm brown apron dress, wicker herb basket on back with mint leaves and blue bell flowers, three tiny glass medicine bottles on belt. Last three action rows: takes out, offers, puts back a potion.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). A middle-aged herbalist woman, dark hair in a bun with moss-green headscarf, warm brown apron dress, wicker herb basket on back with mint leaves and blue bell flowers, three tiny glass medicine bottles on belt. Last three action rows: takes out, offers, puts back a potion. EXACTLY FOUR equal columns by SIX equal rows, 24 frames total, portrait canvas 1024x1536. Rows 1/2/3 walking front/right-side/back; rows 4/5/6 action front/right-side/back. FOUR consecutive poses per row. Same proportions, baseline and scale in all cells, clear alpha margins inside EACH tile, logical 64x64 pixels. No extra seventh row, character portrait or design annotations. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "npc_hunter_khai",
+    "actor": true,
+    "description": "A tall slim young male forest hunter, dark brown leather tunic, gray wolf-fur scarf, brown hair, bow across BACK, side quiver, ivory bandage on LEFT arm. Last three action rows: draws arrow, draws bow, releases, lowers bow.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). A tall slim young male forest hunter, dark brown leather tunic, gray wolf-fur scarf, brown hair, bow across BACK, side quiver, ivory bandage on LEFT arm. Last three action rows: draws arrow, draws bow, releases, lowers bow. EXACTLY FOUR equal columns by SIX equal rows, 24 frames total, portrait canvas 1024x1536. Rows 1/2/3 walking front/right-side/back; rows 4/5/6 action front/right-side/back. FOUR consecutive poses per row. Same proportions, baseline and scale in all cells, clear alpha margins inside EACH tile, logical 64x64 pixels. No extra seventh row, character portrait or design annotations. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "npc_smith_dong",
+    "actor": true,
+    "description": "A stocky muscular middle-aged male blacksmith, tanned skin, short dark hair and beard, rust-red rolled sleeve shirt, dark leather apron and sturdy boots. Last three action rows: raises small iron hammer, strikes, tiny orange sparks, rests.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). A stocky muscular middle-aged male blacksmith, tanned skin, short dark hair and beard, rust-red rolled sleeve shirt, dark leather apron and sturdy boots. Last three action rows: raises small iron hammer, strikes, tiny orange sparks, rests. EXACTLY FOUR equal columns by SIX equal rows, 24 frames total, portrait canvas 1024x1536. Rows 1/2/3 walking front/right-side/back; rows 4/5/6 action front/right-side/back. FOUR consecutive poses per row. Same proportions, baseline and scale in all cells, clear alpha margins inside EACH tile, logical 64x64 pixels. No extra seventh row, character portrait or design annotations. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "npc_fisher_chai",
+    "actor": true,
+    "description": "An elderly Vietnamese-inspired forest fisherman, ivory straw conical hat, brown straw rain cape, gray beard, simple warm brown clothes, bamboo fishing rod. Last three action rows: raises rod, casts line, line flies forward, holds rod.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). An elderly Vietnamese-inspired forest fisherman, ivory straw conical hat, brown straw rain cape, gray beard, simple warm brown clothes, bamboo fishing rod. Last three action rows: raises rod, casts line, line flies forward, holds rod. EXACTLY FOUR equal columns by SIX equal rows, 24 frames total, portrait canvas 1024x1536. Rows 1/2/3 walking front/right-side/back; rows 4/5/6 action front/right-side/back. FOUR consecutive poses per row. Same proportions, baseline and scale in all cells, clear alpha margins inside EACH tile, logical 64x64 pixels. No extra seventh row, character portrait or design annotations. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "npc_hunter_khai_wounded",
+    "description": "ONE wounded young forest hunter seated and leaning forward, dark brown leather tunic, gray wolf-fur scarf, short brown hair, bow and quiver resting at his side, LEFT arm in ivory bandage with a tiny muted red stain. Tired but alive face, no gore or scene.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). ONE wounded young forest hunter seated and leaning forward, dark brown leather tunic, gray wolf-fur scarf, short brown hair, bow and quiver resting at his side, LEFT arm in ivory bandage with a tiny muted red stain. Tired but alive face, no gore or scene. ONE isolated sprite centered on square canvas, generous alpha margins, logical 64x64 pixel design, no collection. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "furn_tanning_rack",
+    "description": "ONE rustic early survival leather tanning station: sturdy wooden rectangular A-frame, a broad pale brown animal hide stretched on cord loops, small side shelf with a blunt bone scraper and a shallow bark bowl of dark tan liquid. Isometric crafted functional furniture, no human or floor tile.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). ONE rustic early survival leather tanning station: sturdy wooden rectangular A-frame, a broad pale brown animal hide stretched on cord loops, small side shelf with a blunt bone scraper and a shallow bark bowl of dark tan liquid. Isometric crafted functional furniture, no human or floor tile. ONE isolated sprite centered on square canvas, generous alpha margins, logical 64x64 pixel design, no collection. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  },
+  {
+    "id": "tanned_leather",
+    "description": "ONE neatly folded roll of supple finished warm brown tanned leather, smooth matte surface with a few pale stitch holes along one edge, no fur, no living animal, no tools.",
+    "prompt": "Native transparent pixel-art asset matching the supplied isometric game reference (STYLE ONLY). ONE neatly folded roll of supple finished warm brown tanned leather, smooth matte surface with a few pale stitch holes along one edge, no fur, no living animal, no tools. ONE isolated sprite centered on square canvas, generous alpha margins, logical 64x64 pixel design, no collection. Bold readable silhouettes, dark green-black outlines, limited palette, crisp square clustered shading, top-left light. No soft painting, captions, watermark, backdrop, floor tile, external cast shadow or grid. Actual transparent alpha."
+  }
+]

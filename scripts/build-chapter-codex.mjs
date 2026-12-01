@@ -1,0 +1,46 @@
+import {CHAPTER_CREATURES}from '../src/openworld/chapter-creatures.ts';
+import {CHAPTER_BOSSES}from '../src/openworld/chapter-encounters.ts';
+import fs from 'node:fs/promises';
+import {OPENING_QUESTS,SIDE_QUESTS} from '../src/openworld/story-chapter.ts';
+import {RUNES,SPELLS,MOON_NAMES} from '../src/openworld/magic.ts';
+import {HANDCRAFTED_SITES} from '../src/openworld/handcrafted-sites.ts';
+import {CHAPTER_ART} from '../src/openworld/chapter-art.ts';
+import {CHAPTER_RESOURCE_SOURCES} from '../src/openworld/chapter-resources.ts';
+const catalog=JSON.parse(await fs.readFile('public/forest-catalog.json','utf8'));
+const data={version:4,creatures:CHAPTER_CREATURES,bosses:CHAPTER_BOSSES,processes:catalog.processes??{},chapterRecipes:catalog.entries.filter(e=>e.image.startsWith('/openworld-art/v40/')&&e.recipe),names:Object.fromEntries(catalog.entries.map(e=>[e.id,e.name])),stations:catalog.stations,main:OPENING_QUESTS,side:SIDE_QUESTS,runes:RUNES,spells:SPELLS,moon:MOON_NAMES,sites:HANDCRAFTED_SITES,art:CHAPTER_ART};
+const guide={
+ L01:['beacon_ember','Đọc bia bên ngọn đèn để bắt đầu hành trình của người mang Tàn Lửa.'],
+ L02:['lam_sap_root','Vào hang gần Đèn Hiệu để tìm Nhựa Lam và khám phá bích họa dưới rễ cây.'],
+ L03:['npc_elder_lau','Qua cổng tre treo đèn lam, tìm bảng việc gần chợ để xem lời nhắn của Lão Chài, Bà Mơ và Đồng. Giữa làng có bia đá khắc hình ngọn lửa. Ven sông có bến ván gỗ, nhận ra nhờ hai cụm lau cạnh lối xuống nước.'],
+ L04:['nature_lam_crystal_s','Giếng đá cũ và bờ ruộng phủ rêu đánh dấu nền làng. Trong vòng 12 bước quanh Lam Tinh ở giữa thung lũng, cây trồng lớn nhanh hơn 20%. Từ 05:00 đến 06:00, hạt sáng lam bay lên quanh Nút Mạch.'],
+ L05:['nature_blue_bell','Ban ngày, bướm bay giữa hoa chuông, tầm xuân, bạc hà, bông và lanh. Đọc chữ khắc trên trụ gãy. Lúc 21:00, đứng giữa hình ấn do đom đóm kết thành để nhận Cảm ngộ Đồng Hoa.'],
+ L06:['lm_council_table','Sau khi học chuông Mộc Linh, dùng đòn thường gõ bảy phiến đá theo bích họa ở Hang Rễ Cổ. Lúc bình minh, bóng trên sân chỉ phiến kế tiếp. Nửa đêm, ma trơi bay quanh những tảng đá đang lơ lửng.'],
+ L07:['lm_armillary','Quan sát Thiên Cầu trên tháp. Bốn trang nhật ký tàn tích còn dẫn tới một rương gần chân tháp.'],
+ L08:['lm_lake_shrine','Nhìn mặt gương để tìm bốn đá bước dẫn tới Lươn Chúa. Sen Trăng nở từ 22:00 đến trước 02:00.'],
+ L09:['lm_bridge_broken','Kiểm tra nhịp giữa bị sập để biết vật liệu sửa cầu qua sông Ngân Lam.'],
+ L10:['/openworld-art/v39/prop_tent_torn.png','Xem dấu ấn bằng tro trên thân cây và đọc trang cuối của Khải. Nhật ký ghi lại đường đến hang sói.'],
+ L11:['spirit_water_source','Cầu vồng hiện từ 06:00 đến trước 09:00. Từ 18:00 đến trước 18:30, nước chảy ngược và để lộ hốc đá phía bắc.'],
+ L12:['/openworld-art/v39/summit-telescope.png','Đứng yên cạnh kính ngắm đồng trong năm giây để nghe giai điệu của ấn Phong.'],
+ L12b:['lm_crystal_mirror','Xoay bốn gương để dẫn tia sáng. Dùng Ánh Lam làm sạch chiếc gương bị Mục bám.'],
+ L13:['nature_black_root','Sương tím rút thể lực và gây nhiễm độc nếu ở lâu. Ánh Lam mở khoảng trống quanh bạn và giúp la bàn chỉ đường trở lại. Thuốc kháng Mục bảo vệ bạn khi đi qua sương. Đất bùn làm bước chân chậm và lạnh hơn.'],
+ L13b:['lm_sunken_shrine','Tìm ba cột thanh tẩy trong đền để đối mặt với Vua Slime Mục.'],
+ L14:['monster_wolf_alpha','Cửa hang sói nằm ở sườn đông, tại (270, 300). Dấu vết của Khải dẫn tới đây.'],
+ L15:['lm_mother_tree_sleep','Theo dấu Mục Khí đến Cây Mẹ. Rễ cổ khô nằm ở rìa khu rừng quanh gốc.'],
+ L16N:['lm_border_gate','Cổng biên giới phía bắc nằm giữa rừng thông tuyết.'],
+ L16E:['lm_border_gate','Đèn Hiệu thứ hai đánh dấu mốc mở Cổng Đông của Chương 1.'],
+ L16S:['lm_border_gate','Mốc biên giới ở rìa phía nam Rừng Khởi Nguyên.'],
+ L16W:['lm_border_gate','Mốc biên giới ở rìa phía tây Rừng Khởi Nguyên.'],
+ L17:['lm_spirit_hollow','Nghe chuông vỏ hạt rồi gõ lại từng giai điệu của Mộc Linh.'],
+ L18:['lm_whisper_well','Lắng nghe từ 20:00 đến trước 04:00. Dâng một Lam Tinh để xin manh mối về rương.'],
+ L19:['lm_petrified_person_b','Trong vòng chín cây người, năm cây có hoa lam giữ ký ức. Tưới một Nhựa Lam vào mỗi gốc ấy.'],
+ L20:['lm_floating_stone_m','Đánh đá cộng hưởng để hạ ba bậc trong mười giây. Lần lượt nhảy qua bảy bậc.'],
+ L21:['lm_moon_gate','Trở lại trong ba đêm trăng tròn khác nhau, từ 19:00 đến trước 05:00, để ghi chòm sao.'],
+};
+data.sites=HANDCRAFTED_SITES.map(site=>{
+ const [art,hint]=guide[site.code];
+ const image=art.startsWith('/')?art:CHAPTER_ART[art].icon;
+ const sources=CHAPTER_RESOURCE_SOURCES.filter(r=>r.x===site.x&&r.z===site.z);
+ return {...site,image,hint,sources};
+});
+await fs.writeFile('public/chapter-codex.json',JSON.stringify(data,null,2)+'\n');
+console.log('Chapter codex: 11 main quests, 14 side quests, 8 runes and '+Object.keys(CHAPTER_ART).length+' prepared art entries.');

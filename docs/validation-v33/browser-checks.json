@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "previewIsolated": true,
+  "observed": [
+    "Click movement to village doorway",
+    "G enters a separate furnished room",
+    "G restores outdoor position",
+    "Selecting grass seed enables use and switches to planting",
+    "G enters and exits the cave",
+    "Catalog lists 333 entries and 50 natural resources",
+    "New nature_ice icon loads at 320 px",
+    "21 animated species gallery loads; no captured error/warn logs"
+  ],
+  "limits": [
+    "Full crop cycle and spearfishing verified in controlled state tests; browser checks covered integration controls and rendering."
+  ]
+}

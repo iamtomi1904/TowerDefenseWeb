@@ -58,22 +58,27 @@ export class ActionEffects {
     this.root.add(mesh); this.slashes.push({mesh, life: 0.24, direction: direction.clone().normalize()});
   }
 
-  impact(x: number, y: number, z: number, kind: PropKind): void {
+  impact(x: number, y: number, z: number, kind: PropKind|string): void {
     // Short radial glint at the actual contact; debris remains material-specific.
     for (let i = 0; i < 8; i++) {
       const angle = i * Math.PI / 4;
       this.emit(x, y + 0.9, z, '#fff3c4', i % 2 ? 0.10 : 0.16,
         Math.cos(angle) * 4, Math.sin(angle) * 4, 0, 0.10, 0);
     }
-    const stone = kind === 'boulder' || kind === 'ruin_pillar';
-    const slime = kind === 'blue_slime';
-    const colors = stone ? ['#d8d9ca', '#9fa7a5', '#f7e6bc'] : slime ? ['#4ccae0', '#a8f2ec', '#2797bd'] : ['#a6dc5d', '#5ba74a', '#b8864f'];
+    const stone = kind === 'boulder' || kind === 'ruin_pillar' || kind.startsWith('nature_')&&/iron|copper|tin|coal|stone|quartz|geode|granite/.test(kind);
+    const slime = kind === 'blue_slime',animal=kind.startsWith('animal_');
+    const colors = stone ? ['#d8d9ca', '#9fa7a5', '#f7e6bc'] : slime ? ['#4ccae0', '#a8f2ec', '#2797bd'] : animal?['#d7bf97','#a28a70','#f1ddbd']:['#a6dc5d', '#5ba74a', '#b8864f'];
     for (let i = 0; i < 24; i++) {
       const angle = this.rng() * Math.PI * 2, speed = 0.8 + this.rng() * 2.5;
       this.emit(x, y + 0.5 + this.rng() * 1.1, z, colors[i % 3], 0.07 + this.rng() * 0.11,
         Math.cos(angle) * speed, 1.3 + this.rng() * 3, Math.sin(angle) * speed, 0.35 + this.rng() * 0.55, 7);
     }
     this.ring(x, y + 0.08, z, stone ? '#e9d8af' : slime ? '#80dfeb' : '#d8cf91', 0.7, 12);
+  }
+
+  station(x:number,y:number,z:number,heated:boolean){for(let i=0;i<3;i++)this.emit(x+(this.rng()-.5)*.5,y+1,z+(this.rng()-.5)*.5,heated?'#ffd48a':'#dbc092',.055,(this.rng()-.5)*.3,.8+this.rng()*.4,(this.rng()-.5)*.3,.3,heated?-.3:2);}
+  finisher(x:number,y:number,z:number):void {
+    this.ring(x,y+0.12,z,'#ffe5a6',4.2,24);
   }
 
   private ring(x: number, y: number, z: number, color: string, speed: number, count: number): void {

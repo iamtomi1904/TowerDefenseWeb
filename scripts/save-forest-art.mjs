@@ -1,0 +1,11 @@
+import sharp from 'sharp';
+import {copyFile, mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const [id, source] = process.argv.slice(2);
+if (!/^[a-z][a-z0-9_]*$/.test(id) || !source) throw Error('Invalid art arguments');
+await mkdir('assets/openworld/v6', {recursive:true});
+await mkdir('public/openworld-art/v6', {recursive:true});
+const original = resolve(`assets/openworld/v6/${id}-source.png`);
+if (resolve(source) !== original) await copyFile(source, original);
+await sharp(original).trim({threshold:8}).resize(320,320,{fit:'contain',background:{r:0,g:0,b:0,alpha:0},kernel:'nearest'}).png().toFile(`public/openworld-art/v6/${id}.png`);
+console.log(`Saved ${id}`);

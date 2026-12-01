@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {TerrainField} from '../src/openworld/terrain.ts';
+import {WORLD_PRESETS} from '../src/openworld/presets.ts';
+import {HANDCRAFTED_SITES,STORY_ROADS,storyRoadPoint} from '../src/openworld/handcrafted-sites.ts';
+import {findRoad} from '../src/openworld/roads.ts';
+import {reachableTargets} from '../src/openworld/reachability.ts';
+const seed=20261125,preset={...WORLD_PRESETS['video-grove'].terrain,forestLandscape:true,generationVersion:2,chapterOne:true};
+const field=new TerrainField(preset,seed),world={heightAt:(x,z)=>field.roadHeightAt(x,z),waterLevel:preset.waterLevel};
+const sites=HANDCRAFTED_SITES.map(s=>({id:s.id,code:s.code,name:s.name,x:s.x,z:s.z,y:field.heightAt(s.x,s.z),biome:field.biomeAt(s.x,s.z).id,flatRadius:s.flatRadius,areaRadius:s.areaRadius}));
+const roads=STORY_ROADS.map(([a,b])=>{const path=findRoad(storyRoadPoint(a),storyRoadPoint(b),world);assert.ok(path?.length,a+' → '+b+' unreachable');return {from:a,to:b,points:path.length};});
+assert.equal(sites.length,26);const connectivity=reachableTargets(field,sites.map(s=>({...s,kind:'landmark'})),750);
+assert.equal(connectivity.total,26);assert.ok(connectivity.targets.filter(s=>!s.reached).every(s=>s.id==='lm:l08'),'A land landmark has no walkable approach');
+const report={version:39,source:'Spec-Rung-Khoi-Nguyen-v4',seed,sites,roads,connectivity,notes:['Roads to L08 stop on the bank. Island access uses swimming.','Road validation checks terrain, not dynamic trees, furniture or combat.','Saved constructions override story terrain; biome and data positions remain canonical.']};
+const dir=new URL('../docs/validation-v39/',import.meta.url);await fs.mkdir(dir,{recursive:true});await fs.writeFile(new URL('chapter-one.json',dir),JSON.stringify(report,null,2)+'\n');console.log('Chapter one: '+sites.length+' coordinates, '+roads.length+' terrain road links, '+connectivity.reached+'/'+connectivity.total+' walkable points (lake island requires swimming); wrote docs/validation-v39/chapter-one.json');

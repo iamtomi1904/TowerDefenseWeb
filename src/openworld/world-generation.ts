@@ -1,9 +1,18 @@
+import {LruMap} from './lru.ts';
+import {NATURE_RULES} from './catalog-data.ts';
+import {hasNaturalFooting} from './forest-placement.ts';
+import {forestResource} from './forest-data.ts';
+import {allowsHabitat, type HabitatSample} from './forest-ecology.ts';
 import {createRng, Noise2D, smoothstep} from './noise.ts';
 import type {PropKind, PropRule} from './presets';
 
 export interface PropTerrain {
-  heightAt(x: number, z: number): number;
+  storyVegetationAt?(x:number,z:number):number;
+  biomeAt?(x:number,z:number,y?:number):{blend:Record<string,number>};
+  roads?:{at(x:number,z:number):boolean};heightAt(x: number, z: number): number;
   slopeAt(x: number, z: number): number;
+  habitatAt?(x:number,z:number):HabitatSample;
+  watercourseAt?(x: number, z: number): {distance: number; width: number; kind: 'river' | 'stream'};
 }
 
 export interface GeneratedProp {
@@ -39,18 +48,24 @@ export class WorldDistribution {
   }
   probability(kind: PropKind, x: number, z: number): number {
     const {forest, stone} = this.sample(x, z);
-    if (kind === 'boulder' || kind === 'ruin_pillar') return 0.12 + stone * 0.85;
+    const nature=forestResource(kind);
+    if(nature){
+      const species=0.5+this.vegetation.fbm(x*0.009+hashText(kind)%997,z*0.009,2)*0.8;
+      const patch=smoothstep(0.32,0.62,species);
+      return ((NATURE_RULES as Record<string,{rarity:string}>)[kind]?.rarity==='Hiếm'?.35:1)*(nature.mineral?0.12+stone*0.85:nature.tree?0.07+smoothstep(0.22,0.7,forest)*0.93:0.25+forest*0.5)*(0.12+patch*0.88);
+    }
+    if (['boulder', 'ruin_pillar', 'iron_ore', 'clay', 'pebble'].includes(kind)) return 0.12 + stone * 0.85;
     if (kind === 'mushroom' || kind === 'fallen_log' || kind === 'stump') return 0.1 + forest * 0.8;
     if (kind === 'flower_patch') return 0.75 - forest * 0.55;
     if (kind === 'blue_slime') return 0.3 + forest * 0.25;
-    return 0.1 + forest * 0.88;
+    return 0.07 + smoothstep(0.22,0.7,forest) * 0.93;
   }
 }
 
 /** Deterministic global candidate cells, with spacing resolved across chunk borders. */
 export class WorldPropGenerator {
   readonly distribution: WorldDistribution;
-  private cache = new Map<string, GeneratedProp | null>();
+  private cache = new LruMap<string,GeneratedProp|null>(20000);
   private seed: number;
   private terrain: PropTerrain;
   private rules: readonly PropRule[];
@@ -73,18 +88,22 @@ export class WorldPropGenerator {
     const chance = rng();
     const scale = rule.scaleRange[0] + (rule.scaleRange[1] - rule.scaleRange[0]) * rng();
     const rotY = rng() * Math.PI * 2;
-    const priority = rng();
+    const nature=forestResource(rule.kind);const priority = rng()*.5+(nature?.tree?0:.5);
     let result: GeneratedProp | null = null;
     if (rule.density > 0 && Math.hypot(x, z) >= 5.5 &&
         !((Math.abs(x) < 2.2 && Math.abs(z) < 10.5) || (Math.abs(z) < 2.2 && Math.abs(x) < 10.5)) &&
         chance < this.distribution.probability(rule.kind, x, z)) {
       const y = this.terrain.heightAt(x, z);
-      if (y >= rule.minHeight && y <= rule.maxHeight && this.terrain.slopeAt(x, z) <= rule.maxSlope) {
+      const sample=this.terrain.habitatAt?.(x,z);
+      const habitat= !forestResource(rule.kind) || (!!sample && allowsHabitat(rule.kind,sample));
+      const blend=this.terrain.biomeAt?.(x,z,y).blend,affinity=nature?.tree?(rule.kind.includes('pine')||rule.kind.includes('cedar')?['taiga','temperate']:['temperate','wetland']):nature?.mineral?['highland','dry']:['temperate','wetland','coast'];
+      const density=(blend?.temperate===undefined?1:.5+.5*Math.min(1,affinity.reduce((n,id)=>n+(blend[id]??0),0)))*(this.terrain.storyVegetationAt?.(x,z)??1);
+      if (chance<density&&!this.terrain.roads?.at(x,z)&&habitat && y >= rule.minHeight && y <= rule.maxHeight && this.terrain.slopeAt(x, z) <= rule.maxSlope) {
         result = {id, kind: rule.kind, x, y: y - 0.04, z, scale, rotY, priority,
           spacing: Math.max(rule.minSpacing, rule.colliderRadius * scale * 2)};
       }
     }
-    if (this.cache.size >= 40000) this.cache.clear();
+    if(this.cache.size>=40000){let count=0;for(const key of this.cache.keys()){this.cache.delete(key);if(++count>=2000)break;}}
     this.cache.set(id, result);
     return result;
   }
@@ -99,6 +118,13 @@ export class WorldPropGenerator {
       }
     }
     return out;
+  }
+  /** Supplementary scenery must yield to every original candidate, without changing its layout. */
+  hasCandidateNear(x:number,z:number,spacing:number):boolean{
+    return this.rules.some(rule=>{
+      const radius=Math.max(spacing,rule.minSpacing,rule.colliderRadius*rule.scaleRange[1]*2);
+      return this.neighbors(rule,x,z,radius).some(item=>Math.hypot(item.x-x,item.z-z)<Math.max(spacing,item.spacing));
+    });
   }
   generateChunk(cx: number, cz: number, chunkSize: number): GeneratedProp[] {
     const minX = cx * chunkSize, minZ = cz * chunkSize;
@@ -119,7 +145,7 @@ export class WorldPropGenerator {
           }
           if (blocked) break;
         }
-        if (!blocked) out.push(item);
+        if (!blocked&&hasNaturalFooting(item.kind,item.x,item.z,item.scale,rule.colliderRadius,this.terrain)) out.push(item);
       }
     }
     return out;

@@ -1,3 +1,4 @@
+import {gameSettings} from './game-settings.ts';
 import * as THREE from 'three';
 import type {TerrainField} from './terrain';
 import {ImpactFeedback} from './impact-feedback';
@@ -14,9 +15,12 @@ export class WorldCameraController {
   readonly isoCamera: THREE.OrthographicCamera;
   readonly perspCamera: THREE.PerspectiveCamera;
 
+  maxIsoZoom=32;
+  private yawTarget=this.yaw;
   private isDragging = false;
   private lastX = 0;
   private lastY = 0;
+  private previousFocus:THREE.Vector3|null=null;private lead=new THREE.Vector3();
   private targetPos = new THREE.Vector3();
   private desiredCamPos = new THREE.Vector3();
   readonly impact = new ImpactFeedback();
@@ -54,7 +58,7 @@ export class WorldCameraController {
       this.lastX = e.clientX;
       this.lastY = e.clientY;
 
-      this.yaw -= dx * 0.0065;
+      this.yaw -= dx * 0.0065;this.yawTarget=this.yaw;
       if (this.mode === 'third-person') {
         this.pitch = THREE.MathUtils.clamp(this.pitch + dy * 0.0055, 0.14, 1.25);
       } else {
@@ -67,7 +71,7 @@ export class WorldCameraController {
       (e) => {
         e.preventDefault();
         if (this.mode === 'isometric') {
-          this.isoZoom = THREE.MathUtils.clamp(this.isoZoom + e.deltaY * 0.012, 7.5, 32);
+          this.isoZoom = THREE.MathUtils.clamp(this.isoZoom + e.deltaY * 0.012, 7.5, this.maxIsoZoom);
           this.resize();
         } else {
           this.perspDistance = THREE.MathUtils.clamp(this.perspDistance + e.deltaY * 0.01, 5.5, 28);
@@ -95,7 +99,7 @@ export class WorldCameraController {
   }
 
   rotateStep(deltaYaw: number): void {
-    this.yaw += deltaYaw;
+    this.yawTarget += deltaYaw;
   }
 
   resize(): void {
@@ -111,9 +115,11 @@ export class WorldCameraController {
   }
 
   update(focus: THREE.Vector3, dt: number, terrain: TerrainField): void {
+    this.yaw=THREE.MathUtils.damp(this.yaw,this.yawTarget,12,dt);
     // Remove last frame's presentation offset before smoothing, including mode switches.
     if (this.shakenCamera) this.shakenCamera.position.sub(this.shakeOffset);
-    const lookTarget = new THREE.Vector3(focus.x, focus.y + 1.2, focus.z);
+    const velocity=this.previousFocus?focus.clone().sub(this.previousFocus):new THREE.Vector3();if(velocity.length()>5)velocity.set(0,0,0);else velocity.multiplyScalar(.18/Math.max(.001,dt)).clampLength(0,1.6);velocity.y=0;this.lead.lerp(velocity,Math.min(1,dt*5));this.previousFocus=focus.clone();
+    const lookTarget = new THREE.Vector3(focus.x, focus.y + 1.2, focus.z).add(this.lead);
     this.targetPos.lerp(lookTarget, Math.min(1, dt * 11));
 
     const dist = this.mode === 'isometric' ? 60 : this.perspDistance;
@@ -134,7 +140,7 @@ export class WorldCameraController {
     cam.position.lerp(this.desiredCamPos, Math.min(1, dt * 14));
     cam.lookAt(this.targetPos);
     const shake = this.impact.advance(dt);
-    this.shakeOffset.set(shake.x, shake.y, 0).applyQuaternion(cam.quaternion);
+    this.shakeOffset.set(shake.x*gameSettings.shake, shake.y*gameSettings.shake, 0).applyQuaternion(cam.quaternion);
     cam.position.add(this.shakeOffset);
     cam.updateMatrixWorld();
     this.shakenCamera = cam;

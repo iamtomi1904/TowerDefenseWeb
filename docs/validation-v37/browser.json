@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "method": "Manual UI through CUA on localhost:3011; gameplay confined to preview=1&debug=1",
+  "character": {
+    "viewports": [{"width":1920,"height":1080,"panelWidth":1362,"panelScrollWidth":1362},{"width":1024,"height":576,"panelWidth":970,"panelScrollWidth":970,"panelHeight":538,"panelScrollHeight":1375}],
+    "title": "NHÂN VẬT",
+    "slots": 11,
+    "paperdoll": "shared world avatar with beige cloth, brown boots, hat raised above face",
+    "keyboardEquip": {"item":"bark_vest","defenseBefore":11,"previewDelta":4,"defenseAfter":15},
+    "pause": "clock, needs and HP unchanged while character sheet open across observations"
+  },
+  "base": {"nightLampLights":3,"lightPools":11,"nightTotalEmittingPointLights":4,"dayLampLights":0,"dayTotalEmittingPointLights":1,"budget":4,"invalidSlimesObserved":0,"note":"Counts actively emitting outdoor lights, not total allocated PointLight objects"},
+  "cave": {"enteredAndExitedWithG":true,"floorAndWallsReadable":true,"brightnessTested":0.85,"brightnessRestored":0.55},
+  "merchant": {"chosenNPC":"An","selectionFromMultipleNearby":true,"soldWood":5,"coinsBefore":0,"coinsAfter":5,"isolatedPreview":true},
+  "respawn": {"deathFixtureHp":0,"clickedWithMouse":true,"resultHp":100,"resultMaxHp":100,"note":"Button waits for scene readiness; background browser delayed loading, enabled when window was shown"},
+  "encyclopedia": {"entries":353,"ringShowsMaxHp":4,"ringRequiresForgeAndAnvil":true,"undefinedMiningStatRemoved":true},
+  "performance": {
+    "viewport":[1280,720],
+    "quality":"high",
+    "foregroundWalkingTrial":{"frames":1020,"uniqueExteriorRegions":6,"regionWidth":28,"teleports":false,"meanFps":42,"maxFrameMs":1016.6,"framesOver33Ms":18},
+    "last600Frames":{"meanFps":60,"medianFps":60,"p95FrameMs":16.8,"maxFrameMs":33.3,"lastCpuMs":3.1,"lastRenderMs":3.3,"lastDrawCalls":73},
+    "strictNoFrameOver33Acceptance":false,
+    "caveats":"Includes browser scheduling. Earlier background-only 1 FPS and mixed teleport/scene-switch measurements are excluded from this walking trial. No assertion of stable 60 FPS over the complete trip."
+  },
+  "physicalGamepadTested":false,
+  "threeSceneColorAcceptanceMeasured":false,
+  "finalConsoleErrorsWarnings":[],
+  "oldSaveReadOnlyObservation":{"day":1,"clock":"13:42","wood":21,"heldTool":"good_axe","durability":160,"houseDistance":115,"terrainVersion":1,"playOrUpgradeClicked":false},
+  "cleanup":{"temporaryViewportReset":true,"qaTabClosed":true,"normalGameLeftAtMenu":true,"originalUserTabsPreserved":true}
+}

@@ -1,0 +1,14 @@
+{
+  "version": 39,
+  "date": "2026-11-29",
+  "isolatedPreview": true,
+  "realJourneyWrittenByQA": false,
+  "opening": {"steleKeyboardESpace": true, "emberBeforeTutorialRemembered": true, "questTwoAfterTutorial": true, "manaShownAfterEmberQuest": true},
+  "journal": {"keyboardK": true, "escapeCloses": true, "narrowLayoutInspected": true, "desktop1280x720Inspected": true},
+  "hud": {"manaCyan": true, "narrow528x730UtilitiesDoNotCoverHealthOrManaAfterFix": true},
+  "village": {"giaLauDialogueCompleted": true, "smithRenamedDongObserved": true},
+  "art": {"altarFlameSteleInGame": true, "foregroundDitherShowsPlayer": true},
+  "workersAfterMountFix": {"gameEntered": true, "explorationMapRendered": true, "mapdevResultReceived": true, "mapdevReached": 426, "mapdevTotal": 427},
+  "consoleErrorsInInspectedGameAndMapdevTabs": [],
+  "notValidated": ["Complete chapter", "Full puzzle and boss content", "All landmark colliders and sprites", "External 30–60 minute playtest", "M5 performance regression limit"]
+}

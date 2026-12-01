@@ -1,0 +1,16 @@
+✔ global species batches preserve live slots, colors and shadow sources across growth and chunk eviction (38.8477ms)
+✔ a 100,000-cell explored world rasterizes only the requested regions and preserves negative coordinates (510.7477ms)
+✔ worker scenery survives structured clone and repeated jobs reproduce the same geometry and decoration (245.8431ms)
+✔ road search rejects corner cutting and finds a narrow bank crossing without a second whole search (5.2201ms)
+✔ scenery jobs respect the frame budget and cancelled work cannot commit to a departed chunk (3.7456ms)
+(node:27796) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ partly installed terrain is released on cancellation and only completed chunks count as ready (122.0413ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2320.4023
