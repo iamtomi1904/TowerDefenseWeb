@@ -1,0 +1,563 @@
+{
+  "seed": 20261125,
+  "chapterOne": true,
+  "generationVersion": 2,
+  "scope": "Terrain/foundations only; does not prove sprite colliders, swimming or interior access.",
+  "passed": true,
+  "rows": [
+    {
+      "code": "L01",
+      "name": "Đèn Hiệu Khởi Nguyên",
+      "x": 0,
+      "z": 0,
+      "center": 0,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 1000000,
+      "surfaceWaterDistance": 98.95453501482385,
+      "nearestProcedural": {
+        "id": "town:origin",
+        "distance": 80
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 0,
+      "exceptions": [
+        "Nền gốc / cao độ 0 được chốt tại §3.4; giữ ít nhất một phần bậc trên nước."
+      ],
+      "issues": []
+    },
+    {
+      "code": "L02",
+      "name": "Hang Rễ Cổ",
+      "x": 16,
+      "z": -8,
+      "center": 0,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 1000000,
+      "surfaceWaterDistance": 82.21921916437786,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-1",
+        "distance": 75.28612089887484
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 0,
+      "exceptions": [
+        "Nền gốc / cao độ 0 được chốt tại §3.4; giữ ít nhất một phần bậc trên nước."
+      ],
+      "issues": []
+    },
+    {
+      "code": "L03",
+      "name": "Làng Bến Lau",
+      "x": -80,
+      "z": 0,
+      "center": 1.7,
+      "flatSpan": 1.7,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 249.64751314754017,
+      "surfaceWaterDistance": 44.944410108488455,
+      "nearestProcedural": {
+        "id": "well:-1:-1",
+        "distance": 100.01999800039991
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 1,
+      "exceptions": [
+        "Nền gốc / cao độ 0 được chốt tại §3.4; giữ ít nhất một phần bậc trên nước."
+      ],
+      "issues": []
+    },
+    {
+      "code": "L04",
+      "name": "Thung Lũng Bình Minh",
+      "x": 70,
+      "z": 50,
+      "center": 0,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 107.28067619313678,
+      "surfaceWaterDistance": 32.984845004941285,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-1",
+        "distance": 106.07544484940897
+      },
+      "edgeStep": 0.85,
+      "introducedEdgeStep": 0.85,
+      "ring": 1,
+      "exceptions": [
+        "Nền gốc / cao độ 0 được chốt tại §3.4; giữ ít nhất một phần bậc trên nước."
+      ],
+      "issues": []
+    },
+    {
+      "code": "L05",
+      "name": "Đồng Hoa Lam Tinh",
+      "x": 116,
+      "z": 80,
+      "center": 0.85,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 55.96253679188245,
+      "surfaceWaterDistance": 30.59411708155671,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-1",
+        "distance": 142.33762678926468
+      },
+      "edgeStep": 0.85,
+      "introducedEdgeStep": 0.85,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L06",
+      "name": "Vòng Đá Khởi Nguyên",
+      "x": -18,
+      "z": -172,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 35.465757594548464,
+      "surfaceWaterDistance": 27.85677655436824,
+      "nearestProcedural": {
+        "id": "waystone:-1:-1",
+        "distance": 58
+      },
+      "edgeStep": 1.7,
+      "introducedEdgeStep": 1.6999999999999997,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L07",
+      "name": "Tháp Canh Đổ",
+      "x": -268,
+      "z": -260,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "dry",
+      "streamEdge": 28.172206905647922,
+      "surfaceWaterDistance": 18,
+      "nearestProcedural": {
+        "id": "site:camp:-2:-2",
+        "distance": 35.440090293338706
+      },
+      "edgeStep": 1.7,
+      "introducedEdgeStep": 1.7,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L08",
+      "name": "Hồ Gương Trăng",
+      "x": -220,
+      "z": 80,
+      "center": 0.85,
+      "flatSpan": 4.25,
+      "waterPercent": 97.45425616547335,
+      "biome": "wetland",
+      "streamEdge": -2.2688899041665342,
+      "surfaceWaterDistance": 5.656854249492381,
+      "nearestProcedural": {
+        "id": "cave:-244:-32",
+        "distance": 114.54256850621081
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L09",
+      "name": "Cầu Đá Cổ",
+      "x": 142,
+      "z": -24,
+      "center": 0,
+      "flatSpan": 5.1,
+      "waterPercent": 32.743362831858406,
+      "biome": "temperate",
+      "streamEdge": 3.8797804357833634,
+      "surfaceWaterDistance": 2,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-1",
+        "distance": 75.15317691222374
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L10",
+      "name": "Trại Thợ Săn",
+      "x": 200,
+      "z": -160,
+      "center": 3.4,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 23.61072111948465,
+      "surfaceWaterDistance": 26,
+      "nearestProcedural": {
+        "id": "cave:208:-204",
+        "distance": 44.72135954999579
+      },
+      "edgeStep": 3.4,
+      "introducedEdgeStep": 1.7,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L11",
+      "name": "Thác Tơ Bạc",
+      "x": 348,
+      "z": -232,
+      "center": 0,
+      "flatSpan": 4.25,
+      "waterPercent": 36.36363636363637,
+      "biome": "coast",
+      "streamEdge": 3.605640554061381,
+      "surfaceWaterDistance": 2,
+      "nearestProcedural": {
+        "id": "cave:392:-248",
+        "distance": 46.8187996428785
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L12",
+      "name": "Núi Vọng Phong",
+      "x": 380,
+      "z": -360,
+      "center": 10.2,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "highland",
+      "streamEdge": 16.47015687152195,
+      "surfaceWaterDistance": 74.24284477308234,
+      "nearestProcedural": {
+        "id": "cave:276:-388",
+        "distance": 107.70329614269008
+      },
+      "edgeStep": 2.5500000000000003,
+      "introducedEdgeStep": 2.5500000000000003,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L12b",
+      "name": "Hang Tinh Thạch",
+      "x": 420,
+      "z": -380,
+      "center": 10.2,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "highland",
+      "streamEdge": 27.803424740299413,
+      "surfaceWaterDistance": 36,
+      "nearestProcedural": {
+        "id": "site:ruin:3:-3",
+        "distance": 116.84177335182825
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L13",
+      "name": "Đầm Lầy Sương Mục",
+      "x": -470,
+      "z": 450,
+      "center": 2.55,
+      "flatSpan": 6.8,
+      "waterPercent": 13.61421160194938,
+      "biome": "wetland",
+      "streamEdge": 63.96096026630587,
+      "surfaceWaterDistance": 34.52535300326414,
+      "nearestProcedural": {
+        "id": "site:ruin:-3:3",
+        "distance": 120.41594578792295
+      },
+      "edgeStep": 0,
+      "introducedEdgeStep": 0,
+      "ring": 4,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L13b",
+      "name": "Đền Chìm",
+      "x": -458,
+      "z": 474,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "wetland",
+      "streamEdge": 46.274436859066874,
+      "surfaceWaterDistance": 43.68065933568311,
+      "nearestProcedural": {
+        "id": "site:ruin:-3:3",
+        "distance": 96.02083107326243
+      },
+      "edgeStep": 0.8499999999999999,
+      "introducedEdgeStep": 0.8499999999999999,
+      "ring": 4,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L14",
+      "name": "Đồi Sói",
+      "x": 260,
+      "z": 300,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 31.483737446872205,
+      "surfaceWaterDistance": 31.240998703626623,
+      "nearestProcedural": {
+        "id": "cave:280:386",
+        "distance": 88.29496021857646
+      },
+      "edgeStep": 0.8500000000000001,
+      "introducedEdgeStep": 0.8500000000000001,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L15",
+      "name": "Cây Mẹ",
+      "x": 0,
+      "z": -566,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "taiga",
+      "streamEdge": 70.27172647799756,
+      "surfaceWaterDistance": 55.78530272392541,
+      "nearestProcedural": {
+        "id": "cave:100:-556",
+        "distance": 100.4987562112089
+      },
+      "edgeStep": 1.6999999999999997,
+      "introducedEdgeStep": 1.6999999999999997,
+      "ring": 4,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L16N",
+      "name": "Cổng Bắc · Rừng Thông Tuyết",
+      "x": 80,
+      "z": -630,
+      "center": 1.7,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "taiga",
+      "streamEdge": 16.037209948655253,
+      "surfaceWaterDistance": 40.19950248448356,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-5",
+        "distance": 59.36328831862332
+      },
+      "edgeStep": 0.85,
+      "introducedEdgeStep": 0.85,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L16E",
+      "name": "Cổng Đông",
+      "x": 595,
+      "z": -22,
+      "center": 1.7,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "dry",
+      "streamEdge": 107.39748996223518,
+      "surfaceWaterDistance": 19.79898987322333,
+      "nearestProcedural": {
+        "id": "cave:552:-44",
+        "distance": 48.30113870293329
+      },
+      "edgeStep": 0.85,
+      "introducedEdgeStep": 0.85,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L16S",
+      "name": "Cổng Nam",
+      "x": 0,
+      "z": 630,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "wetland",
+      "streamEdge": 33.41007217408807,
+      "surfaceWaterDistance": 31.112698372208094,
+      "nearestProcedural": {
+        "id": "cave:-44:614",
+        "distance": 46.8187996428785
+      },
+      "edgeStep": 0.8499999999999999,
+      "introducedEdgeStep": 0.8499999999999999,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L16W",
+      "name": "Cổng Tây",
+      "x": -619,
+      "z": 26,
+      "center": 1.7,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 58.61944546917795,
+      "surfaceWaterDistance": 24.331050121192874,
+      "nearestProcedural": {
+        "id": "site:ruin:-4:0",
+        "distance": 50.60632371551998
+      },
+      "edgeStep": 0.8499999999999999,
+      "introducedEdgeStep": 0.8499999999999999,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L17",
+      "name": "Hốc Mộc Linh",
+      "x": 40,
+      "z": -90,
+      "center": 1.7,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 1000000,
+      "surfaceWaterDistance": 52.952809179494906,
+      "nearestProcedural": {
+        "id": "site:ruin:0:-1",
+        "distance": 48.083261120685236
+      },
+      "edgeStep": 0.85,
+      "introducedEdgeStep": 0.85,
+      "ring": 1,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L18",
+      "name": "Giếng Thì Thầm",
+      "x": -150,
+      "z": -60,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 23.456182909732362,
+      "surfaceWaterDistance": 38.2099463490856,
+      "nearestProcedural": {
+        "id": "cave:-126:-108",
+        "distance": 53.665631459994955
+      },
+      "edgeStep": 0.8500000000000001,
+      "introducedEdgeStep": 0.8500000000000001,
+      "ring": 2,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L19",
+      "name": "Vườn Người Hóa Mộc",
+      "x": -284,
+      "z": 168,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "wetland",
+      "streamEdge": 32.26413192840245,
+      "surfaceWaterDistance": 26,
+      "nearestProcedural": {
+        "id": "well:-2:1",
+        "distance": 79.12016177940994
+      },
+      "edgeStep": 1.7,
+      "introducedEdgeStep": 0.8500000000000001,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L20",
+      "name": "Rừng Đá Lơ Lửng",
+      "x": 232,
+      "z": -314,
+      "center": 2.55,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "temperate",
+      "streamEdge": 31.09747773304288,
+      "surfaceWaterDistance": 24.08318915758459,
+      "nearestProcedural": {
+        "id": "site:ruin:1:-3",
+        "distance": 65.5133574166368
+      },
+      "edgeStep": 1.7,
+      "introducedEdgeStep": 0.8499999999999999,
+      "ring": 3,
+      "exceptions": [],
+      "issues": []
+    },
+    {
+      "code": "L21",
+      "name": "Cổng Nguyệt",
+      "x": -200,
+      "z": -420,
+      "center": 11.049999999999999,
+      "flatSpan": 0,
+      "waterPercent": 0,
+      "biome": "highland",
+      "streamEdge": 15.716441059426261,
+      "surfaceWaterDistance": 34.058772731852805,
+      "nearestProcedural": {
+        "id": "cave:-186:-354",
+        "distance": 67.46851117373201
+      },
+      "edgeStep": 0.8499999999999996,
+      "introducedEdgeStep": 0.8499999999999996,
+      "ring": 4,
+      "exceptions": [],
+      "issues": []
+    }
+  ]
+}

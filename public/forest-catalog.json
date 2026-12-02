@@ -108,7 +108,8 @@
         "nature_chestnut",
         "nature_deadwood",
         "nature_fallen_log",
-        "nature_vine_tree"
+        "nature_vine_tree",
+        "nature_dead_tree_swamp"
       ],
       "finding": "Thông rừng tại đồi cao khô, rừng thông (dùng rìu); Sồi già tại rừng hỗn giao, đất sâu; đặc trưng: rừng ôn đới (dùng rìu); Bạch dương tại sườn đồi mát (dùng rìu); Bụi tre tại thung lũng ẩm (dùng dao / rìu); Cọ rừng tại bìa rừng ấm (dùng rìu); Cây nhựa mủ tại rừng ẩm sâu (dùng dao cạo); Liễu ven nước tại bờ suối; đặc trưng: đầm lầy (dùng rìu); Phong đỏ tại đồi ôn hòa; đặc trưng: rừng ôn đới (dùng rìu); Tuyết tùng tại dốc đá cao; đặc trưng: rừng thông tuyết (dùng rìu đá trở lên); Du rừng tại đồng bằng ven rừng (dùng rìu); Táo rừng tại bìa rừng nhiều nắng (dùng tay / rìu); Dẻ rừng tại đồi đất tơi; đặc trưng: rừng ôn đới (dùng tay / rìu); Cây khô tại rừng thưa (dùng tay / rìu); Thân cây đổ tại rừng già ẩm (dùng rìu); Cây dây leo tại rừng rậm (dùng dao)",
       "rarity": "Phổ biến"
@@ -8450,7 +8451,14 @@
         },
         "station": "workbench",
         "seconds": 12,
-        "count": 1
+        "count": 1,
+        "alternatives": [
+          {
+            "branch": 1,
+            "fiber": 2,
+            "beeswax": 1
+          }
+        ]
       },
       "uses": "Thắp sáng quanh người trong 5 phút, kể cả trong hang."
     },
@@ -8506,6 +8514,9 @@
           },
           {
             "raw_eel_meat": 1
+          },
+          {
+            "frog_legs": 1
           }
         ]
       },
@@ -9262,7 +9273,8 @@
       "stack": 50,
       "finding": "Cuốc sắt, nguồn trong Hang Tinh Thạch hoặc cụm đá lơ lửng; hồi bảy ngày.",
       "sources": [
-        "nature_lam_crystal_l"
+        "nature_lam_crystal_l",
+        "nature_lam_crystal_m"
       ],
       "uses": "Chế tạo, Ấn Văn và nhiệm vụ Khởi Nguyên."
     },
@@ -9454,7 +9466,7 @@
       "name": "Thuốc Linh Lực",
       "kind": "consumable",
       "group": "Hồi phục Ấn Văn",
-      "description": "Hồi 20 Nguyên khí. Chỉ uống khi chưa đầy.",
+      "description": "Hồi 20 Nguyên khí trong 10 giây. Không dùng chồng khi hiệu ứng còn hoạt động.",
       "image": "/openworld-art/v40/mana_potion.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
@@ -9469,7 +9481,7 @@
         "seconds": 8,
         "count": 1
       },
-      "uses": "Hồi 20 Nguyên khí."
+      "uses": "Hồi dần 20 Nguyên khí trong 10 giây; không cộng dồn cùng loại."
     },
     {
       "id": "rot_antidote",
@@ -10043,7 +10055,7 @@
       "kind": "nature",
       "group": "Tài nguyên Khởi Nguyên",
       "description": "Rễ Cổ khô; nguồn thu hoạch riêng, vật phẩm rơi cần nhặt.",
-      "image": "/openworld-art/v40/nature_giant_root_dry.png",
+      "image": "/openworld-art/origin-life/nature_giant_root_dry.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
       "stack": 50,
@@ -10128,7 +10140,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Đồng Hoa Lam Tinh"
+        "L05"
       ],
       "finding": "Bắt bằng G trong đêm trời quang ở Đồng Hoa; cần lọ thủy tinh đã chế tạo.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10144,7 +10156,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Cổng Nguyệt"
+        "L21"
       ],
       "finding": "Ghi ba chòm sao trong ba đêm trăng tròn khác nhau.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10160,7 +10172,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Sói Bạch Mao"
+        "monster_wolf_alpha"
       ],
       "finding": "Hạ Sói Bạch Mao trong đêm trăng tròn ở Đồi Sói.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10176,7 +10188,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Lươn Chúa"
+        "monster_eel_lord"
       ],
       "finding": "Nhặt sau trận Lươn Chúa ở Hồ Gương Trăng.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10192,7 +10204,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Lươn Chúa"
+        "monster_eel_lord"
       ],
       "finding": "Nhặt sau trận Lươn Chúa.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10208,7 +10220,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Hồn Mục"
+        "monster_rot_shade"
       ],
       "finding": "Hạ Hồn Mục trong đầm vào đêm không trăng; Ánh Lam xua chúng ra khỏi sương.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10224,7 +10236,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Cóc đầm"
+        "monster_swamp_toad"
       ],
       "finding": "Hạ cóc trong Đầm Lầy Sương Mục; tránh đòn lưỡi kéo.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10240,7 +10252,7 @@
       "rarity": "Linh Mạch",
       "stack": 50,
       "sources": [
-        "Cóc đầm"
+        "monster_swamp_toad"
       ],
       "finding": "Nhặt sau khi hạ cóc đầm; nguyên liệu, không uống sống.",
       "uses": "Chế tạo và khám phá; không ăn sống."
@@ -10300,7 +10312,7 @@
       "name": "Canh Sen",
       "kind": "consumable",
       "group": "Món ăn",
-      "description": "Canh sen và cá làm ấm, hồi 25 Nguyên khí và 30 độ no. Học sau khi hái Sen Trăng.",
+      "description": "Canh sen và cá hồi 30 độ no ngay; trong 20 giây hồi 25 Nguyên khí và làm ấm 1°C. Học sau khi hái Sen Trăng.",
       "image": "/openworld-art/v40/lotus_soup.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
@@ -10313,9 +10325,16 @@
         },
         "station": "campfire",
         "seconds": 12,
-        "count": 1
+        "count": 1,
+        "alternatives": [
+          {
+            "moon_lotus": 1,
+            "honey": 1,
+            "clean_water": 1
+          }
+        ]
       },
-      "uses": "Làm ấm 1°C, tối đa 37°C; +25 Nguyên khí, +30 no."
+      "uses": "Trong 20 giây: làm ấm 1°C tối đa 37°C và hồi 25 Nguyên khí; +30 no ngay. Không cộng dồn cùng loại."
     },
     {
       "id": "furn_firefly_jar",
@@ -10422,6 +10441,171 @@
         "count": 1
       },
       "uses": "Thưởng cứu Khải; chỉ chế lại sau nhiệm vụ."
+    },
+    {
+      "id": "nature_beehive",
+      "name": "Tổ Ong Rừng",
+      "rarity": "Ít gặp",
+      "kind": "nature",
+      "group": "Tài nguyên động vật",
+      "description": "Tổ ong sáp vàng treo trên nhánh cây thấp quanh Đồng Hoa Lam Tinh. Ong kiếm ăn ban ngày và bảo vệ tổ khi bị đánh.",
+      "image": "/openworld-art/origin-life/nature_beehive.png",
+      "status": "runtime",
+      "ecology": {
+        "enabled": false,
+        "note": "Ba tổ cố định trên nền đất khô của Đồng Hoa Lam Tinh; không rải procedural."
+      },
+      "habitat": "Rừng ôn đới, bìa đồng hoa; không sinh dưới nước hoặc vùng tuyết.",
+      "production": "2 Mật ong + 1 Sáp ong",
+      "tool": "Tay không; đánh 5 lần",
+      "hits": 5,
+      "drops": [
+        {
+          "id": "honey",
+          "min": 2,
+          "max": 2
+        },
+        {
+          "id": "beeswax",
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "respawn": "4–4 ngày",
+      "uses": "Lấy mật và sáp; ong đuổi 5 giây sau khi tổ rơi."
+    },
+    {
+      "id": "honey",
+      "name": "Mật Ong Rừng",
+      "kind": "raw",
+      "group": "Nguyên liệu ăn được",
+      "description": "Mật vàng còn bám trên mảnh tổ, nhặt sau khi đánh Tổ Ong Rừng. Không cần có bình chứa để thu mảnh tổ.",
+      "image": "/openworld-art/origin-life/honey.png",
+      "status": "runtime",
+      "stack": 40,
+      "sources": [
+        "nature_beehive"
+      ],
+      "finding": "Đánh tổ ong ở bìa Đồng Hoa Lam Tinh rồi nhặt vật rơi.",
+      "uses": "+10 no ngay và hồi 30 thể lực trong 30 giây. Không dùng chồng cùng loại. Có thể nấu Canh Sen ngọt."
+    },
+    {
+      "id": "beeswax",
+      "name": "Sáp Ong",
+      "kind": "raw",
+      "group": "Vật liệu tự nhiên",
+      "description": "Mảnh sáp vàng nhạt lấy từ tổ ong sau khi lấy mật. Không ăn được; làm chất kết dính và nhiên liệu.",
+      "image": "/openworld-art/origin-life/beeswax.png",
+      "status": "runtime",
+      "stack": 60,
+      "sources": [
+        "nature_beehive"
+      ],
+      "finding": "Một phần sáp rơi cùng mật khi đánh vỡ Tổ Ong Rừng.",
+      "uses": "Dùng thay nhiên liệu kết dính khi chế đuốc tại bàn thao tác."
+    },
+    {
+      "id": "animal_marsh_frog",
+      "name": "Ếch Đầm",
+      "kind": "animal",
+      "group": "Bán thủy sinh",
+      "description": "Ếch nhỏ vô hại, lưng ô liu, bụng kem, mắt vàng. Nghỉ phồng má bên bờ rồi nhảy xuống nước khi người tới gần.",
+      "image": "/openworld-art/origin-life/animal_marsh_frog.png",
+      "status": "runtime",
+      "habitat": "Bờ hồ, sông và đầm cạn; nước sâu không quá 1,5 đơn vị, không sống trên tuyết.",
+      "activity": "Ngày, đêm",
+      "behavior": "Vô hại; nhảy về nước khi người tới gần. Hoạt ảnh ba hướng, hai khung phồng má và bốn khung nhảy.",
+      "hp": 12,
+      "attack": 0,
+      "speed": 5,
+      "method": "Dùng vũ khí; nhặt Chân Ếch rơi bằng R, nấu tại lửa trại trước khi ăn.",
+      "drops": [
+        {
+          "id": "frog_legs",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "respawn": "2–5 ngày; theo ô sinh thái, không xuất hiện trước camera."
+    },
+    {
+      "id": "frog_legs",
+      "name": "Chân Ếch",
+      "kind": "animal_material",
+      "group": "Nguyên liệu thực phẩm",
+      "description": "Thịt ếch còn sống, thu từ Ếch Đầm; phải chế biến trước khi ăn.",
+      "image": "/openworld-art/origin-life/frog_legs.png",
+      "status": "runtime",
+      "stack": 40,
+      "sources": [
+        "animal_marsh_frog"
+      ],
+      "finding": "Ếch Đầm sống ở bờ nước cạn; dùng vũ khí, nhặt vật rơi bằng R.",
+      "uses": "Nướng tại lửa trại thành Thịt nướng, dùng nguyên liệu thay thế. Không ăn sống."
+    },
+    {
+      "id": "nature_lam_crystal_m",
+      "name": "Lam Tinh vừa",
+      "rarity": "Hiếm",
+      "kind": "nature",
+      "group": "Khoáng sản ma thuật",
+      "description": "Cụm năm tinh thể lam mọc trên đá xám trong Hang Tinh Thạch. Nằm trên nền hang thật, ngoài phòng gương và cửa rune.",
+      "image": "/openworld-art/origin-life/nature_lam_crystal_m.png",
+      "status": "runtime",
+      "ecology": {
+        "enabled": false,
+        "elevation": [
+          -20,
+          20
+        ],
+        "maxSlope": 1,
+        "note": "Một trong ba mỏ cố định của Hang Tinh Thạch; không rải procedural ngoài trời."
+      },
+      "habitat": "Hang Tinh Thạch, nền đá trong hang sâu.",
+      "production": "1 Lam Tinh",
+      "tool": "Cuốc sắt",
+      "hits": 5,
+      "drops": [
+        {
+          "id": "lam_crystal",
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "respawn": "7–7 ngày",
+      "uses": "Lam Tinh dùng khắc ấn và chế vật dẫn; cuốc sắt giảm năm lực khai thác còn một đòn."
+    },
+    {
+      "id": "nature_dead_tree_swamp",
+      "name": "Cây chết đầm",
+      "rarity": "Thường gặp",
+      "kind": "nature",
+      "group": "Cây thân gỗ",
+      "description": "Cây thân xám trắng, cành trơ xoắn và rêu rủ. Chân cây có vết ngâm bùn; chỉ xuất hiện trong Đầm Lầy Sương Mục.",
+      "image": "/openworld-art/origin-life/nature_dead_tree_swamp.png",
+      "status": "runtime",
+      "ecology": {
+        "enabled": false,
+        "elevation": [
+          -20,
+          20
+        ],
+        "maxSlope": 1,
+        "note": "Sáu cây cố định quanh Đầm Lầy Sương Mục; không mọc trong làng hay trên tuyết."
+      },
+      "habitat": "Đầm Lầy Sương Mục, bùn và bờ nước.",
+      "production": "3 Gỗ",
+      "tool": "Tay không hoặc rìu",
+      "hits": 5,
+      "drops": [
+        {
+          "id": "wood",
+          "min": 3,
+          "max": 3
+        }
+      ],
+      "respawn": "7–7 ngày",
+      "uses": "Đánh thường năm lần; rìu gỗ còn ba lần, rìu thô còn hai lần. Gỗ rơi xuống đất rồi mới nhặt."
     }
   ],
   "art": {
@@ -10433,9 +10617,41 @@
   },
   "updated": "2026-11-29",
   "processes": {
-    "remelt_glass": {"name":"Nấu lại bình thủy tinh","station":"glass_furnace","seconds":25,"cost":{"glass_bottle":2,"charcoal":1},"output":{"glass":2}},
-    "cut_bark_for_stoppers": {"name":"Cắt vỏ khô làm nút bình","station":"workbench","seconds":12,"cost":{"oak_bark":3},"output":{"dry_bark":2}},
-    "reclaim_brick_clay": {"name":"Nghiền gạch làm phụ liệu đất sét","station":"grinding_stone","seconds":16,"cost":{"brick":4,"clean_water":1},"output":{"clay":2}},
+    "remelt_glass": {
+      "name": "Nấu lại bình thủy tinh",
+      "station": "glass_furnace",
+      "seconds": 25,
+      "cost": {
+        "glass_bottle": 2,
+        "charcoal": 1
+      },
+      "output": {
+        "glass": 2
+      }
+    },
+    "cut_bark_for_stoppers": {
+      "name": "Cắt vỏ khô làm nút bình",
+      "station": "workbench",
+      "seconds": 12,
+      "cost": {
+        "oak_bark": 3
+      },
+      "output": {
+        "dry_bark": 2
+      }
+    },
+    "reclaim_brick_clay": {
+      "name": "Nghiền gạch làm phụ liệu đất sét",
+      "station": "grinding_stone",
+      "seconds": 16,
+      "cost": {
+        "brick": 4,
+        "clean_water": 1
+      },
+      "output": {
+        "clay": 2
+      }
+    },
     "refine_black_sap": {
       "name": "Tinh lọc Nhựa Đen → Nhựa Lam",
       "cost": {

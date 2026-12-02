@@ -1,0 +1,3058 @@
+
+NÂNG CẤP HÌNH ẢNH MAP
+"RỪNG KHỞI NGUYÊN"
+Đánh giá map, phiếu thiết kế 26 địa danh, vùng hoa, Đồng Hoa Lam Tinh, ngôi làng và hiệu ứng công trình thần thoại
+Mục
+Nội dung
+Phạm vi
+Chỉ nâng cấp hình ảnh (địa hình, mật độ cảnh vật, nhà cửa, hiệu ứng). Không đổi vận hành/gameplay; bán kính vận hành areaRadius được giữ nguyên.
+Bản mã đã xét
+Bản chụp lúc ≈05:00 ngày 02/12/2026 (giờ Việt Nam) của D:\New world\TowerDefenseWeb, đọc-chỉ từ máy bạn rồi dựng lại trên box (chạy thật, cổng 3012). Các chỉnh sửa sau thời điểm đó chưa được xét.
+Cách kiểm chứng
+Chạy game thật bằng Chrome (Playwright, giả lập phần mềm) và chụp 26 địa danh × (gần, xa) ban ngày cùng ảnh đêm/trung cảnh bổ sung; đọc mã nguồn các tệp liên quan; chạy lại bộ sinh làng của game bằng Node; chạy hàm mật độ hoa đề xuất bằng Node; biên dịch tsc --strict các bản phác thảo Three.js.
+Ảnh “khái niệm”
+Mọi ảnh gắn nhãn ẢNH KHÁI NIỆM là ảnh vẽ chồng lên ảnh game thật hoặc dựng từ sprite có sẵn của game, không sao chép sprite hay hình của game tham khảo nào và không phải ảnh chạy thật.
+Ngày lập
+02/12/2026 (giờ Việt Nam)
+
+Quy ước
+[HIỆN TRẠNG] = đo/đếm/đọc được từ game và mã · [ĐỀ XUẤT] = thiết kế mới, chưa có trong game · (ước tính) = suy ra, chưa đo trực tiếp · (chưa kiểm chứng) = chưa chạy/chưa xác nhận. Đơn vị: u = đơn vị thế giới; 1 ô (tile) = 2 u; map ≈ 1.260 × 1.260 u (suy ra từ vị trí 4 cổng biên, chưa kiểm chứng bằng hằng số của game).
+
+
+MỤC LỤC
+1. Tóm tắt điều hành6
+2. Phạm vi, phương pháp và giới hạn7
+2.1 Cách đã làm7
+2.2 Giới hạn quan trọng7
+2.3 Nguyên tắc ghi nhãn7
+3. Đánh giá tổng thể hiện trạng8
+3.1 Quy mô địa danh so với map8
+3.2 Vì sao “vùng nhiều hoa” lại thưa9
+3.3 Làng Bến Lau10
+3.4 Công trình thần thoại: hiệu ứng hiện có11
+3.5 Phòng trưng bày hiện trạng12
+4. Nguyên tắc thiết kế14
+4.1 Mô hình ba vùng14
+4.2 Ba hạng địa danh14
+4.3 Vì sao thêm trường bán kính MỚI, không tăng areaRadius14
+4.4 Quy tắc hiển thị15
+5. Phiếu thiết kế 26 địa danh16
+5.1 Bảng tổng hợp16
+5.2 Phiếu từng địa danh16
+5.3 Các vành hero chồng nhau42
+6. Vùng hoa: quy tắc mật độ45
+6.1 Quy tắc chung45
+6.2 Bảng các vùng hoa của map45
+6.3 Hai lớp để vừa đẹp vừa nhẹ46
+7. Đồng Hoa Lam Tinh: thiết kế lại47
+7.1 Quy mô47
+7.2 Cấu trúc ba vùng và màu47
+7.3 Loài hoa và tỉ trọng47
+7.4 Các lớp lấp lánh và chuyển động47
+7.5 Hình minh họa48
+7.6 Số liệu từ hàm đề xuất (Node)49
+7.7 Mã phác thảo50
+8. Ngôi làng Bến Lau: thiết kế lại52
+8.1 Chẩn đoán52
+8.2 Bố cục đề xuất52
+8.3 Hướng dẫn phong cách nhà53
+8.4 Hình ảnh đề xuất54
+8.5 Gắn vào mã55
+9. Công trình thần thoại: danh mục hiệu ứng riêng56
+9.1 Nguyên tắc cho bộ dựng pixel thấp-độ-phân-giải56
+9.2 Bộ khối dựng hiệu ứng56
+9.3 Danh mục theo công trình56
+9.4 Tham số shader57
+9.5 Phác thảo Three.js57
+9.6 Hình minh họa58
+10. Trước / sau (ảnh khái niệm)62
+11. Ngân sách hiệu năng67
+11.1 LOD và nạp theo khoảng cách67
+11.2 Kế hoạch đo67
+12. Kế hoạch triển khai theo ưu tiên68
+13. Danh sách nghiệm thu68
+Phụ lục A. Dữ liệu 26 địa danh (từ chapter-codex.json)70
+Phụ lục B. Điều chưa kiểm chứng70
+Phụ lục C. Phác thảo mã mythic-fx.ts71
+Phụ lục D. Vị trí tệp làm việc (trên box)73
+
+DANH MỤC HÌNH
+Hình 1. Bản đồ map: bán kính hiện tại (trắng) và vành hero đề xuất (vàng)8
+Hình 2. Bán kính hiện tại, Rh và Rt đề xuất của 26 địa danh (u)9
+Hình 3. Đồng Hoa Lam Tinh vẽ đúng tỉ lệ: hiện tại, đề xuất và các khung màn hình10
+Hình 4. Mật độ hoa: 84 điểm hiện tại (trái) và bản đồ nhiệt đề xuất (phải)10
+Hình 5. Làng Bến Lau hiện tại – ảnh thu xa có chú thích11
+Hình 6. Mặt bằng thật của làng (tỉ lệ đúng): hộp = bề rộng sprite nhà11
+Hình 7. L05 · Đồng Hoa Lam Tinh – bát giác xanh đậm, hoa lẻ tẻ12
+Hình 8. L21 · Cổng Nguyệt – vòng đá xám trên nền be trống13
+Hình 9. L15 · Cây Mẹ – đất xám phẳng quanh cây13
+Hình 10. L20 · Rừng Đá Lơ Lửng – đá nhỏ trên lối lát13
+Hình 11. Mô hình ba vùng: lõi Rc → vành hero Rh → vùng chuyển Rt [ĐỀ XUẤT]14
+Hình 12. L01 · Đèn Hiệu Khởi Nguyên – hiện trạng (gần | xa)17
+Hình 13. L02 · Hang Rễ Cổ – hiện trạng (gần | xa)18
+Hình 14. L03 · Làng Bến Lau – hiện trạng (gần | xa)19
+Hình 15. L04 · Thung Lũng Bình Minh – hiện trạng (gần | xa)20
+Hình 16. L05 · Đồng Hoa Lam Tinh – hiện trạng (gần | xa)21
+Hình 17. L06 · Vòng Đá Khởi Nguyên – hiện trạng (gần | xa)22
+Hình 18. L07 · Tháp Canh Đổ – hiện trạng (gần | xa)23
+Hình 19. L08 · Hồ Gương Trăng – hiện trạng (gần | xa)24
+Hình 20. L09 · Cầu Đá Cổ – hiện trạng (gần | xa)25
+Hình 21. L10 · Trại Thợ Săn – hiện trạng (gần | xa)26
+Hình 22. L11 · Thác Tơ Bạc – hiện trạng (gần | xa)27
+Hình 23. L12 · Núi Vọng Phong – hiện trạng (gần | xa)28
+Hình 24. L12b · Hang Tinh Thạch – hiện trạng (gần | xa)29
+Hình 25. L13 · Đầm Lầy Sương Mục – hiện trạng (gần | xa)30
+Hình 26. L13b · Đền Chìm – hiện trạng (gần | xa)31
+Hình 27. L14 · Đồi Sói – hiện trạng (gần | xa)32
+Hình 28. L15 · Cây Mẹ – hiện trạng (gần | xa)33
+Hình 29. L16N · Cổng Bắc · Rừng Thông Tuyết – hiện trạng (gần | xa)34
+Hình 30. L16E · Cổng Đông – hiện trạng (gần | xa)35
+Hình 31. L16S · Cổng Nam – hiện trạng (gần | xa)36
+Hình 32. L16W · Cổng Tây – hiện trạng (gần | xa)37
+Hình 33. L17 · Hốc Mộc Linh – hiện trạng (gần | xa)38
+Hình 34. L18 · Giếng Thì Thầm – hiện trạng (gần | xa)39
+Hình 35. L19 · Vườn Người Hóa Mộc – hiện trạng (gần | xa)40
+Hình 36. L20 · Rừng Đá Lơ Lửng – hiện trạng (gần | xa)41
+Hình 37. L21 · Cổng Nguyệt – hiện trạng (gần | xa)42
+Hình 38. Chu kỳ khung lấp lánh dấu cộng (phóng 12×) [ĐỀ XUẤT]48
+Hình 39. Đồng Hoa Lam Tinh – trước (trên) và sau (dưới), ban ngày48
+Hình 40. Đồng Hoa Lam Tinh – trước và sau, ban đêm (≈ 20:00)49
+Hình 41. Mật độ hoa theo khoảng cách tâm (hàm đề xuất)49
+Hình 42. Mặt bằng làng đề xuất (sơ đồ, 7 px/u) [ĐỀ XUẤT]52
+Hình 43. Bộ 8 kiểu nhà đề xuất (A–H) [ẢNH KHÁI NIỆM]53
+Hình 44. Cảnh làng đề xuất (khái niệm)54
+Hình 45. Làng Bến Lau – trước (trên, ảnh game thật) và sau (dưới, khái niệm)55
+Hình 46. Cổng Nguyệt: vòng rune, cột sáng, sao rơi [ẢNH KHÁI NIỆM]58
+Hình 47. Cây Mẹ: mưa hạt lục và lấp lánh lá [ẢNH KHÁI NIỆM]59
+Hình 48. Thiên Cầu: sao quanh vòng, vòng rune xoay [ẢNH KHÁI NIỆM]59
+Hình 49. Hồ Gương Trăng: sen sáng, đom đóm nước, cột trăng [ẢNH KHÁI NIỆM]59
+Hình 50. Vườn Người Hóa Mộc: nhịp sáng bạc, lá bạc xoáy [ẢNH KHÁI NIỆM]60
+Hình 51. Rừng Đá Lơ Lửng: xích sáng, hạt lên [ẢNH KHÁI NIỆM]60
+Hình 52. Vòng Đá Khởi Nguyên: rune trụ sống cả đêm [ẢNH KHÁI NIỆM]60
+Hình 53. Đèn Hiệu Khởi Nguyên: tro lửa, vòng rune, cột sáng [ẢNH KHÁI NIỆM]61
+Hình 54. Trước / sau – Đồng Hoa Lam Tinh – ban ngày (xem Mục 7)62
+Hình 55. Trước / sau – Đồng Hoa Lam Tinh – ban đêm (Mục 7)63
+Hình 56. Trước / sau – Làng Bến Lau (Mục 8)64
+Hình 57. Trước / sau – Cổng Nguyệt (Mục 9)65
+Hình 58. Trước / sau – Cây Mẹ (Mục 9)66
+
+1. Tóm tắt điều hành
+Kết luận: nhận xét của bạn đúng và đo được. Địa danh trong map được dựng như một công trình đặt trên nền phẳng chứ không phải một vùng đất có quy mô: 26 địa danh cộng lại chỉ chiếm 5,23 % diện tích map (theo areaRadius), trong đó Đồng Hoa Lam Tinh chỉ có bán kính 24 u (≈ 12 ô, 452 ô đất) — nhỏ hơn một khung hình thu xa. Vì thế hoa thưa, làng chật và công trình thần thoại không “nổi”.
+Bảng 1. Năm vấn đề chính và hướng sửa
+#
+Vấn đề (đo/đọc được)
+Hướng sửa [ĐỀ XUẤT]
+Mục
+V1
+Quy mô địa danh quá nhỏ so với map. 26 địa danh = 5,23 % map; 20/26 có bán kính vận hành ≤ 28 u (nhỏ hơn một khung hình xa ≈ 71 u ngang). Vành cảnh vật quanh địa danh (LANDMARK_OUTSKIRTS) chỉ 10–83 u với 5 vật/cụm.
+Thêm 3 vùng thị giác cho mỗi địa danh: lõi Rc → vành hero Rh → vùng chuyển Rt, bằng trường bán kính MỚI, giữ areaRadius. Rh gấp 1,3–3,0 lần bán kính hiện tại (trung bình ≈ 2,3 lần).
+4, 5
+V2
+Hoa quá ít. Đồng Hoa Lam Tinh: 84 hoa dựng tay + khoảng 30 hoa tài nguyên ≈ 0,2 hoa/ô (ước tính) trong bát giác 48 u viền cứng; không có màu chủ đạo, không lấp lánh, không gió quét.
+Hai lớp: nền hoa vẽ sẵn (họ nền F6, 0 instance) + hoa instanced 2,2 → 1,5 → 0,35 hoa/ô; ≈ 5.900 hoa, 6 loài, ≈1.340 điểm lấp lánh; viền dither 8–10 u thay cho đường cắt cứng.
+6, 7
+V3
+Làng chật, nhà xấu. Lưới 12×12 ô × 4 u = 48 u nhưng nhà rộng 6,8 / 9,2 / 11,6 u → nhà đè lên nhau; chỉ 3 sprite nhà (dùng lại nhà người chơi); không hàng rào, sân, khói, cây.
+Làng R = 42 u, 25 sân 9×9 u có hàng rào, 8 kiểu nhà (đổi màu mái, khói, cờ), giếng, đèn lam, lối lát, ruộng/vườn vành 42→58 u.
+8
+V4
+Công trình thần thoại phần lớn không chuyển động ban ngày. Cổng Nguyệt chỉ sáng khi trăng tròn 19:00–05:00; Vòng Đá chỉ khi nửa đêm; Cổng biên chỉ một màn tím nhấp nhô; Hang/Đá/Núi: không có hiệu ứng.
+Danh mục hiệu ứng chữ ký riêng cho mỗi công trình (lấp lánh dấu cộng, hạt xoáy, nhịp sáng bậc, vòng rune xoay bước, cột sáng), tính trên GPU, tôn trọng bộ dựng pixel thấp-độ-phân-giải.
+9
+V5
+Ranh giới địa hình cứng. Mỗi vùng là bát giác/ô vuông xanh đậm viền cứng (cắt hypot theo ô); chỉ 4 sinh quần có họ nền riêng (F2–F5), F6 và F7 còn trống.
+Dùng F6 (thảm hoa lam) và F7 (sân làng); viền dither; mỗi địa danh S/A có palette riêng.
+5, 6, 12
+
+Bảng 2. Con số then chốt
+Chỉ số
+Hiện tại
+Đề xuất (Rh)
+Ghi chú
+Tổng diện tích 26 địa danh theo bán kính chính
+5,23 %
+16,14 %
+đề xuất cộng dồn trước khi trừ phần chồng nhau (Mục 5.3)
+Đồng Hoa Lam Tinh
+1.810 u² · 452 ô
+15.394 u² · 3.848 ô
+gấp ≈ 8,5 lần diện tích; ≈ 2,7 khung hình thu xa
+Hoa ở Đồng Hoa Lam Tinh
+≈ 0,2 hoa/ô (ước tính)
+2,2 / 1,5 / 0,35 hoa/ô → 5.867 hoa
+số từ hàm đề xuất chạy bằng Node, chưa đo trong game
+Làng Bến Lau
+48 u cạnh; 15 nhà, nhà chồng nhau
+R = 42 u (nền ≈ 2,4 lần diện tích 48×48 u); 25 sân
+chạy lại generateTownLegacy bằng Node
+Kiểu nhà
+3 sprite
+8 kiểu (từ 3 sprite + phụ kiện)
+không cần vẽ lại sprite ở giai đoạn đầu
+Ngân sách hiệu ứng (đề xuất)
+—
+≤ 300 hạt/địa danh (L05: 450); ≤ 600 hạt trong 60 u quanh người chơi; hoa ≈ 6 draw call
+chưa đo FPS (chỉ chạy được giả lập phần mềm)
+
+Đề nghị
+Thứ tự làm đề nghị: P0 (1) nền F6/F7 + viền dither, (2) đồng hoa Lam Tinh, (3) làng; P1 hiệu ứng thần thoại S-tier; P2 vành hero cho các địa danh còn lại. Chi tiết, tệp nguồn thật và tiêu chí nghiệm thu ở Mục 12–13.
+
+2. Phạm vi, phương pháp và giới hạn
+2.1 Cách đã làm
+Dựng lại game từ bản chụp mã (Three.js + TypeScript, Vite; gói chạy public/openworld/openworld.js) và chạy bằng Chrome. Bản đóng gói được vá chỉ trên box (có sao lưu openworld.orig.js) để thêm 26 điểm dịch chuyển “SITE Lxx” vào bảng QA — máy bạn không bị sửa.
+Chụp 52 ảnh (26 địa danh × gần/xa, ban ngày) + 17 ảnh đêm/trung cảnh bổ sung; ẩn HUD bằng CSS; thu xa tối đa bằng con lăn chuột. Ảnh đêm chụp lúc ≈ 20:00 trong game nên rất tối.
+Đọc mã: handcrafted-sites.ts, landmark-outskirts.ts, story-world.ts, terrain.ts, terrain-materials.ts, world-generation.ts, ground-cover.ts, forest-motion.ts, effects.ts, pixel-post.ts, realm-world.ts, homestead.ts, settlement-layout.ts, adventure-controller.ts, main.ts.
+Chạy lại bộ sinh làng generateTownLegacy của game bằng Node (cùng seed 20261125) để có số nhà/ô đường thật.
+Đề xuất số liệu bằng hàm thuần (flower-density.ts) chạy trong Node; phác thảo Three.js (mythic-fx.ts, flower-field.ts) biên dịch tsc --strict với @types/three 0.187.
+2.2 Giới hạn quan trọng
+Ảnh chụp dùng giả lập phần mềm (swiftshader): màu/hậu kỳ đúng nhưng không đo được FPS; mọi số hiệu năng là ngân sách đề xuất.
+GLSL chưa được biên dịch trên GPU thật: tsc chỉ kiểm tra TypeScript, không kiểm tra chuỗi shader. Cần thử trong game khi cài.
+Kích thước khung hình: ≈ 71 u ngang khi thu xa tối đa là số đo trên ảnh; khung mặc định ≈ 33 × 19 u là ước tính từ isoZoom 15 (chưa đo).
+Kích thước map 1.260 u là suy ra từ tọa độ cổng biên. Tệp spec Spec-Rung-Khoi-Nguyen-v4.md không được đọc; dữ liệu địa danh lấy từ chapter-codex.json và mã.
+Các tệp trong src/openworld/ ngoài danh sách ở 2.1 (ví dụ village-art.ts, meadow-runes.ts, leyline-glow.ts, landmark-sprite-layers.ts) chỉ xem tên xuất khẩu; hành vi chi tiết chưa đối chiếu.
+2.3 Nguyên tắc ghi nhãn
+Trong tài liệu: số có đơn vị u là bán kính ngoài; “ô” = u/2; diện tích hình tròn πr²; % map = diện tích / 1.260². Tên sprite/hằng số trong dấu … là tên thật trong mã; mọi tên mới (ví dụ heroRadius, mythic-fx.ts) là đề xuất.
+
+3. Đánh giá tổng thể hiện trạng
+3.1 Quy mô địa danh so với map
+Bản đồ sinh quần của game (nền) với bán kính vận hành hiện tại (vòng trắng) và vành hero đề xuất (vòng vàng). Phần lớn vòng trắng nhỏ đến mức khó thấy ở tỉ lệ toàn map — đó chính là cảm giác “địa danh không xứng quy mô map”.
+
+Hình 1. Bản đồ map: bán kính hiện tại (trắng) và vành hero đề xuất (vàng)
+Nền: ảnh sinh quần xuất từ game; ±700 u quanh tâm; ranh map 1.260 u. Các vòng vẽ thêm từ dữ liệu thật + số đề xuất.
+
+Hình 2. Bán kính hiện tại, Rh và Rt đề xuất của 26 địa danh (u)
+Bảng 3. 8 địa danh lớn nhất theo bán kính hiện tại (bảng đầy đủ 26 dòng ở Mục 5.1)
+Mã
+Tên
+R hiện tại (u)
+Số ô
+% map
+Rh đề xuất (u)
+Số ô
+% map
+L13
+Đầm Lầy Sương Mục
+90
+6.362
+1,60 %
+115
+10.387
+2,62 %
+L12
+Núi Vọng Phong
+70
+3.848
+0,97 %
+110
+9.503
+2,39 %
+L15
+Cây Mẹ
+55
+2.376
+0,60 %
+90
+6.362
+1,60 %
+L08
+Hồ Gương Trăng
+40
+1.257
+0,32 %
+64
+3.217
+0,81 %
+L03
+Làng Bến Lau
+36
+1.018
+0,26 %
+76
+4.536
+1,14 %
+L04
+Thung Lũng Bình Minh
+35
+962
+0,24 %
+70
+3.848
+0,97 %
+L14
+Đồi Sói
+28
+616
+0,16 %
+50
+1.963
+0,49 %
+L20
+Rừng Đá Lơ Lửng
+28
+616
+0,16 %
+58
+2.642
+0,67 %
+
+Tổng cả 26 địa danh: 5,23 % map. Trong đó chỉ L13 Đầm Lầy (1,60 %), L12 Núi (0,97 %) và L15 Cây Mẹ (0,60 %) vượt 0,5 %; 20/26 có areaRadius ≤ 28 u. Bán kính này còn gắn với âm thanh theo loại địa danh và với nền phẳng/loại trừ vật thể (adventure-controller.ts, story-world.ts), nên không nên tăng thẳng areaRadius — xem Mục 4.3.
+3.2 Vì sao “vùng nhiều hoa” lại thưa
+Hoa của Đồng Hoa Lam Tinh là prop dựng tay: 7 luống × 12 = 84 hoa + 8 bướm + 16 đom đóm, cộng nguồn tài nguyên (14 chuông xanh, 4 bạc hà, 4 tầm xuân, 4 bông, 4 lanh, 3 tổ ong) ⇒ ≈ 0,2 hoa/ô trong 24 u (ước tính từ số prop, chưa đếm trong game).
+Hoa rải tự động bị nhân hệ số thấp (storyVegetationAt nhân vào WorldDistribution.probability trong world-generation.ts); sinh quần “thảo nguyên” của map không có họ hoa dày.
+Nền không nói “hoa”: vùng là bát giác xanh đậm với viền cắt cứng (cắt hypot theo ô trong terrain.ts, blendForestGround trong terrain-materials.ts), nên ngay cả khi thêm hoa, ranh giới vẫn lộ như một cái khay.
+Không có chuyển động/lấp lánh: lớp cây/hoa dùng gió chung (forest-motion.ts, ground-cover.ts) nhưng hoa dựng tay là sprite tĩnh; hậu kỳ nở sáng chỉ với giá trị > 1,1 (pixel-post.ts) nên hoa không bao giờ “lấp lánh”.
+
+Hình 3. Đồng Hoa Lam Tinh vẽ đúng tỉ lệ: hiện tại, đề xuất và các khung màn hình
+Khung xanh = màn hình ở mức thu xa tối đa (≈ 71 u); khung nhỏ = ước tính màn hình mặc định (≈ 33×19 u).
+
+Hình 4. Mật độ hoa: 84 điểm hiện tại (trái) và bản đồ nhiệt đề xuất (phải)
+3.3 Làng Bến Lau
+Số liệu từ việc chạy lại generateTownLegacy (bộ sinh mà town:origin dùng mặc định): 15 nhà (10 chòi / 4 nhà gỗ / 1 nhà đá), 33 ô đường, 39 ô vườn, 56 ô trống, chợ ở ô (1,9). Mỗi ô 4 u nhưng sprite nhà rộng 6,8 u (chòi, scale 1), 9,2 u (nhà gỗ, 1,35) và 11,6 u (nhà đá, 1,7) ⇒ nhà luôn đè lên ô bên cạnh và đè lên đường.
+
+Hình 5. Làng Bến Lau hiện tại – ảnh thu xa có chú thích
+Các số ①–⑤ chú thích: nhà dính nhau, đất trơ, không hàng rào/sân, không cây, màu cam đơn điệu từ xa.
+
+Hình 6. Mặt bằng thật của làng (tỉ lệ đúng): hộp = bề rộng sprite nhà
+Cam = chòi, xanh = nhà gỗ, vàng = nhà đá; các hộp chồng lên nhau là nhà đè nhau.
+3.4 Công trình thần thoại: hiệu ứng hiện có
+Bảng 4. Kiểm toán hiệu ứng hiện có của 26 địa danh (đọc từ mã + chụp ảnh)
+Mã
+Địa danh
+Hạng
+Hiệu ứng hiện có
+Chuyển động ban ngày?
+L01
+Đèn Hiệu Khởi Nguyên
+S
+Ngọn lửa nghiêng/ phập phồng theo beaconPulse (±8 % chiều cao); atlas fx_beacon_safezone 8 khung lật 6 khung/s; ban đêm hiện đường ley.
+Có
+L02
+Hang Rễ Cổ
+B
+Không có hiệu ứng riêng ngoài trời.
+Không
+L03
+Làng Bến Lau
+A
+Cổng và đèn lam có thẻ glow cộng sáng (beaconLight); không có khói bếp, không có hạt trên làng.
+Một phần
+L04
+Thung Lũng Bình Minh
+A
+Hạt bình minh (valley-dawn-mote) cộng sáng — quanh nút ley từ 05:00–06:00.
+Một phần
+L05
+Đồng Hoa Lam Tinh
+A
+Đom đóm ghép hình ấn 21:00–; bướm ban ngày; thẻ cộng sáng cho trụ gãy (tĩnh).
+Một phần
+L06
+Vòng Đá Khởi Nguyên
+S
+Sương council-still-mist 23:30–00:30; trụ nhấc 0,3 u và nghiêng quanh giờ nửa đêm; 3 hồn đom đóm quay quanh; rune trụ phát lam khi đã giải.
+Không
+L07
+Tháp Canh Đổ
+S
+Vòng thiên cầu xoay khớp trạng thái câu đố; tinh thể sáng 0,18→1; tia cyan + 9 hạt chạy theo tia; vòng va chạm 6 khung.
+Một phần
+L08
+Hồ Gương Trăng
+S
+Sóng/ánh trăng lake-disc-ripple/moon cộng sáng; cầu trăng khi trăng tròn; sen nở theo giờ (moonLotusBlooming).
+Một phần
+L09
+Cầu Đá Cổ
+B
+Thức tỉnh cầu khi sửa (bridgeWakeTime).
+Không
+L10
+Trại Thợ Săn
+A
+Dấu tro (thẻ tĩnh).
+Không
+L11
+Thác Tơ Bạc
+S
+Hạt nước cộng sáng (fallsMote), lớp thác/bọt/cầu vồng cố định; thác đảo chiều 18:00–18:30; âm thanh theo khoảng cách (falls.distance).
+Có
+L12
+Núi Vọng Phong
+A
+Không có.
+Không
+L12b
+Hang Tinh Thạch
+S
+Không có animation; có thẻ glow tĩnh.
+Không
+L13
+Đầm Lầy Sương Mục
+A
+Sương tím; bong bóng nổi.
+Có
+L13b
+Đền Chìm
+S
+Bọt fx_rot_pool; rút nước/ tím → vàng khi thanh tẩy.
+Có
+L14
+Đồi Sói
+A
+Ánh trăng (addMoonlight) khi đêm.
+Không
+L15
+Cây Mẹ
+S
+Lá/đốm trôi 0,042/s; hạt bay lên khi forestAwakening; rễ trồi khi quest.
+Có
+L16
+Bốn cổng biên (L16N/E/S/W)
+B
+Màn tím nhấp nhô (opacity 0,19 ± 0,08, chu kỳ ≈3,1 s); không có hạt.
+Có
+L17
+Hốc Mộc Linh
+S
+Cư dân Mộc Linh chỉ xuất hiện 19:00–05:00, ẩn khi người chơi chạy; không có hạt.
+Không
+L18
+Giếng Thì Thầm
+S
+Dải glow giếng; hạt thì thầm (fx_whisper_motes 6 khung); gợn nước khi tương tác.
+Có
+L19
+Vườn Người Hóa Mộc
+S
+Dải glow trên từng người khi đã thức; lá bạc quay quanh; đốm ký ức.
+Một phần
+L20
+Rừng Đá Lơ Lửng
+S
+Đốm leo xoáy quanh tinh thể (groveMote); cây nghiêng; không có hiệu ứng trên đá lơ lửng.
+Một phần
+L21
+Cổng Nguyệt
+S
+Chỉ có khi trăng tròn từ 19:00–05:00 (ánh trăng, cổng sáng, chòm sao); ban ngày và đêm thường: cổng ngủ “dormant”, không hiệu ứng.
+Không
+
+Trong 26 địa danh (đếm cổng biên làm 4): 10 có chuyển động rõ ban ngày, 7 chỉ một phần (phụ thuộc giờ/nhiệm vụ), 9 không có. Cột cuối là đánh giá của mình khi đọc cur_vfx và nhìn ảnh; mức “Một phần” mang tính ước lượng.
+3.5 Phòng trưng bày hiện trạng
+Mỗi địa danh có một ảnh “gần | xa” trong phiếu ở Mục 5.2. Dưới đây là bốn ảnh đại diện cho các vấn đề V1–V4.
+
+Hình 7. L05 · Đồng Hoa Lam Tinh – bát giác xanh đậm, hoa lẻ tẻ
+Trái: gần; phải: thu xa tối đa. Ảnh chạy thật, ban ngày.
+
+Hình 8. L21 · Cổng Nguyệt – vòng đá xám trên nền be trống
+Trái: gần; phải: thu xa tối đa. Ảnh chạy thật, ban ngày.
+
+Hình 9. L15 · Cây Mẹ – đất xám phẳng quanh cây
+Trái: gần; phải: thu xa tối đa. Ảnh chạy thật, ban ngày.
+
+Hình 10. L20 · Rừng Đá Lơ Lửng – đá nhỏ trên lối lát
+Trái: gần; phải: thu xa tối đa. Ảnh chạy thật, ban ngày.
+
+4. Nguyên tắc thiết kế
+4.1 Mô hình ba vùng
+Hiện mỗi địa danh chỉ có một “vòng” (areaRadius/flatRadius) cộng cụm vật thể dressOutskirts (10 cụm × 5 vật). Đề xuất tách ba vùng thị giác, mỗi vùng có luật mật độ riêng:
+
+Hình 11. Mô hình ba vùng: lõi Rc → vành hero Rh → vùng chuyển Rt [ĐỀ XUẤT]
+Lõi Rc (gần bằng flatRadius/areaRadius hiện tại): công trình và prop dựng tay, hiệu ứng chính. Không đổi vận hành.
+Vành hero Rh: “vùng đất của địa danh” — họ nền riêng (F6/F7 hoặc tint), cảnh vật dày theo chủ đề, hiệu ứng nền (lấp lánh, hạt). Đây là phần người chơi nhìn thấy và cảm nhận quy mô.
+Vùng chuyển Rt: mật độ giảm mượt 100 % → 0 trên bề rộng 12–40 u, nền hòa dần vào sinh quần bằng dither 8–10 u (thay cho đường cắt hypot cứng).
+4.2 Ba hạng địa danh
+Bảng 5. Hạng và luật mật độ [ĐỀ XUẤT]
+Hạng
+Địa danh (số lượng)
+Rc (u)
+Rh (u)
+Rt (u)
+Cảnh vật/ô trong Rh
+Hạt hiệu ứng
+Nền
+S – thần thoại/thánh địa
+13: L01, L06, L07, L08, L11, L12b, L13b, L15, L17, L18, L19, L20, L21 + 4 cổng L16 là B
+8–55
+24–90
+36–125
+0,4–0,7 (cây/đá/cỏ cao theo chủ đề) + 3–5 vật “chữ ký” lớn
+≤ 300, luôn có ban ngày
+họ nền riêng hoặc tint, palette 2 màu chủ + 1 màu phát sáng
+A – vùng lớn
+7: L03, L04, L05, L10, L12, L13, L14
+22–90
+44–115
+64–150
+0,5–1,0; vùng hoa 1,5–2,2 hoa/ô
+≤ 200 (L05: 450)
+họ nền riêng (F6, F7) hoặc trộn 2 họ
+B – điểm nhỏ
+6: L02, L09, L16 ×4 (L10 là A)
+6–12
+18–30
+28–48
+0,25–0,4
+≤ 40
+tint nhẹ + dithering
+
+Hạng gán theo vai trò thị giác, không theo kind của mã; có thể đổi sau khi duyệt.
+4.3 Vì sao thêm trường bán kính MỚI, không tăng areaRadius
+areaRadius đang quyết định âm thanh (loại âm theo kind và areaRadius, adventure-controller.ts quanh dòng 617), nền phẳng/móng, xung đột giữa địa danh và vùng loại trừ vật thể. Tăng thẳng sẽ đổi vận hành và làm hai địa danh gần nhau tranh chấp.
+Đề xuất thêm vào mỗi HandcraftedSite (handcrafted-sites.ts) ba trường tùy chọn visualRadius (Rc), heroRadius (Rh), fadeRadius (Rt); mã cũ không có trường vẫn chạy như cũ.
+Chỉ thêm vật thể ở Rh/Rt thông qua nhánh trình sinh (world-generation.ts, dressOutskirts), không đụng vào các prop vận hành (nguồn tài nguyên, rương, NPC).
+4.4 Quy tắc hiển thị
+Hình bóng từ xa: mỗi địa danh S/A phải đọc được ở mức thu xa tối đa (≈ 71 u ngang): một mảng màu riêng + một vật cao (cột sáng, cây, tháp) hoặc ánh sáng ban đêm.
+Palette: mỗi địa danh S/A có 4–5 màu (Mục 5.2) — 2 màu nền, 1 màu cây/hoa chủ đạo, 1 màu nhấn phát sáng (> 1,1 để PixelPost nở sáng).
+Pixel-art: kích thước tối thiểu 1,5 điểm ảnh thấp-độ-phân-giải; thời gian hiệu ứng bậc hóa (3–5 bậc); không có shimmer dưới điểm ảnh.
+Không sao chép sprite/biểu tượng của game khác; tất cả vật thể mới đều là sprite mới hoặc biến thể màu của sprite hiện có.
+
+5. Phiếu thiết kế 26 địa danh
+5.1 Bảng tổng hợp
+Bảng 6. Hiện tại và đề xuất của 26 địa danh
+Mã
+Tên
+Hạng
+R nay (u)
+Ô nay
+Rc/Rh/Rt (u)
+Ô trong Rh
+% map (Rh)
+Rh/R nay
+Công
+L01
+Đèn Hiệu Khởi Nguyên
+S
+18
+254
+14/40/64
+1.257
+0,32 %
+×2,2
+M
+L02
+Hang Rễ Cổ
+B
+6
+28
+6/18/28
+254
+0,06 %
+×3,0
+S
+L03
+Làng Bến Lau
+A
+36
+1.018
+42/76/104
+4.536
+1,14 %
+×2,1
+L
+L04
+Thung Lũng Bình Minh
+A
+35
+962
+30/70/100
+3.848
+0,97 %
+×2,0
+M
+L05
+Đồng Hoa Lam Tinh
+A
+24
+452
+22/70/100
+3.848
+0,97 %
+×2,9
+L
+L06
+Vòng Đá Khởi Nguyên
+S
+16
+201
+16/38/58
+1.134
+0,29 %
+×2,4
+M
+L07
+Tháp Canh Đổ
+S
+12
+113
+12/34/52
+908
+0,23 %
+×2,8
+M
+L08
+Hồ Gương Trăng
+S
+40
+1.257
+40/64/90
+3.217
+0,81 %
+×1,6
+M
+L09
+Cầu Đá Cổ
+B
+12
+113
+12/28/44
+616
+0,16 %
+×2,3
+S
+L10
+Trại Thợ Săn
+A
+22
+380
+22/44/64
+1.521
+0,38 %
+×2,0
+S
+L11
+Thác Tơ Bạc
+S
+18
+254
+18/44/70
+1.521
+0,38 %
+×2,4
+M
+L12
+Núi Vọng Phong
+A
+70
+3.848
+70/110/150
+9.503
+2,39 %
+×1,6
+L
+L12b
+Hang Tinh Thạch
+S
+8
+50
+8/24/36
+452
+0,11 %
+×3,0
+M
+L13
+Đầm Lầy Sương Mục
+A
+90
+6.362
+90/115/145
+10.387
+2,62 %
+×1,3
+L
+L13b
+Đền Chìm
+S
+18
+254
+18/42/62
+1.385
+0,35 %
+×2,3
+M
+L14
+Đồi Sói
+A
+28
+616
+28/50/72
+1.963
+0,49 %
+×1,8
+M
+L15
+Cây Mẹ
+S
+55
+2.376
+55/90/125
+6.362
+1,60 %
+×1,6
+L
+L16N
+Cổng Bắc · Rừng Thông Tuyết
+B
+12
+113
+12/30/48
+707
+0,18 %
+×2,5
+S
+L16E
+Cổng Đông
+B
+12
+113
+12/30/48
+707
+0,18 %
+×2,5
+S
+L16S
+Cổng Nam
+B
+12
+113
+12/30/48
+707
+0,18 %
+×2,5
+S
+L16W
+Cổng Tây
+B
+12
+113
+12/30/48
+707
+0,18 %
+×2,5
+S
+L17
+Hốc Mộc Linh
+S
+20
+314
+20/42/62
+1.385
+0,35 %
+×2,1
+M
+L18
+Giếng Thì Thầm
+S
+12
+113
+12/30/46
+707
+0,18 %
+×2,5
+S
+L19
+Vườn Người Hóa Mộc
+S
+24
+452
+24/50/74
+1.963
+0,49 %
+×2,1
+M
+L20
+Rừng Đá Lơ Lửng
+S
+28
+616
+28/58/84
+2.642
+0,67 %
+×2,1
+L
+L21
+Cổng Nguyệt
+S
+18
+254
+18/48/72
+1.810
+0,46 %
+×2,7
+L
+
+“Công”: S = nhỏ (≤ 1 ngày, chủ yếu cấu hình), M = vừa (1–3 ngày), L = lớn (cần nền mới/sprite mới/hệ thống mới). Là ước lượng của mình, chưa phải cam kết.
+5.2 Phiếu từng địa danh
+Mỗi phiếu gồm ảnh hiện trạng (gần | xa), số liệu hiện tại, đề xuất kích thước/vùng chuyển/nền/thực vật/vật thể/palette/âm thanh/ánh sáng/hình bóng/cảnh vật xung quanh/hiệu ứng. Tất cả số trong cột “Đề xuất” là [ĐỀ XUẤT].
+L01 · Đèn Hiệu Khởi Nguyên (hạng S)
+
+Hình 12. L01 · Đèn Hiệu Khởi Nguyên – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đèn hiệu · vị trí (0, 0) · flatRadius 0 u · areaRadius 18 u (9,0 ô) · 1.018 u² ≈ 254 ô · 0,06 % map · vành outskirts R = 23 u
+Vật thể hiện có
+Bệ đèn rộng 9,2 u (≈4,6 ô), bia rune 4,5 u, ngọn lửa 4,1 u; vòng cảnh giới wardRing bán kính 25 u chỉ là hình vẽ nền; dressOutskirts ≤50 prop (dương xỉ, rêu, chuông xanh, cỏ) trong 23 u; sàn lát vuông ~9×9 ô.
+Hiệu ứng hiện có
+Ngọn lửa nghiêng/ phập phồng theo beaconPulse (±8 % chiều cao); atlas fx_beacon_safezone 8 khung lật 6 khung/s; ban đêm hiện đường ley.
+Vấn đề quan sát
+Điểm xuất phát của cả game nhưng chỉ là một bệ đá bé giữa bãi cỏ; không có đổi màu đất, không có quầng sáng ra xa; từ mức thu xa nhất ngọn lửa gần như biến mất giữa tán cây.
+Quy mô đề xuất
+Rc / Rh / Rt = 14 / 40 / 64 u (7 / 20 / 32 ô). Trong Rh: 5.027 u² ≈ 1.257 ô = 0,32 % map (gấp 2,2 lần bán kính hiện tại).
+Vòng chuyển
+40→64 u (rộng 24 u ≈ 12 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Họ nền mới F6 “Khoảng sáng khởi nguyên”: cỏ nhạt + đá lát vỡ ở lõi, chuyển dần sang cỏ thường bằng 6 u trộn ngẫu nhiên (hết viền cứng).
+Thực vật (mật độ)
+Lõi 0 cây to; vành 40 u: 1 cây sồi/ 90 ô quanh vòng, 0,9 hoa chuông trắng-lam/ô ở lõi → 0,5 vành → 0,15 chuyển; 2 bụi dương xỉ/ô vành ngoài; tổng ≈1 100 hoa.
+Vật thể & công trình phụ
+4 cột đèn đá nhỏ quanh bệ (đối xứng), 8 phiến bia đổ làm “tường” thấp, 3 cụm đá phủ rêu, 2 chiếc ghế đá; không đặt vật trên trục đường L01→L03/L04/L09/L17.
+Bảng màu
+■■ #EACB82   ■■ #7FE7E0   ■■ #9FB89B   ■■ #F4EFD9   
+Âm thanh/ánh sáng
+Sáng: chim nhỏ, nắng xiên; đêm: tiếng lửa nổ lách tách + chuông gió rất khẽ (đề xuất, hiện adventure-audio.ts chỉ có score theo loại địa danh).
+Hình bóng từ xa
+Cột sáng lam nhạt cao 14 u (chỉ khi đêm hoặc khi quest chủ đang chỉ tới) để người chơi thấy từ 60 u.
+Cảnh vật xung quanh
+Khoảng trống tròn bán kính 14 u rồi rừng ôn đới; bốn lối mòn lát đá dẫn ra, mỗi lối có hai cột đèn.
+Hiệu ứng chữ ký
+Đốm tro-lửa bay lên (24 hạt, createMotes), nhịp lửa 3 bậc, vòng rune dưới đất quay 1 vòng/40 s; chỉ cần 2 draw call.
+Công ước lượng
+M – vừa
+
+
+L02 · Hang Rễ Cổ (hạng B)
+
+Hình 13. L02 · Hang Rễ Cổ – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: hang · vị trí (16, -8) · flatRadius 0 u · areaRadius 6 u (3,0 ô) · 113 u² ≈ 28 ô · 0,01 % map · vành outskirts R = 10 u
+Vật thể hiện có
+Cửa hang dựng bởi CaveSystem; outskirts r=10 (dương xỉ, rêu, đá tảng, nấm mũ) ≤50 prop nhưng thực tế chỉ ~25 vì lọc nước/độ dốc.
+Hiệu ứng hiện có
+Không có hiệu ứng riêng ngoài trời.
+Vấn đề quan sát
+Miệng hang nhỏ, lẫn trong nấm nâu và đá; không có dấu hiệu nhìn từ xa (ảnh thu xa: chỉ thấy một chấm xám).
+Quy mô đề xuất
+Rc / Rh / Rt = 6 / 18 / 28 u (3 / 9 / 14 ô). Trong Rh: 1.018 u² ≈ 254 ô = 0,06 % map (gấp 3,0 lần bán kính hiện tại).
+Vòng chuyển
+18→28 u (rộng 10 u ≈ 5 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đất rễ nâu sẫm quanh cửa (bán kính 6 u), phủ rễ trắng nổi dần ra rìa.
+Thực vật (mật độ)
+Rễ cây lộ trên mặt đất: 1,2 rễ nhỏ/ô ở lõi; nấm 0,3/ô; không hoa ở lõi, 0,2 hoa chuông/ô ở vùng chuyển.
+Vật thể & công trình phụ
+Hai rễ khổng lồ vòng cung làm “cổng” (dùng lại nature_giant_root_arch), 3 đèn nấm dẫn đường, bậc đá thấp.
+Bảng màu
+■■ #5B4630   ■■ #8CBF7A   ■■ #7FE7E0   ■■ #E8DFC4   
+Âm thanh/ánh sáng
+Gió lùa trong hang (giảm âm lượng 30 % khi lại gần), giọt nước.
+Hình bóng từ xa
+Hai rễ vòng cung cao 9 u nhìn thấy trên tán cây.
+Cảnh vật xung quanh
+Bìa rừng rễ, đất ẩm; dấu chân thú dẫn tới cửa.
+Hiệu ứng chữ ký
+Luồng hạt xanh nhạt thoát ra từ cửa hang nhịp thở 4 s (16 hạt).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L03 · Làng Bến Lau (hạng A)
+
+Hình 14. L03 · Làng Bến Lau – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: làng · vị trí (-80, 0) · flatRadius 0 u · areaRadius 36 u (18,0 ô) · 4.072 u² ≈ 1.018 ô · 0,26 % map · vành outskirts R = 31 u
+Vật thể hiện có
+Lưới 12×12 ô (mỗi ô 4 u → 48×48 u), 15 nhà (10 chòi lá, 4 nhà gỗ, 1 nhà đá), 33 ô đường lát, 39 ô vườn, 56 ô trống; chợ + lò rèn + 4 vật trang trí; cổng tre; ≤8 đèn; bảng việc, bia; bến ván. Chỉ có 3 sprite nhà dùng lại từ nhà người chơi.
+Hiệu ứng hiện có
+Cổng và đèn lam có thẻ glow cộng sáng (beaconLight); không có khói bếp, không có hạt trên làng.
+Vấn đề quan sát
+Nhà dính chồng nhau (chòi 6,8 u, nhà gỗ 9,2 u, nhà đá 11,6 u rộng nhưng mỗi ô chỉ 4 u); không có hàng rào, sân, cây trong làng; nền đất trơ; từ xa nhìn như một mảng đất cam trên cỏ.
+Quy mô đề xuất
+Rc / Rh / Rt = 42 / 76 / 104 u (21 / 38 / 52 ô). Trong Rh: 18.146 u² ≈ 4.536 ô = 1,14 % map (gấp 2,1 lần bán kính hiện tại).
+Vòng chuyển
+76→104 u (rộng 28 u ≈ 14 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Họ nền F7 “sân làng”: đất nện + cỏ thưa, lát đá chỉ ở trục chính; viền làng pha lẫn cỏ bằng chấm rải (dither) 8 u.
+Thực vật (mật độ)
+Vườn rau/ruộng 0,35 ô-ruộng mỗi ô quanh làng; 1 cây ăn quả/ 40 ô trong sân; hàng rào dâu bụt 0,5 đoạn/ô-biên; 0,6 hoa/ô ở sân (hồng, bạc hà).
+Vật thể & công trình phụ
+Bộ 8 kiểu nhà (Mục 8), hàng rào gỗ, giếng, giá phơi cá, cối xay, đống rơm, cọc buộc thuyền; ≥5 ô giữa hai nhà để thấy sân.
+Bảng màu
+■■ #A8644A   ■■ #D8B574   ■■ #6B8F5E   ■■ #7FB3D9   
+Âm thanh/ánh sáng
+Gà gáy lúc rạng sáng, tiếng búa lò rèn theo townForge, nước vỗ bến; đêm: đèn lam + tiếng dế.
+Hình bóng từ xa
+Ba nóc nhà màu ngói đỏ-xanh khác nhau + khói bếp cao 6 u, có cột cờ vải lam trên nhà hội quán.
+Cảnh vật xung quanh
+Ruộng bậc thang + vườn cây ăn quả trong vành hero 76 u (vùng chuyển tới 104 u), đường đất dẫn ra bến sông và L18.
+Hiệu ứng chữ ký
+Khói bếp (14 ống khói × 6 hạt = 84), 18 đèn lam nhấp 3 bậc, 16 đom đóm vườn đêm; tổng ≈ 118 hạt (≤ 120).
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L04 · Thung Lũng Bình Minh (hạng A)
+
+Hình 15. L04 · Thung Lũng Bình Minh – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đồng/thung lũng · vị trí (70, 50) · flatRadius 26 u · areaRadius 35 u (17,5 ô) · 3.848 u² ≈ 962 ô · 0,24 % map · vành outskirts R = 27 u
+Vật thể hiện có
+Nút ley 2,8 u, giếng đá 4 u, 5 đoạn tường ruộng 4 u, 18 hạt bình minh bán kính ≤12 u; vùng phẳng 26 u; outskirts r=27 (lanh, cỏ, bông, bạc hà).
+Hiệu ứng hiện có
+Hạt bình minh (valley-dawn-mote) cộng sáng — quanh nút ley từ 05:00–06:00.
+Vấn đề quan sát
+Thung lũng phẳng gần như trống: ảnh thu xa chỉ thấy cỏ phẳng, vài viên tinh thể rời và tường ruộng thấp; “Thung Lũng” chưa có thành thung lũng.
+Quy mô đề xuất
+Rc / Rh / Rt = 30 / 70 / 100 u (15 / 35 / 50 ô). Trong Rh: 15.394 u² ≈ 3.848 ô = 0,97 % map (gấp 2,0 lần bán kính hiện tại).
+Vòng chuyển
+70→100 u (rộng 30 u ≈ 15 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Cỏ xanh vàng + luống ruộng bậc thang (họ nền F1 hiện dùng cho đường, thêm biến thể “luống”).
+Thực vật (mật độ)
+Ruộng lanh/lúa/bông: 1,4 cây/ô ở lõi, 0,9 vành, 0,25 chuyển; cây to 1/ 120 ô; hàng cây ở bờ ruộng.
+Vật thể & công trình phụ
+20 đoạn tường ruộng, 4 cọc mốc, 2 giếng, 6 đống rơm, 3 lều canh; đường ranh ruộng chạy ô vuông 8×8 u.
+Bảng màu
+■■ #C9D98A   ■■ #8FC36B   ■■ #E8C46A   ■■ #7FE7E0   
+Âm thanh/ánh sáng
+Chim sơn ca buổi sáng, gió qua lúa (dùng lại nguồn gió).
+Hình bóng từ xa
+Sương mỏng trải bậc thang lúc bình minh, tạo dải sáng ngang tầm nhìn.
+Cảnh vật xung quanh
+Ruộng bậc thang đổ về L05; đường hoa nối L04–L05 dài 55 u.
+Hiệu ứng chữ ký
+Dải sương trôi (4 mảng dùng fx_* đã có), hạt bình minh tăng từ 18 lên 60.
+Công ước lượng
+M – vừa
+
+
+L05 · Đồng Hoa Lam Tinh (hạng A)
+
+Hình 16. L05 · Đồng Hoa Lam Tinh – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đồng/thung lũng · vị trí (116, 80) · flatRadius 10 u · areaRadius 24 u (12,0 ô) · 1.810 u² ≈ 452 ô · 0,11 % map · vành outskirts R = 25 u
+Vật thể hiện có
+84 hoa dựng tay (7 luống × 12), 8 bướm, 16 đốm sáng đom đóm, trụ gãy 8,2 u; nguồn tài nguyên: 14 chuông xanh, 4 bạc hà, 4 tầm xuân, 4 bông, 4 lanh, 3 tổ ong; ≤50 prop outskirts; ≈0,19 hoa/ô trong 24 u.
+Hiệu ứng hiện có
+Đom đóm ghép hình ấn 21:00–; bướm ban ngày; thẻ cộng sáng cho trụ gãy (tĩnh).
+Vấn đề quan sát
+Cánh đồng chỉ là một mảng 48 u hình bát giác xanh đậm viền cứng; hoa lẻ tẻ, không có màu chủ đạo, không có nhấp nháy; “Lam Tinh” không hề có tinh thể hay ánh lam.
+Quy mô đề xuất
+Rc / Rh / Rt = 22 / 70 / 100 u (11 / 35 / 50 ô). Trong Rh: 15.394 u² ≈ 3.848 ô = 0,97 % map (gấp 2,9 lần bán kính hiện tại).
+Vòng chuyển
+70→100 u (rộng 30 u ≈ 15 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Họ nền F6 “thảm hoa lam” + F4 hiện có, viền dither 10 u thay cho đường cắt bát giác.
+Thực vật (mật độ)
+Xem Mục 7: 2,2 → 1,5 → 0,35 hoa/ô; ≈5 900 hoa, 6 loài; tỉ lệ có lấp lánh 23 %.
+Vật thể & công trình phụ
+Trụ gãy giữ nguyên làm tâm; 6 tinh thể lam nhỏ mọc giữa hoa; lối lát đá hoa cương mảnh; 3 tổ ong + 2 rặng ong; cây hoa to 1/ 150 ô.
+Bảng màu
+■■ #2F6FB8   ■■ #6FC3FF   ■■ #BFE9FF   ■■ #F4EFD9   ■■ #E86FA0   
+Âm thanh/ánh sáng
+Ong vo ve (ban ngày), chuông gió thủy tinh rất khẽ khi gió thổi qua hoa; đêm: dế + nốt chuông.
+Hình bóng từ xa
+Mảng xanh lam lớn nhìn rõ từ 70 u; ban đêm vầng sáng lam hình đĩa quanh trụ gãy.
+Cảnh vật xung quanh
+Lòng chảo hoa bán kính 70 u nối thẳng với thung lũng L04; hàng cây anh đào lam bao ngoài.
+Hiệu ứng chữ ký
+Lấp lánh dấu cộng 360 điểm, gió gợn sóng quét ngang, hạt sáng lam trôi (90), vòng ấn đom đóm; xem Mục 7.
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L06 · Vòng Đá Khởi Nguyên (hạng S)
+
+Hình 17. L06 · Vòng Đá Khởi Nguyên – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: vòng đá · vị trí (-18, -172) · flatRadius 16 u · areaRadius 16 u (8,0 ô) · 804 u² ≈ 201 ô · 0,05 % map · vành outskirts R = 24 u
+Vật thể hiện có
+7 trụ đá 4,9–5,6 u, bàn hội đồng 7,2 u, 7 ổ ấn, 6 cụm cây (6 cây 8–9 u + 66 cây phụ), nền lát 24 u, tường đổ thấp; họ nền F2 bán kính 15 u; không có outskirts.
+Hiệu ứng hiện có
+Sương council-still-mist 23:30–00:30; trụ nhấc 0,3 u và nghiêng quanh giờ nửa đêm; 3 hồn đom đóm quay quanh; rune trụ phát lam khi đã giải.
+Vấn đề quan sát
+Vòng đá đẹp nhưng nằm trong ô vuông xanh đậm viền cứng 30×30 u; hiệu ứng chỉ xảy ra quanh nửa đêm 1 giờ nên ban ngày/đêm thường không thấy gì.
+Quy mô đề xuất
+Rc / Rh / Rt = 16 / 38 / 58 u (8 / 19 / 29 ô). Trong Rh: 4.536 u² ≈ 1.134 ô = 0,29 % map (gấp 2,4 lần bán kính hiện tại).
+Vòng chuyển
+38→58 u (rộng 20 u ≈ 10 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Giữ F2 ở lõi, thêm vành F2→F0 bằng dither 8 u; mặt đá lát vỡ phủ rêu thưa.
+Thực vật (mật độ)
+Lõi: rêu 2/ô; vành 38 u: 8 cây to (sồi/thông) xếp vòng, 0,6 chuông xanh/ô dưới tán; chuyển: dương xỉ 0,4/ô.
+Vật thể & công trình phụ
+7 phiến đá thấp trước mỗi trụ (đọc được tên ấn), 4 cổng đá nhỏ ở bốn hướng, lối rune lát 3 hàng dẫn tới L18.
+Bảng màu
+■■ #5E7F78   ■■ #8CA89C   ■■ #79E8DD   ■■ #2E4B44   
+Âm thanh/ánh sáng
+Gió nhẹ qua đá (tông thấp 90 Hz), đêm có tiếng vang ngân rất khẽ.
+Hình bóng từ xa
+Bảy trụ nghiêng nhìn rõ từ xa; thêm 7 ngọn lửa lam bé trên đỉnh trụ vào ban đêm.
+Cảnh vật xung quanh
+Lùm cây tròn khép kín như phòng ngoài trời; đá vỡ rải 6–10 u.
+Hiệu ứng chữ ký
+Rune trụ nhịp lam 3 bậc suốt đêm (chứ không chỉ khi giải), hồn đom đóm quay 2 vòng, vòng rune nền 7 ô.
+Công ước lượng
+M – vừa
+
+
+L07 · Tháp Canh Đổ (hạng S)
+
+Hình 18. L07 · Tháp Canh Đổ – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: tháp · vị trí (-268, -260) · flatRadius 10 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 20 u
+Vật thể hiện có
+Tháp (sprite) + thiên cầu 3 vòng + chùm tia; bệ phẳng 10 u; outskirts r=20 (tường đổ thấp, rêu, dương xỉ, đá tảng).
+Hiệu ứng hiện có
+Vòng thiên cầu xoay khớp trạng thái câu đố; tinh thể sáng 0,18→1; tia cyan + 9 hạt chạy theo tia; vòng va chạm 6 khung.
+Vấn đề quan sát
+Tháp rõ nhưng đặt trên một bệ cát trống; vòng thiên cầu không có hạt sáng khi chưa giải; xung quanh gần như không có rừng/đá vụn.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 34 / 52 u (6 / 17 / 26 ô). Trong Rh: 3.632 u² ≈ 908 ô = 0,23 % map (gấp 2,8 lần bán kính hiện tại).
+Vòng chuyển
+34→52 u (rộng 18 u ≈ 9 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Nền đá granit + cát nhạt, vành 12 u đá vụn rải; viền hòa vào cỏ khô.
+Thực vật (mật độ)
+Dây leo phủ thân tháp (đã có), cây thưa: 1 cây/ 200 ô, cỏ khô 0,5 bụi/ô, hoa dại tím 0,15/ô.
+Vật thể & công trình phụ
+Bậc thang đá dẫn lên cửa, 3 cột đá gãy, giàn quan sát bằng gỗ nhỏ, 6 phiến chữ khắc dưới chân tháp.
+Bảng màu
+■■ #6E7280   ■■ #9FF3EC   ■■ #C9B58A   ■■ #496A52   
+Âm thanh/ánh sáng
+Gió rít trên tháp, cánh dơi; đêm: nhạc thiên cầu 3 nốt khi vòng quay.
+Hình bóng từ xa
+Ngọn lửa đỉnh tháp (đã có) + chùm 3 tia sáng mảnh chiếu ra bốn phương.
+Cảnh vật xung quanh
+Triền đồi đá vụn bán kính 34 u; cổng đá gãy dẫn lối từ L06.
+Hiệu ứng chữ ký
+Hạt sao bay quanh 3 vòng (36 hạt), vòng rune nền xoay theo vòng thiên cầu; tia sáng đêm.
+Công ước lượng
+M – vừa
+
+
+L08 · Hồ Gương Trăng (hạng S)
+
+Hình 19. L08 · Hồ Gương Trăng – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: hồ · vị trí (-220, 80) · flatRadius 0 u · areaRadius 40 u (20,0 ô) · 5.027 u² ≈ 1.257 ô · 0,32 % map · vành outskirts R = 45 u
+Vật thể hiện có
+Đĩa hồ bán kính 40 u (nền nước hạ -3), đảo giữa hồ với trụ gương; 4 bước đá gương; sen trăng ở outskirts (r=45); shader sóng.
+Hiệu ứng hiện có
+Sóng/ánh trăng lake-disc-ripple/moon cộng sáng; cầu trăng khi trăng tròn; sen nở theo giờ (moonLotusBlooming).
+Vấn đề quan sát
+Mặt hồ rất rộng nhưng phẳng lì, đảo nhỏ chỉ ~12 u; bờ trần; ban ngày sen không nở nên hồ như một mặt nước xanh trống.
+Quy mô đề xuất
+Rc / Rh / Rt = 40 / 64 / 90 u (20 / 32 / 45 ô). Trong Rh: 12.868 u² ≈ 3.217 ô = 0,81 % map (gấp 1,6 lần bán kính hiện tại).
+Vòng chuyển
+64→90 u (rộng 26 u ≈ 13 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bờ cát mịn + sỏi trắng, vành nước nông 6 u trong suốt có sỏi sáng.
+Thực vật (mật độ)
+Sen/ lau sậy 0,5 bụi/ô ở nước nông; cây liễu rủ 1/ 80 ô ở bờ; hoa chuông ánh bạc 0,3/ô.
+Vật thể & công trình phụ
+Bến gỗ, 12 cọc đá nhô lên mặt nước, 3 cây cầu đá nhỏ nối bước đá gương, đèn lồng nổi.
+Bảng màu
+■■ #1F4D5B   ■■ #9FF3EC   ■■ #E9F4FF   ■■ #3B6B63   
+Âm thanh/ánh sáng
+Nước vỗ khẽ, ếch đêm; chuông bạc khi sen nở.
+Hình bóng từ xa
+Cột sáng nhạt từ trụ gương, phản chiếu thành cột sáng ngược trên mặt nước.
+Cảnh vật xung quanh
+Bờ liễu bán kính 64 u, vịnh con phía bến.
+Hiệu ứng chữ ký
+Sen phát sáng nhịp thở, đom đóm nước (60), gợn trăng; xem Mục 9.
+Công ước lượng
+M – vừa
+
+
+L09 · Cầu Đá Cổ (hạng B)
+
+Hình 20. L09 · Cầu Đá Cổ – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cầu · vị trí (142, -24) · flatRadius 0 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 19 u
+Vật thể hiện có
+Cầu đá cổ (hỏng/đã sửa) + bóng canh; outskirts r=19 (lau, cỏ, rêu, tường đổ).
+Hiệu ứng hiện có
+Thức tỉnh cầu khi sửa (bridgeWakeTime).
+Vấn đề quan sát
+Hai tảng đá nhô trên sông, không có bờ kè, không có lối dẫn; rất nhỏ so với lòng sông.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 28 / 44 u (6 / 14 / 22 ô). Trong Rh: 2.463 u² ≈ 616 ô = 0,16 % map (gấp 2,3 lần bán kính hiện tại).
+Vòng chuyển
+28→44 u (rộng 16 u ≈ 8 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bờ kè đá + cỏ ướt.
+Thực vật (mật độ)
+Lau 0,6/ô ở mép nước, rêu 1/ô trên đá.
+Vật thể & công trình phụ
+Hai cột đèn đá đầu cầu, bia ghi tên, 6 viên đá bước.
+Bảng màu
+■■ #7C8B7F   ■■ #A9C4B0   ■■ #5E7C58   
+Âm thanh/ánh sáng
+Nước chảy dưới cầu.
+Hình bóng từ xa
+Cổng vòm đá mảnh ở đầu cầu.
+Cảnh vật xung quanh
+Đoạn đường lát 12 u hai đầu.
+Hiệu ứng chữ ký
+Khi đã sửa: dải hạt vàng nhạt chạy qua nhịp cầu.
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L10 · Trại Thợ Săn (hạng A)
+
+Hình 21. L10 · Trại Thợ Săn – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: trại · vị trí (200, -160) · flatRadius 14 u · areaRadius 22 u (11,0 ô) · 1.521 u² ≈ 380 ô · 0,10 % map · vành outskirts R = 24 u
+Vật thể hiện có
+5 vật (lều rách, giá da, gốc cháy, bếp nguội, cung gãy) trong 6 u + dấu tro + 2 kỷ vật + nhật ký; vùng phẳng 14 u.
+Hiệu ứng hiện có
+Dấu tro (thẻ tĩnh).
+Vấn đề quan sát
+Trại chỉ là năm vật rời trên đất phẳng có viền xanh nhạt cứng; không có hàng rào, đống củi, người.
+Quy mô đề xuất
+Rc / Rh / Rt = 22 / 44 / 64 u (11 / 22 / 32 ô). Trong Rh: 6.082 u² ≈ 1.521 ô = 0,38 % map (gấp 2,0 lần bán kính hiện tại).
+Vòng chuyển
+44→64 u (rộng 20 u ≈ 10 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đất đen than + cỏ cháy, vành 8 u pha lẫn.
+Thực vật (mật độ)
+Gốc cháy 0,3/ô, cây thông xám 1/ 100 ô, cỏ khô 0,4/ô.
+Vật thể & công trình phụ
+Hàng rào cọc nhọn nửa vòng, 3 lều rách, giá treo da, 4 gốc ngồi, khói bếp tàn.
+Bảng màu
+■■ #4A3B34   ■■ #A89B83   ■■ #C65C3C   
+Âm thanh/ánh sáng
+Gió lạnh, tro xào xạc.
+Hình bóng từ xa
+Cột khói mảnh cao 8 u.
+Cảnh vật xung quanh
+Rừng thông cháy xém bán kính 44 u.
+Hiệu ứng chữ ký
+Khói mảnh, tàn lửa bay (20 hạt).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L11 · Thác Tơ Bạc (hạng S)
+
+Hình 22. L11 · Thác Tơ Bạc – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: thác · vị trí (348, -232) · flatRadius 0 u · areaRadius 18 u (9,0 ô) · 1.018 u² ≈ 254 ô · 0,06 % map · vành outskirts R = 23 u
+Vật thể hiện có
+Thác ‘silver falls’ gồm 3 lớp (thác, bọt, cầu vồng), 18 đốm nước, trụ waystone; outskirts r=23.
+Hiệu ứng hiện có
+Hạt nước cộng sáng (fallsMote), lớp thác/bọt/cầu vồng cố định; thác đảo chiều 18:00–18:30; âm thanh theo khoảng cách (falls.distance).
+Vấn đề quan sát
+Thác nhỏ đứng cạnh hồ phẳng; mặt đất xung quanh là tuyết/đá trống, ít sương.
+Quy mô đề xuất
+Rc / Rh / Rt = 18 / 44 / 70 u (9 / 22 / 35 ô). Trong Rh: 6.082 u² ≈ 1.521 ô = 0,38 % map (gấp 2,4 lần bán kính hiện tại).
+Vòng chuyển
+44→70 u (rộng 26 u ≈ 13 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá ẩm đen + rêu, tuyết lấm tấm, sương dưới chân.
+Thực vật (mật độ)
+Rêu 1,5/ô, dương xỉ 0,6/ô, thông tuyết 1/ 60 ô.
+Vật thể & công trình phụ
+Cầu gỗ qua dòng, bậc đá, 6 trụ đá có sương.
+Bảng màu
+■■ #BFE9FF   ■■ #E9F4FF   ■■ #3C5E5A   ■■ #F4EFD9   
+Âm thanh/ánh sáng
+Tiếng thác lan 90 u (đã có), chuông băng.
+Hình bóng từ xa
+Cột sương cao 20 u thấy từ xa.
+Cảnh vật xung quanh
+Hồ băng bán kính 70 u.
+Hiệu ứng chữ ký
+Bụi nước lấp lánh quanh chân thác + cầu vồng nhỏ ban ngày.
+Công ước lượng
+M – vừa
+
+
+L12 · Núi Vọng Phong (hạng A)
+
+Hình 23. L12 · Núi Vọng Phong – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: núi · vị trí (380, -360) · flatRadius 60 u · areaRadius 70 u (35,0 ô) · 15.394 u² ≈ 3.848 ô · 0,97 % map · vành outskirts R = 57 u
+Vật thể hiện có
+Bệ phẳng 4,5 u + kính viễn vọng 8 u; vùng phẳng 60 u, vùng 70 u, sinh quần cao nguyên r=80.
+Hiệu ứng hiện có
+Không có.
+Vấn đề quan sát
+“Núi” là một cao nguyên phẳng màu be trống trơn rộng 120 u; kính viễn vọng là vật duy nhất; không có đỉnh, không có tuyết, không có đá.
+Quy mô đề xuất
+Rc / Rh / Rt = 70 / 110 / 150 u (35 / 55 / 75 ô). Trong Rh: 38.013 u² ≈ 9.503 ô = 2,39 % map (gấp 1,6 lần bán kính hiện tại).
+Vòng chuyển
+110→150 u (rộng 40 u ≈ 20 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá granit nhiều lớp, mạch tuyết ở rìa, đỉnh đá nhọn.
+Thực vật (mật độ)
+Thông thấp 1/ 60 ô ở rìa, địa y 0,8/ô, hoa tuyết 0,2/ô.
+Vật thể & công trình phụ
+3 mỏm đá cao 12–18 u làm “đỉnh”, bậc đá lên, cờ gió, đài quan sát.
+Bảng màu
+■■ #8D8678   ■■ #E9F4FF   ■■ #5C6A64   
+Âm thanh/ánh sáng
+Gió núi mạnh dần theo độ cao.
+Hình bóng từ xa
+Ba đỉnh đá cao thấy từ 120 u.
+Cảnh vật xung quanh
+Sườn dốc bậc thang đá, suối nhỏ.
+Hiệu ứng chữ ký
+Dải mây bay sát đỉnh, tuyết bụi.
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L12b · Hang Tinh Thạch (hạng S)
+
+Hình 24. L12b · Hang Tinh Thạch – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: hang · vị trí (420, -380) · flatRadius 4 u · areaRadius 8 u (4,0 ô) · 201 u² ≈ 50 ô · 0,01 % map · vành outskirts R = 12 u
+Vật thể hiện có
+Cửa hang tinh thể + outskirts r=12 (tinh thể nhỏ/lớn, đá, rêu).
+Hiệu ứng hiện có
+Không có animation; có thẻ glow tĩnh.
+Vấn đề quan sát
+Tinh thể rải rác trên nền be phẳng, không thành cụm; cửa hang không nổi bật.
+Quy mô đề xuất
+Rc / Rh / Rt = 8 / 24 / 36 u (4 / 12 / 18 ô). Trong Rh: 1.810 u² ≈ 452 ô = 0,11 % map (gấp 3,0 lần bán kính hiện tại).
+Vòng chuyển
+24→36 u (rộng 12 u ≈ 6 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá tinh thể xanh lam + bụi mica phản chiếu.
+Thực vật (mật độ)
+Tinh thể 0,35 cụm/ô ở lõi (đa kích cỡ), rêu phát quang 0,5/ô.
+Vật thể & công trình phụ
+Cột tinh thể lớn 9–14 u làm “cổng”, 3 chùm tinh thể tròn, đường mòn rải mảnh tinh thể.
+Bảng màu
+■■ #6FE3F0   ■■ #B7F3FF   ■■ #2B4A6B   ■■ #E8DFC4   
+Âm thanh/ánh sáng
+Tiếng ngân tinh thể (cao độ theo gió).
+Hình bóng từ xa
+Chùm tinh thể cao 14 u phát sáng thấy từ 80 u.
+Cảnh vật xung quanh
+Bãi tinh thể bán kính 24 u.
+Hiệu ứng chữ ký
+Lấp lánh + tia sáng khúc xạ quét chậm trên mặt tinh thể (xem Mục 9).
+Công ước lượng
+M – vừa
+
+
+L13 · Đầm Lầy Sương Mục (hạng A)
+
+Hình 25. L13 · Đầm Lầy Sương Mục – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đầm lầy · vị trí (-470, 450) · flatRadius 0 u · areaRadius 90 u (45,0 ô) · 25.447 u² ≈ 6.362 ô · 1,60 % map · vành outskirts R = 83 u
+Vật thể hiện có
+32 bong bóng thối (chỉ nơi nước), sương RotMistView, họ nền F3 bán kính 86 u, outskirts r=83 (nấm thối, rễ đen, lau, rêu).
+Hiệu ứng hiện có
+Sương tím; bong bóng nổi.
+Vấn đề quan sát
+Là vùng lớn nhất nhưng nền tím loang phẳng, ít vật; từ xa là một mảng xám tím đồng nhất.
+Quy mô đề xuất
+Rc / Rh / Rt = 90 / 115 / 145 u (45 / 58 / 72 ô). Trong Rh: 41.548 u² ≈ 10.387 ô = 2,62 % map (gấp 1,3 lần bán kính hiện tại).
+Vòng chuyển
+115→145 u (rộng 30 u ≈ 15 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bùn đen + vũng nước phản chiếu + vệt rêu độc, 3 sắc độ tím-lục.
+Thực vật (mật độ)
+Cây khô 1/ 40 ô, nấm thối 0,5/ô, rễ đen nổi 0,3/ô.
+Vật thể & công trình phụ
+Cầu gỗ mục nối đảo nhỏ, cọc đèn ma, xương thú.
+Bảng màu
+■■ #3A2E4A   ■■ #7A5C9C   ■■ #9FD07A   ■■ #1C1822   
+Âm thanh/ánh sáng
+Ếch, bong bóng, tiếng vọng.
+Hình bóng từ xa
+Cột sương tím + ánh đèn ma xa.
+Cảnh vật xung quanh
+Đảo gò khô trong đầm bán kính 115 u.
+Hiệu ứng chữ ký
+Đèn ma di chuyển (30), sương tầng.
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L13b · Đền Chìm (hạng S)
+
+Hình 26. L13b · Đền Chìm – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đền · vị trí (-458, 474) · flatRadius 18 u · areaRadius 18 u (9,0 ô) · 1.018 u² ≈ 254 ô · 0,06 % map · vành outskirts R = 25 u
+Vật thể hiện có
+3 lớp đền 23 u (sau, thanh tẩy, trước) + bể bọt + shader rút nước; outskirts r=25.
+Hiệu ứng hiện có
+Bọt fx_rot_pool; rút nước/ tím → vàng khi thanh tẩy.
+Vấn đề quan sát
+Đền đẹp nhưng chìm giữa nền tím phẳng; ban ngày bể tối hầu như không có sinh khí.
+Quy mô đề xuất
+Rc / Rh / Rt = 18 / 42 / 62 u (9 / 21 / 31 ô). Trong Rh: 5.542 u² ≈ 1.385 ô = 0,35 % map (gấp 2,3 lần bán kính hiện tại).
+Vòng chuyển
+42→62 u (rộng 20 u ≈ 10 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá lát chìm nước nông, rêu phát quang.
+Thực vật (mật độ)
+Rêu phát quang 1,5/ô, sen thối 0,4/ô.
+Vật thể & công trình phụ
+4 cột đổ, bậc thang nửa chìm, đèn đá, hàng cọc.
+Bảng màu
+■■ #47316A   ■■ #B6E37E   ■■ #D9C58A   
+Âm thanh/ánh sáng
+Nhịp nước nhỏ giọt vang.
+Hình bóng từ xa
+Chùm sáng tím từ bể lên cao 18 u.
+Cảnh vật xung quanh
+Nền nước nông bán kính 42 u.
+Hiệu ứng chữ ký
+Cột hạt nổi lên từ bể, rune trên vách.
+Công ước lượng
+M – vừa
+
+
+L14 · Đồi Sói (hạng A)
+
+Hình 27. L14 · Đồi Sói – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đồi · vị trí (260, 300) · flatRadius 8 u · areaRadius 28 u (14,0 ô) · 2.463 u² ≈ 616 ô · 0,16 % map · vành outskirts R = 31 u
+Vật thể hiện có
+8 đoạn đá kiểu xương + 1 tảng 6,2 u; outskirts r=31 (đá tảng, cỏ, dương xỉ, thông); ánh trăng.
+Hiệu ứng hiện có
+Ánh trăng (addMoonlight) khi đêm.
+Vấn đề quan sát
+Đồi gần như phẳng: chỉ 8 mảnh xương đá và hang; không có dấu hiệu sói.
+Quy mô đề xuất
+Rc / Rh / Rt = 28 / 50 / 72 u (14 / 25 / 36 ô). Trong Rh: 7.854 u² ≈ 1.963 ô = 0,49 % map (gấp 1,8 lần bán kính hiện tại).
+Vòng chuyển
+50→72 u (rộng 22 u ≈ 11 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Cỏ khô + đất lộ, gò đá.
+Thực vật (mật độ)
+Cỏ cao 0,8/ô, bụi gai 0,3/ô.
+Vật thể & công trình phụ
+Xương thú lớn, dấu móng, bãi lông, đá canh cao.
+Bảng màu
+■■ #8A8161   ■■ #C8BE9C   ■■ #5F6F52   
+Âm thanh/ánh sáng
+Tiếng hú xa khi đêm.
+Hình bóng từ xa
+Đá canh cao 10 u trên đỉnh đồi.
+Cảnh vật xung quanh
+Sườn đồi bán kính 50 u.
+Hiệu ứng chữ ký
+Mắt sói phản quang (2 điểm đỏ) đêm.
+Công ước lượng
+M – vừa
+
+
+L15 · Cây Mẹ (hạng S)
+
+Hình 28. L15 · Cây Mẹ – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cây mẹ · vị trí (0, -566) · flatRadius 45 u · areaRadius 55 u (27,5 ô) · 9.503 u² ≈ 2.376 ô · 0,60 % map · vành outskirts R = 49 u
+Vật thể hiện có
+Sprite cây 34 u (2 lớp), 4 rễ khổng lồ, 28 lá/đốm bay, 24 hạt khi thức tỉnh, rễ thủ hộ; outskirts r=49.
+Hiệu ứng hiện có
+Lá/đốm trôi 0,042/s; hạt bay lên khi forestAwakening; rễ trồi khi quest.
+Vấn đề quan sát
+Cây Mẹ rất to nhưng đứng trên đất xám phẳng hầu như trống; quanh cây không có rễ nổi, không có rừng tôn vinh.
+Quy mô đề xuất
+Rc / Rh / Rt = 55 / 90 / 125 u (28 / 45 / 62 ô). Trong Rh: 25.447 u² ≈ 6.362 ô = 1,60 % map (gấp 1,6 lần bán kính hiện tại).
+Vòng chuyển
+90→125 u (rộng 35 u ≈ 18 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đất rễ nâu, rễ nổi trên mặt, rêu phát quang.
+Thực vật (mật độ)
+Rễ nổi 0,3/ô, nấm phát quang 0,6/ô, hoa chuông 0,7→0,4→0,1/ô.
+Vật thể & công trình phụ
+12 rễ khổng lồ vòng cung, 6 trụ đá ghi dấu, hồ nhựa lam nhỏ dưới tán.
+Bảng màu
+■■ #6D4B2F   ■■ #9FF3B0   ■■ #D9FFB0   ■■ #2E5B3A   
+Âm thanh/ánh sáng
+Nhịp tim thấp 0,5 Hz khi lại gần, lá xào xạc.
+Hình bóng từ xa
+Tán cây vượt khỏi mọi cây khác; ban đêm toả quầng lục.
+Cảnh vật xung quanh
+Rừng rễ bán kính 90 u.
+Hiệu ứng chữ ký
+Mưa hạt lục (120), lấp lánh lá (140), nhịp sáng 0,5 Hz.
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L16N · Cổng Bắc · Rừng Thông Tuyết (hạng B)
+
+Hình 29. L16N · Cổng Bắc · Rừng Thông Tuyết – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cổng biên · vị trí (80, -630) · flatRadius 8 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 16 u
+Vật thể hiện có
+Sprite cổng 10 u (cùng một mẫu cho cả 4 cổng), màn tím 4,5×4,8 u; vùng phẳng 8 u; outskirts r=16.
+Hiệu ứng hiện có
+Màn tím nhấp nhô (opacity 0,19 ± 0,08, chu kỳ ≈3,1 s); không có hạt.
+Vấn đề quan sát
+Cả bốn cổng giống nhau, đứng lẻ loi trong tuyết/ thông; nền phẳng sáng màu thấy rõ dưới chân cổng; không có tường biên nên không thể hiện “ranh giới thế giới”.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 30 / 48 u (6 / 15 / 24 ô). Trong Rh: 2.827 u² ≈ 707 ô = 0,18 % map (gấp 2,5 lần bán kính hiện tại).
+Vòng chuyển
+30→48 u (rộng 18 u ≈ 9 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.
+Thực vật (mật độ)
+Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.
+Vật thể & công trình phụ
+Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.
+Bảng màu
+■■ #7B589D   ■■ #C9B5E8   ■■ #5C4A6B   
+Âm thanh/ánh sáng
+Gió ù thấp, tiếng ngân màn tím.
+Hình bóng từ xa
+Hai cột sáng tím mảnh cao 12 u.
+Cảnh vật xung quanh
+Hành lang đá 24 u, đường dẫn tới cổng.
+Hiệu ứng chữ ký
+Màn gợn sóng (shader), hạt tím trôi ngang (30).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L16E · Cổng Đông (hạng B)
+
+Hình 30. L16E · Cổng Đông – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cổng biên · vị trí (595, -22) · flatRadius 8 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 16 u
+Vật thể hiện có
+Sprite cổng 10 u (cùng một mẫu cho cả 4 cổng), màn tím 4,5×4,8 u; vùng phẳng 8 u; outskirts r=16.
+Hiệu ứng hiện có
+Màn tím nhấp nhô (opacity 0,19 ± 0,08, chu kỳ ≈3,1 s); không có hạt.
+Vấn đề quan sát
+Cả bốn cổng giống nhau, đứng lẻ loi trong cát/ sa mạc; nền phẳng sáng màu thấy rõ dưới chân cổng; không có tường biên nên không thể hiện “ranh giới thế giới”.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 30 / 48 u (6 / 15 / 24 ô). Trong Rh: 2.827 u² ≈ 707 ô = 0,18 % map (gấp 2,5 lần bán kính hiện tại).
+Vòng chuyển
+30→48 u (rộng 18 u ≈ 9 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.
+Thực vật (mật độ)
+Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.
+Vật thể & công trình phụ
+Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.
+Bảng màu
+■■ #7B589D   ■■ #C9B5E8   ■■ #5C4A6B   
+Âm thanh/ánh sáng
+Gió ù thấp, tiếng ngân màn tím.
+Hình bóng từ xa
+Hai cột sáng tím mảnh cao 12 u.
+Cảnh vật xung quanh
+Hành lang đá 24 u, đường dẫn tới cổng.
+Hiệu ứng chữ ký
+Màn gợn sóng (shader), hạt tím trôi ngang (30).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L16S · Cổng Nam (hạng B)
+
+Hình 31. L16S · Cổng Nam – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cổng biên · vị trí (0, 630) · flatRadius 8 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 16 u
+Vật thể hiện có
+Sprite cổng 10 u (cùng một mẫu cho cả 4 cổng), màn tím 4,5×4,8 u; vùng phẳng 8 u; outskirts r=16.
+Hiệu ứng hiện có
+Màn tím nhấp nhô (opacity 0,19 ± 0,08, chu kỳ ≈3,1 s); không có hạt.
+Vấn đề quan sát
+Cả bốn cổng giống nhau, đứng lẻ loi trong đồng hoa/ xám; nền phẳng sáng màu thấy rõ dưới chân cổng; không có tường biên nên không thể hiện “ranh giới thế giới”.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 30 / 48 u (6 / 15 / 24 ô). Trong Rh: 2.827 u² ≈ 707 ô = 0,18 % map (gấp 2,5 lần bán kính hiện tại).
+Vòng chuyển
+30→48 u (rộng 18 u ≈ 9 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.
+Thực vật (mật độ)
+Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.
+Vật thể & công trình phụ
+Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.
+Bảng màu
+■■ #7B589D   ■■ #C9B5E8   ■■ #5C4A6B   
+Âm thanh/ánh sáng
+Gió ù thấp, tiếng ngân màn tím.
+Hình bóng từ xa
+Hai cột sáng tím mảnh cao 12 u.
+Cảnh vật xung quanh
+Hành lang đá 24 u, đường dẫn tới cổng.
+Hiệu ứng chữ ký
+Màn gợn sóng (shader), hạt tím trôi ngang (30).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L16W · Cổng Tây (hạng B)
+
+Hình 32. L16W · Cổng Tây – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cổng biên · vị trí (-619, 26) · flatRadius 8 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 16 u
+Vật thể hiện có
+Sprite cổng 10 u (cùng một mẫu cho cả 4 cổng), màn tím 4,5×4,8 u; vùng phẳng 8 u; outskirts r=16.
+Hiệu ứng hiện có
+Màn tím nhấp nhô (opacity 0,19 ± 0,08, chu kỳ ≈3,1 s); không có hạt.
+Vấn đề quan sát
+Cả bốn cổng giống nhau, đứng lẻ loi trong cỏ/ lau; nền phẳng sáng màu thấy rõ dưới chân cổng; không có tường biên nên không thể hiện “ranh giới thế giới”.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 30 / 48 u (6 / 15 / 24 ô). Trong Rh: 2.827 u² ≈ 707 ô = 0,18 % map (gấp 2,5 lần bán kính hiện tại).
+Vòng chuyển
+30→48 u (rộng 18 u ≈ 9 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.
+Thực vật (mật độ)
+Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.
+Vật thể & công trình phụ
+Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.
+Bảng màu
+■■ #7B589D   ■■ #C9B5E8   ■■ #5C4A6B   
+Âm thanh/ánh sáng
+Gió ù thấp, tiếng ngân màn tím.
+Hình bóng từ xa
+Hai cột sáng tím mảnh cao 12 u.
+Cảnh vật xung quanh
+Hành lang đá 24 u, đường dẫn tới cổng.
+Hiệu ứng chữ ký
+Màn gợn sóng (shader), hạt tím trôi ngang (30).
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L17 · Hốc Mộc Linh (hạng S)
+
+Hình 33. L17 · Hốc Mộc Linh – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: hốc cây · vị trí (40, -90) · flatRadius 12 u · areaRadius 20 u (10,0 ô) · 1.257 u² ≈ 314 ô · 0,08 % map · vành outskirts R = 23 u
+Vật thể hiện có
+Cây hốc 17 u, 4 vỏ ốc treo, 6 cư dân (chỉ ban đêm), 6 cây phụ; vùng phẳng 12 u; bóng tiếp đất 13×8 u.
+Hiệu ứng hiện có
+Cư dân Mộc Linh chỉ xuất hiện 19:00–05:00, ẩn khi người chơi chạy; không có hạt.
+Vấn đề quan sát
+Cây hốc đẹp nhưng đơn độc giữa đồng cỏ; ban ngày hốc không có dấu hiệu gì.
+Quy mô đề xuất
+Rc / Rh / Rt = 20 / 42 / 62 u (10 / 21 / 31 ô). Trong Rh: 5.542 u² ≈ 1.385 ô = 0,35 % map (gấp 2,1 lần bán kính hiện tại).
+Vòng chuyển
+42→62 u (rộng 20 u ≈ 10 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đất mùn + rễ nổi, vòng nấm.
+Thực vật (mật độ)
+Nấm 0,5/ô, chuông xanh 0,9→0,5→0,1/ô, dương xỉ 0,7/ô.
+Vật thể & công trình phụ
+Cầu thang rễ, đèn vỏ ốc, 5 chòi nhỏ Mộc Linh, vòng nấm.
+Bảng màu
+■■ #7A5C3A   ■■ #CA9E54   ■■ #79A79F   ■■ #9D96B5   
+Âm thanh/ánh sáng
+Tiếng chuông vỏ ốc nhỏ, thì thầm.
+Hình bóng từ xa
+Vòng đèn vỏ ốc nhiều màu nhìn thấy từ xa lúc tối.
+Cảnh vật xung quanh
+Rừng Mộc Linh bán kính 42 u.
+Hiệu ứng chữ ký
+Đèn vỏ ốc nhấp nháy khác pha, hạt bụi vàng.
+Công ước lượng
+M – vừa
+
+
+L18 · Giếng Thì Thầm (hạng S)
+
+Hình 34. L18 · Giếng Thì Thầm – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: giếng · vị trí (-150, -60) · flatRadius 6 u · areaRadius 12 u (6,0 ô) · 452 u² ≈ 113 ô · 0,03 % map · vành outskirts R = 16 u
+Vật thể hiện có
+4 trụ đá 1,1–1,6 u, cây sồi, giếng 8 u với dải glow + thẻ hạt thì thầm, thẻ ‘well-leaf-rune’; outskirts r=16.
+Hiệu ứng hiện có
+Dải glow giếng; hạt thì thầm (fx_whisper_motes 6 khung); gợn nước khi tương tác.
+Vấn đề quan sát
+Giếng nằm nép sau tán cây và cột đá, từ xa không nhìn thấy; rất nhỏ so với nhân vật.
+Quy mô đề xuất
+Rc / Rh / Rt = 12 / 30 / 46 u (6 / 15 / 23 ô). Trong Rh: 2.827 u² ≈ 707 ô = 0,18 % map (gấp 2,5 lần bán kính hiện tại).
+Vòng chuyển
+30→46 u (rộng 16 u ≈ 8 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá lát tròn 10 u + rêu.
+Thực vật (mật độ)
+Chuông xanh 0,5/ô, dương xỉ 0,5/ô.
+Vật thể & công trình phụ
+Bậc đá vòng, 4 đèn đá, dây chuông gió.
+Bảng màu
+■■ #5B7C75   ■■ #9FF3EC   ■■ #C9D9C2   
+Âm thanh/ánh sáng
+Tiếng thì thầm tiếng chuông gió.
+Hình bóng từ xa
+Cột hơi sáng mảnh cao 8 u.
+Cảnh vật xung quanh
+Lối đá nối tới L03 và L06.
+Hiệu ứng chữ ký
+Vòng rune trên miệng giếng + hạt thì thầm 3 bậc.
+Công ước lượng
+S – nhỏ (cấu hình + ít vật)
+
+
+L19 · Vườn Người Hóa Mộc (hạng S)
+
+Hình 35. L19 · Vườn Người Hóa Mộc – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: vườn · vị trí (-284, 168) · flatRadius 12 u · areaRadius 24 u (12,0 ô) · 1.810 u² ≈ 452 ô · 0,11 % map · vành outskirts R = 28 u
+Vật thể hiện có
+9 người hóa mộc 4 u, bát đá 2,6 u, 5 cụm chuông, 9 lá bạc bay vòng, đốm ký ức; nền khác màu viền cứng.
+Hiệu ứng hiện có
+Dải glow trên từng người khi đã thức; lá bạc quay quanh; đốm ký ức.
+Vấn đề quan sát
+Chín người hóa mộc rải trên một mảng phẳng nhạt màu viền cứng, không có đường lối, không có vườn thật; ánh sáng chỉ khi quest.
+Quy mô đề xuất
+Rc / Rh / Rt = 24 / 50 / 74 u (12 / 25 / 37 ô). Trong Rh: 7.854 u² ≈ 1.963 ô = 0,49 % map (gấp 2,1 lần bán kính hiện tại).
+Vòng chuyển
+50→74 u (rộng 24 u ≈ 12 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đất mùn đen + cỏ bạc, viền dither.
+Thực vật (mật độ)
+Chuông ký ức 1,0→0,6→0,1/ô, dây leo 0,3/ô, bụi bạc 0,5/ô.
+Vật thể & công trình phụ
+Hàng rào dây leo, vòm cổng gỗ, đèn lồng giấy, bia tên.
+Bảng màu
+■■ #3E4F44   ■■ #C9D9C2   ■■ #9FF3B0   ■■ #8A6B4E   
+Âm thanh/ánh sáng
+Tiếng thở rất khẽ, lá bạc va nhau.
+Hình bóng từ xa
+Quầng sáng trắng bạc quanh vườn khi đêm.
+Cảnh vật xung quanh
+Vườn rào bán kính 50 u.
+Hiệu ứng chữ ký
+Mỗi người hóa mộc phát đốm khác pha; lá bạc 40; mưa hạt bạc.
+Công ước lượng
+M – vừa
+
+
+L20 · Rừng Đá Lơ Lửng (hạng S)
+
+Hình 36. L20 · Rừng Đá Lơ Lửng – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: đá lơ lửng · vị trí (232, -314) · flatRadius 12 u · areaRadius 28 u (14,0 ô) · 2.463 u² ≈ 616 ô · 0,16 % map · vành outskirts R = 33 u
+Vật thể hiện có
+Tinh thể lớn 8,8 u, 4 thông 7,2 u, 18 đốm; 7 đá lơ lửng dàn thành đường dài 18 u (x 220…238).
+Hiệu ứng hiện có
+Đốm leo xoáy quanh tinh thể (groveMote); cây nghiêng; không có hiệu ứng trên đá lơ lửng.
+Vấn đề quan sát
+Rừng đá lơ lửng thực tế là 5–7 viên nhỏ trên con đường lát; không thấy “lơ lửng”: không có bóng đổ dưới đất, không có chuyển động lên xuống.
+Quy mô đề xuất
+Rc / Rh / Rt = 28 / 58 / 84 u (14 / 29 / 42 ô). Trong Rh: 10.568 u² ≈ 2.642 ô = 0,67 % map (gấp 2,1 lần bán kính hiện tại).
+Vòng chuyển
+58→84 u (rộng 26 u ≈ 13 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá nứt tối + rêu, bóng đổ tối dưới mỗi đá.
+Thực vật (mật độ)
+Cây bay lơ lửng 1/ 80 ô, rêu 0,8/ô.
+Vật thể & công trình phụ
+18 viên đá lơ lửng (3 cỡ), xích sáng nối chúng, tinh thể lớn ở trung tâm.
+Bảng màu
+■■ #3B3D55   ■■ #6FC3FF   ■■ #BFE9FF   ■■ #4F6B52   
+Âm thanh/ánh sáng
+Tiếng vo vo từ trường thấp.
+Hình bóng từ xa
+Chùm đá lơ lửng thấy từ 100 u, bóng đổ lệch.
+Cảnh vật xung quanh
+Vòng đá lơ lửng bán kính 58 u.
+Hiệu ứng chữ ký
+Đá bồng bềnh biên độ 0,6–1 u, xích sáng chạy, hạt lên.
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+
+L21 · Cổng Nguyệt (hạng S)
+
+Hình 37. L21 · Cổng Nguyệt – hiện trạng (gần | xa)
+Hạng mục
+Nội dung
+Hiện trạng
+Loại: cổng nguyệt · vị trí (-200, -420) · flatRadius 10 u · areaRadius 18 u (9,0 ô) · 1.018 u² ≈ 254 ô · 0,06 % map · vành outskirts R = 24 u
+Vật thể hiện có
+Cổng 15 u + bệ tròn; khi trăng tròn: sky fx, 3 chòm sao; outskirts r=24 (tường đổ, chuông xanh, rêu, dương xỉ).
+Hiệu ứng hiện có
+Chỉ có khi trăng tròn từ 19:00–05:00 (ánh trăng, cổng sáng, chòm sao); ban ngày và đêm thường: cổng ngủ “dormant”, không hiệu ứng.
+Vấn đề quan sát
+Cổng Nguyệt ngủ là vòng đá xám trên nền phẳng be trống; không có lấp lánh; đặc biệt chưa thể hiện được “thần thoại”.
+Quy mô đề xuất
+Rc / Rh / Rt = 18 / 48 / 72 u (9 / 24 / 36 ô). Trong Rh: 7.238 u² ≈ 1.810 ô = 0,46 % map (gấp 2,7 lần bán kính hiện tại).
+Vòng chuyển
+48→72 u (rộng 24 u ≈ 12 ô): mật độ cảnh vật giảm 100 % → 0 theo đường cong smoothstep; nền hòa dần vào sinh quần bằng dither 8–10 u (không còn viền cứng).
+Nền (địa hình)
+Đá lát trăng bạc + cỏ nhạt, vành 12 u pha dithered.
+Thực vật (mật độ)
+Chuông trăng trắng 0,6→0,3→0,05/ô, dương xỉ bạc 0,4/ô, 6 cây liễu bạc.
+Vật thể & công trình phụ
+8 cột đá nhỏ quanh bệ (bát giác), 3 phiến chòm sao, hồ gương nhỏ trước cổng.
+Bảng màu
+■■ #BFD3EC   ■■ #E9F4FF   ■■ #6C7FA8   ■■ #2A3350   
+Âm thanh/ánh sáng
+Chuông bạc khi sao sáng, gió.
+Hình bóng từ xa
+Cột sáng bạc cao 22 u (đêm) và vầng trăng lơ lửng trong vòng cổng.
+Cảnh vật xung quanh
+Bãi đá trăng bán kính 72 u.
+Hiệu ứng chữ ký
+Vòng rune quay, cột sáng, 90 lấp lánh, cổng thở sáng cả khi “ngủ” (mức 15 %).
+Công ước lượng
+L – lớn (nền mới / hệ thống mới)
+
+5.3 Các vành hero chồng nhau
+Bảng 7. Cặp địa danh có vùng thị giác chạm nhau (tính từ tọa độ thật + đề xuất)
+Cặp
+Tên
+Khoảng cách (u)
+Rh+Rh (u)
+Loại
+Quy tắc
+L01 – L02
+Đèn Hiệu Khởi Nguyên / Hang Rễ Cổ
+18
+40 + 18 = 58
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L01 – L03
+Đèn Hiệu Khởi Nguyên / Làng Bến Lau
+80
+40 + 76 = 116
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L01 – L04
+Đèn Hiệu Khởi Nguyên / Thung Lũng Bình Minh
+86
+40 + 70 = 110
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L01 – L05
+Đèn Hiệu Khởi Nguyên / Đồng Hoa Lam Tinh
+141
+40 + 70 = 110
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L01 – L17
+Đèn Hiệu Khởi Nguyên / Hốc Mộc Linh
+98
+40 + 42 = 82
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L02 – L03
+Hang Rễ Cổ / Làng Bến Lau
+96
+18 + 76 = 94
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L02 – L04
+Hang Rễ Cổ / Thung Lũng Bình Minh
+79
+18 + 70 = 88
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L02 – L17
+Hang Rễ Cổ / Hốc Mộc Linh
+85
+18 + 42 = 60
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L03 – L04
+Làng Bến Lau / Thung Lũng Bình Minh
+158
+76 + 70 = 146
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L03 – L08
+Làng Bến Lau / Hồ Gương Trăng
+161
+76 + 64 = 140
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L03 – L17
+Làng Bến Lau / Hốc Mộc Linh
+150
+76 + 42 = 118
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L03 – L18
+Làng Bến Lau / Giếng Thì Thầm
+92
+76 + 30 = 106
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L04 – L05
+Thung Lũng Bình Minh / Đồng Hoa Lam Tinh
+55
+70 + 70 = 140
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L04 – L09
+Thung Lũng Bình Minh / Cầu Đá Cổ
+103
+70 + 28 = 98
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L04 – L17
+Thung Lũng Bình Minh / Hốc Mộc Linh
+143
+70 + 42 = 112
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L05 – L09
+Đồng Hoa Lam Tinh / Cầu Đá Cổ
+107
+70 + 28 = 98
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L06 – L17
+Vòng Đá Khởi Nguyên / Hốc Mộc Linh
+100
+38 + 42 = 80
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L08 – L19
+Hồ Gương Trăng / Vườn Người Hóa Mộc
+109
+64 + 50 = 114
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L11 – L12
+Thác Tơ Bạc / Núi Vọng Phong
+132
+44 + 110 = 154
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L11 – L20
+Thác Tơ Bạc / Rừng Đá Lơ Lửng
+142
+44 + 58 = 102
+Chỉ vùng chuyển chồng nhau
+Lấy max mật độ hai vùng; hòa palette
+L12 – L12b
+Núi Vọng Phong / Hang Tinh Thạch
+45
+110 + 24 = 134
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L12 – L20
+Núi Vọng Phong / Rừng Đá Lơ Lửng
+155
+110 + 58 = 168
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L13 – L13b
+Đầm Lầy Sương Mục / Đền Chìm
+27
+115 + 42 = 157
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+L15 – L16N
+Cây Mẹ / Cổng Bắc · Rừng Thông Tuyết
+102
+90 + 30 = 120
+Vành hero chồng nhau
+Phần chồng: lấy max mật độ; nền/palette theo địa danh hạng cao hơn (S>A>B), hòa theo khoảng cách
+
+Lưu ý
+Cụm quanh điểm xuất phát (L01, L02, L03, L04, L17, L18) chạm nhau nhiều nhất: 5 trong 24 cặp liên quan L01. Nên duyệt riêng cụm này khi cài đặt; nếu thấy quá đặc, giảm Rh của L01 (40 u) trước.
+
+Quy tắc chung: tại điểm bị hai vùng phủ, mật độ = max(mật độ A, mật độ B) (không cộng, tránh rừng đặc); họ nền lấy theo vùng có trọng số lớn hơn; palette trộn tuyến tính theo khoảng cách. Cặp lồng nhau (L12/L12b, L13/L13b) dùng vùng lớn làm “nền”, vùng nhỏ làm “điểm nhấn”.
+
+6. Vùng hoa: quy tắc mật độ
+Mục tiêu: “vùng nhiều hoa” phải đọc là vùng hoa ở mọi mức thu phóng — tức nhiều hoa, có màu chủ đạo, có đám dày/khoảng thở, có gradient từ lõi ra rìa, có hạt và lấp lánh.
+6.1 Quy tắc chung
+Bảng 8. Luật mật độ hoa cho mọi vùng hoa [ĐỀ XUẤT]
+Tham số
+Giá trị chuẩn
+Ý nghĩa / lý do
+Hoa/ô ở lõi
+1,5–2,2 (vùng hoa chính); 0,6–1,4 (vùng hoa phụ)
+1 ô = 2×2 u; ở mức thu xa gần nhất, 1 ô ≈ 8×8 điểm ảnh nên ≥ 1,5 hoa/ô mới “phủ” được màu
+Hoa/ô ở vành hero
+0,5–0,7 × lõi
+suy giảm mượt (smoothstep) từ Rc đến Rh
+Hoa/ô ở vùng chuyển
+0,1–0,2 × lõi → 0
+tắt dần tới Rt; hệ số fade 1−smooth(0,82·Rt, Rt)
+Nhiễu cụm (cluster)
+bước sóng 7–11 u, độ tương phản 0,45–0,6
+tạo đám dày (×2,4) và khoảng thở; tránh rải đều như thảm nhựa
+Màu chủ đạo
+1 màu chiếm 45–55 %, 1 màu phụ 20–25 %, còn lại ≤ 15 % mỗi màu
+chọn loài theo nhiễu thứ hai (pickSpecies), nên màu liền thành mảng
+Gradient lõi → rìa
+trọng số loài đổi dần (weight → edgeWeight)
+lõi: loài đặc trưng/lấp lánh; rìa: loài phổ thông (hòa vào cỏ)
+Kích thước hoa
+1,0–1,8 u, ±20 %, cây lớn 1/150 ô
+tránh “hoa nhỏ xíu”: hoa phải cao tới gần ngang bụi cỏ
+Lấp lánh
+10–25 % hoa trong vùng đặc trưng, 0–5 % ở vành ngoài
+chớp 0,3–0,6 s, 1 lần mỗi ≈ 1,7 s mỗi hoa (xem shader)
+Hạt
+cánh hoa trôi: 30–60 hạt/vùng; đom đóm đêm: 40–90
+GPU instanced; xem ngân sách ở Mục 11
+Viền nền
+dither 8–10 u
+thay cho cắt hypot cứng
+
+6.2 Bảng các vùng hoa của map
+Bảng 9. Các vùng hoa: mật độ lõi/vành/chuyển, màu và hạt (u = đơn vị thế giới; hoa/ô)
+Mã
+Vùng
+Rh (u)
+Hoa/ô (lõi / vành / chuyển)
+Màu chủ đạo
+Loài
+% lấp lánh
+Hạt
+L05
+Đồng Hoa Lam Tinh
+70
+2,2 / 1,5 / 0,35
+Lam #2F6FB8 → #6FC3FF; nhấn trắng bông, hồng
+6 loài (Mục 7.3)
+23 %
+cánh hoa + ánh lam đêm
+L04
+Thung Lũng Bình Minh
+70
+1,4 / 0,9 / 0,25 (ruộng lanh/lúa/bông)
+Vàng-lục #C9D98A, #8FC36B, #E8C46A
+lanh, bông, hồng; nhấn #7FE7E0
+8 % (sương đọng, 05:00–07:00)
+sương bình minh
+L01
+Đèn Hiệu Khởi Nguyên
+40
+0,9 / 0,5 / 0,15
+Trắng-lam + vàng ấm #EACB82
+chuông trắng-lam, dương xỉ vành ngoài 2/ô
+10 % (tàn lửa vàng)
+tro lửa
+L06
+Vòng Đá Khởi Nguyên
+38
+rêu 2/ô ở lõi; 0,6 chuông xanh/ô dưới tán
+Xám rêu #5E7F78, nhấn lam ngọc #79E8DD
+rêu, chuông xanh, dương xỉ 0,4
+12 % (rune)
+đom đóm rune
+L15
+Cây Mẹ
+90
+0,7 / 0,4 / 0,1 (+ nấm phát quang 0,6/ô)
+Lục sáng #9FF3B0, #D9FFB0
+chuông lục-trắng, nấm
+15 % (hạt lục)
+mưa hạt lục
+L17
+Hốc Mộc Linh
+42
+0,9 / 0,5 / 0,1
+Vàng ấm #CA9E54, lam xám #79A79F
+chuông xanh, nấm 0,5/ô, dương xỉ
+10 %
+bụi vàng
+L19
+Vườn Người Hóa Mộc
+50
+1,0 / 0,6 / 0,1
+Bạc #C9D9C2, lục #9FF3B0
+chuông ký ức, bụi bạc 0,5/ô
+15 % (lá bạc)
+lá bạc xoáy
+L21
+Cổng Nguyệt
+48
+0,6 / 0,3 / 0,05
+Xanh nguyệt #BFD3EC, #E9F4FF
+chuông trăng trắng, dương xỉ bạc
+chủ yếu ban đêm 20 %
+đốm sao rơi
+L08
+Hồ Gương Trăng (bờ)
+64
+sen/lau 0,5 bụi/ô nước nông; chuông bạc 0,3/ô
+Lam xanh #1F4D5B, #9FF3EC
+sen, lau sậy, hoa chuông bạc
+sen: nhịp thở đêm
+đom đóm nước
+L03
+Làng Bến Lau (sân)
+76 (vành)
+0,6 trong sân; luống rau 0,35 ô-ruộng/ô
+Đất #D8B574, lục #6B8F5E
+tầm xuân, bạc hà, bông trong chậu và bồn
+0–5 %
+khói bếp
+
+Số mật độ của L01, L04, L06, L15, L17, L19, L21, L08 lấy theo các phiếu ở Mục 5.2 (cùng nguồn đề xuất); chưa chạy bộ đếm Node cho các vùng này — chỉ L05 đã chạy (Mục 7.6).
+6.3 Hai lớp để vừa đẹp vừa nhẹ
+Lớp 1 – nền hoa vẽ sẵn (F6 “thảm hoa lam”): họ nền mới trong atlas mặt đất (còn trống hàng F6 và F7 trong terrain.ts dòng ≈ 567 và blendForestGround), vẽ hàng nghìn chấm hoa nhỏ thẳng vào ô đất. 0 instance, phủ màu cho mọi mức thu xa và cho rìa vùng chuyển.
+Lớp 2 – hoa 3D/billboard instanced: các loài hoa (sprite có sẵn + 1 loài mới), 1 InstancedMesh mỗi loài (≈ 6 draw call), có gió, lấp lánh, phát sáng đêm. Chỉ nạp trong ≈ 120 u quanh người chơi.
+
+7. Đồng Hoa Lam Tinh: thiết kế lại
+7.1 Quy mô
+Hiện tại: bán kính vận hành 24 u (12 ô) ⇒ 1.810 u² ≈ 452 ô, 0,114 % map; hoa chỉ trong ≈ 24 u. Đề xuất: lõi 22 u (11 ô), vành hero 70 u (35 ô), vùng chuyển tới 100 u (50 ô) ⇒ trong Rh 15.394 u² ≈ 3.848 ô (0,97 % map); hoa trải tới 75 u (điểm tắt hoàn toàn), tức ≈ 8,5 lần diện tích. Ở mức thu xa tối đa (khung ≈ 71 × 80 u mặt đất ≈ 1.420 ô) đồng chiếm gần trọn màn hình (ước lượng); ở khung mặc định (≈ 33 × 19 u, ước tính) người chơi luôn “ngập” trong hoa khi đứng ở lõi hay vành hero.
+Tâm đồng giữ nguyên tại (116, 80). Đồng nối thẳng sang L04 (cách 55 u) nên hai vành hero chồng nhau — luật “max mật độ” ở Mục 5.3 xử lý chỗ này; lam của L05 hòa vào vàng-lục của L04 qua vùng chuyển.
+7.2 Cấu trúc ba vùng và màu
+Bảng 10. Ba vùng của Đồng Hoa Lam Tinh [ĐỀ XUẤT]
+Vùng
+Bán kính
+Hoa/ô
+Cảnh quan
+Màu
+Lõi
+0–22 u
+2,2 (0,95–3,9 theo cụm)
+Trụ gãy giữ nguyên làm tâm; 6 tinh thể lam nhỏ giữa hoa; sao Lam Tinh dày nhất; lối lát mảnh
+Lam đậm #2F6FB8 + nhấn lam sáng #6FC3FF
+Hero
+22–50 u
+2,2 → 1,5
+Chuông xanh chiếm ưu thế; bạc hà, hồng xen đám; 3 tổ ong + 2 rặng ong; cây hoa to 1/150 ô
+Lam nhạt #BFE9FF + hồng #E86FA0 + kem #F4EFD9
+Chuyển
+50–75 u
+1,5 → 0,35 → 0
+Lanh, bông, bạc hà lẫn cỏ; hàng cây anh đào lam bao ngoài; nền F6 dither 8–10 u vào F4/cỏ
+Lục-lam, hoa trắng thưa
+
+7.3 Loài hoa và tỉ trọng
+Bảng 11. Sáu loài hoa: tỉ trọng, kích thước, lấp lánh và số lượng sinh ra trong thử nghiệm
+Id
+Tên
+Sprite
+Trọng số lõi → rìa
+Cỡ (u)
+Xác suất lấp lánh
+Số hoa
+Số lấp lánh
+nature_blue_bell
+Chuông xanh
+v40/world/nature_blue_bell (có sẵn)
+lõi 50 → rìa 30
+1,1–1,6
+22 %
+2.214
+495
+lam_star
+Sao Lam Tinh
+MỚI: sprite 5 cánh sao, lam phát sáng (có thể tạm đổi sắc của chuông xanh)
+22 → 4
+1,0–1,5
+55 %
+1.211
+672
+nature_flax
+Lanh
+v7/world/nature_flax (có sẵn)
+10 → 22
+1,3–1,8
+5 %
+885
+57
+nature_rose
+Tầm xuân
+v7/world/nature_rose (có sẵn)
+8 → 14
+1,2–1,7
+10 %
+438
+44
+nature_mint
+Bạc hà
+v7/world/nature_mint (có sẵn)
+6 → 16
+1,2–1,5
+0 %
+378
+0
+nature_cotton
+Bông
+v7/world/nature_cotton (có sẵn)
+4 → 14
+1,3–1,8
+10 %
+741
+70
+
+Số lượng là kết quả chạy hàm đề xuất bằng Node với nhiễu giá trị tự viết (không phải số đếm trong game): tổng 5.867 hoa, 1.338 hoa có lấp lánh.
+7.4 Các lớp lấp lánh và chuyển động
+Bảng 12. Lớp hiệu ứng của đồng [ĐỀ XUẤT]
+#
+Lớp
+Cách làm
+Số lượng/chi phí
+Ban ngày
+Ban đêm
+1
+Nền hoa F6
+vẽ sẵn trong atlas mặt đất
+0 instance
+có
+giữ, hơi tối
+2
+Hoa instanced
+6 InstancedMesh, đứng theo yaw camera π/4
+≈ 5.900 instance; 6 draw call
+có
+đầu cánh phát lam nhẹ (×0,25→1 theo uNight)
+3
+Lấp lánh từng hoa
+chớp trong shader hoa; ≈ 23 % hoa
+≈ 1.340 hoa có cờ lấp lánh (0 draw call thêm)
+chớp trắng-lam ngắn
+chớp mạnh hơn, sáng > 1,1 để nở sáng
+4
+Lấp lánh dấu cộng
+createSparkleField, plus 4 bậc sáng, nhảy chỗ mỗi chu kỳ
+360 điểm / 1 draw call
+giảm còn 40 %
+đủ 100 %
+5
+Gió gợn sóng
+sóng gió quét ngang đồng (gust ở shader hoa)
+0 CPU
+có
+có
+6
+Hạt sáng lam trôi
+createMotes, xoáy chậm, bay lên 6 u
+90 / 1 draw call
+không
+có
+7
+Đĩa sáng quanh trụ gãy
+thẻ glow cộng sáng có sẵn -glow.png, nhịp 0,5 Hz bậc hóa
+1 thẻ
+mờ
+rõ, bán kính ≈ 10 u
+8
+Âm thanh
+ong vo ve; chuông gió thủy tinh khi có gió; đêm dế + nốt chuông
+—
+ong
+dế + chuông
+
+
+Hình 38. Chu kỳ khung lấp lánh dấu cộng (phóng 12×) [ĐỀ XUẤT]
+Bốn bậc sáng; tối thiểu 1,5 điểm ảnh thấp-độ-phân-giải; vị trí nhảy mỗi chu kỳ để mắt thấy “chớp” thay vì rung.
+7.5 Hình minh họa
+
+Hình 39. Đồng Hoa Lam Tinh – trước (trên) và sau (dưới), ban ngày
+Ảnh dưới là ẢNH KHÁI NIỆM: vẽ chồng hoa bằng sprite có sẵn của game (chuông xanh đổi sắc, lanh, tầm xuân, bạc hà, bông) lên ảnh thật, che hoa khỏi cây bằng mặt nạ nền cỏ, thêm lấp lánh/glow; số hoa trong ảnh nhỏ hơn con số 5.900 vì chỉ vẽ phần nhìn thấy.
+
+Hình 40. Đồng Hoa Lam Tinh – trước và sau, ban đêm (≈ 20:00)
+Ảnh dưới là ẢNH KHÁI NIỆM. Ảnh game thật ban đêm rất tối nên phần “sau” cũng tối; độ sáng tăng chủ yếu ở lấp lánh, hạt lam và đĩa sáng quanh trụ.
+
+Hình 41. Mật độ hoa theo khoảng cách tâm (hàm đề xuất)
+7.6 Số liệu từ hàm đề xuất (Node)
+Bảng 13. Kết quả chạy flower-density.ts với tham số đề xuất (tâm 0,0)
+Vòng (u)
+Số ô
+Số hoa
+Hoa/ô thực
+0–22
+380
+744
+1,96
+22–50
+1.583
+3.001
+1,90
+50–75
+2.454
+2.122
+0,86
+
+Trong một cửa sổ 36 × 20 u: lõi 346 hoa, hero 336, rìa 157. Ở lõi mật độ ô dao động 0,95–3,89 hoa/ô do nhiễu cụm. Hoa/ô thực ở vòng 0–22 (1,96) hơi thấp hơn tham số 2,2 vì hệ số fade/cluster — chấp nhận được.
+7.7 Mã phác thảo
+Hai tệp dưới là phác thảo đề xuất (tsc --strict sạch). flower-density.ts không phụ thuộc three nên chạy được trong Node/test; flower-field.ts tạo InstancedMesh và shader. GLSL chưa biên dịch trên GPU thật.
+flower-density.ts (hàm thuần – mật độ, chọn loài, rải hoa)
+// ĐỀ XUẤT – hàm thuần (không import three) để chạy được trong Node và kiểm đếm số hoa.export interface FlowerSpecies {  id: string;                  // id sprite trong chapter-art, vd. 'nature_blue_bell'  weight: number;              // tỉ trọng ở lõi  edgeWeight: number;          // tỉ trọng ở rìa (gradient màu lõi → rìa)  size: readonly [number, number];   // đơn vị thế giới (tile = 2)  sparkle: number;             // 0..1, xác suất cánh hoa có điểm lấp lánh}export interface FieldSpec {  cx: number; cz: number;  core: number; hero: number; edge: number;   // bán kính (đơn vị thế giới)  corePerTile: number; heroPerTile: number; edgePerTile: number;  clusterScale: number;        // bước sóng nhiễu cụm (đơn vị thế giới)  clusterContrast: number;     // 0 = đều, 1 = cụm rất rõ  species: readonly FlowerSpecies[];}export type Noise2 = (x: number, z: number) => number;   // trả về 0..1const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };/** Số hoa mỗi ô (2×2 đơn vị) tại điểm (x,z). */export function flowersPerTile(spec: FieldSpec, x: number, z: number, noise: Noise2): number {  const r = Math.hypot(x - spec.cx, z - spec.cz);  if (r >= spec.edge) return 0;  // 3 vùng: lõi (đều) → vành hero (giảm tới heroPerTile) → rìa (tắt dần tới 0)  const base = r <= spec.core    ? spec.corePerTile    : r <= spec.hero      ? spec.corePerTile + (spec.heroPerTile - spec.corePerTile) * smooth(spec.core, spec.hero, r)      : spec.heroPerTile + (spec.edgePerTile - spec.heroPerTile) * smooth(spec.hero, spec.edge, r);  const fade = 1 - smooth(spec.edge * .82, spec.edge, r);  // cụm: nhiễu 0..1 → hệ số 1-contrast … 1+contrast*1.4, tạo "đám" dày và "khoảng thở"  const n = noise(x / spec.clusterScale, z / spec.clusterScale);  const patch = smooth(.30, .70, n);  const mult = (1 - spec.clusterContrast) + spec.clusterContrast * patch * 2.4;  return Math.max(0, base * mult * fade);}/** Chọn loài hoa theo khoảng cách (lõi → rìa) và nhiễu thứ hai để mảng màu không lẫn lộn. */export function pickSpecies(spec: FieldSpec, r: number, n2: number): number {  const t = smooth(spec.core, spec.edge, r);  const w = spec.species.map(s => s.weight * (1 - t) + s.edgeWeight * t);  // n2 chọn "màu chủ đạo của đám" thay vì từng cây ngẫu nhiên → mảng màu liền  const total = w.reduce((a, b) => a + b, 0);  const u = Math.min(1, Math.max(0, (n2 - .25) / .5));   // nhiễu 0..1 tập trung ở giữa → kéo giãn để mọi loài đều có đám  let roll = u * total;  for (let i = 0; i < w.length; i++) { roll -= w[i]; if (roll <= 0) return i; }  return w.length - 1;}export interface FlowerInstance { x: number; z: number; scale: number; species: number; sparkle: boolean; phase: number }/** Rải hoa theo ô lưới; xác định (deterministic) theo toạ độ ô, không cần lưu save. */
+export function scatterField(spec: FieldSpec, noise: Noise2, hash: (gx: number, gz: number, k: number) => number): FlowerInstance[] {  const out: FlowerInstance[] = [];  const tile = 2, g0x = Math.floor((spec.cx - spec.edge) / tile), g1x = Math.ceil((spec.cx + spec.edge) / tile);  const g0z = Math.floor((spec.cz - spec.edge) / tile), g1z = Math.ceil((spec.cz + spec.edge) / tile);  for (let gz = g0z; gz < g1z; gz++) for (let gx = g0x; gx < g1x; gx++) {    const cx = (gx + .5) * tile, cz = (gz + .5) * tile;    const d = flowersPerTile(spec, cx, cz, noise);    if (d <= 0) continue;    let n = Math.floor(d); if (hash(gx, gz, 0) < d - n) n++;    for (let k = 0; k < n; k++) {      const x = (gx + hash(gx, gz, 1 + k * 4)) * tile, z = (gz + hash(gx, gz, 2 + k * 4)) * tile;      const r = Math.hypot(x - spec.cx, z - spec.cz);      const si = pickSpecies(spec, r, noise(x / (spec.clusterScale * 1.7) + 91, z / (spec.clusterScale * 1.7) - 37));      const sp = spec.species[si];      out.push({x, z, species: si, phase: hash(gx, gz, 3 + k * 4) * 6.283,        scale: sp.size[0] + (sp.size[1] - sp.size[0]) * hash(gx, gz, 4 + k * 4),        sparkle: hash(gx, gz, 5 + k * 4) < sp.sparkle});    }  }  return out;}
+flower-field.ts (vật liệu hoa có gió + lấp lánh; FlowerFieldView)
+// ĐỀ XUẤT – chưa có trong game. Phác thảo cho src/openworld/flower-field.ts// Phần "mật độ" là hàm thuần (chạy được trong Node để kiểm đếm); phần "view" dùng InstancedMesh.import * as THREE from 'three';export * from './flower-density.ts';import type {FieldSpec, FlowerInstance} from './flower-density.ts';/** Vật liệu hoa: gió + lấp lánh theo từng cây, dùng InstancedMesh (1 draw call mỗi loài). */export function createFlowerMaterial(map: THREE.Texture, forestTime: {value: number}, fxNight: {value: number}): THREE.ShaderMaterial {  return new THREE.ShaderMaterial({    uniforms: {map: {value: map}, uTime: forestTime, uNight: fxNight},    vertexShader: /* glsl */`      attribute vec2 aPhaseSparkle;   // x: pha gió, y: 1 nếu có lấp lánh      uniform float uTime; varying vec2 vUv; varying float vSpark; varying float vTop;      void main(){        vUv = uv; vTop = uv.y;        vec4 world = modelMatrix * instanceMatrix * vec4(0.,0.,0.,1.);        float sway = sin(uTime*1.7 + aPhaseSparkle.x + world.x*.11 + world.z*.07) * .07 * uv.y*uv.y;        float gust = sin(uTime*.45 - (world.x+world.z)*.03);       // sóng gió quét ngang đồng        sway += gust*.05*uv.y*uv.y;        vec4 mv = modelViewMatrix * instanceMatrix * vec4(position,1.);        mv.x += sway;        vSpark = aPhaseSparkle.y * step(.86, fract(uTime*.6 + aPhaseSparkle.x*.159));        gl_Position = projectionMatrix * mv;      }`,    fragmentShader: /* glsl */`      uniform sampler2D map; uniform float uNight; varying vec2 vUv; varying float vSpark; varying float vTop;      void main(){        vec4 c = texture2D(map, vUv); if(c.a<.5) discard;        vec3 col = c.rgb;        float tip = smoothstep(.55,.95,vTop);                    // đầu cánh hoa sáng hơn        col += vec3(.10,.22,.34) * tip * (.25 + .75*uNight);      // phát sáng nhẹ ban đêm        col += vec3(.7,.95,1.1) * vSpark * step(.5, vTop);        // chớp lấp lánh        gl_FragColor = vec4(col, 1.);      }`,    transparent: false, side: THREE.DoubleSide  });}export class FlowerFieldView {  readonly root = new THREE.Group();  constructor(spec: FieldSpec, instances: readonly FlowerInstance[], heightAt: (x: number, z: number) => number,              materials: readonly THREE.ShaderMaterial[]) {    spec.species.forEach((sp, si) => {      const list = instances.filter(i => i.species === si);      if (!list.length) return;      const geometry = new THREE.PlaneGeometry(1, 1); geometry.translate(0, .5, 0);      const phase = new Float32Array(list.length * 2);      const mesh = new THREE.InstancedMesh(geometry, materials[si], list.length);      const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 4), p = new THREE.Vector3(), sc = new THREE.Vector3();      list.forEach((f, i) => {        m.compose(p.set(f.x, heightAt(f.x, f.z), f.z), q, sc.set(f.scale, f.scale, f.scale));   // thẻ xoay cố định theo yaw camera π/4        mesh.setMatrixAt(i, m); phase[i * 2] = f.phase; phase[i * 2 + 1] = f.sparkle ? 1 : 0;      });      geometry.setAttribute('aPhaseSparkle', new THREE.InstancedBufferAttribute(phase, 2));
+      mesh.name = 'flowers:' + sp.id; mesh.frustumCulled = true; mesh.computeBoundingSphere();      this.root.add(mesh);    });  }}
+
+8. Ngôi làng Bến Lau: thiết kế lại
+8.1 Chẩn đoán
+Đã trình bày ở Mục 3.3: lưới 12×12 ô × 4 u, 15 nhà (10 chòi, 4 nhà gỗ, 1 nhà đá) có bề rộng 6,8–11,6 u nên chồng nhau; chỉ 3 sprite nhà; không hàng rào, sân, cây, khói. Mã liên quan: realm-world.ts hàm house() dựng sprite house_<blueprint> ở cỡ 6,8 × scale; homestead.ts bảng HOUSES (hut scale 1, cabin 1,35, stone_house 1,7); settlement-layout.ts (generateTownLegacy được dùng cho town:origin).
+8.2 Bố cục đề xuất
+Bảng 14. Bố cục làng [ĐỀ XUẤT]
+Thành phần
+Số liệu
+Ghi chú
+Nền làng
+R = 42 u (≈ 5.540 u² ≈ 1.385 ô); vành ruộng/vườn 42→58 u
+hiện: 48 × 48 u = 2.304 u² (R ≈ 24 u)
+Quảng trường
+R = 7 u, giếng ở tâm, chợ + lò rèn cạnh quảng trường
+giữ chợ/lò rèn hiện có
+Đường
+trục chính 4 u rộng (4 hướng) + đường vòng R = 18 u; lối lát 2 u
+đá lát chỉ ở trục chính; còn lại đất nện
+Sân nhà
+25 sân 9 × 9 u (81 u²) ở hai vòng r = 25 u (11 sân) và r = 36 u (14 sân)
+nhà ở giữa sân; rào quanh; cổng nhỏ 2,6 u hướng ra đường
+Ruộng/vườn
+≈ 30 ô ruộng ở vành 42→58 u
+0,35 ô-ruộng/ô; luống lanh/lúa/rau
+Khoảng cách nhà
+≥ 5 u giữa hai mép nhà
+đủ thấy sân, không đè nhau
+Cây
+1 cây ăn quả/40 ô trong sân + 8 cây lớn quanh vành ngoài
+sprite có sẵn nature_fruit_tree
+
+
+Hình 42. Mặt bằng làng đề xuất (sơ đồ, 7 px/u) [ĐỀ XUẤT]
+Hộp màu là nhà (màu chỉ minh họa kiểu nhà); vòng ngoài là vành ruộng/vườn.
+8.3 Hướng dẫn phong cách nhà
+Bộ 8 kiểu nhà dựng từ 3 sprite có sẵn (đổi màu mái bằng hue-shift, thêm khói/cờ/đèn lồng); không cần vẽ sprite mới ở giai đoạn đầu, và không sao chép sprite game khác.
+
+Hình 43. Bộ 8 kiểu nhà đề xuất (A–H) [ẢNH KHÁI NIỆM]
+Dựng từ house_hut, house_cabin, house_stone_house của game (v8) bằng script đổi màu mái; khói/cờ vẽ thêm.
+Bảng 15. Quy chuẩn từng kiểu nhà
+Kiểu
+Nguồn sprite
+Cỡ (u)
+Mái
+Vật liệu
+Dùng ở
+Số nhà /25
+Phụ kiện
+A Chòi rơm
+house_hut
+6,8
+rơm vàng
+gỗ + rơm
+vành ngoài, dân nghèo
+5
+khói thoát mái, chậu hoa, đống rơm
+B Chòi mái rêu
+house_hut (mái đổi lục)
+6,8
+rêu lục
+gỗ + rêu
+gần ruộng/ao
+3
+chậu hoa, cây leo
+C Nhà gỗ ngói đỏ
+house_cabin
+9,2
+ngói đỏ-cam
+gỗ
+nhà thường
+5
+hàng rào, bồn hoa, đèn trước cửa
+D Nhà gỗ ngói lam
+house_cabin (mái lam)
+9,2
+ngói lam
+gỗ
+gần sông/bến
+3
+giá phơi cá, đèn lam
+E Nhà gỗ ngói lục
+house_cabin (mái lục)
+9,2
+ngói lục
+gỗ
+nhà làm vườn
+3
+luống rau, giàn leo
+F Nhà đá ngói đỏ
+house_stone_house
+11,6
+ngói đỏ
+đá + khung gỗ
+khá giả
+3
+ống khói, hàng rào, cây ăn quả
+G Nhà đá ngói phiến
+house_stone_house (mái phiến)
+11,6
+đá phiến xám tím
+đá
+thợ rèn/kho
+2
+ống khói, cọc buộc, thùng
+H Hội quán
+house_stone_house ×1,5
+17
+vàng nâu
+đá + gỗ
+quanh quảng trường
+1
+2 cờ vải lam/vàng, 2 đèn lồng
+
+Luật đa dạng và chi tiết
+Không có hai nhà liền kề cùng kiểu; kiểu chọn theo vòng (vòng trong thiên về C–F–H, vòng ngoài A–B–E).
+Lật ngang 50 % (sprite billboard, không xoay); độ lệch cỡ ±6 %; hạt ngẫu nhiên theo tọa độ ô để ổn định giữa các lần chơi.
+Hàng rào: dùng furn_fence (v37, đã có trong tài nguyên) đoạn 2,6 u, 4 mặt sân, chừa cổng 2,6 u; không rào hai mặt giáp nhà khác.
+Sân: 1–2 chậu hoa (chuông xanh/tầm xuân), 1 đèn trước cửa (furn_lamp_post) ở nhà C–H, luống rau/ giàn leo ở E.
+Giếng: 1 giếng chính (furn_well) ở quảng trường + 1 giếng phụ cho mỗi ≈ 8 nhà.
+Đèn: 6 trụ quanh quảng trường + 1 trụ mỗi ≈ 3 nhà dọc đường vòng ≈ 18 trụ; ánh lam nhấp 3 bậc.
+Khói bếp: 14 nhà (A, B, F, G, H) có ống khói/lỗ khói × 6 hạt = 84 hạt; ban ngày thấy rõ, đêm mờ.
+Lối đi: lát đá 2 u ở trục chính; đường vòng đất nện có chấm đá; dither cỏ vào mép đường.
+Màu: nền đất #D8B574, mái đỏ #A8644A, lục #6B8F5E, lam #7FB3D9; không dùng quá 3 màu mái trong một khung hình.
+8.4 Hình ảnh đề xuất
+
+Hình 44. Cảnh làng đề xuất (khái niệm)
+ẢNH KHÁI NIỆM dựng từ sprite có sẵn của game ở khung giống game (nền ô cỏ vẽ, sprite nhà đổi màu, hàng rào furn_fence, giếng, đèn, cây ăn quả); không phải ảnh chạy thật.
+
+Hình 45. Làng Bến Lau – trước (trên, ảnh game thật) và sau (dưới, khái niệm)
+8.5 Gắn vào mã
+homestead.ts: mở rộng HOUSES từ 3 lên 8 mục (id sprite, scale, màu); tạo 5 PNG biến thể bằng script (f_house.py trong thư mục dựng ảnh) hoặc đổi màu lúc nạp.
+settlement-layout.ts: thêm bộ sinh generateVillageRing (vòng sân + trục) cạnh generateTownLegacy; chọn bằng cờ của town:origin; giữ bộ cũ cho thị trấn khác.
+realm-world.ts: hàm house() nhận cỡ theo HOUSES; thêm hàm dựng sân (hàng rào, chậu hoa, đèn) từ furn_*.
+story-world.ts: nhánh village gọi bộ sinh mới, ruộng/vườn ở vành 42→58 u, khói bằng MythicFx/createMotes.
+Chưa kiểm chứng: hành vi va chạm/đường đi của NPC (npc-schedule.ts, navigation.ts) khi nhà dời và thêm rào; cần chạy lại các bài kiểm tra tìm đường.
+
+9. Công trình thần thoại: danh mục hiệu ứng riêng
+9.1 Nguyên tắc cho bộ dựng pixel thấp-độ-phân-giải
+Game dựng ở độ phân giải thấp rồi phóng nguyên điểm ảnh (scale = ceil(innerHeight/540)), camera trực giao dimetric, hậu kỳ nở sáng chỉ với màu > 1,1 (pixel-post.ts, ngưỡng > 1,1, cường độ 0,16). Vì thế hiệu ứng phải:
+Cỡ tối thiểu 1,5 điểm ảnh thấp-độ-phân-giải (hằng uPixel trong phác thảo) để không biến mất hoặc nhấp nháy dưới điểm ảnh.
+Thời gian bậc hóa: độ sáng 3–5 bậc, vòng rune quay theo bước 1/16 vòng, vị trí lấp lánh nhảy mỗi chu kỳ — giữ chất pixel-art, không mượt “3D”.
+Màu nhấn > 1,1 (nhân 1,2–1,8) để PixelPost nở sáng nhẹ quanh hiệu ứng; màu thường ≤ 1,0 để không cháy.
+Cộng sáng (additive), không ghi chiều sâu, 1 draw call mỗi lớp; tính trên GPU từ uTime, không cập nhật CPU từng hạt.
+Không dùng nhiễu mịn/blur — viền sắc theo bậc để khớp phong cách nhân vật/cây.
+9.2 Bộ khối dựng hiệu ứng
+Bảng 16. Các khối trong mythic-fx.ts [ĐỀ XUẤT]
+Khối
+Hàm
+Làm gì
+Tham số chính
+Draw call
+Lấp lánh dấu cộng
+createSparkleField
+dấu cộng 4 bậc sáng, nhảy chỗ mỗi chu kỳ trong bán kính
+count, radius, height, size, rate, color, nightOnly
+1
+Hạt xoáy bay lên
+createMotes
+đom đóm/bụi/lá: bay lên theo xoáy, mờ dần ở hai đầu vòng đời
+count, radius, rise, swirl, size, speed
+1
+Cột sáng
+createLightColumn
+ống hở hai đầu, dải sáng trượt lên, 5 bậc
+radius, height, color, nightOnly
+1
+Vòng rune nền
+createRuneRing
+tấm nằm đất có 2 vòng + n ký hiệu; quay bước 1/16
+radius, glyphs, color, turnsPerMinute
+1
+Nhịp sáng
+pulseOpacity
+đổi độ mờ của thẻ glow -glow.png đã có theo bậc
+base, amp, hz, steps
+0 (dùng thẻ cũ)
+Tổng hợp
+MythicFx + MYTHIC_FX
+dựng theo mã địa danh; update(time), dispose()
+bảng cấu hình theo mã
+2–4/địa danh
+
+9.3 Danh mục theo công trình
+Bảng 17. Hiệu ứng chữ ký cho công trình thần thoại và cổng biên [ĐỀ XUẤT] (xem Mục 5.2 cho chi tiết mỗi phiếu)
+Công trình
+Chữ ký
+Hạt
+Nhịp sáng
+Rune/chuyển động
+Màu
+Ngày/đêm
+L21 Cổng Nguyệt
+cổng “thở” dưới ánh trăng, vòng rune xoay + cột sáng
+sparkle ×90 (bán kính 14 u, cao 12 u); cột Ø 3,2 u × 22 u
+thở 15 % khi ngủ → 100 % trăng tròn; cột chỉ đêm
+12 rune, 1,5 vòng/phút, bước 1/16
+#BFE6FF · #E9F4FF
+ban ngày: ngủ nhưng có lấp lánh ít; trăng tròn: đủ
+L15 Cây Mẹ
+“cây sống”: mưa hạt lục, lá lấp lánh, rễ sáng theo nhịp
+motes ×120 (rise 26 u, swirl 2,4) + sparkle ×140
+0,5 Hz bậc hóa, gốc rễ
+vòng rễ 16 glyph quay chậm 0,3 vòng/phút
+#9FF3B0 · #D9FFB0
+24/7; mạnh khi forestAwakening
+L01 Đèn Hiệu
+lửa khởi nguyên: tàn lửa bay lên, vòng rune dưới đất
+motes ×24 (rise 14 u) + sparkle ×26
+lửa 3 bậc
+12 rune, 1 vòng/40 s
+#EACB82 · #FFD79A
+24/7; đêm mạnh hơn
+L06 Vòng Đá
+7 trụ rune sống cả đêm
+motes ×26 + 3 hồn đom đóm 2 vòng + sparkle ×60
+rune trụ 3 bậc, 0,33 Hz
+vòng rune nền 7 ô (7 glyph)
+#79E8DD · #5E7F78
+ban ngày 30 %; đêm 100 %
+L07 Thiên Cầu (Tháp)
+sao chạy quanh 3 vòng
+sparkle ×40 + 36 hạt sao
+tinh thể 0,18 → 1 theo câu đố
+vòng rune nền xoay theo vòng thiên cầu
+#7FE7E0
+theo trạng thái câu đố; luôn có lấp lánh nền
+L08 Hồ Gương Trăng
+hồ như gương: sen sáng, đom đóm nước, cột trăng
+motes ×60 (rise 4 u) + sparkle ×60
+sen thở 4 s
+vòng gợn 16 glyph
+#9FF3EC · #E9F4FF
+sen nở theo giờ; cột trăng khi trăng tròn
+L11 Thác Tơ Bạc
+bụi nước lấp lánh, cầu vồng nhỏ
+sparkle ×40 quanh chân thác
+1 Hz
+—
+#E9F4FF
+ban ngày mạnh (cầu vồng); đêm nhạt
+L12b Hang Tinh Thạch
+tinh thể khúc xạ, tia quét
+sparkle ×30 trên mặt tinh thể
+tia quét 8 s
+—
+#9FD9FF
+24/7; tia chỉ ban đêm
+L13b Đền Chìm
+bể thanh tẩy: cột hạt, rune vách
+motes ×40 bay lên từ bể
+rune vách 2 s
+8 glyph
+tím → vàng khi thanh tẩy
+24/7
+L16 Cổng biên ×4
+màn gợn sóng, hạt ngang
+motes ×30 (ngang)
+chu kỳ ≈ 3,1 s (hiện có)
+—
+#7B589D · #C9B5E8
+24/7; mỗi cổng khác màu theo sinh quần
+L17 Hốc Mộc Linh
+đèn vỏ ốc nhấp lệch pha
+motes ×20 (bụi vàng); 8 đèn lệch pha
+nhấp ngẫu nhiên 1–2 Hz
+—
+#CA9E54
+19:00–05:00 mạnh; ban ngày hốc sáng nhẹ
+L18 Giếng Thì Thầm
+giếng thì thầm: vòng rune + hạt
+motes ×20 (3 bậc)
+nhịp thở 3 s
+8 glyph trên miệng giếng
+#9D96B5
+24/7
+L19 Vườn Người Hóa Mộc
+mỗi “người” một nhịp sáng khác pha
+motes ×50 + lá bạc ×40
+9 nhịp khác pha 3,5–5,5 s
+vòng rune 9 glyph
+#C9D9C2 · #9FF3B0
+sau khi thức tỉnh; 40 % lúc chưa
+L20 Rừng Đá Lơ Lửng
+đá bồng bềnh, xích sáng chạy
+motes ×40 (bay lên) + sparkle ×60
+xích chạy 4 s
+biên độ nổi 0,6–1 u
+#6FA8FF
+24/7
+
+Công trình A/B: L02 (luồng hạt thở 4 s ×16), L03 (khói bếp 84 + đèn lam, Mục 8), L04 (sương trôi + hạt bình minh 18→60), L05 (Mục 7), L09 (dải hạt vàng sau khi sửa), L10 (khói + tàn lửa ×20), L12 (mây sát đỉnh, tuyết bụi), L13 (đèn ma ×30), L14 (mắt sói đêm). Tổng hạt từng địa danh đều ≤ 300 (L05 ≤ 450).
+9.4 Tham số shader
+Bảng 18. Uniform dùng chung và theo lớp
+Uniform
+Phạm vi
+Giá trị mặc định
+Ý nghĩa
+uTime (fxTime)
+toàn cục
+giây từ main.ts
+cùng chỗ với forestTime
+uNight (fxNight)
+toàn cục
+0 → 1
+lấy từ sky-palette.ts; điều chế độ sáng ban đêm
+uPixel (fxPixel)
+toàn cục
+1 u/điểm ảnh thấp
+cỡ tối thiểu = 1,5 × uPixel (sparkle) / 1,2 × (motes)
+uSize
+lớp
+0,36–0,5 u
+cỡ hạt (sparkle 0,36–0,42; motes 0,42–0,5)
+uRate
+sparkle
+0,7–0,9
+số chu kỳ/giây; mỗi chu kỳ đổi vị trí
+uSwirl, uRise, uSpeed
+motes
+swirl 1,2–2,4; rise 4–26 u; speed 0,05–0,08
+xoáy, độ cao, tốc độ vòng đời
+uRadius, uHeight
+lớp
+theo địa danh
+vùng xuất hiện
+uNightOnly
+lớp
+0/1
+1 = lớp chỉ hiện ban đêm
+bậc sáng
+sparkle 4; motes 3; cột 5
+—
+giữ chất pixel; làm tròn floor(x·n+0,5)/n
+
+9.5 Phác thảo Three.js
+Toàn bộ mythic-fx.ts (218 dòng, tsc --strict sạch) nằm ở Phụ lục C. Hai đoạn chính: vertex shader lấp lánh và bảng cấu hình.
+Trích: shader lấp lánh dấu cộng (4 bậc sáng, nhảy chỗ mỗi chu kỳ)
+const SPARKLE_VERT = /* glsl */`attribute vec4 aSeed;                 // x: ngẫu nhiên, y: ngẫu nhiên, z: seed, w: phauniform float uTime, uNight, uSize, uRate, uHeight, uRadius, uNightOnly, uPixel;varying vec2 vUv; varying float vTw;float hash(float n){ return fract(sin(n*91.3458)*47453.5453); }void main(){  vUv = uv;  float t = uTime*uRate + aSeed.w;  float cycle = floor(t);                       // mỗi chu kỳ lấp lánh nhảy sang chỗ mới  float life = fract(t);  vec2 p = vec2(hash(cycle+aSeed.z), hash(cycle*1.7+aSeed.z+3.1))*2.-1.;  p *= uRadius;  float h = hash(cycle*2.3+aSeed.z)*uHeight;  float tw = floor(sin(life*3.14159)*4.+.5)/4.;  // 4 bậc sáng – giữ chất pixel-art  vTw = tw * mix(1., uNight, uNightOnly);  vec4 mv = modelViewMatrix*vec4(p.x, h, p.y, 1.);  float size = max(uSize, 1.5*uPixel);           // không bao giờ nhỏ hơn 1,5 điểm ảnh  mv.xy += (position.xy)*size;  gl_Position = projectionMatrix*mv;}`;const SPARKLE_FRAG = /* glsl */`uniform vec3 uColor; varying vec2 vUv; varying float vTw;void main(){  vec2 p = abs(vUv-.5)*2.;  float arm = max(step(p.x,.16)*step(p.y,1.), step(p.y,.16)*step(p.x,1.)) * (1.-max(p.x,p.y)*.55);  float core = step(p.x+p.y,.42);  float a = max(arm, core)*vTw;  if(a<.05) discard;  gl_FragColor = vec4(uColor*(1.25+.55*vTw), a);   // >1,1 để PixelPost nở sáng nhẹ}`;/** Lấp lánh hình dấu cộng, nhảy vị trí mỗi chu kỳ. 1 draw call cho cả đàn. */
+Trích: bảng cấu hình hiệu ứng theo mã địa danh
+export type FxLayerSpec =  | ({kind: 'sparkle'} & SparkleOptions)  | ({kind: 'motes'} & MoteOptions)  | {kind: 'column'; radius: number; height: number; color: string; nightOnly?: boolean}  | {kind: 'runes'; radius: number; glyphs: number; color: string; turnsPerMinute: number; nightOnly?: boolean};/** Bảng cấu hình theo mã địa danh; xem Mục 9 của tài liệu để biết lý do từng dòng. */export const MYTHIC_FX: Record<string, readonly FxLayerSpec[]> = {  L21: [    {kind: 'runes', radius: 9, glyphs: 12, color: '#bfe6ff', turnsPerMinute: 1.5},    {kind: 'column', radius: 3.2, height: 22, color: '#a9c9ff', nightOnly: true},    {kind: 'sparkle', count: 90, radius: 14, height: 12, size: .42, rate: .8, color: '#e9f4ff'}  ],  L15: [    {kind: 'motes', count: 120, radius: 24, rise: 26, swirl: 2.4, size: .5, speed: .05, color: '#9ff3b0'},    {kind: 'sparkle', count: 140, radius: 22, height: 20, size: .4, rate: .7, color: '#d9ffb0'}  ],  L05: [    {kind: 'sparkle', count: 360, radius: 60, height: 1.2, size: .36, rate: .9, color: '#bfe9ff'},    {kind: 'motes', count: 90, radius: 50, rise: 6, swirl: 1.2, size: .42, speed: .08, color: '#8fe3ff', nightOnly: true}  ]};
+Lưu ý
+Chưa kiểm chứng: GLSL chưa biên dịch trên GPU thật; hành vi InstancedMesh + frustumCulled=false với camera trực giao và PixelPost cần thử trong game. Cần đo bằng renderer.info.render.calls.
+
+9.6 Hình minh họa
+Các ảnh dưới là ẢNH KHÁI NIỆM: ảnh game thật ban ngày được làm tối để hiệu ứng nổi và hiệu ứng được vẽ chồng (không phải ảnh chạy thật).
+
+Hình 46. Cổng Nguyệt: vòng rune, cột sáng, sao rơi [ẢNH KHÁI NIỆM]
+
+Hình 47. Cây Mẹ: mưa hạt lục và lấp lánh lá [ẢNH KHÁI NIỆM]
+
+Hình 48. Thiên Cầu: sao quanh vòng, vòng rune xoay [ẢNH KHÁI NIỆM]
+
+Hình 49. Hồ Gương Trăng: sen sáng, đom đóm nước, cột trăng [ẢNH KHÁI NIỆM]
+
+Hình 50. Vườn Người Hóa Mộc: nhịp sáng bạc, lá bạc xoáy [ẢNH KHÁI NIỆM]
+
+Hình 51. Rừng Đá Lơ Lửng: xích sáng, hạt lên [ẢNH KHÁI NIỆM]
+
+Hình 52. Vòng Đá Khởi Nguyên: rune trụ sống cả đêm [ẢNH KHÁI NIỆM]
+
+Hình 53. Đèn Hiệu Khởi Nguyên: tro lửa, vòng rune, cột sáng [ẢNH KHÁI NIỆM]
+
+10. Trước / sau (ảnh khái niệm)
+Mỗi cặp: trên = ảnh game thật hiện tại, dưới = ảnh khái niệm đề xuất. Ảnh khái niệm dựng từ sprite có sẵn của game và hiệu ứng vẽ thêm; không sao chép hình/sprite của game tham khảo; không phải ảnh chạy thật.
+
+Hình 54. Trước / sau – Đồng Hoa Lam Tinh – ban ngày (xem Mục 7)
+
+Hình 55. Trước / sau – Đồng Hoa Lam Tinh – ban đêm (Mục 7)
+
+Hình 56. Trước / sau – Làng Bến Lau (Mục 8)
+
+Hình 57. Trước / sau – Cổng Nguyệt (Mục 9)
+
+Hình 58. Trước / sau – Cây Mẹ (Mục 9)
+
+11. Ngân sách hiệu năng
+Chưa đo FPS — môi trường chụp là giả lập phần mềm. Số dưới là ngân sách đề xuất, cần xác nhận trên GPU tích hợp tầm trung trước khi chốt.
+Bảng 19. Ngân sách [ĐỀ XUẤT]
+Hạng mục
+Cách làm
+Ngân sách
+Cơ sở
+Hoa của một vùng
+InstancedMesh mỗi loài
+≤ 6 draw call; ≤ 6.000 instance (L05 ≈ 5.870); ≤ 12.000 instance hoạt động toàn cục
+5.867 × (64 + 8 B) ≈ 422 KB bộ nhớ instance; 2 tam giác/instance ≈ 11.700
+Nền hoa F6
+vẽ sẵn trong atlas, 0 instance
+0 draw call thêm
+dùng chung shader mặt đất blendForestGround
+Lấp lánh/hạt
+createSparkleField/createMotes GPU
+≤ 300 quad/địa danh (L05 ≤ 450); ≤ 600 quad trong 60 u quanh camera
+1 draw call mỗi lớp; 2–4 lớp/địa danh
+Khói làng
+createMotes
+14 ống × 6 = 84 hạt
+Mục 8.3
+Hiệu ứng chiến đấu
+pool ActionEffects 512 hạt (đã có)
+không đổi
+effects.ts
+Cây/prop mới ở vành hero
+PropBatch (instanced, đã có)
+theo mật độ ở Mục 4.2; ≤ 1 draw call mỗi loại sprite
+prop-batch.ts
+Ánh sáng
+thẻ glow cộng sáng + LeylineGlow
+không thêm đèn động (PointLight) cho hiệu ứng
+tránh phí fragment
+
+11.1 LOD và nạp theo khoảng cách
+Bảng 20. Dải khoảng cách tính từ người chơi/camera
+Dải
+Hoa instanced
+Lấp lánh/hạt
+Nền
+0–60 u
+100 % instance
+100 %
+nền F6 + dither
+60–120 u
+cách 1 hoa (≈ 50 %)
+40 %
+nền F6
+> 120 u
+tắt (giải phóng)
+tắt
+chỉ nền F6 + palette địa danh
+
+Nạp/giải phóng theo vùng với độ trễ 30 u để không nhấp nháy nạp ở ranh.
+Hoa sinh xác định theo tọa độ ô (không lưu vào save); sinh theo khối 14×14 ô giống chunk địa hình, trong worker nếu cần.
+Tất cả hiệu ứng phụ thuộc uNight để tắt lớp ban đêm bằng shader thay vì đổi cấu trúc.
+11.2 Kế hoạch đo
+Ba điểm đo: giữa L05, giữa làng, cạnh L21; mỗi điểm thu xa tối đa và mặc định; ban ngày + 21:00.
+Ghi: thời gian khung (trung bình/p95), renderer.info.render.calls/triangles, bộ nhớ GPU ước tính; so với bản gốc.
+Ngưỡng chấp nhận đề xuất: p95 khung tăng ≤ 1,5 ms; +≤ 12 draw call cho cảnh L05; bộ nhớ thêm ≤ 20 MB.
+
+12. Kế hoạch triển khai theo ưu tiên
+Mọi tệp ở bảng đều có thật trong src/openworld/ (đã kiểm bằng danh sách thư mục); tệp mới ghi rõ. Công: S ≤ 1 ngày, M 1–3 ngày, L > 3 ngày (ước lượng).
+Bảng 21. Các bước theo ưu tiên
+#
+Ưu tiên
+Việc
+Tệp
+Công
+Phụ thuộc
+Kiểm tra
+1
+P0
+Thêm trường visualRadius/heroRadius/fadeRadius + dữ liệu 26 địa danh (bảng Mục 5.1)
+handcrafted-sites.ts, landmark-outskirts.ts
+S
+—
+areaRadius, âm thanh, loại trừ không đổi (so sánh trước/sau)
+2
+P0
+Họ nền F6 “thảm hoa lam”, F7 “sân làng”; dither 8–10 u thay cắt hypot
+terrain.ts (~dòng 567), terrain-materials.ts (blendForestGround), atlas PNG
+M–L
+1
+ảnh chụp ranh giới; không còn bát giác cứng
+3
+P0
+flower-density.ts + flower-field.ts; nối vào build meadow và xác suất sinh
+mới flower-density.ts, flower-field.ts; story-world.ts (build()), world-generation.ts (WorldDistribution.probability)
+L
+1, 2
+test Node mật độ (≥ 1,8 hoa/ô ở lõi/hero); ảnh L05
+4
+P0
+Sprite hoa Sao Lam Tinh + đăng ký
+chapter-art.ts, sprite-assets.ts, thư mục art mới
+M
+—
+hiển thị đúng màu/ngày/đêm
+5
+P0
+Làng R = 42 u, 25 sân, 8 kiểu nhà, rào, đèn, giếng, khói
+homestead.ts, settlement-layout.ts, realm-world.ts, story-world.ts (nhánh village)
+L
+2
+nhà không chồng nhau; NPC đi được (chạy lại navigation)
+6
+P1
+mythic-fx.ts + 3 uniform; cập nhật fxTime/fxNight/fxPixel mỗi khung
+mới mythic-fx.ts; main.ts; sky-palette.ts (đọc uNight)
+M
+—
+renderer.info; hiệu ứng đúng ban ngày/đêm
+7
+P1
+Cấu hình MYTHIC_FX cho L21, L15, L05, L01, L06, L07, L08, L19, L20 và nhịp glow có sẵn
+story-world.ts (hook MythicFx theo kind), landmark-view.ts, landmark-sprite-layers.ts, leyline-glow.ts
+M
+6
+đối chiếu Mục 9.3
+8
+P1
+Kiểm lại ngưỡng nở sáng; thử uNight ở các giờ
+pixel-post.ts, scene-color.ts
+S
+6
+lấp lánh nở sáng nhưng không cháy
+9
+P2
+Vành hero cho các địa danh còn lại (tăng dressOutskirts từ 10×5 vật lên theo mật độ/ô)
+landmark-outskirts.ts, story-world.ts (dressOutskirts), world-generation.ts
+L
+1, 2
+mật độ theo Mục 5.2; không đè vật vận hành
+10
+P2
+Biến thể Cổng biên theo sinh quần (4 cổng khác màu/hạt)
+story-world.ts (case gate)
+M
+6
+4 cổng nhận ra được từ xa
+11
+P2
+Âm nền theo Rh (tùy chọn, giữ âm theo areaRadius)
+adventure-controller.ts (quanh dòng 617), adventure-audio.ts
+S
+1
+không đổi âm vận hành
+12
+P2
+Lớp QA vẽ Rc/Rh/Rt và mật độ
+mapdev.ts
+S
+1
+duyệt trực quan
+
+Đề nghị thứ tự
+Làm 1 → 2 → 3 → 5 trước (nền + hoa + làng) vì là ba điểm bạn nêu; 6–7 ngay sau đó. Mỗi bước nên chụp lại bộ ảnh QA (26 địa danh) để so với ảnh “hiện trạng” trong tài liệu này.
+
+13. Danh sách nghiệm thu
+Bảng 22. Tiêu chí nghiệm thu
+#
+Tiêu chí
+Cách kiểm
+Đạt khi
+N1
+Đồng Hoa Lam Tinh phủ hoa dày
+Chụp thu xa/mặc định tại (116,80)
+≥ 1,8 hoa/ô ở lõi/hero (đếm instance), màu lam chủ đạo ≥ 45 %
+N2
+Không còn viền cứng ở vùng L05, L06, L19, L21, L10
+Chụp ranh giới từ 4 hướng
+không thấy bát giác/ô vuông; vùng chuyển 8–10 u
+N3
+Hoa lấp lánh, có gió, đêm phát sáng nhẹ
+Quay 10 s ban ngày + 21:00
+thấy chớp ≥ 3 điểm/khung; sóng gió quét; đêm đầu cánh sáng
+N4
+Làng không chồng nhà
+Đếm chồng hộp nhà trên mặt bằng
+0 cặp nhà chồng; ≥ 5 u giữa mép hai nhà
+N5
+Làng có ≥ 5 kiểu nhà, rào, đèn, giếng, khói
+Đếm từ ảnh/log
+8 kiểu; rào mỗi sân; ≥ 18 đèn; 14 ống khói
+N6
+Mỗi công trình S-tier có chuyển động riêng ban ngày
+Xem 14 hàng của bảng ở Mục 9.3
+có ít nhất 1 lớp chuyển động ban ngày
+N7
+Hiệu ứng tôn trọng pixel
+Chụp ở scale 1, 2, 3
+không hạt < 1,5 điểm ảnh; không rung dưới điểm ảnh
+N8
+Vận hành không đổi
+So areaRadius, âm thanh, loại trừ, bài kiểm tra tìm đường
+không đổi; bộ test cũ vẫn xanh
+N9
+Hiệu năng
+Kế hoạch đo 11.2
+p95 khung +≤ 1,5 ms; +≤ 12 draw call
+N10
+Palette riêng và hình bóng từ xa
+Chụp thu xa tối đa 26 địa danh
+từ xa nhận ra địa danh S/A bằng màu/hình bóng
+N11
+Không sao chép hình của game khác
+Duyệt sprite mới
+100 % sprite mới/biến thể của sprite game này
+N12
+Hiệu ứng ban đêm
+Chụp 21:00 và nửa đêm
+lớp ban đêm bật; không cháy sáng quá mức
+
+
+Phụ lục A. Dữ liệu 26 địa danh (từ chapter-codex.json)
+Bảng 23. Tọa độ và bán kính hiện tại
+Mã
+Tên
+Loại
+x
+z
+flatRadius
+areaRadius
+outskirts R
+L01
+Đèn Hiệu Khởi Nguyên
+đèn hiệu
+0
+0
+0
+18
+23
+L02
+Hang Rễ Cổ
+hang
+16
+-8
+0
+6
+10
+L03
+Làng Bến Lau
+làng
+-80
+0
+0
+36
+31
+L04
+Thung Lũng Bình Minh
+đồng/thung lũng
+70
+50
+26
+35
+27
+L05
+Đồng Hoa Lam Tinh
+đồng/thung lũng
+116
+80
+10
+24
+25
+L06
+Vòng Đá Khởi Nguyên
+vòng đá
+-18
+-172
+16
+16
+24
+L07
+Tháp Canh Đổ
+tháp
+-268
+-260
+10
+12
+20
+L08
+Hồ Gương Trăng
+hồ
+-220
+80
+0
+40
+45
+L09
+Cầu Đá Cổ
+cầu
+142
+-24
+0
+12
+19
+L10
+Trại Thợ Săn
+trại
+200
+-160
+14
+22
+24
+L11
+Thác Tơ Bạc
+thác
+348
+-232
+0
+18
+23
+L12
+Núi Vọng Phong
+núi
+380
+-360
+60
+70
+57
+L12b
+Hang Tinh Thạch
+hang
+420
+-380
+4
+8
+12
+L13
+Đầm Lầy Sương Mục
+đầm lầy
+-470
+450
+0
+90
+83
+L13b
+Đền Chìm
+đền
+-458
+474
+18
+18
+25
+L14
+Đồi Sói
+đồi
+260
+300
+8
+28
+31
+L15
+Cây Mẹ
+cây mẹ
+0
+-566
+45
+55
+49
+L16N
+Cổng Bắc · Rừng Thông Tuyết
+cổng biên
+80
+-630
+8
+12
+16
+L16E
+Cổng Đông
+cổng biên
+595
+-22
+8
+12
+16
+L16S
+Cổng Nam
+cổng biên
+0
+630
+8
+12
+16
+L16W
+Cổng Tây
+cổng biên
+-619
+26
+8
+12
+16
+L17
+Hốc Mộc Linh
+hốc cây
+40
+-90
+12
+20
+23
+L18
+Giếng Thì Thầm
+giếng
+-150
+-60
+6
+12
+16
+L19
+Vườn Người Hóa Mộc
+vườn
+-284
+168
+12
+24
+28
+L20
+Rừng Đá Lơ Lửng
+đá lơ lửng
+232
+-314
+12
+28
+33
+L21
+Cổng Nguyệt
+cổng nguyệt
+-200
+-420
+10
+18
+24
+
+Phụ lục B. Điều chưa kiểm chứng
+FPS/hiệu năng: chưa đo (giả lập phần mềm); mọi ngân sách là đề xuất.
+GLSL trong phác thảo chưa biên dịch trên GPU thật; tsc chỉ kiểm TypeScript.
+Số hoa (5.867 và các số theo vòng) là kết quả hàm đề xuất với nhiễu tự viết trong Node; chưa đếm trong game thật. Mật độ hiện tại ≈ 0,2 hoa/ô là ước tính từ số prop.
+Kích thước map 1.260 u suy ra từ 4 cổng; khung mặc định 33×19 u là ước tính; 71 u là số đo trên ảnh thu xa tối đa.
+Tệp spec Spec-Rung-Khoi-Nguyen-v4.md chưa đọc; dữ liệu địa danh từ chapter-codex.json và mã. Các chỉnh sửa của bạn sau ≈ 05:00 ngày 02/12/2026 chưa được xét.
+Ảnh đêm chụp ở ≈ 20:00 trong game nên rất tối; ảnh khái niệm ban đêm vì thế cũng tối.
+Ảnh khái niệm là vẽ chồng; không phải kết quả chạy; độ sáng/độ dày hạt thật có thể khác.
+Sprite mới (Sao Lam Tinh, atlas F6/F7) chưa vẽ; bản thay thế tạm là đổi sắc sprite có sẵn.
+Va chạm/đường đi NPC khi đổi bố cục làng chưa kiểm.
+Âm thanh đề xuất chỉ là mô tả; chưa có tệp âm thanh.
+Hạng S/A/B, công S/M/L, bán kính Rc/Rh/Rt là đề xuất của mình, chờ bạn duyệt.
+Các tệp như village-art.ts, meadow-runes.ts, leyline-glow.ts, landmark-sprite-layers.ts, moon-lake.ts chưa đọc chi tiết; có thể đã có một phần hiệu ứng tương tự.
+Phụ lục C. Phác thảo mã mythic-fx.ts
+mythic-fx.ts (ĐỀ XUẤT; tsc --strict sạch; GLSL chưa chạy GPU)
+// ĐỀ XUẤT – chưa có trong game. Phác thảo cho src/openworld/mythic-fx.ts// Tất cả hiệu ứng tính trên GPU từ uTime, không có vòng lặp CPU theo từng hạt.import * as THREE from 'three';/** Ba uniform dùng chung; main.ts ghi mỗi khung hình (cùng chỗ với forestTime). */export const fxTime = {value: 0};   // giâyexport const fxNight = {value: 0};  // 0 = ban ngày … 1 = đêm sâu (lấy từ sky-palette)export const fxPixel = {value: 1};  // kích thước 1 điểm ảnh thấp-độ-phân-giải theo đơn vị thế giớiexport interface SparkleOptions {  count: number; radius: number; height: number; size: number; rate: number;  color: THREE.ColorRepresentation; nightOnly?: boolean; seed?: number;}const SPARKLE_VERT = /* glsl */`attribute vec4 aSeed;                 // x: ngẫu nhiên, y: ngẫu nhiên, z: seed, w: phauniform float uTime, uNight, uSize, uRate, uHeight, uRadius, uNightOnly, uPixel;varying vec2 vUv; varying float vTw;float hash(float n){ return fract(sin(n*91.3458)*47453.5453); }void main(){  vUv = uv;  float t = uTime*uRate + aSeed.w;  float cycle = floor(t);                       // mỗi chu kỳ lấp lánh nhảy sang chỗ mới  float life = fract(t);  vec2 p = vec2(hash(cycle+aSeed.z), hash(cycle*1.7+aSeed.z+3.1))*2.-1.;  p *= uRadius;  float h = hash(cycle*2.3+aSeed.z)*uHeight;  float tw = floor(sin(life*3.14159)*4.+.5)/4.;  // 4 bậc sáng – giữ chất pixel-art  vTw = tw * mix(1., uNight, uNightOnly);  vec4 mv = modelViewMatrix*vec4(p.x, h, p.y, 1.);  float size = max(uSize, 1.5*uPixel);           // không bao giờ nhỏ hơn 1,5 điểm ảnh  mv.xy += (position.xy)*size;  gl_Position = projectionMatrix*mv;}`;const SPARKLE_FRAG = /* glsl */`uniform vec3 uColor; varying vec2 vUv; varying float vTw;void main(){  vec2 p = abs(vUv-.5)*2.;  float arm = max(step(p.x,.16)*step(p.y,1.), step(p.y,.16)*step(p.x,1.)) * (1.-max(p.x,p.y)*.55);  float core = step(p.x+p.y,.42);  float a = max(arm, core)*vTw;  if(a<.05) discard;  gl_FragColor = vec4(uColor*(1.25+.55*vTw), a);   // >1,1 để PixelPost nở sáng nhẹ}`;/** Lấp lánh hình dấu cộng, nhảy vị trí mỗi chu kỳ. 1 draw call cho cả đàn. */export function createSparkleField(o: SparkleOptions): THREE.InstancedMesh {  const geometry = new THREE.PlaneGeometry(1, 1);  const seeds = new Float32Array(o.count * 4);  let s = (o.seed ?? 1) >>> 0;  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };  for (let i = 0; i < o.count; i++) seeds.set([rnd(), rnd(), rnd() * 1000, rnd() * 20], i * 4);  geometry.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 4));  const material = new THREE.ShaderMaterial({
+    uniforms: {      uTime: fxTime, uNight: fxNight, uPixel: fxPixel,      uColor: {value: new THREE.Color(o.color)}, uSize: {value: o.size}, uRate: {value: o.rate},      uHeight: {value: o.height}, uRadius: {value: o.radius}, uNightOnly: {value: o.nightOnly ? 1 : 0}    },    vertexShader: SPARKLE_VERT, fragmentShader: SPARKLE_FRAG,    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending  });  const mesh = new THREE.InstancedMesh(geometry, material, o.count);  mesh.frustumCulled = false; mesh.name = 'mythic-sparkle';  return mesh;}export interface MoteOptions {  count: number; radius: number; rise: number; swirl: number; size: number; speed: number;  color: THREE.ColorRepresentation; nightOnly?: boolean; seed?: number;}const MOTE_VERT = /* glsl */`attribute vec4 aSeed;uniform float uTime, uNight, uSize, uSpeed, uRise, uRadius, uSwirl, uNightOnly, uPixel;varying float vA; varying vec2 vUv;void main(){  vUv = uv;  float t = fract(uTime*uSpeed*(.6+aSeed.x*.8) + aSeed.w);        // 0→1 vòng đời  float ang = aSeed.y*6.2832 + t*uSwirl;  float r = uRadius*(.25+.75*aSeed.x);  vec3 p = vec3(cos(ang)*r, t*uRise, sin(ang)*r);  vA = sin(t*3.14159) * mix(1., uNight, uNightOnly);  vec4 mv = modelViewMatrix*vec4(p,1.);  mv.xy += position.xy*max(uSize, 1.2*uPixel);  gl_Position = projectionMatrix*mv;}`;const MOTE_FRAG = /* glsl */`uniform vec3 uColor; varying float vA; varying vec2 vUv;void main(){ vec2 p=abs(vUv-.5)*2.; if(max(p.x,p.y)>.7) discard; gl_FragColor=vec4(uColor*1.3, floor(vA*3.+.5)/3.); }`;/** Hạt sáng bay lên theo xoáy (đom đóm, bụi lam, lá bạc). */export function createMotes(o: MoteOptions): THREE.InstancedMesh {  const geometry = new THREE.PlaneGeometry(1, 1);  const seeds = new Float32Array(o.count * 4);  let s = (o.seed ?? 7) >>> 0;  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };  for (let i = 0; i < o.count; i++) seeds.set([rnd(), rnd(), 0, rnd()], i * 4);  geometry.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seeds, 4));  const material = new THREE.ShaderMaterial({    uniforms: {      uTime: fxTime, uNight: fxNight, uPixel: fxPixel, uColor: {value: new THREE.Color(o.color)},      uSize: {value: o.size}, uSpeed: {value: o.speed}, uRise: {value: o.rise}, uRadius: {value: o.radius},      uSwirl: {value: o.swirl}, uNightOnly: {value: o.nightOnly ? 1 : 0}    },    vertexShader: MOTE_VERT, fragmentShader: MOTE_FRAG,    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending  });  const mesh = new THREE.InstancedMesh(geometry, material, o.count);  mesh.frustumCulled = false; mesh.name = 'mythic-motes';
+  return mesh;}/** Cột sáng: ống hở hai đầu, dải sáng trượt lên, bậc hoá 5 mức. */export function createLightColumn(radius: number, height: number, color: THREE.ColorRepresentation, nightOnly = false): THREE.Mesh {  const material = new THREE.ShaderMaterial({    uniforms: {uTime: fxTime, uNight: fxNight, uColor: {value: new THREE.Color(color)}, uNightOnly: {value: nightOnly ? 1 : 0}},    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,    fragmentShader: `      uniform float uTime,uNight,uNightOnly; uniform vec3 uColor; varying vec2 vUv;      void main(){        float band = .5+.5*sin(vUv.y*18.-uTime*1.6+sin(vUv.x*12.57)*1.2);        float fade = (1.-vUv.y)*smoothstep(0.,.08,vUv.y);        float a = floor(band*fade*5.+.5)/5.*.55*mix(1.,uNight,uNightOnly);        if(a<.02) discard;        gl_FragColor = vec4(uColor*1.2, a);      }`,    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending  });  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius * .8, radius, height, 12, 1, true), material);  mesh.position.y = height / 2; mesh.name = 'mythic-column';  return mesh;}/** Vòng rune nằm trên mặt đất, quay theo bước 1/16 vòng để không rung điểm ảnh. */export function createRuneRing(radius: number, glyphs: number, color: string): THREE.Mesh {  const size = 256, canvas = document.createElement('canvas');  canvas.width = canvas.height = size;  const ctx = canvas.getContext('2d')!;  ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = 'square';  ctx.beginPath(); ctx.arc(size / 2, size / 2, size * .46, 0, Math.PI * 2); ctx.stroke();  ctx.beginPath(); ctx.arc(size / 2, size / 2, size * .36, 0, Math.PI * 2); ctx.stroke();  for (let i = 0; i < glyphs; i++) {    const a = i * Math.PI * 2 / glyphs, cx = size / 2 + Math.cos(a) * size * .41, cy = size / 2 + Math.sin(a) * size * .41;    ctx.save(); ctx.translate(cx, cy); ctx.rotate(a + Math.PI / 2);    ctx.beginPath(); ctx.moveTo(-7, 8); ctx.lineTo(0, -9); ctx.lineTo(7, 8); ctx.moveTo(-5, 1); ctx.lineTo(5, 1); ctx.stroke();    ctx.restore();  }  const map = new THREE.CanvasTexture(canvas);  map.magFilter = map.minFilter = THREE.NearestFilter; map.colorSpace = THREE.SRGBColorSpace;  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({    map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .8, toneMapped: false  }));  mesh.rotation.x = -Math.PI / 2; mesh.position.y = .09; mesh.name = 'mythic-rune-ring';  mesh.userData.runeRing = true;  return mesh;}/** Nhịp sáng cho thẻ glow đã có (vd. `lm_broken_waystone-glow`): bậc hoá, không mượt. */export function pulseOpacity(base: number, amp: number, hz: number, steps: number, t: number, phase = 0): number {  const v = .5 + .5 * Math.sin((t * hz + phase) * Math.PI * 2);  return base + amp * Math.round(v * steps) / steps;}export type FxLayerSpec =
+  | ({kind: 'sparkle'} & SparkleOptions)  | ({kind: 'motes'} & MoteOptions)  | {kind: 'column'; radius: number; height: number; color: string; nightOnly?: boolean}  | {kind: 'runes'; radius: number; glyphs: number; color: string; turnsPerMinute: number; nightOnly?: boolean};/** Bảng cấu hình theo mã địa danh; xem Mục 9 của tài liệu để biết lý do từng dòng. */export const MYTHIC_FX: Record<string, readonly FxLayerSpec[]> = {  L21: [    {kind: 'runes', radius: 9, glyphs: 12, color: '#bfe6ff', turnsPerMinute: 1.5},    {kind: 'column', radius: 3.2, height: 22, color: '#a9c9ff', nightOnly: true},    {kind: 'sparkle', count: 90, radius: 14, height: 12, size: .42, rate: .8, color: '#e9f4ff'}  ],  L15: [    {kind: 'motes', count: 120, radius: 24, rise: 26, swirl: 2.4, size: .5, speed: .05, color: '#9ff3b0'},    {kind: 'sparkle', count: 140, radius: 22, height: 20, size: .4, rate: .7, color: '#d9ffb0'}  ],  L05: [    {kind: 'sparkle', count: 360, radius: 60, height: 1.2, size: .36, rate: .9, color: '#bfe9ff'},    {kind: 'motes', count: 90, radius: 50, rise: 6, swirl: 1.2, size: .42, speed: .08, color: '#8fe3ff', nightOnly: true}  ]};export class MythicFx {  readonly root = new THREE.Group();  private rings: THREE.Mesh[] = [];  private speeds: number[] = [];  constructor(parent: THREE.Object3D, code: string) {    for (const spec of MYTHIC_FX[code] ?? []) {      if (spec.kind === 'sparkle') this.root.add(createSparkleField(spec));      else if (spec.kind === 'motes') this.root.add(createMotes(spec));      else if (spec.kind === 'column') this.root.add(createLightColumn(spec.radius, spec.height, spec.color, spec.nightOnly));      else { const r = createRuneRing(spec.radius, spec.glyphs, spec.color); this.rings.push(r); this.speeds.push(spec.turnsPerMinute); this.root.add(r); }    }    this.root.name = 'fx:' + code;    parent.add(this.root);  }  update(time: number): void {    fxTime.value = time;    this.rings.forEach((ring, i) => {      const step = Math.floor(time * this.speeds[i] / 60 * 16) / 16;   // bước 1/16 vòng      ring.rotation.z = -step * Math.PI * 2;    });  }  dispose(): void {    this.root.traverse(o => {      const m = o as THREE.Mesh;      if (m.geometry) m.geometry.dispose();      const mat = m.material as THREE.Material | undefined;      if (mat) mat.dispose();    });    this.root.removeFromParent();  }}
+Phụ lục D. Vị trí tệp làm việc (trên box)
+Ảnh chụp 26 địa danh + ảnh đêm: /workspace/gam1/mapviz/shots/; script chụp: /workspace/gam1/mapviz/cap.py, cap2.py.
+Ảnh trong tài liệu và script dựng: /workspace/gam1/mapart/img/ (f_*.py).
+Mã phác thảo: /workspace/gam1/mapart/code/ (mythic-fx.ts, flower-density.ts, flower-field.ts); test: /workspace/gam1/mapart/test/.
+Bản chụp mã đã chạy: /workspace/gam1/v5/work/ (gói public/openworld/openworld.js đã vá để thêm điểm dịch chuyển QA; bản gốc openworld.orig.js; chỉ trên box).

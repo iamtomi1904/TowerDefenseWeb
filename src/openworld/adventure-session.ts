@@ -1,12 +1,14 @@
+import {newMoonNight} from './magic.ts';
+import {onOldBridge} from './chapter-crossings.ts';
 import {BEACON_RADIUS,beaconNight} from './handcrafted-sites.ts';
-import {CHAPTER_CREATURES,chapterCreatureDrops,isChapterCreature,type ChapterCreature} from './chapter-creatures.ts';
+import {CHAPTER_CREATURES,mossPhotosynthesizing,chapterCreatureActive,chapterCreatureDrops,isChapterCreature,type ChapterCreature} from './chapter-creatures.ts';
 import {QUEST_ITEMS} from './chapter-items.ts';
 import {Dodge} from './dodge.ts';
 import {Waystones} from './landmarks.ts';
 import {Tutorial} from './tutorial.ts';
-import {StoryQuests,MagicState,moonPhase} from './story-quests.ts';
+import {StoryQuests,MagicState} from './story-quests.ts';
 import {ChapterGameplay} from './chapter-gameplay.ts';
-import {ringAt,scaledDamage} from './difficulty.ts';
+import {chapterRingAt as ringAt,chapterScaledDamage as scaledDamage} from './difficulty.ts';
 import {hash32} from './site-sampler.ts';
 import {TerrainForaging}from './terrain-foraging.ts';
 import {Fishing}from './fishing.ts';
@@ -17,7 +19,7 @@ import {RealmState}from './realm-state.ts';
 import {validSpace}from './ground-items.ts';
 import {BAG_CAPACITY,usedSlots,roomFor} from './inventory-rules.ts';
 import {Projectiles} from './projectiles.ts';
-import {Wildlife} from './wildlife.ts';
+import {Wildlife,isPopulationSlimeId} from './wildlife.ts';
 import type {SpaceId} from './ground-items.ts';
 import {CATALOG_RECIPES,CATALOG_FURNITURE,NATURE_RULES} from './catalog-data.ts';
 import {rollDrops} from './drop-tables.ts';
@@ -44,7 +46,7 @@ export const ADVENTURE_SLOT_KEYS = [
 export const ADVENTURE_SEED = 20261125;
 export type Supplies = {wood: number; stone: number; gel: number; food: number};
 export interface Point {x: number; y: number; z: number}
-export interface AdventureWorld {heightAt(x: number, z: number): number; blocked(x: number, z: number, radius: number): boolean;spawnAllowed?(x:number,z:number):boolean; waterLevel: number;watercourseAt?(x:number,z:number):{kind:'river'|'stream'}; habitatAt?(x:number,z:number):HabitatSample;biomeAt?(x:number,z:number):{temp:number}}
+export interface AdventureWorld {visibleAt?(x:number,z:number):boolean;heightAt(x: number, z: number): number; blocked(x: number, z: number, radius: number): boolean;spawnAllowed?(x:number,z:number):boolean; waterLevel: number;watercourseAt?(x:number,z:number):{kind:'river'|'stream'}; habitatAt?(x:number,z:number):HabitatSample;biomeAt?(x:number,z:number):{temp:number}}
 export interface ResourceNode extends Point {id: string; kind: PropKind; removed: boolean}
 export interface Creature extends Point {variant?:ChapterCreature;id: string; homeX: number; homeZ: number; hp: number; maxHp?:number; state: 'roam' | 'chase' | 'windup' | 'recover' | 'return' | 'dead'; timer: number; flash: number; aimX: number; aimZ: number}
 export interface House extends Point {}
@@ -92,6 +94,7 @@ const finite = (n: unknown): n is number => typeof n === 'number' && Number.isFi
 
 /** Single-player rules. Renderer, DOM, storage and design-preview state are deliberately outside. */
 export class AdventureSession {
+  get newMoonNight(){return newMoonNight(this.survival.day,this.survival.hour);}
   readonly terrainForaging=new TerrainForaging();readonly stationWaterType:Record<string,string>={};
   readonly fishing=new Fishing();private fishingNotice='';
   takeFishingNotice(){const text=this.fishingNotice;this.fishingNotice='';return text;}
@@ -216,10 +219,12 @@ export class AdventureSession {
       }
       node.y = world.heightAt(node.x, node.z);
     }
-    this.ensureRegion(this.position[0], this.position[1], world);
+    // Populate the initial scene before play; subsequent simulation frames service one cell.
+    for(let cell=0;cell<9;cell++)this.ensureRegion(this.position[0], this.position[1], world);
   }
-  get difficultyAnchors(){return [...this.realm.owned,...this.waystones.activated.values()];}
-  private ensureRegion(x:number,z:number,world:AdventureWorld){this.wildlife.streamSlimes({x,z},world,this.survival.day,this.killed,(a,b)=>this.protectedAt(a,b),this.difficultyAnchors,this.story.hasEmber?{newMoonNight:moonPhase(this.survival.day)===0&&(this.survival.hour>=19||this.survival.hour<5),balance:this.story.leyBalance,village:this.structures.find(o=>String(o.kind)==='rune_pillar')}:undefined);}
+  get difficultyAnchors(){return [...this.realm.owned,...this.waystones.activated.values(),...(this.story.plant?.awake?[this.story.plant]:[])];}
+  upgradeRealm(pay:(cost:Cost)=>boolean){return this.realm.upgrade(pay,!!this.story.plant);}
+  private ensureRegion(x:number,z:number,world:AdventureWorld){this.wildlife.streamSlimes({x,z},world,this.survival.day,this.killed,(a,b)=>this.protectedAt(a,b),this.difficultyAnchors,this.worldGeneration===2?{newMoonNight:this.newMoonNight,balance:this.story.leyBalance,village:this.structures.find(o=>String(o.kind)==='rune_pillar')}:undefined);}
   tryShoot(point:Point,player:Point):{target:Point|null;text:string}|null{
     if(!this.survival.weaponItem||!['wood_bow','hunter_bow_good'].includes(this.survival.weaponItem.id)||this.survival.selected!==1)return null;
     const target=[...this.creatures.values(),...this.wildlife.animals.values(),...[...this.chapter.encounters.bosses.values()].filter(b=>b.state!=='dive')].find(a=>a.hp>0&&Math.hypot(a.x-point.x,a.z-point.z)<2&&Math.hypot(a.x-player.x,a.z-player.z)<=15);
@@ -236,7 +241,7 @@ export class AdventureSession {
     if (this.dead || this.swing) return null;
     let target: ResourceNode | Creature | null = null, best = Infinity;
     for (const candidate of [...this.creatures.values(), ...this.nodes]) {
-      if ('removed' in candidate ? candidate.removed : candidate.hp <= 0) continue;
+      if ('removed' in candidate ? candidate.removed : candidate.hp <= 0||!chapterCreatureActive(candidate.variant,this.newMoonNight)) continue;
       const reach = Math.hypot(candidate.x - player.x, candidate.z - player.z);
       const select = Math.hypot(candidate.x - point.x, candidate.z - point.z);
       if (reach <= 3.6 && Math.abs(candidate.y - player.y) <= 0.65 && select < 2.1 && select < best) {target = candidate; best = select;}
@@ -283,13 +288,19 @@ export class AdventureSession {
     const space=this.itemSpace;
     const item=id?this.loot.items.find(item=>item.id===id&&item.space===space&&Math.hypot(item.x-player.x,item.z-player.z)<=2.8&&Math.abs(item.y-player.y)<0.8):this.loot.nearest(player,space);
     if(!item)return 'Tới gần vật phẩm rơi để nhặt.';
-    if(item.quest){this.loot.remove(item.id);const n=Number(item.quest.slice(-1));if(item.quest.startsWith('seal_shard_'))this.chapter.takeShard(n);if(item.quest==='item_white_mask'){this.story.mark('rot');this.chapter.progressStory();}return 'Đã nhặt '+QUEST_ITEMS[item.quest]+' · ngăn vật phẩm truyện.';}
+    if((item.quest==='seal_shard_3'||item.quest==='amber_figurine')&&!this.chapter.canReachCrystalReward(player,item))
+      return 'Đi qua cửa rune để nhặt vật phẩm trong hốc.';
+    if(item.quest){this.loot.remove(item.id);const n=Number(item.quest.slice(-1));if(item.quest.startsWith('seal_shard_'))this.chapter.takeShard(n);if(item.quest==='amber_figurine')this.realm.quests.add('loot:amber_figurine');if(item.quest==='rot_core_purified')this.realm.quests.add('loot:rot_core_purified');if(item.quest==='item_white_mask'){this.story.mark('rot');this.preserveLegacyRotCore();this.chapter.progressStory();}return 'Đã nhặt '+QUEST_ITEMS[item.quest]+' · ngăn vật phẩm truyện.';}
     if(item.gear&&this.survival.gear.some(gear=>gear.id===item.gear!.id||gear.uid===item.gear!.uid))return 'Đã có trang bị loại này trong túi.';
     if(item.gear&&!this.debugInventory&&this.inventorySlotsUsed()>=this.survival.bagCapacity)return 'Túi đã đầy · gửi đồ vào rương hoặc vứt bớt.';
     if(item.resource){const accepted=Math.min(item.amount,this.inventoryRoom(item.resource));if(accepted<=0)return 'Túi đã đầy · vật phẩm vẫn ở dưới đất.';this.tutorial.mark('gather');this.activeHomestead.add(this.supplies,item.resource,accepted);item.amount-=accepted;if(item.amount<=0)this.loot.remove(item.id);return 'Đã nhặt '+accepted+' '+RESOURCES[item.resource].toLowerCase()+(item.amount>0?' · túi đầy, phần còn lại vẫn ở đất':'');}
     this.loot.remove(item.id);
     if(item.gear){this.survival.gear.push({...item.gear});return 'Đã nhặt '+GEAR[item.gear.id].name+' · bền '+item.gear.durability;}
     this.activeHomestead.add(this.supplies,item.resource!,item.amount);return 'Đã nhặt '+item.amount+' '+RESOURCES[item.resource!].toLowerCase();
+  }
+  private preserveLegacyRotCore(){
+    if(this.story.events.has('rot')&&!this.loot.items.some(item=>item.quest==='rot_core_purified'))
+      this.realm.quests.add('loot:rot_core_purified');
   }
   discard(ref: string, amount: number, point: Point): string {
     if(this.dead||!Number.isSafeInteger(amount)||amount<1)return 'Số lượng không hợp lệ.';
@@ -319,8 +330,8 @@ export class AdventureSession {
   fuelStatus(player:Point){const stations=this.indoors?this.activeHomestead.interior.objects:this.structures;return stations.filter(o=>HEAT_STATIONS.has(o.kind)&&Math.hypot(o.x-player.x,o.z-player.z)<5).map(o=>BUILDINGS[o.kind].name+': '+Math.ceil(this.stationFuel[o.id]??0)+'s').join(' · ');}
   recipeCost(id:string,kind:'gear'|'process',available?:Stock):Cost{const recipe=kind==='gear'?GEAR[id as GearId]:PROCESSING[id as keyof typeof PROCESSING];if(!recipe)return {};const alternatives=(recipe as {alternatives?:readonly Cost[]}).alternatives;if(alternatives){const stock=available??this.activeHomestead.stock(this.supplies);return alternatives.find(cost=>Object.entries(cost).every(([key,n])=>stock[key as ResourceId]>=n))??recipe.cost;}return recipe.cost;}
   loadFuel(player:Point,id:ResourceId='wood'):string{if(this.caveActive)return 'Ra ngoài để tiếp nhiên liệu cho lò.';if(this.dead||!FUEL_SECONDS[id])return 'Không có nhiên liệu phù hợp.';const stations=this.indoors?this.activeHomestead.interior.objects:this.structures;const near=stations.filter(o=>HEAT_STATIONS.has(o.kind)&&Math.hypot(o.x-player.x,o.z-player.z)<5).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z));const station=near[0];if(!station)return 'Đến gần bếp hoặc lò để tiếp nhiên liệu.';if((this.stationFuel[station.id]??0)>=1800)return 'Lò đã đủ nhiên liệu.';if(!this.activeHomestead.pay(this.supplies,{[id]:1}))return 'Không còn '+RESOURCES[id]+'.';this.stationFuel[station.id]=(this.stationFuel[station.id]??0)+FUEL_SECONDS[id];return 'Đã thêm nhiên liệu · '+Math.ceil(this.stationFuel[station.id])+' giây đốt.';}
-  useConsumable(id:string):string{const chapter=this.chapter.use(id);if(chapter!==null)return chapter;if(this.dead)return 'Cần hồi sinh trước.';if(foodInfo(id))return this.eat(id);if(id==='glass_bottle')return this.survival.water>0?this.survival.drink():'Bình rỗng · nạp nước sạch từ túi.';if(id==='bandage'&&this.hp>=this.survival.maxHp)return 'Máu đã đầy.';if(id==='antidote'&&this.poisonRemaining<=0)return 'Bạn không bị nhiễm độc.';if(id==='torch'&&this.torchRemaining>30)return 'Đuốc vẫn đang cháy.';if(!['bandage','antidote','torch','clean_water'].includes(id))return 'Nguyên liệu dùng tại trạm chế tạo.';if(!this.activeHomestead.pay(this.supplies,{[id]:1}))return 'Không còn vật phẩm này.';if(id==='bandage'){this.hp=Math.min(this.survival.maxHp,this.hp+25);return 'Đã băng bó · +25 máu.';}if(id==='antidote'){this.poisonRemaining=0;return 'Đã giải độc.';}if(id==='torch'){this.torchRemaining=300;return 'Đuốc sáng trong 5 phút.';}this.survival.thirst=Math.min(100,this.survival.thirst+35);return 'Đã uống nước sạch · +35 nước.';}
-  sleep(player:Point):string{if(this.dead||!this.indoors||this.realm.active&&!this.realm.active.owned)return 'Chỉ nghỉ tại nhà thuộc sở hữu.';if(!this.activeHomestead.interior.objects.some(o=>o.kind==='bed'&&Math.hypot(o.x-player.x,o.z-player.z)<4))return 'Đứng gần giường để ngủ.';const hours=(30-this.survival.hour)%24||24,seconds=hours/24*1200;this.survival.elapsed+=seconds;this.survival.hunger=Math.max(0,this.survival.hunger-seconds*.025);this.survival.thirst=Math.max(0,this.survival.thirst-seconds*.04);this.survival.stamina=100;this.hp=Math.min(this.survival.maxHp,this.hp+20);this.updateCraft(seconds,player);this.farm.update(seconds,this.survival.weather==='rain',this.farmClimate,(x,z)=>this.chapter.cropGrowthFactor(x,z));this.realm.advanceDay(this.survival.day,true);return 'Đã nghỉ đến 06:00 · +20 máu. Hãy ăn uống sau khi thức dậy.';}
+  useConsumable(id:string):string{if(id==='compost'){const p=this.farm.at(...this.position);if(!p||!p.seed)return 'Đứng cạnh ô đã trồng cây để bón phân.';if(p.growth>=1)return 'Cây đã chín, hãy thu hoạch.';if(!this.activeHomestead.pay(this.supplies,{compost:1}))return 'Không còn phân ủ.';p.growth=Math.min(1,p.growth+.15);p.water=Math.max(.4,p.water);return 'Đã bón phân ủ · cây phát triển thêm 15%.';}const chapter=this.chapter.use(id);if(chapter!==null)return chapter;if(this.dead)return 'Cần hồi sinh trước.';if(foodInfo(id))return this.eat(id);if(id==='glass_bottle')return this.survival.water>0?this.survival.drink():'Bình rỗng · nạp nước sạch từ túi.';if(id==='bandage'&&this.hp>=this.survival.maxHp)return 'Máu đã đầy.';if(id==='antidote'&&this.poisonRemaining<=0)return 'Bạn không bị nhiễm độc.';if(id==='torch'&&this.torchRemaining>30)return 'Đuốc vẫn đang cháy.';if(!['bandage','antidote','torch','clean_water'].includes(id))return 'Nguyên liệu dùng tại trạm chế tạo.';if(!this.activeHomestead.pay(this.supplies,{[id]:1}))return 'Không còn vật phẩm này.';if(id==='bandage'){this.hp=Math.min(this.survival.maxHp,this.hp+25);return 'Đã băng bó · +25 máu.';}if(id==='antidote'){this.poisonRemaining=0;return 'Đã giải độc.';}if(id==='torch'){this.torchRemaining=300;return 'Đuốc sáng trong 5 phút.';}this.survival.thirst=Math.min(100,this.survival.thirst+35);return 'Đã uống nước sạch · +35 nước.';}
+  sleep(player:Point):string{if(this.dead||!this.indoors||this.realm.active&&!this.realm.active.owned)return 'Chỉ nghỉ tại nhà thuộc sở hữu.';if(!this.activeHomestead.interior.objects.some(o=>o.kind==='bed'&&Math.hypot(o.x-player.x,o.z-player.z)<4))return 'Đứng gần giường để ngủ.';const hours=(30-this.survival.hour)%24||24,seconds=hours/24*1200;this.survival.elapsed+=seconds;this.survival.hunger=Math.max(0,this.survival.hunger-seconds*.025);this.survival.thirst=Math.max(0,this.survival.thirst-seconds*.04);this.survival.stamina=100;this.hp=Math.min(this.survival.maxHp,this.hp+20);this.updateCraft(seconds,player);this.farm.update(seconds,this.survival.weather==='rain',this.farmClimate,(x,z)=>this.chapter.cropGrowthFactor(x,z));this.realm.advanceDay(this.survival.day,true,()=>this.story.changeBalance(1));return 'Đã nghỉ đến 06:00 · +20 máu. Hãy ăn uống sau khi thức dậy.';}
   startCraft(id:string,kind:'gear'|'process',player:Point):string{
     if(this.dead)return 'Cần hồi sinh trước.';if(!this.chapter.recipeAllowed(id))return 'Chưa học công thức này trong hành trình Khởi Nguyên.';if(this.craftJobs.length>=32)return 'Hàng đợi đã đầy.';
     const recipe=kind==='gear'?GEAR[id as GearId]:PROCESSING[id as keyof typeof PROCESSING];if(!recipe||!(kind==='gear'?Object.hasOwn(GEAR,id):Object.hasOwn(PROCESSING,id)))return 'Không có công thức.';
@@ -446,7 +457,7 @@ export class AdventureSession {
     return [...this.position];
   }
   private protectedAt(x: number, z: number): boolean {
-    if(this.chapter.safeAt(x,z))return true;
+    if(this.chapter.safeAt(x,z)||this.story.sideDone.has('side:bridge')&&onOldBridge(x,z))return true;
     return [...this.realm.houses.values()].some(h=>Math.hypot(x-h.x,z-h.z)<5*HOUSES[h.home.tier].scale)||[...this.waystones.activated.values()].some(h=>Math.hypot(x-h.x,z-h.z)<8)||this.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<(this.realm.level?8+this.realm.residents.filter(r=>r.role==='guard').length*2:6))||Math.hypot(x, z) < 12 || beaconNight(this.survival.hour) && Math.hypot(x,z)<=BEACON_RADIUS || !!this.house && Math.hypot(x - this.house.x, z - this.house.z) < 6;
   }
   update(dt: number, player: Point, world: AdventureWorld, sprinting = false, swimming = false): void {
@@ -463,7 +474,7 @@ export class AdventureSession {
     if(this.combatQuiet>=5&&!fighting&&!swimming&&this.poisonRemaining<=0&&this.survival.bodyTemperature>=35&&this.survival.bodyTemperature<=39.5&&this.survival.hunger>=60&&this.survival.thirst>=60)healingRate=Math.max(healingRate,this.nearHome(player)||this.nearStation('campfire',player)||this.nearStation('clay_stove',player)?1.6:.8);
     if(healingRate)this.hp=Math.min(this.survival.maxHp,this.hp+dt*healingRate);
     if(Math.hypot(player.x-2.4,player.z-2.4)>5)this.tutorial.mark('move');if(this.structures.some(s=>s.kind==='workbench'))this.tutorial.mark('bench');if(this.survival.gear.length)this.tutorial.mark('tool');
-    this.realm.advanceDay(this.survival.day,this.structures.some(s=>s.kind==='workbench')||this.activeHomestead.interior.objects.some(s=>s.kind==='workbench')||this.realm.owned.some(h=>h.home.interior.objects.some(s=>s.kind==='workbench')));
+    this.realm.advanceDay(this.survival.day,this.structures.some(s=>s.kind==='workbench')||this.activeHomestead.interior.objects.some(s=>s.kind==='workbench')||this.realm.owned.some(h=>h.home.interior.objects.some(s=>s.kind==='workbench')),()=>this.story.changeBalance(1));
     this.farmClimate=(x,z)=>world.habitatAt?.(x,z)??{temperature:.6,moisture:.5};this.farm.update(dt,this.survival.weather==='rain',this.farmClimate,(x,z)=>this.chapter.cropGrowthFactor(x,z));
     if(this.fishing.cast){const c=this.fishing.cast,a=this.wildlife.animals.get(c.target),notice=this.fishing.step(dt,!this.indoors&&!this.caveActive&&!swimming&&Math.hypot(player.x-c.origin.x,player.z-c.origin.z)<=1.2&&this.survival.weaponItem?.uid===c.weapon&&this.survival.selected===1&&!!a&&Math.hypot(a.x-c.point.x,a.z-c.point.z)<6);if(notice==='escaped')this.wearFishing(c.weapon);if(notice)this.fishingNotice=notice==='bite'?'Cá cắn câu! R hoặc Kéo cần ngay.':'Cá đã thoát · mồi đã dùng.';}
     this.updateCraft(dt,player);for(const r of [...this.regrowth])if(this.survival.day>=r.day&&Math.hypot(this.position[0]-r.x,this.position[1]-r.z)>30){const n=this.nodes.find(n=>n.id===r.id);if(n)n.removed=false;this.removed.delete(r.id);this.regrown.push(r);this.regrowth.splice(this.regrowth.indexOf(r),1);}
@@ -474,8 +485,8 @@ export class AdventureSession {
     if (this.indoors) {this.combat.reset();this.activeHomestead.local = [player.x, player.z]; return;}
     this.position = [player.x, player.z];
     this.ensureRegion(player.x, player.z, world);
-    this.wildlife.stream(player,world,this.survival.day,(x,z)=>this.protectedAt(x,z),this.difficultyAnchors);
-    this.projectiles.update(dt,[...[...this.creatures.values()].filter(m=>m.hp>0),...this.wildlife.animals.values(),...[...this.chapter.encounters.bosses.values()].filter(b=>b.hp>0&&b.state!=='dive')],world,(id,damage,shot)=>{
+    this.wildlife.stream(player,world,this.survival.day,(x,z)=>this.protectedAt(x,z),this.difficultyAnchors,this.survival.hour,true);
+    this.projectiles.update(dt,[...[...this.creatures.values()].filter(m=>m.hp>0&&chapterCreatureActive(m.variant,this.newMoonNight)),...this.wildlife.animals.values(),...[...this.chapter.encounters.bosses.values()].filter(b=>b.hp>0&&b.state!=='dive')],world,(id,damage,shot)=>{
       if(shot.kind==='bolt')this.chapter.effects.push({id:'bolt-impact',at:{x:shot.x,y:shot.y,z:shot.z}});
       if(id.startsWith('chapter-boss:')){this.chapter.encounters.hit(id.slice(13) as import('./chapter-encounters.ts').ChapterBossId,damage);return;}
       const mob=this.creatures.get(id);if(mob){mob.hp=Math.max(0,mob.hp-damage);mob.flash=.15;if(!mob.hp){this.recordSlimeKill(id);if(!id.startsWith('slime:chapter:'))this.loot.spawn(isChapterCreature(mob.variant)?chapterCreatureDrops(mob.variant,(hash32(ADVENTURE_SEED,Math.floor(mob.x),this.survival.day)%100)/100):{gel:Math.max(1,Math.floor(ringAt(mob.x,mob.z).loot))},mob,'outside');}this.events.push({...mob,type:mob.hp?'hit':'kill',kind:'blue_slime',text:mob.hp?(shot.kind==='bolt'?'Tia Lửa Lam':'Tên trúng')+' · '+damage+' sát thương':'Lõi slime rơi · R để nhặt'});}
@@ -514,7 +525,7 @@ export class AdventureSession {
     for (const mob of this.creatures.values()) {
       if(mob.hp>0&&(this.protectedAt(mob.x,mob.z)||world.spawnAllowed?.(mob.x,mob.z)===false)){this.creatures.delete(mob.id);continue;}
       if (mob.hp <= 0 || Math.hypot(mob.x - player.x, mob.z - player.z) > 45) continue;
-      const def=mob.variant?CHAPTER_CREATURES[mob.variant]:undefined;if(mob.variant==='shade'&&(moonPhase(this.survival.day)!==0||this.survival.hour>=5&&this.survival.hour<19))continue;mob.flash = Math.max(0, mob.flash - dt);if(this.chapter.bound.has(mob.id))continue; mob.timer -= dt;
+      const def=mob.variant?CHAPTER_CREATURES[mob.variant]:undefined;if(!chapterCreatureActive(mob.variant,this.newMoonNight))continue;mob.flash = Math.max(0, mob.flash - dt);if(this.chapter.bound.has(mob.id)||this.chapter.encounters.advanceRotFeed(mob,dt,world))continue; mob.timer -= dt;
       const distance = Math.hypot(mob.x - player.x, mob.z - player.z);
       const sameLevel = Math.abs(mob.y - player.y) < 0.65;
       const safe = this.protectedAt(player.x, player.z);
@@ -531,7 +542,7 @@ export class AdventureSession {
       }
       if (mob.state === 'recover' && mob.timer > 0) continue;
       const leash = Math.hypot(mob.x - mob.homeX, mob.z - mob.homeZ) > 14;
-      if(mob.variant==='shade'&&this.magic.hasBuff('light')){const d=distance||1,x=mob.x+(mob.x-player.x)/d*dt*3,z=mob.z+(mob.z-player.z)/d*dt*3;if(!world.blocked(x,z,.45)&&Math.abs(world.heightAt(x,z)-mob.y)<.65){mob.x=x;mob.z=z;}mob.state='return';continue;}if (safe || leash || distance > 12) mob.state = 'return';
+      if(mob.variant==='shade'&&distance<=6&&this.magic.hasBuff('light')){const d=distance||1,x=mob.x+(mob.x-player.x)/d*dt*3,z=mob.z+(mob.z-player.z)/d*dt*3;if(!world.blocked(x,z,.45)&&Math.abs(world.heightAt(x,z)-mob.y)<.65){mob.x=x;mob.z=z;}mob.state='return';continue;}if (safe || leash || distance > 12) mob.state = 'return';
       else if (distance < 9 && sameLevel) mob.state = 'chase';
       else if (mob.state !== 'return') mob.state = 'roam';
       if (mob.state === 'chase' && distance < 1.65) {
@@ -539,12 +550,14 @@ export class AdventureSession {
       }
       let tx = mob.state === 'chase' ? player.x : mob.homeX, tz = mob.state === 'chase' ? player.z : mob.homeZ;
       if (mob.state === 'return' && Math.hypot(mob.x - tx, mob.z - tz) < 0.3) mob.state = 'roam';
+      if(mob.variant==='moss'&&mob.state==='roam'&&mossPhotosynthesizing(this.survival.elapsed,mob.homeX,mob.homeZ,this.survival.hour))continue;
       if (mob.state === 'roam') {tx += Math.sin(mob.timer * 0.6 + mob.homeX) * 1.6; tz += Math.cos(mob.timer * 0.5 + mob.homeZ) * 1.6;}
       const d = Math.hypot(tx - mob.x, tz - mob.z);
       if (d > 0.1) {
         const step = Math.min(d, (mob.state === 'chase' ? 3.2 : 1.3) * (def?.speed??1) * dt);
         const nx = mob.x + (tx - mob.x) / d * step, nz = mob.z + (tz - mob.z) / d * step;
         const canMove = (x: number, z: number) => Math.abs(world.heightAt(x, z) - mob.y) <= 0.45 && world.heightAt(x, z) > world.waterLevel + 0.1 && !world.blocked(x, z, 0.45) && !this.protectedAt(x, z);
+        if(mob.variant==='bog'&&d>.1)this.chapter.mudTrails.deposit(mob);
         if (canMove(nx, nz)) {mob.x = nx; mob.z = nz;}
         else if (canMove(nx, mob.z)) mob.x = nx;
         else if (canMove(mob.x, nz)) mob.z = nz;
@@ -576,7 +589,7 @@ export class AdventureSession {
       if(Array.isArray(s.craftJobs))game.craftJobs=s.craftJobs.slice(0,32).filter(j=>j&&['gear','process'].includes(j.kind)&&Number.isFinite(j.remaining)&&(!j.stationId||typeof j.stationId==='string'&&j.stationId.length<100)&&(!j.origin||[j.origin.x,j.origin.y,j.origin.z].every(n=>Number.isFinite(n)&&Math.abs(n)<1e7))&&(!j.space||validSpace(j.space))&&j.remaining>0&&j.remaining<=((CATALOG_RECIPES as Record<string,{seconds:number}>)[j.id==='bark_vest'?'bark_coat':j.id]?.seconds??15)&&(j.kind==='gear'?Object.hasOwn(GEAR,j.id):Object.hasOwn(PROCESSING,j.id))).map(j=>({...j}));
       if(Array.isArray(s.regrowth))game.regrowth=s.regrowth.slice(0,10000).filter(r=>r&&typeof r.id==='string'&&r.id.length<100&&[r.x,r.z,r.day].every(Number.isFinite)&&r.day>0).map(r=>({...r}));if(s.harvestCycles&&typeof s.harvestCycles==='object')for(const [id,n]of Object.entries(s.harvestCycles).slice(0,10000))if(id.length<100&&Number.isSafeInteger(n)&&n>=0)game.harvestCycles.set(id,n);
       if(Array.isArray(s.lootedSites))for(const id of s.lootedSites.slice(0,10000))if(typeof id==='string'&&/^site:(?:(?:ruin|camp):)?-?\d+:-?\d+$/.test(id))game.lootedSites.add(id);
-      if(Number.isFinite(s.dodgeCooldown))game.dodge.cooldown=Math.max(0,Math.min(3,s.dodgeCooldown!));game.waystones.restore(s.waystones);game.pendingTerrainMigration=s.pendingTerrainMigration===true;game.worldGeneration=s.worldGeneration===2?2:1;game.tutorial.restore(s.tutorial);game.deathReason=typeof s.deathReason==='string'?s.deathReason.slice(0,120):'';if(Array.isArray(s.slimeRespawns))for(const [id,day]of s.slimeRespawns.slice(0,50000))if(typeof id==='string'&&/^slime:-?\d+:-?\d+$/.test(id)&&Number.isSafeInteger(day)&&day>0)game.slimeRespawns.set(id,day);game.slimeDefeated=Number.isSafeInteger(s.slimeDefeated)&&s.slimeDefeated!>=0?s.slimeDefeated!:s.killed.length;game.terrainForaging.restore(s.terrainForaging);if(s.stationWaterType&&typeof s.stationWaterType==='object')for(const [id,kind]of Object.entries(s.stationWaterType).slice(0,164))if(id.length<100&&['stream_water','spring_water','rain_water'].includes(kind))game.stationWaterType[id]=kind;game.fishing.restore(s.fishing);game.farm.restore(s.farm);game.wildlife.restore(s.wildlife);game.exploration.restore(s.explored);
+      if(Number.isFinite(s.dodgeCooldown))game.dodge.cooldown=Math.max(0,Math.min(3,s.dodgeCooldown!));game.waystones.restore(s.waystones);game.pendingTerrainMigration=s.pendingTerrainMigration===true;game.worldGeneration=s.worldGeneration===2?2:1;game.tutorial.restore(s.tutorial);game.deathReason=typeof s.deathReason==='string'?s.deathReason.slice(0,120):'';if(Array.isArray(s.slimeRespawns))for(const [id,day]of s.slimeRespawns.slice(0,50000))if(typeof id==='string'&&isPopulationSlimeId(id)&&Number.isSafeInteger(day)&&day>0)game.slimeRespawns.set(id,day);game.slimeDefeated=Number.isSafeInteger(s.slimeDefeated)&&s.slimeDefeated!>=0?s.slimeDefeated!:s.killed.length;game.terrainForaging.restore(s.terrainForaging);if(s.stationWaterType&&typeof s.stationWaterType==='object')for(const [id,kind]of Object.entries(s.stationWaterType).slice(0,164))if(id.length<100&&['stream_water','spring_water','rain_water'].includes(kind))game.stationWaterType[id]=kind;game.fishing.restore(s.fishing);game.farm.restore(s.farm);game.wildlife.restore(s.wildlife);game.exploration.restore(s.explored);
       game.realm=RealmState.restore(s.realm);game.debugInventory=s.debugInventory===true;game.hp = s.hp; game.supplies = {...s.supplies}; game.axe = s.axe; game.house = s.house; game.position = [...s.position];
       game.avatar = s.avatar === 'hooded' ? 'hooded' : 'human';
       game.survival = SurvivalState.restore(s.survival, s.axe);game.hp=Math.min(game.hp,game.survival.maxHp);const queued=new Set<string>();game.craftJobs=game.craftJobs.filter(j=>{if(j.kind!=='gear'||j.id==='stone_arrow')return true;if(queued.has(j.id)||game.survival.gear.some(i=>i.id===j.id))return false;queued.add(j.id);return true;});
@@ -596,7 +609,7 @@ export class AdventureSession {
         if (!mob || typeof mob.id !== 'string' || game.killed.has(mob.id) || ![mob.x, mob.y, mob.z, mob.homeX, mob.homeZ, mob.hp].every(finite) || mob.hp <= 0 || mob.hp > 100||mob.id.startsWith('slime:')&&Math.hypot(mob.homeX,mob.homeZ)<45) continue;
         game.creatures.set(mob.id, {...mob,variant:isChapterCreature(mob.variant)?mob.variant:undefined, state: 'roam', timer: 0, flash: 0, aimX: 0, aimZ: 0});
       }
-      game.story.restore(s.story);game.story.migrated=s.storyVersion!==1||game.story.migrated;game.magic.restore(s.magic);game.chapter.restore(s.chapter);game.chapter.syncProgress();if(game.story.hasEmber)game.magic.runes.add('hoa');
+      game.story.restore(s.story);game.preserveLegacyRotCore();game.story.migrated=s.storyVersion!==1||game.story.migrated;game.magic.restore(s.magic);game.chapter.restore(s.chapter);game.chapter.syncProgress();if(game.story.hasEmber)game.magic.runes.add('hoa');
       return game;
     } catch {onInvalid?.();return new AdventureSession();}
   }

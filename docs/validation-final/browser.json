@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "page": "http://127.0.0.1:3011/adventure.html?preview=1&debug=1",
+  "mode": "non-saving preview",
+  "observed": [
+    "new tutorial parchment contrast",
+    "K journal with five tabs",
+    "Dau vet 0/10 empty state without spoilers",
+    "The gioi locked state",
+    "hold Z radial eight locked runes fits viewport",
+    "six new gallery assets loaded at native dimensions"
+  ],
+  "consoleErrors": [],
+  "gallery": "http://127.0.0.1:3011/openworld-art/#origin-final-art",
+  "limitations": [
+    "no physical gamepad test",
+    "not a full chapter playthrough",
+    "no v36 FPS comparison",
+    "no outside-player acceptance"
+  ]
+}

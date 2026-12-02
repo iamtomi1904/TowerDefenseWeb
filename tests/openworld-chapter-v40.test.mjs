@@ -3,18 +3,122 @@ import assert from 'node:assert/strict';
 import {AdventureSession} from '../src/openworld/adventure-session.ts';
 import {TUTORIAL_STEPS} from '../src/openworld/tutorial.ts';
 import {TerrainField} from '../src/openworld/terrain.ts';
+import {WORLD_PRESETS} from '../src/openworld/presets.ts';
+import {canTraverse} from '../src/openworld/traversal.ts';
 import {generateCave} from '../src/openworld/cave-layout.ts';
-import {carveCrystalChamber,crystalCaveNodes} from '../src/openworld/chapter-cave-layout.ts';
+import {carveCrystalChamber,crystalCaveNodes,crystalVault,crystalVaultColliders} from '../src/openworld/chapter-cave-layout.ts';
 import {CHAPTER_CREATURES,chapterCreatureAt,chapterCreatureDrops} from '../src/openworld/chapter-creatures.ts';
-import {FIREFLY_POINTS} from '../src/openworld/chapter-gameplay.ts';
+import {FIREFLY_POINTS,MIRROR_POINTS,SUMMIT_SIGHTINGS,FLOATING_POINTS,PETRIFIED_POINTS} from '../src/openworld/chapter-gameplay.ts';
+import {handcraftedSite} from '../src/openworld/handcrafted-sites.ts';
 import {ChapterResources} from '../src/openworld/chapter-resources.ts';
 import {RealmState} from '../src/openworld/realm-state.ts';
 import {findRoute} from '../src/openworld/navigation.ts';
-import {BEAVER_DAM,damWaterLevel,damWaterZone,damCaveDoor} from '../src/openworld/chapter-waterworks.ts';
+import {BEAVER_DAM,SILVER_FALLS,damWaterLevel,damWaterZone,damCaveDoor} from '../src/openworld/chapter-waterworks.ts';
 import {CaveFauna} from '../src/openworld/cave-fauna.ts';
 const world={heightAt:()=>0,waterLevel:-2,blocked:()=>false};
 function ready(){const g=new AdventureSession();for(const q of TUTORIAL_STEPS)g.tutorial.mark(q.id);for(const e of ['stele','ember','elder','roof','spirits','circle'])g.story.mark(e);g.house={x:70,y:0,z:50};g.progressStory();return g;}
 function at(g,day,hour){g.survival.elapsed=((day-1)*24+hour-8)/24*1200;assert.equal(g.survival.day,day);assert.equal(Math.round(g.survival.hour),hour);}
+test('Rot Mist warns, drains stamina before health and respects both protective buffs',()=>{
+ const g=ready(),p={...handcraftedSite('L13'),y:0},hp=g.hp;
+ g.survival.stamina=4;
+ assert.ok(g.chapter.fogWarning(p)>0);
+ g.chapter.environment(1,4,p);
+ assert.equal(g.survival.stamina,0);
+ assert.equal(g.hp,hp);
+ g.chapter.environment(1,0,p);
+ assert.equal(g.hp,hp-2);
+ assert.equal(g.chapter.fogPoisonIn,18);
+ for(const buff of ['light','rot_antidote']){
+  g.magic.addBuff(buff,5);
+  assert.equal(g.chapter.fogWarning(p),0);
+  g.chapter.environment(1,0,p);
+  assert.equal(g.hp,hp-2);
+  assert.equal(g.chapter.fogExposure,0);
+  g.magic.buffs.delete(buff);
+ }
+ g.chapter.fogExposure=19.5;
+ g.chapter.environment(.5,0,p);
+ assert.equal(g.poisonRemaining,8);
+});
+test('the crystal vault blocks all sides until the rune door opens',()=>{
+ const room={x:12,z:24},{door,drop}=crystalVault(room);
+ const blocked=(p,open)=>crystalVaultColliders(room,open).some(c=>Math.hypot(p.x-c.x,p.z-c.z)<c.radius+.35);
+ assert.equal(blocked(door,false),true);
+ assert.equal(blocked(door,true),false);
+ assert.equal(blocked(drop,true),false);
+ for(const open of [false,true]){
+  assert.equal(blocked({x:door.x-1.45,z:door.z+1.4},open),true);
+  assert.equal(blocked({x:door.x+1.45,z:door.z+1.4},open),true);
+  assert.equal(blocked({x:door.x,z:door.z+2.8},open),true);
+ }
+});
+test('the Vong Phong telescope records three permanent sightings without revealing terrain',()=>{
+ const g=ready(),summit={...handcraftedSite('L12'),y:9};
+ assert.match(g.chapter.surveySummit({...summit,y:7},9),/Đứng cạnh/);
+ assert.equal(g.chapter.summitSurveyed,false);
+ assert.match(g.chapter.surveySummit(summit,9),/Đã đánh dấu/);
+ const r=AdventureSession.restore(JSON.stringify(g.snapshot()));
+ assert.equal(r.chapter.summitSurveyed,true);
+ for(const code of SUMMIT_SIGHTINGS){
+  const {id,x,z}=handcraftedSite(code);
+  assert.ok(r.story.hints.has(id));
+  assert.equal(r.exploration.seen(x,z),false);
+ }
+});
+test('Silver Falls exposes a dry pocket only in reverse flow and persists the claimed cache',()=>{
+ const preset={...WORLD_PRESETS['video-grove'].terrain,chapterOne:true,generationVersion:2,forestLandscape:true};
+ const field=new TerrainField(preset,997),g=ready(),{x,z,pocketZ}=SILVER_FALLS;
+ field.platformHeightAt=(a,b,base)=>g.chapter.platformAt(a,b,base,field.waterLevelAt(a,b));
+ const pocket={x,z:pocketZ,y:field.groundHeightAt(x,pocketZ)};
+ assert.ok(field.heightAt(x,pocketZ)<field.waterLevelAt(x,pocketZ));
+ assert.match(g.chapter.openFallsChest(pocket),/nước chảy ngược/);
+ at(g,2,18);
+ assert.ok(field.heightAt(x,pocketZ)>field.waterLevelAt(x,pocketZ));
+ assert.match(g.chapter.openFallsChest({x,z:z-1.2,y:field.heightAt(x,z-1.2)}),/Chỉ tới/);
+ pocket.y=field.heightAt(x,pocketZ);
+ assert.match(g.chapter.openFallsChest(pocket),/Đã đánh thức Trụ Lam/);
+ assert.equal(g.waystones.activated.has('waystone:silver-falls'),true);
+ const restored=AdventureSession.restore(JSON.stringify(g.snapshot())),count=restored.loot.items.length;
+ assert.match(restored.chapter.openFallsChest(pocket),/đã mở/);
+ assert.equal(restored.loot.items.length,count);
+ at(g,2,19);
+ g.chapter.tick(.05,pocket,world);
+ assert.deepEqual(g.chapter.relocate,{x,z,exitSpace:false});
+ const stone=g.waystones.respawn;
+ assert.equal(stone.id,SILVER_FALLS.waystoneId);
+ assert.ok(field.heightAt(stone.x,stone.z+3)>field.waterLevelAt(stone.x,stone.z+3));
+ assert.ok(field.heightAt(stone.x,stone.z+3.4)>field.waterLevelAt(stone.x,stone.z+3.4));
+ assert.equal(field.heightAt(x,pocketZ),field.groundHeightAt(x,pocketZ));
+});
+test('Lake Mirror requires the altar and counts only landings in route order',()=>{
+ const g=ready(),altar={x:-220,y:0,z:80};
+ assert.equal(g.chapter.lookLakeMirror(altar,0).accepted,false);
+ at(g,2,22);
+ assert.equal(g.chapter.lookLakeMirror({...altar,x:altar.x+5},0).accepted,false);
+ assert.equal(g.chapter.lookLakeMirror({...altar,y:-1},0).accepted,false);
+ assert.equal(g.chapter.lookLakeMirror(altar,0).accepted,true);
+ assert.equal(g.chapter.puzzles.mirrorSeen,60);
+ g.update(.05,{...MIRROR_POINTS[1],y:0},world);
+ g.update(.05,{...MIRROR_POINTS[0],y:.6},world);
+ assert.equal(g.chapter.puzzles.mirrorStep,0);
+ for(const step of MIRROR_POINTS)g.update(.05,{...step,y:0},world);
+ assert.ok(g.chapter.puzzles.solved.has('mirror'));
+});
+test('Lake Mirror grants four dry landing surfaces only during the reveal across terrain seeds',()=>{
+ const preset={...WORLD_PRESETS['video-grove'].terrain,chapterOne:true,generationVersion:2,forestLandscape:true};
+ for(const seed of [20261125,42,997,8139,117]){
+  const g=ready(),field=new TerrainField(preset,seed),altar={x:-220,z:80};
+  field.platformHeightAt=(x,z,base)=>g.chapter.platformAt(x,z,base,field.waterLevelAt(x,z));
+  const ground=field.groundHeightAt(altar.x,altar.z);
+  at(g,2,22);
+  for(const p of MIRROR_POINTS)assert.ok(field.heightAt(p.x,p.z)<field.waterLevelAt(p.x,p.z));
+  assert.equal(g.chapter.lookLakeMirror({...altar,y:ground},ground).accepted,true);
+  for(const p of MIRROR_POINTS)assert.ok(field.heightAt(p.x,p.z)>field.waterLevelAt(p.x,p.z));
+  assert.match(g.chapter.prompt({...altar,y:ground},ground),/Đá ảo 1\/4 · 60 giây/);
+  g.chapter.puzzles.tick(60);
+  for(const p of MIRROR_POINTS)assert.ok(field.heightAt(p.x,p.z)<field.waterLevelAt(p.x,p.z));
+ }
+});
 
 test('chapter rewards and an unknown old blueprint cannot discard the homestead inventory on reload',()=>{
  const g=ready();g.homestead.extra.plank=37;g.homestead.extra.lam_crystal_shard=12;
@@ -28,11 +132,38 @@ test('repairing the old bridge gives a dry route across its real river, leaving 
  const g=ready(),field=new TerrainField({chapterOne:true,generationVersion:2,forestLandscape:true,tileSize:2,stepHeight:.85,waterLevel:-.25,spawnHeight:0,spawnFlatRadius:14,maxHeight:16},20261125);
  const bed=field.heightAt(142,-18);assert.ok(bed<field.preset.waterLevel);
  field.platformHeightAt=(x,z,base)=>g.chapter.platformAt(x,z,base,field.preset.waterLevel);
- assert.equal(field.heightAt(142,-18),bed);g.chapter.finishSide('side:bridge');
+ assert.equal(field.heightAt(142,-18),bed);
+ const south={x:142,z:-10,y:field.heightAt(142,-10)};
+ const north={x:142,z:-28,y:field.heightAt(142,-28)};
+ const reputation=g.realm.reputation;
+ assert.match(g.chapter.prompt(north,north.y),/Cầu Đá Cổ/);
+ assert.match(g.chapter.repairOldBridge(south),/Chưa đủ/);
+ g.activeHomestead.add(g.supplies,'stone',20);
+ g.activeHomestead.add(g.supplies,'plank',10);
+ assert.match(g.chapter.repairOldBridge(south),/Cầu đã an toàn/);
+ assert.match(g.chapter.repairOldBridge(north),/đã được gia cố/);
+ assert.equal(g.realm.reputation,reputation+10);
+ assert.ok(g.magic.known.has('root_bridge'));
  assert.equal(field.heightAt(142,-18),1.7);assert.equal(field.heightAt(149,-18)<field.preset.waterLevel,true);
  const route=findRoute({x:142,z:-28},{x:142,z:-10},{heightAt:(x,z)=>field.heightAt(x,z),waterLevel:-.25,blocked:()=>false},.5);
  assert.ok(route?.length);assert.ok(route.some(p=>p.z>-24&&p.z<-13));assert.ok(route.every(p=>field.heightAt(p.x,p.z)>=-.25));
  const r=AdventureSession.restore(JSON.stringify(g.snapshot()));assert.equal(r.chapter.platformAt(142,-18,bed,-.25),1.7);
+});
+test('repaired bridge approaches join both banks without a jump across five terrain seeds',()=>{
+ const preset={...WORLD_PRESETS['video-grove'].terrain,chapterOne:true,generationVersion:2,forestLandscape:true};
+ for(const seed of [20261125,42,997,8139,117]){
+  const g=ready(),field=new TerrainField(preset,seed),groundAt=(x,z)=>field.groundHeightAt(x,z);
+  g.chapter.finishSide('side:bridge');
+  field.platformHeightAt=(x,z,base)=>g.chapter.platformAt(x,z,base,field.preset.waterLevel,groundAt);
+  let previous={x:142,z:-31};
+  for(let i=1;i<=240;i++){
+   const next={x:142,z:-31+i/10};
+   const a=field.heightAt(previous.x,previous.z),b=field.heightAt(next.x,next.z);
+   assert.ok(b>field.waterLevelAt(next.x,next.z),`dry route for seed ${seed}`);
+   assert.ok(canTraverse(field,previous,next,a)&&canTraverse(field,next,previous,b),`walkable segment for seed ${seed}`);
+   previous=next;
+  }
+ }
 });
 test('an authored crystal chamber remains connected and its ore is on actual cave floors outside the puzzle',()=>{
  for(let seed=1;seed<=40;seed++){const layout=generateCave(seed),room=carveCrystalChamber(layout);assert.ok(room);const seen=new Set(),queue=[[...layout.cells][0]];for(let i=0;i<queue.length;i++){const k=queue[i];if(seen.has(k))continue;seen.add(k);for(const n of [k-1,k+1,k-layout.size,k+layout.size])if(layout.cells.has(n)&&!seen.has(n))queue.push(n);}assert.equal(seen.size,layout.cells.size);
@@ -107,6 +238,43 @@ test('resin refining uses the actual rune bench queue and outputs the existing r
 
 test('ghost watchman appears only after the Moon Mirror and its memory persists independently of diary pages',()=>{
  const g=ready();assert.equal(g.story.ghostSeen,false);g.chapter.puzzles.mirrorSeen=0;g.story.ghostSeen=false;const save=g.snapshot();save.story.ghostSeen=true;save.story.journalPages=['a','b','c','d'];const r=AdventureSession.restore(JSON.stringify(save));assert.equal(r.story.ghostSeen,true);assert.equal(r.story.journalPages.size,4);
+});
+
+test('the well checks its location and hours, records one voice per night, and gates the seventh behind Q9',()=>{
+ let g=ready();const p={...handcraftedSite('L18'),y:0};
+ at(g,1,19);assert.equal(g.chapter.hearWell(p).voice,-1);at(g,1,20);
+ assert.equal(g.chapter.hearWell({x:0,y:0,z:0}).voice,-1);assert.equal(g.story.whispers.size,0);
+ assert.equal(g.chapter.hearWell(p).voice,0);at(g,2,2);assert.equal(g.chapter.hearWell(p).voice,-1);
+ g=AdventureSession.restore(JSON.stringify(g.snapshot()));assert.equal(g.chapter.hearWell(p).voice,-1);
+ for(let day=2;day<=6;day++){at(g,day,20);assert.equal(g.chapter.hearWell(p).voice,day-1);}
+ at(g,7,20);assert.equal(g.chapter.hearWell(p).voice,-1);assert.equal(g.story.sideDone.has('side:whisper'),false);
+ g.story.completed.add('main:09_dream');assert.equal(g.chapter.hearWell(p).voice,6);
+ assert.ok(g.story.sideDone.has('side:whisper'));assert.ok(g.magic.known.has('sight'));
+ at(g,8,4);assert.equal(g.chapter.hearWell(p).voice,-1);
+});
+
+test('petrified memories cost one real sap each, persist and grant their wood only once',()=>{
+ let g=ready();g.activeHomestead.add(g.supplies,'lam_sap',5);
+ assert.match(g.chapter.waterPetrified(0,{x:0,y:0,z:0}),/Đến gần/);assert.equal(g.activeHomestead.stock(g.supplies).lam_sap,5);
+ for(let i=0;i<5;i++){
+  const p={...PETRIFIED_POINTS[i],y:0};g.chapter.waterPetrified(i,p);g.chapter.waterPetrified(i,p);
+  g=AdventureSession.restore(JSON.stringify(g.snapshot()));assert.equal(g.story.petrified.size,i+1);
+ }
+ assert.equal(g.activeHomestead.stock(g.supplies).lam_sap,0);assert.ok(g.story.sideDone.has('side:petrified'));
+ assert.equal(g.activeHomestead.stock(g.supplies).ancient_wood,5);
+ g.chapter.waterPetrified(0,{...PETRIFIED_POINTS[0],y:0});assert.equal(g.activeHomestead.stock(g.supplies).ancient_wood,5);
+});
+
+test('floating-stone landings are detected at frame rate and a missed landing resets without damage',()=>{
+ const g=ready();g.chapter.puzzles.resonanceLeft=10;
+ const w={...world,heightAt:(x,z)=>g.chapter.platformAt(x,z,0,-2)??0};
+ const land=i=>{g.survival.elapsed=100-i*.7;const n=FLOATING_POINTS[i];g.chapter.tick(.016,{...n,y:w.heightAt(n.x,n.z)},w);};
+ land(0);land(1);assert.equal(g.chapter.puzzles.floatingStep,2);
+ const hp=g.hp;g.chapter.tick(.016,{x:224,y:0,z:-307},w);assert.equal(g.chapter.puzzles.floatingStep,0);
+ assert.equal(g.hp,hp);assert.deepEqual(g.chapter.relocate,{...FLOATING_POINTS[0],exitSpace:true});
+ for(let i=0;i<7;i++)land(i);
+ assert.ok(g.chapter.puzzles.solved.has('floating'));assert.ok(g.story.sideDone.has('side:floating'));
+ assert.ok(g.magic.runes.has('phong'));assert.equal(g.activeHomestead.stock(g.supplies).lam_crystal,3);
 });
 test('East Gate stays locked before Q11 and becomes a recorded route after the second light',()=>{
  const g=ready(),p={x:595,y:0,z:-22};assert.equal(g.story.completed.has('main:11_second_light'),false);g.story.completed.add('main:11_second_light');g.story.mark('second_light');g.progressStory();assert.ok(g.story.completed.has('main:11_second_light'));g.story.hints.add('lm:l16e');assert.ok(g.story.hints.has('lm:l16e'));assert.deepEqual(AdventureSession.restore(JSON.stringify(g.snapshot())).story.hints.has('lm:l16e'),true);

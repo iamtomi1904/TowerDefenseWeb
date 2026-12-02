@@ -1,0 +1,28 @@
+
+> openworld:build
+> node scripts/build-origin-life-art.mjs && node scripts/build-catalog-runtime.mjs && node scripts/build-chapter-codex.mjs && node scripts/update-origin-art-gallery.mjs && node scripts/sync-encyclopedia-art.mjs && node scripts/build-chapter-ui-art.mjs && tsc -p tsconfig.openworld.json --noEmit && vite build --config vite.openworld.config.ts && node scripts/version-openworld-assets.mjs && node scripts/build-assets-catalog.mjs
+
+Prepared origin-life icons, world sprites, bee and eighteen-frame frog atlases.
+Validated 415 unique entries, art, ingredients, stations and acyclic recipes; generated runtime.
+Chapter codex: 11 main quests, 14 side quests, 10 clues, 8 runes and 162 prepared art entries.
+Gallery: six named NPC variants and two dedicated landmark drawings.
+Encyclopedia: synchronized 0 illustrations with current assets.
+Chapter UI: 15 native pixel assets.
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 166 modules transformed.
+rendering chunks...
+computing gzip size...
+public/openworld/assets/map-worker-BBkP3TxL.js           115.11 kB
+public/openworld/assets/navigation-worker-Bv4WGyID.js    115.34 kB
+public/openworld/assets/terrain-worker-B-jYP9rY.js       220.11 kB
+public/openworld/cave-sites-CPkSIXxz.js                    2.62 kB │ gzip:   1.14 kB
+public/openworld/mapdev.js                                 6.09 kB │ gzip:   2.73 kB
+public/openworld/scenes.js                                11.26 kB │ gzip:   4.73 kB
+public/openworld/openworld.js                            332.37 kB │ gzip:  99.86 kB
+public/openworld/difficulty-b8HDDZ8_.js                  433.79 kB │ gzip: 104.92 kB
+public/openworld/chunks-nb_8OExw.js                    1,195.90 kB │ gzip: 275.23 kB
+
+✓ built in 746ms
+Versioned openworld entry scripts and styles by SHA-256 content.
+Assets catalog built: {"total":657,"inCatalog":415,"inCodexOnly":93,"noEntry":149,"full3Layers":510,"singleImage":116,"missingWorldOrNormal":27,"noCodeRef":59}

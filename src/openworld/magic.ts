@@ -15,17 +15,20 @@ export const SPELLS={
   root_bridge:{name:'Cầu Rễ',runes:['re','phong'],cost:10,cooldown:15,duration:20,range:12,description:'Gọi một lối rễ tạm qua đoạn nước trước mặt.'}
 } as const;
 export type SpellId=keyof typeof SPELLS;
-export interface MagicSave {version:1;mana:number;runes:string[];rank?:number;known?:string[];cooldowns?:Partial<Record<SpellId,number>>;buffs?:{id:SpellId|'rot_antidote';remaining:number;strength:number}[];last?:SpellId}
+export type MagicBuffId=SpellId|'rot_antidote'|'mana_potion'|'lotus_soup'|'honey';
+export const CHAPTER_CONSUMABLES=['mana_potion','rot_antidote','spirit_water','rot_mushroom','lotus_soup','honey'] as const;
+export const CONSUMABLE_BUFFS={mana_potion:{name:'Linh Lực',duration:10},lotus_soup:{name:'Ấm Canh Sen',duration:20},rot_antidote:{name:'Kháng Mục',duration:180},honey:{name:'Mật Ong',duration:30}} as const;
+export interface MagicSave {version:1;mana:number;runes:string[];rank?:number;known?:string[];cooldowns?:Partial<Record<SpellId,number>>;buffs?:{id:MagicBuffId;remaining:number;strength:number}[];last?:SpellId}
 export interface CastResult {ok:boolean;message:string;spell?:SpellId;strength?:number}
 export class MagicState {
   mana=50;rank:0|1|2=0;readonly runes=new Set<string>();readonly known=new Set<SpellId>();last:SpellId='light';
-  readonly cooldowns:Partial<Record<SpellId,number>>={};readonly buffs=new Map<SpellId|'rot_antidote',{remaining:number;strength:number}>();
+  readonly cooldowns:Partial<Record<SpellId,number>>={};readonly buffs=new Map<MagicBuffId,{remaining:number;strength:number}>();
   get maxMana(){return 50+this.rank*15;}
   promote(rank:0|1|2){if(rank>this.rank){const increase=(rank-this.rank)*15;this.rank=rank;this.mana=Math.min(this.maxMana,this.mana+increase);}}
-  hasBuff(id:SpellId|'rot_antidote'){return (this.buffs.get(id)?.remaining??0)>0;}
-  addBuff(id:SpellId|'rot_antidote',duration:number,strength=1){this.buffs.set(id,{remaining:duration,strength});}
+  hasBuff(id:MagicBuffId){return (this.buffs.get(id)?.remaining??0)>0;}
+  addBuff(id:MagicBuffId,duration:number,strength=1){this.buffs.set(id,{remaining:duration,strength});}
   tick(dt:number,unlocked:boolean,nearBeacon:boolean,fullMoon:boolean,rotFog=false,balancedVillage=false){
-    if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);for(const id of Object.keys(this.cooldowns) as SpellId[])this.cooldowns[id]=Math.max(0,this.cooldowns[id]!-dt);for(const [id,b]of this.buffs){b.remaining-=dt;if(b.remaining<=0)this.buffs.delete(id);}
+    if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);for(const id of Object.keys(this.cooldowns) as SpellId[])this.cooldowns[id]=Math.max(0,this.cooldowns[id]!-dt);for(const [id,b]of this.buffs){if(id==='mana_potion'||id==='lotus_soup')this.mana=Math.min(this.maxMana,this.mana+b.strength*Math.min(dt,b.remaining));b.remaining-=dt;if(b.remaining<=0)this.buffs.delete(id);}
     if(unlocked)this.mana=Math.min(this.maxMana,this.mana+dt*.5*(nearBeacon?2:1)*(fullMoon?1.25:1)*(rotFog?.5:1)*(balancedVillage?1.2:1));
   }
   canCast(id:SpellId):string|null{if(this.rank<1)return 'Cần học Khắc Ấn từ Mộc Linh.';if(!this.known.has(id))return 'Chưa học công thức '+SPELLS[id].name+'.';if((this.cooldowns[id]??0)>0)return 'Ấn đang hồi · '+Math.ceil(this.cooldowns[id]!)+' giây.';if(this.mana<SPELLS[id].cost)return 'Chưa đủ Nguyên khí · cần '+SPELLS[id].cost+'.';return null;}
@@ -45,7 +48,7 @@ export class MagicState {
   restore(value:unknown){const s=value as MagicSave;this.rank=s?.rank===2?2:s?.rank===1?1:0;this.mana=Number.isFinite(s?.mana)?Math.max(0,Math.min(this.maxMana,s.mana)):this.maxMana;this.runes.clear();this.known.clear();this.buffs.clear();for(const id of Object.keys(this.cooldowns))delete this.cooldowns[id as SpellId];
     if(s?.version!==1)return;if(Array.isArray(s.runes))for(const id of s.runes)if(Object.hasOwn(RUNES,id))this.runes.add(id);if(Array.isArray(s.known))for(const id of s.known)if(Object.hasOwn(SPELLS,id))this.known.add(id as SpellId);
     if(s.cooldowns&&typeof s.cooldowns==='object')for(const [id,n]of Object.entries(s.cooldowns))if(Object.hasOwn(SPELLS,id)&&Number.isFinite(n))this.cooldowns[id as SpellId]=Math.max(0,Math.min(SPELLS[id as SpellId].cooldown,n!));
-    if(Array.isArray(s.buffs))for(const b of s.buffs.slice(0,16))if(b&&(Object.hasOwn(SPELLS,b.id)||b.id==='rot_antidote')&&Number.isFinite(b.remaining)&&b.remaining>0&&Number.isFinite(b.strength)&&b.strength>0)this.buffs.set(b.id,{remaining:Math.min(300,b.remaining),strength:Math.min(100,b.strength)});
+    if(Array.isArray(s.buffs))for(const b of s.buffs.slice(0,16))if(b&&(Object.hasOwn(SPELLS,b.id)||Object.hasOwn(CONSUMABLE_BUFFS,b.id))&&Number.isFinite(b.remaining)&&b.remaining>0&&Number.isFinite(b.strength)&&b.strength>0)this.buffs.set(b.id,{remaining:Math.min(300,b.remaining),strength:Math.min(100,b.strength)});
     if(s.last&&Object.hasOwn(SPELLS,s.last))this.last=s.last;
   }
 }
@@ -55,5 +58,6 @@ export const MOON_NAMES=['Không trăng','Trăng khuyết','Bán nguyệt','Tră
 export function fullMoonNight(day:number,hour:number){
   return (hour>=19||hour<5)&&moonPhase(nightKey(day,hour))===3;
 }
+export function newMoonNight(day:number,hour:number){return (hour>=19||hour<5)&&moonPhase(nightKey(day,hour))===0;}
 export const MOON_CONSTELLATIONS=['Cánh Chim','Hạt Giống','Ngọn Đèn'] as const;
 export function moonPower(day:number){return moonPhase(day)===3?1.25:moonPhase(day)===2?1.1:1;}

@@ -1,3 +1,4 @@
+import {forestPerformance} from './forest-performance.ts';
 import {SceneColorReview} from './scene-color-review.ts';
 import {savedCaveDoors} from './cave-registry.ts';
 import {preservedTownSites} from './settlement-layout.ts';
@@ -533,18 +534,19 @@ const moveVec = new THREE.Vector2();
 const renderBufferSize = new THREE.Vector2();
 const spriteLightDirection = new THREE.Vector3();
 const crystalEffectPosition = new THREE.Vector3();
-let previousRender=0;let shadowClock=0,lastCpu=0,lastRender=0,lastCalls=0;let prevTime = performance.now();const trip={frames:0,ms:0,maxMs:0,over33:0,maxCpu:0,maxRender:0,waitSpikes:0,regions:new Set<string>()};const tripOutput=document.createElement("output");tripOutput.id="performance-trip";tripOutput.hidden=qaParams.get("debug")!=="1";document.querySelector("#adventure-menu .menu-card")?.append(tripOutput);const frameSamples:number[]=[];let frameCounter=0;const performanceOutput=document.createElement('output');performanceOutput.id='performance-readout';performanceOutput.hidden=new URLSearchParams(location.search).get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(performanceOutput);if(qaParams.get('debug')==='1'){const reset=document.createElement('button');reset.id='reset-performance';reset.textContent='Đo lại hiệu năng';reset.onclick=()=>{frameSamples.length=0;frameCounter=0;trip.frames=trip.ms=trip.maxMs=trip.over33=trip.maxCpu=trip.maxRender=trip.waitSpikes=0;trip.regions.clear();tripOutput.textContent='';performanceOutput.textContent='Đang chờ lượt đo mới';};document.querySelector('#adventure-menu .menu-card')?.append(reset);}
+document.addEventListener('visibilitychange',()=>forestPerformance.suspend());
+let previousRender=0;let shadowClock=0,lastCpu=0,lastRender=0,lastCalls=0;let prevTime = performance.now();const trip={frames:0,ms:0,maxMs:0,over33:0,maxCpu:0,maxRender:0,waitSpikes:0,regions:new Set<string>()};const tripOutput=document.createElement("output");tripOutput.id="performance-trip";tripOutput.hidden=qaParams.get("debug")!=="1";document.querySelector("#adventure-menu .menu-card")?.append(tripOutput);const frameSamples:number[]=[];let frameCounter=0;const performanceOutput=document.createElement('output');performanceOutput.id='performance-readout';performanceOutput.hidden=new URLSearchParams(location.search).get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(performanceOutput);const captureOutput=document.createElement('output');captureOutput.id='forest-performance-capture';captureOutput.hidden=qaParams.get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(captureOutput);if(qaParams.get('debug')==='1'){const scenario=document.createElement('select');scenario.setAttribute('aria-label','Cảnh đo hiệu năng');for(const label of ['Rừng dày','Bến Lau','Đầm Lầy','Boss VFX','Cây Mẹ','Hồ Gương Trăng','Hang']){const option=document.createElement('option');option.value=option.textContent=label;scenario.append(option);}document.querySelector('#adventure-menu .menu-card')?.append(scenario);const reset=document.createElement('button');reset.id='reset-performance';reset.textContent='Đo lại hiệu năng';reset.onclick=()=>{forestPerformance.start(scenario.value,{build:document.querySelector('script[src*="/openworld/openworld.js"]')?.getAttribute('src'),canvasPixels:[renderer.domElement.width,renderer.domElement.height],browser:navigator.userAgent,cpuThreads:navigator.hardwareConcurrency,seed:terrainField.seed,generation:adventureSession?.worldGeneration,viewport:[innerWidth,innerHeight],pixelRatio:devicePixelRatio,settings:{...gameSettings}});frameSamples.length=0;frameCounter=0;trip.frames=trip.ms=trip.maxMs=trip.over33=trip.maxCpu=trip.maxRender=trip.waitSpikes=0;trip.regions.clear();tripOutput.textContent='';performanceOutput.textContent='Đang chờ lượt đo mới';};document.querySelector('#adventure-menu .menu-card')?.append(reset);}
 let fpsAcc = 0;
 let fpsFrames = 0;
 let fpsDisplay = 60;
 let previousIndoor = adventureSession?.indoors ?? false;
 
 function tick(now: number): void {
-  requestAnimationFrame(tick);const cpuStart=performance.now();renderer.info.reset();
+  requestAnimationFrame(tick);const cpuStart=performance.now();renderer.info.reset();if(!isAdventure||!adventure?.hasStarted||adventure.paused||document.hidden)forestPerformance.suspend();if(captureOutput.textContent!==forestPerformance.status)captureOutput.textContent=forestPerformance.status;
   performanceOutput.hidden=qaParams.get("debug")!=="1"&&!gameSettings.showFps;
   if(document.hidden){prevTime=now;return;}
   if(adventure?.paused&&chunkManager?.pendingChunkCount===0&&now-previousRender<100){prevTime=now;return;}previousRender=now;
-  const frameMs=now-prevTime;if(isAdventure&&adventure?.hasStarted&&!adventure.paused&&!document.hidden){trip.frames++;trip.ms+=frameMs;trip.maxMs=Math.max(trip.maxMs,frameMs);trip.maxCpu=Math.max(trip.maxCpu,lastCpu);trip.maxRender=Math.max(trip.maxRender,lastRender);if(frameMs>33){trip.over33++;if(lastCpu+lastRender<16)trip.waitSpikes++;}if(player&&!adventure.indoors)trip.regions.add(Math.floor(player.root.position.x/28)+","+Math.floor(player.root.position.z/28));frameSamples.push(frameMs);if(frameSamples.length>600)frameSamples.shift();if(++frameCounter%60===0){tripOutput.textContent='Toàn lượt đo: '+trip.frames+' khung · '+trip.regions.size+' vùng đã đi qua · '+Math.round(trip.frames*1000/trip.ms)+' FPS TB · lớn nhất '+trip.maxMs.toFixed(1)+' ms · '+trip.over33+' khung >33 ms · CPU max '+trip.maxCpu.toFixed(1)+' ms · render max '+trip.maxRender.toFixed(1)+' ms · '+trip.waitSpikes+' khoảng chờ dài với công việc <16 ms';const sorted=[...frameSamples].sort((a,b)=>a-b);performanceOutput.textContent='Khung hình thực: '+Math.round(1000*frameSamples.length/frameSamples.reduce((n,v)=>n+v,0))+' FPS TB · trung vị '+Math.round(1000/(sorted[Math.floor(sorted.length*.5)]||16.7))+' FPS · p95 '+sorted[Math.floor(sorted.length*.95)].toFixed(1)+' ms · lớn nhất '+sorted.at(-1)!.toFixed(1)+' ms · '+frameSamples.length+' mẫu · CPU '+lastCpu.toFixed(1)+' ms · render '+lastRender.toFixed(1)+' ms · '+lastCalls+' lệnh vẽ';}}
+  const frameMs=now-prevTime;if(isAdventure&&adventure?.hasStarted&&!adventure.paused&&!document.hidden){forestPerformance.frame({ms:frameMs,cpu:lastCpu,render:lastRender,calls:lastCalls,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures});trip.frames++;trip.ms+=frameMs;trip.maxMs=Math.max(trip.maxMs,frameMs);trip.maxCpu=Math.max(trip.maxCpu,lastCpu);trip.maxRender=Math.max(trip.maxRender,lastRender);if(frameMs>33){trip.over33++;if(lastCpu+lastRender<16)trip.waitSpikes++;}if(player&&!adventure.indoors)trip.regions.add(Math.floor(player.root.position.x/28)+","+Math.floor(player.root.position.z/28));frameSamples.push(frameMs);if(frameSamples.length>600)frameSamples.shift();if(++frameCounter%60===0){tripOutput.textContent='Toàn lượt đo: '+trip.frames+' khung · '+trip.regions.size+' vùng đã đi qua · '+Math.round(trip.frames*1000/trip.ms)+' FPS TB · lớn nhất '+trip.maxMs.toFixed(1)+' ms · '+trip.over33+' khung >33 ms · CPU max '+trip.maxCpu.toFixed(1)+' ms · render max '+trip.maxRender.toFixed(1)+' ms · '+trip.waitSpikes+' khoảng chờ dài với công việc <16 ms';const sorted=[...frameSamples].sort((a,b)=>a-b);performanceOutput.textContent='Khung hình thực: '+Math.round(1000*frameSamples.length/frameSamples.reduce((n,v)=>n+v,0))+' FPS TB · trung vị '+Math.round(1000/(sorted[Math.floor(sorted.length*.5)]||16.7))+' FPS · p95 '+sorted[Math.floor(sorted.length*.95)].toFixed(1)+' ms · lớn nhất '+sorted.at(-1)!.toFixed(1)+' ms · '+frameSamples.length+' mẫu · CPU '+lastCpu.toFixed(1)+' ms · render '+lastRender.toFixed(1)+' ms · '+lastCalls+' lệnh vẽ';}}
   const realDt = Math.min(0.05, frameMs / 1000);
   const dt = adventure ? adventure.simulationDelta(realDt) : realDt;
   prevTime = now;
@@ -564,7 +566,8 @@ function tick(now: number): void {
   if (keys.has('KeyA') || keys.has('ArrowLeft')) mx += 1;
   if (keys.has('KeyD') || keys.has('ArrowRight')) mx -= 1;
   const pad=gamepad.sample(isAdventure?navigator.getGamepads?.().find(p=>p?.connected)??null:null);mx+=pad.x;mz+=pad.z;
-  for(const button of pad.pressed){if(adventure?.inventoryPad(button))continue;if(button===9)adventure?.togglePause();if(button===4)adventure?.toggleInventory();if(button===5)adventure?.toggleMap();if(!adventure?.paused){if(button===0)jumpQueued=true;if(button===1)dodgeQueued=true;if(button===2)adventure?.interact();if(button===3)adventure?.pickup();if(button===7)adventure?.gamepadAction(effects);}}
+  const choosingRunes=adventure?.magicPad(pad);
+  if(!choosingRunes)for(const button of pad.pressed){if(adventure?.inventoryPad(button))continue;if(button===9)adventure?.togglePause();if(button===8)adventure?.toggleInventory();if(button===5)adventure?.toggleMap();if(!adventure?.paused){if(button===0)jumpQueued=true;if(button===1)dodgeQueued=true;if(button===2)adventure?.interact();if(button===3)adventure?.pickup();if(button===7)adventure?.gamepadAction(effects);}}
   if(pad.look&&adventure&&!adventure.paused)camCtrl.rotateStep(-pad.look*dt);
   moveVec.set(mx, mz);
   if (moveVec.lengthSq() > 1) moveVec.normalize();
@@ -659,7 +662,7 @@ function tick(now: number): void {
       if (!adventureSession) showResourceToast(impact.rewardText);
       saveCurrentWorld();
     }
-    adventure?.update(dt, player, camCtrl.activeCamera, effects, camCtrl, adventure.paused?0:realDt);
+    adventure?.update(dt, player, camCtrl.activeCamera, effects, camCtrl, realDt);
     if(adventureSession?.regrown.length){for(const r of adventureSession.regrown.splice(0)){chunkManager.regrow(r.id,r.x,r.z);adventureSession.removed.delete(r.id);}saveCurrentWorld();}
     crystalEffectPosition.copy(monument.group.position); crystalEffectPosition.y += monument.crystalMesh.position.y;
     effects.update(adventure?.paused?0:realDt, camCtrl.activeCamera, crystalEffectPosition);
@@ -693,6 +696,7 @@ function tick(now: number): void {
 
     const p = player.root.position;
     document.documentElement.style.setProperty('--health-vignette',String(adventureSession?Math.max(0,(40-adventureSession.hp)/70):0));
+    document.documentElement.style.setProperty('--rot-vignette',String(adventureSession?.chapter.fogWarning(player.root.position)??0));
     const biome = terrainField.biomeLabelAt(p.x, p.z);
     const region = chunkManager.generator.distribution.labelAt(p.x, p.z);
     const state = !player.grounded ? 'Nhảy' : player.isSwimming ? 'Bơi' : player.isWading ? 'Lội nước' : player.speed > 0.4 ? (player.isSprinting ? 'Chạy nhanh' : 'Đi bộ') : 'Đứng yên';
@@ -703,7 +707,8 @@ function tick(now: number): void {
   // Three.js layers filter lights by camera, not by individual mesh. Separate passes
   // are required to keep the sprite sunlight off the ground and vice versa.
   shadowClock+=realDt;if(shadowClock>=.15){renderer.shadowMap.needsUpdate=true;shadowClock=0;}const renderStart=performance.now();lastCpu=renderStart-cpuStart;
-  pixelPost.enabled=gameSettings.bloom&&gameSettings.quality!=='low';pixelPost.begin(renderer);
+  pixelPost.setEffects(gameSettings.bloom&&gameSettings.quality!=='low',!!adventureSession?.story.dream.active,renderStart);
+  pixelPost.begin(renderer);
   const background = scene.background;
   const originalMask = camera.layers.mask;
   camera.layers.set(0);

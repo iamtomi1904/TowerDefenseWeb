@@ -1,0 +1,360 @@
+/* Start Screen (#adventure-menu) — 2 colors, 3 shades, 4 font sizes, 2 weights, no pills/borders/dividers/animations */
+#adventure-menu.menu-overlay {
+  --s1: #102521;
+  --s2: #16322B;
+  --s3: #1E4238;
+  --c1: #F4EFD9;
+  --c2: #EACB82;
+  --fs-micro: 12px;
+  --fs-body: 14px;
+  --fs-sub: 18px;
+  --fs-title: 24px;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: auto;
+  background: rgba(16, 37, 33, 0.88);
+  backdrop-filter: none;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--c1);
+}
+
+#adventure-menu .menu-card {
+  width: min(920px, 100%);
+  padding: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--s2);
+  box-shadow: none;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+  align-items: start;
+}
+
+#adventure-menu .start-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+#adventure-menu .menu-eyebrow {
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c2);
+}
+
+#adventure-menu h2#menu-title {
+  font-family: inherit;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--c2);
+}
+
+#adventure-menu p#menu-description {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--c1);
+}
+
+#adventure-menu .start-micro {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: rgba(244, 239, 217, 0.72);
+  margin-top: 4px;
+}
+
+/* Visual Companion Picker */
+#adventure-menu .companion-block {
+  background: var(--s1);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#adventure-menu .companion-label {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--c2);
+  margin-bottom: 8px;
+}
+
+#adventure-menu .companion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#adventure-menu .companion-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--c1);
+  text-align: left;
+  font-weight: 400;
+}
+
+#adventure-menu .companion-card:hover {
+  background: var(--s3);
+}
+
+#adventure-menu .companion-card[aria-pressed="true"] {
+  background: var(--s3);
+  outline: 2px solid var(--c2);
+}
+
+#adventure-menu .companion-sprite {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 256px 576px;
+  image-rendering: pixelated;
+  border-radius: 4px;
+  background-color: var(--s1);
+}
+
+#adventure-menu .companion-sprite.human {
+  background-image: url('/openworld-art/v4/human.png');
+}
+
+#adventure-menu .companion-sprite.hooded {
+  background-image: url('/openworld-art/v4/hooded.png');
+}
+
+#adventure-menu .companion-card strong {
+  display: block;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  color: var(--c2);
+}
+
+#adventure-menu .companion-card span {
+  display: block;
+  font-size: var(--fs-micro);
+  color: rgba(244, 239, 217, 0.72);
+}
+
+/* Controls Summary */
+#adventure-menu .start-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#adventure-menu .start-ctrl-item {
+  background: var(--s1);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: var(--fs-micro);
+}
+
+#adventure-menu .start-ctrl-item strong {
+  color: var(--c2);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* Save Slot Panel */
+#adventure-menu .save-slot-panel {
+  margin: 0;
+  padding: 14px;
+  background: var(--s1);
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+}
+
+#adventure-menu .save-slot-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--c2);
+}
+
+#adventure-menu .save-slot-heading small {
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: rgba(244, 239, 217, 0.72);
+}
+
+#adventure-menu .save-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#adventure-menu .save-slot {
+  min-height: 74px;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--s2);
+  color: var(--c1);
+  text-align: left;
+  font-weight: 400;
+}
+
+#adventure-menu .save-slot:hover:not(:disabled) {
+  background: var(--s3);
+}
+
+#adventure-menu .save-slot.active {
+  background: var(--s3);
+  outline: 2px solid var(--c2);
+  opacity: 1;
+}
+
+#adventure-menu .save-slot strong {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--c2);
+}
+
+#adventure-menu .save-slot small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-micro);
+  line-height: 1.35;
+  color: rgba(244, 239, 217, 0.72);
+}
+
+#adventure-menu .save-slot-message {
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-size: var(--fs-micro);
+  color: rgba(244, 239, 217, 0.78);
+}
+
+/* Action Buttons */
+#adventure-menu .start-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+#adventure-menu button {
+  border: 0;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  padding: 11px 14px;
+}
+
+#adventure-menu .primary-action {
+  grid-column: 1 / -1;
+  background: var(--c2);
+  color: var(--s1);
+  font-size: var(--fs-sub);
+  padding: 13px 16px;
+}
+
+#adventure-menu .primary-action:hover:not(:disabled) {
+  background: #f5da94;
+}
+
+#adventure-menu .secondary-action {
+  background: var(--s3);
+  color: var(--c1);
+}
+
+#adventure-menu .secondary-action:hover:not(:disabled) {
+  background: #275447;
+}
+
+#adventure-menu .danger-action {
+  background: var(--s1);
+  color: var(--c2);
+  font-size: var(--fs-micro);
+}
+
+#adventure-menu .danger-action:hover:not(:disabled) {
+  background: var(--s3);
+}
+
+#adventure-menu button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Links & Settings */
+#adventure-menu .menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#adventure-menu .menu-links a,
+#adventure-menu .menu-links button {
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--s1);
+  color: var(--c2);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+#adventure-menu .menu-links a:hover,
+#adventure-menu .menu-links button:hover {
+  background: var(--s3);
+  text-decoration: none;
+}
+
+#adventure-menu .game-settings {
+  grid-column: 1 / -1;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--s1);
+  color: var(--c1);
+  font-size: var(--fs-body);
+}
+
+#adventure-menu .game-settings summary {
+  font-weight: 700;
+  color: var(--c2);
+  font-size: var(--fs-body);
+}
+
+@media (max-width: 820px) {
+  #adventure-menu .menu-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 18px;
+  }
+  #adventure-menu .save-slots,
+  #adventure-menu .companion-grid,
+  #adventure-menu .start-controls,
+  #adventure-menu .start-actions {
+    grid-template-columns: 1fr;
+  }
+}

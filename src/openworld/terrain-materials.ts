@@ -18,10 +18,10 @@ export function terrainFocus(material:THREE.Material):void{
 export function blendForestGround(material:THREE.MeshStandardMaterial,chapterAtlas:THREE.Texture):void{
   material.onBeforeCompile=shader=>{
     shader.uniforms.chapterAtlas={value:chapterAtlas};
-    shader.vertexShader='attribute vec2 surfaceUV;\nattribute vec2 surfaceMix;\nattribute float surfaceTile;\nvarying vec2 vSurfaceUV;\nvarying vec2 vSurfaceMix;\nvarying float vSurfaceTile;\n'+shader.vertexShader;
+    shader.vertexShader='attribute vec2 surfaceUV;\nattribute vec2 surfaceMix;\nattribute vec3 surfaceTint;varying vec3 vSurfaceTint;attribute float surfaceTile;attribute float surfaceBlend;varying float vSurfaceBlend;varying vec2 vSurfaceWorld;\nvarying vec2 vSurfaceUV;\nvarying vec2 vSurfaceMix;\nvarying float vSurfaceTile;\n'+shader.vertexShader;
     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\n vSurfaceUV=surfaceUV;vSurfaceMix=surfaceMix;vSurfaceTile=surfaceTile;');
-    shader.fragmentShader='uniform sampler2D chapterAtlas;\nvarying vec2 vSurfaceUV;\nvarying vec2 vSurfaceMix;\nvarying float vSurfaceTile;\n'+shader.fragmentShader;
+      '#include <begin_vertex>\n vSurfaceTint=surfaceTint;vSurfaceUV=surfaceUV;vSurfaceMix=surfaceMix;vSurfaceTile=surfaceTile;vSurfaceBlend=surfaceBlend;vSurfaceWorld=(modelMatrix*vec4(position,1.0)).xz;');
+    shader.fragmentShader='varying vec3 vSurfaceTint;uniform sampler2D chapterAtlas;\nvarying vec2 vSurfaceUV;\nvarying vec2 vSurfaceMix;\nvarying float vSurfaceTile;varying float vSurfaceBlend;varying vec2 vSurfaceWorld;\n'+shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
       #ifdef USE_MAP
         vec2 localUV=clamp(vSurfaceUV,vec2(0.015625),vec2(0.984375))*0.25;
@@ -40,13 +40,16 @@ export function blendForestGround(material:THREE.MeshStandardMaterial,chapterAtl
         diffuseColor*=sampledDiffuseColor;
         if(family>0.0){
           vec2 tileUV=(clamp(vSurfaceUV,vec2(.016),vec2(.984))+vec2(column,8.0-family))*vec2(.25,.125);
-          vec3 chapterColor=texture2D(chapterAtlas,tileUV).rgb;
-          diffuseColor.rgb=mix(diffuseColor.rgb,chapterColor*mix(.86,1.0,1.0-grid),family==4.0?.67:.84);
+          vec3 chapterColor=texture2D(chapterAtlas,tileUV).rgb*vSurfaceTint;
+          vec2 ditherPixel=floor(vSurfaceWorld*8.0);
+          float threshold=fract(sin(dot(ditherPixel,vec2(12.9898,78.233)))*43758.5453);
+          float coverage=step(threshold,vSurfaceBlend);
+          diffuseColor.rgb=mix(diffuseColor.rgb,chapterColor*mix(.86,1.0,1.0-grid),coverage*(family==6.0?.66:family==4.0?.67:.84));
         }
       #endif
     `);
   };
-  material.customProgramCacheKey=()=> 'forest-square-grid-v3';
+  material.customProgramCacheKey=()=> 'forest-square-grid-dither-palette-v5';
 }
 
 /** World-aligned mottling and broken moss at exposed cliff lips, without changing geometry. */

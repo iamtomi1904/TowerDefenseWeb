@@ -28,7 +28,7 @@ export function chapterTestPanel(g:AdventureSession,move:(p:Point)=>void,local?:
   if(!g.survival.gear.some(i=>i.id==='iron_pick'))g.survival.grantCrafted('iron_pick');
   if(scene==='wolf_cave'){g.chapter.hunterTrail=true;if(!g.survival.gear.some(i=>i.id==='steel_sword'))g.survival.grantCrafted('steel_sword');}
   g.hp=g.survival.maxHp;g.magic.mana=g.magic.maxMana;g.survival.stamina=100;
-  const dam=beaverDamPoint(g.worldGeneration),targets:Record<string,Point>={bells:{x:40,y:0,z:-85},circle:{x:-18,y:0,z:-164},valley:{x:70,y:0,z:50},tower:{x:-268,y:0,z:-255},lake:{x:-220,y:0,z:83},temple:{x:-470,y:0,z:468},roots:{x:0,y:0,z:-552},root_cave:{x:16,y:0,z:-4},crystal_cave:{x:420,y:0,z:-376},memory:{x:-18,y:0,z:-169},seed:{x:73,y:0,z:50},bridge:{x:142,y:0,z:-26},dam:{x:dam.x+3,y:0,z:dam.z},flowers:{x:116,y:0,z:85},moon_gate:{x:-200,y:0,z:-415},wolf_cave:{x:270,y:0,z:304},town:{x:-80,y:0,z:0}};
+  const dam=beaverDamPoint(g.worldGeneration),targets:Record<string,Point>={bells:{x:40,y:0,z:-85},circle:{x:-18,y:0,z:-164},valley:{x:70,y:0,z:50},tower:{x:-268,y:0,z:-260},lake:{x:-220,y:0,z:83},temple:{x:-470,y:0,z:468},roots:{x:0,y:0,z:-552},root_cave:{x:16,y:0,z:-4},crystal_cave:{x:420,y:0,z:-376},memory:{x:-18,y:0,z:-169},seed:{x:73,y:0,z:50},bridge:{x:142,y:0,z:-26},dam:{x:dam.x+3,y:0,z:dam.z},flowers:{x:116,y:0,z:85},moon_gate:{x:-200,y:0,z:-415},wolf_cave:{x:270,y:0,z:304},town:{x:-80,y:0,z:0}};
   move(targets[scene]);root.open=false;
  };
  root.append(select,button);

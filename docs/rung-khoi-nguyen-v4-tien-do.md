@@ -1,4 +1,8 @@
-# Rừng Khởi Nguyên — triển khai v4, đợt khởi tạo v39
+
+> Đợt tổng hợp mới 02/12: build/check đạt, 358/358 kiểm tra rừng và bách khoa đạt. Đã bổ sung toàn bộ nguồn art còn được ghi thiếu trong bảng 156 mã (155 mã có nguồn, B10 hoãn theo spec). Chưa coi liên kết nguồn là nghiệm thu mỹ thuật; xem `spec-v40-completion-matrix.md` và `spec-art-156-audit.md`.
+# Rừng Khởi Nguyên — lịch sử triển khai
+
+> Cập nhật tổng hợp 02/12/2026: xem [ma trận hiện tại](spec-v40-completion-matrix.md) và [spec nghiệm thu cuối](spec-nghiem-thu-rung-khoi-nguyen.md). Các đoạn v39–v51 bên dưới là lịch sử; các nhận xét “chưa có” chỉ đúng tại thời điểm từng đợt.
 
 Ngày: 29/11/2026. Nguồn: `Lore-va-Roadmap-The-World-v4.docx` và `Spec-Rung-Khoi-Nguyen-v4.docx` do người dùng cung cấp. Lore quyết định bối cảnh; spec quyết định tọa độ và số liệu. Nội dung trích để đối chiếu nằm trong `docs/reference-v4/`.
 
@@ -137,7 +141,7 @@ Phần còn lại là polish M5 chứ chưa tuyên bố hoàn tất toàn bộ s
 - TypeScript, build và 27 bài kiểm tra encounter/quest/boss đạt.
 
 ### v50 — Boss phase animation và bản build hiện tại
-- Boss phase 2–3 chuyển sang hàng atlas ct với nhịp khung nhanh hơn, đồng bộ với aura và HUD phase đã có.
+- Boss phase 2–3 chuyển sang hàng atlas act với nhịp khung nhanh hơn, đồng bộ với aura và HUD phase đã có.
 - Giữ nguyên atlas native hiện tại, chưa giả định có bộ sprite phase riêng ngoài các frame đã chuẩn bị.
 - TypeScript, openworld:build, openworld:check và 27 kiểm tra encounter/quest/boss đều đạt.
 
@@ -147,3 +151,8 @@ Phần còn lại là polish M5 chứ chưa tuyên bố hoàn tất toàn bộ s
 - Giữ màu riêng cho roar và surface, không thay đổi logic sát thương hay thời lượng telegraph.
 - TypeScript, build, world check và 27 kiểm tra encounter/quest/boss đều đạt.
 
+
+
+## Chốt đợt tổng hợp — 02/12/2026
+
+Đã build bản cập nhật địa danh/hang/câu đố/boss, UI Ấn Văn và buff, manh mối F1–F10, âm thanh theo vùng, ong/tổ/mật/sáp, ếch và ba cửa hang riêng. Bộ Rừng Khởi Nguyên đạt 328/328; catalog 413 mục; không có công thức kẹt tiến trình. Xem ma trận hiện tại và spec nghiệm thu cuối ở đầu tài liệu. Các điều kiện chơi thử người mới, FPS so v36, thời lượng và duyệt mỹ thuật chưa được đánh dấu đạt.

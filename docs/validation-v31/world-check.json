@@ -5,7 +5,7 @@
     "campToWater": true,
     "campToCave": true,
     "sampledCaveDoors": 1,
-    "checkMs": 280
+    "checkMs": 144
   },
   {
     "seed": 42,
@@ -13,7 +13,7 @@
     "campToWater": true,
     "campToCave": true,
     "sampledCaveDoors": 3,
-    "checkMs": 216
+    "checkMs": 122
   },
   {
     "seed": 997,
@@ -21,7 +21,7 @@
     "campToWater": true,
     "campToCave": true,
     "sampledCaveDoors": 5,
-    "checkMs": 171
+    "checkMs": 87
   },
   {
     "seed": 8139,
@@ -29,7 +29,7 @@
     "campToWater": true,
     "campToCave": true,
     "sampledCaveDoors": 4,
-    "checkMs": 181
+    "checkMs": 90
   },
   {
     "seed": 117,
@@ -37,6 +37,6 @@
     "campToWater": true,
     "campToCave": true,
     "sampledCaveDoors": 4,
-    "checkMs": 165
+    "checkMs": 80
   }
 ]

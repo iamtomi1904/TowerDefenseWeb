@@ -67,10 +67,10 @@ test('forest elevation preserves the camp and produces mountains, connected wet 
   }
   assert.ok(found.size>=15,`Expected diversity, found ${found.size}`);
 });
-test('wildlife designs have 24 species and 42 unique materials with explicit habitats and acquisition',async()=>{
+test('wildlife designs retain the original species and materials plus the marsh frog',async()=>{
   const {entries}=JSON.parse(await readFile('public/forest-catalog.json','utf8'));
   const animals=entries.filter(e=>e.kind==='animal'),materials=entries.filter(e=>e.kind==='animal_material');
-  assert.equal(animals.length,24);assert.ok(materials.length>=42);assert.equal(new Set(materials.map(m=>m.id)).size,materials.length);
+  assert.equal(animals.length,25);assert.ok(animals.some(e=>e.id==='animal_marsh_frog'));assert.ok(materials.length>=42);assert.equal(new Set(materials.map(m=>m.id)).size,materials.length);
   assert.equal(animals.filter(e=>e.group==='Dưới nước').length,6);
   for(const animal of animals){assert.ok(animal.habitat&&animal.behavior&&animal.method&&animal.activity);for(const drop of animal.drops)assert.ok(entries.find(m=>m.id===drop.id&&['animal_material','raw'].includes(m.kind)&&m.sources.includes(animal.id)));}
   assert.ok(entries.filter(e=>e.kind==='terrain').length>=3);

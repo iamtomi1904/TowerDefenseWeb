@@ -1,0 +1,25 @@
+{
+  "method": "image_gen built-in",
+  "assets": [
+    {
+      "id": "village_chicken",
+      "prompt": "One single original game sprite of a small domestic hen, cream-white body, warm red comb, ochre feet, little brown wing, three-quarter facing southeast. Crisp bright 2D pixel art for an isometric square-tile forest survival game, same art direction as hand-painted 64x64 pixel farm sprites: chunky pixels, dark green-brown outline, warm upper-left light, 4-tone shading, clear friendly silhouette, no smooth gradients. One animal only, centered whole body, transparent background, no ground tile, no shadow, no text, no border. Draw at an apparent 48x48 native pixel scale enlarged with nearest-neighbor pixels.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-9343f5f4-7246-4833-b9a5-e194020628d6.png"
+    },
+    {
+      "id": "village_pig",
+      "prompt": "One single original game sprite of a domestic farm pig, dusty pink hide, rounded body, short legs, little ears, curled tail, charcoal-brown outline, three-quarter facing southeast. Crisp bright 2D pixel art for an isometric square-tile forest survival game, apparent 64x64 native pixel scale enlarged with nearest-neighbor pixels, chunky clean pixels, warm upper-left light, 4-tone shading, clear silhouette and readable face. One animal only, centered whole body, transparent background, no ground tile, no shadow, no text, no border.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-dbd4f882-d588-40fa-9ec9-57d832b87f3c.png"
+    },
+    {
+      "id": "village_coop",
+      "prompt": "One single original isometric pixel art game sprite of a rustic wooden chicken coop for a bright forest survival village. Warm timber posts, small ochre straw pitched roof, one dark hen entrance with short wooden ramp, two nesting cubbies, a handful of straw visible, compact fenced little porch integrated with structure. Elevated three-quarter orthographic view consistent with 2:1 isometric square ground. Apparent 128x128 native pixel scale enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, saturated restrained forest palette, clean readable silhouette. Whole structure centered, transparent background, no surrounding scene, no ground tile, no cast shadow, no animals, no text, no UI.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-78e2a8cf-e36c-4b44-bc09-e6e822995dd2.png"
+    },
+    {
+      "id": "village_granary",
+      "prompt": "One single original isometric pixel art game sprite of a rustic village granary, raised timber building on four short stone footings, warm reddish terracotta gabled roof, dark plank walls, wide open front revealing three grain sacks and stacked wheat sheaves, a little front wooden step, small blue cloth pennant. Bright forest survival village aesthetic. Elevated three-quarter orthographic view for a 2:1 isometric square-tile game. Apparent 160x160 native pixel scale enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, restrained saturated forest palette. Whole structure centered, transparent background, no surrounding scene, no ground tile, no cast shadow, no characters, no text, no UI.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-15157124-485a-400a-bbf1-41e133459166.png"
+    }
+  ]
+}

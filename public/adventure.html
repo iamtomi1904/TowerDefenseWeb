@@ -9,10 +9,12 @@
   <link rel="stylesheet" href="/adventure.css?v=aa902b4e6976">
   <link rel="stylesheet" href="/survival.css?v=e3d27730e6a6">
   <link rel="stylesheet" href="/inventory.css?v=e5c4fe1c89e3">
-  <link rel="stylesheet" href="/expedition-map.css?v=511a78f7564b">
-  <link rel="stylesheet" href="/reference-style.css?v=b1cea3e9cfb1">
+  <link rel="stylesheet" href="/expedition-map.css?v=1f4997b70493">
+  <link rel="stylesheet" href="/reference-style.css?v=b6d0c5d3e050">
   <link rel="stylesheet" href="/character-sheet.css?v=a742d3f779c6">
-<link rel="stylesheet" href="/story.css?v=b7475fa0bfd1">
+<link rel="stylesheet" href="/story.css?v=4ea867887183">
+<link rel="stylesheet" href="/adventure-start.css?v=add348a77e2f">
+<link rel="stylesheet" href="/adventure-hud.css?v=1e86444e05b9">
 </head>
 <body data-mode="adventure">
   <div id="viewport" aria-label="Thế giới Rừng Khởi Nguyên"></div>
@@ -22,7 +24,7 @@
     <button hidden id="adventure-weather-btn" type="button" title="Đổi thời tiết (N)">Thời tiết: Quang</button>
     <button hidden id="adventure-time-btn" type="button" title="Đổi buổi trong ngày">Giờ: Sáng</button>
     <button id="pause-adventure" aria-label="Tạm dừng và mở menu">Menu <kbd>Esc</kbd></button>
-    <button id="inventory-toggle" class="bag-open-button" aria-label="Mở túi đồ, trang bị và chế tạo" title="Túi đồ · I"><svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true"><path d="M7 7V5a5 5 0 0 1 10 0v2M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v12H4V10Z" stroke="currentColor" stroke-width="2"/><path d="M7 14h10v6H7zM9 6v5m6-5v5" stroke="currentColor" stroke-width="1.5"/></svg><kbd>I</kbd></button>
+    <button id="inventory-toggle" class="bag-open-button" aria-label="Mở túi đồ, trang bị và chế tạo" title="Túi đồ · I">Túi đồ <kbd>I</kbd></button>
   </header>
   <details open class="quest-panel" aria-label="Mục tiêu hiện tại"><summary>HÀNH TRÌNH ĐẦU TIÊN</summary><h2 id="quest-title">Dụng cụ của người lữ hành</h2><p id="quest-text">Thu thập gỗ, đá và dựng bàn thao tác đầu tiên.</p><span id="location-label"></span></details>
   <div id="resource-feed" role="status" aria-live="polite"></div>
@@ -35,20 +37,63 @@
   </footer>
   <section id="adventure-menu" class="menu-overlay" aria-label="Menu phiêu lưu">
     <div class="menu-card">
-      <span class="menu-eyebrow">THE WORLD · CHẾ ĐỘ CHƠI MỘT MÌNH</span>
-      <span class="menu-emblem" aria-hidden="true">✦</span>
-      <h2 id="menu-title">Một nơi để trở về.<br>Một thế giới để khám phá.</h2>
-      <p id="menu-description">Bạn tới một vùng rừng chưa được khai phá. Đốn cây, lấy đá, chế rìu và dựng căn nhà đầu tiên. Từ đó, lên đường khám phá và chiến đấu với những sinh vật ngoài bìa rừng.</p>
-      <label class="avatar-picker" for="avatar-select">Người đồng hành của bạn<select id="avatar-select"><option value="human">Người — Nhà thám hiểm</option><option value="hooded">Lữ khách trùm mũ</option></select></label>
-      <section id="save-slot-panel" class="save-slot-panel" aria-label="Bản lưu thế giới">
-        <div class="save-slot-heading"><span>HÀNH TRÌNH CỦA BẠN</span><small id="save-slot-help">Chọn một trong 3 ô lưu thế giới</small></div>
-        <div id="save-slots" class="save-slots"></div>
-        <p id="save-slot-message" class="save-slot-message" role="status"></p>
-      </section>
-      <div class="start-actions"><button id="play-adventure" class="primary-action" disabled>Chơi tiếp</button><button id="new-adventure" class="secondary-action" disabled>Chơi mới</button><button id="delete-adventure-slot" class="danger-action" hidden>Xóa bản lưu ô này</button></div>
-      <button hidden id="play-test-mode" class="primary-action" style="margin-top:8px;background:linear-gradient(135deg,#2a6f5b,#3c9172)">Test 999 · thế giới tạm của quản trị viên</button>
-      <p class="menu-note">WASD / bấm đất: đi · I: túi · M: bản đồ · B: xây · G: vào/ra · R: nhặt · H: hồi sức · X: lướt né · Q: vũ khí/công cụ<br>Hành trình tự lưu trên trình duyệt này. Bạn có thể tiếp tục lần sau.</p>
-      <nav class="menu-links" aria-label="Điều hướng chế độ"><a href="/">Trang chủ The World</a><a href="/adventure-encyclopedia.html" target="_blank">Bách khoa sinh tồn</a><a href="/openworld.html" target="_blank">Trang thiết kế</a><a href="/openworld-art/" target="_blank">Thư viện asset</a><button id="save-adventure">Lưu ngay</button></nav>
+      <div class="start-col">
+        <span class="menu-eyebrow">THE WORLD · RỪNG KHỞI NGUYÊN</span>
+        <h2 id="menu-title">Một nơi để trở về. Một thế giới để khám phá.</h2>
+        <p id="menu-description">Bạn tới một vùng rừng chưa được khai phá. Đốn cây, lấy đá, chế rìu và dựng căn nhà đầu tiên, rồi lên đường khám phá các di tích và sinh vật ngoài bìa rừng.</p>
+        <div class="companion-block">
+          <span class="companion-label">NGƯỜI ĐỒNG HÀNH CỦA BẠN</span>
+          <div class="companion-grid" role="group" aria-label="Chọn diện mạo nhân vật">
+            <button type="button" class="companion-card" data-avatar="human" aria-pressed="true">
+              <span class="companion-sprite human" aria-hidden="true"></span>
+              <span><strong>Nhà thám hiểm</strong><span>Nhân vật khởi đầu</span></span>
+            </button>
+            <button type="button" class="companion-card" data-avatar="hooded" aria-pressed="false">
+              <span class="companion-sprite hooded" aria-hidden="true"></span>
+              <span><strong>Lữ khách trùm mũ</strong><span>Diện mạo ẩn danh</span></span>
+            </button>
+          </div>
+          <select id="avatar-select" hidden aria-hidden="true">
+            <option value="human">Người - Nhà thám hiểm</option>
+            <option value="hooded">Lữ khách trùm mũ</option>
+          </select>
+          <span class="start-micro">Chọn diện mạo nhân vật trước khi vào rừng</span>
+        </div>
+        <div>
+          <div class="start-controls">
+            <div class="start-ctrl-item"><strong>WASD / Click</strong>Di chuyển</div>
+            <div class="start-ctrl-item"><strong>I / M / B</strong>Túi · Bản đồ · Xây</div>
+            <div class="start-ctrl-item"><strong>R / G / Q</strong>Nhặt · Vào nhà · Đổi</div>
+            <div class="start-ctrl-item"><strong>X / H</strong>Lướt né · Hồi sức</div>
+          </div>
+          <span class="start-micro">Hành trình tự động lưu trên trình duyệt này</span>
+        </div>
+      </div>
+
+      <div class="start-col">
+        <section id="save-slot-panel" class="save-slot-panel" aria-label="Bản lưu thế giới">
+          <div class="save-slot-heading"><span>HÀNH TRÌNH CỦA BẠN</span><small id="save-slot-help">Chọn một trong 3 ô lưu thế giới</small></div>
+          <div id="save-slots" class="save-slots"></div>
+          <p id="save-slot-message" class="save-slot-message" role="status"></p>
+        </section>
+        <div>
+          <div class="start-actions">
+            <button id="play-adventure" class="primary-action" disabled>Chơi tiếp</button>
+            <button id="new-adventure" class="secondary-action" disabled>Chơi mới</button>
+            <button id="delete-adventure-slot" class="danger-action" hidden>Xóa bản lưu ô này</button>
+          </div>
+          <span class="start-micro">Chọn ô lưu trống để tạo thế giới mới hoặc tiếp tục ô đã lưu</span>
+        </div>
+        <button hidden id="play-test-mode" class="primary-action">Test 999 · thế giới tạm của quản trị viên</button>
+        <div>
+          <nav class="menu-links" aria-label="Điều hướng chế độ">
+            <a href="/">Trang chủ</a>
+            <a href="/adventure-encyclopedia.html" target="_blank">Bách khoa sinh tồn</a>
+            <button id="save-adventure" type="button">Lưu ngay</button>
+          </nav>
+          <span class="start-micro">Tra cứu công thức, sinh vật và địa danh trong Bách khoa</span>
+        </div>
+      </div>
     </div>
   </section>
   <section id="survival-panel" class="menu-overlay" role="dialog" aria-modal="true" aria-labelledby="survival-title" hidden>
@@ -62,6 +107,7 @@
   </section>
   <!-- Shared renderer bindings; design controls are kept on /openworld.html. -->
   <div hidden aria-hidden="true"><select id="preset-select"></select><input id="seed-input" type="number"><button id="random-seed"></button><button id="respawn-btn"></button><button id="cam-toggle-btn"></button><button id="weather-btn"></button><button id="normal-btn"></button><button id="sun-btn"></button><button id="save-btn"></button><span id="preset-desc"></span><span id="telemetry"></span></div>
-  <script type="module" src="/openworld/openworld.js?v=512612b1d68e"></script>
+  <script type="module" src="/openworld/openworld.js?v=48c174c6976a"></script>
+  <script src="/adventure-start.js?v=fbb2f7240432" defer></script>
 </body>
 </html>

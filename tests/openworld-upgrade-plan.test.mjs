@@ -16,6 +16,13 @@ import {SurvivalState} from '../src/openworld/survival.ts';
 import {ringAt,scaledDamage} from '../src/openworld/difficulty.ts';
 import {townOffers} from '../src/openworld/town-trade.ts';
 import {GamepadInput} from '../src/openworld/gamepad.ts';
+
+test('gamepad LB reports one press and one release, and disconnection cannot confirm a spell',()=>{
+ const input=new GamepadInput(),pad={axes:[0,0,0],buttons:Array.from({length:11},()=>({pressed:false}))};
+ pad.buttons[4].pressed=true;assert.deepEqual(input.sample(pad).pressed,[4]);assert.deepEqual(input.sample(pad).held,[4]);
+ pad.buttons[4].pressed=false;assert.deepEqual(input.sample(pad).released,[4]);assert.deepEqual(input.sample(pad).released,[]);
+ pad.buttons[4].pressed=true;input.sample(pad);const lost=input.sample(null);assert.equal(lost.connected,false);assert.deepEqual(lost.released,[]);
+});
 import {Dodge} from '../src/openworld/dodge.ts';
 import {parseSettings} from '../src/openworld/game-settings.ts';
 import {LruMap} from '../src/openworld/lru.ts';
@@ -53,7 +60,7 @@ test('auto pickup obeys room, height, radius, item conservation and explicit pla
 });
 test('slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight',()=>{
  const s=new AdventureSession();s.initialize(world);const m=[...s.creatures.values()][0];m.hp=1;m.state='recover';m.timer=100;const player={x:m.x+1,y:0,z:m.z};assert.ok(s.beginAction(m,player));tick(s,.4,player);assert.equal(m.hp,0);assert.equal(s.kills,1);
- const due=s.slimeRespawns.get(m.id);assert.ok(due>=3&&due<=5);const copy=AdventureSession.restore(JSON.stringify(s.snapshot()));copy.survival.elapsed=(due-1)*1200;copy.update(.1,{x:m.homeX+35,y:0,z:m.homeZ},world);assert.ok(copy.creatures.get(m.id)?.hp>0);assert.equal(copy.kills,1);
+ const due=s.slimeRespawns.get(m.id);assert.ok(due>=3&&due<=5);const copy=AdventureSession.restore(JSON.stringify(s.snapshot()));copy.survival.elapsed=(due-1)*1200;for(let frame=0;frame<9;frame++)copy.update(.1,{x:m.homeX+35,y:0,z:m.homeZ},world);assert.ok(copy.creatures.get(m.id)?.hp>0);assert.equal(copy.kills,1);
 });
 test('difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight',()=>{
  assert.equal(ringAt(0,0).id,0);assert.equal(scaledDamage(14,50,0),8);assert.equal(ringAt(500,0).hp,1.7);assert.equal(ringAt(500,0,[{x:500,z:0}]).id,1);assert.equal(scaledDamage(14,0,0),0);
@@ -89,6 +96,7 @@ test('new cave enemies telegraph attacks; exploder damage is escapable and range
  const shots=new CaveFauna(5,new Set(),{x:0,z:0},{heightAt:x=>x>2.3&&x<2.7?20:0});shots.animals.set('spitter',spawn('animal_cave_spitter',0,0));for(let i=0;i<40;i++)shots.update(.1,{x:5,y:0,z:0},0,false,n=>damage+=n);assert.equal(damage,0);
 });
 test('cold drains energy before health; hot daytime has real thirst and temperature pressure',()=>{
+ const severe=new SurvivalState();severe.bodyTemperature=33;severe.stamina=10;assert.equal(severe.update(.1,false,false,{temperature:0,sheltered:false,nearFire:false}),0);severe.stamina=0;assert.ok(severe.update(.1,false,false,{temperature:0,sheltered:false,nearFire:false})>0);
  const cold=new SurvivalState();cold.bodyTemperature=34.9;const hp=cold.update(10,false,false,{temperature:.1,sheltered:false,nearFire:false});assert.equal(hp,0);assert.ok(cold.stamina<100);
  const hot=new SurvivalState();hot.setTimeOfDay(13);for(let i=0;i<3000;i++)hot.update(.1,false,false,{temperature:.95,sheltered:false,nearFire:false});assert.ok(hot.bodyTemperature>39.5);assert.ok(hot.thirst<85);
 });

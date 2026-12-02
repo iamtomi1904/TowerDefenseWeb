@@ -1,3 +1,4 @@
+import {chapterGroundSample} from './chapter-ground.ts';
 import {chapterTributary}from './chapter-waterworks.ts';
 import {RoadNetwork} from './roads.ts';
 import {storyFoundations,storyVegetation,storySiteConflict,nearbyStorySites,type StoryFoundation} from './handcrafted-sites.ts';
@@ -462,7 +463,7 @@ export function buildChunkTerrainMesh(
   const topUv: number[] = [];
   const topCol: number[] = [];
   const topIdx: number[] = [];
-  const surfaceUV:number[]=[],surfaceMix:number[]=[],surfaceTile:number[]=[],cliffDepth:number[]=[];
+  const surfaceUV:number[]=[],surfaceMix:number[]=[],surfaceTile:number[]=[],surfaceTint:number[]=[],surfaceBlend:number[]=[],cliffDepth:number[]=[];
 
   const sidePos: number[] = [];
   const sideNorm: number[] = [];
@@ -561,21 +562,12 @@ export function buildChunkTerrainMesh(
         ramp?new THREE.Vector3(ramp.dir==='px'?-sh/ts:ramp.dir==='nx'?sh/ts:0,1,ramp.dir==='pz'?-sh/ts:ramp.dir==='nz'?sh/ts:0).normalize().toArray() as [number,number,number]:[0, 1, 0], tmp, paved ? 1 : 0.25, paved ? 1 : 0.25
       );
       if(p.forestLandscape&&!paved){
-        const groundFamily=(()=>{
-          if(yTop<p.waterLevel-.08)return 0;
-          const sites=p.chapterOne?nearbyStorySites(wx,wz):[];
-          for(const [code,radius,family] of [['L06',15,2],['L05',24,4],['L13',86,3],['L16N',42,5]] as const){
-            const site=sites.find(s=>s.code===code);
-            if(site&&Math.hypot(wx-site.x,wz-site.z)<radius)return family;
-          }
-          if(field.biomeAt(wx,wz,yTop).id==='taiga')return 5;
-          return field.roads.at(wx,wz)?1:0;
-        })();
+        const ground=chapterGroundSample(field,wx,wz,yTop,p.waterLevel),groundFamily=ground.family;
         const vertices=[[x0,z1],[x1,z1],[x1,z0],[x0,z0]],uvs=[[0,0],[1,0],[1,1],[0,1]];
         const tile=(Math.imul(gx,374761393)^Math.imul(gz,668265263)^field.seed)>>>0;
         for(let i=0;i<4;i++){
           const mask=field.surfaceAt(vertices[i][0],vertices[i][1],yTop);
-          surfaceUV.push(...uvs[i]);surfaceMix.push(yTop<p.waterLevel-0.1?1:mask.shore,yTop<p.waterLevel-0.1?0:mask.rock);surfaceTile.push(tile%8+groundFamily*8);
+          surfaceUV.push(...uvs[i]);surfaceMix.push(yTop<p.waterLevel-0.1?1:mask.shore,yTop<p.waterLevel-0.1?0:mask.rock);surfaceTile.push(tile%8+groundFamily*8);surfaceBlend.push(ground.blend);surfaceTint.push(...(ground.tint??[1,1,1]));
         }
       }
       if(p.forestLandscape&&!paved&&yTop>=p.waterLevel-0.1){
@@ -660,6 +652,8 @@ export function buildChunkTerrainMesh(
     topGeo.setAttribute('surfaceUV',new THREE.Float32BufferAttribute(surfaceUV,2));
     topGeo.setAttribute('surfaceMix',new THREE.Float32BufferAttribute(surfaceMix,2));
     topGeo.setAttribute('surfaceTile',new THREE.Float32BufferAttribute(surfaceTile,1));
+    topGeo.setAttribute('surfaceTint',new THREE.Float32BufferAttribute(surfaceTint,3));
+    topGeo.setAttribute('surfaceBlend',new THREE.Float32BufferAttribute(surfaceBlend,1));
   }
   topGeo.setIndex(topIdx);
   const topMesh = new THREE.Mesh(topGeo, topMat);

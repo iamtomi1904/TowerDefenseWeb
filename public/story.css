@@ -11,8 +11,51 @@
 #chapter-spells-toggle{top:170px;bottom:auto}@media(max-width:600px){#chapter-spells-toggle{top:150px;bottom:auto}}
 
 .chapter-test-panel{position:fixed;left:12px;bottom:205px;background:#173b30ed;padding:10px;color:#daefd7;z-index:19;max-width:250px}.chapter-test-panel select,.chapter-test-panel button{display:block;width:100%;margin-top:8px;padding:8px}
-.chapter-memory-veil{position:fixed;inset:0;z-index:13;pointer-events:none;background:linear-gradient(180deg,rgba(255,226,166,.18),rgba(123,83,58,.2)),rgba(198,145,92,.12);mix-blend-mode:color;filter:saturate(.72) sepia(.42);transition:opacity .35s ease}.chapter-memory-veil[hidden]{display:none}
+.chapter-memory-veil{position:fixed;inset:0;z-index:13;pointer-events:none;border:clamp(14px,4vmin,27px) solid transparent;border-image-slice:20;border-image-repeat:stretch;image-rendering:pixelated}.chapter-memory-veil[hidden]{display:none}
 
 .chapter-memory-hud{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#493e2ddd;color:#f5ddae;padding:12px;z-index:17;border:1px solid #bcaa80;max-width:60vw;text-align:center}
 
 .chapter-test-panel{max-height:48vh;overflow:auto;bottom:290px}.chapter-test-panel button{font-size:11px}@media(max-width:700px){.chapter-cave-hint{bottom:258px;max-width:72vw;font-size:12px}.chapter-boss-hud{top:100px}}
+
+/* Native pixel frames retain their 16 px corners at all viewport sizes. */
+.story-moon{display:inline-block;width:24px;height:24px;vertical-align:middle;margin-left:7px;background:url('/openworld-art/chapter-ui/moon-phases.png') no-repeat;image-rendering:pixelated}
+.rune-wheel-dialog{text-align:center;max-width:650px;max-height:92vh}.rune-wheel-dialog h2{margin:4px 0 6px;font-size:26px}.rune-wheel-dialog>p{margin:6px 0;font-size:13px}.rune-wheel{position:relative;margin:12px auto;width:min(330px,60vh,76vw);aspect-ratio:1;background:radial-gradient(circle,#10251ee6 0 27%,transparent 28% 53%,#4c685144 54% 55%,transparent 56%);border-radius:50%}
+.rune-wheel-rune{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:64px;padding:3px!important;margin:0!important;background:#1b302d!important;border:2px solid #53675d!important;border-radius:2px!important}
+.rune-wheel-rune small{font-size:11px;color:#d8e9d6}.rune-wheel-rune[aria-pressed=true]{border-color:#e8c35a!important;background:#3c5140!important;box-shadow:0 0 0 2px #172b24}.rune-wheel-rune.pad-target{outline:3px solid #e8ffff;outline-offset:3px}
+.rune-glyph{display:block;width:32px;height:32px;background-repeat:no-repeat;image-rendering:pixelated}.rune-wheel-preview{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;display:flex;align-items:center;flex-direction:column;gap:6px;font-size:14px}.rune-wheel-preview img{width:64px;height:64px;object-fit:contain}.rune-wheel-preview small{font-size:11px;line-height:1.4}
+@media(max-width:500px){.rune-wheel-rune{width:51px;height:55px}.rune-wheel-dialog{padding:6px}.rune-wheel-dialog p{font-size:12px}.rune-wheel-preview{font-size:12px}.rune-wheel-preview img{width:46px;height:46px}}
+.chapter-buffs{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0 0}.chapter-buff{--buff-remaining:100%;position:relative;display:block!important;flex:0 0 35px;width:35px;height:35px;padding:3px!important;margin:0!important;background:conic-gradient(#9ff3ec var(--buff-remaining),#2c4438 0)!important;border:1px solid #9eb49a;box-shadow:1px 2px #101e19}
+.chapter-buff img{display:block;width:27px;height:27px;object-fit:contain;background:#182a22;image-rendering:pixelated}.chapter-buff b{position:absolute;right:0;bottom:0;font:10px/12px system-ui!important;color:#e8ffff!important;padding:0 2px;background:#142720}
+.buff-pixel-icon{display:block;width:32px;height:32px;background-image:url('/openworld-art/chapter-ui/buff-icons.png');background-repeat:no-repeat;image-rendering:pixelated;transform:scale(.84);transform-origin:top left}.temperature-warning{border-color:#dc8d7e;background:#723f3b!important}
+.chapter-buff.expiring{animation:buff-expiring .65s steps(2,end) infinite}@keyframes buff-expiring{50%{border-color:#f3c677;filter:brightness(1.7)}}@media(prefers-reduced-motion:reduce){.chapter-buff.expiring{animation:none;border-color:#f3c677}}
+.realm-ley{padding:12px 15px;margin:15px 0;border:1px solid #779580;background:#162d25;color:#dfedce}.realm-ley strong,.realm-ley>span{display:block}.realm-ley p{font-size:12px;color:#acc2ab;line-height:1.6}.realm-ley-bar{position:relative;width:240px;max-width:90%;height:28px;margin:8px 0;background:url('/openworld-art/chapter-ui/ley-balance.png') center/100% 100%;image-rendering:pixelated}.realm-ley-bar::after{content:'';position:absolute;left:clamp(5px,var(--ley-value),calc(100% - 7px));top:4px;width:9px;height:14px;background:#d8efbf;border:2px solid #243b2c;transform:translateX(-50%) rotate(25deg);border-radius:0 7px 0 7px}
+.rune-bench-pipeline{border:16px solid transparent!important;border-image:url('/openworld-art/chapter-ui/rune-bench-frame.png') 16 fill stretch!important;padding:10px!important;image-rendering:pixelated}.rune-bench-pipeline.ready .craft-arrow{color:#9ff3ec;text-shadow:0 0 6px #72c9c1}.rune-bench-pipeline.ready .craft-input,.rune-bench-pipeline.ready .craft-output{border-color:#9ff3ec;box-shadow:inset 0 0 7px #72c9c133}
+.chapter-world-map{display:block;width:100%;height:auto;margin:15px 0;image-rendering:pixelated}
+.clue-object{display:block;width:144px;height:144px;object-fit:contain;image-rendering:pixelated;margin:8px auto}.clue-memory-flash{margin:15px 0;padding:14px;text-align:center;border:1px solid #c6a574;background:#493e2d}.clue-memory-flash img{display:block;margin:auto;width:128px;height:128px;object-fit:contain;filter:sepia(.8) saturate(.4)}.clue-memory-flash figcaption{color:#f5ddae;font-style:italic}.journal-clue img{float:right;width:80px;height:80px;object-fit:contain;margin-left:12px;image-rendering:pixelated}.journal-clue::after{content:'';display:block;clear:both}
+.quest-panel{border:16px solid transparent;border-image:url('/openworld-art/chapter-ui/quest-frame.png') 16 fill stretch;border-radius:0;background:none;padding:5px 9px;color:#382c21;box-shadow:3px 5px 0 #14272044}
+.quest-panel small,.quest-panel h2,.quest-panel p,.quest-panel>span{color:#453b2c;text-shadow:none}
+.quest-panel>h2,.quest-panel>p,.quest-panel>span{background:transparent;padding-left:0;padding-right:0}
+.quest-panel summary{background:#d9c48d;border:0;border-bottom:1px solid #a58a56;color:#453b2c;box-shadow:none;padding:6px 0}
+.quest-panel .ember-compass:not([hidden]){color:#335b4e}
+.quest-panel #tutorial-next{background:#815b40;color:#fff0c9;border-color:#5c4430}
+.quest-panel button{background:#815b40;color:#fff0c9;border-color:#5c4430}
+.story-dialog{border:16px solid transparent;border-image:url('/openworld-art/chapter-ui/dialogue-frame.png') 16 fill stretch;border-radius:0;background:none;padding:15px 18px;image-rendering:pixelated}
+.story-dialog img{image-rendering:pixelated}
+.dialogue-portrait{float:right;width:112px;height:136px;object-fit:contain;background:#12251f;border:12px solid transparent;border-image:url('/openworld-art/chapter-ui/dialogue-frame.png') 16 fill stretch;margin:0 0 12px 16px;image-rendering:pixelated}
+.story-dialog{scrollbar-color:#8ba494 #203830;scrollbar-width:thin}
+.story-dialog::-webkit-scrollbar{width:8px}.story-dialog::-webkit-scrollbar-track{background:#203830}.story-dialog::-webkit-scrollbar-thumb{background:#668778;border:2px solid #203830}
+.chapter-pair{border:16px solid transparent;border-image:url('/openworld-art/chapter-ui/rune-bench-frame.png') 16 fill stretch;padding:9px}
+.story-discovery{border:16px solid transparent;border-image:url('/openworld-art/chapter-ui/region-frame.png') 16 fill stretch;background:none;padding:5px 24px;color:#f3dfa7}
+.chapter-boss-hud{border:16px solid transparent;border-image:url('/openworld-art/chapter-ui/boss-frame.png') 16 fill stretch;padding:3px 10px 5px}
+.chapter-boss-hud meter{height:16px;display:block;margin:5px 0}
+.chapter-boss-hud meter::-webkit-meter-bar{background:#1b1820;border:1px solid #a3a39a;border-radius:0}
+.chapter-boss-hud meter::-webkit-meter-optimum-value{background:linear-gradient(#c8324a 35%,#9c2538 35%,#9c2538 70%,#7a1a2a 70%)}
+.chapter-boss-hud[data-shielded=true] meter::-webkit-meter-optimum-value{background:linear-gradient(#c7ef86 35%,#9edf25 35%,#9edf25 70%,#567d31 70%)}
+.chapter-boss-hud meter::-moz-meter-bar{background:#c8324a}
+.chapter-boss-hud[data-shielded=true] meter::-moz-meter-bar{background:#9edf25}
+.story-mana meter{height:16px;appearance:none;border:6px solid transparent;border-top-width:3px;border-bottom-width:3px;border-image:url('/openworld-art/chapter-ui/mana-frame.png') 3 6 fill stretch;border-radius:0;background:none;overflow:visible;image-rendering:pixelated}
+.story-mana meter::-webkit-meter-bar{background:#182b2b;border:0;border-radius:0}
+.story-mana meter::-webkit-meter-optimum-value{background:url('/openworld-art/chapter-ui/mana-fill.png') repeat-x;background-size:4px 100%;border-radius:0}
+.story-mana meter::-moz-meter-bar{background:url('/openworld-art/chapter-ui/mana-fill.png') repeat-x;background-size:4px 100%}
+@media(max-width:600px){.quest-panel{padding:3px 5px}.story-dialog{padding:8px}.chapter-boss-hud{padding:2px 3px;width:66vw}.story-discovery{padding:3px 9px}}
+.chapter-spell-icon{display:inline-block;flex:0 0 32px;width:32px;height:32px;background-image:url('/openworld-art/chapter-ui/spell-icons.png');background-size:224px 32px;image-rendering:pixelated;vertical-align:middle;margin-right:6px}

@@ -1,0 +1,381 @@
+{
+  "seed": 20261125,
+  "chapterOne": true,
+  "generationVersion": 2,
+  "scope": "Authored terrain approaches; does not prove sprite collision, swimming or interior access.",
+  "step": 4,
+  "edgeSample": 2,
+  "radius": 900,
+  "visited": 148880,
+  "targets": [
+    {
+      "id": "lm:l01",
+      "code": "L01",
+      "x": 0,
+      "z": 0,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 0,
+        "z": 0
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l02",
+      "code": "L02",
+      "x": 16,
+      "z": -8,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 16,
+        "z": -8
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l03",
+      "code": "L03",
+      "x": -80,
+      "z": 0,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": -80,
+        "z": 0
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l04",
+      "code": "L04",
+      "x": 70,
+      "z": 50,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 70,
+        "z": 50
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l05",
+      "code": "L05",
+      "x": 116,
+      "z": 80,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 116,
+        "z": 80
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l06",
+      "code": "L06",
+      "x": -18,
+      "z": -172,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": -18,
+        "z": -172
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l07",
+      "code": "L07",
+      "x": -268,
+      "z": -260,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": -268,
+        "z": -260
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l08",
+      "code": "L08",
+      "x": -172,
+      "z": 80,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": -220,
+        "z": 80
+      },
+      "approach": "lake shore; island requires swimming or the moon bridge",
+      "reached": true
+    },
+    {
+      "id": "lm:l09",
+      "code": "L09",
+      "x": 142,
+      "z": -24,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 142,
+        "z": -24
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l10",
+      "code": "L10",
+      "x": 200,
+      "z": -160,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 200,
+        "z": -160
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l11",
+      "code": "L11",
+      "x": 348,
+      "z": -232,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 348,
+        "z": -232
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l12",
+      "code": "L12",
+      "x": 380,
+      "z": -360,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 380,
+        "z": -360
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l12b",
+      "code": "L12b",
+      "x": 420,
+      "z": -380,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 420,
+        "z": -380
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l13",
+      "code": "L13",
+      "x": -470,
+      "z": 450,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": -470,
+        "z": 450
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l13b",
+      "code": "L13b",
+      "x": -458,
+      "z": 474,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": -458,
+        "z": 474
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l14",
+      "code": "L14",
+      "x": 260,
+      "z": 300,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 260,
+        "z": 300
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l15",
+      "code": "L15",
+      "x": 0,
+      "z": -566,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 0,
+        "z": -566
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l16n",
+      "code": "L16N",
+      "x": 80,
+      "z": -630,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 80,
+        "z": -630
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l16e",
+      "code": "L16E",
+      "x": 595,
+      "z": -22,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 595,
+        "z": -22
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l16s",
+      "code": "L16S",
+      "x": 0,
+      "z": 630,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 0,
+        "z": 630
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l16w",
+      "code": "L16W",
+      "x": -619,
+      "z": 26,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": -619,
+        "z": 26
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l17",
+      "code": "L17",
+      "x": 40,
+      "z": -90,
+      "kind": "landmark",
+      "primary": true,
+      "landmarkCenter": {
+        "x": 40,
+        "z": -90
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l18",
+      "code": "L18",
+      "x": -150,
+      "z": -60,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": -150,
+        "z": -60
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l19",
+      "code": "L19",
+      "x": -284,
+      "z": 168,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": -284,
+        "z": 168
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l20",
+      "code": "L20",
+      "x": 232,
+      "z": -314,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": 232,
+        "z": -314
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    },
+    {
+      "id": "lm:l21",
+      "code": "L21",
+      "x": -200,
+      "z": -420,
+      "kind": "landmark",
+      "primary": false,
+      "landmarkCenter": {
+        "x": -200,
+        "z": -420
+      },
+      "approach": "terrain approach; collider/interior/puzzle playthrough remains separate",
+      "reached": true
+    }
+  ],
+  "total": 26,
+  "reached": 26,
+  "missingPrimary": [],
+  "passed": true,
+  "milliseconds": 2527.0121
+}

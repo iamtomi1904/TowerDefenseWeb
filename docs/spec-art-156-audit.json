@@ -1,0 +1,1492 @@
+{
+  "source": "docs/reference-v5/spec.txt · Phần 8",
+  "date": "2026-12-02",
+  "counts": {
+    "source-linked": 155,
+    "deferred-per-spec": 1
+  },
+  "records": [
+    {
+      "id": "A01",
+      "title": "Bệ Đèn Hiệu",
+      "refs": [
+        "public/openworld-art/v39/beacon-altar.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A02",
+      "title": "Lửa lam / xanh",
+      "refs": [
+        "public/openworld-art/v39/beacon-flame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A03",
+      "title": "Bia Ấn Văn",
+      "refs": [
+        "public/openworld-art/v39/rune-stele.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A04",
+      "title": "Cọc ranh giới",
+      "refs": [
+        "public/openworld-art/v40/world/furn_boundary_stake.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A05",
+      "title": "Cổng làng",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-gate-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A06",
+      "title": "Hàng rào",
+      "refs": [
+        "src/openworld/base-dressing-view.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A07",
+      "title": "Đèn cột",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-blue-lantern-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A08",
+      "title": "Bảng nhiệm vụ",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-notice-board.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A09",
+      "title": "Giếng đá",
+      "refs": [
+        "public/openworld-art/v37/world/furn_well.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A10",
+      "title": "Bàn Khắc Ấn",
+      "refs": [
+        "public/openworld-art/v40/world/furn_rune_bench.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A11",
+      "title": "Trụ Ấn Làng",
+      "refs": [
+        "public/openworld-art/v40/world/furn_rune_pillar.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A12",
+      "title": "Cây Hạt Khởi Nguyên",
+      "refs": [
+        "public/openworld-art/v40/world/seed_origin_sprout.png",
+        "public/openworld-art/v40/world/seed_origin_sapling.png",
+        "public/openworld-art/v40/world/seed_origin_awake.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A13",
+      "title": "Nút Mạch",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_leyline_node.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A14",
+      "title": "Sạp chợ",
+      "refs": [
+        "public/openworld-art/origin-life/world/prop_market_stall.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A15",
+      "title": "Thùng gỗ / chồng thùng",
+      "refs": [
+        "public/openworld-art/origin-life/world/prop_barrel_crate_barrel.png",
+        "public/openworld-art/origin-life/world/prop_barrel_crate_stack.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A16",
+      "title": "Cối xay gió",
+      "refs": [
+        "public/openworld-art/origin-life/world/prop_windmill.png",
+        "public/openworld-art/origin-life/actors/prop_windmill_wings.png",
+        "src/openworld/realm-world.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "A17",
+      "title": "Kiện rơm",
+      "refs": [
+        "public/openworld-art/origin-life/world/prop_hay_bale.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B01",
+      "title": "Già Lau và Người Giữ",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_elder_lau.png",
+        "public/openworld-art/origin-life/actors/npc_elder_lau_keeper.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B02",
+      "title": "Bà Mơ",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_herbalist_mo.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B03",
+      "title": "Khải / bị thương",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_hunter_khai.png",
+        "public/openworld-art/v40/world/npc_hunter_khai_wounded.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B04",
+      "title": "Đồng",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_smith_dong.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B05",
+      "title": "Lão Chài",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_fisher_chai.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B06",
+      "title": "Dân làng nam / nữ",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_villager_a.png",
+        "public/openworld-art/origin-life/actors/npc_villager_b.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B07",
+      "title": "Mộc Linh / trưởng / trốn",
+      "refs": [
+        "public/openworld-art/origin-life/actors/npc_moc_linh.png",
+        "public/openworld-art/origin-life/actors/npc_moc_linh_elder.png",
+        "public/openworld-art/origin-life/actors/npc_moc_linh_hide.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B08",
+      "title": "Hồn Lính Gác",
+      "refs": [
+        "public/openworld-art/v40/actors/npc_ghost_watchman.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B09",
+      "title": "Bảy chân dung / hai biểu cảm",
+      "refs": [
+        "public/openworld-art/origin-life/portraits/npc_elder_lau.png",
+        "public/openworld-art/origin-life/portraits/npc_elder_lau-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_elder_lau_keeper.png",
+        "public/openworld-art/origin-life/portraits/npc_elder_lau_keeper-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_herbalist_mo.png",
+        "public/openworld-art/origin-life/portraits/npc_herbalist_mo-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_hunter_khai.png",
+        "public/openworld-art/origin-life/portraits/npc_hunter_khai-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_smith_dong.png",
+        "public/openworld-art/origin-life/portraits/npc_smith_dong-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_fisher_chai.png",
+        "public/openworld-art/origin-life/portraits/npc_fisher_chai-emotion.png",
+        "public/openworld-art/origin-life/portraits/npc_moc_linh_elder.png",
+        "public/openworld-art/origin-life/portraits/npc_moc_linh_elder-emotion.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B10",
+      "title": "Chủng tộc chương sau",
+      "refs": [],
+      "status": "deferred-per-spec",
+      "note": "B10 ghi rõ concept P3, vẽ khi làm vùng; không mở thêm vùng ngoài Rừng Khởi Nguyên."
+    },
+    {
+      "id": "B11",
+      "title": "Bến gỗ / thuyền nan",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-dock-p2.png",
+        "public/openworld-art/v39/ben-lau-woven-boat-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B12",
+      "title": "Giàn phơi cá",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-fish-rack-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B13",
+      "title": "Cổng tre Bến Lau",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-gate-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "B14",
+      "title": "Đèn lồng lam",
+      "refs": [
+        "public/openworld-art/v39/ben-lau-blue-lantern-p2.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C01",
+      "title": "Bảy menhir",
+      "refs": [
+        "public/openworld-art/v40/world/lm_menhir_a.png",
+        "public/openworld-art/v40/world/lm_menhir_b.png",
+        "public/openworld-art/v40/world/lm_menhir_c.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C02",
+      "title": "Bàn Hội đồng",
+      "refs": [
+        "public/openworld-art/v40/world/lm_council_table.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C03",
+      "title": "Bích họa tám người",
+      "refs": [
+        "public/openworld-art/v40/world/lm_mural_eight.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C04",
+      "title": "Tháp Canh",
+      "refs": [
+        "public/openworld-art/v40/world/lm_watchtower_ruin.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C05",
+      "title": "Thiên Cầu",
+      "refs": [
+        "public/openworld-art/v40/world/lm_armillary.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C06",
+      "title": "Tường đổ",
+      "refs": [
+        "public/openworld-art/v39/ruined-wall-low.png",
+        "public/openworld-art/v39/ruined-wall-arch.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C07",
+      "title": "Cầu Đá Cổ",
+      "refs": [
+        "public/openworld-art/v40/world/lm_bridge_old.png",
+        "src/openworld/chapter-crossings.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C08",
+      "title": "Thú Giữ Cầu",
+      "refs": [
+        "public/openworld-art/v39/lm_bridge_guardian.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C09",
+      "title": "Trụ Lam gãy",
+      "refs": [
+        "public/openworld-art/v39/lm_broken_waystone.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C10",
+      "title": "Trụ Lam",
+      "refs": [
+        "public/openworld-art/v39/lm_waystone_base.png",
+        "public/openworld-art/v39/fx_waystone_crystal.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C11",
+      "title": "Người Gieo Hạt",
+      "refs": [
+        "public/openworld-art/v39/lm_seeder_statue.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C12",
+      "title": "Bàn thờ gương",
+      "refs": [
+        "public/openworld-art/v40/world/lm_lake_shrine.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C13",
+      "title": "Đá bước thật / ảo",
+      "refs": [
+        "public/openworld-art/v39/lm_mirror_stepstone_real.png",
+        "public/openworld-art/v39/lm_mirror_stepstone_ghost.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C14",
+      "title": "Gương / cửa rune",
+      "refs": [
+        "public/openworld-art/v40/world/lm_crystal_mirror.png",
+        "public/openworld-art/v40/world/lm_rune_door.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C15",
+      "title": "Đền Chìm",
+      "refs": [
+        "public/openworld-art/v40/world/lm_sunken_shrine.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C16",
+      "title": "Cột Thanh Tẩy",
+      "refs": [
+        "public/openworld-art/v40/world/lm_purify_pillar.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C17",
+      "title": "Mặt nạ trắng",
+      "refs": [
+        "public/openworld-art/v40/world/item_white_mask.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C18",
+      "title": "Giếng Thì Thầm",
+      "refs": [
+        "public/openworld-art/v40/world/lm_whisper_well.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C19",
+      "title": "Người Hóa Mộc",
+      "refs": [
+        "public/openworld-art/v40/world/lm_petrified_person_a.png",
+        "public/openworld-art/v40/world/lm_petrified_person_b.png",
+        "public/openworld-art/v40/world/lm_petrified_person_c.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C20",
+      "title": "Đá lơ lửng",
+      "refs": [
+        "public/openworld-art/v40/world/lm_floating_stone_s.png",
+        "public/openworld-art/v40/world/lm_floating_stone_m.png",
+        "public/openworld-art/v40/world/lm_floating_stone_l.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C21",
+      "title": "Cổng Nguyệt",
+      "refs": [
+        "public/openworld-art/v40/world/lm_moon_gate.png",
+        "public/openworld-art/v40/world/lm_moon_gate_dormant.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C22",
+      "title": "Đèn Rễ",
+      "refs": [
+        "public/openworld-art/v40/world/lm_root_lantern.png",
+        "public/openworld-art/v40/world/lm_root_lantern_on.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C23",
+      "title": "Cổng Biên Giới",
+      "refs": [
+        "public/openworld-art/v40/world/lm_border_gate.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C24",
+      "title": "Cửa Hang Tinh Thạch",
+      "refs": [
+        "public/openworld-art/origin-life/world/lm_cave_crystal_entrance.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C25",
+      "title": "Kính ngắm đỉnh núi",
+      "refs": [
+        "public/openworld-art/v39/summit-telescope.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C26",
+      "title": "Hốc Mộc Linh",
+      "refs": [
+        "public/openworld-art/v40/world/lm_spirit_hollow.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C27",
+      "title": "Trại thợ săn",
+      "refs": [
+        "public/openworld-art/v39/prop_tent_torn.png",
+        "public/openworld-art/v39/hunter-cold-hearth.png",
+        "public/openworld-art/v39/hunter-broken-bow.png",
+        "public/openworld-art/v39/hunter-scarred-trunk.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "C28",
+      "title": "Cây Mẹ ngủ / thức",
+      "refs": [
+        "public/openworld-art/v40/world/lm_mother_tree_sleep.png",
+        "public/openworld-art/v40/world/lm_mother_tree_awake.png",
+        "src/openworld/landmark-sprite-layers.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D01",
+      "title": "Lam Tinh ba cỡ",
+      "refs": [
+        "public/openworld-art/v40/world/nature_lam_crystal_s.png",
+        "public/openworld-art/origin-life/world/nature_lam_crystal_m.png",
+        "public/openworld-art/v40/world/nature_lam_crystal_l.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D02",
+      "title": "Hoa Lam Tinh",
+      "refs": [
+        "public/openworld-art/v40/world/nature_blue_bell.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D03",
+      "title": "Sen Trăng búp / nở",
+      "refs": [
+        "public/openworld-art/v40/world/nature_moon_lotus.png",
+        "public/openworld-art/origin-life/world/nature_moon_lotus_bud.png",
+        "src/openworld/chapter-resources.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D04",
+      "title": "Nấm Mục",
+      "refs": [
+        "public/openworld-art/v40/world/nature_rot_mushroom.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D05",
+      "title": "Rễ bạc / khô / vòm",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_giant_root.png",
+        "public/openworld-art/origin-life/world/nature_giant_root_dry.png",
+        "public/openworld-art/origin-life/world/nature_giant_root_arch.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D06",
+      "title": "Cây chết đầm",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_dead_tree_swamp.png",
+        "src/openworld/chapter-resources.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D07",
+      "title": "Lá súng / hoa",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_lily_pad.png",
+        "src/openworld/water-garden.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D08",
+      "title": "Thác / đảo dòng",
+      "refs": [
+        "public/openworld-art/v39/fx_silver_falls.png",
+        "src/openworld/chapter-waterworks.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D09",
+      "title": "Rễ Mục",
+      "refs": [
+        "public/openworld-art/v40/world/nature_black_root.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D10",
+      "title": "Băng Ký Ức",
+      "refs": [
+        "public/openworld-art/origin-life/world/clue_memory_ice.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "D11",
+      "title": "Thông tuyết",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_snow_pine.png",
+        "src/openworld/chunks.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T01",
+      "title": "Đá cuội",
+      "refs": [
+        "public/openworld-art/v39/chapter-ground-atlas.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T02",
+      "title": "Phiến cổ / rune",
+      "refs": [
+        "public/openworld-art/v39/chapter-ground-atlas.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T03",
+      "title": "Bùn đầm",
+      "refs": [
+        "public/openworld-art/v39/chapter-ground-atlas.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T04",
+      "title": "Đồng hoa",
+      "refs": [
+        "public/openworld-art/v39/chapter-ground-atlas.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T05",
+      "title": "Tuyết",
+      "refs": [
+        "public/openworld-art/v39/chapter-ground-atlas.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T06",
+      "title": "Ruộng cày",
+      "refs": [
+        "public/openworld-art/v39/chapter-farmland.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "T07",
+      "title": "Mạch sáng sáu mảnh",
+      "refs": [
+        "public/openworld-art/v39/chapter-leyline-atlas.png",
+        "src/openworld/leyline-glow.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E01",
+      "title": "Slime rêu",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_moss_slime.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E02",
+      "title": "Slime bùn",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_bog_slime.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E03",
+      "title": "Vua Slime Mục",
+      "refs": [
+        "public/openworld-art/v40/actors/boss_slime_king_rot.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E04",
+      "title": "Thủ Hộ Rễ",
+      "refs": [
+        "public/openworld-art/v40/actors/boss_root_guardian.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E05",
+      "title": "Sói Bạch Mao",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_wolf_alpha.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E06",
+      "title": "Lươn Chúa",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_eel_lord.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E07",
+      "title": "Ma trơi",
+      "refs": [
+        "public/openworld-art/v40/world/spirit_wisp.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E08",
+      "title": "Hồn Mục",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_rot_shade.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E09",
+      "title": "Cóc đầm",
+      "refs": [
+        "public/openworld-art/v40/actors/monster_swamp_toad.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E10",
+      "title": "Đom đóm",
+      "refs": [
+        "public/openworld-art/v40/world/firefly.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E11",
+      "title": "Bướm lam",
+      "refs": [
+        "public/openworld-art/v39/meadow-butterfly.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "E12",
+      "title": "Linh Lộc",
+      "refs": [
+        "public/openworld-art/v40/actors/spirit_deer.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F01",
+      "title": "Tàn Lửa",
+      "refs": [
+        "public/openworld-art/v40/world/beacon_ember.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F02",
+      "title": "Ba Mảnh Ấn",
+      "refs": [
+        "public/openworld-art/v40/world/seal_shard_1.png",
+        "public/openworld-art/v40/world/seal_shard_2.png",
+        "public/openworld-art/v40/world/seal_shard_3.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F03",
+      "title": "Hạt Khởi Nguyên",
+      "refs": [
+        "public/openworld-art/v40/world/origin_seed.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F04",
+      "title": "Lõi tinh lọc",
+      "refs": [
+        "public/openworld-art/v40/world/rot_core_purified.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F05",
+      "title": "Nhựa Đen / Lam",
+      "refs": [
+        "public/openworld-art/v40/world/black_sap.png",
+        "public/openworld-art/v40/world/lam_sap.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F06",
+      "title": "Trang nhật ký",
+      "refs": [
+        "public/openworld-art/v40/world/journal_page.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F07",
+      "title": "Bản đồ cũ",
+      "refs": [
+        "public/openworld-art/origin-life/world/old_map.png",
+        "src/openworld/chapter-items.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F08",
+      "title": "Hiến Chương Làng",
+      "refs": [
+        "public/openworld-art/v40/world/village_charter.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F09",
+      "title": "Tám Đá Ấn",
+      "refs": [
+        "public/openworld-art/v40/world/rune_stone_mam.png",
+        "public/openworld-art/v40/world/rune_stone_hoa.png",
+        "public/openworld-art/v40/world/rune_stone_thuy.png",
+        "public/openworld-art/v40/world/rune_stone_thach.png",
+        "public/openworld-art/v40/world/rune_stone_phong.png",
+        "public/openworld-art/v40/world/rune_stone_re.png",
+        "public/openworld-art/v40/world/rune_stone_nhan.png",
+        "public/openworld-art/v40/world/rune_stone_mon.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F10",
+      "title": "Gậy Rễ",
+      "refs": [
+        "public/openworld-art/v40/world/root_staff.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F11",
+      "title": "Vụn / Lam Tinh",
+      "refs": [
+        "public/openworld-art/v40/world/lam_crystal_shard.png",
+        "public/openworld-art/v40/world/lam_crystal.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F12",
+      "title": "Hoa / sen / nấm đã hái",
+      "refs": [
+        "public/openworld-art/v40/world/blue_bell.png",
+        "public/openworld-art/v40/world/moon_lotus.png",
+        "public/openworld-art/v40/world/rot_mushroom.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F13",
+      "title": "Mặt nạ trắng",
+      "refs": [
+        "public/openworld-art/v40/world/item_white_mask.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F14",
+      "title": "Lông Vũ Vàng",
+      "refs": [
+        "public/openworld-art/v40/world/golden_feather.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F15",
+      "title": "Vảy Bạc",
+      "refs": [
+        "public/openworld-art/v40/world/silver_scale.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F16",
+      "title": "Tượng Thạch Nhân",
+      "refs": [
+        "public/openworld-art/v39/amber_figurine.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F17",
+      "title": "Bùa xương / túi cát",
+      "refs": [
+        "public/openworld-art/v40/world/bone_charm.png",
+        "public/openworld-art/v40/world/red_sand_pouch.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F18",
+      "title": "Mảnh Ký Ức",
+      "refs": [
+        "public/openworld-art/v40/world/memory_fragment.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F19",
+      "title": "Thuốc Linh Lực",
+      "refs": [
+        "public/openworld-art/v40/world/mana_potion.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F20",
+      "title": "Da sói / nanh lươn / gỗ cổ",
+      "refs": [
+        "public/openworld-art/v40/world/alpha_wolf_pelt.png",
+        "public/openworld-art/v40/world/eel_lord_fang.png",
+        "public/openworld-art/v40/world/ancient_wood.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F21",
+      "title": "Lọ đom đóm",
+      "refs": [
+        "public/openworld-art/v40/world/furn_firefly_jar.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F22",
+      "title": "Nhẫn Giữ Đèn",
+      "refs": [
+        "public/openworld-art/origin-life/world/elder_ring.png",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "F23",
+      "title": "Cung của Khải",
+      "refs": [
+        "public/openworld-art/v40/world/hunter_bow_good.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G01",
+      "title": "Vòng niệm",
+      "refs": [
+        "public/openworld-art/v39/spell-cast-ring.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G02",
+      "title": "Tám rune bay",
+      "refs": [
+        "public/openworld-art/chapter-ui/rune-icons.png",
+        "src/openworld/chapter-magic-view.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G03",
+      "title": "Ánh Lam",
+      "refs": [
+        "public/openworld-art/v39/spell-light-orb.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G04",
+      "title": "Gọi Mầm",
+      "refs": [
+        "public/openworld-art/v39/spell-grow-burst.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G05",
+      "title": "Khiên Lá",
+      "refs": [
+        "public/openworld-art/v39/spell-leaf-shield.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G06",
+      "title": "Rễ Trói",
+      "refs": [
+        "public/openworld-art/v39/spell-root-bind.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G07",
+      "title": "Tia / trúng đích",
+      "refs": [
+        "public/openworld-art/v39/spell-bolt.png",
+        "public/openworld-art/v39/spell-bolt-impact.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G08",
+      "title": "Mắt Mạch",
+      "refs": [
+        "public/openworld-art/v39/spell-reveal-pulse.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G09",
+      "title": "Cửa Lam",
+      "refs": [
+        "public/openworld-art/v39/spell-gate.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G10",
+      "title": "Vỡ tinh thể",
+      "refs": [
+        "public/openworld-art/v39/spell-crystal-shatter.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G11",
+      "title": "Giải đố",
+      "refs": [
+        "public/openworld-art/v39/spell-puzzle-success.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G12",
+      "title": "Sương Mục",
+      "refs": [
+        "public/openworld-art/v39/fx_rot_fog.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G13",
+      "title": "Bọt Mục",
+      "refs": [
+        "src/openworld/story-world.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G14",
+      "title": "Mạch sáng",
+      "refs": [
+        "src/openworld/leyline-glow.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G15",
+      "title": "Tia sáng",
+      "refs": [
+        "src/openworld/story-world.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G16",
+      "title": "Tia trăng",
+      "refs": [
+        "public/openworld-art/v39/fx_moon_rays.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G17",
+      "title": "Hạt thức tỉnh",
+      "refs": [
+        "src/openworld/chapter-magic-view.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G18",
+      "title": "Ký ức sepia",
+      "refs": [
+        "src/openworld/chapter-memory.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G19",
+      "title": "Thanh tẩy",
+      "refs": [
+        "public/openworld-art/v39/spell-purify.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G20",
+      "title": "Sóng bùn",
+      "refs": [
+        "public/openworld-art/v39/spell-mud-wave.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G21",
+      "title": "Rễ trồi",
+      "refs": [
+        "public/openworld-art/v39/spell-root-eruption.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G22",
+      "title": "Vệt ma trơi",
+      "refs": [
+        "public/openworld-art/v39/spell-wisp-trail.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G23",
+      "title": "Vòng an toàn",
+      "refs": [
+        "public/openworld-art/v39/fx_beacon_safezone.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "G24",
+      "title": "Phản chiếu",
+      "refs": [
+        "src/openworld/moon-lake.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H01",
+      "title": "mana-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/mana-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H02",
+      "title": "rune-icons",
+      "refs": [
+        "public/openworld-art/chapter-ui/rune-icons.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H03",
+      "title": "spell-icons",
+      "refs": [
+        "public/openworld-art/chapter-ui/spell-icons.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H04",
+      "title": "landmark-icons",
+      "refs": [
+        "public/openworld-art/chapter-ui/landmark-icons.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H05",
+      "title": "quest-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/quest-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H06",
+      "title": "boss-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/boss-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H07",
+      "title": "region-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/region-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H08",
+      "title": "dialogue-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/dialogue-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H09",
+      "title": "moon-phases",
+      "refs": [
+        "public/openworld-art/chapter-ui/moon-phases.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H10",
+      "title": "ley-balance",
+      "refs": [
+        "public/openworld-art/chapter-ui/ley-balance.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H11",
+      "title": "rune-bench-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/rune-bench-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "H12",
+      "title": "world-map-frame",
+      "refs": [
+        "public/openworld-art/chapter-ui/world-map-frame.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V01",
+      "title": "Sồi thu / hoa",
+      "refs": [
+        "src/openworld/props.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V02",
+      "title": "Nấm ba màu",
+      "refs": [
+        "src/openworld/props.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V03",
+      "title": "Ong / tổ",
+      "refs": [
+        "public/openworld-art/origin-life/world/nature_beehive.png",
+        "public/openworld-art/origin-life/creature_bee.png",
+        "src/openworld/bee-swarm.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V04",
+      "title": "Bóng chân",
+      "refs": [
+        "src/openworld/sprite-lighting.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V05",
+      "title": "Buff đếm giờ",
+      "refs": [
+        "public/openworld-art/chapter-ui/buff-icons.png",
+        "src/openworld/chapter-buff-hud.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V06",
+      "title": "Icon / vòng mở bản đồ",
+      "refs": [
+        "public/openworld-art/chapter-ui/landmark-icons.png",
+        "src/openworld/expedition-map.ts"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V07",
+      "title": "Ba cửa hang",
+      "refs": [
+        "public/openworld-art/origin-life/world/prop_cave_mouth_s.png",
+        "public/openworld-art/origin-life/world/prop_cave_mouth_m.png",
+        "public/openworld-art/origin-life/world/prop_cave_mouth_l.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    },
+    {
+      "id": "V08",
+      "title": "Ếch ba hướng",
+      "refs": [
+        "public/openworld-art/origin-life/animal_marsh_frog-atlas.png",
+        "public/openworld-art/origin-life/world/animal_marsh_frog.png"
+      ],
+      "status": "source-linked",
+      "note": "Chưa duyệt từng trạng thái trong cảnh chơi."
+    }
+  ]
+}

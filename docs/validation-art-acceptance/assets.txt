@@ -1,0 +1,1 @@
+Assets catalog built: {"total":657,"inCatalog":413,"inCodexOnly":95,"noEntry":149,"full3Layers":510,"singleImage":116,"missingWorldOrNormal":27,"noCodeRef":59}

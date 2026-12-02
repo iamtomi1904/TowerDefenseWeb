@@ -79,7 +79,7 @@ export function createSpriteNormalTexture(grid: readonly string[]): THREE.DataTe
   return texture;
 }
 
-export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Texture, motion = 0): THREE.MeshStandardMaterial {
+export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Texture, motion = 0,focusDither=true): THREE.MeshStandardMaterial {
   const material = new THREE.MeshStandardMaterial({
     map, normalMap, normalScale: new THREE.Vector2(simpleStyle.value?0.25:1,simpleStyle.value?0.25:1), alphaTest: 0.5,
     side: THREE.DoubleSide, roughness: 1, metalness: 0
@@ -89,10 +89,13 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
   material.onBeforeCompile = shader => {
     shader.uniforms.spriteFocus = focusUniform;shader.uniforms.spriteHover=hoverUniform;
     shader.uniforms.spriteFocusDepth = focusDepthUniform;
+    shader.uniforms.spriteFocusDither={value:focusDither?1:0};
     shader.uniforms.spriteTime = timeUniform;shader.uniforms.spriteWind=forestWind;
     shader.uniforms.spriteMotion = {value: motion};
     shader.uniforms.spriteWater=waterUniform;
     shader.uniforms.spriteSimple=simpleStyle;
+    const image=map.image as {width?:number;height?:number}|undefined,frameSize=image?.width===128&&image?.height===128?128:64;
+    shader.uniforms.spritePixelGrid={value:material.userData.spritePixelGrid??new THREE.Vector2(frameSize,frameSize)};
     shader.uniforms.spriteSurfaceClip={value:material.userData.surfaceClip??new THREE.Vector2()};
     shader.vertexShader = 'uniform float spriteWind;\nuniform float spriteTime;\nuniform float spriteMotion;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
@@ -128,12 +131,12 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
       #endif
       vSpriteWorldY=(modelMatrix*spriteWorld).y;
     `);
-    shader.fragmentShader = 'uniform vec3 spriteHover;\nuniform vec2 spriteSurfaceClip;\nuniform float spriteSimple;\nuniform vec4 spriteFocus;\nuniform float spriteFocusDepth;\nuniform vec2 spriteWater;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.fragmentShader;
+    shader.fragmentShader = 'uniform vec2 spritePixelGrid;\nuniform float spriteFocusDither;\nuniform vec3 spriteHover;\nuniform vec2 spriteSurfaceClip;\nuniform float spriteSimple;\nuniform vec4 spriteFocus;\nuniform float spriteFocusDepth;\nuniform vec2 spriteWater;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.fragmentShader;
     shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>', `
       bool spriteOutline=false;
       #ifdef USE_MAP
         vec2 artUV=vMapUv;
-        if(spriteSimple>0.5)artUV=(floor(artUV*64.0)+0.5)/64.0;
+        if(spriteSimple>0.5)artUV=(floor(artUV*spritePixelGrid)+0.5)/spritePixelGrid;
         vec4 sampledDiffuseColor=texture2D(map,artUV);
         diffuseColor*=sampledDiffuseColor;
         if(spriteHover.z>.5&&distance(vSpriteAnchorXZ,spriteHover.xy)<.08&&sampledDiffuseColor.a<.5){float pixel=1.0/64.0;float edge=max(max(texture2D(map,artUV+vec2(pixel,0.)).a,texture2D(map,artUV-vec2(pixel,0.)).a),max(texture2D(map,artUV+vec2(0.,pixel)).a,texture2D(map,artUV-vec2(0.,pixel)).a));if(edge>.5){spriteOutline=true;diffuseColor=vec4(1.0);}}
@@ -151,12 +154,12 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
     shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #include <alphatest_fragment>
       vec2 focusDelta = (gl_FragCoord.xy - spriteFocus.xy) / spriteFocus.zw;
-      if (vSpriteAnchorDepth < spriteFocusDepth && dot(focusDelta, focusDelta) < 1.0) {
+      if (spriteFocusDither>.5 && vSpriteAnchorDepth < spriteFocusDepth && dot(focusDelta, focusDelta) < 1.0) {
         if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 3.0) < 2.0) discard;
       }
     `);
   };
-  material.customProgramCacheKey = () => 'pixel-sprite-simple-art-v6';
+  material.customProgramCacheKey = () => 'pixel-sprite-native-grid-v7';
   return material;
 }
 

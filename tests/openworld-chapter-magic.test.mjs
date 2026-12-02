@@ -9,6 +9,53 @@ import {ChapterResources} from '../src/openworld/chapter-resources.ts';
 const world={heightAt:()=>0,waterLevel:-2,blocked:()=>false};
 function initiated(){const g=new AdventureSession();TUTORIAL_STEPS.forEach(s=>g.tutorial.mark(s.id));g.story.mark('stele');g.story.mark('ember');g.story.mark('elder');g.house={x:70,y:0,z:50};g.progressStory();return g;}
 function unlock(g){g.chapter.puzzles.guide=3;for(const melody of BELL_MELODIES)for(const note of melody)g.chapter.applyPuzzle(g.chapter.puzzles.bell(note),{x:40,y:0,z:-90});}
+
+test('a mana potion delivers twenty points over ten seconds and cannot stack or restart on reload',()=>{
+ let g=initiated();g.magic.mana=0;g.activeHomestead.add(g.supplies,'mana_potion',2);
+ assert.match(g.chapter.use('mana_potion'),/10 giây/);assert.equal(g.magic.mana,0);
+ g.chapter.use('mana_potion');assert.equal(g.activeHomestead.stock(g.supplies).mana_potion,1);
+ for(let i=0;i<50;i++)g.magic.tick(.1,false,false,false);
+ assert.ok(Math.abs(g.magic.mana-10)<1e-6);g=AdventureSession.restore(JSON.stringify(g.snapshot()));
+ assert.ok(Math.abs(g.magic.buffs.get('mana_potion').remaining-5)<1e-6);
+ for(let i=0;i<51;i++)g.magic.tick(.1,false,false,false);
+ assert.ok(Math.abs(g.magic.mana-20)<1e-6);assert.equal(g.magic.hasBuff('mana_potion'),false);
+});
+
+test('Lotus Soup warms gradually, preserves its timer and never cools an overheated player',()=>{
+ let g=initiated();g.magic.mana=0;g.survival.bodyTemperature=35;g.survival.hunger=50;g.activeHomestead.add(g.supplies,'lotus_soup',2);
+ g.chapter.use('lotus_soup');assert.equal(g.survival.hunger,80);assert.equal(g.survival.bodyTemperature,35);
+ for(let i=0;i<100;i++)g.chapter.tick(.1,{x:70,y:0,z:50},world);
+ assert.ok(Math.abs(g.survival.bodyTemperature-35.5)<1e-6);g=AdventureSession.restore(JSON.stringify(g.snapshot()));
+ g.chapter.use('lotus_soup');assert.equal(g.activeHomestead.stock(g.supplies).lotus_soup,1);
+ for(let i=0;i<101;i++)g.chapter.tick(.1,{x:70,y:0,z:50},world);
+ assert.ok(Math.abs(g.survival.bodyTemperature-36)<1e-6);assert.equal(g.magic.hasBuff('lotus_soup'),false);
+ g.survival.bodyTemperature=39;g.survival.hunger=20;g.chapter.use('lotus_soup');g.chapter.tick(.1,{x:70,y:0,z:50},world);assert.equal(g.survival.bodyTemperature,39);
+});
+test('cleaning the already aligned cave mirrors opens the rune door and leaves rewards once',()=>{
+ const g=initiated(),mirror={x:10,y:0,z:8},drop={x:14,y:0,z:14};
+ const chapter=g.chapter;
+ chapter.puzzles.mirrors=[0,1,2,3];
+ chapter.crystalDrop=drop;
+ chapter.crystalVaultDoor={x:drop.x,z:drop.z-1.65};
+ g.caveActive=true;
+ g.caveSpace='cave:1:420:-380';
+ assert.equal(chapter.cleanCaveMirror(mirror).accepted,false);
+ g.magic.addBuff('light',20);
+ const result=chapter.cleanCaveMirror(mirror);
+ assert.equal(result.solved,'crystal');
+ chapter.applyPuzzle(result,mirror);
+ assert.deepEqual(chapter.effects[0],{id:'purify',at:mirror});
+ assert.equal(chapter.cleanCaveMirror(mirror).accepted,false);
+ assert.equal(g.loot.items.filter(i=>i.quest==='seal_shard_3'&&i.space===g.caveSpace).length,1);
+ assert.equal(g.loot.items.filter(i=>i.quest==='amber_figurine'&&i.space===g.caveSpace).length,1);
+ const shard=g.loot.items.find(i=>i.quest==='seal_shard_3');
+ const outside={...drop,z:drop.z-2};
+ assert.match(g.pickup(outside,shard.id),/Đi qua cửa rune/);
+ g.loot.step(.5);
+ assert.equal(g.autoPickup(outside).length,0);
+ assert.match(g.pickup(drop,shard.id),/Mảnh Ấn/);
+ assert.ok(g.story.shards.has(3));
+});
 test('three bell rounds require following the wisps; wrong notes reset only current melody',()=>{const p=new Puzzles();assert.equal(p.bell(0).accepted,false);[0,1,2].forEach(i=>assert.equal(p.followWisp(i),true));p.bell(0);assert.equal(p.bell(1).wrong,true);assert.equal(p.bellCursor,0);for(const melody of BELL_MELODIES)for(const note of melody)p.bell(note);assert.ok(p.solved.has('bells'));const r=new Puzzles();r.restore(p.snapshot());assert.ok(r.solved.has('bells'));assert.equal(r.bell(0).accepted,false);});
 test('menhir order has two distinct Mầm stones and failure cannot repeatedly spawn ambushes during reset',()=>{const p=new Puzzles();assert.equal(p.menhir(1).ambush,2);assert.equal(p.menhir(1).ambush,undefined);p.tick(3);for(const i of MENHIR_ORDER)p.menhir(i);assert.ok(p.solved.has('circle'));assert.equal(p.reset('circle'),false);});
 test('crystal beam has exactly one ordered four-mirror solution and dirty mirror blocks it',()=>{const p=new Puzzles(),solutions=[];for(let n=0;n<256;n++){p.mirrors=[n%4,Math.floor(n/4)%4,Math.floor(n/16)%4,Math.floor(n/64)%4];p.crystalClean=true;if(p.crystalBeam().reached)solutions.push([...p.mirrors]);}assert.deepEqual(solutions,[[0,1,2,3]]);p.mirrors=solutions[0];p.crystalClean=false;assert.equal(p.crystalBeam().reached,false);});

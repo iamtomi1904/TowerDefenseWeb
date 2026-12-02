@@ -1,0 +1,72 @@
+✖ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (517.557ms)
+✔ resources and enemies reject wrong elevation, out-of-range and repeated swings; moving away cancels impact (95.3661ms)
+✔ building spends nothing for water, occupied, sloped or distant ground (9.6713ms)
+✔ slime telegraphs can be dodged, safe camp takes no damage, death and recovery keep inventory (104.2314ms)
+✔ malformed saves start clean; dead saves restore honestly; exploration streams creatures without resurrecting kills (205.6524ms)
+✔ impact pause preserves the unused fraction of a frame at different frame rates (12.0484ms)
+✔ repeated events cannot stack pauses; menus clear stale feedback without advancing time (2.348ms)
+✔ push presentation eases to exact zero independent of frame subdivision, remains frozen in menu (8.7209ms)
+✔ zero simulation delta changes no AI, swing, survival or reward state (74.7761ms)
+✔ 50 authored resources use their own ground-registered art, excluding water terrain (2736.3982ms)
+✔ every source drops only its authored materials; pickup and save retain all new raw identities (204.2281ms)
+✔ all live nature sprites have matching, varied front-facing unit normals (5246.0822ms)
+✔ forest elevation preserves the camp and produces mountains, connected wet channels and varied stands deterministically (2965.5539ms)
+✔ wildlife designs retain the original species and materials plus the marsh frog (111.6509ms)
+✔ gamepad LB reports one press and one release, and disconnection cannot confirm a spell (32.4757ms)
+✔ starter area has no hostile spawns or damage; legacy camp slimes are retired safely (2344.7913ms)
+✔ missing nearby rivers do not invalidate every starter tree and stone through a distance sentinel (1195.0308ms)
+✔ well-fed safe rest heals a critical player in under two minutes; poison and combat block regeneration (845.6282ms)
+✔ auto pickup obeys room, height, radius, item conservation and explicit player drops (60.4958ms)
+✔ slime populations recover after 2–4 game days, preserve lifetime kills and avoid spawning in sight (39.1351ms)
+✔ difficulty grows away from origin, owned anchors reduce pressure and ring-one slime deals eight (1.8384ms)
+✔ new terrain is dry and flat within the starter ring and has viable towns across five seeds (1378.35ms)
+✔ site sampling retries rejected positions, preserves deterministic order and honours dead zones (3.8701ms)
+✔ frontier towns vary their roads, remain connected and face every entrance toward a road (95.7953ms)
+✔ caves support tiered sizes, connected floors, a modest tutorial and rare deep ore gates (1095.9443ms)
+✔ cave entrances have a 40 percent sector gate and stay away from the starter area except the tutorial (13.0792ms)
+✔ 100,000 discovered cells and pins survive bitmap round trips without a discovery cap (684.0831ms)
+✔ waystone travel charges one cooldown, persists activation and provides a respawn anchor (4.4363ms)
+✔ new cave enemies telegraph attacks; exploder damage is escapable and ranged shots hit walls (14.2396ms)
+✔ cold drains energy before health; hot daytime has real thirst and temperature pressure (67.4212ms)
+✔ merchant specialties are stable, differ between towns, and cannot be flipped for free money (4.8452ms)
+✔ gamepad avoids drift and repeat toggles; dodge spends a bounded cooldown without movement teleportation (4.7588ms)
+✔ settings reject invalid numbers; the LRU evicts incrementally and retains recently used terrain (2.1792ms)
+✔ tutorial, poison duration and the new world profile persist, while dead players cannot collect (8.6701ms)
+✔ natural soil ramps interpolate collision and mesh heights without adding constructed stairs (245.6423ms)
+✔ roads deterministically detour around deep water and reject impassable cliff barriers (48.6412ms)
+✔ zoom, ultrawide coverage, fog and low quality stay within loaded chunk bounds (3.1436ms)
+✔ all three new creatures have nonempty unique sprite frames and matching transparent normal maps (5836.597ms)
+✔ a town recovered from saved homes retains its centre, seed, layout and foundation when terrain is upgraded (59.7578ms)
+✔ saved cave registry keeps only valid doors for the current seed and tolerates damaged saves (3.3186ms)
+✔ leaving a preview cave never removes the real journey active-cave index (143.3153ms)
+✔ remote caves scale health, attacks, drops and ore density, preserving injured monsters on reload (57.4038ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 41
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21007.6783
+
+✖ failing tests:
+
+test at tests\openworld-adventure.test.mjs:15:1
+✖ single-player progression uses drops, stations and a learned blueprint; save preserves a finished house (517.557ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(game.beginAction(target, player))
+  
+      at act (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-adventure.test.mjs:10:10)
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-adventure.test.mjs:37:60)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

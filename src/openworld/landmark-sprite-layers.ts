@@ -1,0 +1,18 @@
+import * as THREE from 'three';
+
+/** UV crops share the original foot origin, so lighting, depth and camera rotation stay aligned. */
+export function spriteLayerGeometry(width:number,height:number,foot:number,minV:number,maxV:number){
+ if(!(width>0&&height>0&&minV>=0&&maxV<=1&&maxV>minV))throw Error('Invalid landmark sprite layer');
+ const geometry=new THREE.PlaneGeometry(width,height*(maxV-minV));
+ geometry.translate(0,height*(foot-1+(minV+maxV)/2),0);
+ const uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,minV+uv.getY(i)*(maxV-minV));uv.needsUpdate=true;
+ return geometry;
+}
+
+export function landmarkGlowIntensity(id:string,daylight:number){
+ if(id==='lm_mother_tree_sleep'||id==='lm_mother_tree_sleep-trunk')return .035+(1-daylight)*.065;
+ if(id.includes('root_lantern_off'))return 0;
+ const magical=['spirit_wisp','lm_root_lantern_on','seed_origin_awake','lm_mother_tree_awake'];
+ const prominent=magical.some(key=>id===key||id===key+'-trunk');
+ return prominent?.35+(1-daylight)*1.05:.12+(1-daylight)*.63;
+}

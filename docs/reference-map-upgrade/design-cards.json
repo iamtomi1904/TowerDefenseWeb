@@ -1,0 +1,464 @@
+{
+  "source": "Nang-cap-hinh-anh-map-Rung-Khoi-Nguyen.docx",
+  "cards": [
+    {
+      "code": "L01",
+      "tier": "S",
+      "visualRadius": 14,
+      "heroRadius": 40,
+      "fadeRadius": 64,
+      "palette": [
+        "#EACB82",
+        "#7FE7E0",
+        "#9FB89B",
+        "#F4EFD9"
+      ],
+      "ground": "Họ nền mới F6 “Khoảng sáng khởi nguyên”: cỏ nhạt + đá lát vỡ ở lõi, chuyển dần sang cỏ thường bằng 6 u trộn ngẫu nhiên (hết viền cứng).",
+      "flora": "Lõi 0 cây to; vành 40 u: 1 cây sồi/ 90 ô quanh vòng, 0,9 hoa chuông trắng-lam/ô ở lõi → 0,5 vành → 0,15 chuyển; 2 bụi dương xỉ/ô vành ngoài; tổng ≈1 100 hoa.",
+      "props": "4 cột đèn đá nhỏ quanh bệ (đối xứng), 8 phiến bia đổ làm “tường” thấp, 3 cụm đá phủ rêu, 2 chiếc ghế đá; không đặt vật trên trục đường L01→L03/L04/L09/L17.",
+      "silhouette": "Cột sáng lam nhạt cao 14 u (chỉ khi đêm hoặc khi quest chủ đang chỉ tới) để người chơi thấy từ 60 u.",
+      "fx": "Đốm tro-lửa bay lên (24 hạt, createMotes), nhịp lửa 3 bậc, vòng rune dưới đất quay 1 vòng/40 s; chỉ cần 2 draw call."
+    },
+    {
+      "code": "L02",
+      "tier": "B",
+      "visualRadius": 6,
+      "heroRadius": 18,
+      "fadeRadius": 28,
+      "palette": [
+        "#5B4630",
+        "#8CBF7A",
+        "#7FE7E0",
+        "#E8DFC4"
+      ],
+      "ground": "Đất rễ nâu sẫm quanh cửa (bán kính 6 u), phủ rễ trắng nổi dần ra rìa.",
+      "flora": "Rễ cây lộ trên mặt đất: 1,2 rễ nhỏ/ô ở lõi; nấm 0,3/ô; không hoa ở lõi, 0,2 hoa chuông/ô ở vùng chuyển.",
+      "props": "Hai rễ khổng lồ vòng cung làm “cổng” (dùng lại nature_giant_root_arch), 3 đèn nấm dẫn đường, bậc đá thấp.",
+      "silhouette": "Hai rễ vòng cung cao 9 u nhìn thấy trên tán cây.",
+      "fx": "Luồng hạt xanh nhạt thoát ra từ cửa hang nhịp thở 4 s (16 hạt)."
+    },
+    {
+      "code": "L03",
+      "tier": "A",
+      "visualRadius": 42,
+      "heroRadius": 76,
+      "fadeRadius": 104,
+      "palette": [
+        "#A8644A",
+        "#D8B574",
+        "#6B8F5E",
+        "#7FB3D9"
+      ],
+      "ground": "Họ nền F7 “sân làng”: đất nện + cỏ thưa, lát đá chỉ ở trục chính; viền làng pha lẫn cỏ bằng chấm rải (dither) 8 u.",
+      "flora": "Vườn rau/ruộng 0,35 ô-ruộng mỗi ô quanh làng; 1 cây ăn quả/ 40 ô trong sân; hàng rào dâu bụt 0,5 đoạn/ô-biên; 0,6 hoa/ô ở sân (hồng, bạc hà).",
+      "props": "Bộ 8 kiểu nhà (Mục 8), hàng rào gỗ, giếng, giá phơi cá, cối xay, đống rơm, cọc buộc thuyền; ≥5 ô giữa hai nhà để thấy sân.",
+      "silhouette": "Ba nóc nhà màu ngói đỏ-xanh khác nhau + khói bếp cao 6 u, có cột cờ vải lam trên nhà hội quán.",
+      "fx": "Khói bếp (14 ống khói × 6 hạt = 84), 18 đèn lam nhấp 3 bậc, 16 đom đóm vườn đêm; tổng ≈ 118 hạt (≤ 120)."
+    },
+    {
+      "code": "L04",
+      "tier": "A",
+      "visualRadius": 30,
+      "heroRadius": 70,
+      "fadeRadius": 100,
+      "palette": [
+        "#C9D98A",
+        "#8FC36B",
+        "#E8C46A",
+        "#7FE7E0"
+      ],
+      "ground": "Cỏ xanh vàng + luống ruộng bậc thang (họ nền F1 hiện dùng cho đường, thêm biến thể “luống”).",
+      "flora": "Ruộng lanh/lúa/bông: 1,4 cây/ô ở lõi, 0,9 vành, 0,25 chuyển; cây to 1/ 120 ô; hàng cây ở bờ ruộng.",
+      "props": "20 đoạn tường ruộng, 4 cọc mốc, 2 giếng, 6 đống rơm, 3 lều canh; đường ranh ruộng chạy ô vuông 8×8 u.",
+      "silhouette": "Sương mỏng trải bậc thang lúc bình minh, tạo dải sáng ngang tầm nhìn.",
+      "fx": "Dải sương trôi (4 mảng dùng fx_* đã có), hạt bình minh tăng từ 18 lên 60."
+    },
+    {
+      "code": "L05",
+      "tier": "A",
+      "visualRadius": 22,
+      "heroRadius": 70,
+      "fadeRadius": 100,
+      "palette": [
+        "#2F6FB8",
+        "#6FC3FF",
+        "#BFE9FF",
+        "#F4EFD9",
+        "#E86FA0"
+      ],
+      "ground": "Họ nền F6 “thảm hoa lam” + F4 hiện có, viền dither 10 u thay cho đường cắt bát giác.",
+      "flora": "Xem Mục 7: 2,2 → 1,5 → 0,35 hoa/ô; ≈5 900 hoa, 6 loài; tỉ lệ có lấp lánh 23 %.",
+      "props": "Trụ gãy giữ nguyên làm tâm; 6 tinh thể lam nhỏ mọc giữa hoa; lối lát đá hoa cương mảnh; 3 tổ ong + 2 rặng ong; cây hoa to 1/ 150 ô.",
+      "silhouette": "Mảng xanh lam lớn nhìn rõ từ 70 u; ban đêm vầng sáng lam hình đĩa quanh trụ gãy.",
+      "fx": "Lấp lánh dấu cộng 360 điểm, gió gợn sóng quét ngang, hạt sáng lam trôi (90), vòng ấn đom đóm; xem Mục 7."
+    },
+    {
+      "code": "L06",
+      "tier": "S",
+      "visualRadius": 16,
+      "heroRadius": 38,
+      "fadeRadius": 58,
+      "palette": [
+        "#5E7F78",
+        "#8CA89C",
+        "#79E8DD",
+        "#2E4B44"
+      ],
+      "ground": "Giữ F2 ở lõi, thêm vành F2→F0 bằng dither 8 u; mặt đá lát vỡ phủ rêu thưa.",
+      "flora": "Lõi: rêu 2/ô; vành 38 u: 8 cây to (sồi/thông) xếp vòng, 0,6 chuông xanh/ô dưới tán; chuyển: dương xỉ 0,4/ô.",
+      "props": "7 phiến đá thấp trước mỗi trụ (đọc được tên ấn), 4 cổng đá nhỏ ở bốn hướng, lối rune lát 3 hàng dẫn tới L18.",
+      "silhouette": "Bảy trụ nghiêng nhìn rõ từ xa; thêm 7 ngọn lửa lam bé trên đỉnh trụ vào ban đêm.",
+      "fx": "Rune trụ nhịp lam 3 bậc suốt đêm (chứ không chỉ khi giải), hồn đom đóm quay 2 vòng, vòng rune nền 7 ô."
+    },
+    {
+      "code": "L07",
+      "tier": "S",
+      "visualRadius": 12,
+      "heroRadius": 34,
+      "fadeRadius": 52,
+      "palette": [
+        "#6E7280",
+        "#9FF3EC",
+        "#C9B58A",
+        "#496A52"
+      ],
+      "ground": "Nền đá granit + cát nhạt, vành 12 u đá vụn rải; viền hòa vào cỏ khô.",
+      "flora": "Dây leo phủ thân tháp (đã có), cây thưa: 1 cây/ 200 ô, cỏ khô 0,5 bụi/ô, hoa dại tím 0,15/ô.",
+      "props": "Bậc thang đá dẫn lên cửa, 3 cột đá gãy, giàn quan sát bằng gỗ nhỏ, 6 phiến chữ khắc dưới chân tháp.",
+      "silhouette": "Ngọn lửa đỉnh tháp (đã có) + chùm 3 tia sáng mảnh chiếu ra bốn phương.",
+      "fx": "Hạt sao bay quanh 3 vòng (36 hạt), vòng rune nền xoay theo vòng thiên cầu; tia sáng đêm."
+    },
+    {
+      "code": "L08",
+      "tier": "S",
+      "visualRadius": 40,
+      "heroRadius": 64,
+      "fadeRadius": 90,
+      "palette": [
+        "#1F4D5B",
+        "#9FF3EC",
+        "#E9F4FF",
+        "#3B6B63"
+      ],
+      "ground": "Bờ cát mịn + sỏi trắng, vành nước nông 6 u trong suốt có sỏi sáng.",
+      "flora": "Sen/ lau sậy 0,5 bụi/ô ở nước nông; cây liễu rủ 1/ 80 ô ở bờ; hoa chuông ánh bạc 0,3/ô.",
+      "props": "Bến gỗ, 12 cọc đá nhô lên mặt nước, 3 cây cầu đá nhỏ nối bước đá gương, đèn lồng nổi.",
+      "silhouette": "Cột sáng nhạt từ trụ gương, phản chiếu thành cột sáng ngược trên mặt nước.",
+      "fx": "Sen phát sáng nhịp thở, đom đóm nước (60), gợn trăng; xem Mục 9."
+    },
+    {
+      "code": "L09",
+      "tier": "B",
+      "visualRadius": 12,
+      "heroRadius": 28,
+      "fadeRadius": 44,
+      "palette": [
+        "#7C8B7F",
+        "#A9C4B0",
+        "#5E7C58"
+      ],
+      "ground": "Bờ kè đá + cỏ ướt.",
+      "flora": "Lau 0,6/ô ở mép nước, rêu 1/ô trên đá.",
+      "props": "Hai cột đèn đá đầu cầu, bia ghi tên, 6 viên đá bước.",
+      "silhouette": "Cổng vòm đá mảnh ở đầu cầu.",
+      "fx": "Khi đã sửa: dải hạt vàng nhạt chạy qua nhịp cầu."
+    },
+    {
+      "code": "L10",
+      "tier": "A",
+      "visualRadius": 22,
+      "heroRadius": 44,
+      "fadeRadius": 64,
+      "palette": [
+        "#4A3B34",
+        "#A89B83",
+        "#C65C3C"
+      ],
+      "ground": "Đất đen than + cỏ cháy, vành 8 u pha lẫn.",
+      "flora": "Gốc cháy 0,3/ô, cây thông xám 1/ 100 ô, cỏ khô 0,4/ô.",
+      "props": "Hàng rào cọc nhọn nửa vòng, 3 lều rách, giá treo da, 4 gốc ngồi, khói bếp tàn.",
+      "silhouette": "Cột khói mảnh cao 8 u.",
+      "fx": "Khói mảnh, tàn lửa bay (20 hạt)."
+    },
+    {
+      "code": "L11",
+      "tier": "S",
+      "visualRadius": 18,
+      "heroRadius": 44,
+      "fadeRadius": 70,
+      "palette": [
+        "#BFE9FF",
+        "#E9F4FF",
+        "#3C5E5A",
+        "#F4EFD9"
+      ],
+      "ground": "Đá ẩm đen + rêu, tuyết lấm tấm, sương dưới chân.",
+      "flora": "Rêu 1,5/ô, dương xỉ 0,6/ô, thông tuyết 1/ 60 ô.",
+      "props": "Cầu gỗ qua dòng, bậc đá, 6 trụ đá có sương.",
+      "silhouette": "Cột sương cao 20 u thấy từ xa.",
+      "fx": "Bụi nước lấp lánh quanh chân thác + cầu vồng nhỏ ban ngày."
+    },
+    {
+      "code": "L12",
+      "tier": "A",
+      "visualRadius": 70,
+      "heroRadius": 110,
+      "fadeRadius": 150,
+      "palette": [
+        "#8D8678",
+        "#E9F4FF",
+        "#5C6A64"
+      ],
+      "ground": "Đá granit nhiều lớp, mạch tuyết ở rìa, đỉnh đá nhọn.",
+      "flora": "Thông thấp 1/ 60 ô ở rìa, địa y 0,8/ô, hoa tuyết 0,2/ô.",
+      "props": "3 mỏm đá cao 12–18 u làm “đỉnh”, bậc đá lên, cờ gió, đài quan sát.",
+      "silhouette": "Ba đỉnh đá cao thấy từ 120 u.",
+      "fx": "Dải mây bay sát đỉnh, tuyết bụi."
+    },
+    {
+      "code": "L12b",
+      "tier": "S",
+      "visualRadius": 8,
+      "heroRadius": 24,
+      "fadeRadius": 36,
+      "palette": [
+        "#6FE3F0",
+        "#B7F3FF",
+        "#2B4A6B",
+        "#E8DFC4"
+      ],
+      "ground": "Đá tinh thể xanh lam + bụi mica phản chiếu.",
+      "flora": "Tinh thể 0,35 cụm/ô ở lõi (đa kích cỡ), rêu phát quang 0,5/ô.",
+      "props": "Cột tinh thể lớn 9–14 u làm “cổng”, 3 chùm tinh thể tròn, đường mòn rải mảnh tinh thể.",
+      "silhouette": "Chùm tinh thể cao 14 u phát sáng thấy từ 80 u.",
+      "fx": "Lấp lánh + tia sáng khúc xạ quét chậm trên mặt tinh thể (xem Mục 9)."
+    },
+    {
+      "code": "L13",
+      "tier": "A",
+      "visualRadius": 90,
+      "heroRadius": 115,
+      "fadeRadius": 145,
+      "palette": [
+        "#3A2E4A",
+        "#7A5C9C",
+        "#9FD07A",
+        "#1C1822"
+      ],
+      "ground": "Bùn đen + vũng nước phản chiếu + vệt rêu độc, 3 sắc độ tím-lục.",
+      "flora": "Cây khô 1/ 40 ô, nấm thối 0,5/ô, rễ đen nổi 0,3/ô.",
+      "props": "Cầu gỗ mục nối đảo nhỏ, cọc đèn ma, xương thú.",
+      "silhouette": "Cột sương tím + ánh đèn ma xa.",
+      "fx": "Đèn ma di chuyển (30), sương tầng."
+    },
+    {
+      "code": "L13b",
+      "tier": "S",
+      "visualRadius": 18,
+      "heroRadius": 42,
+      "fadeRadius": 62,
+      "palette": [
+        "#47316A",
+        "#B6E37E",
+        "#D9C58A"
+      ],
+      "ground": "Đá lát chìm nước nông, rêu phát quang.",
+      "flora": "Rêu phát quang 1,5/ô, sen thối 0,4/ô.",
+      "props": "4 cột đổ, bậc thang nửa chìm, đèn đá, hàng cọc.",
+      "silhouette": "Chùm sáng tím từ bể lên cao 18 u.",
+      "fx": "Cột hạt nổi lên từ bể, rune trên vách."
+    },
+    {
+      "code": "L14",
+      "tier": "A",
+      "visualRadius": 28,
+      "heroRadius": 50,
+      "fadeRadius": 72,
+      "palette": [
+        "#8A8161",
+        "#C8BE9C",
+        "#5F6F52"
+      ],
+      "ground": "Cỏ khô + đất lộ, gò đá.",
+      "flora": "Cỏ cao 0,8/ô, bụi gai 0,3/ô.",
+      "props": "Xương thú lớn, dấu móng, bãi lông, đá canh cao.",
+      "silhouette": "Đá canh cao 10 u trên đỉnh đồi.",
+      "fx": "Mắt sói phản quang (2 điểm đỏ) đêm."
+    },
+    {
+      "code": "L15",
+      "tier": "S",
+      "visualRadius": 55,
+      "heroRadius": 90,
+      "fadeRadius": 125,
+      "palette": [
+        "#6D4B2F",
+        "#9FF3B0",
+        "#D9FFB0",
+        "#2E5B3A"
+      ],
+      "ground": "Đất rễ nâu, rễ nổi trên mặt, rêu phát quang.",
+      "flora": "Rễ nổi 0,3/ô, nấm phát quang 0,6/ô, hoa chuông 0,7→0,4→0,1/ô.",
+      "props": "12 rễ khổng lồ vòng cung, 6 trụ đá ghi dấu, hồ nhựa lam nhỏ dưới tán.",
+      "silhouette": "Tán cây vượt khỏi mọi cây khác; ban đêm toả quầng lục.",
+      "fx": "Mưa hạt lục (120), lấp lánh lá (140), nhịp sáng 0,5 Hz."
+    },
+    {
+      "code": "L16N",
+      "tier": "B",
+      "visualRadius": 12,
+      "heroRadius": 30,
+      "fadeRadius": 48,
+      "palette": [
+        "#7B589D",
+        "#C9B5E8",
+        "#5C4A6B"
+      ],
+      "ground": "Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.",
+      "flora": "Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.",
+      "props": "Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.",
+      "silhouette": "Hai cột sáng tím mảnh cao 12 u.",
+      "fx": "Màn gợn sóng (shader), hạt tím trôi ngang (30)."
+    },
+    {
+      "code": "L16E",
+      "tier": "B",
+      "visualRadius": 12,
+      "heroRadius": 30,
+      "fadeRadius": 48,
+      "palette": [
+        "#7B589D",
+        "#C9B5E8",
+        "#5C4A6B"
+      ],
+      "ground": "Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.",
+      "flora": "Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.",
+      "props": "Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.",
+      "silhouette": "Hai cột sáng tím mảnh cao 12 u.",
+      "fx": "Màn gợn sóng (shader), hạt tím trôi ngang (30)."
+    },
+    {
+      "code": "L16S",
+      "tier": "B",
+      "visualRadius": 12,
+      "heroRadius": 30,
+      "fadeRadius": 48,
+      "palette": [
+        "#7B589D",
+        "#C9B5E8",
+        "#5C4A6B"
+      ],
+      "ground": "Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.",
+      "flora": "Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.",
+      "props": "Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.",
+      "silhouette": "Hai cột sáng tím mảnh cao 12 u.",
+      "fx": "Màn gợn sóng (shader), hạt tím trôi ngang (30)."
+    },
+    {
+      "code": "L16W",
+      "tier": "B",
+      "visualRadius": 12,
+      "heroRadius": 30,
+      "fadeRadius": 48,
+      "palette": [
+        "#7B589D",
+        "#C9B5E8",
+        "#5C4A6B"
+      ],
+      "ground": "Bệ đá lát tròn 12 u + viền cỏ/ cát cùng sinh quần.",
+      "flora": "Bụi thấp 0,4/ô, 6 cây mốc/vòng 12 u.",
+      "props": "Hai tháp đá nhỏ + 6 cọc vải tím mỗi bên tạo “bức tường mờ” dài 24 u, biển chỉ đường.",
+      "silhouette": "Hai cột sáng tím mảnh cao 12 u.",
+      "fx": "Màn gợn sóng (shader), hạt tím trôi ngang (30)."
+    },
+    {
+      "code": "L17",
+      "tier": "S",
+      "visualRadius": 20,
+      "heroRadius": 42,
+      "fadeRadius": 62,
+      "palette": [
+        "#7A5C3A",
+        "#CA9E54",
+        "#79A79F",
+        "#9D96B5"
+      ],
+      "ground": "Đất mùn + rễ nổi, vòng nấm.",
+      "flora": "Nấm 0,5/ô, chuông xanh 0,9→0,5→0,1/ô, dương xỉ 0,7/ô.",
+      "props": "Cầu thang rễ, đèn vỏ ốc, 5 chòi nhỏ Mộc Linh, vòng nấm.",
+      "silhouette": "Vòng đèn vỏ ốc nhiều màu nhìn thấy từ xa lúc tối.",
+      "fx": "Đèn vỏ ốc nhấp nháy khác pha, hạt bụi vàng."
+    },
+    {
+      "code": "L18",
+      "tier": "S",
+      "visualRadius": 12,
+      "heroRadius": 30,
+      "fadeRadius": 46,
+      "palette": [
+        "#5B7C75",
+        "#9FF3EC",
+        "#C9D9C2"
+      ],
+      "ground": "Đá lát tròn 10 u + rêu.",
+      "flora": "Chuông xanh 0,5/ô, dương xỉ 0,5/ô.",
+      "props": "Bậc đá vòng, 4 đèn đá, dây chuông gió.",
+      "silhouette": "Cột hơi sáng mảnh cao 8 u.",
+      "fx": "Vòng rune trên miệng giếng + hạt thì thầm 3 bậc."
+    },
+    {
+      "code": "L19",
+      "tier": "S",
+      "visualRadius": 24,
+      "heroRadius": 50,
+      "fadeRadius": 74,
+      "palette": [
+        "#3E4F44",
+        "#C9D9C2",
+        "#9FF3B0",
+        "#8A6B4E"
+      ],
+      "ground": "Đất mùn đen + cỏ bạc, viền dither.",
+      "flora": "Chuông ký ức 1,0→0,6→0,1/ô, dây leo 0,3/ô, bụi bạc 0,5/ô.",
+      "props": "Hàng rào dây leo, vòm cổng gỗ, đèn lồng giấy, bia tên.",
+      "silhouette": "Quầng sáng trắng bạc quanh vườn khi đêm.",
+      "fx": "Mỗi người hóa mộc phát đốm khác pha; lá bạc 40; mưa hạt bạc."
+    },
+    {
+      "code": "L20",
+      "tier": "S",
+      "visualRadius": 28,
+      "heroRadius": 58,
+      "fadeRadius": 84,
+      "palette": [
+        "#3B3D55",
+        "#6FC3FF",
+        "#BFE9FF",
+        "#4F6B52"
+      ],
+      "ground": "Đá nứt tối + rêu, bóng đổ tối dưới mỗi đá.",
+      "flora": "Cây bay lơ lửng 1/ 80 ô, rêu 0,8/ô.",
+      "props": "18 viên đá lơ lửng (3 cỡ), xích sáng nối chúng, tinh thể lớn ở trung tâm.",
+      "silhouette": "Chùm đá lơ lửng thấy từ 100 u, bóng đổ lệch.",
+      "fx": "Đá bồng bềnh biên độ 0,6–1 u, xích sáng chạy, hạt lên."
+    },
+    {
+      "code": "L21",
+      "tier": "S",
+      "visualRadius": 18,
+      "heroRadius": 48,
+      "fadeRadius": 72,
+      "palette": [
+        "#BFD3EC",
+        "#E9F4FF",
+        "#6C7FA8",
+        "#2A3350"
+      ],
+      "ground": "Đá lát trăng bạc + cỏ nhạt, vành 12 u pha dithered.",
+      "flora": "Chuông trăng trắng 0,6→0,3→0,05/ô, dương xỉ bạc 0,4/ô, 6 cây liễu bạc.",
+      "props": "8 cột đá nhỏ quanh bệ (bát giác), 3 phiến chòm sao, hồ gương nhỏ trước cổng.",
+      "silhouette": "Cột sáng bạc cao 22 u (đêm) và vầng trăng lơ lửng trong vòng cổng.",
+      "fx": "Vòng rune quay, cột sáng, 90 lấp lánh, cổng thở sáng cả khi “ngủ” (mức 15 %)."
+    }
+  ]
+}

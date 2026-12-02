@@ -1,11 +1,12 @@
 import {isBeaverCaveDoor}from './chapter-waterworks.ts';
 import {carveCrystalChamber,WOLF_CAVE_DOOR,deepCavePoints} from './chapter-cave-layout.ts';
-import {ringAt} from './difficulty.ts';
+import {ringAt,chapterRingAt} from './difficulty.ts';
 import {gameSettings} from './game-settings.ts';
 import {CaveFauna}from './cave-fauna.ts';
 import {caveSpawns} from './cave-spawns.ts';
 import {redrawnProp} from './sprite-assets.ts';
 import {createLitSpriteMaterial} from './sprite-lighting.ts';
+import {createCaveMouth} from './cave-mouth.ts';
 import * as THREE from 'three';
 import {TerrainField} from './terrain.ts';
 import {CAVE_DOOR,caveSeed,generateCave,generateCaveLegacy,caveFloorHeight} from './cave-layout.ts';
@@ -16,11 +17,11 @@ export class CaveWorld {
  private sightLight=new THREE.PointLight('#b7c4dd',4,24,1.4);
  readonly root=new THREE.Group();readonly portal=new THREE.Group();readonly terrain:TerrainField;
  readonly chapterRoom:{x:number;z:number}|null;readonly layout;readonly nodes;readonly spaceId;private nodeViews=new Map<string,THREE.Mesh>();active=false;private returned={x:16,z:-4};private key:string;private layoutVersion=2;
- readonly door:{x:number;z:number};constructor(field:TerrainField,door={...CAVE_DOOR}){this.door=door;
-  this.key='forest-cave:'+field.seed+':'+door.x+':'+door.z;let existing:unknown;try{if(typeof location==='undefined'||new URLSearchParams(location.search).get('preview')!=='1')existing=JSON.parse(localStorage.getItem(this.key)??'null');}catch{}if(existing&&typeof existing==='object'&&(!('layoutVersion'in existing)||existing.layoutVersion===1))this.layoutVersion=1;this.layout=this.layoutVersion===1?generateCaveLegacy(caveSeed(field.seed,door.x,door.z)):generateCave(caveSeed(field.seed,door.x,door.z),(door.x===16&&door.z===-8)||isBeaverCaveDoor(door));this.chapterRoom=door.x===420&&door.z===-380?carveCrystalChamber(this.layout):null;this.spaceId=('cave:'+field.seed+':'+door.x+':'+door.z) as `cave:${string}`;this.nodes=caveSpawns(caveSeed(field.seed,door.x,door.z),this.layout,ringAt(door.x,door.z).loot).filter(n=>!this.chapterRoom||Math.abs(n.x-this.chapterRoom.x)>6||Math.abs(n.z-this.chapterRoom.z)>6);
+ readonly door:{x:number;z:number};constructor(field:TerrainField,door={...CAVE_DOOR}){this.door=door;const ringForCave=field.preset.chapterOne?chapterRingAt:ringAt;
+  this.key='forest-cave:'+field.seed+':'+door.x+':'+door.z;let existing:unknown;try{if(typeof location==='undefined'||new URLSearchParams(location.search).get('preview')!=='1')existing=JSON.parse(localStorage.getItem(this.key)??'null');}catch{}if(existing&&typeof existing==='object'&&(!('layoutVersion'in existing)||existing.layoutVersion===1))this.layoutVersion=1;this.layout=this.layoutVersion===1?generateCaveLegacy(caveSeed(field.seed,door.x,door.z)):generateCave(caveSeed(field.seed,door.x,door.z),(door.x===16&&door.z===-8)||isBeaverCaveDoor(door));this.chapterRoom=door.x===420&&door.z===-380?carveCrystalChamber(this.layout):null;this.spaceId=('cave:'+field.seed+':'+door.x+':'+door.z) as `cave:${string}`;this.nodes=caveSpawns(caveSeed(field.seed,door.x,door.z),this.layout,ringForCave(door.x,door.z).loot).filter(n=>!this.chapterRoom||Math.abs(n.x-this.chapterRoom.x)>6||Math.abs(n.z-this.chapterRoom.z)>6);
   this.terrain=new TerrainField({...field.preset,forestLandscape:false,waterLevel:-100},field.seed);
   const open=(x:number,z:number)=>{const size=this.layout.size,gx=Math.floor(x/2)+size/2,gz=Math.floor(z/2)+size/2;return gx>=0&&gx<size&&gz>=0&&gz<size&&this.layout.cells.has(gz*size+gx);};
-  const floorHeight=(x:number,z:number)=>caveFloorHeight(caveSeed(field.seed,door.x,door.z),Math.floor(x/2)*2+1,Math.floor(z/2)*2+1,this.layout.entry);this.terrain.heightAt=(x,z)=>open(x,z)?floorHeight(x,z):20;for(const n of this.nodes)n.y=floorHeight(n.x,n.z);this.fauna=new CaveFauna(caveSeed(field.seed,door.x,door.z),this.layout.cells,this.layout.entry,this.terrain,this.layout.size,this.layout.version===1?'legacy':this.layout.tier,this.layout.version===1?undefined:ringAt(door.x,door.z));if(this.chapterRoom)for(const [id,m]of this.fauna.animals)if(Math.hypot(m.x-this.chapterRoom.x,m.z-this.chapterRoom.z)<18)this.fauna.animals.delete(id);if(door.x===WOLF_CAVE_DOOR.x&&door.z===WOLF_CAVE_DOOR.z)this.fauna.configureWolfDen(deepCavePoints(this.layout).slice(1,3));
+  const floorHeight=(x:number,z:number)=>caveFloorHeight(caveSeed(field.seed,door.x,door.z),Math.floor(x/2)*2+1,Math.floor(z/2)*2+1,this.layout.entry);this.terrain.heightAt=(x,z)=>open(x,z)?floorHeight(x,z):20;for(const n of this.nodes)n.y=floorHeight(n.x,n.z);this.fauna=new CaveFauna(caveSeed(field.seed,door.x,door.z),this.layout.cells,this.layout.entry,this.terrain,this.layout.size,this.layout.version===1?'legacy':this.layout.tier,this.layout.version===1?undefined:ringForCave(door.x,door.z));if(this.chapterRoom)for(const [id,m]of this.fauna.animals)if(Math.hypot(m.x-this.chapterRoom.x,m.z-this.chapterRoom.z)<18)this.fauna.animals.delete(id);if(door.x===WOLF_CAVE_DOOR.x&&door.z===WOLF_CAVE_DOOR.z)this.fauna.configureWolfDen(deepCavePoints(this.layout).slice(1,3));
   const block=(root:THREE.Group,w:number,h:number,d:number,c:string,x:number,y:number,z:number)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:1}));m.position.set(x,y,z);m.receiveShadow=true;root.add(m);return m;};
   const floor=new THREE.InstancedMesh(new THREE.BoxGeometry(1.97,.35,1.97),new THREE.MeshStandardMaterial({color:'#ac8066',roughness:1}),this.layout.cells.size);
   const walls=new Set<string>();let i=0;const matrix=new THREE.Matrix4();
@@ -34,9 +35,9 @@ export class CaveWorld {
   block(this.portal,4.6,3.5,2.4,'#6d7468',0,1.5,-.8);block(this.portal,2.5,2.6,.08,'#10151a',0,1.2,.43);
   for(const x of [-1.5,1.5])block(this.portal,.3,2.9,.4,'#8d573c',x,1.35,.6);
   block(this.portal,3.5,.35,.5,'#aa7450',0,2.9,.6);block(this.portal,2.5,.1,2,'#c6a573',0,.03,1.4);
-  const art=redrawnProp('cave_entrance');if(art){for(const child of [...this.portal.children]){const mesh=child as THREE.Mesh;mesh.geometry.dispose();(mesh.material as THREE.Material).dispose();this.portal.remove(child);}const g=new THREE.PlaneGeometry(7,7);g.translate(0,3.5,0);const sprite=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));sprite.layers.set(1);sprite.name='cave-mouth';this.portal.add(sprite);}
+  const mouth=createCaveMouth(field.seed,door);if(mouth){for(const child of [...this.portal.children]){const mesh=child as THREE.Mesh;mesh.geometry.dispose();(mesh.material as THREE.Material).dispose();this.portal.remove(child);}this.portal.add(mouth);}
  }
- faceCamera(camera:THREE.Camera){for(const m of this.nodeViews.values())camera.getWorldQuaternion(m.quaternion);}
+ faceCamera(camera:THREE.Camera){for(const m of this.nodeViews.values())camera.getWorldQuaternion(m.quaternion);const mouth=this.portal.getObjectByName('cave-mouth');if(mouth)camera.getWorldQuaternion(mouth.quaternion);}
  updateVisibility(p:{x:number;y:number;z:number}){this.sightLight.position.set(p.x,p.y+4,p.z);this.sightLight.intensity=3+gameSettings.caveBrightness*8;}
  take(id:string){const n=this.nodes.find(n=>n.id===id);if(n)n.taken=true;const m=this.nodeViews.get(id);if(m)m.visible=false;}
  near(p:{x:number;z:number}){return Math.hypot(p.x-this.door.x,p.z-this.door.z-2)<4;}

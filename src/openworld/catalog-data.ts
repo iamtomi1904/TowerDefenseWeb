@@ -1545,6 +1545,13 @@ export const CATALOG_RECIPES = {
     "station": "workbench",
     "seconds": 12,
     "count": 1,
+    "alternatives": [
+      {
+        "branch": 1,
+        "fiber": 2,
+        "beeswax": 1
+      }
+    ],
     "id": "torch",
     "name": "Đuốc gỗ",
     "kind": "consumable",
@@ -1593,6 +1600,9 @@ export const CATALOG_RECIPES = {
       },
       {
         "raw_eel_meat": 1
+      },
+      {
+        "frog_legs": 1
       }
     ],
     "id": "cooked_meat",
@@ -2124,6 +2134,13 @@ export const CATALOG_RECIPES = {
     "station": "campfire",
     "seconds": 12,
     "count": 1,
+    "alternatives": [
+      {
+        "moon_lotus": 1,
+        "honey": 1,
+        "clean_water": 1
+      }
+    ],
     "id": "lotus_soup",
     "name": "Canh Sen",
     "kind": "consumable",
@@ -3609,7 +3626,14 @@ export const CATALOG_PROCESSING = {
       "torch": 1
     },
     "station": "workbench",
-    "seconds": 12
+    "seconds": 12,
+    "alternatives": [
+      {
+        "branch": 1,
+        "fiber": 2,
+        "beeswax": 1
+      }
+    ]
   },
   "cooked_meat": {
     "name": "Thịt nướng",
@@ -3657,6 +3681,9 @@ export const CATALOG_PROCESSING = {
       },
       {
         "raw_eel_meat": 1
+      },
+      {
+        "frog_legs": 1
       }
     ]
   },
@@ -3928,7 +3955,14 @@ export const CATALOG_PROCESSING = {
       "lotus_soup": 1
     },
     "station": "campfire",
-    "seconds": 12
+    "seconds": 12,
+    "alternatives": [
+      {
+        "moon_lotus": 1,
+        "honey": 1,
+        "clean_water": 1
+      }
+    ]
   },
   "remelt_glass": {
     "name": "Nấu lại bình thủy tinh",
@@ -4221,7 +4255,10 @@ export const CATALOG_MATERIALS = {
   "toad_skin": "Da cóc đầm",
   "toad_slime": "Dịch nhờn cóc",
   "tanned_leather": "Da đã thuộc",
-  "lotus_soup": "Canh Sen"
+  "lotus_soup": "Canh Sen",
+  "honey": "Mật Ong Rừng",
+  "beeswax": "Sáp Ong",
+  "frog_legs": "Chân Ếch"
 } as const;
 export const CATALOG_FURNITURE = {
   "workbench": {
@@ -8602,12 +8639,12 @@ export const ITEM_METADATA = {
   },
   "mana_potion": {
     "name": "Thuốc Linh Lực",
-    "description": "Hồi 20 Nguyên khí. Chỉ uống khi chưa đầy.",
+    "description": "Hồi 20 Nguyên khí trong 10 giây. Không dùng chồng khi hiệu ứng còn hoạt động.",
     "group": "Hồi phục Ấn Văn",
     "rarity": "Linh Mạch",
     "stack": 20,
     "sources": "",
-    "uses": "Hồi 20 Nguyên khí.",
+    "uses": "Hồi dần 20 Nguyên khí trong 10 giây; không cộng dồn cùng loại.",
     "tool": "",
     "power": 0
   },
@@ -9020,12 +9057,12 @@ export const ITEM_METADATA = {
   },
   "lotus_soup": {
     "name": "Canh Sen",
-    "description": "Canh sen và cá làm ấm, hồi 25 Nguyên khí và 30 độ no. Học sau khi hái Sen Trăng.",
+    "description": "Canh sen và cá hồi 30 độ no ngay; trong 20 giây hồi 25 Nguyên khí và làm ấm 1°C. Học sau khi hái Sen Trăng.",
     "group": "Món ăn",
     "rarity": "Linh Mạch",
     "stack": 20,
     "sources": "",
-    "uses": "Làm ấm 1°C, tối đa 37°C; +25 Nguyên khí, +30 no.",
+    "uses": "Trong 20 giây: làm ấm 1°C tối đa 37°C và hồi 25 Nguyên khí; +30 no ngay. Không cộng dồn cùng loại.",
     "tool": "",
     "power": 0
   },
@@ -9071,6 +9108,83 @@ export const ITEM_METADATA = {
     "sources": "",
     "uses": "Thưởng cứu Khải; chỉ chế lại sau nhiệm vụ.",
     "tool": "",
+    "power": 0
+  },
+  "nature_beehive": {
+    "name": "Tổ Ong Rừng",
+    "description": "Tổ ong sáp vàng treo trên nhánh cây thấp quanh Đồng Hoa Lam Tinh. Ong kiếm ăn ban ngày và bảo vệ tổ khi bị đánh.",
+    "group": "Tài nguyên động vật",
+    "rarity": "Ít gặp",
+    "stack": 1,
+    "sources": "Rừng ôn đới, bìa đồng hoa; không sinh dưới nước hoặc vùng tuyết.",
+    "uses": "Lấy mật và sáp; ong đuổi 5 giây sau khi tổ rơi.",
+    "tool": "Tay không; đánh 5 lần",
+    "power": 0
+  },
+  "honey": {
+    "name": "Mật Ong Rừng",
+    "description": "Mật vàng còn bám trên mảnh tổ, nhặt sau khi đánh Tổ Ong Rừng. Không cần có bình chứa để thu mảnh tổ.",
+    "group": "Nguyên liệu ăn được",
+    "rarity": "Phổ biến",
+    "stack": 40,
+    "sources": "Đánh tổ ong ở bìa Đồng Hoa Lam Tinh rồi nhặt vật rơi.",
+    "uses": "+10 no ngay và hồi 30 thể lực trong 30 giây. Không dùng chồng cùng loại. Có thể nấu Canh Sen ngọt.",
+    "tool": "",
+    "power": 0
+  },
+  "beeswax": {
+    "name": "Sáp Ong",
+    "description": "Mảnh sáp vàng nhạt lấy từ tổ ong sau khi lấy mật. Không ăn được; làm chất kết dính và nhiên liệu.",
+    "group": "Vật liệu tự nhiên",
+    "rarity": "Phổ biến",
+    "stack": 60,
+    "sources": "Một phần sáp rơi cùng mật khi đánh vỡ Tổ Ong Rừng.",
+    "uses": "Dùng thay nhiên liệu kết dính khi chế đuốc tại bàn thao tác.",
+    "tool": "",
+    "power": 0
+  },
+  "animal_marsh_frog": {
+    "name": "Ếch Đầm",
+    "description": "Ếch nhỏ vô hại, lưng ô liu, bụng kem, mắt vàng. Nghỉ phồng má bên bờ rồi nhảy xuống nước khi người tới gần.",
+    "group": "Bán thủy sinh",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "Bờ hồ, sông và đầm cạn; nước sâu không quá 1,5 đơn vị, không sống trên tuyết.",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "frog_legs": {
+    "name": "Chân Ếch",
+    "description": "Thịt ếch còn sống, thu từ Ếch Đầm; phải chế biến trước khi ăn.",
+    "group": "Nguyên liệu thực phẩm",
+    "rarity": "Phổ biến",
+    "stack": 40,
+    "sources": "Ếch Đầm sống ở bờ nước cạn; dùng vũ khí, nhặt vật rơi bằng R.",
+    "uses": "Nướng tại lửa trại thành Thịt nướng, dùng nguyên liệu thay thế. Không ăn sống.",
+    "tool": "",
+    "power": 0
+  },
+  "nature_lam_crystal_m": {
+    "name": "Lam Tinh vừa",
+    "description": "Cụm năm tinh thể lam mọc trên đá xám trong Hang Tinh Thạch. Nằm trên nền hang thật, ngoài phòng gương và cửa rune.",
+    "group": "Khoáng sản ma thuật",
+    "rarity": "Hiếm",
+    "stack": 1,
+    "sources": "Hang Tinh Thạch, nền đá trong hang sâu.",
+    "uses": "Lam Tinh dùng khắc ấn và chế vật dẫn; cuốc sắt giảm năm lực khai thác còn một đòn.",
+    "tool": "Cuốc sắt",
+    "power": 0
+  },
+  "nature_dead_tree_swamp": {
+    "name": "Cây chết đầm",
+    "description": "Cây thân xám trắng, cành trơ xoắn và rêu rủ. Chân cây có vết ngâm bùn; chỉ xuất hiện trong Đầm Lầy Sương Mục.",
+    "group": "Cây thân gỗ",
+    "rarity": "Thường gặp",
+    "stack": 1,
+    "sources": "Đầm Lầy Sương Mục, bùn và bờ nước.",
+    "uses": "Đánh thường năm lần; rìu gỗ còn ba lần, rìu thô còn hai lần. Gỗ rơi xuống đất rồi mới nhặt.",
+    "tool": "Tay không hoặc rìu",
     "power": 0
   }
 } as const;
@@ -9661,6 +9775,39 @@ export const NATURE_RULES = {
       1
     ],
     "rarity": "Linh Mạch"
+  },
+  "nature_beehive": {
+    "hits": 5,
+    "tool": "Tay không; đánh 5 lần",
+    "type": "knife",
+    "minTier": 0,
+    "respawnDays": [
+      4,
+      4
+    ],
+    "rarity": "Ít gặp"
+  },
+  "nature_lam_crystal_m": {
+    "hits": 5,
+    "tool": "Cuốc sắt",
+    "type": "pick",
+    "minTier": 2,
+    "respawnDays": [
+      7,
+      7
+    ],
+    "rarity": "Hiếm"
+  },
+  "nature_dead_tree_swamp": {
+    "hits": 5,
+    "tool": "Tay không hoặc rìu",
+    "type": "axe",
+    "minTier": 0,
+    "respawnDays": [
+      7,
+      7
+    ],
+    "rarity": "Thường gặp"
   }
 } as const;
 export const ANIMALS = {
@@ -10133,6 +10280,21 @@ export const ANIMALS = {
         "id": "raw_eel_meat",
         "min": 1,
         "max": 3
+      }
+    ]
+  },
+  "animal_marsh_frog": {
+    "name": "Ếch Đầm",
+    "hp": 12,
+    "attack": 0,
+    "speed": 5,
+    "group": "Bán thủy sinh",
+    "activity": "Ngày, đêm",
+    "drops": [
+      {
+        "id": "frog_legs",
+        "min": 1,
+        "max": 2
       }
     ]
   }

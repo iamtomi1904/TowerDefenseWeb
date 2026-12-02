@@ -26,6 +26,12 @@ export class WorldCameraController {
   readonly impact = new ImpactFeedback();
   private shakeOffset = new THREE.Vector3();
   private shakenCamera: THREE.Camera | null = null;
+  private reflectionTime=0;
+  private reflectionBlend=0;
+
+  inspectReflection():void {
+    this.reflectionTime=2;
+  }
 
   constructor(domElement: HTMLElement) {
     const aspect = window.innerWidth / window.innerHeight;
@@ -122,9 +128,12 @@ export class WorldCameraController {
     const lookTarget = new THREE.Vector3(focus.x, focus.y + 1.2, focus.z).add(this.lead);
     this.targetPos.lerp(lookTarget, Math.min(1, dt * 11));
 
+    this.reflectionTime=Math.max(0,this.reflectionTime-dt);
+    this.reflectionBlend=THREE.MathUtils.damp(this.reflectionBlend,this.reflectionTime>0?1:0,7,dt);
+    const pitch=THREE.MathUtils.lerp(this.pitch,Math.max(this.pitch,1.05),this.reflectionBlend);
     const dist = this.mode === 'isometric' ? 60 : this.perspDistance;
-    const horiz = Math.cos(this.pitch) * dist;
-    const vert = Math.sin(this.pitch) * dist;
+    const horiz = Math.cos(pitch) * dist;
+    const vert = Math.sin(pitch) * dist;
 
     const camX = this.targetPos.x - Math.sin(this.yaw) * horiz;
     const camZ = this.targetPos.z - Math.cos(this.yaw) * horiz;

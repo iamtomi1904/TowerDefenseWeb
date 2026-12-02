@@ -2773,6 +2773,8 @@ export const RAW_RESOURCES = {
   "moon_lotus": "Sen Trăng",
   "rot_mushroom": "Nấm Mục",
   "ancient_wood": "Gỗ Cổ",
-  "spirit_water": "Nước Thác Linh"
+  "spirit_water": "Nước Thác Linh",
+  "honey": "Mật Ong Rừng",
+  "beeswax": "Sáp Ong"
 } as const;
 export function forestResource(kind: string) {return Object.hasOwn(FOREST,kind) ? FOREST[kind as NatureKind] : undefined;}

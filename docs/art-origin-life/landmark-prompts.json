@@ -1,0 +1,11 @@
+{
+  "tool": "Built-in image_gen",
+  "prompts": {
+    "nature_leyline_node": "Production game world sprite, native pixel art for a cozy isometric survival RPG, using reference only for crystal palette and hard pixel style. A SMALL LEYLINE NODE: exactly three short hexagonal cyan crystals of differing heights emerging from one low grassy earth mound encircled by silver tree roots. Largest crystal about 40 logical pixels tall, others 28 and 18; three clearly visible flat faces per crystal, upper-left white edge highlights, deep teal outlines #1F4C4F, cyan #9FF3EC / #72C9C1 / #367D7A. Silver roots #C8C4B8 wind around brown soil and short green grass, NOT a big boulder. 3/4 top-front isometric, 2:1 ellipse ground footprint. Crisp visible square pixel clusters, limited palette, no smooth painting, no gradients, no heavy black cartoon line, no 3D. Single isolated asset centered with transparent margins, full transparent alpha-zero background, no floor, shadow, text, border or other objects.",
+    "lm_cave_crystal_entrance": "Production game world sprite: unique Crystal Cavern landmark entrance for a cozy native PIXEL ART isometric survival RPG. Reference is silhouette guidance only, change material and crystal colors. Big low arched black cave opening in layered gray granite #8A8E98/#5A5E68, one cluster of hexagonal LAVENDER crystals #C8B8FF/#8C7BE0/#5A4DB0 over arch and on both sides, very subtle cyan #9FF3EC light at bottom inside the doorway. No cyan crystals, no brown roots or vines. A few small moss patches. View 3/4 from above-front, footprint roughly 2:1. CRITICAL use visible sharp square pixel clusters at logical 144x144 resolution, palette steps and jagged pixel edges, thin dark slate outline, not smooth vector illustration, no antialiasing, no gradients, no photorealism, no 3D. One asset entirely inside canvas with clear transparent margin. Completely transparent alpha-zero background, no ground plane, no text, no drop shadow, no other objects."
+  },
+  "sources": {
+    "nature_leyline_node.png": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-f7242611-2fe9-4e7c-b9e7-43bdd8e89366.png",
+    "lm_cave_crystal_entrance.png": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-3cd49f66-f472-4c79-9af7-950fbe9eb688.png"
+  }
+}

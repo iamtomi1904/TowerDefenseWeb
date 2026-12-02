@@ -3,7 +3,7 @@
   const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
   const matches=(text,words)=>{const tokens=normalize(text).split(/[^a-z0-9]+/);return words.every(word=>tokens.some(token=>token===word||(word.length>=4&&token.startsWith(word))));};
   const el = (tag, cls, text) => {const node=document.createElement(tag); if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-  fetch('/forest-catalog.json?v=14c0b9494783').then(r=>{if(!r.ok)throw Error('Không tải được danh mục');return r.json();}).then(data=>{
+  fetch('/forest-catalog.json?v=305ce442f010').then(r=>{if(!r.ok)throw Error('Không tải được danh mục');return r.json();}).then(data=>{
     const entries=data.entries, byId=new Map(entries.map(e=>[e.id,e]));
     const host=document.getElementById('forest-catalog');
     if(!host)return;
@@ -74,7 +74,7 @@
     }
     function render(){
       tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===category)));
-      const words=(normalize(query).match(/[a-z0-9]+/g)||[]),filtered=entries.filter(e=>(category==='all'||e.kind===category)&&(!group||e.group===group)&&matches([e.name,e.description,e.group,e.habitat||'',e.tool||'',e.finding||'',e.recipe?costText(e.recipe.cost):'',...(e.drops||[]).map(d=>byId.get(d.id).name),...(e.sources||[]).map(id=>byId.get(id).name)].join(' '),words));
+      const words=(normalize(query).match(/[a-z0-9]+/g)||[]),filtered=entries.filter(e=>(category==='all'||e.kind===category)&&(!group||e.group===group)&&matches([e.name,e.description,e.group,e.habitat||'',e.tool||'',e.finding||'',e.recipe?costText(e.recipe.cost):'',...(e.drops||[]).map(d=>byId.get(d.id)?.name??d.id),...(e.sources||[]).map(id=>byId.get(id)?.name??id)].join(' '),words));
       count.textContent=`${filtered.length} / ${entries.filter(e=>(category==='all'||e.kind===category)).length} mục`;grid.replaceChildren();
       for(const e of filtered){const card=el('button','forest-card');card.type='button';card.append(image(e),el('span','forest-group',e.group),el('strong','',e.name),el('small','',['nature','animal','terrain'].includes(e.kind)?e.habitat:e.recipe?station(e.recipe.station):e.uses));card.addEventListener('click',()=>open(e.id));grid.append(card);}
       if(!filtered.length)grid.append(el('p','forest-empty','Không có mục phù hợp. Hãy đổi nhóm hoặc từ khóa.'));

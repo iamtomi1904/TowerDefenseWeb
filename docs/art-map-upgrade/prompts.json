@@ -1,0 +1,7 @@
+{
+  "tool": "Built-in image_gen",
+  "asset": "lam_star",
+  "source": "sources/lam_star.png",
+  "prompt": "Create exactly ONE production game sprite: a compact clump of Lam Star flowers (Sao Lam Tinh), five-pointed star-shaped luminous cyan-blue petals atop thin curved green stems, with several broad pixelated green leaves at the base. Three blooms at different heights, central bloom highest. Cozy square-pixel survival RPG environment asset, viewed from 3/4 front-top at roughly 30 degrees; NOT an interface icon, not a star gemstone, not realistic. Match old hand-painted 48x48 pixel game sprites enlarged with crisp square pixels, a tightly limited palette, dark green stepped outline and discrete 3-tone shading. Petals deep blue #2F6FB8, sky blue #6FC3FF, pale luminous #BFE9FF; leaves olive and dark forest green, sunlight upper-left. Show five clearly separate star tips on each flower. Simple readable botanical silhouette, entire plant in frame, feet at bottom center, transparent background, no ground tile, no pot, no circular icon border, no text, no blur, no smooth gradient, no cast ground shadow. Keep empty transparent margins of at least 8 percent. This is an original in-game flower sprite matching a cozy pixel forest.",
+  "intent": "New original cosmetic Lam Star flower for map-upgrade design, not a new harvestable resource."
+}

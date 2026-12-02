@@ -1,5 +1,20 @@
 /** A small authored tributary feeds the old river; its two banks stay navigable. */
 export function reverseFalls(hour:number){return hour>=18&&hour<18.5;}
+export const SILVER_FALLS={x:348,z:-232,pocketZ:-236,waystoneId:'waystone:silver-falls'} as const;
+
+export function onFallsLanding(x:number,z:number){
+ return Math.abs(x-SILVER_FALLS.x)<1.8&&z>=SILVER_FALLS.z-1.5&&z<=SILVER_FALLS.z+1;
+}
+
+export function inFallsPocket(x:number,z:number){
+ return Math.abs(x-SILVER_FALLS.x)<2.1&&z>=SILVER_FALLS.pocketZ-1.4&&z<SILVER_FALLS.z-2;
+}
+
+export function silverFallsFloor(x:number,z:number,base:number,water:number,hour:number){
+ if(!reverseFalls(hour)||Math.abs(x-SILVER_FALLS.x)>=2.1||z<SILVER_FALLS.pocketZ-1.4||z>SILVER_FALLS.z+2)
+   return undefined;
+ return Math.max(base,water+.15);
+}
 export const BEAVER_DAM={x:176,z:28} as const;
 export type DamChoice='keep'|'break';
 export function beaverDamPoint(generation=2){return generation===1?{x:-60,z:-59}:BEAVER_DAM;}

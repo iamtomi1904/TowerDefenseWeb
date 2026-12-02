@@ -5,6 +5,9 @@ export const CHAPTER_CREATURES={
  toad:{name:'Cóc đầm',art:'monster_swamp_toad',hp:40,damage:14,speed:.8}
 } as const;
 export type ChapterCreature=keyof typeof CHAPTER_CREATURES;
+export function chapterCreatureActive(kind:ChapterCreature|undefined,newMoonNight:boolean){return kind!=='shade'||newMoonNight;}
+export function chapterCreatureVisible(kind:ChapterCreature|undefined,newMoonNight:boolean,fog:boolean,light:boolean,distance:number){return chapterCreatureActive(kind,newMoonNight)&&(kind!=='shade'||!fog||light&&distance<=6||distance<=4);}
+export function mossPhotosynthesizing(elapsed:number,x:number,z:number,hour:number){return hour>=6&&hour<18&&((elapsed+Math.abs(x*3+z*7))%20)<3;}
 export function isChapterCreature(id:unknown):id is ChapterCreature{return typeof id==='string'&&Object.hasOwn(CHAPTER_CREATURES,id);}
 export function chapterCreatureAt(x:number,z:number,hash:number,newMoonNight:boolean):ChapterCreature|undefined{
  if(Math.hypot(x+470,z-450)<90){const n=hash%3;return n===0&&newMoonNight?'shade':n===1?'toad':'bog';}

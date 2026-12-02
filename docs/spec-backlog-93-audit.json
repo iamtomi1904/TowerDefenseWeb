@@ -1,0 +1,1913 @@
+{
+  "source": "docs/reference-v5/spec.txt",
+  "requirements": 93,
+  "acceptanceAutomatic": false,
+  "note": "This is a traceability ledger, not a claim that 93 requirements pass. Inspect the actual scope of each source, assertion, machine result and manual gate.",
+  "rows": [
+    {
+      "id": "MAP-01",
+      "title": "Dữ liệu địa danh",
+      "description": "Tạohandcrafted-sites.tschứa 21 địa danh theo mẫu ở §3.5",
+      "acceptance": "File có đủ 21 mục (và các điểm con như L12b, L13b, 4 cổng), tọa độ theo bảng §3.4, qua kiểm kiểutsc",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M0",
+      "sourceLine": 335,
+      "evidence": [
+        "src/openworld/handcrafted-sites.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-02",
+      "title": "Kiểm tọa độ tự động",
+      "description": "Đưa script kiểm (§3.6) vàoscripts/check-handcrafted-sites.mjs",
+      "acceptance": "Script in bảng độ cao, chênh nền, % nước, biome, site procedural gần; thoát mã lỗi nếu vi phạm tiêu chí §3.3",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mới",
+      "milestone": "M0",
+      "sourceLine": 343,
+      "evidence": [
+        "scripts/check-handcrafted-sites.mjs"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-03",
+      "title": "Làm phẳng nền",
+      "description": "Đẩy địa danh vào danh sáchfoundationscủaTerrainField(main.tsdòng ~314) vớiyvàradiuscố định; thêmblendđể nền lớn chuyển mềm",
+      "acceptance": "TrongflatRadiuschênh cao ≤ 0,85 (1 bậc); mép nền không tạo vách > 2 bậc trừ khi cố ý (Tháp Canh, Núi)",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M0",
+      "sourceLine": 351,
+      "evidence": [
+        "src/openworld/terrain.ts",
+        "src/openworld/handcrafted-sites.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-04",
+      "title": "Chặn sinh procedural trong nền",
+      "description": "Cây, đá, quặng, site ngẫu nhiên (ruin/camp/well/waystone/cave) không sinh trongflatRadius + 4",
+      "acceptance": "Không còn cây/đá mọc trên bệ địa danh; site procedural gần nhất cách ≥ r + 20 (trừ chỗ cố ý tái dùng, §3.4)",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M0",
+      "sourceLine": 359,
+      "evidence": [
+        "src/openworld/forest-placement.ts",
+        "src/openworld/terrain.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-forest-placement.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-05",
+      "title": "Ép biome cục bộ",
+      "description": "biome.tscộng trọng số biome của địa danh: Núi Vọng Phong → highland, Đầm Lầy → wetland, Rừng Thông Tuyết → taiga",
+      "acceptance": "Màu đất, cây và thời tiết đúng biome trong bán kính; mép chuyển mềm (smoothstep)",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 367,
+      "evidence": [
+        "src/openworld/biome.ts",
+        "src/openworld/terrain.ts",
+        "src/openworld/weather.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-biome-balance.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-06",
+      "title": "Ép độ khó cục bộ",
+      "description": "ringAt()lấy max giữa vòng theo khoảng cách vàdangercủa địa danh; Đèn Hiệu thứ hai thêm vàoanchors",
+      "acceptance": "Đền Chìm, Cây Mẹ, Cổng Nguyệt luôn vòng 4; sau quest 11 làng người chơi thành vùng an toàn",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 375,
+      "evidence": [
+        "src/openworld/difficulty.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-07",
+      "title": "Đường cố định",
+      "description": "Thêm danh sách cạnh đường giữa các địa danh (§3.8) vàoRoadNetwork(dùngfindRoadcó sẵn)",
+      "acceptance": "Đi theo đường từ Đèn Hiệu tới mọi địa danh vòng 0–2 không phải bơi hay leo vách",
+      "priority": "P1",
+      "dependencies": "MAP-03",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 383,
+      "evidence": [
+        "src/openworld/roads.ts",
+        "src/openworld/handcrafted-sites.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-08",
+      "title": "Lớp địa danh trên mapdev",
+      "description": "mapdev.tsvẽ thêm địa danh thủ công (vòng tròn + mã L01…) và truyềnfoundations",
+      "acceptance": "Mở/mapdev.html?seed=20261125thấy 21 địa danh, vòng độ khó, cảnh báo đỏ nếu nằm trên nước",
+      "priority": "P1",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M0",
+      "sourceLine": 391,
+      "evidence": [
+        "src/openworld/mapdev.ts"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "MAP-09",
+      "title": "Cổng Biên Giới",
+      "description": "4 cổng rễ ở rìa vùng, chặn nội dung truyện (không chặn đi lại procedural)",
+      "acceptance": "Cổng Đông mở sau quest 11; các cổng khác hiện thông báo“cần Hạt …”",
+      "priority": "P2",
+      "dependencies": "MAP-01, QST-01",
+      "v36": "Mới",
+      "milestone": "M4",
+      "sourceLine": 399,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-10",
+      "title": "Hiện tượng theo vùng",
+      "description": "Sương Mục ở đầm, tuyết ở Rừng Thông Tuyết, thời tiết cục bộ",
+      "acceptance": "Thời tiết đổi khi vào/ra vùng; không ảnh hưởng vùng khác",
+      "priority": "P2",
+      "dependencies": "MAP-05",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 407,
+      "evidence": [
+        "src/openworld/weather.ts",
+        "src/openworld/terrain.ts"
+      ],
+      "checks": [
+        "tests/openworld-biome-balance.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAP-11",
+      "title": "Cụm dựng sẵn + trang trí white noise [V6]",
+      "description": "Mỗi địa danh: lõi cố định + trang trí rải theohash32(seed, siteId, i); mật độ cây tăng dần từflatRadiustới+12(§3.11)",
+      "acceptance": "Không có vòng tròn trống lộ liễu quanh địa danh; 2 lần tải ra cùng kết quả",
+      "priority": "P2",
+      "dependencies": "MAP-04",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 415,
+      "evidence": [
+        "src/openworld/story-world.ts",
+        "src/openworld/forest-placement.ts",
+        "src/openworld/site-sampler.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "MAP-12",
+      "title": "Trụ Lam mở bản đồ [V1]",
+      "description": "Kích hoạt Trụ Lam mở sương mù r 60 và hiện icon địa danh trong r 120; làng mở r 40",
+      "acceptance": "Bản đồ M hiện đúng sau khi lưu/tải",
+      "priority": "P2",
+      "dependencies": "MAP-07",
+      "v36": "Mở rộng (fog có sẵn)",
+      "milestone": "M2",
+      "sourceLine": 423,
+      "evidence": [
+        "src/openworld/expedition-map.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-exploration.test.mjs",
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-01",
+      "title": "Mana (Linh Lực)",
+      "description": "Thêmmana,maxManavàoSurvivalState; hồi theo thời gian, nhanh hơn gần Linh Mạch/Đèn Hiệu",
+      "acceptance": "Thanh mana hiện trên HUD; hồi đúng tốc độ §4.1; lưu/tải đúng",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 440,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-buff-hud.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-02",
+      "title": "Vật phẩm mới",
+      "description": "Thêm tài nguyên ở §7.1 (Lam Tinh, hoa lam tinh, sen trăng, nhựa lam, gỗ cổ, lõi Mục…) vàoRESOURCESvà catalog",
+      "acceptance": "Nhặt, chế, lưu được; có icon",
+      "priority": "P1",
+      "dependencies": "ART-01",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 448,
+      "evidence": [
+        "src/openworld/chapter-items.ts",
+        "src/openworld/chapter-resources.ts",
+        "src/openworld/catalog-data.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-03",
+      "title": "Chu kỳ trăng",
+      "description": "8 ngày/chu kỳ,moonPhaselưu trong save; trăng tròn mở sự kiện",
+      "acceptance": "HUD/bản đồ hiện pha trăng; sự kiện trăng tròn chạy đúng ngày",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 456,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-04",
+      "title": "Sương Mục",
+      "description": "Vùng độc:trừ thể lực trước, thể lực = 0 mới trừ máu, nếu không có Ánh Lam hoặc thuốc [V2]",
+      "acceptance": "Đứng trong sương mất thể lực rồi máu đúng mức §4.1 (B13); Ánh Lam xua sương r 6",
+      "priority": "P1",
+      "dependencies": "MAG-03",
+      "v36": "Mở rộng (độc có sẵn)",
+      "milestone": "M3",
+      "sourceLine": 464,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/survival.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-05",
+      "title": "Lãnh địa cấp 2",
+      "description": "Thêm điều kiện“đã trồng Hạt Khởi Nguyên”cho cấp 2 trongrealm-state.ts",
+      "acceptance": "Không lên cấp 2 khi chưa trồng; save cũ đã cấp 2 vẫn giữ",
+      "priority": "P1",
+      "dependencies": "QST-01",
+      "v36": "Mở rộng",
+      "milestone": "M4",
+      "sourceLine": 472,
+      "evidence": [
+        "src/openworld/adventure-session.ts",
+        "src/openworld/realm-state.ts"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-06",
+      "title": "Sự kiện theo giờ",
+      "description": "BảngTIMED_EVENTS: thác chảy ngược 18:00, giếng thì thầm đêm, sen nở 22:00–02:00, đá lơ lửng",
+      "acceptance": "Mỗi sự kiện bật/tắt đúng giờ game; không tốn CPU khi ở xa",
+      "priority": "P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 480,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/story-world.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-08",
+      "title": "Môi trường: năng lượng trước, máu sau [V2]",
+      "description": "Dùng chung luật cho lạnh (Rừng Thông Tuyết, đỉnh Núi) và Sương Mục: quá ngưỡng thì trừ thể lực, hết thể lực mới trừ máu; áo lông/thuốc giảm",
+      "acceptance": "Có cảnh báo trước khi trừ máu; test 2 vùng",
+      "priority": "P2",
+      "dependencies": "SYS-04",
+      "v36": "Mở rộng (thân nhiệt có)",
+      "milestone": "M3",
+      "sourceLine": 488,
+      "evidence": [
+        "src/openworld/survival.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-survival.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-09",
+      "title": "Buff có thời gian [V2]",
+      "description": "Thuốc Linh Lực, Canh Sen, Thuốc giải Mục, mật ong: hiệu ứng có thời hạn, không chồng cùng loại",
+      "acceptance": "Đồng hồ đếm hiện trên ô buff (UI-08); lưu/tải giữ thời gian còn lại",
+      "priority": "P2",
+      "dependencies": "SYS-07",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 496,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-buff-hud.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "SYS-07",
+      "title": "Công thức chế tạo mới",
+      "description": "Công thức ở §7.1 và §4.2 tại các trạm có sẵn + Bàn Khắc Ấn",
+      "acceptance": "Chế được đúng trạm;check-catalog-progression.mjsqua",
+      "priority": "P1",
+      "dependencies": "SYS-02",
+      "v36": "Mở rộng",
+      "milestone": "M1–M2",
+      "sourceLine": 504,
+      "evidence": [
+        "src/openworld/homestead.ts",
+        "src/openworld/chapter-items.ts",
+        "src/openworld/catalog-data.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-01",
+      "title": "Khungmagic.ts",
+      "description": "Dữ liệu ấn, ấn chú{runes:[a,b], cost, cooldown, effect}, trạng thái đã học",
+      "acceptance": "Học/quên được; lưu trong savemagic",
+      "priority": "P1",
+      "dependencies": "SYS-01",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 521,
+      "evidence": [
+        "src/openworld/magic.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-02",
+      "title": "Tàn Lửa & Cảm Mạch (bậc 0)",
+      "description": "Vật phẩm nhiệm vụ Tàn Lửa; ban đêm thấy Linh Mạch",
+      "acceptance": "Sau quest 1, đêm thấy đường sáng mờ dưới đất (MAG-08)",
+      "priority": "P1",
+      "dependencies": "MAG-01",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 529,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/story-chapter.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-03",
+      "title": "Ấn chú Ánh Lam",
+      "description": "Ánh sáng quanh người, xua sương Mục, thắp Đèn Rễ",
+      "acceptance": "Tốn mana, có cooldown; xua sương đúng bán kính",
+      "priority": "P1",
+      "dependencies": "MAG-01",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 537,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-magic-view.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-04",
+      "title": "Ấn chú Gọi Mầm",
+      "description": "Làm cây trồng lớn nhanh, dùng cho Hạt Khởi Nguyên",
+      "acceptance": "Tănggrowththeo §4.1, dùng 1 lần/ngày/ô",
+      "priority": "P1",
+      "dependencies": "MAG-01",
+      "v36": "Mở rộng (farming)",
+      "milestone": "M1",
+      "sourceLine": 545,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-05",
+      "title": "Tia Lửa Lam",
+      "description": "Ấn chú tấn công, dùngprojectiles.tscó sẵn",
+      "acceptance": "Gây sát thương theo §4.1, có VFX G-series",
+      "priority": "P1",
+      "dependencies": "MAG-01, AUD-02",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 553,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/projectiles.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-06",
+      "title": "4 ấn chú còn lại",
+      "description": "Khiên Lá, Rễ Trói, Mắt Mạch, Cửa Lam",
+      "acceptance": "Mỗi phép có hiệu ứng, VFX, âm thanh, test",
+      "priority": "P2",
+      "dependencies": "MAG-01",
+      "v36": "Mới",
+      "milestone": "M2–M4",
+      "sourceLine": 561,
+      "evidence": [
+        "src/openworld/magic.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-magic-view.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-07",
+      "title": "Trụ Ấn Làng & Cân Bằng Mạch",
+      "description": "Công trình mới;leyBalancetrongRealmSnapshot, cập nhật ởadvanceDay",
+      "acceptance": "Chặt cây/đào quặng giảm, trồng cây/dâng Lam Tinh tăng; hiện trong bảng lãnh địa",
+      "priority": "P1",
+      "dependencies": "SYS-05",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 569,
+      "evidence": [
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/realm-panel.ts"
+      ],
+      "checks": [
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-08",
+      "title": "Đường Linh Mạch",
+      "description": "Vẽ dải sáng ban đêm nối Đèn Hiệu, Hốc Mộc Linh, Vòng Đá, Cây Mẹ",
+      "acceptance": "Chỉ hiện khi có Tàn Lửa và là ban đêm; không chặn đi lại",
+      "priority": "P2",
+      "dependencies": "MAG-02",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 577,
+      "evidence": [
+        "src/openworld/leyline-glow.ts",
+        "src/openworld/story-world.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-09",
+      "title": "Bàn Khắc Ấn",
+      "description": "Trạm chế tạo mới để khắc ấn lên đá/gỗ",
+      "acceptance": "Đặt được như trạm có sẵn; công thức khắc ấn chạy",
+      "priority": "P1",
+      "dependencies": "MAG-01",
+      "v36": "Mở rộng (trạm)",
+      "milestone": "M1",
+      "sourceLine": 585,
+      "evidence": [
+        "src/openworld/homestead.ts",
+        "src/openworld/catalog-data.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MAG-10",
+      "title": "Vòng chọn ấn",
+      "description": "Giữ phím để mở vòng 8 ấn, chọn 2 ấn thành ấn chú",
+      "acceptance": "Ghép đúng 7 ấn chú; sai thì“xì khói”và hoàn mana 50%",
+      "priority": "P1",
+      "dependencies": "MAG-01, UI-02",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 593,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/gamepad.ts",
+        "src/openworld/magic.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "QST-01",
+      "title": "Khungstory-quests.ts",
+      "description": "Theo mẫututorial.ts: mảng bước,mark/current/snapshot/restore; ID lưu vàorealm.quests",
+      "acceptance": "Chạy sau khi xong tutorial; lưu/tải đúng bước",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 610,
+      "evidence": [
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "QST-02",
+      "title": "Quest chính 1–5",
+      "description": "Tàn Lửa → Bến Lau → Mái Nhà → Mộc Linh → Vòng Đá",
+      "acceptance": "Mỗi bước có mục tiêu, ghim bản đồ, phần thưởng đúng §5.3",
+      "priority": "P1",
+      "dependencies": "QST-01, NPC-01, PZL-02, PZL-03",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 618,
+      "evidence": [
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "QST-03",
+      "title": "Quest chính 6–7",
+      "description": "Ba Mảnh Ấn (thứ tự tùy chọn), Hiến Chương Làng",
+      "acceptance": "3 mảnh làm được theo mọi thứ tự",
+      "priority": "P1",
+      "dependencies": "PZL-04…06, MAG-07",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 626,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/story-chapter.ts"
+      ],
+      "checks": [
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "QST-04",
+      "title": "Quest chính 8",
+      "description": "Nhựa Đen Dưới Đầm",
+      "acceptance": "Boss 1 hạ được, rơi mặt nạ trắng",
+      "priority": "P1",
+      "dependencies": "MON-04, PZL-07",
+      "v36": "Mới",
+      "milestone": "M3",
+      "sourceLine": 634,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-encounters.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "QST-05",
+      "title": "Quest chính 9–11",
+      "description": "Giấc Mơ Rễ, Trái Tim Rừng, Đèn Hiệu Thứ Hai",
+      "acceptance": "Giấc mơ sepia 2 phút; boss 2; trồng hạt 3 ngày; Cổng Đông mở",
+      "priority": "P1",
+      "dependencies": "MON-05, SYS-03, SYS-05",
+      "v36": "Mới",
+      "milestone": "M4",
+      "sourceLine": 642,
+      "evidence": [
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-memory.ts",
+        "src/openworld/story-chapter.ts"
+      ],
+      "checks": [
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "QST-07",
+      "title": "Cấu trúc mở [V5]",
+      "description": "Quest chính theo §5.6: trục Q1–Q4, 6 nhánh tự do, điều kiện làtrạng tháichứ không phải thứ tự; câu đố giải trước khi nhận quest vẫn được tính",
+      "acceptance": "Test: hoàn thành chương theo ≥ 3 thứ tự khác nhau; không có tường vô hình",
+      "priority": "P1",
+      "dependencies": "QST-01",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 650,
+      "evidence": [
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-completion.test.mjs",
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "QST-06",
+      "title": "14 nhiệm vụ phụ",
+      "description": "Theo bảng §5.4",
+      "acceptance": "Mỗi nhiệm vụ nhận/trả được; không chặn quest chính",
+      "priority": "P2",
+      "dependencies": "QST-01",
+      "v36": "Mới",
+      "milestone": "M5",
+      "sourceLine": 658,
+      "evidence": [
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-completion.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-01",
+      "title": "Khungpuzzles.ts",
+      "description": "Máy trạng thái chung{id, steps, state, reset}; lưu vào save",
+      "acceptance": "Tất cả câu đố dùng chung khung; có nút reset an toàn",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 675,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-02",
+      "title": "Tiếng chuông Mộc Linh",
+      "description": "Bắt chước giai điệu 4 nốt (L17)",
+      "acceptance": "Đúng thứ tự → mở; sai → chuông lặp lại",
+      "priority": "P1",
+      "dependencies": "PZL-01, AUD-03",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 683,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-03",
+      "title": "Bảy Tiếng Đá",
+      "description": "7 menhir ở Vòng Đá (L06)",
+      "acceptance": "Giải được; sai thì reset sau 3 giây",
+      "priority": "P1",
+      "dependencies": "PZL-01",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 691,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-04",
+      "title": "Thiên cầu",
+      "description": "Xoay vòng sao ở Tháp Canh (L07)",
+      "acceptance": "Có ít nhất 1 lời giải, không có trạng thái kẹt",
+      "priority": "P1",
+      "dependencies": "PZL-01",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 699,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/watchtower.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-05",
+      "title": "Gương nước",
+      "description": "Hồ Gương Trăng (L08)",
+      "acceptance": "Lời giải hiện trong phản chiếu; kết hợp Lươn Chúa",
+      "priority": "P1",
+      "dependencies": "PZL-01, MON-06",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 707,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/moon-lake.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-06",
+      "title": "Tia sáng pha lê",
+      "description": "Hang Tinh Thạch (L12b)",
+      "acceptance": "Xoay pha lê cho tia sáng chạm 3 đích",
+      "priority": "P1",
+      "dependencies": "PZL-01",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 715,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-cave.ts",
+        "src/openworld/chapter-cave-layout.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-07",
+      "title": "Ba Cột Thanh Tẩy",
+      "description": "Đền Chìm (L13b)",
+      "acceptance": "Thắp 3 cột bằng Ánh Lam trong giới hạn thời gian",
+      "priority": "P1",
+      "dependencies": "PZL-01, MAG-03",
+      "v36": "Mới",
+      "milestone": "M3",
+      "sourceLine": 723,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "PZL-08",
+      "title": "Đá Biết Bay",
+      "description": "Rừng Đá Lơ Lửng (L20)",
+      "acceptance": "Nhảy trên đá bay theo nhịp; rơi thì về điểm đầu",
+      "priority": "P2",
+      "dependencies": "PZL-01",
+      "v36": "Mới",
+      "milestone": "M5",
+      "sourceLine": 731,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-01",
+      "title": "BảngMONSTERS",
+      "description": "Gom slime vào bảng dữ liệu chung (HP, sát thương, tốc độ, rơi đồ, vùng)",
+      "acceptance": "Slime cũ chạy y như v36 sau khi chuyển",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 748,
+      "evidence": [
+        "src/openworld/chapter-creatures.ts",
+        "src/openworld/wildlife.ts",
+        "src/openworld/adventure-session.ts"
+      ],
+      "checks": [
+        "tests/openworld-adventure.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-02",
+      "title": "Slime rêu",
+      "description": "Biến thể vòng 1–2",
+      "acceptance": "Spawn đúng vùng §3.7; atlas E01",
+      "priority": "P1",
+      "dependencies": "MON-01, ART-05",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 756,
+      "evidence": [
+        "src/openworld/chapter-creatures.ts",
+        "src/openworld/wildlife.ts"
+      ],
+      "checks": [
+        "tests/openworld-creature-ecology.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-03",
+      "title": "Slime bùn, Hồn Mục",
+      "description": "Quái đầm lầy; Hồn Mục chỉ ban đêm",
+      "acceptance": "Spawn đúng vùng và giờ",
+      "priority": "P1",
+      "dependencies": "MON-01",
+      "v36": "Mới",
+      "milestone": "M3",
+      "sourceLine": 764,
+      "evidence": [
+        "src/openworld/chapter-creatures.ts",
+        "src/openworld/wildlife.ts",
+        "src/openworld/chapter-mud-trails.ts"
+      ],
+      "checks": [
+        "tests/openworld-creature-ecology.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-04",
+      "title": "Vua Slime Mục",
+      "description": "Boss 400 HP, nhiều pha (§7.3)",
+      "acceptance": "Các pha chuyển đúng ngưỡng HP; vòng báo đòn rõ; không kẹt địa hình",
+      "priority": "P1",
+      "dependencies": "MON-01, ART-06",
+      "v36": "Mới",
+      "milestone": "M3",
+      "sourceLine": 772,
+      "evidence": [
+        "src/openworld/chapter-encounters.ts",
+        "src/openworld/chapter-encounter-view.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "MON-05",
+      "title": "Thủ Hộ Rễ",
+      "description": "Boss 600 HP, khiên lá gỡ bằng 3 Đèn Rễ",
+      "acceptance": "Khiên chỉ gỡ khi thắp đủ 3 đèn; pha cuối gọi rễ",
+      "priority": "P1",
+      "dependencies": "MON-01, MAG-03, ART-06",
+      "v36": "Mới",
+      "milestone": "M4",
+      "sourceLine": 780,
+      "evidence": [
+        "src/openworld/chapter-encounters.ts",
+        "src/openworld/chapter-encounter-view.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "MON-06",
+      "title": "Lươn Chúa",
+      "description": "Mở rộng lươn khổng lồ có sẵn cho Hồ Gương Trăng",
+      "acceptance": "Xuất hiện khi giải gương nước",
+      "priority": "P2",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 788,
+      "evidence": [
+        "src/openworld/chapter-encounters.ts",
+        "src/openworld/moon-lake.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-07",
+      "title": "Sói Bạch Mao",
+      "description": "Sói đầu đàn mắt nhiễm Mục, đêm trăng tròn",
+      "acceptance": "Chỉ spawn trăng tròn ở Đồi Sói",
+      "priority": "P2",
+      "dependencies": "SYS-03",
+      "v36": "Mở rộng",
+      "milestone": "M5",
+      "sourceLine": 796,
+      "evidence": [
+        "src/openworld/chapter-encounters.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-encounters.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-09",
+      "title": "Spawner theo chunk [V2]",
+      "description": "Mỗi chunk đếm riêng sinh vật thân thiện/thù địch; mỗi khung kiểm 1 chunk, thiếu thì sinh bù ngoài tầm nhìn",
+      "acceptance": "Dân số ổn định khi đi qua lại 10 lần; không sinh trước mặt người chơi",
+      "priority": "P2",
+      "dependencies": "MON-01",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 804,
+      "evidence": [
+        "src/openworld/wildlife.ts",
+        "src/openworld/adventure-session.ts"
+      ],
+      "checks": [
+        "tests/openworld-population.test.mjs",
+        "tests/openworld-creature-ecology.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "MON-08",
+      "title": "Atlas 128 px",
+      "description": "frame()nhận kích thước ô 64 hoặc 128",
+      "acceptance": "Boss hiển thị đúng khung, không mờ",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 812,
+      "evidence": [
+        "src/openworld/sprite-assets.ts",
+        "src/openworld/sprite-lighting.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs",
+        "tests/openworld-landmark-layers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "NPC-01",
+      "title": "5 NPC Bến Lau",
+      "description": "Gán tên, vai, atlas riêng chotown:origin: Già Lau, Bà Mơ, Lão Chài, thợ rèn Đồng, Khải (sau khi cứu)",
+      "acceptance": "Tên hiện khi lại gần; lịch sinh hoạt từnpc-schedule.ts",
+      "priority": "P1",
+      "dependencies": "ART-07",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 829,
+      "evidence": [
+        "src/openworld/npc-schedule.ts",
+        "src/openworld/town-trade.ts",
+        "src/openworld/realm-world.ts"
+      ],
+      "checks": [
+        "tests/openworld-villagers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "NPC-02",
+      "title": "Hệ hội thoại",
+      "description": "Hộp thoại nhiều dòng, lựa chọn đơn giản",
+      "acceptance": "Hội thoại quest 2, 10 chạy; có thể bỏ qua",
+      "priority": "P1",
+      "dependencies": "UI-05",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 837,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/dialogue-portrait.ts"
+      ],
+      "checks": [
+        "tests/openworld-villagers.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghiệm thu cảnh/thao tác hoặc nhịp chơi theo đúng tiêu chí; kiểm tra miền dữ liệu chưa đủ."
+    },
+    {
+      "id": "NPC-03",
+      "title": "Mộc Linh",
+      "description": "Sinh vật ban đêm ở vòng 0–1, gõ cửa nhà (quest 3); sau quest 11 làm cư dân phép",
+      "acceptance": "Hiện đúng giờ; chiêu mộ được sau quest 11",
+      "priority": "P2",
+      "dependencies": "QST-05",
+      "v36": "Mới",
+      "milestone": "M4",
+      "sourceLine": 845,
+      "evidence": [
+        "src/openworld/story-world.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/realm-state.ts"
+      ],
+      "checks": [
+        "tests/openworld-villagers.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "NPC-04",
+      "title": "Bố cục làng người chơi",
+      "description": "Ô đất gợi ý ở Thung Lũng Bình Minh (§5.5, §4.5)",
+      "acceptance": "Có cọc ranh giới, ô trung tâm 4×4 chừa trống cho Hạt Khởi Nguyên",
+      "priority": "P1",
+      "dependencies": "MAP-03",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 853,
+      "evidence": [
+        "src/openworld/realm-world.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-realm.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "NPC-05",
+      "title": "Cư dân làm nghề",
+      "description": "Dùng 5 nghề có sẵn; thêm hiệu ứng Cân Bằng Mạch",
+      "acceptance": "Tiều phu/thợ mỏ giảm Cân Bằng, nông dân tăng",
+      "priority": "P2",
+      "dependencies": "MAG-07",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 861,
+      "evidence": [
+        "src/openworld/realm-state.ts",
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-realm.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "NPC-06",
+      "title": "Cửa hàng",
+      "description": "Bà Mơ (thuốc), thợ rèn Đồng (sửa đồ, sau side:smith), Lão Chài (đồ câu)",
+      "acceptance": "Mua bán quatown-trade.ts",
+      "priority": "P2",
+      "dependencies": "NPC-01",
+      "v36": "Mở rộng",
+      "milestone": "M5",
+      "sourceLine": 869,
+      "evidence": [
+        "src/openworld/town-trade.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-realm.test.mjs",
+        "tests/openworld-chapter-v40.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "UI-01",
+      "title": "Thanh mana",
+      "description": "Thanh xanh lam dưới thanh máu",
+      "acceptance": "Đồng bộ vớimana",
+      "priority": "P1",
+      "dependencies": "SYS-01",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 886,
+      "evidence": [
+        "src/openworld/adventure-controller.ts",
+        "src/openworld/chapter-buff-hud.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-02",
+      "title": "Vòng chọn ấn",
+      "description": "Vòng 8 ô, icon ấn H-series",
+      "acceptance": "Chọn bằng chuột và tay cầm (gamepad.ts)",
+      "priority": "P1",
+      "dependencies": "MAG-10",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 894,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/gamepad.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-03",
+      "title": "Nhật ký nhiệm vụ",
+      "description": "Phím K (J đã dùng): quest chính, quest phụ, manh mối (F1–F10)",
+      "acceptance": "Ghim mục tiêu lên bản đồ M",
+      "priority": "P1",
+      "dependencies": "QST-01",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 902,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/expedition-map.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-04",
+      "title": "Icon địa danh trên bản đồ",
+      "description": "Icon cho 21 địa danh, chỉ hiện khi đã khám phá",
+      "acceptance": "Đúng vị trí, theo sương mù khám phá",
+      "priority": "P1",
+      "dependencies": "MAP-01, ART-08",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 910,
+      "evidence": [
+        "src/openworld/expedition-map.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-exploration.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-05",
+      "title": "Hộp thoại",
+      "description": "Khung chữ, chân dung NPC",
+      "acceptance": "Đọc được ở độ phân giải thấp",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 918,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/dialogue-portrait.ts"
+      ],
+      "checks": [
+        "tests/openworld-villagers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-06",
+      "title": "UI câu đố",
+      "description": "Gợi ý tương tác, nút reset",
+      "acceptance": "Mỗi câu đố có chỉ dẫn ngắn",
+      "priority": "P2",
+      "dependencies": "PZL-01",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 926,
+      "evidence": [
+        "src/openworld/chapter-interface.ts",
+        "src/openworld/puzzles.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-08",
+      "title": "Ô buff có đồng hồ [V2]",
+      "description": "Icon buff + vòng đếm ngược cạnh thanh máu",
+      "acceptance": "Đọc được ở scale 2; hết giờ thì nháy 3 giây",
+      "priority": "P2",
+      "dependencies": "SYS-09",
+      "v36": "Mới",
+      "milestone": "M2",
+      "sourceLine": 934,
+      "evidence": [
+        "src/openworld/chapter-buff-hud.ts",
+        "src/openworld/magic.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "UI-07",
+      "title": "Bảng lãnh địa mở rộng",
+      "description": "Thêm Cân Bằng Mạch, Trụ Ấn",
+      "acceptance": "Hiện đúng số",
+      "priority": "P1",
+      "dependencies": "MAG-07",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 942,
+      "evidence": [
+        "src/openworld/realm-panel.ts"
+      ],
+      "checks": [
+        "tests/openworld-realm.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần thao tác UI thật, màn hẹp/scale thấp; UI-02 còn cần tay cầm thật."
+    },
+    {
+      "id": "AUD-01",
+      "title": "Lớp-glow",
+      "description": "Material cộng (additive),emissiveIntensitytheo giờ",
+      "acceptance": "Vật phát sáng rực hơn ban đêm; không làm tụt FPS",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 959,
+      "evidence": [
+        "src/openworld/sprite-lighting.ts",
+        "scripts/build-origin-life-art.mjs"
+      ],
+      "checks": [
+        "tests/openworld-lighting.test.mjs",
+        "tests/openworld-landmark-layers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-02",
+      "title": "VFX phép",
+      "description": "24 hiệu ứng G01–G24 (Phần 8)",
+      "acceptance": "Mỗi ấn chú có VFX; 8–12 fps",
+      "priority": "P1/P2",
+      "dependencies": "ART-04",
+      "v36": "Mới",
+      "milestone": "M1–M4",
+      "sourceLine": 967,
+      "evidence": [
+        "src/openworld/chapter-magic-view.ts",
+        "src/openworld/chapter-encounter-view.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-03",
+      "title": "Âm thanh phép & câu đố",
+      "description": "Chuông Mộc Linh, tiếng ấn, tiếng menhir",
+      "acceptance": "Mỗi hành động phép có âm thanh",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 975,
+      "evidence": [
+        "src/openworld/adventure-audio.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-finishing.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-04",
+      "title": "Nhạc nền theo vùng",
+      "description": "Rừng ngày, rừng đêm, đầm lầy, di tích, boss",
+      "acceptance": "Đổi nhạc mượt khi vào vùng",
+      "priority": "P2",
+      "dependencies": "MAP-01",
+      "v36": "Mở rộng",
+      "milestone": "M5",
+      "sourceLine": 983,
+      "evidence": [
+        "src/openworld/adventure-audio.ts"
+      ],
+      "checks": [
+        "tests/openworld-finishing.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-05",
+      "title": "Âm thanh hiện tượng",
+      "description": "Thác, giếng thì thầm, đá lơ lửng, Cây Mẹ thức",
+      "acceptance": "Âm thanh theo vị trí, nghe rõ trong r 30",
+      "priority": "P2",
+      "dependencies": "SYS-06",
+      "v36": "Mới",
+      "milestone": "M5",
+      "sourceLine": 991,
+      "evidence": [
+        "src/openworld/adventure-audio.ts"
+      ],
+      "checks": [
+        "tests/openworld-finishing.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-07",
+      "title": "Ambient theo biome/vùng [V2][V4]",
+      "description": "Lớp tiếng nền riêng: đầm (ếch, bọt), núi (gió), di tích (ngân thấp), rừng đêm (côn trùng); nhạc nền phát ngắt quãng",
+      "acceptance": "Đổi ambient mượt khi qua ranh vùng",
+      "priority": "P2",
+      "dependencies": "AUD-04",
+      "v36": "Mở rộng",
+      "milestone": "M3",
+      "sourceLine": 999,
+      "evidence": [
+        "src/openworld/adventure-audio.ts"
+      ],
+      "checks": [
+        "tests/openworld-finishing.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-08",
+      "title": "Côn trùng [V2]",
+      "description": "Đom đóm (E10), bướm (E11), ong (8.V V03) theo biome và giờ",
+      "acceptance": "Đom đóm chỉ đêm gần nước; bướm ngày ở Đồng Hoa; không ảnh hưởng FPS quá 2%",
+      "priority": "P3",
+      "dependencies": "ART-09",
+      "v36": "Mới",
+      "milestone": "M5",
+      "sourceLine": 1007,
+      "evidence": [
+        "src/openworld/ambient-life.ts",
+        "src/openworld/meadow-bees.ts",
+        "src/openworld/story-world.ts"
+      ],
+      "checks": [
+        "tests/openworld-origin-life.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "AUD-06",
+      "title": "Ánh sáng đêm của di tích",
+      "description": "Đèn điểm cho Đèn Hiệu, Trụ Lam, Cây Mẹ",
+      "acceptance": "Đèn không vượt ngân sách số đèn của scene",
+      "priority": "P2",
+      "dependencies": "AUD-01",
+      "v36": "Mở rộng",
+      "milestone": "M4",
+      "sourceLine": 1015,
+      "evidence": [
+        "src/openworld/realm-world.ts",
+        "src/openworld/chapter-magic-view.ts",
+        "src/openworld/main.ts"
+      ],
+      "checks": [
+        "tests/openworld-lighting.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần nghe/xem cảnh thực tế; thêm số đo hiệu năng nếu tiêu chí yêu cầu."
+    },
+    {
+      "id": "ART-01",
+      "title": "Gói tối thiểu",
+      "description": "~30 mục P1 (§8.Z)",
+      "acceptance": "Đủ để chơi quest 1–6",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 1032,
+      "evidence": [
+        "src/openworld/chapter-art.ts",
+        "src/openworld/origin-life-art.ts",
+        "docs/spec-art-156-audit.json"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-02",
+      "title": "Di tích & địa danh",
+      "description": "Nhóm A, B, C (Phần 8)",
+      "acceptance": "Đúng kích thước, có normal + glow",
+      "priority": "P1/P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1–M4",
+      "sourceLine": 1040,
+      "evidence": [
+        "src/openworld/story-world.ts",
+        "src/openworld/origin-life-art.ts"
+      ],
+      "checks": [
+        "tests/openworld-landmark-layers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-03",
+      "title": "Thiên nhiên phép & ô đất",
+      "description": "Nhóm D, T",
+      "acceptance": "Ghép với cảnh có sẵn không lệch tông",
+      "priority": "P1/P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M2–M3",
+      "sourceLine": 1048,
+      "evidence": [
+        "src/openworld/origin-life-art.ts",
+        "src/openworld/terrain-materials.ts",
+        "src/openworld/shore-plants.ts"
+      ],
+      "checks": [
+        "tests/openworld-nature-finishing.test.mjs",
+        "tests/openworld-terrain-materials.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-04",
+      "title": "VFX",
+      "description": "Nhóm G (24)",
+      "acceptance": "Dải ngang đúng quy chuẩn §1.2",
+      "priority": "P1/P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1–M4",
+      "sourceLine": 1056,
+      "evidence": [
+        "src/openworld/chapter-magic-view.ts",
+        "docs/spec-art-156-audit.json"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-05",
+      "title": "Quái",
+      "description": "Nhóm E thường (atlas 64)",
+      "acceptance": "4×6 khung đúng bố cục",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1–M3",
+      "sourceLine": 1064,
+      "evidence": [
+        "src/openworld/chapter-art.ts",
+        "src/openworld/sprite-assets.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-06",
+      "title": "Boss",
+      "description": "E03, E04 (atlas 128)",
+      "acceptance": "512×768, đủ pha",
+      "priority": "P1",
+      "dependencies": "MON-08",
+      "v36": "Mới",
+      "milestone": "M3–M4",
+      "sourceLine": 1072,
+      "evidence": [
+        "src/openworld/chapter-art.ts",
+        "src/openworld/sprite-assets.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-07",
+      "title": "NPC",
+      "description": "Atlas 256×576 cho 5 NPC + Mộc Linh",
+      "acceptance": "Pivot chân (32,54)",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1",
+      "sourceLine": 1080,
+      "evidence": [
+        "src/openworld/origin-life-art.ts",
+        "src/openworld/village-appearance.ts"
+      ],
+      "checks": [
+        "tests/openworld-villagers.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-09",
+      "title": "Biến thể phá cảnh toàn xanh [V4]",
+      "description": "Cây đổi lá, nấm 3 màu, màu chủ đạo riêng mỗi địa danh (§10.7)",
+      "acceptance": "Ảnh chụp mỗi vùng có ≥ 1 mảng màu không phải xanh lá",
+      "priority": "P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M5",
+      "sourceLine": 1088,
+      "evidence": [
+        "src/openworld/props.ts",
+        "src/openworld/story-world.ts"
+      ],
+      "checks": [
+        "tests/openworld-props-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "ART-10",
+      "title": "Đọc độ sâu [V3]",
+      "description": "AO giả chân vách quanh Tháp Canh, Núi, Thác; bóng tròn dưới chân khi nhảy",
+      "acceptance": "Người chơi mới chỉ đúng bậc cao/thấp trong 5 ảnh chụp thử",
+      "priority": "P2",
+      "dependencies": "MAP-03",
+      "v36": "Mở rộng",
+      "milestone": "M2",
+      "sourceLine": 1096,
+      "evidence": [
+        "src/openworld/sprite-lighting.ts",
+        "src/openworld/terrain-materials.ts"
+      ],
+      "checks": [
+        "tests/openworld-lighting.test.mjs",
+        "tests/openworld-terrain-materials.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần người mới phân biệt độ cao trong 5 ảnh thực tế."
+    },
+    {
+      "id": "ART-08",
+      "title": "Vật phẩm & UI",
+      "description": "Nhóm F, H",
+      "acceptance": "Icon 320, UI đọc rõ ở scale thấp",
+      "priority": "P1/P2",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1–M2",
+      "sourceLine": 1104,
+      "evidence": [
+        "src/openworld/chapter-items.ts",
+        "src/openworld/chapter-interface.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-art.test.mjs",
+        "tests/openworld-equipment-art.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần duyệt từng asset P1/P2 trong cảnh; nguồn/atlas tồn tại không chứng minh chất lượng hình."
+    },
+    {
+      "id": "TEC-01",
+      "title": "Mở rộng save",
+      "description": "ThêmstoryVersion: 1,magic,puzzles,moon,leyBalance",
+      "acceptance": "Save v36 tải được, nhận mặc định;không reset túi đồ và nhà",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mở rộng",
+      "milestone": "M0",
+      "sourceLine": 1121,
+      "evidence": [
+        "src/openworld/adventure-session.ts",
+        "src/openworld/chapter-gameplay.ts",
+        "src/openworld/world-save.ts",
+        "src/openworld/save-coordinator.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-one.test.mjs",
+        "tests/openworld-adventure.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "TEC-02",
+      "title": "Test địa danh",
+      "description": "tests/openworld-handcrafted.test.mjs: trên đất liền, phẳng trongflatRadius, tới được từ (0,0)",
+      "acceptance": "Test qua trên seed 20261125",
+      "priority": "P1",
+      "dependencies": "MAP-01…04",
+      "v36": "Mới",
+      "milestone": "M0",
+      "sourceLine": 1129,
+      "evidence": [
+        "scripts/check-handcrafted-sites.mjs"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "TEC-03",
+      "title": "Test câu đố & quest",
+      "description": "Mỗi câu đố có lời giải và reset; quest theo đúng thứ tự",
+      "acceptance": "Test qua",
+      "priority": "P1",
+      "dependencies": "PZL-01, QST-01",
+      "v36": "Mới",
+      "milestone": "M1–M4",
+      "sourceLine": 1137,
+      "evidence": [
+        "src/openworld/puzzles.ts",
+        "src/openworld/story-chapter.ts",
+        "src/openworld/chapter-gameplay.ts"
+      ],
+      "checks": [
+        "tests/openworld-chapter-magic.test.mjs",
+        "tests/openworld-completion.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "TEC-04",
+      "title": "Kiểm kết nối",
+      "description": "Thêm địa danh vàocheck-world-connectivity.mjs",
+      "acceptance": "≥ 95% địa danh tới được bằng đi bộ/nhảy bậc thấp; 100% với địa danh P1",
+      "priority": "P1",
+      "dependencies": "MAP-07",
+      "v36": "Mở rộng",
+      "milestone": "M1",
+      "sourceLine": 1145,
+      "evidence": [
+        "scripts/check-world-connectivity.mjs"
+      ],
+      "checks": [
+        "tests/openworld-handcrafted.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Đối chiếu tiêu chí với source và assertion được dẫn; không tự đánh dấu xong từ việc liên kết file."
+    },
+    {
+      "id": "TEC-06",
+      "title": "Chơi thử người ngoài [V4]",
+      "description": "Mỗi milestone: 1–2 người chưa chơi, 30–60 phút, không hướng dẫn",
+      "acceptance": "Biên bản chỗ kẹt đưa vào backlog",
+      "priority": "P1",
+      "dependencies": "—",
+      "v36": "Mới",
+      "milestone": "M1–M5",
+      "sourceLine": 1153,
+      "evidence": [
+        "docs/spec-nghiem-thu-rung-khoi-nguyen.md"
+      ],
+      "checks": [],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần biên bản thật của 1–2 người mới, 30–60 phút; không có test tự động thay thế."
+    },
+    {
+      "id": "TEC-05",
+      "title": "Hiệu năng",
+      "description": "Đo bằngbenchmark-openworld.mjs,benchmark-vfx.mjs",
+      "acceptance": "FPS giảm ≤ 10% so với v36",
+      "priority": "P2",
+      "dependencies": "AUD-01, AUD-02",
+      "v36": "Mở rộng",
+      "milestone": "M5",
+      "sourceLine": 1161,
+      "evidence": [
+        "scripts/benchmark-openworld.mjs",
+        "scripts/benchmark-vfx.mjs",
+        "src/openworld/main.ts",
+        "src/openworld/forest-performance.ts"
+      ],
+      "checks": [
+        "tests/openworld-streaming-performance.test.mjs",
+        "tests/openworld-performance-capture.test.mjs"
+      ],
+      "evidenceStatus": "linked; not automatically accepted",
+      "remainingProof": "Cần FPS hiện tại so với v36 cùng cảnh/máy/thiết lập. Benchmark CPU không chứng minh FPS."
+    }
+  ]
+}

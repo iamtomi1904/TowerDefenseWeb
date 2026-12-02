@@ -1,0 +1,15 @@
+{
+  "source": "Original synthesized pentatonic arrangements",
+  "sampleRate": 44100,
+  "channels": 2,
+  "normalization": "-16 LUFS, -1.5 dBTP",
+  "tracks": [
+    "forest-day",
+    "forest-night",
+    "ben-lau",
+    "ruins",
+    "swamp",
+    "boss-rot",
+    "boss-roots"
+  ]
+}

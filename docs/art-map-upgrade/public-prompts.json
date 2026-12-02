@@ -1,0 +1,20 @@
+{
+  "method": "image_gen built-in",
+  "assets": [
+    {
+      "id": "village_bench",
+      "prompt": "One single original game sprite of a rustic public wooden park bench, honey brown timber seat and back with two blue painted end posts, a small moss patch on one stone foot. Three-quarter elevated orthographic isometric view for a 2:1 isometric square-tile bright forest survival game. Crisp 64x64 apparent native pixel art enlarged with nearest-neighbor pixels, dark brown outlines, 4-tone warm upper-left shading, clean silhouette. Whole bench isolated centered, transparent background, no ground tile, no shadow, no characters, no text.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-b940a366-f938-4fd2-bce0-2fed003b00cb.png"
+    },
+    {
+      "id": "village_pavilion",
+      "prompt": "One single original game sprite of a rustic open community pavilion in a bright forest survival village, six warm wooden posts holding a terracotta pitched roof, two blue cloth banners, an open center with a low meeting table and a small notice panel, two hanging unlit blue lanterns. NO walls, NO people, no surrounding village. Elevated three-quarter orthographic view for a 2:1 isometric square-tile game. Crisp apparent 160x160 native pixel art enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, restrained forest greens and warm timber. Whole structure centered, transparent background, no ground tile, no cast shadow, no text, no UI.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-a95a22ab-fee3-4dfd-9e96-82997efe7768.png"
+    },
+    {
+      "id": "village_market",
+      "prompt": "One single original game sprite of a large covered village market hall, substantially wider than a normal cottage. Long terracotta-and-blue patchwork canopy on timber columns over four open trading bays, clearly visible sacks of grain, crates of produce, hanging farming tools, rolled cloth, herbs, a central wide walk-through opening, a little blue flag at each roof end. Medieval rustic forest survival village, no technology or signage. Elevated three-quarter orthographic isometric view for a square-tile 2:1 isometric game. Crisp apparent 256x192 native pixel art enlarged with nearest-neighbor chunky pixels, dark brown outlines, bright warm upper-left sunlight, 4-5 tone shading, restrained saturated palette matching orange-roof timber houses. Entire long market centered and isolated on genuinely transparent background. No ground tile, no surrounding scene, no cast shadow, no people, no readable text, no UI. Open airy structure with readable goods, not a castle.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-bd10a6d6-1d31-4fd1-9a59-5abc2202655e.png"
+    }
+  ]
+}

@@ -14,7 +14,7 @@ function act(game, target) {
 
 test('single-player progression uses drops, stations and a learned blueprint; save preserves a finished house', () => {
   const game=new AdventureSession();game.initialize(world);
-  for(const node of game.nodes.filter(n=>n.kind!=='iron_ore')){let result;for(let i=0;i<5&&!result?.completed;i++)result=game.harvestHit(node.id,node.kind,node);assert.equal(result.completed,true);node.removed=true;}
+  for(const node of game.nodes.filter(n=>n.kind!=='iron_ore'&&Math.hypot(n.x,n.z)<25)){let result;for(let i=0;i<5&&!result?.completed;i++)result=game.harvestHit(node.id,node.kind,node);assert.equal(result.completed,true);node.removed=true;}
   assert.deepEqual(game.supplies,{wood:0,stone:0,gel:0,food:0});
   for(const item of [...game.loot.items])game.pickup(item,item.id);
   assert.deepEqual(game.supplies,{wood:18,stone:19,gel:0,food:4});
@@ -33,8 +33,12 @@ test('single-player progression uses drops, stations and a learned blueprint; sa
   game.homestead.makeBlueprint('hut',game.supplies,bench);assert.ok(game.homestead.blueprints.has('hut'));
   const built=game.build(point(6,3),point(6,7),world);assert.ok(game.house,built);
   const before={...game.supplies};game.build(point(6,3),point(6,7),world);assert.deepEqual(game.supplies,before);
-  const victims=[...game.creatures.values()].slice(0,3);
-  for(const mob of victims){for(let n=0;n<12&&mob.hp>0;n++)act(game,mob);assert.equal(mob.hp,0);const item=game.loot.items.find(x=>x.resource==='gel'&&Math.hypot(x.x-mob.x,x.z-mob.z)<2);assert.ok(item);game.pickup(item,item.id);}
+  const victims=[];
+  for(let encounter=0;encounter<3;encounter++){
+    // Streaming may unload a distant earlier candidate while another fight is in progress.
+    const mob=[...game.creatures.values()].filter(m=>m.hp>0).sort((a,b)=>Math.hypot(a.x-game.position[0],a.z-game.position[1])-Math.hypot(b.x-game.position[0],b.z-game.position[1]))[0];assert.ok(mob);victims.push(mob);
+    for(let n=0;n<12&&mob.hp>0;n++)act(game,mob);assert.equal(mob.hp,0);const item=game.loot.items.find(x=>x.resource==='gel'&&Math.hypot(x.x-mob.x,x.z-mob.z)<2);assert.ok(item);game.pickup(item,item.id);
+  }
   assert.equal(game.kills,3);assert.equal(game.supplies.gel,3);
   game.removed.add('pine_tree:4:8');
   const restored=AdventureSession.restore(JSON.stringify(game.snapshot()));restored.initialize(world);

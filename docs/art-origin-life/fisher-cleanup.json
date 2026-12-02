@@ -1,0 +1,4 @@
+{
+  "prompt": "Background extraction only. Remove the entire white/gray background, all shadows and texture, leaving ONLY the twelve pixel-art fisherman sprites and their small reaction strokes on a fully transparent alpha-zero background. Keep exactly the existing FOUR columns by THREE rows, canvas size, cell positions, poses, clothing, facial details and pixel colors unchanged. No new drawing or layout changes. Preserve crisp hard pixel silhouette, no white halo. The gaps between all sprites and all four outer margins must be entirely transparent.",
+  "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-baede143-044f-43d5-94dc-8771a080c078.png"
+}

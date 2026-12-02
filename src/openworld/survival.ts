@@ -91,7 +91,7 @@ export class SurvivalState {
       this.weatherRemaining += 150 + this.random() * 180;
     }
     // Progressive pressure, without an instant death threshold. No offline ticking.
-    return (this.hunger<=0||this.thirst<=0?dt*.4:0)+(this.bodyTemperature<34||cold&&this.stamina<=0||hot?dt*.15:0);
+    return (this.hunger<=0||this.thirst<=0?dt*.4:0)+(cold&&this.stamina<=0||hot?dt*.15:0);
   }
   equip(uid: string): string {
     const item = this.gear.find(item => item.uid === uid);

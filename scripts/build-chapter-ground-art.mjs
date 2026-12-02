@@ -30,9 +30,22 @@ for(let row=0;row<6;row++)for(let v=0;v<4;v++)for(let y=0;y<32;y++)for(let x=0;x
  const i=((row*32+y)*128+v*32+x)*4,c=parseInt(color.slice(1),16);
  tiles.set([c>>16,c>>8&255,c&255,255],i);
 }
+// Atlas family F is read at row 8-F by the terrain shader.
+// Preserve the tilled-soil sprite before assigning all seven visual families.
+const legacyTiles=Buffer.from(tiles);
+for(let family=1;family<=5;family++)for(let y=0;y<32;y++)for(let x=0;x<128;x++){
+ const source=((family-1)*32+y)*128*4+x*4,target=((8-family)*32+y)*128*4+x*4;
+ legacyTiles.copy(tiles,target,source,source+4);
+}
+for(let family=6;family<=7;family++)for(let v=0;v<4;v++)for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+ const n=seedColor(x,y,v+family*7);let hex;
+ if(family===6){const patch=Math.sin((x+v*5)*.31)+Math.cos(y*.28-v);hex=n<10?'#8eac79':n<25?'#729166':'#7d9e70';if(n<13+Math.max(0,patch)*7)hex=['#2f6fb8','#6fc3ff','#bfe9ff','#f4efd9','#e86fa0'][n%5];}
+ else{hex=n<8?'#c6a263':n<22?'#c1a775':n<29?'#aeb278':'#d8b574';if((x+v*3)%16===0&&y%16<4)hex='#e6cb98';}
+ const c=parseInt(hex.slice(1),16),i=(((8-family)*32+y)*128+v*32+x)*4;tiles.set([c>>16,c>>8&255,c&255,255],i);
+}
 const atlas=sharp(tiles,{raw:{width:128,height:256,channels:4}});
 await atlas.clone().png().toFile(dir+'chapter-ground-atlas.png');
-await atlas.clone().extract({left:0,top:160,width:32,height:32}).png().toFile(dir+'chapter-farmland.png');
+await sharp(legacyTiles,{raw:{width:128,height:256,channels:4}}).extract({left:0,top:160,width:32,height:32}).png().toFile(dir+'chapter-farmland.png');
 const paths=['M0 32H64','M0 32H24Q32 32 32 24V0','M0 32H64M32 32V0','M0 32H64M32 0V64','M0 32H30','M0 32H64M32 0V64M32 23l9 9-9 9-9-9z'];
 const decal=paths.map((d,i)=>'<g transform="translate('+i*64+' 0)" fill="none"><path d="'+d+'" stroke="#9ff3ec" stroke-width="8" opacity=".23"/><path d="'+d+'" stroke="#9ff3ec" stroke-width="3"/><path d="'+d+'" stroke="#f3fff4" stroke-width="1"/></g>').join('');
 await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="384" height="64">'+decal+'</svg>')).png().toFile(dir+'chapter-leyline-atlas.png');

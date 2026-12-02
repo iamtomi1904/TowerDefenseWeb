@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "build": "passed",
+  "typecheck": "passed",
+  "forestAndCodexTests": {
+    "total": 347,
+    "pass": 347,
+    "fail": 0
+  },
+  "catalog": 413,
+  "reachableIdentities": 320,
+  "lockedRecipes": [],
+  "nativeArtRecords": 48,
+  "artSpec": {
+    "logicalIds": 156,
+    "sourceLinked": 155,
+    "deferredPerSpec": 1,
+    "visualAcceptance": "pending; linked sources are not visual approval"
+  },
+  "globalTestRecorded": {
+    "total": 771,
+    "pass": 697,
+    "fail": 74,
+    "note": "Earlier full-repository run; other game-mode failures remain outside the forest/codex suite. Not rerun in this pass."
+  },
+  "browser": "browser.json",
+  "manualAcceptance": "../spec-nghiem-thu-rung-khoi-nguyen.md",
+  "acceptanceStatus": "pending final runtime art review, performance, outside-player and duration acceptance"
+}

@@ -1,5 +1,5 @@
 /** Outer scenery around each authored landmark. Distances are independent of quest radii. */
-export const LANDMARK_OUTSKIRTS:Record<string,{radius:number;art:readonly string[]}> = {
+export const LANDMARK_OUTSKIRTS:Record<string,{radius:number;art:readonly string[];count?:number;clusters?:number}> = {
   L01:{radius:23,art:["nature_fern","nature_moss","nature_blue_bell","nature_grass"]},
   L02:{radius:10,art:["nature_fern","nature_moss","nature_boulder","nature_cap_mushroom"]},
   L03:{radius:31,art:["nature_reed","nature_grass","nature_rose","nature_flax"]},
@@ -13,11 +13,11 @@ export const LANDMARK_OUTSKIRTS:Record<string,{radius:number;art:readonly string
   L11:{radius:23,art:["nature_fern","nature_reed","nature_moss","nature_boulder"]},
   L12:{radius:57,art:["nature_boulder","nature_moss","nature_snow_berry","nature_pine"]},
   L12b:{radius:12,art:["nature_lam_crystal_s","nature_boulder","nature_lam_crystal_l","nature_moss"]},
-  L13:{radius:83,art:["nature_rot_mushroom","nature_black_root","nature_reed","nature_moss"]},
+  L13:{radius:83,count:104,clusters:19,art:["nature_rot_mushroom","nature_black_root","nature_reed","nature_moss"]},
   L13b:{radius:25,art:["nature_rot_mushroom","nature_black_root","nature_moss","ruined-wall-low"]},
   L14:{radius:31,art:["nature_boulder","nature_grass","nature_fern","nature_pine"]},
-  L15:{radius:49,art:["nature_giant_root_dry","nature_fern","nature_blue_bell","nature_moss"]},
-  L16N:{radius:16,art:["nature_pine","nature_snow_berry","nature_boulder","nature_moss"]},
+  L15:{radius:56,count:90,clusters:16,art:["nature_giant_root_dry","nature_fern","nature_blue_bell","nature_moss"]},
+  L16N:{radius:22,art:["nature_snow_pine","nature_snow_berry","nature_boulder","nature_moss"]},
   L16E:{radius:16,art:["nature_moss","nature_grass","nature_blue_bell","ruined-wall-low"]},
   L16S:{radius:16,art:["nature_fern","nature_rose","nature_grass","nature_moss"]},
   L16W:{radius:16,art:["nature_boulder","nature_moss","nature_pine","ruined-wall-low"]},

@@ -1,45 +1,139 @@
+import {handcraftedSite} from './handcrafted-sites.ts';
+import {TOWER_SUMMIT} from './watchtower.ts';
 import {chapterCreatureAt,CHAPTER_CREATURES} from './chapter-creatures.ts';
-import {ringAt} from './difficulty.ts';
+import {ringAt,chapterRingAt} from './difficulty.ts';
 import {ANIMALS} from './catalog-data.ts';
 import {createRng} from './noise.ts';
 import {rollDrops} from './drop-tables.ts';
 import type {Creature,AdventureWorld} from './adventure-session.ts';
 export function activeAt(activity:string,hour:number){const h=((hour%24)+24)%24;if(activity==='Ngày')return h>=6&&h<18;if(activity==='Đêm')return h>=18||h<6;if(activity==='Sáng sớm')return h>=5&&h<9;if(activity==='Sáng sớm, chiều')return h>=5&&h<9||h>=16&&h<20;if(activity==='Chiều, đêm')return h>=16||h<6;return true;}
+export function slimeQuota(hash:number,density:number,newMoonNight:boolean,unbalancedVillage=false){const expected=density*(newMoonNight?1.5:1)*(unbalancedVillage?1.3:1);return Math.min(4,Math.floor(expected)+(((hash>>>0)%10000)/10000<expected%1?1:0));}
+export const isPopulationSlimeId=(id:string)=>/^slime:-?\d+:-?\d+(?::extra[23]?)?$/.test(id);
 type Species=keyof typeof ANIMALS;
 export interface Animal {id:string;species:Species;x:number;y:number;z:number;homeX:number;homeZ:number;hp:number;maxHp?:number;state:'rest'|'roam'|'flee'|'chase'|'windup'|'recover';timer:number;phase:number;face:number;heading?:number}
-interface World{spawnAllowed?(x:number,z:number):boolean;heightAt(x:number,z:number):number;waterLevel:number;blocked(x:number,z:number,r:number):boolean;biomeAt?(x:number,z:number):{temp:number};habitatAt?(x:number,z:number):{moisture:number;canopy:number}}
+interface World{visibleAt?(x:number,z:number):boolean;spawnAllowed?(x:number,z:number):boolean;heightAt(x:number,z:number):number;waterLevel:number;blocked(x:number,z:number,r:number):boolean;biomeAt?(x:number,z:number):{temp:number};habitatAt?(x:number,z:number):{moisture:number;canopy:number}}
 export class Wildlife {
  readonly slimes=new Map<string,Creature>();readonly slimeRespawns=new Map<string,number>();private slimeRegion='';
+ private slimeQueue:{x:number;z:number}[]=[];private animalQueue:{x:number;z:number}[]=[];private slimeAge=0;private swampCursor=0;
+ private dormant=new Map<string,Animal>();
+ private cells(cx:number,cz:number,radius:number){const cells:{x:number;z:number}[]=[];for(let x=cx-radius;x<=cx+radius;x++)for(let z=cz-radius;z<=cz+radius;z++)cells.push({x,z});return cells;}
  streamSlimes(p:{x:number;z:number},world:AdventureWorld,day:number,killed:Set<string>,protectedAt:(x:number,z:number)=>boolean,anchors:readonly {x:number;z:number}[],chapter?:{newMoonNight:boolean;balance:number;village?:{x:number;z:number}}){
-  const cx=Math.floor(p.x/36),cz=Math.floor(p.z/36),region=cx+':'+cz+':'+day+':'+(chapter?Number(chapter.newMoonNight)+':'+Number(chapter.balance<30):'legacy');if(region===this.slimeRegion)return;this.slimeRegion=region;
+  if(chapter)this.streamSwampResident(p,world,day,killed,protectedAt,chapter.newMoonNight);
+  const cx=Math.floor(p.x/36),cz=Math.floor(p.z/36),region=cx+':'+cz+':'+day+':'+(chapter?Number(chapter.newMoonNight)+':'+Number(chapter.balance<30):'legacy');if(region!==this.slimeRegion){this.slimeRegion=region;this.slimeQueue=this.cells(cx,cz,1);}const cell=this.slimeQueue.shift();if(!cell)return;
   for(const [id,m]of this.slimes)if(Math.hypot(m.homeX-p.x,m.homeZ-p.z)>100||m.hp<=0&&(this.slimeRespawns.get(id)??Infinity)<=day&&Math.hypot(m.homeX-p.x,m.homeZ-p.z)>30||protectedAt(m.x,m.z)||world.spawnAllowed?.(m.x,m.z)===false)this.slimes.delete(id);
-  for(let sx=cx-1;sx<=cx+1;sx++)for(let sz=cz-1;sz<=cz+1;sz++)for(let copy=0;copy<2;copy++){const id='slime:'+sx+':'+sz+(copy?':extra':''),hash=Math.abs(Math.imul(sx+117,73856093)^Math.imul(sz-51,19349663)^this.seed),x=sx*36+9+hash%18+copy*5,z=sz*36+9+(hash>>>8)%18+copy*5;if(copy&&(!chapter?.village||chapter.balance>=30||hash%10>=3||Math.hypot(x-chapter.village.x,z-chapter.village.z)>50))continue;
-   if(this.slimes.has(id)||killed.has(id)&&(this.slimeRespawns.get(id)??Infinity)>day||Math.hypot(x,z)<45||protectedAt(x,z)||world.spawnAllowed?.(x,z)===false)continue;const y=world.heightAt(x,z);if(y<world.waterLevel+.1||world.blocked(x,z,.7))continue;killed.delete(id);this.slimeRespawns.delete(id);const variant=chapter?chapterCreatureAt(x,z,hash,chapter.newMoonNight):undefined,hp=variant?CHAPTER_CREATURES[variant].hp:chapter&&Math.hypot(x,z)<650?30:Math.round(20*ringAt(x,z,anchors).hp);this.slimes.set(id,{id,variant,x,y,z,homeX:x,homeZ:z,hp,maxHp:hp,state:'roam',timer:0,flash:0,aimX:0,aimZ:0});
+  if(Math.hypot(p.x-TOWER_SUMMIT.x,p.z-TOWER_SUMMIT.z)<65){
+    for(const [index,[dx,dz]] of [[-11,-4],[-8,8],[9,-9],[12,3]].entries()){
+      const x=TOWER_SUMMIT.x+dx,z=TOWER_SUMMIT.z+dz,id='slime:-700:'+index;
+      const y=world.heightAt(x,z);
+      if(this.slimes.has(id)||Math.hypot(x-p.x,z-p.z)<30||world.visibleAt?.(x,z)===true||killed.has(id)&&(this.slimeRespawns.get(id)??Infinity)>day||y<=world.waterLevel+.1||world.blocked(x,z,.7)||protectedAt(x,z))continue;
+      killed.delete(id);this.slimeRespawns.delete(id);
+      this.slimes.set(id,{id,x,y,z,homeX:x,homeZ:z,hp:30,maxHp:30,state:'roam',timer:0,flash:0,aimX:0,aimZ:0});
+    }
+  }
+  const sx=cell.x,sz=cell.z,hash=Math.abs(Math.imul(sx+117,73856093)^Math.imul(sz-51,19349663)^this.seed),baseX=sx*36+9+hash%18,baseZ=sz*36+9+(hash>>>8)%18;
+  const unbalanced=!!chapter?.village&&chapter.balance<30&&Math.hypot(baseX-chapter.village.x,baseZ-chapter.village.z)<50;
+  const swamp=handcraftedSite('L13');
+  const quota=chapter?(Math.hypot(baseX-swamp.x,baseZ-swamp.z)<90?0:slimeQuota(hash,chapterRingAt(baseX,baseZ,anchors).density,chapter.newMoonNight,unbalanced)):1;
+  for(let copy=0;copy<4;copy++){const id='slime:'+sx+':'+sz+(copy?':extra'+(copy>1?copy:''):''),x=baseX+copy%2*5,z=baseZ+Math.floor(copy/2)*5;
+   if(copy>=quota){const old=this.slimes.get(id);if(old&&Math.hypot(old.x-p.x,old.z-p.z)>=30&&world.visibleAt?.(old.x,old.z)!==true)this.slimes.delete(id);continue;}
+   if(this.slimes.has(id)||Math.hypot(x-p.x,z-p.z)<30||world.visibleAt?.(x,z)===true||killed.has(id)&&(this.slimeRespawns.get(id)??Infinity)>day||Math.hypot(x,z)<45||protectedAt(x,z)||world.spawnAllowed?.(x,z)===false)continue;const y=world.heightAt(x,z);if(y<world.waterLevel+.1||world.blocked(x,z,.7))continue;killed.delete(id);this.slimeRespawns.delete(id);const variant=chapter?chapterCreatureAt(x,z,hash,chapter.newMoonNight):undefined,hp=variant?CHAPTER_CREATURES[variant].hp:chapter&&Math.hypot(x,z)<650?30:Math.round(20*(chapter?chapterRingAt:ringAt)(x,z,anchors).hp);this.slimes.set(id,{id,variant,x,y,z,homeX:x,homeZ:z,hp,maxHp:hp,state:'roam',timer:0,flash:0,aimX:0,aimZ:0});
+  }
+ }
+ private streamSwampResident(p:{x:number;z:number},world:AdventureWorld,day:number,killed:Set<string>,protectedAt:(x:number,z:number)=>boolean,newMoonNight:boolean){
+  const swamp=handcraftedSite('L13');if(Math.hypot(p.x-swamp.x,p.z-swamp.z)>180)return;
+  // Authored populations are separate from ring density: 7 bog slimes, 3 toads, 4 moonless shades.
+  // At most one resident is considered in a frame; the identity and its cooldown never change.
+  const index=this.swampCursor++%14,id='slime:-703:'+index,variant=index<7?'bog':index<10?'toad':'shade';
+  if(variant==='shade'&&!newMoonNight)return;
+  if(this.slimes.has(id)||killed.has(id)&&(this.slimeRespawns.get(id)??Infinity)>day)return;
+  const rng=createRng(this.seed^Math.imul(index+1,9137));
+  for(let attempt=0;attempt<64;attempt++){
+   const angle=rng()*Math.PI*2,radius=25+rng()*59,x=swamp.x+Math.cos(angle)*radius,z=swamp.z+Math.sin(angle)*radius,y=world.heightAt(x,z);
+   if(y<=world.waterLevel+.1||world.blocked(x,z,.7)||protectedAt(x,z)||world.spawnAllowed?.(x,z)===false)continue;
+   // Visibility never selects a different candidate: returning to a location keeps its authored home.
+   if(Math.hypot(x-p.x,z-p.z)<30||world.visibleAt?.(x,z)===true)return;
+   const hp=CHAPTER_CREATURES[variant].hp;killed.delete(id);this.slimeRespawns.delete(id);
+   this.slimes.set(id,{id,variant,x,y,z,homeX:x,homeZ:z,hp,maxHp:hp,state:'roam',timer:0,flash:0,aimX:0,aimZ:0});return;
   }
  }
  readonly animals=new Map<string,Animal>();private respawn=new Map<string,number>();private region='';private regionAge=0;private forageDays=new Map<string,number>();private protectedAt=(x:number,z:number)=>false;
+ private chapterDifficulty=false;private difficultyAt(x:number,z:number){return (this.chapterDifficulty?chapterRingAt:ringAt)(x,z,this.anchors);}
  private anchors:readonly {x:number;z:number}[]=[];private seed:number;constructor(seed:number){this.seed=seed;}
  private suitable(species:Species,x:number,z:number,w:World){const d=w.waterLevel-w.heightAt(x,z);if(species==='animal_giant_eel'&&(d<2||[[4,0],[-4,0],[0,4],[0,-4]].filter(([a,b])=>w.waterLevel-w.heightAt(x+a,z+b)>1.5).length<3))return false;const group=ANIMALS[species].group,temp=w.biomeAt?.(x,z).temp??.6,env=w.habitatAt?.(x,z);const cold=['animal_wolf','animal_bear','animal_trout'].includes(species),warm=['animal_pheasant','animal_hedgehog','animal_catfish'].includes(species);if(cold&&temp>.78||warm&&temp<.32)return false;if(env&&['animal_squirrel','animal_owl','animal_beaver'].includes(species)&&env.canopy<.27)return false;return group==='Dưới nước'?d>(['animal_carp','animal_catfish','animal_trout','animal_giant_eel'].includes(species)?1.1:.2):group==='Bán thủy sinh'?d>-.8&&d<1.5:d<-.1;}
- stream(p:{x:number;z:number},world:World,day:number,protectedAt=(x:number,z:number)=>false,anchors:readonly {x:number;z:number}[]=[]){this.protectedAt=protectedAt;this.anchors=anchors;
-  const cx=Math.floor(p.x/32),cz=Math.floor(p.z/32),region=cx+':'+cz+':'+day;if(region===this.region)return;this.region=region;
+ stream(p:{x:number;z:number},world:World,day:number,protectedAt=(x:number,z:number)=>false,anchors:readonly {x:number;z:number}[]=[],hour=12,chapterDifficulty=false){this.protectedAt=protectedAt;this.anchors=anchors;this.chapterDifficulty=chapterDifficulty;
+  const cx=Math.floor(p.x/32),cz=Math.floor(p.z/32),night=hour>=19||hour<5,region=cx+':'+cz+':'+day+':'+Number(night);if(region!==this.region){this.region=region;this.animalQueue=this.cells(cx,cz,2);}const cell=this.animalQueue.shift();if(!cell)return;
+  for(const [id,a]of this.animals)if(Math.hypot(a.homeX-p.x,a.homeZ-p.z)>110){if(this.dormant.size<10000)this.dormant.set(id,{...a});this.animals.delete(id);}
+  if(!night)this.animals.delete('animal:-700:1');
+  if(Math.hypot(p.x-TOWER_SUMMIT.x,p.z-TOWER_SUMMIT.z)<65){
+    const watchtowerAnimals=[['animal_fox',-15,5],['animal_wolf',13,-10]] as const;
+    for(const [index,[species,dx,dz]] of watchtowerAnimals.entries()){
+      const x=TOWER_SUMMIT.x+dx,z=TOWER_SUMMIT.z+dz,id='animal:-700:'+index;
+      if(index===1&&!night||this.animals.has(id)||Math.hypot(x-p.x,z-p.z)<30||world.visibleAt?.(x,z)===true||(this.respawn.get(id)??0)>day||!this.suitable(species,x,z,world)||world.blocked(x,z,.6)||protectedAt(x,z))continue;
+      const hp=ANIMALS[species].hp;
+      this.animals.set(id,{id,species,x,y:world.heightAt(x,z),z,homeX:x,homeZ:z,hp,maxHp:hp,state:'roam',timer:0,phase:0,face:1});
+    }
+  }
+  this.streamWaterLandmarks(p,world,day,protectedAt);
   const species=(Object.keys(ANIMALS) as Species[]).filter(id=>ANIMALS[id].group!=='Hang động');
-  for(let a=cx-2;a<=cx+2;a++)for(let b=cz-2;b<=cz+2;b++){
-   const id='animal:'+a+':'+b;if(this.animals.has(id)||(this.respawn.get(id)??0)>day)continue;
+  const a=cell.x,b=cell.z;{
+   const id='animal:'+a+':'+b;if(this.animals.has(id)||(this.respawn.get(id)??0)>day)return;
+   const sleeping=this.dormant.get(id);if(sleeping){if(Math.hypot(sleeping.x-p.x,sleeping.z-p.z)>=30&&world.visibleAt?.(sleeping.x,sleeping.z)!==true){this.animals.set(id,{...sleeping});this.dormant.delete(id);}return;}
    const rng=createRng(this.seed^Math.imul(a,17389)^Math.imul(b,73939));let s=species[Math.floor(rng()*species.length)];
    // Keep the starter clearing peaceful. Wildlife belongs to its terrain, not any empty cell.
-   for(let attempt=0;attempt<12;attempt++){if(attempt&&attempt%4===0)s=species[Math.floor(rng()*species.length)];const x=(a+.1+rng()*.8)*32,z=(b+.1+rng()*.8)*32,y=world.heightAt(x,z);if(['animal_wolf','animal_bear'].includes(s)&&Math.hypot(x,z)<45)continue;if(Math.hypot(x-p.x,z-p.z)<14||protectedAt(x,z)||Math.hypot(x,z)<26||!this.suitable(s,x,z,world)||world.spawnAllowed?.(x,z)===false||world.blocked(x,z,.5))continue;
-    this.animals.set(id,{id,species:s,x,y:['animal_carp','animal_catfish','animal_trout','animal_giant_eel'].includes(s)?world.waterLevel-1.2:y,z,homeX:x,homeZ:z,maxHp:Math.round(ANIMALS[s].hp*(['animal_wolf','animal_bear'].includes(s)?ringAt(x,z,this.anchors).hp:1)),hp:Math.round(ANIMALS[s].hp*(['animal_wolf','animal_bear'].includes(s)?ringAt(x,z,this.anchors).hp:1)),state:'roam',timer:0,phase:rng()*6,face:1});break;
+   for(let attempt=0;attempt<12;attempt++){if(attempt&&attempt%4===0)s=species[Math.floor(rng()*species.length)];const x=(a+.1+rng()*.8)*32,z=(b+.1+rng()*.8)*32,y=world.heightAt(x,z);if(['animal_wolf','animal_bear'].includes(s)&&Math.hypot(x,z)<45)continue;if(Math.hypot(x-p.x,z-p.z)<30||world.visibleAt?.(x,z)===true||protectedAt(x,z)||Math.hypot(x,z)<26||!this.suitable(s,x,z,world)||world.spawnAllowed?.(x,z)===false||world.blocked(x,z,.5))continue;
+    this.animals.set(id,{id,species:s,x,y:['animal_carp','animal_catfish','animal_trout','animal_giant_eel'].includes(s)?world.waterLevel-1.2:y,z,homeX:x,homeZ:z,maxHp:Math.round(ANIMALS[s].hp*(['animal_wolf','animal_bear'].includes(s)?this.difficultyAt(x,z).hp:1)),hp:Math.round(ANIMALS[s].hp*(['animal_wolf','animal_bear'].includes(s)?this.difficultyAt(x,z).hp:1)),state:'roam',timer:0,phase:rng()*6,face:1});break;
    }
   }
-  for(const [id,a]of this.animals)if(Math.hypot(a.homeX-p.x,a.homeZ-p.z)>110)this.animals.delete(id);
+ }
+ private streamWaterLandmarks(player:{x:number;z:number},world:World,day:number,protectedAt:(x:number,z:number)=>boolean){
+   const habitats=[
+     {code:'L08',id:-701,residents:[
+     ['animal_duck',.5,42],['animal_duck',1.5,42],['animal_otter',-1,43],
+     ['animal_carp',.13,41],['animal_catfish',-.18,40],
+     ['animal_crab',.6,45],['animal_shrimp',-.65,45]
+     ]},
+     {code:'L09',id:-702,residents:[['animal_otter',0,12],['animal_beaver',2.8,11],['animal_trout',.4,10]]}
+   ] as const;
+   for(const habitat of habitats){
+    const site=handcraftedSite(habitat.code);
+    if(Math.hypot(player.x-site.x,player.z-site.z)>85)continue;
+    for(const [index,[species,direction,radius]] of habitat.residents.entries()){
+     const id='animal:'+habitat.id+':'+index;
+     if(this.animals.has(id)||(this.respawn.get(id)??0)>day)continue;
+     for(let i=0;i<120;i++){
+       const angle=direction+.13*(i%8)*((i%2)?-1:1),distance=radius+Math.ceil((i>>3)/2)*((i>>3)%2?1:-1)*2;
+       if(distance<3)continue;
+       const x=site.x+Math.cos(angle)*distance,z=site.z+Math.sin(angle)*distance;
+       if(Math.hypot(x-player.x,z-player.z)<30||world.visibleAt?.(x,z)===true||protectedAt(x,z)||world.spawnAllowed?.(x,z)===false||world.blocked(x,z,.5)||!this.suitable(species,x,z,world))continue;
+       const depth=world.waterLevel-world.heightAt(x,z);
+       if(species==='animal_crab'||species==='animal_shrimp'){if(depth>1.7)continue;}
+       const fish=species==='animal_carp'||species==='animal_catfish'||species==='animal_trout';
+       const hp=ANIMALS[species].hp;
+       this.animals.set(id,{id,species,x,y:fish?world.waterLevel-1.2:world.heightAt(x,z),z,homeX:x,homeZ:z,hp,maxHp:hp,state:'roam',timer:0,phase:index,face:1});
+       break;
+     }
+    }
+   }
  }
  update(dt:number,p:{x:number;y:number;z:number},world:World,safe:boolean,hurt:(n:number,source?:Animal)=>void,hour=12){
+  this.slimeAge+=dt;if(this.slimeAge>=5){this.slimeRegion='';this.slimeAge=0;}
   this.regionAge+=dt;if(this.regionAge>=5){this.region='';this.regionAge=0;}
   for(const a of this.animals.values()){
    if(Math.hypot(a.x-p.x,a.z-p.z)>50)continue;const def=ANIMALS[a.species],d=Math.hypot(a.x-p.x,a.z-p.z),aggressive=['animal_wolf','animal_bear'].includes(a.species)||a.hp<(a.maxHp??def.hp)&&def.attack>0;
    a.timer-=dt;a.phase+=dt;
    if(a.state==='windup'){if(a.timer<=0){if(!safe&&d<2&&Math.abs(p.y-a.y)<.8)hurt(def.attack,a);a.state='recover';a.timer=1.2;}continue;}
    if(a.state==='recover'&&a.timer>0)continue;
+   if(a.species==='animal_marsh_frog'){
+    a.state=d<8?'flee':a.phase%4<2?'rest':'roam';if(a.state==='rest')continue;
+    let tx=a.homeX+Math.sin(a.phase*.4)*3,tz=a.homeZ+Math.cos(a.phase*.4)*3;
+    if(a.state==='flee'){
+     let best=-Infinity;
+     for(let i=0;i<12;i++){const angle=i*Math.PI/6,x=a.x+Math.cos(angle)*4,z=a.z+Math.sin(angle)*4,depth=world.waterLevel-world.heightAt(x,z),score=Math.min(.8,depth)*8+Math.hypot(x-p.x,z-p.z)*.1;if(score>best&&this.suitable(a.species,x,z,world)&&!world.blocked(x,z,.3)){best=score;tx=x;tz=z;}}
+    }
+    const length=Math.hypot(tx-a.x,tz-a.z),hop=(a.phase*1.4)%1;
+    if(length>.1&&hop>.25&&hop<.8){const step=Math.min(length,dt*ANIMALS.animal_marsh_frog.speed),x=a.x+(tx-a.x)/length*step,z=a.z+(tz-a.z)/length*step;if(this.suitable(a.species,x,z,world)&&Math.abs(world.heightAt(x,z)-a.y)<.9&&!world.blocked(x,z,.3)){a.heading=Math.atan2(x-a.x,z-a.z);a.x=x;a.z=z;a.y=world.heightAt(x,z);}}
+    continue;
+   }
    const active=activeAt(def.activity,hour)||a.hp<(a.maxHp??def.hp);if(!active&&d>2.5&&Math.hypot(a.x-a.homeX,a.z-a.homeZ)<1.5){a.state='rest';continue;}
    const leash=Math.hypot(a.x-a.homeX,a.z-a.homeZ)>15;
    a.state=!leash&&d<8&&!safe?(active&&aggressive?'chase':'flee'):'roam';
@@ -51,10 +145,17 @@ export class Wildlife {
   }
  }
  hit(id:string,damage:number,day:number){const a=this.animals.get(id);if(!a)return null;a.hp=Math.max(0,a.hp-damage);a.state=ANIMALS[a.species].attack?'chase':'flee';if(a.hp)return {animal:a,dead:false,drops:{}};
-  const drops=rollDrops(this.seed,a.id,ANIMALS[a.species].drops,day);if(['animal_wolf','animal_bear'].includes(a.species)){const multiplier=ringAt(a.homeX,a.homeZ,this.anchors).loot;for(const key of Object.keys(drops))drops[key as keyof typeof drops]=Math.max(1,Math.round(drops[key as keyof typeof drops]!*multiplier));}this.animals.delete(id);this.respawn.set(id,day+2+(Math.abs(Math.imul(Math.floor(a.homeX),971))%4));return {animal:a,dead:true,drops};
+  const drops=rollDrops(this.seed,a.id,ANIMALS[a.species].drops,day);if(['animal_wolf','animal_bear'].includes(a.species)){const multiplier=this.difficultyAt(a.homeX,a.homeZ).loot;for(const key of Object.keys(drops))drops[key as keyof typeof drops]=Math.max(1,Math.round(drops[key as keyof typeof drops]!*multiplier));}this.animals.delete(id);this.respawn.set(id,day+2+(Math.abs(Math.imul(Math.floor(a.homeX),971))%4));return {animal:a,dead:true,drops};
  }
  forageSource(p:{x:number;y:number;z:number},day:number){return [...this.animals.values()].filter(a=>['animal_quail','animal_owl'].includes(a.species)&&(this.forageDays.get(a.id)??0)<day&&Math.hypot(a.homeX-p.x,a.homeZ-p.z)<3.5&&Math.abs(a.y-p.y)<.85).sort((a,b)=>Math.hypot(a.homeX-p.x,a.homeZ-p.z)-Math.hypot(b.homeX-p.x,b.homeZ-p.z))[0];}
  forage(p:{x:number;y:number;z:number},day:number){const a=this.forageSource(p,day);if(!a)return null;this.forageDays.set(a.id,day);return {point:{x:a.homeX,y:a.y,z:a.homeZ},drops:rollDrops(this.seed,'forage:'+a.id,ANIMALS[a.species].drops,day),name:a.species==='animal_owl'?'Lông rụng dưới cây':'Tổ cút rừng'};}
- snapshot(){return {forageDays:[...this.forageDays],animals:[...this.animals.values()].map(a=>({...a})),respawn:[...this.respawn]};}
- restore(v:unknown){const s=v as ReturnType<Wildlife['snapshot']>;if(!s||!Array.isArray(s.animals)||!Array.isArray(s.respawn))return;if(Array.isArray(s.forageDays))for(const [id,day]of s.forageDays.slice(0,10000))if(/^animal:-?\d+:-?\d+$/.test(id)&&Number.isSafeInteger(day)&&day>0)this.forageDays.set(id,day);for(const a of s.animals.slice(0,64))if(a&&/^animal:-?\d+:-?\d+$/.test(a.id)&&Object.hasOwn(ANIMALS,a.species)&&[a.x,a.y,a.z,a.hp,a.homeX,a.homeZ].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6)&&a.hp>0&&a.hp<=Math.ceil(ANIMALS[a.species].hp*2.2))this.animals.set(a.id,{...a,state:'roam',timer:0,phase:0,face:1});for(const [id,day]of s.respawn.slice(0,10000))if(/^animal:-?\d+:-?\d+$/.test(id)&&Number.isSafeInteger(day)&&day>0)this.respawn.set(id,day);}
+ snapshot(){return {forageDays:[...this.forageDays],animals:[...this.animals.values()].map(a=>({...a})),dormant:[...this.dormant.values()].map(a=>({...a})),respawn:[...this.respawn]};}
+ restore(v:unknown){
+  const s=v as ReturnType<Wildlife['snapshot']>;if(!s||!Array.isArray(s.animals)||!Array.isArray(s.respawn))return;
+  const valid=(a:Animal)=>a&&/^animal:-?\d+:-?\d+$/.test(a.id)&&Object.hasOwn(ANIMALS,a.species)&&[a.x,a.y,a.z,a.hp,a.homeX,a.homeZ].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6)&&a.hp>0&&a.hp<=Math.ceil(ANIMALS[a.species].hp*2.2);
+  if(Array.isArray(s.forageDays))for(const [id,day]of s.forageDays.slice(0,10000))if(/^animal:-?\d+:-?\d+$/.test(id)&&Number.isSafeInteger(day)&&day>0)this.forageDays.set(id,day);
+  for(const a of s.animals.slice(0,64))if(valid(a))this.animals.set(a.id,{...a,state:'roam',timer:0,phase:0,face:1});
+  if(Array.isArray(s.dormant))for(const a of s.dormant.slice(0,10000))if(valid(a)&&!this.animals.has(a.id))this.dormant.set(a.id,{...a,state:'roam',timer:0,phase:0,face:1});
+  for(const [id,day]of s.respawn.slice(0,10000))if(/^animal:-?\d+:-?\d+$/.test(id)&&Number.isSafeInteger(day)&&day>0){this.respawn.set(id,day);this.dormant.delete(id);}
+ }
 }

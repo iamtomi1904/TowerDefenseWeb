@@ -1,0 +1,114 @@
+[
+  {
+    "id": "quest-frame",
+    "width": 48,
+    "height": 48,
+    "slice": 16,
+    "path": "/openworld-art/chapter-ui/quest-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "dialogue-frame",
+    "width": 48,
+    "height": 48,
+    "slice": 16,
+    "path": "/openworld-art/chapter-ui/dialogue-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "rune-bench-frame",
+    "width": 48,
+    "height": 48,
+    "slice": 16,
+    "path": "/openworld-art/chapter-ui/rune-bench-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "boss-frame",
+    "width": 48,
+    "height": 48,
+    "slice": 16,
+    "path": "/openworld-art/chapter-ui/boss-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "region-frame",
+    "width": 48,
+    "height": 48,
+    "slice": 16,
+    "path": "/openworld-art/chapter-ui/region-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "mana-frame",
+    "width": 160,
+    "height": 16,
+    "slice": 6,
+    "path": "/openworld-art/chapter-ui/mana-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "mana-fill",
+    "width": 4,
+    "height": 10,
+    "path": "/openworld-art/chapter-ui/mana-fill.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "moon-phases",
+    "width": 96,
+    "height": 24,
+    "path": "/openworld-art/chapter-ui/moon-phases.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "ley-balance",
+    "width": 120,
+    "height": 20,
+    "slice": 4,
+    "path": "/openworld-art/chapter-ui/ley-balance.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "world-map-frame",
+    "width": 512,
+    "height": 384,
+    "path": "/openworld-art/chapter-ui/world-map-frame.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "buff-icons",
+    "width": 192,
+    "height": 32,
+    "path": "/openworld-art/chapter-ui/buff-icons.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "landmark-icons",
+    "width": 336,
+    "height": 16,
+    "path": "/openworld-art/chapter-ui/landmark-icons.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "rune-icons",
+    "width": 288,
+    "height": 32,
+    "path": "/openworld-art/chapter-ui/rune-icons.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "rune-icons-locked",
+    "width": 288,
+    "height": 32,
+    "path": "/openworld-art/chapter-ui/rune-icons-locked.png",
+    "source": "integer-grid UI drawing"
+  },
+  {
+    "id": "spell-icons",
+    "width": 336,
+    "height": 48,
+    "path": "/openworld-art/chapter-ui/spell-icons.png",
+    "source": "existing native spell icons in integer-grid UI frames"
+  }
+]

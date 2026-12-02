@@ -1,5 +1,6 @@
 import {V37_ITEMS} from './item-art.ts';
 import {CHAPTER_ART} from './chapter-art.ts';
+import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
 import {V35_ITEMS} from './item-art.ts';
 import {V13_ITEMS}from './item-art-v13.ts';
 import {V12_ITEMS} from './item-art-v12.ts';
@@ -11,7 +12,7 @@ import * as THREE from 'three';
 
 export type AvatarId = 'hooded' | 'human';
 export type SpriteAction = 'walk' | 'run' | 'attack' | 'hit';
-export interface SpriteFrame {map: THREE.Texture; normalMap: THREE.Texture}
+export interface SpriteFrame {map: THREE.Texture; normalMap: THREE.Texture;glowMap?:THREE.Texture}
 const packs = new Map<string, SpriteFrame[][]>();
 let pine: SpriteFrame | null = null;
 const props = new Map<string, SpriteFrame>();
@@ -79,6 +80,12 @@ export async function loadSpriteAssets(includeForest = false): Promise<void> {
     props.set(name === 'slime' ? 'blue_slime' : name === 'pillar' ? 'ruin_pillar' : name, {map, normalMap});
   }));
   if(includeForest){
+    await Promise.all(['npc_villager_a','npc_villager_b'].map(async id=>{const directory='/openworld-art/origin-life/actors/';const [map,normal]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory)]);chapterActors.set(id,Array.from({length:9},(_,row)=>Array.from({length:4},(_,col)=>({map:frame(map,col,row),normalMap:frame(normal,col,row,true)}))));map.dispose();normal.dispose();}));
+    await Promise.all(['village_bench','village_pavilion','village_market','village_chicken','village_pig','village_coop','village_granary','prop_market_stall','prop_barrel_crate_barrel','prop_barrel_crate_stack','prop_hay_bale','nature_snow_pine','nature_lily_pad'].map(async name=>{const directory='/openworld-art/origin-life/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);props.set(name,{map,normalMap});}));
+    await Promise.all(['s','m','l'].map(async size=>{const name='prop_cave_mouth_'+size,directory='/openworld-art/origin-life/world/';const [map,normalMap,glowMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory),size==='l'?texture(name+'-glow',false,directory):undefined]);props.set(name,{map,normalMap,glowMap});}));
+    {const id='lm_cave_crystal_entrance',directory='/openworld-art/origin-life/world/';const [map,normalMap,glowMap]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory),texture(id+'-glow',false,directory)]);props.set(id,{map,normalMap,glowMap});}
+    {const id='prop_windmill',directory='/openworld-art/origin-life/world/';const [map,normalMap]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory)]);props.set(id,{map,normalMap});}
+    {const id='prop_windmill_wings',directory='/openworld-art/origin-life/actors/';const [map,normal]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory)]);chapterActors.set(id,[Array.from({length:4},(_,col)=>({map:frame(map,col,0,false,256),normalMap:frame(normal,col,0,true,256)}))]);map.dispose();normal.dispose();}
     await Promise.all(['ruined-wall-low','ruined-wall-arch'].map(async id => {
       const map = await texture(id,false,'/openworld-art/v39/');
       const normalMap = new THREE.DataTexture(new Uint8Array([128,128,255,255]),1,1);
@@ -89,16 +96,25 @@ export async function loadSpriteAssets(includeForest = false): Promise<void> {
     await Promise.all(Object.entries(CHAPTER_ART).filter(([,entry])=>entry.type==='actor'||String(entry.type)==='boss').flatMap(([id,entry])=>
       [1,...(phaseAtlases[id]??[])].map(async phase=>{
         const key=phase===1?id:id+'-phase-'+phase;
-        const directory='/openworld-art/v40/actors/',size=(entry as {frameSize?:number}).frameSize??64;
-        const [map,normal]=await Promise.all([texture(key,false,directory),texture(key+'-normal',true,directory)]);
-        chapterActors.set(key,Array.from({length:6},(_,row)=>Array.from({length:4},(_,col)=>({
-          map:frame(map,col,row,false,size),normalMap:frame(normal,col,row,true,size)
+        const native=ORIGIN_LIFE_ART[key],directory=native?.type==='actor'?'/openworld-art/origin-life/actors/':'/openworld-art/v40/actors/',size=(entry as {frameSize?:number}).frameSize??64,rows=native?.frames===36?9:6;
+        const [map,normal,glow]=await Promise.all([texture(key,false,directory),texture(key+'-normal',true,directory),id==='npc_moc_linh'?texture(key+'-glow',false,directory):undefined]);
+        chapterActors.set(key,Array.from({length:rows},(_,row)=>Array.from({length:4},(_,col)=>({
+          map:frame(map,col,row,false,size),normalMap:frame(normal,col,row,true,size),...(glow?{glowMap:frame(glow,col,row)}:{})
         }))));
-        map.dispose();normal.dispose();
+        map.dispose();normal.dispose();glow?.dispose();
       })
     ));
-    await Promise.all(Object.keys(ANIMALS).map(async id=>{const [map,normal]=await Promise.all([texture(id==='animal_bat'||V35_ITEMS.includes(id)?id+'-atlas':id,false,V35_ITEMS.includes(id)?'/openworld-art/v35/':id==='animal_bat'?'/openworld-art/v13/':'/openworld-art/v11/'),texture(id==='animal_bat'||V35_ITEMS.includes(id)?id+'-atlas-normal':id+'-normal',true,V35_ITEMS.includes(id)?'/openworld-art/v35/':id==='animal_bat'?'/openworld-art/v13/':'/openworld-art/v11/')]);animalPacks.set(id,Array.from({length:6},(_,row)=>Array.from({length:4},(_,col)=>({map:frame(map,col,row),normalMap:frame(normal,col,row,true)}))));map.dispose();normal.dispose();}));
-    await Promise.all(['crop_wheat',...(Object.hasOwn(CHAPTER_ART,'nature_blue_bell')?['nature_blue_bell']:[]),...Object.keys(CATALOG_GEAR),...Object.keys(CATALOG_FURNITURE).map(id=>'furn_'+id),...Object.keys(ANIMALS),'torch'].map(async name=>{const directory=Object.hasOwn(CHAPTER_ART,name)?'/openworld-art/v40/world/':V37_ITEMS.includes(name)?'/openworld-art/v37/world/':V35_ITEMS.includes(name)?'/openworld-art/v35/world/':name==='fishing_rod'?'/openworld-art/v14/world/':V13_ITEMS.includes(name)?'/openworld-art/v13/world/':V12_ITEMS.includes(name)?'/openworld-art/v12/world/':V10_ITEMS.includes(name)?'/openworld-art/v10/world/':REPAINTED_ITEMS.includes(name)?'/openworld-art/v8/world/':name.startsWith('furn_')?'/openworld-art/v9/world/':'/openworld-art/v6/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);if(Object.hasOwn(CATALOG_GEAR,name))weapons.set(name,{map,normalMap});else props.set(name,{map,normalMap});}));
+    {const id='npc_elder_lau_keeper',directory='/openworld-art/origin-life/actors/';const [map,normal,glow]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory),texture(id+'-glow',false,directory)]);chapterActors.set(id,Array.from({length:9},(_,row)=>Array.from({length:4},(_,col)=>({map:frame(map,col,row),normalMap:frame(normal,col,row,true),glowMap:frame(glow,col,row)}))));map.dispose();normal.dispose();glow.dispose();}
+    await Promise.all([['npc_moc_linh_elder',6],['npc_moc_linh_hide',1]].map(async([id,rows])=>{const name=String(id),directory='/openworld-art/origin-life/actors/';const [map,normal,glow]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory),texture(name+'-glow',false,directory)]);chapterActors.set(name,Array.from({length:Number(rows)},(_,row)=>Array.from({length:4},(_,col)=>({map:frame(map,col,row),normalMap:frame(normal,col,row,true),glowMap:frame(glow,col,row)}))));map.dispose();normal.dispose();glow.dispose();}));
+    await Promise.all(Object.keys(ANIMALS).map(async id=>{
+      const frog=id==='animal_marsh_frog',directory=frog?'/openworld-art/origin-life/':V35_ITEMS.includes(id)?'/openworld-art/v35/':id==='animal_bat'?'/openworld-art/v13/':'/openworld-art/v11/',name=frog||id==='animal_bat'||V35_ITEMS.includes(id)?id+'-atlas':id;
+      const [map,normal]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);
+      animalPacks.set(id,Array.from({length:6},(_,row)=>Array.from({length:4},(_,col)=>{
+        const x=frog?(row<3?col+2:col%2):col,y=frog?row%3:row;
+        return {map:frame(map,x,y),normalMap:frame(normal,x,y,true)};
+      })));map.dispose();normal.dispose();
+    }));
+    await Promise.all(['crop_wheat',...(Object.hasOwn(CHAPTER_ART,'nature_blue_bell')?['nature_blue_bell']:[]),...Object.keys(CATALOG_GEAR),...Object.keys(CATALOG_FURNITURE).map(id=>'furn_'+id),...Object.keys(ANIMALS),'torch'].map(async name=>{const directory=Object.hasOwn(ORIGIN_LIFE_ART,name)?'/openworld-art/origin-life/world/':Object.hasOwn(CHAPTER_ART,name)?'/openworld-art/v40/world/':V37_ITEMS.includes(name)?'/openworld-art/v37/world/':V35_ITEMS.includes(name)?'/openworld-art/v35/world/':name==='fishing_rod'?'/openworld-art/v14/world/':V13_ITEMS.includes(name)?'/openworld-art/v13/world/':V12_ITEMS.includes(name)?'/openworld-art/v12/world/':V10_ITEMS.includes(name)?'/openworld-art/v10/world/':REPAINTED_ITEMS.includes(name)?'/openworld-art/v8/world/':name.startsWith('furn_')?'/openworld-art/v9/world/':'/openworld-art/v6/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);if(Object.hasOwn(CATALOG_GEAR,name))weapons.set(name,{map,normalMap});else props.set(name,{map,normalMap});}));
     await Promise.all(['house_hut','house_cabin','house_stone_house','cave_entrance'].map(async name=>{const [map,normalMap]=await Promise.all([texture(name,false,'/openworld-art/v8/world/'),texture(name+'-normal',true,'/openworld-art/v8/world/')]);props.set(name,{map,normalMap});}));
     for(const [legacy,nature] of [['pine_tree','nature_pine'],['oak_tree','nature_oak'],['boulder','nature_boulder'],['mushroom','nature_cap_mushroom'],['iron_ore','nature_iron'],['clay','nature_clay_bank'],['fiber_patch','nature_grass']])props.set(legacy,props.get(nature)!);
   }
@@ -121,7 +137,7 @@ export function avatarFrames(id: AvatarId, action: SpriteAction): SpriteFrame[][
 
 export function animalFrame(id:string,action:boolean,direction:number,col:number):SpriteFrame|null{return animalPacks.get(id)?.[direction+(action?3:0)]?.[col]??null;}
 
-export function chapterActorFrame(id:string,action:'walk'|'act',direction:number,col:number,phase=1){
+export function chapterActorFrame(id:string,action:'walk'|'act'|'hit',direction:number,col:number,phase=1){
   const atlas=chapterActors.get(id+'-phase-'+phase)??chapterActors.get(id);
-  return atlas?.[(action==='act'?3:0)+direction]?.[col%4]??null;
+  return atlas?.[(action==='hit'?6:action==='act'?3:0)+direction]?.[col%4]??(action==='hit'?atlas?.[direction]?.[col%4]:null)??null;
 }

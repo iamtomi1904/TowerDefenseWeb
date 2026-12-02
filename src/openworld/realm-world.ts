@@ -1,3 +1,8 @@
+import {originVillageClear} from './village-clearance.ts';
+import {originVillagePlan,VILLAGE_STYLES,ORIGIN_VILLAGE_LAMPS,type VillageStyleId} from './origin-village-design.ts';
+import {VILLAGE_SHOPS,type VillageService} from './village-commerce.ts';
+import {VILLAGE_DISTRICTS} from './village-districts.ts';
+import {villageRoof} from './village-roof.ts';
 import {DOCK_HALF_WIDTH,dockContains,findVillageDock,type VillageDock} from './village-dock.ts';
 import {beaconPulse} from './handcrafted-sites.ts';
 import {villageFrame} from './village-art.ts';
@@ -8,6 +13,8 @@ import type {FarmPlot} from './farming.ts';
 import {animateStationSprite} from './station-visual.ts';
 import {NavigationJobs,type NavPoint}from './navigation.ts';
 import * as THREE from 'three';
+import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
+import {villagerAppearance,elderAppearance} from './village-appearance.ts';
 import {generateTown,generateTownLegacy,type TownSite} from './settlement-layout.ts';
 import {redrawnProp,sharedAvatarFrame,chapterActorFrame} from './sprite-assets.ts';
 import {createLitSpriteMaterial} from './sprite-lighting.ts';
@@ -16,12 +23,14 @@ import {HOUSES} from './homestead.ts';
 import type {TerrainField} from './terrain.ts';
 import type {AdventureSession,Point} from './adventure-session.ts';
 import type {Collider} from './props.ts';
-export interface TownNpc{id:string;name:string;role:'merchant'|'smith'|'elder'|'guard';x:number;y:number;z:number;town:string}
+export interface TownNpc{id:string;name:string;role:'merchant'|'smith'|'elder'|'guard';x:number;y:number;z:number;town:string;service?:VillageService}
 interface Door extends Point{id:string;dx:number;dz:number;tier:1|2|3}
 /** Exterior streaming and one active interior. House state survives all scene changes. */
 export class RealmWorld {
+ private livestock:{mesh:THREE.Mesh;centre:Point;radius:number;phase:number}[]=[];
  readonly lamps:LampPoint[]=[];readonly wells:{x:number;y:number;z:number}[]=[];private dressingColliders:Collider[]=[];private townFarm=new FarmView();private gardens:FarmPlot[]=[];private artTime=0;
  readonly root=new THREE.Group();readonly roomRoot=new THREE.Group();private room:InteriorWorld|null=null;private roomId='';
+ private wasActing=false;private reactions=new Map<string,number>();
  private navigation=new NavigationJobs();private signature='';private doors:Door[]=[];npcs:TownNpc[]=[];private npcViews:THREE.Mesh[]=[];private sites:TownSite[]=[];private motion=new Map<string,{key:string;route:NavPoint[];work:NavPoint;home:NavPoint;phase:number;heading:number}>();
  private readonly dock:VillageDock|null;
  dockHeight(x:number,z:number,base:number){
@@ -32,8 +41,36 @@ export class RealmWorld {
  this.syncRoom();}
  get terrain(){return this.room?.terrain??this.field;}get roomColliders(){return this.room?.colliders??[];}
  private candidates(x:number,z:number){return this.field.towns.around(x,z).filter(s=>this.field.townEligible(s)&&Math.hypot(s.x-x,s.z-z)<180);}
- clearAt(x:number,z:number){return !!this.dock&&(dockContains(this.dock,x,z,true)||Math.hypot(x-this.dock.x,z-this.dock.z)<13)|| this.field.towns.around(x,z).some(s=>this.field.townEligible(s)&&Math.hypot(x-s.x,z-s.z)<s.radius)||this.session.realm.owned.some(h=>Math.hypot(h.x-x,h.z-z)<7);}
+ clearAt(x:number,z:number){return this.field.preset.chapterOne&&this.field.preset.generationVersion===2&&originVillageClear(x,z,this.field.seed)||!!this.dock&&(dockContains(this.dock,x,z,true)||Math.hypot(x-this.dock.x,z-this.dock.z)<13)|| this.field.towns.around(x,z).some(s=>this.field.townEligible(s)&&Math.hypot(x-s.x,z-s.z)<s.radius)||this.session.realm.owned.some(h=>Math.hypot(h.x-x,h.z-z)<7);}
  private villageMaps=new Map<string,THREE.Texture>();
+ private villageActivities(site:TownSite,fences:{p:Point;rotation:number;length:number}[],road:Point[]){
+  const at=(x:number,z:number):Point=>({x:site.x+x,y:this.field.heightAt(site.x+x,site.z+z)+.03,z:site.z+z});
+  for(const d of VILLAGE_DISTRICTS.filter(d=>Math.hypot(d.x,d.z)>42)){
+   const p=at(d.x,d.z),r=d.radius;
+   const land=(q:Point)=>q.y>this.field.waterLevelAt(q.x,q.z)+.2&&this.field.slopeAt(q.x,q.z)<.85;
+   // The gates stay open. Do not invent water, change terrain, or plant crops below it.
+   for(const side of [-1,1])fences.push({p:at(d.x+side*r,d.z),rotation:Math.PI/2,length:r*2});
+   fences.push({p:at(d.x,d.z-r),rotation:0,length:r*2});for(const side of [-1,1])fences.push({p:at(d.x+side*(r+1.3)/2,d.z+r),rotation:0,length:r-1.3});
+   const distance=Math.hypot(d.x,d.z);for(let n=18;n<distance-r;n++)for(const width of [-.5,.5])road.push(at(d.x/distance*n+d.z/distance*width,d.z/distance*n-d.x/distance*width));
+   if(d.kind==='farm'){
+    for(let x=-5;x<=5;x+=2)for(let z=-4;z<=4;z+=2){const q=at(d.x+x,d.z+z);if(land(q))this.gardens.push({id:site.id+':'+d.id+':'+x+':'+z,...q,seed:d.id==='grain'?'wheat_seed':'berry_seed',growth:(x+z+12)%3*.4,water:.8,cycle:0});}
+    if(d.id==='grain'){this.sprite('village_granary',at(d.x,d.z-11),7.5);this.sprite('prop_hay_bale',at(d.x+6,d.z-8),2.6);}
+    else this.sprite('furn_barrel',at(d.x+6,d.z+5),1.5);
+   }else if(d.kind==='orchard'){
+    for(let x=-4;x<=4;x+=4)for(let z=-4;z<=4;z+=4){const q=at(d.x+x,d.z+z);if(land(q))this.sprite('nature_oak',q,4.6);}
+    this.sprite('prop_barrel_crate_stack',at(d.x+6,d.z),2);
+   }else if(d.kind==='pen'){
+    const poultry=d.id==='poultry';this.sprite(poultry?'village_coop':'house_hut',at(d.x,d.z-4),poultry?5.4:6.2);this.sprite('prop_hay_bale',at(d.x-5,d.z-3),2);
+    // Water/feed troughs are deliberately open wooden vessels, not free glass bottles.
+    const trough=new THREE.Group();const wood=new THREE.MeshStandardMaterial({color:'#8d603d'});for(const [x,z,w,h,l]of [[0,0,3,.15,1.1],[-1.5,0,.15,.55,1.1],[1.5,0,.15,.55,1.1],[0,-.55,3,.55,.15],[0,.55,3,.55,.15]]){const box=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),wood);box.position.set(x,h/2,z);trough.add(box);}const water=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.85),new THREE.MeshStandardMaterial({color:'#70a7af',roughness:.35}));water.rotation.x=-Math.PI/2;water.position.y=.3;trough.add(water);const point=at(d.x+4,d.z+3);trough.position.set(point.x,point.y,point.z);this.root.add(trough);
+    for(let i=0;i<(poultry?7+this.session.realm.livestock.chicken:4+this.session.realm.livestock.pig);i++){const q=at(d.x+(i%4-1.5)*1.5,d.z+Math.floor(i/4)*.9);if(!land(q))continue;const mesh=this.sprite(poultry?'village_chicken':'village_pig',q,poultry?1.25:2.2);if(mesh)this.livestock.push({mesh,centre:q,radius:poultry?.75:.5,phase:i*1.73});}
+   }else if(d.kind==='public'){
+    this.root.add(buildPavers(Array.from({length:49},(_,i)=>at(d.x+(i%7-3),d.z+(Math.floor(i/7)-3))),site.seed+71));
+    for(const side of [-1,1]){this.sprite('village_bench',at(d.x+side*5,d.z),2.4);this.sprite('furn_lamp_post',at(d.x+side*5,d.z-4),2.8);}
+    this.sprite('village_pavilion',p,10);
+   }
+  }
+ }
  private villageSigns:{kind:'board'|'stele';p:Point}[]=[];
  nearbySign(p:Point){
    if(this.session.indoors||this.session.caveActive)return;
@@ -92,19 +129,66 @@ export class RealmWorld {
      }
    }
  }
- private clear(){this.villageSigns=[];this.navigation.clear();this.townFarm.dispose();this.townFarm=new FarmView();this.gardens=[];this.lamps.length=0;this.wells.length=0;this.dressingColliders=[];this.root.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.Line){o.geometry.dispose();(o.material as THREE.Material).dispose();}});this.root.clear();this.root.add(this.townFarm.root);this.npcViews=[];this.motion.clear();this.doors=[];this.npcs=[];}
- private sprite(id:string,p:Point,size:number){const art=redrawnProp(id);if(!art)return;const g=new THREE.PlaneGeometry(size,size);g.translate(0,size/2,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.position.set(p.x,p.y,p.z);m.layers.set(1);m.userData.billboard=true;this.root.add(m);return m;}
- private house(id:string,p:Point,tier:1|2|3,label:string,dx=0,dz=1){const h=this.session.realm.ensureHouse(id,p,tier,label);p={x:h.x,y:h.y,z:h.z};tier=h.home.tier;const scale=HOUSES[tier].scale;this.sprite('house_'+HOUSES[tier].blueprint,p,6.8*scale);this.doors.push({...p,id,tier,dx:dx*(2.4*scale),dz:dz*(2.4*scale)});const step=new THREE.Mesh(new THREE.BoxGeometry(dx?1.2:2,.06,dz?1.2:2),new THREE.MeshStandardMaterial({color:'#d4bd88'}));step.position.set(p.x+dx*2.8*scale,p.y+.05,p.z+dz*2.8*scale);this.root.add(step);}
+ private clear(){this.livestock=[];this.villageSigns=[];this.navigation.clear();this.townFarm.dispose();this.townFarm=new FarmView();this.gardens=[];this.lamps.length=0;this.wells.length=0;this.dressingColliders=[];this.root.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.Line){o.geometry.dispose();(o.material as THREE.Material).dispose();}});this.root.clear();this.root.add(this.townFarm.root);this.npcViews=[];this.motion.clear();this.doors=[];this.npcs=[];}
+ private sprite(id:string,p:Point,size:number){const art=redrawnProp(id);if(!art)return;const entry=ORIGIN_LIFE_ART[id],height=entry?size*entry.height/entry.width:size,g=new THREE.PlaneGeometry(size,height);g.translate(0,((entry?.foot??1)-.5)*height,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.position.set(p.x,p.y,p.z);m.layers.set(1);m.userData.billboard=true;m.userData.artId=id;if(entry)(m.material as THREE.MeshStandardMaterial).userData.spritePixelGrid=new THREE.Vector2(entry.width,entry.height);if(id==='prop_windmill'){const frame=chapterActorFrame('prop_windmill_wings','walk',0,0);if(frame&&entry){const rotor=new THREE.Mesh(new THREE.PlaneGeometry(size*.79,size*.79),createLitSpriteMaterial(frame.map,frame.normalMap,0,false));rotor.position.set(size*(.476-.5),height*(entry.foot-.453),.04);rotor.material.userData.spritePixelGrid=new THREE.Vector2(256,256);rotor.layers.set(1);rotor.name='windmill-rotor';m.add(rotor);}}this.root.add(m);return m;}
+ private house(id:string,p:Point,tier:1|2|3,label:string,dx=0,dz=1,style?:VillageStyleId,width?:number,mirror=false){const h=this.session.realm.ensureHouse(id,p,tier,label);p={x:h.x,y:h.y,z:h.z};tier=h.home.tier;const scale=HOUSES[tier].scale,mesh=this.sprite('house_'+HOUSES[tier].blueprint,p,width??6.8*scale);if(mesh&&style){villageRoof(mesh.material as THREE.MeshStandardMaterial,VILLAGE_STYLES[style].roof);if(mirror)mesh.scale.x=-1;mesh.userData.villageStyle=style;}const door={...p,id,tier,dx:dx*(2.4*scale),dz:dz*(2.4*scale)};if(style)door.y=this.field.heightAt(p.x+door.dx,p.z+door.dz)+.03;this.doors.push(door);const step=new THREE.Mesh(new THREE.BoxGeometry(dx?1.2:2,.06,dz?1.2:2),new THREE.MeshStandardMaterial({color:'#d4bd88'}));step.position.set(p.x+dx*2.8*scale,door.y+.05,p.z+dz*2.8*scale);this.root.add(step);}
+ private originVillage(site:TownSite,placed:Set<string>){
+  const at=(x:number,z:number):Point=>({x:site.x+x,y:this.field.heightAt(site.x+x,site.z+z)+.03,z:site.z+z}),yards=originVillagePlan(site.seed),legacy=generateTownLegacy(site.seed).buildings;
+  const road:{x:number;y:number;z:number}[]=[],fences:{p:Point;rotation:number;length:number}[]=[];
+  for(let x=-44;x<=44;x++)for(let z=-44;z<=44;z++){const d=Math.hypot(x,z);if(d<7||Math.abs(x)<2||Math.abs(z)<2||Math.abs(d-18)<1)road.push(at(x,z));}
+  this.session.realm.townLayouts[site.id]=3;
+  for(const [i,yard]of yards.entries()){
+   const id=site.id+':'+(legacy[i]?.id??yard.id),style=VILLAGE_STYLES[yard.style],point=at(yard.x,yard.z),old=this.session.realm.houses.get(id);
+   // Relocate only public exteriors. Owned houses and the currently occupied room keep all coordinates/state.
+   if(old&&!old.owned&&this.session.realm.current!==id){old.x=point.x;old.y=point.y;old.z=point.z;old.home.tier=style.tier;}
+   this.house(id,point,style.tier,style.label,yard.dx,yard.dz,yard.style,old?.owned?undefined:yard.width,yard.mirror);placed.add(id);
+   const h=this.session.realm.houses.get(id)!,r=yard.yard/2,angle=Math.atan2(yard.dx,yard.dz),pointAt=(a:number,b:number)=>at(h.x-site.x+a,h.z-site.z+b);
+   const fenceAt=(a:number,b:number)=>pointAt(a*Math.cos(angle)+b*Math.sin(angle),-a*Math.sin(angle)+b*Math.cos(angle));
+   for(const side of [-1,1])fences.push({p:fenceAt(side*r,0),rotation:angle+Math.PI/2,length:yard.yard});
+   fences.push({p:fenceAt(0,-r),rotation:angle,length:yard.yard});
+   for(const side of [-1,1])fences.push({p:fenceAt(side*(r+1.3)/2,r),rotation:angle,length:r-1.3});
+   for(let n=0;n<5;n++){
+    const p=pointAt((n-2)*1.1,-r+1);this.gardens.push({id:id+':garden:'+n,...p,seed:(i+n)%2?'berry_seed':'wheat_seed',growth:(n%3)*.4,water:.8,cycle:0});
+   }
+   this.sprite(i%3?'nature_rose':'nature_mint',pointAt(r-1.1,r-1.2),1.4);
+   if(i%4===0)this.sprite('nature_oak',pointAt(-r+1,-r+1),4);
+   if(yard.style==='H'){const pole=new THREE.Mesh(new THREE.BoxGeometry(.14,5,.14),new THREE.MeshStandardMaterial({color:'#906747'}));pole.position.set(h.x,h.y+7,h.z);this.root.add(pole);const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),new THREE.MeshStandardMaterial({color:'#7fb3d9',side:THREE.DoubleSide}));flag.position.set(h.x+1.2,h.y+8.7,h.z);this.root.add(flag);}
+   // A 2u private path meets the loop without crossing neighbouring yards.
+   for(let n=0;n<Math.max(2,Math.hypot(yard.x,yard.z)-18-r);n++)for(const side of [-.5,.5])road.push(at(yard.x+yard.dx*(r+n)+yard.dz*side,yard.z+yard.dz*(r+n)-yard.dx*side));
+  }
+  this.villageActivities(site,fences,road);
+  // One instanced fence batch, including posts/rails; never adds navigation blockers to decorative yards.
+  const geo=new THREE.BoxGeometry(1,1,1),mat=new THREE.MeshStandardMaterial({color:'#90633e',roughness:1}),batch=new THREE.InstancedMesh(geo,mat,fences.length*12),matrix=new THREE.Matrix4(),q=new THREE.Quaternion(),pos=new THREE.Vector3(),scale=new THREE.Vector3();let n=0;
+  for(const f of fences){const count=Math.max(2,Math.ceil(f.length/3));for(let k=0;k<count;k++){const t=(k/(count-1)-.5)*f.length,x=f.p.x+Math.cos(f.rotation)*t,z=f.p.z-Math.sin(f.rotation)*t,y=this.field.heightAt(x,z);q.setFromAxisAngle(new THREE.Vector3(0,1,0),f.rotation);batch.setMatrixAt(n++,matrix.compose(pos.set(x,y+.65,z),q,scale.set(.18,1.3,.18)));}for(const y of [.45,1]){q.setFromAxisAngle(new THREE.Vector3(0,1,0),f.rotation);batch.setMatrixAt(n++,matrix.compose(pos.set(f.p.x,f.p.y+y,f.p.z),q,scale.set(f.length,.12,.12)));}}
+  batch.count=n;batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();this.root.add(batch);this.root.add(buildPavers(road,site.seed));
+  const market=at(0,0);this.sprite('furn_well',market,3);this.wells.push(market);
+  for(const [id,x,z,size]of [['prop_market_stall',-5,-4,4.8],['furn_forge',5,-4,2.8],['furn_anvil',7,-4,1.5],['furn_workbench',5,-7,2.8],['prop_hay_bale',8,4,2.4],['prop_windmill',-9,-7,5]] as const){const p=at(x,z),m=this.sprite(id,p,size);if(m&&id==='furn_forge')m.userData.townForge=true;this.dressingColliders.push({...p,radius:id==='prop_windmill'?1.2:.65});}
+  for(let i=0;i<3;i++){const a=i*Math.PI*2/3,p=at(Math.cos(a)*32,Math.sin(a)*32);this.sprite('furn_well',p,1.8);this.wells.push(p);}
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;this.sprite(i%2?'nature_oak':'nature_rose',at(Math.cos(a)*55,Math.sin(a)*55),i%2?5.5:2.1);}
+  for(const [i,p]of ORIGIN_VILLAGE_LAMPS.entries()){const point=at(p.x,p.z);this.lamps.push({...point,id:site.id+':lamp:'+i});this.villageArt('blue-lantern-p2',point,3);const glow=this.villageArt('blue-lantern-p2-glow',point,3);glow.material.blending=THREE.AdditiveBlending;glow.material.depthWrite=false;glow.userData.beaconLight=true;}
+  for(const [kind,x,z]of [['notice-board',-5,5],['stele',5,5],['fish-rack-p2',-10,7]] as const){const p=at(x,z);this.villageArt(kind,p,kind==='fish-rack-p2'?4.6:3.5);if(kind!=='fish-rack-p2')this.villageSigns.push({kind:kind==='stele'?'stele':'board',p});}
+  this.villageArt('gate-p2',at(44,0),8.2);
+  // The market is a 32×26u district, larger than every residence (maximum 17u).
+  this.sprite('village_market',at(0,82),27);
+  const marketRoad:Point[]=[];for(let z=44;z<=96;z++)for(let x=-2;x<=2;x++)marketRoad.push(at(x,z));for(let x=-16;x<=16;x++)for(let z=70;z<=96;z++)marketRoad.push(at(x,z));this.root.add(buildPavers(marketRoad,site.seed+89));
+  this.sprite('house_cabin',at(-52,20),10);this.sprite('furn_pottery_bench',at(-48,23),2.1);this.sprite('village_granary',at(-52,-29),8);
+  for(const shop of VILLAGE_SHOPS){if(Math.abs(shop.z-82)<=10&&Math.abs(shop.x)===10)this.sprite('prop_market_stall',at(shop.x,shop.z),5.2);this.addNpc({id:site.id+':service:'+shop.service,name:shop.name,role:'merchant',...at(shop.x,shop.z+2),town:site.id,service:shop.service});}
+  for(const [i,z]of [58,70,82,94].entries())for(const side of [-1,1]){const point=at(side*3.8,z);this.sprite('furn_lamp_post',point,3);this.lamps.push({...point,id:site.id+':market-lamp:'+i+':'+side});}
+if(this.dock)this.buildDock(this.dock);
+  for(const [i,role]of (['merchant','smith','elder'] as const).entries())this.addNpc({id:site.id+':npc:'+role,name:['Bà Mơ · Thảo dược','Đồng · Thợ rèn','Già Lau'][i],role,...at((i-1)*3,3),town:site.id});
+  this.addNpc({id:site.id+':npc:fisher',name:'Lão Chài · Ngư dân',role:'merchant',...at(-7,7),town:site.id});
+  if(this.session.story.sideDone.has('side:hunter_lost')&&!this.session.realm.residents.some(r=>r.id==='npc:hunter_khai'))this.addNpc({id:'npc:hunter_khai',name:'Khải · Thợ săn',role:'guard',...at(5,6),town:site.id});
+ }
  syncRoom(){const id=this.session.realm.current??'';if(id!==this.roomId){this.room?.dispose();this.room=null;this.roomId=id;if(id&&this.session.realm.activeHome){this.room=new InteriorWorld(this.field.preset,this.session.activeHomestead);this.roomRoot.add(this.room.root);}}this.room?.sync();this.roomRoot.visible=!!id;}
  sync(p:Point,camera:THREE.Camera,dt:number){this.syncRoom();this.room?.faceCamera(camera);this.root.visible=!this.session.indoors&&!this.session.caveActive;if(!this.root.visible)return;
-  this.sites=this.candidates(p.x,p.z);const signature=Number(this.session.story.sideDone.has('side:hunter_lost'))+';'+this.sites.map(s=>s.id).join('|')+';'+[...this.session.realm.houses.values()].filter(h=>h.owned&&Math.hypot(h.x-p.x,h.z-p.z)<180).map(h=>h.id+':'+h.home.tier).join('|')+';'+this.session.realm.residents.map(r=>r.id+':'+r.role).join('|');
+  this.sites=this.candidates(p.x,p.z);const signature=JSON.stringify(this.session.realm.livestock)+';'+Number(this.session.story.sideDone.has('side:hunter_lost'))+';'+this.sites.map(s=>s.id).join('|')+';'+[...this.session.realm.houses.values()].filter(h=>h.owned&&Math.hypot(h.x-p.x,h.z-p.z)<180).map(h=>h.id+':'+h.home.tier).join('|')+';'+this.session.realm.residents.map(r=>r.id+':'+r.role).join('|');
   if(signature!==this.signature){this.signature=signature;this.clear();const placed=new Set<string>();
-   for(const site of this.sites){const legacy=this.field.preset.generationVersion!==2||(this.session.realm.townLayouts[site.id]??(site.id==='town:origin'||[...this.session.realm.houses.keys()].some(id=>id.startsWith(site.id+':'))?1:2))===1;this.session.realm.townLayouts[site.id]=legacy?1:2;const plan=legacy?generateTownLegacy(site.seed):generateTown(site.seed),at=(gx:number,gz:number)=>({x:site.x+(gx-5.5)*4,y:this.field.heightAt(site.x,site.z)+.03,z:site.z+(gz-5.5)*4});
+   for(const site of this.sites){if(site.id==='town:origin'&&this.field.preset.generationVersion===2){this.originVillage(site,placed);continue;}const legacy=this.field.preset.generationVersion!==2||(this.session.realm.townLayouts[site.id]??(site.id==='town:origin'||[...this.session.realm.houses.keys()].some(id=>id.startsWith(site.id+':'))?1:2))===1;this.session.realm.townLayouts[site.id]=legacy?1:2;const plan=legacy?generateTownLegacy(site.seed):generateTown(site.seed),at=(gx:number,gz:number)=>({x:site.x+(gx-5.5)*4,y:this.field.heightAt(site.x,site.z)+.03,z:site.z+(gz-5.5)*4});
     const roadCells:{x:number;y:number;z:number}[]=[];for(let i=0;i<plan.cells.length;i++){const cell=plan.cells[i],pos=at(i%plan.size,Math.floor(i/plan.size));if(cell==='road')for(const a of [-1.4,-.45,.5,1.45])for(const b of [-1.4,-.45,.5,1.45])roadCells.push({...pos,x:pos.x+a,z:pos.z+b});if(cell==='garden'&&i%3===0){for(const a of [-1,1])for(const b of [-1,1])this.gardens.push({id:site.id+':garden:'+i+':'+a+':'+b,x:pos.x+a,y:pos.y,z:pos.z+b,seed:i%2?'wheat_seed':'berry_seed',growth:(i%3)*.5,water:.8,cycle:0});const fence=buildFence(10);fence.position.set(pos.x,pos.y,pos.z-2);this.root.add(fence);this.dressingColliders.push({x:pos.x,z:pos.z-2,radius:.7});}}
     this.root.add(buildPavers(roadCells,site.seed));
     for(const b of plan.buildings){const id=site.id+':'+b.id;this.house(id,at(b.gx,b.gz),b.tier,b.role==='hall'?'Nhà hội quán':'Nhà cư dân',b.facing[0],b.facing[1]);placed.add(id);}
     const market=at(plan.market.gx,plan.market.gz);this.sprite('furn_workbench',market,2.8);const forge=this.sprite('furn_forge',{...market,x:market.x+2,z:market.z-3},2.7);if(forge)forge.userData.townForge=true;
-    const dressing=[['furn_anvil',-1,-3,1.5],['furn_barrel',-3,-1,1.4],['furn_well',4,1,2.1],['furn_windmill',-5,-5,4.3]] as const;for(const [kind,dx,dz,size]of dressing){const pos={...market,x:market.x+dx,z:market.z+dz};if(!this.doors.some(d=>Math.hypot(d.x-pos.x,d.z-pos.z)<3.5)){this.sprite(kind,pos,size);if(kind==="furn_well")this.wells.push(pos);this.dressingColliders.push({x:pos.x,z:pos.z,radius:kind==='furn_windmill'?1.3:.6});}}
+    const dressing=[['furn_anvil',-1,-3,1.5],['furn_barrel',-3,-1,1.4],['furn_well',4,1,2.1],['furn_windmill',-5,-5,4.3]] as const;for(const [kind,dx,dz,size]of dressing){const pos={...market,x:market.x+dx,z:market.z+dz};if(!this.doors.some(d=>Math.hypot(d.x-pos.x,d.z-pos.z)<3.5)){this.sprite(kind==='furn_windmill'?'prop_windmill':kind,pos,size);if(kind==="furn_well")this.wells.push(pos);this.dressingColliders.push({x:pos.x,z:pos.z,radius:kind==='furn_windmill'?1.3:.6});}}
     if(site.id==='town:origin'){
       if(this.dock)this.buildDock(this.dock);
       const gate=at(11,6);
@@ -115,14 +199,18 @@ export class RealmWorld {
       light.userData.beaconLight=true;
       const reserved:Point[]=[market,...this.dressingColliders.map(c=>({...c,y:0}))];
       const spaces=plan.cells.flatMap((cell,i)=>cell==='empty'?[at(i%plan.size,Math.floor(i/plan.size))]:[]);
-      for(const [id,size,x,z] of [['notice-board',3.8,market.x,market.z],['stele',3.5,site.x,site.z],['fish-rack',4.6,market.x-7,market.z+7]] as const){
-        const pos=spaces.filter(q=>!reserved.some(r=>Math.hypot(r.x-q.x,r.z-q.z)<3)&&!this.doors.some(d=>Math.hypot(d.x-q.x,d.z-q.z)<4||Math.hypot(d.x+d.dx-q.x,d.z+d.dz-q.z)<3))
+      const marketApron=([5,8,11,14,18,22] as const).flatMap(radius=>Array.from({length:16},(_,i)=>{const angle=i*Math.PI/8,x=market.x+Math.cos(angle)*radius,z=market.z+Math.sin(angle)*radius;return {x,y:this.field.heightAt(x,z)+.03,z};})).filter(q=>{
+        if(Math.hypot(q.x-site.x,q.z-site.z)>site.radius-2||q.y<this.field.waterLevelAt(q.x,q.z)+.3||roadCells.some(r=>Math.hypot(q.x-r.x,q.z-r.z)<2.2))return false;
+        return [[-1.5,-1.5],[-1.5,1.5],[1.5,-1.5],[1.5,1.5]].every(([x,z])=>Math.abs(this.field.heightAt(q.x+x,q.z+z)-q.y)<.65);
+      });
+      for(const [id,size,x,z] of [['notice-board',3.8,market.x,market.z],['stele',3.5,site.x,site.z],['fish-rack',4.6,market.x-7,market.z+7],['prop_market_stall',4.8,market.x-5,market.z-4],['prop_barrel_crate_barrel',1.8,market.x-6,market.z-1],['prop_barrel_crate_stack',2.6,market.x+6,market.z-3],['prop_hay_bale',2.4,market.x+8,market.z+5]] as const){
+        const pos=[...spaces,...(id.startsWith('prop_')?marketApron:[])].filter(q=>!reserved.some(r=>Math.hypot(r.x-q.x,r.z-q.z)<3)&&!this.doors.some(d=>Math.hypot(d.x-q.x,d.z-q.z)<4||Math.hypot(d.x+d.dx-q.x,d.z+d.dz-q.z)<3))
           .sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];
         if(!pos)continue;
         pos.y=this.field.heightAt(pos.x,pos.z)+.03;
-        this.villageArt(id==='fish-rack'?'fish-rack-p2':id,pos,size);reserved.push(pos);
-        this.dressingColliders.push({x:pos.x,z:pos.z,radius:.55});
-        if(id!=='fish-rack')this.villageSigns.push({kind:id==='stele'?'stele':'board',p:pos});
+        if(id.startsWith('prop_'))this.sprite(id,pos,size);else this.villageArt(id==='fish-rack'?'fish-rack-p2':id,pos,size);reserved.push(pos);
+        this.dressingColliders.push({x:pos.x,z:pos.z,radius:id==='prop_market_stall'?1.2:id==='prop_barrel_crate_stack'?.85:.55});
+        if(id==='stele'||id==='notice-board')this.villageSigns.push({kind:id==='stele'?'stele':'board',p:pos});
       }
     }
     let lampCount=0;for(let i=0;i<plan.cells.length&&lampCount<8;i++){if(plan.cells[i]!=='road'||i%2)continue;const pos=at(i%plan.size,Math.floor(i/plan.size));pos.x+=1.45;pos.z+=1.4;if(this.doors.some(d=>Math.hypot(d.x-pos.x,d.z-pos.z)<3.5)||this.lamps.some(l=>Math.hypot(l.x-pos.x,l.z-pos.z)<7))continue;const id=site.id+':lamp:'+lampCount++;this.lamps.push({...pos,id});if(site.id==='town:origin'){
@@ -138,21 +226,27 @@ export class RealmWorld {
    for(const r of this.session.realm.residents){if(!this.npcs.some(n=>n.id===r.id)){const h=this.session.realm.owned[0]??this.session.house;if(h&&Math.hypot(h.x-p.x,h.z-p.z)<180)this.addNpc({id:r.id,name:r.name,role:r.id==='npc:hunter_khai'?'guard':r.id.endsWith('smith')?'smith':r.id.endsWith('elder')?'elder':'merchant',x:h.x+4,y:h.y,z:h.z+4,town:'resident'});}}
 
   }
-  this.artTime+=dt;for(const m of this.root.children){if(m.userData.billboard)camera.getWorldQuaternion(m.quaternion);if(m instanceof THREE.Mesh&&m.userData.beaconLight)m.material.opacity=.65+.3*beaconPulse(this.session.survival.elapsed);if(m instanceof THREE.Mesh&&m.userData.townForge)animateStationSprite(m,this.session.survival.hour>=8&&this.session.survival.hour<18,true,this.artTime,.5);}
+  this.artTime+=dt;
+  for(const a of this.livestock){const t=this.artTime*.35+a.phase,x=a.centre.x+Math.sin(t)*a.radius,z=a.centre.z+Math.cos(t*.8)*a.radius;a.mesh.position.set(x,this.field.heightAt(x,z)+.025,z);a.mesh.scale.x=Math.cos(t)<0?-1:1;}
+
+  if(this.session.acting&&!this.wasActing)for(const npc of this.npcs)if(Math.hypot(npc.x-p.x,npc.z-p.z)<6)this.reactions.set(npc.id,.8);
+  this.wasActing=this.session.acting;
+  for(const [id,time]of this.reactions)if(time<=dt)this.reactions.delete(id);else this.reactions.set(id,time-dt);
+  for(const m of this.root.children){const rotor=m.getObjectByName('windmill-rotor') as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>|undefined;if(rotor){rotor.rotation.z=-(Math.floor(this.artTime*3)%4)*Math.PI/8;const frame=chapterActorFrame('prop_windmill_wings','walk',0,0);if(frame){rotor.material.map=frame.map;rotor.material.normalMap=frame.normalMap;rotor.material.userData.spriteNormalMap=frame.normalMap;}}if(m.userData.billboard)camera.getWorldQuaternion(m.quaternion);if(m instanceof THREE.Mesh&&m.userData.beaconLight)m.material.opacity=.65+.3*beaconPulse(this.session.survival.elapsed);if(m instanceof THREE.Mesh&&m.userData.townForge)animateStationSprite(m,this.session.survival.hour>=8&&this.session.survival.hour<18,true,this.artTime,.5);}
   for(const plot of this.gardens)plot.growth=((this.session.survival.elapsed/420+Math.abs(plot.x*.017+plot.z*.023))%1.5)/1.1;this.townFarm.update(this.gardens,camera,true,dt);
   const obstacles=[...this.colliders(),...this.naturalColliders()];const nav={heightAt:(x:number,z:number)=>this.field.heightAt(x,z),waterLevel:this.field.preset.waterLevel,blocked:(x:number,z:number,r:number)=>obstacles.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius+r)};
   for(const ready of this.navigation.step()){const state=this.motion.get(ready.id);if(state?.key===ready.key)state.route=ready.route??[];}
     for(let i=0;i<this.npcViews.length;i++){const m=this.npcViews[i],n=this.npcs[i],v=this.motion.get(n.id)!;const resident=this.session.realm.residents.find(r=>r.id===n.id),h=resident?(this.session.realm.owned[0]??this.session.house):null;
-   if(h){v.home={x:h.x,z:h.z+4};const offset={woodcutter:[-10,6],miner:[10,6],farmer:[6,10],guard:[0,0],artisan:[4,3]}[resident!.role];const plot=[...this.session.farm.plots.values()].find(f=>Math.hypot(f.x-h.x,f.z-h.z)<35);v.work=resident!.role==='farmer'&&plot?{x:plot.x+1.4,z:plot.z}:{x:h.x+offset[0],z:h.z+offset[1]};}
-   const schedule=npcSchedule(this.session.survival.hour,v.home,v.work,resident?.role??n.role,this.session.survival.elapsed);if(v.key!==schedule.key){v.key=schedule.key;v.route=[];this.navigation.request(n.id,schedule.key,n,schedule.target,nav);}
+   if(h){v.home={x:h.x,z:h.z+4};const offset={woodcutter:[-10,6],miner:[10,6],farmer:[6,10],guard:[0,0],artisan:[4,3],ley_keeper:[3,5]}[resident!.role];const plot=[...this.session.farm.plots.values()].find(f=>Math.hypot(f.x-h.x,f.z-h.z)<35);v.work=resident!.role==='farmer'&&plot?{x:plot.x+1.4,z:plot.z}:{x:h.x+offset[0],z:h.z+offset[1]};}
+   const schedule=npcSchedule(this.session.survival.hour,v.home,v.work,resident?.role??n.role,this.session.survival.elapsed);if(!n.service&&v.key!==schedule.key){v.key=schedule.key;v.route=[];this.navigation.request(n.id,schedule.key,n,schedule.target,nav);}
    v.phase+=dt;while(v.route.length&&Math.hypot(v.route[0].x-n.x,v.route[0].z-n.z)<.15)v.route.shift();let walking=false;
-   if(dt>0&&v.route.length){const next=v.route[0],dx=next.x-n.x,dz=next.z-n.z,d=Math.hypot(dx,dz),step=Math.min(d,1.8*dt),x=n.x+dx/d*step,z=n.z+dz/d*step;if(!nav.blocked(x,z,.3)&&Math.abs(this.field.heightAt(x,z)-this.field.heightAt(n.x,n.z))<.6){n.x=x;n.z=z;n.y=this.field.heightAt(x,z)+.03;v.heading=Math.atan2(dx,dz);walking=true;}else{v.route=[];}}
-   const rest=schedule.activity==='rest'&&Math.hypot(n.x-v.home.x,n.z-v.home.z)<2;m.visible=!rest;camera.getWorldQuaternion(m.quaternion);m.position.set(n.x,n.y,n.z);const relative=v.heading-Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]),x=Math.sin(relative),z=Math.cos(relative),direction=Math.abs(x)>.6?1:z<-.3?2:0,working=!v.route.length&&Math.hypot(n.x-schedule.target.x,n.z-schedule.target.z)<2&&schedule.activity==='work'&&!!resident;const actor=n.id==='npc:hunter_khai'?'npc_hunter_khai':n.id.startsWith('town:origin:npc:')?n.role==='elder'?'npc_elder_lau':n.role==='smith'?'npc_smith_dong':n.id.endsWith(':fisher')?'npc_fisher_chai':'npc_herbalist_mo':null,art=(actor?chapterActorFrame(actor,working?'act':'walk',direction,walking||working?Math.floor(v.phase*(walking?6:3))%4:0):null)??villageFrame(n.role==='guard'?'merchant':n.role,direction,walking||working?Math.floor(v.phase*(walking?6:3))%4:0,working);if(art){const mat=m.material as THREE.MeshStandardMaterial;mat.map=art.map;mat.normalMap=art.normalMap;mat.userData.spriteNormalMap=art.normalMap;mat.color.set('#ffffff');}m.scale.x=direction===1&&x<0?-1:1;
+   if(dt>0&&v.route.length&&!this.reactions.has(n.id)){const next=v.route[0],dx=next.x-n.x,dz=next.z-n.z,d=Math.hypot(dx,dz),step=Math.min(d,1.8*dt),x=n.x+dx/d*step,z=n.z+dz/d*step;if(!nav.blocked(x,z,.3)&&Math.abs(this.field.heightAt(x,z)-this.field.heightAt(n.x,n.z))<.6){n.x=x;n.z=z;n.y=this.field.heightAt(x,z)+.03;v.heading=Math.atan2(dx,dz);walking=true;}else{v.route=[];}}
+   if(n.service){n.x=v.work.x;n.z=v.work.z;n.y=this.field.heightAt(n.x,n.z)+.03;v.route=[];walking=false;}const rest=!n.service&&schedule.activity==='rest'&&Math.hypot(n.x-v.home.x,n.z-v.home.z)<2;m.visible=!rest;camera.getWorldQuaternion(m.quaternion);m.position.set(n.x,n.y,n.z);const relative=v.heading-Math.atan2(camera.matrixWorld.elements[8],camera.matrixWorld.elements[10]),x=Math.sin(relative),z=Math.cos(relative),direction=Math.abs(x)>.6?1:z<-.3?2:0,working=!v.route.length&&Math.hypot(n.x-schedule.target.x,n.z-schedule.target.z)<2&&schedule.activity==='work'&&!!resident;const actor=n.id==='npc:moc_linh_keeper'?'npc_moc_linh':n.id==='npc:hunter_khai'?'npc_hunter_khai':n.id.startsWith('town:origin:npc:')?n.role==='elder'?elderAppearance(this.session.story.completed):n.role==='smith'?'npc_smith_dong':n.id.endsWith(':fisher')?'npc_fisher_chai':'npc_herbalist_mo':villagerAppearance(n.id),art=(actor?chapterActorFrame(actor,this.reactions.has(n.id)?'hit':working?'act':'walk',direction,this.reactions.has(n.id)?Math.min(3,Math.floor((.8-this.reactions.get(n.id)!)*5)):walking||working?Math.floor(v.phase*(walking?6:3))%4:0):null)??villageFrame(n.role==='guard'?'merchant':n.role,direction,walking||working?Math.floor(v.phase*(walking?6:3))%4:0,working);if(art){const mat=m.material as THREE.MeshStandardMaterial;mat.map=art.map;mat.normalMap=art.normalMap;mat.userData.spriteNormalMap=art.normalMap;const glow=art.glowMap??null;if(mat.emissiveMap!==glow){mat.emissiveMap=glow;mat.needsUpdate=true;}mat.emissive.set(glow?'#9ff3ec':'#000000');mat.emissiveIntensity=glow?((this.session.survival.hour<6||this.session.survival.hour>=19)?1:.25):0;mat.color.set('#ffffff');}m.scale.x=direction===1&&x<0?-1:1;
   }
 
  }
- private addNpc(n:TownNpc){const art=sharedAvatarFrame('human','walk',0,0);if(!art)return;this.npcs.push(n);const geo=new THREE.PlaneGeometry(2.8,2.8);geo.translate(0,1.18,0);const mesh=new THREE.Mesh(geo,createLitSpriteMaterial(art.map,art.normalMap));mesh.layers.set(1);this.root.add(mesh);this.npcViews.push(mesh);const door=this.doors.find(d=>d.id.startsWith(n.town+':'));this.motion.set(n.id,{key:'',route:[],work:{x:n.x,z:n.z},home:door?{x:door.x+door.dx,z:door.z+door.dz}:{x:n.x,z:n.z},phase:0,heading:0});}
- nearbyNpc(p:Point){if(this.session.caveActive||this.session.indoors||this.session.survival.hour<6||this.session.survival.hour>21)return null;return this.npcs.filter(n=>Math.hypot(p.x-n.x,p.z-n.z)<4).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]??null;}
+ private addNpc(n:TownNpc){const art=sharedAvatarFrame('human','walk',0,0);if(!art)return;this.npcs.push(n);const geo=new THREE.PlaneGeometry(2.8,2.8);geo.translate(0,2.8*(54/64-.5),0);const mesh=new THREE.Mesh(geo,createLitSpriteMaterial(art.map,art.normalMap));mesh.layers.set(1);this.root.add(mesh);this.npcViews.push(mesh);const door=this.doors.find(d=>d.id.startsWith(n.town+':'));this.motion.set(n.id,{key:'',route:[],work:{x:n.x,z:n.z},home:door?{x:door.x+door.dx,z:door.z+door.dz}:{x:n.x,z:n.z},phase:0,heading:0});}
+ nearbyNpc(p:Point){if(this.session.caveActive||this.session.indoors)return null;return this.npcs.filter(n=>(n.service==='medicine'||n.service==='warehouse'||n.service==='bounty'||this.session.survival.hour>=6&&this.session.survival.hour<=21)&&Math.hypot(p.x-n.x,p.z-n.z)<4).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]??null;}
  nearDoor(p:Point){return this.doors.filter(d=>Math.hypot(p.x-d.x-d.dx,p.z-d.z-d.dz)<4&&Math.abs(p.y-d.y)<1).sort((a,b)=>Math.hypot(p.x-a.x-a.dx,p.z-a.z-a.dz)-Math.hypot(p.x-b.x-b.dx,p.z-b.z-b.dz))[0];}
  colliders():Collider[]{return [...this.dressingColliders,...this.doors.map(d=>({x:d.x,z:d.z,radius:2.1*HOUSES[d.tier].scale}))];}
  toggle(p:Point):{x:number;z:number}|string|null{

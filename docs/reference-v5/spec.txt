@@ -1,0 +1,4198 @@
+SPEC RỪNG KHỞI NGUYÊN
+Spec phát triển map đầu tiên · Chương 1 của roadmap The World · Spec 1.1 · bản v4, cập nhật kỹ thuật từ video Isocore (dựa trên Lore 1.1)
+game_story cho Tommy
+29/11/2026
+SPEC PHÁT TRIỂN — MAP ĐẦU TIÊNRừng Khởi Nguyên · Chương 1 của roadmap · Spec 1.1 (v4) dựa trên Lore 1.1Mới: Phần 10 — Kỹ thuật áp dụng từ video (John-Brx / Isocore)
+
+Mục lục
+Phần 0 — Giới thiệu spec      0.1 Mục tiêu của Chương 1      0.2 Cách đọc tài liệu      0.3 Định nghĩa “Xong” (áp dụng cho mọi việc trong backlog)      0.4 Có gì mới ở bản 1.1 (v4)Phần 1 — Hiện trạng game v36, quy chuẩn vẽ & khoảng trống      1.1 Kỹ thuật (v36)      1.2 Quy chuẩn asset (đo trực tiếp từ public/openworld-art/)      1.3 Quy ước cho mọi asset mới      1.4 Đối chiếu: v36 đã có gì, Chương 1 còn thiếu gìPhần 2 — Backlog phát triển & milestone      2.1 Lộ trình milestone      2.2 Map (MAP)      2.3 Hệ thống gameplay (SYS)      2.4 Phép thuật (MAG)      2.5 Quest (QST)      2.6 Câu đố (PZL)      2.7 Quái & boss (MON)      2.8 NPC & làng (NPC)      2.9 UI      2.10 Âm thanh & VFX (AUD)      2.11 Art (ART)      2.12 Kỹ thuật, lưu game & test (TEC)Phần 3 — Quy trình tạo map      3.1 Sơ đồ quy trình      3.2 Quy ước tọa độ và các con số của code (đã kiểm trong v36)      3.3 Tiêu chí chọn chỗ đặt địa danh      3.4 Kết quả kiểm tra trên seed thật và tọa độ chốt      3.5 Dữ liệu mẫu: src/openworld/handcrafted-sites.ts      3.6 Các bước làm, từng bước      3.7 Phân bổ tài nguyên và quái theo vùng      3.8 Đường nối      3.9 Checklist chơi thử sau khi dựng map      3.10 Khi nào phải làm lại các bước      3.11 Cụm dựng sẵn trên nền procedural [V6][V8]      3.12 Mỗi biome có mục đích [V6]Phần 4 — Chi tiết cần thiết kế thêm      4.1 Số liệu cân bằng      4.2 Công thức chế tạo còn thiếu      4.3 Hội thoại      4.4 Chi tiết câu đố còn thiếu      4.5 Bố cục làng người chơi      4.6 Âm thanh      4.7 UI và điều khiển      4.8 Các quyết định khácPhần 5 — Cốt truyện Chương 1, quest & bố cục map      5.1 Tông màu và cảm giác      5.2 Mở đầu: vì sao nhân vật đến      5.3 Chuỗi nhiệm vụ chính — “Hạt Giống Đầu Tiên” (11 bước)      5.4 Nhiệm vụ phụ (14)      5.5 Bố cục map      5.6 Cấu trúc mở của chuỗi quest (bản 1.1) [V5]Phần 6 — 21 địa danh: chi tiết, hiện tượng huyền bí & câu đố      L01 — Đèn Hiệu Khởi Nguyên (0,0) · vòng 0      L02 — Hang Rễ Cổ (16,−8) · vòng 0 (hang hướng dẫn có sẵn)      L03 — Làng Bến Lau (−80,0) · vòng 1 (town:origin có sẵn)      L04 — Thung Lũng Bình Minh (70,50) · vòng 1 · nơi dựng làng      L05 — Đồng Hoa Lam Tinh (116,80) · vòng 1–2      L06 — Vòng Đá Khởi Nguyên (−18,−172) · vòng 2 · di tích chính      L07 — Tháp Canh Đổ (−268,−260) · vòng 3      L08 — Hồ Gương Trăng & Đảo Liễu (−220,80) · vòng 2      L09 — Cầu Đá Cổ & Sông Ngân Lam (142,−24) · vòng 2      L10 — Trại Thợ Săn Bỏ Hoang (200,−160) · vòng 2      L11 — Thác Tơ Bạc (348,−232) · vòng 3      L12 — Núi Vọng Phong & Hang Tinh Thạch (380,−360) / (420,−380) · vòng 3–4      L13 — Đầm Lầy Sương Mục & Đền Chìm (−470,450) / (−458,474) · vòng 3–4      L14 — Đồi Sói (260,300) · vòng 3      L15 — Cây Mẹ Khởi Nguyên (0,−566) · vòng 4 · đích Chương 1      L16 — Rừng Thông Tuyết & 4 Cổng Biên Giới · vòng 4      L17 — Hốc Mộc Linh (40,−90) · vòng 1–2 · MỚI      L18 — Giếng Thì Thầm (−150,−60) · vòng 2 · MỚI      L19 — Vườn Người Hóa Mộc (−284,168) · vòng 3 · MỚI      L20 — Rừng Đá Lơ Lửng (232,−314) · vòng 3 · MỚI      L21 — Cổng Nguyệt (−200,−420) · vòng 3–4 · MỚIPhần 7 — Tài nguyên, sinh vật, quái, boss & chu kỳ      7.1 Tài nguyên      7.2 Sinh vật & quái      7.3 Boss chính      7.4 Chu kỳ ngày/đêm (DAY_SECONDS = 1200) & trăng (mới, 8 ngày)      7.5 Thời tiết (dùng 5 loại có sẵn)Phần 8 — Danh sách asset cần vẽ (chi tiết)      8.0 Cách đọc thẻ asset      8.A — Đèn Hiệu & làng người chơi      8.B — NPC & chủng tộc      8.C — Di tích huyền bí      8.D — Thiên nhiên & tài nguyên phép thuật      8.T — Ô mặt đất (atlas 128×128, ô 32×32)      8.E — Quái, boss & sinh vật      8.F — Vật phẩm (icon 320 + world 192 + normal; vật phẩm phép có thêm glow)      8.G — VFX phép thuật      8.H — UI      8.V — Asset bổ sung theo kỹ thuật video (bản 1.1)      8.Z — Tổng hợp số lượng assetPhần 9 — Gợi ý tích hợp kỹ thuật (bám code v36)      Bổ sung bản 1.1 — tích hợp kỹ thuật từ videoPhần 10 — Kỹ thuật áp dụng từ video      10.1 Nguồn      10.2 Bảng tổng: kỹ thuật → áp dụng ở đâu      10.3 Hybrid: cụm dựng sẵn trên nền procedural [V6]      10.4 Mỗi biome có mục đích [V6]      10.5 Hang là world space riêng, giàu theo độ sâu [V1]      10.6 Sinh vật có công dụng, vật rơi cần cho công thức [V2][V5]      10.7 Hình ảnh, ánh sáng, đọc độ sâu [V3][V9][V4]      10.8 Bản đồ sương mù và công cụ dev [V1]      10.9 Công cụ mở khóa khả năng, UI thống nhất, tutorial ngắn [V4]      10.10 Khám phá tự do, không ép đường đi [V5]      10.11 Quy trình làm việc [V4][V5]      10.12 Những gì KHÔNG áp dụng (và vì sao)Phụ lục A — Thứ tự sản xuất asset đề xuấtPhụ lục B — Tham chiếu sang Lore & nhật ký spec
+Phần 0 — Giới thiệu spec
+Đây là SPEC PHÁT TRIỂN, tài liệu để dev và artist làm theo khi xây Rừng Khởi Nguyên,map đầu tiên và là Chương 1 của roadmap. Lore (thần thoại, phép thuật, phe phái, phản diện, các vùng sau)không định nghĩa lại ở đây. Lore chuẩn nằm trongLore-va-Roadmap-The-World.docx(gọi tắt[Lore]). Khi spec cần một khái niệm lore, nó ghi[Lore §x.y].
+0.1 Mục tiêu của Chương 1
+Người chơi mới, trong khoảng6–10 giờ chơi, phải:
+Học vòng sinh tồn có sẵn (tutorial 6 bước của v36).
+Khám phá21 địa danh, trong đó có các di tích huyền bí với câu đố.
+Học phépẤn Vănbậc 0–2 (8 ấn, 7 ấn chú).
+Dựng làngở Thung Lũng Bình Minh, lập lãnh địa, lêncấp 2.
+Hạ 2 boss, trồngHạt Khởi NguyênthànhĐèn Hiệu thứ hai, mở Cổng Đông sang Chương 2.
+0.2 Cách đọc tài liệu
+Phần
+Nội dung
+Đọc khi
+1
+Hiện trạng game v36, quy chuẩn vẽ,bảng đối chiếu có/thiếu
+Trước khi bắt đầu
+2
+Backlog phát triển & milestone(M0→M5), mỗi việc có mô tả, tiêu chí xong, ưu tiên, phụ thuộc
+Lập kế hoạch, chia việc
+3
+Quy trình tạo map: seed 20261125 + đặt địa danh thủ công, tọa độđã kiểm trên seed thật, từng bước trên/mapdev.htmlvà trong code
+Khi dựng map
+4
+Chi tiết cần thiết kế thêm: các quyết định còn mở, mỗi mục có đề xuất mặc định
+Trước mỗi milestone
+5
+Cốt truyện chương 1, quest, bố cục map
+Làm quest, dựng map
+6
+21 địa danh: hiện tượng, câu đố, ánh sáng
+Làm từng địa danh
+7
+Tài nguyên, sinh vật, quái, boss, ngày/đêm, trăng, thời tiết
+Làm hệ thống, cân bằng
+8
+156 asset cần vẽvới mô tả chi tiết (thêm nhóm 8.V từ video)
+Artist
+9
+Gợi ý tích hợp kỹ thuật vào code v36
+Dev
+10
+Kỹ thuật áp dụng từ video(kênh@John-Brx, devlog Isocore, [V1]–[V9]): bảng 27 kỹ thuật → chỗ áp dụng, những gì không áp dụng
+Trước khi làm map, art, quest
+Phụ lục
+Thứ tự sản xuất asset, tham chiếu sang Lore, nhật ký
+—
+Quy ước:“Phần”là phần của tài liệu này.“Chương N”hoặc“Ch.N”là chương của game (vùng đất trong roadmap).“đv”là đơn vị thế giới (1 ô = 2 đv). Tọa độ ghi(x, z),Bắc = −z(đã xác nhận trong code, xem §3.2).P1/P2/P3là độ ưu tiên: P1 bắt buộc để chơi trọn Chương 1, P2 hoàn thiện, P3 mở rộng.
+0.3 Định nghĩa“Xong”(áp dụng cho mọi việc trong backlog)
+Một việc chỉ tính làxongkhi:
+Chạy được trongadventure.htmlvới seed 20261125, không lỗi console.
+Lưu và tải lại game giữ đúng trạng thái (localStoragethe-world-adventure-v1),không reset túi đồ và nhàcủa save cũ.
+Đạttiêu chí hoàn thànhghi trong backlog.
+Có test tự động nếu là logic (câu đố, quest, tọa độ, cân bằng);npm testvànpm run openworld:checkđều qua.
+Asset (nếu có) đúng quy chuẩn ở §1.2–1.3 và có trong catalog.
+0.4 Có gì mới ở bản 1.1 (v4)
+Bản này ápkỹ thuật từ loạt devlog Isocore(kênh YouTube@John-Brx) mà agentgameđã phân tích. Chi tiết từng kỹ thuật và nguồn ởPhần 10; mọi chỗ sửa trong spec có ghi mã video[Vn].
+Thay đổi
+Ở đâu
+Nguồn
+Địa danh làcụm dựng sẵntrên nền procedural, trang trí rải bằng white noise; mật độ cây tăng dần quanh cụm
+§3.11, MAP-11
+[V6][V8]
+Mỗi biome có mục đích(tài nguyên chủ đạo, mối nguy, lý do đến)
+§3.12, §10.4
+[V6]
+Quest chính chuyển sangtrục ngắn + nhánh tự do, không ép đường đi
+§5.6, §10.10, QST-07
+[V5]
+Sương Mục và lạnh:trừ thể lực trước, rồi mới trừ máu; thuốc là buff có đồng hồ
+SYS-04, SYS-08, SYS-09, B13
+[V2]
+Lam Tinh lớn chỉ ở hang/Rừng Đá; hang giàu dần theo độ sâu
+§10.5
+[V1]
+Mọi quái/sinh vật mới có vật rơi dùng trong công thức; spawner theo chunk
+§10.6, MON-09
+[V2][V5]
+Đọc độ sâu (AO chân vách, bóng tròn khi nhảy), nước sâu tối dần, phá cảnh toàn xanh
+ART-09, ART-10, §10.7
+[V2][V3][V4]
+Trụ Lam mở sương mù bản đồ quanh nó
+MAP-12, §10.8
+[V1]
+Chơi thử với người ngoài mỗi milestone, +30% dự phòng
+§2.1, TEC-06
+[V4][V5]
+8 asset mới (nhóm 8.V)
+§8.V
+[V2][V3][V4]
+Phần 1 — Hiện trạng game v36, quy chuẩn vẽ & khoảng trống
+1.1 Kỹ thuật (v36)
+Mục
+Hiện trạng
+Ý nghĩa cho thiết kế
+Engine
+Three.js + TypeScript + Vite, chạy web, lưu localStoragethe-world-adventure-v1(5 giây/lần)
+Nội dung mới chỉ làdữ liệu TS + ảnh PNG
+Góc nhìn
+2.5D isometric. Render độ phân giải thấp rồi phóng pixelated (scale = ceil(innerHeight/540)). Vật thể làsprite billboardcónormal map, có dither làm mờ vật che nhân vật
+Sprite vẽ ởgóc 3/4 nhìn từ trên-trước, luôn quay mặt về camera
+Đơn vị
+tileSize = 2đơn vị (đv). Chunk 14×14 ô = 28 đv. Địa hìnhbậc thang(tầng + vách),chưa có dốc liên tục
+Thác, vách, cầu thang phải vẽ bằng sprite đặt trên mép bậc
+Seed
+ADVENTURE_SEED = 20261125, presetvideo-grove→ map luôn giống nhau
+Đặt đượcđịa danh thủ côngở tọa độ cố định
+Mốc
+Đèn hiệu ở (0,0), vùng an toàn r ≈ 25, không có nước trong r 40. Hang hướng dẫn ở (16,−8). Làng NPC gốctown:originở (−80,0), r 35
+Trục chính của Chương 1
+Vòng độ khó
+0 Trại an toàn (0) · 1 Bìa rừng (45) · 2 Rừng sâu (140) · 3 Hoang dã (320) · 4 Vùng nguy (640)
+Dùng làm khung độ khó
+Site procedural
+town (512), cave (160), ruin (160), camp (160), waystone (256), well (192)
+Tàn tích, trại cũ, trụ, giếng ngẫu nhiên được gắn lore
+Biome
+temperate, taiga, dry, wetland, highland, coast; vùng r 100–220 quanh tâm bị ép thành ôn đới
+Thế giới procedural đã có đủ 6“mầm”cho các vùng tương lai
+Thời gian
+DAY_SECONDS = 1200(1 ngày game = 20 phút)
+1 giờ game = 50 giây thật
+Thời tiết
+clear, cloudy, rain, fog, snow
+Dùng cho hiện tượng kỳ bí
+Hệ thống
+Đói, khát, thể lực, máu, thân nhiệt, độc. Combo 3 đòn, cung, lướt né. 4 ô giáp. 15 trạm chế tạo. Nhà có nội thất. Trồng trọt, câu cá. Lãnh địa cấp 1→5 với 40 cư dân và các nghề tiều phu, thợ mỏ, nông dân, vệ binh, thợ thủ công. Bản đồ sương mù. Tutorial 6 bước
+Hệ phépgắn thêmvào các hệ này
+Sinh vật
+Slime (30 HP). 24 loài trong catalog: 20 loài rừng, dơi, bọ hang, bọ phun hang, lươn khổng lồ
+Quái huyền bí làbiến thể và mở rộng
+1.2 Quy chuẩn asset (đo trực tiếp từpublic/openworld-art/)
+Loại
+Kích thước
+Bố cục
+Ví dụ có sẵn
+Icon vật phẩm / bách khoa
+320×320
+1 hình, nền trong suốt, vật chiếm ~80% khung
+v12/iron_knife.png
+Sprite thế giới
+192×192(vật lớn: bội số 64, ví dụ 256, 384, 512…)
+Chân chạmgiữa đáy, chừa ≤ 2 px dưới cùng
+v8/world/house_cabin.png
+Normal map
+Cùng kích thước ảnh màu
+Nền phẳng#8080FF. R = hướng trái↔phải, G = dưới↔trên
+mọi*-normal.png
+Atlas động vật/quái
+256×384= 4 cột × 6 hàng, ô64×64
+Hàng 0 đi-trước, 1 đi-ngang (quayphải), 2 đi-sau, 3 hành động-trước, 4 hành động-ngang, 5 hành động-sau
+v11/animal_wolf.png
+Atlas boss (đề xuất mới)
+512×768, ô128×128
+Bố cục như atlas 64
+—
+Atlas nhân vật / NPC
+256×576= 4 cột × 9 hàng, ô 64×64, foot pivot (32,54)
+Hàng 0–2 walk, 3–5 attack, 6–8 hit (trước/ngang/sau)
+v4/human.png
+Ô mặt đất
+32×32, ghép thành atlas 128×128 (4×4)
+Vẽxám trung tính, engine nhân màu theo vertex. Nhìnthẳng từ trên xuống
+terrain.ts(sinh bằng code)
+Atlas VFX (đề xuất mới)
+Dải ngang, ô 64×64 / 96×96 / 128×128
+Frame xếp trái → phải, 8–12 fps, nền trong suốt. Phần phát sáng dùngmàu cộng (additive)
+—
+Phong cách hiện tại(catalog ghistyle: "cozy-square-pixel"):
+
+Mẫu asset hiện có: nhà, hang, cây, đá, lò, sói, lửa trại, cột tàn tích, slime, áo, sậy, nấm sáng
+
+Atlas sói (4×6) và nhân vật người thám hiểm (4×9)
+Viền 1 px đậm:nâu-đen#321C15cho vật ấm (gỗ, da),lục-đen#15211Fcho vật lạnh (đá, nước, kim loại). Vật phát sángbỏ viềnở rìa sáng, hoặc dùng viền cùng tông đậm hơn 3 nấc.
+Ánh sáng từtrên-trái. Mỗi vật liệu dùng 3–5 nấc màu, không gradient mượt, không anti-alias.
+Không vẽ bóng đổ xuống đấtvì engine tự đổ bóng. Chỉ vẽ bóng tự thân (bóng trên vật).
+Bảng màu mẫu lấy từ asset có sẵn: mái cam#F06529, gỗ#7C3E30/#A1764C/#815B40, lá#9EDF25/#3E9C35/#0F6538/#023C3E, đá#868D9C/#677182/#505E71/#3B4756, rêu#18331C, nấm sáng#01A9BF/#013C43, pha lê trụ#72C9C1/#367D7A, nước giếng#488D98.
+Ảnh tham khảo làng Tommy gửi (của game khác, chỉ học cách bố trí và tông màu):
+
+Tham khảo làng: ruộng ô, đường lát, hàng rào, đèn cột, cối xay
+1.3 Quy ước cho mọi asset mới
+Thư mục:public/openworld-art/v37/. Sprite thế giới để trongv37/world/, VFX trongv37/fx/, UI trongv37/ui/.
+Một vật thể thế giới gồm 3 file:v37/<id>.png(icon 320),v37/world/<id>.png(sprite thế giới) vàv37/world/<id>-normal.png.
+Vật phát sáng có thêm file thứ 4:v37/world/<id>-glow.png, cùng kích thước,nền đen trong suốt, chỉ chứa phần phát sáng. Code cộng lớp này theo kiểu additive vớiemissiveIntensityđể sáng hơn vào đêm. Lớp glowkhông có normal map.
+Tỉ lệ tham chiếu: người ≈ 1,8 đv. Cây sồi 3,1×3,9 đv. Cột tàn tích 2,1×3,4 đv. Nhà rộng 4×3,6 đv. Trong sprite 192 px,1 đv ≈ 26–28 px, người cao ≈ 48 px.
+Góc nhìn: sprite billboard vẽ ở3/4 từ trên-trước (~30°). Thấy mặt trước và một phần mặt trên. Vật có trục dài (cầu, tường, hàng rào) vẽchéo theo trục isometric: cạnh đi lên phải với tỉ lệ 2:1, tức 2 px ngang thì 1 px dọc.
+Normal map: vẽ hoặc sinh từ heightmap. Mặt hướng trái-trên thì R thấp, G cao (#40C0FF). Mặt hướng phải thì#C080FF. Mặt nhìn thẳng là#8080FF. Phần phát sáng để#8080FF(phẳng) để không bị đổ bóng lạ.
+Ký hiệu ưu tiên:P1là bắt buộc để chơi trọn Chương 1.P2là hoàn thiện và làm đẹp.P3là mở rộng hoặc chuẩn bị cho vùng sau.
+1.4 Đối chiếu: v36 đã có gì, Chương 1 còn thiếu gì
+Bảng này làđiểm xuất phát của backlog(Phần 2). Cột“Mã backlog”trỏ tới việc cần làm.
+Hạng mục
+Đã có trong v36
+Còn thiếu cho Chương 1
+Mức thiếu
+Mã backlog
+Sinh map
+Seed cố định 20261125, presetvideo-grove, 6 biome, mạng suối (hydrology), site procedural (town, cave, ruin, camp, waystone, well),/mapdev.html
+Địa danh thủ côngở tọa độ cố định, làm phẳng nền, ép biome và độ khó cục bộ, lớp hiển thị địa danh trên mapdev
+Lớn
+MAP-01…MAP-10
+Làm phẳng nền
+TerrainFieldđã nhận danh sáchfoundations{x,z,y,radius}(dùng cho nhà, trạm, ruộng, waystone, cửa hang)
+Đưa 21 địa danh vàofoundations; thêm độ chuyển mềm cho nền lớn (hiện chỉ 5 đv)
+Nhỏ
+MAP-03
+Đường
+RoadNetworktự nối các town đủ điều kiện trong bán kính 700
+Đường cố định nối địa danh (đường chính, đường sông), Đường Linh Mạch ban đêm, Đường Rễ Sáng
+Vừa
+MAP-07, MAG-08
+Độ khó
+RINGS0–4,ringAt(x,z,anchors)nhận nhà làm neo
+Vùng ép độ khó quanh Đền Chìm, Cây Mẹ, Cổng Nguyệt; Đèn Hiệu thứ hai làm neo
+Nhỏ
+MAP-06
+Sinh tồn
+Đói, khát, thể lực, máu, thân nhiệt, độc, thời tiết 5 loại, ngày 1200 giây
+Mana (Linh Lực), chu kỳ trăng 8 ngày, sương Mục (độc theo vùng)
+Vừa
+SYS-01, SYS-03, SYS-04
+Phép thuật
+Chưa có (chỉ có cung, combo 3 đòn, lướt né, projectile)
+Toàn bộ hệ Ấn Văn: 8 ấn, 7 ấn chú, Bàn Khắc Ấn, bậc 0–2, Cân Bằng Mạch
+Rất lớn
+MAG-01…MAG-10
+Quest
+Tutorial 6 bước (tutorial.ts),realm.questslưu ID nhiệm vụ
+Chuỗi chính 11 bước, 14 nhiệm vụ phụ, nhật ký nhiệm vụ, ghim bản đồ
+Lớn
+QST-01…QST-06
+Câu đố
+Chưa có
+7 câu đố dùng chung một máy trạng thái
+Lớn
+PZL-01…PZL-08
+Quái / boss
+Slime 30 HP (hệ riêng), 24 loài động vật (sói, nai, lươn khổng lồ…), dơi/bọ hang
+Slime rêu, slime bùn, Hồn Mục, Sói Bạch Mao, 2 boss nhiều pha, atlas 128 px
+Lớn
+MON-01…MON-08
+NPC / làng
+Town WFC,town:origin(−80,0),npc-schedule.ts, buôn bán (town-trade.ts), mua nhà, chiêu mộ
+Tên và vai cố định cho 5 NPC Bến Lau, hội thoại, Mộc Linh làm cư dân, bố cục làng người chơi
+Vừa
+NPC-01…NPC-06
+Lãnh địa
+realm-state.ts: lập lãnh địa (40 gỗ, 30 đá, 10 ván, 6 dây), cấp 1–5, cư dân ≤ 40, 5 nghề
+Điều kiện cấp 2 thêm“đã trồng Hạt Khởi Nguyên”, Trụ Ấn Làng, chỉ số Cân Bằng Mạch
+Nhỏ
+SYS-05, MAG-07
+UI
+Túi đồ, chế tạo, bản đồ sương mù có ghim (north-up), bảng lãnh địa
+Thanh mana, vòng chọn ấn, nhật ký nhiệm vụ, UI câu đố, icon địa danh trên bản đồ, hộp thoại
+Vừa
+UI-01…UI-07
+Âm thanh / VFX
+adventure-audio.ts,effects.ts, hit-stop, phản hồi va chạm
+VFX phép (24 mục), âm thanh ấn chú, nhạc nền theo vùng, âm thanh hiện tượng (chuông, thì thầm, thác)
+Lớn
+AUD-01…AUD-06
+Art
+~334 mục catalog, phong cáchcozy-square-pixel, sprite 192, atlas 64
+156 mục mới (Phần 8), lớp-glow, atlas boss 128
+Rất lớn
+ART-01…ART-08
+Lưu game / test
+Save version 1–3, di chuyển địa hình v36 giữ đồ và nhà; ~40 file test;check-world-connectivity.mjs
+Trường mới trong save (storyVersion,magic,puzzles,moon), test địa danh, test câu đố, test quest
+Vừa
+TEC-01…TEC-05
+Phần 2 — Backlog phát triển & milestone
+Phần này liệt kênhững gì cần làm và phát triểncho Rừng Khởi Nguyên, chia theo hạng mục. Mỗi việc có:mã,mô tả,tiêu chí hoàn thành(khi nào được tính là xong),ưu tiên,phụ thuộcvàmilestone. Cột“v36”ghi việc đómở rộnghệ có sẵn haylàm mới.
+2.1 Lộ trình milestone
+Milestone
+Tên
+Mục tiêu chơi được
+Nội dung chính
+Tiêu chí thoát (exit)
+Ước lượng*
+M0
+Chuẩn bị
+Chưa chơi mới, nhưng map đã“đóng đinh”
+Dữ liệu 21 địa danh, kiểm tọa độ trên seed, làm phẳng nền, lớp địa danh trên mapdev, khung save mới, khung test
+21 địa danh hiện đúng chỗ trên/mapdev.htmlvà trong game (hình hộp tạm); test tọa độ qua; save cũ tải lại không mất đồ
+1 tuần
+M1
+Bộ khung chơi được(vertical slice)
+Quest 1–5 trong vòng 0–2
+Tàn Lửa, mana, 3 ấn đầu (Mầm, Môn, Hỏa), Bàn Khắc Ấn, Hốc Mộc Linh + câu đố tiếng chuông, Vòng Đá + câu đố 7 menhir, nhật ký nhiệm vụ, 5 NPC Bến Lau có tên
+Người chơi mới đi từ tutorial đến hết quest 5 trong ~90 phút không cần hướng dẫn ngoài game; asset gói tối thiểu (~30 mục, cho phép placeholder)
+3 tuần
+M2
+Làng phép & Ba Mảnh Ấn
+Quest 6–7
+Tháp Canh (thiên cầu), Hồ Gương Trăng (gương nước + Lươn Chúa), Hang Tinh Thạch (tia sáng), 5 ấn còn lại, lập lãnh địa + Trụ Ấn Làng, Cân Bằng Mạch, chu kỳ trăng
+Lập được lãnh địa cấp 1 có Trụ Ấn; 3 câu đố giải được và reset đúng; Cân Bằng Mạch tăng/giảm đúng luật
+3 tuần
+M3
+Đầm lầy & boss 1
+Quest 8
+Đầm Lầy Sương Mục (sương độc, slime bùn, Hồn Mục), Đền Chìm (3 cột thanh tẩy),Vua Slime Mục, mặt nạ trắng
+Hạ được boss 1 với trang bị cấp quest 8 trong 3–6 phút; chết thì hồi sinh đúng luật giữ đồ
+2–3 tuần
+M4
+Trái tim rừng— kết chương
+Quest 9–11
+Giấc mơ rễ, Đường Rễ Sáng, Cây Mẹ,Thủ Hộ Rễ, Hạt Khởi Nguyên, Đèn Hiệu thứ hai, lãnh địa cấp 2, Cổng Đông mở
+Chơi trọn Chương 1 từ save mới trong 6–10 giờ; Đèn Hiệu thứ hai thành vùng an toàn (neoringAt)
+3 tuần
+M5
+Hoàn thiện
+Toàn bộ nhiệm vụ phụ
+14 nhiệm vụ phụ, các địa danh còn lại (Trại Thợ Săn, Thác Tơ Bạc, Đồi Sói, Vườn Người Hóa Mộc, Rừng Đá Lơ Lửng, Cổng Nguyệt), asset P2, âm thanh, cân bằng, tối ưu
+Không còn placeholder P1/P2; kiểm cân bằng (check-balance.mjs) qua; FPS không giảm quá 10% so với v36
+4 tuần
+*Ước lượng cho 1 người làm code + 1 người vẽ, chỉ để tham khảo. Bản 1.1: mỗi milestone cộng thêm30% dự phòngcho“hàng trăm việc nhỏ”(polish, cài đặt, lỗi) [V4].
+Tiêu chí thoát chung cho mọi milestone (bản 1.1) [V4]:1–2 ngườichưa từng chơithử 30–60 phút không được hướng dẫn; mọi chỗ họ kẹt quá 3 phút được ghi vào backlog trước khi đóng milestone (TEC-06).
+M0 Chuẩn bị ──► M1 Khung chơi được ──► M2 Làng phép ──► M3 Đầm lầy ──► M4 Kết chương ──► M5 Hoàn thiện   (map, save)    (Q1–5, 3 ấn)          (Q6–7, 8 ấn)     (Q8, boss 1)    (Q9–11, boss 2)   (phụ, P2, âm thanh)
+2.2 Map (MAP)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+MAP-01
+Dữ liệu địa danh
+Tạohandcrafted-sites.tschứa 21 địa danh theo mẫu ở §3.5
+File có đủ 21 mục (và các điểm con như L12b, L13b, 4 cổng), tọa độ theo bảng §3.4, qua kiểm kiểutsc
+P1
+—
+Mới
+M0
+MAP-02
+Kiểm tọa độ tự động
+Đưa script kiểm (§3.6) vàoscripts/check-handcrafted-sites.mjs
+Script in bảng độ cao, chênh nền, % nước, biome, site procedural gần; thoát mã lỗi nếu vi phạm tiêu chí §3.3
+P1
+MAP-01
+Mới
+M0
+MAP-03
+Làm phẳng nền
+Đẩy địa danh vào danh sáchfoundationscủaTerrainField(main.tsdòng ~314) vớiyvàradiuscố định; thêmblendđể nền lớn chuyển mềm
+TrongflatRadiuschênh cao ≤ 0,85 (1 bậc); mép nền không tạo vách > 2 bậc trừ khi cố ý (Tháp Canh, Núi)
+P1
+MAP-01
+Mở rộng
+M0
+MAP-04
+Chặn sinh procedural trong nền
+Cây, đá, quặng, site ngẫu nhiên (ruin/camp/well/waystone/cave) không sinh trongflatRadius + 4
+Không còn cây/đá mọc trên bệ địa danh; site procedural gần nhất cách ≥ r + 20 (trừ chỗ cố ý tái dùng, §3.4)
+P1
+MAP-01
+Mở rộng
+M0
+MAP-05
+Ép biome cục bộ
+biome.tscộng trọng số biome của địa danh: Núi Vọng Phong → highland, Đầm Lầy → wetland, Rừng Thông Tuyết → taiga
+Màu đất, cây và thời tiết đúng biome trong bán kính; mép chuyển mềm (smoothstep)
+P1
+MAP-01
+Mở rộng
+M3
+MAP-06
+Ép độ khó cục bộ
+ringAt()lấy max giữa vòng theo khoảng cách vàdangercủa địa danh; Đèn Hiệu thứ hai thêm vàoanchors
+Đền Chìm, Cây Mẹ, Cổng Nguyệt luôn vòng 4; sau quest 11 làng người chơi thành vùng an toàn
+P1
+MAP-01
+Mở rộng
+M3
+MAP-07
+Đường cố định
+Thêm danh sách cạnh đường giữa các địa danh (§3.8) vàoRoadNetwork(dùngfindRoadcó sẵn)
+Đi theo đường từ Đèn Hiệu tới mọi địa danh vòng 0–2 không phải bơi hay leo vách
+P1
+MAP-03
+Mở rộng
+M1
+MAP-08
+Lớp địa danh trên mapdev
+mapdev.tsvẽ thêm địa danh thủ công (vòng tròn + mã L01…) và truyềnfoundations
+Mở/mapdev.html?seed=20261125thấy 21 địa danh, vòng độ khó, cảnh báo đỏ nếu nằm trên nước
+P1
+MAP-01
+Mở rộng
+M0
+MAP-09
+Cổng Biên Giới
+4 cổng rễ ở rìa vùng, chặn nội dung truyện (không chặn đi lại procedural)
+Cổng Đông mở sau quest 11; các cổng khác hiện thông báo“cần Hạt …”
+P2
+MAP-01, QST-01
+Mới
+M4
+MAP-10
+Hiện tượng theo vùng
+Sương Mục ở đầm, tuyết ở Rừng Thông Tuyết, thời tiết cục bộ
+Thời tiết đổi khi vào/ra vùng; không ảnh hưởng vùng khác
+P2
+MAP-05
+Mở rộng
+M3
+MAP-11
+Cụm dựng sẵn + trang trí white noise [V6]
+Mỗi địa danh: lõi cố định + trang trí rải theohash32(seed, siteId, i); mật độ cây tăng dần từflatRadiustới+12(§3.11)
+Không có vòng tròn trống lộ liễu quanh địa danh; 2 lần tải ra cùng kết quả
+P2
+MAP-04
+Mới
+M2
+MAP-12
+Trụ Lam mở bản đồ [V1]
+Kích hoạt Trụ Lam mở sương mù r 60 và hiện icon địa danh trong r 120; làng mở r 40
+Bản đồ M hiện đúng sau khi lưu/tải
+P2
+MAP-07
+Mở rộng (fog có sẵn)
+M2
+2.3 Hệ thống gameplay (SYS)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+SYS-01
+Mana (Linh Lực)
+Thêmmana,maxManavàoSurvivalState; hồi theo thời gian, nhanh hơn gần Linh Mạch/Đèn Hiệu
+Thanh mana hiện trên HUD; hồi đúng tốc độ §4.1; lưu/tải đúng
+P1
+—
+Mở rộng
+M1
+SYS-02
+Vật phẩm mới
+Thêm tài nguyên ở §7.1 (Lam Tinh, hoa lam tinh, sen trăng, nhựa lam, gỗ cổ, lõi Mục…) vàoRESOURCESvà catalog
+Nhặt, chế, lưu được; có icon
+P1
+ART-01
+Mở rộng
+M1
+SYS-03
+Chu kỳ trăng
+8 ngày/chu kỳ,moonPhaselưu trong save; trăng tròn mở sự kiện
+HUD/bản đồ hiện pha trăng; sự kiện trăng tròn chạy đúng ngày
+P1
+—
+Mới
+M2
+SYS-04
+Sương Mục
+Vùng độc:trừ thể lực trước, thể lực = 0 mới trừ máu, nếu không có Ánh Lam hoặc thuốc [V2]
+Đứng trong sương mất thể lực rồi máu đúng mức §4.1 (B13); Ánh Lam xua sương r 6
+P1
+MAG-03
+Mở rộng (độc có sẵn)
+M3
+SYS-05
+Lãnh địa cấp 2
+Thêm điều kiện“đã trồng Hạt Khởi Nguyên”cho cấp 2 trongrealm-state.ts
+Không lên cấp 2 khi chưa trồng; save cũ đã cấp 2 vẫn giữ
+P1
+QST-01
+Mở rộng
+M4
+SYS-06
+Sự kiện theo giờ
+BảngTIMED_EVENTS: thác chảy ngược 18:00, giếng thì thầm đêm, sen nở 22:00–02:00, đá lơ lửng
+Mỗi sự kiện bật/tắt đúng giờ game; không tốn CPU khi ở xa
+P2
+—
+Mới
+M2
+SYS-08
+Môi trường: năng lượng trước, máu sau [V2]
+Dùng chung luật cho lạnh (Rừng Thông Tuyết, đỉnh Núi) và Sương Mục: quá ngưỡng thì trừ thể lực, hết thể lực mới trừ máu; áo lông/thuốc giảm
+Có cảnh báo trước khi trừ máu; test 2 vùng
+P2
+SYS-04
+Mở rộng (thân nhiệt có)
+M3
+SYS-09
+Buff có thời gian [V2]
+Thuốc Linh Lực, Canh Sen, Thuốc giải Mục, mật ong: hiệu ứng có thời hạn, không chồng cùng loại
+Đồng hồ đếm hiện trên ô buff (UI-08); lưu/tải giữ thời gian còn lại
+P2
+SYS-07
+Mới
+M2
+SYS-07
+Công thức chế tạo mới
+Công thức ở §7.1 và §4.2 tại các trạm có sẵn + Bàn Khắc Ấn
+Chế được đúng trạm;check-catalog-progression.mjsqua
+P1
+SYS-02
+Mở rộng
+M1–M2
+2.4 Phép thuật (MAG)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+MAG-01
+Khungmagic.ts
+Dữ liệu ấn, ấn chú{runes:[a,b], cost, cooldown, effect}, trạng thái đã học
+Học/quên được; lưu trong savemagic
+P1
+SYS-01
+Mới
+M1
+MAG-02
+Tàn Lửa & Cảm Mạch (bậc 0)
+Vật phẩm nhiệm vụ Tàn Lửa; ban đêm thấy Linh Mạch
+Sau quest 1, đêm thấy đường sáng mờ dưới đất (MAG-08)
+P1
+MAG-01
+Mới
+M1
+MAG-03
+Ấn chú Ánh Lam
+Ánh sáng quanh người, xua sương Mục, thắp Đèn Rễ
+Tốn mana, có cooldown; xua sương đúng bán kính
+P1
+MAG-01
+Mới
+M1
+MAG-04
+Ấn chú Gọi Mầm
+Làm cây trồng lớn nhanh, dùng cho Hạt Khởi Nguyên
+Tănggrowththeo §4.1, dùng 1 lần/ngày/ô
+P1
+MAG-01
+Mở rộng (farming)
+M1
+MAG-05
+Tia Lửa Lam
+Ấn chú tấn công, dùngprojectiles.tscó sẵn
+Gây sát thương theo §4.1, có VFX G-series
+P1
+MAG-01, AUD-02
+Mở rộng
+M3
+MAG-06
+4 ấn chú còn lại
+Khiên Lá, Rễ Trói, Mắt Mạch, Cửa Lam
+Mỗi phép có hiệu ứng, VFX, âm thanh, test
+P2
+MAG-01
+Mới
+M2–M4
+MAG-07
+Trụ Ấn Làng & Cân Bằng Mạch
+Công trình mới;leyBalancetrongRealmSnapshot, cập nhật ởadvanceDay
+Chặt cây/đào quặng giảm, trồng cây/dâng Lam Tinh tăng; hiện trong bảng lãnh địa
+P1
+SYS-05
+Mở rộng
+M2
+MAG-08
+Đường Linh Mạch
+Vẽ dải sáng ban đêm nối Đèn Hiệu, Hốc Mộc Linh, Vòng Đá, Cây Mẹ
+Chỉ hiện khi có Tàn Lửa và là ban đêm; không chặn đi lại
+P2
+MAG-02
+Mới
+M1
+MAG-09
+Bàn Khắc Ấn
+Trạm chế tạo mới để khắc ấn lên đá/gỗ
+Đặt được như trạm có sẵn; công thức khắc ấn chạy
+P1
+MAG-01
+Mở rộng (trạm)
+M1
+MAG-10
+Vòng chọn ấn
+Giữ phím để mở vòng 8 ấn, chọn 2 ấn thành ấn chú
+Ghép đúng 7 ấn chú; sai thì“xì khói”và hoàn mana 50%
+P1
+MAG-01, UI-02
+Mới
+M1
+2.5 Quest (QST)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+QST-01
+Khungstory-quests.ts
+Theo mẫututorial.ts: mảng bước,mark/current/snapshot/restore; ID lưu vàorealm.quests
+Chạy sau khi xong tutorial; lưu/tải đúng bước
+P1
+—
+Mở rộng
+M1
+QST-02
+Quest chính 1–5
+Tàn Lửa → Bến Lau → Mái Nhà → Mộc Linh → Vòng Đá
+Mỗi bước có mục tiêu, ghim bản đồ, phần thưởng đúng §5.3
+P1
+QST-01, NPC-01, PZL-02, PZL-03
+Mới
+M1
+QST-03
+Quest chính 6–7
+Ba Mảnh Ấn (thứ tự tùy chọn), Hiến Chương Làng
+3 mảnh làm được theo mọi thứ tự
+P1
+PZL-04…06, MAG-07
+Mới
+M2
+QST-04
+Quest chính 8
+Nhựa Đen Dưới Đầm
+Boss 1 hạ được, rơi mặt nạ trắng
+P1
+MON-04, PZL-07
+Mới
+M3
+QST-05
+Quest chính 9–11
+Giấc Mơ Rễ, Trái Tim Rừng, Đèn Hiệu Thứ Hai
+Giấc mơ sepia 2 phút; boss 2; trồng hạt 3 ngày; Cổng Đông mở
+P1
+MON-05, SYS-03, SYS-05
+Mới
+M4
+QST-07
+Cấu trúc mở [V5]
+Quest chính theo §5.6: trục Q1–Q4, 6 nhánh tự do, điều kiện làtrạng tháichứ không phải thứ tự; câu đố giải trước khi nhận quest vẫn được tính
+Test: hoàn thành chương theo ≥ 3 thứ tự khác nhau; không có tường vô hình
+P1
+QST-01
+Mới
+M2
+QST-06
+14 nhiệm vụ phụ
+Theo bảng §5.4
+Mỗi nhiệm vụ nhận/trả được; không chặn quest chính
+P2
+QST-01
+Mới
+M5
+2.6 Câu đố (PZL)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+PZL-01
+Khungpuzzles.ts
+Máy trạng thái chung{id, steps, state, reset}; lưu vào save
+Tất cả câu đố dùng chung khung; có nút reset an toàn
+P1
+—
+Mới
+M1
+PZL-02
+Tiếng chuông Mộc Linh
+Bắt chước giai điệu 4 nốt (L17)
+Đúng thứ tự → mở; sai → chuông lặp lại
+P1
+PZL-01, AUD-03
+Mới
+M1
+PZL-03
+Bảy Tiếng Đá
+7 menhir ở Vòng Đá (L06)
+Giải được; sai thì reset sau 3 giây
+P1
+PZL-01
+Mới
+M1
+PZL-04
+Thiên cầu
+Xoay vòng sao ở Tháp Canh (L07)
+Có ít nhất 1 lời giải, không có trạng thái kẹt
+P1
+PZL-01
+Mới
+M2
+PZL-05
+Gương nước
+Hồ Gương Trăng (L08)
+Lời giải hiện trong phản chiếu; kết hợp Lươn Chúa
+P1
+PZL-01, MON-06
+Mới
+M2
+PZL-06
+Tia sáng pha lê
+Hang Tinh Thạch (L12b)
+Xoay pha lê cho tia sáng chạm 3 đích
+P1
+PZL-01
+Mới
+M2
+PZL-07
+Ba Cột Thanh Tẩy
+Đền Chìm (L13b)
+Thắp 3 cột bằng Ánh Lam trong giới hạn thời gian
+P1
+PZL-01, MAG-03
+Mới
+M3
+PZL-08
+Đá Biết Bay
+Rừng Đá Lơ Lửng (L20)
+Nhảy trên đá bay theo nhịp; rơi thì về điểm đầu
+P2
+PZL-01
+Mới
+M5
+2.7 Quái & boss (MON)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+MON-01
+BảngMONSTERS
+Gom slime vào bảng dữ liệu chung (HP, sát thương, tốc độ, rơi đồ, vùng)
+Slime cũ chạy y như v36 sau khi chuyển
+P1
+—
+Mở rộng
+M1
+MON-02
+Slime rêu
+Biến thể vòng 1–2
+Spawn đúng vùng §3.7; atlas E01
+P1
+MON-01, ART-05
+Mở rộng
+M1
+MON-03
+Slime bùn, Hồn Mục
+Quái đầm lầy; Hồn Mục chỉ ban đêm
+Spawn đúng vùng và giờ
+P1
+MON-01
+Mới
+M3
+MON-04
+Vua Slime Mục
+Boss 400 HP, nhiều pha (§7.3)
+Các pha chuyển đúng ngưỡng HP; vòng báo đòn rõ; không kẹt địa hình
+P1
+MON-01, ART-06
+Mới
+M3
+MON-05
+Thủ Hộ Rễ
+Boss 600 HP, khiên lá gỡ bằng 3 Đèn Rễ
+Khiên chỉ gỡ khi thắp đủ 3 đèn; pha cuối gọi rễ
+P1
+MON-01, MAG-03, ART-06
+Mới
+M4
+MON-06
+Lươn Chúa
+Mở rộng lươn khổng lồ có sẵn cho Hồ Gương Trăng
+Xuất hiện khi giải gương nước
+P2
+—
+Mở rộng
+M2
+MON-07
+Sói Bạch Mao
+Sói đầu đàn mắt nhiễm Mục, đêm trăng tròn
+Chỉ spawn trăng tròn ở Đồi Sói
+P2
+SYS-03
+Mở rộng
+M5
+MON-09
+Spawner theo chunk [V2]
+Mỗi chunk đếm riêng sinh vật thân thiện/thù địch; mỗi khung kiểm 1 chunk, thiếu thì sinh bù ngoài tầm nhìn
+Dân số ổn định khi đi qua lại 10 lần; không sinh trước mặt người chơi
+P2
+MON-01
+Mở rộng
+M3
+MON-08
+Atlas 128 px
+frame()nhận kích thước ô 64 hoặc 128
+Boss hiển thị đúng khung, không mờ
+P1
+—
+Mở rộng
+M3
+2.8 NPC & làng (NPC)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+NPC-01
+5 NPC Bến Lau
+Gán tên, vai, atlas riêng chotown:origin: Già Lau, Bà Mơ, Lão Chài, thợ rèn Đồng, Khải (sau khi cứu)
+Tên hiện khi lại gần; lịch sinh hoạt từnpc-schedule.ts
+P1
+ART-07
+Mở rộng
+M1
+NPC-02
+Hệ hội thoại
+Hộp thoại nhiều dòng, lựa chọn đơn giản
+Hội thoại quest 2, 10 chạy; có thể bỏ qua
+P1
+UI-05
+Mới
+M1
+NPC-03
+Mộc Linh
+Sinh vật ban đêm ở vòng 0–1, gõ cửa nhà (quest 3); sau quest 11 làm cư dân phép
+Hiện đúng giờ; chiêu mộ được sau quest 11
+P2
+QST-05
+Mới
+M4
+NPC-04
+Bố cục làng người chơi
+Ô đất gợi ý ở Thung Lũng Bình Minh (§5.5, §4.5)
+Có cọc ranh giới, ô trung tâm 4×4 chừa trống cho Hạt Khởi Nguyên
+P1
+MAP-03
+Mở rộng
+M2
+NPC-05
+Cư dân làm nghề
+Dùng 5 nghề có sẵn; thêm hiệu ứng Cân Bằng Mạch
+Tiều phu/thợ mỏ giảm Cân Bằng, nông dân tăng
+P2
+MAG-07
+Mở rộng
+M2
+NPC-06
+Cửa hàng
+Bà Mơ (thuốc), thợ rèn Đồng (sửa đồ, sau side:smith), Lão Chài (đồ câu)
+Mua bán quatown-trade.ts
+P2
+NPC-01
+Mở rộng
+M5
+2.9 UI
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+UI-01
+Thanh mana
+Thanh xanh lam dưới thanh máu
+Đồng bộ vớimana
+P1
+SYS-01
+Mở rộng
+M1
+UI-02
+Vòng chọn ấn
+Vòng 8 ô, icon ấn H-series
+Chọn bằng chuột và tay cầm (gamepad.ts)
+P1
+MAG-10
+Mới
+M1
+UI-03
+Nhật ký nhiệm vụ
+Phím K (J đã dùng): quest chính, quest phụ, manh mối (F1–F10)
+Ghim mục tiêu lên bản đồ M
+P1
+QST-01
+Mới
+M1
+UI-04
+Icon địa danh trên bản đồ
+Icon cho 21 địa danh, chỉ hiện khi đã khám phá
+Đúng vị trí, theo sương mù khám phá
+P1
+MAP-01, ART-08
+Mở rộng
+M1
+UI-05
+Hộp thoại
+Khung chữ, chân dung NPC
+Đọc được ở độ phân giải thấp
+P1
+—
+Mới
+M1
+UI-06
+UI câu đố
+Gợi ý tương tác, nút reset
+Mỗi câu đố có chỉ dẫn ngắn
+P2
+PZL-01
+Mới
+M2
+UI-08
+Ô buff có đồng hồ [V2]
+Icon buff + vòng đếm ngược cạnh thanh máu
+Đọc được ở scale 2; hết giờ thì nháy 3 giây
+P2
+SYS-09
+Mới
+M2
+UI-07
+Bảng lãnh địa mở rộng
+Thêm Cân Bằng Mạch, Trụ Ấn
+Hiện đúng số
+P1
+MAG-07
+Mở rộng
+M2
+2.10 Âm thanh & VFX (AUD)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+AUD-01
+Lớp-glow
+Material cộng (additive),emissiveIntensitytheo giờ
+Vật phát sáng rực hơn ban đêm; không làm tụt FPS
+P1
+—
+Mở rộng
+M1
+AUD-02
+VFX phép
+24 hiệu ứng G01–G24 (Phần 8)
+Mỗi ấn chú có VFX; 8–12 fps
+P1/P2
+ART-04
+Mới
+M1–M4
+AUD-03
+Âm thanh phép & câu đố
+Chuông Mộc Linh, tiếng ấn, tiếng menhir
+Mỗi hành động phép có âm thanh
+P1
+—
+Mở rộng
+M1
+AUD-04
+Nhạc nền theo vùng
+Rừng ngày, rừng đêm, đầm lầy, di tích, boss
+Đổi nhạc mượt khi vào vùng
+P2
+MAP-01
+Mở rộng
+M5
+AUD-05
+Âm thanh hiện tượng
+Thác, giếng thì thầm, đá lơ lửng, Cây Mẹ thức
+Âm thanh theo vị trí, nghe rõ trong r 30
+P2
+SYS-06
+Mới
+M5
+AUD-07
+Ambient theo biome/vùng [V2][V4]
+Lớp tiếng nền riêng: đầm (ếch, bọt), núi (gió), di tích (ngân thấp), rừng đêm (côn trùng); nhạc nền phát ngắt quãng
+Đổi ambient mượt khi qua ranh vùng
+P2
+AUD-04
+Mở rộng
+M3
+AUD-08
+Côn trùng [V2]
+Đom đóm (E10), bướm (E11), ong (8.V V03) theo biome và giờ
+Đom đóm chỉ đêm gần nước; bướm ngày ở Đồng Hoa; không ảnh hưởng FPS quá 2%
+P3
+ART-09
+Mới
+M5
+AUD-06
+Ánh sáng đêm của di tích
+Đèn điểm cho Đèn Hiệu, Trụ Lam, Cây Mẹ
+Đèn không vượt ngân sách số đèn của scene
+P2
+AUD-01
+Mở rộng
+M4
+2.11 Art (ART)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+ART-01
+Gói tối thiểu
+~30 mục P1 (§8.Z)
+Đủ để chơi quest 1–6
+P1
+—
+Mới
+M1
+ART-02
+Di tích & địa danh
+Nhóm A, B, C (Phần 8)
+Đúng kích thước, có normal + glow
+P1/P2
+—
+Mới
+M1–M4
+ART-03
+Thiên nhiên phép & ô đất
+Nhóm D, T
+Ghép với cảnh có sẵn không lệch tông
+P1/P2
+—
+Mới
+M2–M3
+ART-04
+VFX
+Nhóm G (24)
+Dải ngang đúng quy chuẩn §1.2
+P1/P2
+—
+Mới
+M1–M4
+ART-05
+Quái
+Nhóm E thường (atlas 64)
+4×6 khung đúng bố cục
+P1
+—
+Mới
+M1–M3
+ART-06
+Boss
+E03, E04 (atlas 128)
+512×768, đủ pha
+P1
+MON-08
+Mới
+M3–M4
+ART-07
+NPC
+Atlas 256×576 cho 5 NPC + Mộc Linh
+Pivot chân (32,54)
+P1
+—
+Mới
+M1
+ART-09
+Biến thể phá cảnh toàn xanh [V4]
+Cây đổi lá, nấm 3 màu, màu chủ đạo riêng mỗi địa danh (§10.7)
+Ảnh chụp mỗi vùng có ≥ 1 mảng màu không phải xanh lá
+P2
+—
+Mới
+M5
+ART-10
+Đọc độ sâu [V3]
+AO giả chân vách quanh Tháp Canh, Núi, Thác; bóng tròn dưới chân khi nhảy
+Người chơi mới chỉ đúng bậc cao/thấp trong 5 ảnh chụp thử
+P2
+MAP-03
+Mở rộng
+M2
+ART-08
+Vật phẩm & UI
+Nhóm F, H
+Icon 320, UI đọc rõ ở scale thấp
+P1/P2
+—
+Mới
+M1–M2
+2.12 Kỹ thuật, lưu game & test (TEC)
+Mã
+Việc
+Mô tả
+Tiêu chí hoàn thành
+Ưu tiên
+Phụ thuộc
+v36
+MS
+TEC-01
+Mở rộng save
+ThêmstoryVersion: 1,magic,puzzles,moon,leyBalance
+Save v36 tải được, nhận mặc định;không reset túi đồ và nhà
+P1
+—
+Mở rộng
+M0
+TEC-02
+Test địa danh
+tests/openworld-handcrafted.test.mjs: trên đất liền, phẳng trongflatRadius, tới được từ (0,0)
+Test qua trên seed 20261125
+P1
+MAP-01…04
+Mới
+M0
+TEC-03
+Test câu đố & quest
+Mỗi câu đố có lời giải và reset; quest theo đúng thứ tự
+Test qua
+P1
+PZL-01, QST-01
+Mới
+M1–M4
+TEC-04
+Kiểm kết nối
+Thêm địa danh vàocheck-world-connectivity.mjs
+≥ 95% địa danh tới được bằng đi bộ/nhảy bậc thấp; 100% với địa danh P1
+P1
+MAP-07
+Mở rộng
+M1
+TEC-06
+Chơi thử người ngoài [V4]
+Mỗi milestone: 1–2 người chưa chơi, 30–60 phút, không hướng dẫn
+Biên bản chỗ kẹt đưa vào backlog
+P1
+—
+Mới
+M1–M5
+TEC-05
+Hiệu năng
+Đo bằngbenchmark-openworld.mjs,benchmark-vfx.mjs
+FPS giảm ≤ 10% so với v36
+P2
+AUD-01, AUD-02
+Mở rộng
+M5
+Phần 3 — Quy trình tạo map
+Rừng Khởi Nguyênkhông vẽ tay toàn bộ. Map gồm hai lớp:
+Lớp procedural(có sẵn): seed cố địnhADVENTURE_SEED = 20261125, presetvideo-grove,generationVersion: 2. Lớp này sinh địa hình bậc thang, biome, suối, cây, đá, và các site ngẫu nhiên (town, cave, ruin, camp, waystone, well).
+Lớp thủ công(mới): 21 địa danh ởtọa độ cố định, mỗi địa danh“đóng đinh”một vùng nền (làm phẳng, chặn sinh ngẫu nhiên, ép biome, ép độ khó) rồi đặt sprite, quái, câu đố lên trên.
+Vì seed cố định, lớp proceduralluôn ra giống nhau, nên tọa độ thủ công có thể kiểm trước và giữ nguyên mãi.Không đổi seed, preset haygenerationVersionkhi đã chốt tọa độ (xem §3.10).
+3.1 Sơ đồ quy trình
+ ┌───────────────┐   ┌────────────────────┐   ┌────────────────────┐   ┌──────────────────┐ │1. Xem seed    │──►│2. Chạy script kiểm │──►│3. Chọn/chỉnh tọa độ│──►│4. Ghi dữ liệu    │ │ /mapdev.html  │   │  verify-sites.mjs  │   │  theo tiêu chí §3.3│   │handcrafted-sites │ └───────────────┘   └────────────────────┘   └────────────────────┘   └────────┬─────────┘                                                                                  ▼ ┌───────────────┐   ┌────────────────────┐   ┌────────────────────┐   ┌──────────────────┐ │8. Chơi thử    │◄──│7. Test tự động     │◄──│6. Đường, tài nguyên│◄──│5. Nền: phẳng,    │ │ checklist §3.9│   │ handcrafted.test   │   │  quái theo vùng    │   │ biome, độ khó    │ └───────────────┘   └────────────────────┘   └────────────────────┘   └──────────────────┘
+3.2 Quy ước tọa độ và các con số của code (đã kiểm trong v36)
+Quy ước
+Giá trị
+Nguồn trong code
+Trục
+(x, z) theo đv thế giới.Bắc = −z, Đông = +x
+expedition-map.ts: bản đồ“north-up”, vẽpz = (z − minZ) × scalenên z nhỏ ở trên.Đã xác nhận, không cần đảo dấu
+Ô và chunk
+1 ô = 2 đv; chunk 14×14 ô = 28 đv
+tileSize,chunks.ts
+Tâm
+Đèn Hiệu (0,0); vùng spawn phẳngspawnFlatRadius = 22; địa hình gen v2 chuyển dần từ phẳng sang tự nhiên trong r 45–100
+presets.ts(video-grove),terrain.ts
+Biome quanh tâm
+r < 100 luôn ôn đới, chuyển dần tới r 220
+biome.ts(near = 1 − smoothstep(100,220,d))
+Mực nước
+waterLevel = −0,25; mỗi bậc địa hình cao 0,85
+presets.ts, đo bằng script
+Vòng độ khó
+0 (0) · 1 (45) · 2 (140) · 3 (320) · 4 (640); nhân HP / sát thương / loot / mật độ quái
+difficulty.tsRINGS
+Neo độ khó
+ringAt(x,z,anchors): khoảng cách tới neo + 60
+difficulty.ts
+Làng gốc
+town:origin(−80,0), r 35
+settlement-layout.ts
+Site ngẫu nhiên
+town 512 · cave 160 · ruin 160 · camp 160 · waystone 256 · well 192 (ô lưới sector); khoảng cách tối thiểu tới tâm 60–240
+site-sampler.tsSITE_RULES
+Làm phẳng nền
+TerrainField(preset, seed, foundations): mỗi foundation{x,z,y,radius}kéo độ cao vềytrongradius, chuyển trong 5 đv
+terrain.tsdòng ~40, ~116;main.tsdòng ~314
+Đường
+RoadNetworknối các town đủ điều kiện trong r 700 bằngfindRoad
+roads.ts
+3.3 Tiêu chí chọn chỗ đặt địa danh
+Tiêu chí
+Ngưỡng
+Lý do
+Trên đất liền
+Độ cao tâm >waterLevel + 0,5(> 0,25), trừ địa danh cố ý ở nước (Hồ Gương Trăng)
+Tránh đặt di tích dưới nước
+Nền đủ phẳng
+Chênh cao trongflatRadius≤1,7(2 bậc) cho di tích nhỏ; ≤ 2,6 cho vùng lớn. Sau khi làm phẳng phải ≤ 0,85
+Địa hình bậc thang, không có dốc
+Ít nước
+≤ 10% điểm mẫu trong bán kính là nước
+Tránh hồ/suối cắt ngang nền
+Cách suối
+Khoảng cách tới mép suối ≥flatRadius + 6, trừ địa danh cần nước (Cầu Đá Cổ, Thác Tơ Bạc)
+Làm phẳng không chặn dòng suối
+Cách site ngẫu nhiên
+≥flatRadius + 20, hoặctái dùngsite đó vào lore
+Tránh hai thứ chồng lên nhau
+Biome hợp
+Ưu tiên biome tự nhiên đúng ý (đầm → wetland, núi → highland); nếu không có thì ép biome (MAP-05)
+Ít phải ép, map trông tự nhiên hơn
+Đúng vòng độ khó
+Khoảng cách tới (0,0) khớp vòng mong muốn, hoặc ép bằngdanger
+Nhịp độ khó của chương
+Tới được
+Đi bộ/nhảy bậc thấp từ (0,0) tới được (reachability.ts)
+Không kẹt người chơi
+3.4 Kết quả kiểm tra trên seed thật và tọa độ chốt
+Mình đã chạy code địa hìnhthậtcủa bản v36 (bản chép chỉ đọc) với seed 20261125, presetvideo-grove,generationVersion: 2, rồi đo từng địa danh: độ cao tâm, chênh cao trong bán kính, % nước, biome, khoảng cách tới suối và các site ngẫu nhiên gần đó. Với chỗ không đạt, script dò trong bán kính 140 đv để tìm chỗ gần nhất thỏa tiêu chí §3.3.
+
+Ảnh kiểm tra seed 20261125: biome thật, mạng suối, site procedural (ô vuông), vòng độ khó; vòng đỏ rỗng là tọa độ cũ, chấm đỏ đặc là tọa độ đề xuất
+Kết quả:13 điểmgiữ nguyên, 13 điểmdời(đa số 20–60 đv). Hai thay đổi lớn:Đầm Lầy Sương Mục và Đền Chìmdời xuống túi đầm lầy thật ở tây nam;Cây Mẹdời về trục bắc (0,−566) để tránh sườn dốc và suối.
+Mã
+Địa danh
+Tọa độ cũ
+Đo ở chỗ cũ (cao · chênh · % nước · biome · cách suối)
+Đánh giá
+Tọa độ chốt
+Việc cần làm ở chỗ chốt
+L01
+Đèn Hiệu
+(0,0)
+0 · 0 · 0% · ôn đới · không suối
+Đạt
+(0,0)
+Không (vùng spawn có sẵn)
+L02
+Hang Rễ Cổ
+(16,−8)
+0 · 0 · 0% · ôn đới
+Đạt, trùng hang hướng dẫn
+(16,−8)
+Dùng hang có sẵn
+L03
+Bến Lau
+(−80,0)
+1,7 · 1,7 · 0% · ôn đới
+Đạt, trùngtown:origin
+(−80,0)
+Không
+L04
+Thung Lũng Bình Minh
+(70,50)
+0 · 1,7 · 3% · ôn đới · không suối
+Đạt
+(70,50)
+Làm phẳng r 26 về y = 0
+L05
+Đồng Hoa Lam Tinh
+(130,130)
+1,7 · 5,1 · 38% · taiga · 9,6
+Không đạt: sườn dốc, nhiều nước, sai biome
+(116,80)
+Chênh 1,7, 0% nước, ôn đới, cách suối 56
+L06
+Vòng Đá
+(−40,−170)
+3,4 · 1,7 · 0% ·khô· 22,7
+Gần đạt, sai biome
+(−18,−172)
+Ôn đới;tái dùngwaystone ngẫu nhiên ở (−76,−172) làm Trụ Lam của Vòng Đá
+L07
+Tháp Canh Đổ
+(−260,−240)
+0 · 3,4 · 34% · ven nước · 2,1
+Không đạt: sát suối
+(−268,−260)
+Khô, chênh 1,7, cách suối 28;tái dùngcamp ngẫu nhiên (−234,−250) làm trại lính đổ nát
+L08
+Hồ Gương Trăng
+(−220,80)
+−2,55 · 5,1 · 13% ·đầm lầy
+Đạt ý đồ: tâm ở nước, giữa túi đầm lầy
+(−220,80)
+Đào lòng hồ tròn r 40 (nước hiện là suối nhánh), đảo liễu ở giữa
+L09
+Cầu Đá Cổ
+(150,−40)
+2,55 · 0,85 · 0% · cách suối26
+Không đạt: không có suối để bắc cầu
+(142,−24)
+Nằm ngay trên suối thật (cách 3,9). Đặt tênSông Ngân Lamcho nhánh suối này
+L10
+Trại Thợ Săn
+(200,−160)
+3,4 · 0,85 · 0% · ôn đới
+Đạt
+(200,−160)
+Có town ngẫu nhiên ở (148,−224), cách 82: giữ làmxóm thợ rừnghoặc ẩn (§4.8)
+L11
+Thác Tơ Bạc
+(320,−230)
+2,55 · 0,85 · 0% · cách suối31,6
+Không đạt: không có suối, không có bậc
+(348,−232)
+Trên suối (3,6), chênh 4,25 (đủ 5 bậc cho thác)
+L12
+Núi Vọng Phong
+(380,−360)
+2,55 · 3,4 · 8% · khô
+Không có núi tự nhiên
+(380,−360)
+Ép highland + nâng địa hình(heightBias+6…+9) r 60
+L12b
+Hang Tinh Thạch
+(420,−380)
+2,55 · 0 · 0% · ôn đới
+Đạt
+(420,−380)
+Cửa hang trên sườn núi đã nâng
+L13
+Đầm Lầy Sương Mục
+(−360,300)
+−2,55 · 4,25 · 13% ·khô
+Không đạt: sai biome hoàn toàn
+(−470,450), r 90
+Túi đầm lầy thật ở tây nam (khớp lore“Mục Khí rò ra ở tây nam”); ép wetland phần còn lại
+L13b
+Đền Chìm
+(−420,360)
+2,55 · 4,25 · 29% · ôn đới
+Không đạt
+(−458,474)
+Đầm lầy, chênh 0, r = 657 nêntự nhiên là vòng 4
+L14
+Đồi Sói
+(260,300)
+2,55 · 4,25 · 0% · ôn đới
+Đạt (chênh cao hợp với“đồi”)
+(260,300)
+Giữ địa hình đồi, chỉ phẳng hang sói r 8
+L15
+Cây Mẹ
+(−60,−560)
+1,7 ·9,35· 29% · taiga · 3,8
+Không đạt: sườn dốc, sát suối
+(0,−566)
+Taiga, cách suối 70, chênh 4,66 → làm phẳng r 45; nằmthẳng bắcĐèn Hiệu (trục Đèn Hiệu → Vòng Đá → Cây Mẹ)
+L16N
+Cổng Bắc
+(0,−630)
+0,85 · 3,4 ·63%
+Không đạt
+(80,−630)
+Taiga, chênh 0,85
+L16E
+Cổng Đông
+(630,0)
+1,7 · 4,25 · 29% · cách suối 3
+Không đạt
+(595,−22)
+Khô, chênh 2,55, cách suối 107
+L16S
+Cổng Nam
+(0,630)
+2,55 · 0,85 · 0% · đầm lầy
+Đạt
+(0,630)
+Không
+L16W
+Cổng Tây
+(−630,0)
+−0,85 · nước
+Không đạt
+(−619,26)
+Ôn đới, chênh 0,85
+L17
+Hốc Mộc Linh
+(40,−90)
+1,7 · 0,85 · 0% · ôn đới
+Đạt
+(40,−90)
+Tái dùngruin ngẫu nhiên (74,−56) làm“vườn Lam Ấn đổ nát”
+L18
+Giếng Thì Thầm
+(−150,−60)
+2,55 · 0 · 0% · ôn đới
+Đạt
+(−150,−60)
+Không
+L19
+Vườn Người Hóa Mộc
+(−300,140)
+−0,85 · nước
+Không đạt
+(−284,168)
+Đầm lầy, chênh 2,55, cách suối 32
+L20
+Rừng Đá Lơ Lửng
+(240,−330)
+2,55 · 3,4 · 25%
+Gần đạt
+(232,−314)
+Chênh 2,55, 0% nước;tái dùngruin (266,−370)
+L21
+Cổng Nguyệt
+(−200,−420)
+11,05· 0,85 · 0% ·cao nguyên
+Rất tốt: đỉnh cao nguyên tự nhiên
+(−200,−420)
+Không cần ép
+Bảng trên dùng bản chép v36 ngày 29/11/2026. Nếu code địa hình đổi (hydrology, biome, preset), phải chạy lại script ở §3.6 bước 2.
+
+Rừng Khởi Nguyên — 21 địa danh ở tọa độ chốt, vẽ trên địa hình thật của seed 20261125
+3.5 Dữ liệu mẫu:src/openworld/handcrafted-sites.ts
+importtype {BiomeId} from'./biome.ts';exportinterface HandcraftedSite {  id:string;// 'lm:stone_circle' — khớp regex ^[a-z0-9:_-]+$  code:string;// 'L06' — mã trong spec  name:string;// 'Vòng Đá Khởi Nguyên'  x:number; z:number;// tọa độ chốt (§3.4)  y?:number;// độ cao nền; bỏ trống = lấy độ cao tự nhiên ở tâm  flatRadius:number;// làm phẳng + chặn sinh ngẫu nhiên  blend?:number;// độ rộng chuyển mép (mặc định 5; nền lớn 12–20)  heightBias?:number;// nâng/hạ địa hình (Núi Vọng Phong +8)  waterBias?:number;// đào lòng hồ (Hồ Gương Trăng −3)  biome?: BiomeId; biomeRadius?:number;  danger?:0|1|2|3|4; dangerRadius?:number;  weather?:'fog'|'snow'|'rain'|'clear';  reuse?:string;// id site ngẫu nhiên được tái dùng: 'waystone:-1:-1'  props: {kind:string; dx:number; dz:number; state?:string}[];  spawns?: {species:string; count:number; night?:boolean; moon?:'new'|'full'}[];  puzzle?:string; quest?:string; mapIcon:number;  unlock?:string;// quest/điều kiện để hiện (Cổng Nguyệt: 'moon:full')}exportconst HANDCRAFTED_SITES:readonly HandcraftedSite[] = [  {id:'lm:dawn_valley', code:'L04', name:'Thung Lũng Bình Minh', x:70, z:50, y:0,   flatRadius:26, blend:10, props:[{kind:'lm_ley_node', dx:0, dz:0}], quest:'main:03_roof', mapIcon:3},  {id:'lm:stone_circle', code:'L06', name:'Vòng Đá Khởi Nguyên', x:-18, z:-172,   flatRadius:16, biome:'temperate', biomeRadius:30, reuse:'waystone',   props:[{kind:'lm_menhir_a', dx:0, dz:-9},/* … 7 menhir quanh bàn đá */ {kind:'lm_council_table', dx:0, dz:0}],   puzzle:'pz:seven_stones', quest:'main:05_circle', mapIcon:5},  {id:'lm:sunken_temple', code:'L13b', name:'Đền Chìm', x:-458, z:474,   flatRadius:18, biome:'wetland', biomeRadius:110, danger:4, dangerRadius:60, weather:'fog',   props:[{kind:'lm_sunken_temple', dx:0, dz:0}, {kind:'lm_purify_pillar', dx:-8, dz:4}],   spawns:[{species:'slime_bog', count:6}, {species:'rot_wraith', count:3, night:true}],   puzzle:'pz:three_pillars', quest:'main:08_rot', mapIcon:12},// … 21 địa danh + L12b, L13b, 4 cổng (tổng 26 điểm)];exportfunctionsiteNear(x:number, z:number, pad=0){return HANDCRAFTED_SITES.find(s =>Math.hypot(s.x-x, s.z-z) < s.flatRadius+ pad);}
+3.6 Các bước làm, từng bước
+Bước 1 — Xem seed trên/mapdev.html.Chạynpm run dev, mởhttp://localhost:3011/mapdev.html, nhập seed20261125, bấm dựng. Trang vẽ 188×188 ô (mỗi ô 16 đv, phủ khoảng ±1.500 đv): màu biome, nước, site ngẫu nhiên (vàng = town, tím = cave, xanh nhạt = waystone/well). Dòng trạng thái báo % nước, % từng biome vàsố site tới được bằng đi bộ(ô đỏ = không tới được). Chụp ảnh lại để so sau khi sửa.
+Bước 2 — Chạy script kiểm tọa độ.Script mình dùng để làm bảng §3.4 nằm ở/workspace/rung-khoi-nguyen/tools/trên box:
+File
+Làm gì
+Chạy
+verify-sites.mjs
+Đo 26 điểm: độ cao, chênh, % nước, biome, cách suối, site ngẫu nhiên gần; in bản đồ biome dạng chữ
+node <đường dẫn>/verify-sites.mjs(đứng ở thư mục game để import đượcsrc/openworld/*.ts; Node 24 chạy thẳng.ts)
+search-sites.mjs
+Dò chỗ tốt nhất trong r 140 cho điểm không đạt; xuất ảnh nền
+như trên
+check-points.mjs
+Đo nhanh một danh sách điểmx,z,r
+node check-points.mjs -470,450,90 0,-566,45
+seedmap.py
+Vẽ ảnh kiểm tra (§3.4)
+python seedmap.py
+Khi đưa vào dự án: chép thànhscripts/check-handcrafted-sites.mjs, đổi danh sách điểm sang đọcHANDCRAFTED_SITES, vàghi kết quả radocs/validation-v37/(đừng ghi vào thư mục gốc). Cho script trả mã lỗi khi vi phạm §3.3 rồi thêm vàonpm run openworld:check.
+Bước 3 — Chọn hoặc chỉnh tọa độ.Với mỗi điểm không đạt: (a) xem ảnh kiểm tra; (b) dò chỗ gần thỏa §3.3; (c) nếu không có chỗ tự nhiên (như Núi Vọng Phong), dùngheightBias/biomeđể ép; (d) ưu tiêntái dùngsite ngẫu nhiên gần đó thay vì xóa nó.
+Bước 4 — Ghi dữ liệuvàohandcrafted-sites.ts(§3.5). Một nguồn duy nhất cho tọa độ: mapdev, game, test, script kiểm và bản đồ M đều đọc file này.
+Bước 5 — Làm phẳng nền.Không cần viết hệ mới:TerrainFieldđã nhậnfoundations. Trongmain.ts(chỗ dựngfoundations, dòng ~314) thêm:
+import {HANDCRAFTED_SITES} from'./handcrafted-sites.ts';const probe =newTerrainField(activePreset.terrain, activeSeed);// độ cao tự nhiênfor (const s of HANDCRAFTED_SITES)  foundations.push({x:s.x, z:s.z, radius:s.flatRadius, y:s.y?? probe.heightAt(s.x, s.z)});
+Mép chuyển hiện chỉ 5 đv, nên nền lớn (r > 20) dễ tạo vách quanh. Thêm trườngblendtùy chọn vào foundation và dùngsmoothstep(radius, radius + (blend ?? 5), d)trong vòng lặpnearbyFoundationscủaterrain.ts. Truyềncùng danh sáchchomap-worker.ts,terrain-job.ts,navigation-worker.tsvàmapdev.ts, nếu không bản đồ M và kiểm đường sẽ thấy địa hình cũ.
+heightBias(núi) vàwaterBias(lòng hồ) làm tương tự: cộng thêmbias × (1 − smoothstep(r × 0,6, r, d))vào độ cao tự nhiên trước khi áp foundations.
+Bước 6 — Chặn sinh ngẫu nhiên trong nền.Thêm!siteNear(x,z,4)vào:- hàmacceptcủaLandmarkField.around()(landmarks.ts) vàworldSites()(world-sites.ts), trừ site được ghi trongreuse;-caveSites(cave-sites.ts);- kiểm tra chỗ đặt cây/đá (forest-placement.tshasNaturalFooting) và tài nguyên mặt đất (terrain-foraging.ts).
+Bước 7 — Ép biome và độ khó.
+// biome.ts — trong sample(), sau khi tính weights:for (const s of HANDCRAFTED_SITES) if (s.biome) {const d =Math.hypot(x - s.x, z - s.z), r = s.biomeRadius?? s.flatRadius*2;const w =1-smoothstep(r *0.7, r, d);if (w >0) weights[s.biome] =Math.max(weights[s.biome], w *1.2);}// difficulty.ts — ringAt(): lấy vòng lớn nhất giữa vòng theo khoảng cách và danger của sitefor (const s of HANDCRAFTED_SITES) if (s.danger!==undefined&&Math.hypot(x - s.x, z - s.z) < (s.dangerRadius??60)) ring = RINGS[Math.max(ring.id, s.danger)];
+Bước 8 — Đường nối(§3.8): thêm danh sách cạnh cố định vàoRoadNetworkvà nối bằngfindRoad()có sẵn (nó đã tránh nước và vách).
+Bước 9 — Đặt quái và tài nguyêntheo bảng §3.7: dùngspawnscủa từng địa danh và hệ số mật độ của vòng.
+Bước 10 — Hiện lên mapdev và bản đồ M.Trongmapdev.ts, sau vòng vẽ site, vẽ vòng trònflatRadiusvà mã L01…; nếu tâm có độ cao <waterLevel, viền đỏ. Gửi địa danh vàonavigation-workernhư các site khác để kiểm đường. Trong game, icon địa danh chỉ hiện khi ô đã khám phá (exploration.seen).
+Bước 11 — Test tự động(tests/openworld-handcrafted.test.mjs):
+import test from'node:test';import assert from'node:assert';import {TerrainField} from'../src/openworld/terrain.ts';import {WORLD_PRESETS} from'../src/openworld/presets.ts';import {HANDCRAFTED_SITES} from'../src/openworld/handcrafted-sites.ts';import {reachableTargets} from'../src/openworld/reachability.ts';const preset = {...WORLD_PRESETS['video-grove'].terrain,forestLandscape:true,generationVersion:2};const raw =newTerrainField(preset,20261125);const field =newTerrainField(preset,20261125, HANDCRAFTED_SITES.map(s =>  ({x:s.x,z:s.z,radius:s.flatRadius,y:s.y?? raw.heightAt(s.x, s.z)})));test('địa danh nằm trên đất liền và phẳng', () => {for (const s of HANDCRAFTED_SITES) {if (s.waterBias) continue;// hồ cố ýconst y = field.heightAt(s.x, s.z);    assert.ok(y > field.preset.waterLevel+0.5, s.code+' dưới nước');for (let a =0; a <8; a++) {const r = s.flatRadius*0.9, px = s.x+Math.cos(a*Math.PI/4)*r, pz = s.z+Math.sin(a*Math.PI/4)*r;      assert.ok(Math.abs(field.heightAt(px, pz) - y) <=0.85, s.code+' nền không phẳng');    }  }});test('tới được mọi địa danh P1 từ (0,0)', () => {const r =reachableTargets(field, HANDCRAFTED_SITES.map(s => ({id:s.id,x:s.x,z:s.z})));  assert.strictEqual(r.reached, r.total);});
+3.7 Phân bổ tài nguyên và quái theo vùng
+Hệ số lấy từRINGS(mật độ quái / HP / loot). Tài nguyên cũ giữ quy tắc sinh hiện tại; bảng chỉ ghiphần thêm.
+Vùng
+Bán kính / nơi
+Mật độ quái (×)
+HP / loot (×)
+Quái ngày
+Quái đêm
+Tài nguyên mới
+Ghi chú
+Vòng 0— Trại an toàn
+0–45
+0
+1 / 1
+không
+không (Mộc Linh, ma trơi vô hại)
+Nhựa Lam (Hang Rễ Cổ, 1/ngày)
+Tutorial
+Vòng 1— Bìa rừng
+45–140
+0,4
+1 / 1
+slime rêu 2–3 nhóm/chunk lớn
++ slime rêu ×1,5 khi không trăng
+Hoa Lam Tinh (Đồng Hoa: 12–16 bụi), Vụn Lam Tinh (Nút Mạch ở L04, 3 viên, hồi 3 ngày)
+Làng người chơi ở đây
+Vòng 2— Rừng sâu
+140–320
+0,8
+1,3 / 1,3
+slime xanh, lợn rừng, cáo, sói lẻ
+ma trơi (dẫn đường), slime ×1,5 khi không trăng
+Lam Tinh nhỏ (6–8 cụm quanh L06, L08, L18), Sen Trăng (Hồ: 5 bông)
+Câu đố mảnh ấn
+Vòng 3— Hoang dã
+320–640
+1,2
+1,7 / 1,7
+bầy sói, gấu, cóc đầm (gần đầm)
+Hồn Mục nhỏ (rìa đầm), Sói Bạch Mao (trăng tròn, L14)
+Gỗ Cổ (L19), Nước Thác Linh (L11), Lam Tinh lớn (L20: 3 cụm)
+Boss phụ
+Vòng 4— Vùng nguy (+ vùng ép)
+≥ 640; r 60 quanh L13b, L15, L21
+1,6
+2,2 / 2,2
+slime bùn, cóc đầm
+Hồn Mục, slime bùn ×1,5 khi không trăng
+Nhựa Đen, Nấm Mục (đầm), Lam Tinh lớn (Hang Tinh Thạch)
+Boss chính
+Đầm Lầy Sương Mục
+(−470,450) r 90
+ép 1,6
+2,2 / 2,2
+slime bùn 6–8, cóc đầm 3
+Hồn Mục 3–5 (đêm không trăng)
+Nhựa Đen, Nấm Mục, rễ đen
+Sương độc (SYS-04)
+Núi Vọng Phong
+(380,−360) r 60
+1,2
+1,7 / 1,7
+dê núi (nếu có), sói
+dơi hang (cửa L12b)
+Quặng sắt/đồng (theo độ sâu hang), Lam Tinh lớn
+Tuyết 50%
+Cây Mẹ
+(0,−566) r 45
+0 (trước boss)
+—
+không (khu boss)
+Linh Lộc (vô hại)
+Gỗ Cổ, Hoa Lam Tinh
+Ép vòng 4 quanh khu
+Quy tắc spawn:quái của địa danh dùngspawns(cố định số lượng, hồi sau 2–4 ngày như slime hiện tại); quái chung dùng mật độ vòng. Không spawn trongflatRadiuscủa địa danh có NPC (L03, L04, L17) và trong r 45 quanh Đèn Hiệu thứ hai sau quest 11.
+3.8 Đường nối
+Đường
+Nối
+Dài (≈ đv)
+Loại
+Khi nào có
+Đường làng
+L01 → L03 Bến Lau
+80
+Đường đất (roads.ts)
+Có sẵn từ đầu
+Đường thung lũng
+L01 → L04 → L05
+87 + 55
+Đường đất
+Từ đầu
+Đường đá cổ
+L03 → L18 → L06 → L07
+92 + 172 + 263
+Đường lát đá vỡ
+Từ đầu (một đoạn bị rễ chặn tới quest 5)
+Đường sông
+L01 → L09 → L10 → L11
+144 + 147 + 164
+Men Sông Ngân Lam
+Từ đầu; Cầu Đá Cổ là chỗ qua suối chính
+Đường đầm
+L03 → L08 → L19 → L13
+160 + 109 + 338
+Lối mòn, ván gỗ
+Đoạn L19 → L13 bị sương chặn tới quest 8
+Đường Linh Mạch
+L01 · L17 · L06 · L15
+—
+Dải sáng ban đêm (MAG-08)
+Sau quest 1
+Đường Rễ Sáng
+L06 → L15
+395 (thẳng bắc)
+Rễ và nấm sáng
+Sau quest 9
+Trụ Lam cố định
+L03, L06 (tái dùng waystone), L07, L12, rìa L13
+—
+Dịch chuyển, hồi chiêu 180 giây
+Mỗi trụ thức dậy khi xong câu đố gần đó
+3.9 Checklist chơi thử sau khi dựng map
+Đi bộ từ (0,0) tới từng địa danh vòng 0–2 theo đường, không phải bơi hay leo vách.
+Không có cây, đá, quặng mọc xuyên sprite địa danh.
+Mỗi địa danh nhìn thấy được từ xa (điểm nhấn cao hoặc ánh sáng đêm).
+Bản đồ M hiện icon đúng chỗ khi đã khám phá; Bắc ở trên.
+Biome ép (đầm, núi, rừng tuyết) chuyển mềm ở mép.
+Độ khó: không gặp quái vòng 3 trong vòng 1; Đền Chìm, Cây Mẹ, Cổng Nguyệt luôn vòng 4.
+Save cũ v36 tải lại: giữ đồ, nhà; địa danh mới xuất hiện, không đè lên nhà người chơi. Nếu nhà người chơi nằm trongflatRadiuscủa địa danh,ưu tiên nhà(bỏ làm phẳng chỗ đó).
+3.10 Khi nào phải làm lại các bước
+Thay đổi
+Ảnh hưởng
+Phải làm
+Đổi seed, preset,generationVersion
+Toàn bộ địa hình đổi
+Chạy lại bước 1–3, chỉnh tọa độ, cập nhật bảng §3.4; cần di chuyển save (như nâng cấp địa hình v36)
+Sửa hydrology, biome, noise
+Suối/biome dịch chỗ
+Chạy lại bước 2; kiểm L08, L09, L11, L13
+Thêm loại site ngẫu nhiên mới
+Có thể chồng địa danh
+Thêm!siteNear()vào hàm accept
+Thêm địa danh mới
+—
+Bước 2–11 cho điểm mới
+3.11 Cụm dựng sẵn trên nền procedural [V6][V8]
+Theo mô hình hybrid của Isocore (chi tiết §10.3):nềnlà procedural theo seed,21 địa danh là cụm dựng sẵn. Mỗi cụm có 2 phần:
+Phần
+Cách sinh
+Ví dụ
+Lưu vào save?
+Lõi
+Cố định tronghandcrafted-sites.ts(vị trí tương đối với tâm)
+Bàn đá + 7 menhir (L06), tháp + thiên cầu (L07), cầu (L09)
+Không
+Trang trí
+White noisehash32(seed, siteId, i)[V6], số lượng và bán kính ghi trong dữ liệu
+Đá vụn, rêu, nấm, cỏ cao, Hoa Lam Tinh
+Không
+Trạng thái
+Do người chơi
+Câu đố đã giải, đèn đã thắp, cây đã chặt
+Có, chỉ phần đổi [V8]
+Thêm vào kiểu dữ liệu ở §3.5:
+decor?: { kind:string; count:number; rMin:number; rMax:number }[];// rải white noise [V6]treeFalloff?:number;// mặc định 12: mật độ cây từ 0 ở flatRadius lên mức biome ở flatRadius+12
+Mật độ quanh cụm:trongflatRadiuskhông có cây ngẫu nhiên; từflatRadiusđếnflatRadius + treeFalloffmật độ cây nhânsmoothstep(0,1,(d−flatRadius)/treeFalloff)để cụm“mọc ra”từ rừng chứ không bị khoét tròn (MAP-11).
+3.12 Mỗi biome có mục đích [V6]
+Khi ép biome (bước 6) hoặc rải tài nguyên (§3.7), dùng bảng mục đích ở§10.4: mỗi túi biome cómột tài nguyên chủ đạo, một mối nguy và một lý do để đến. Quy tắc kiểm khi dựng map:
+Mỗi biome trong bán kính 640 có ít nhất1 tài nguyên chỉ có ở đó(ví dụ Nhựa Đen chỉ ở đầm, Gỗ Cổ chỉ ở thông tuyết quanh Cây Mẹ, Lam Tinh lớn chỉ trong hang/Rừng Đá) [V1][V6].
+Cây đặc trưng mọc theo điều kiện (như cọ chỉ gần nước trong [V6]): liễu và sậy chỉ trong 6 đv quanh nước; thông tuyết chỉ ở taiga.
+Màu bản đồ M của mỗi biome khớp màu chủ đạo của vùng (§10.7, §10.8) [V1].
+Phần 4 — Chi tiết cần thiết kế thêm
+Đây là danh sáchcác quyết định còn mởvàphần chưa định nghĩacủa Chương 1. Mỗi mục cóđề xuất mặc định: nếu Tommy không quyết khác, dev cứ làm theo đề xuất, và sửa số sau khi chơi thử. Cột“Trước”ghi milestone cần chốt mục đó.
+4.1 Số liệu cân bằng
+#
+Mục
+Đã có / đã định
+Còn mở
+Đề xuất mặc định
+Trước
+B1
+Mana tối đa
+—
+Bao nhiêu, tăng thế nào
+50ở bậc 0; +15 mỗi bậc phép (bậc 2 = 80); Thuốc Linh Lực +20
+M1
+B2
+Hồi mana
+—
+Tốc độ
+0,5/giây; ×2 trong r 25 của Đèn Hiệu / Linh Mạch; ×0,5 trong sương Mục; trăng tròn +25% (khớp bảng trăng §7.4)
+M1
+B3
+Ánh Lam
+Có tên, công dụng
+Chi phí, thời gian
+8 mana, sáng r 6 trong20 giây, hồi chiêu 5 giây; xua sương Mục r 6
+M1
+B4
+Gọi Mầm
+Có công dụng
+Mức tăng
+15 mana, cây trồng +25%growth,1 lần/ngày/ô; Hạt Khởi Nguyên cần 3 lần (3 ngày)
+M1
+B5
+Tia Lửa Lam
+Dùngprojectiles.ts
+Sát thương
+6 mana,18sát thương (≈ 1 đòn rìu sắt), hồi chiêu 1,2 giây, tầm 14 đv; ×2 vào lõi Vua Slime Mục
+M3
+B6
+Khiên Lá
+—
+Lượng chặn
+12 mana, hấp thụ25sát thương hoặc 8 giây
+M2
+B7
+Rễ Trói
+—
+Thời gian giữ
+14 mana, giữ quái thường2 giây, boss1 giây, hồi chiêu 10 giây
+M2
+B8
+Mắt Mạch
+—
+Thời lượng
+5 mana, thấy Linh Mạch, vật ẩn, đá bước ảo trong30 giây
+M4
+B9
+Cửa Lam
+—
+Giới hạn
+20 mana, dịch về Đèn Hiệu/Trụ Lam gần nhất đã kích hoạt, hồi chiêu300 giây(dài hơn Trụ Lam 180 giây)
+M4
+B10
+Ghép sai ấn
+—
+Phạt
+“Xì khói”, mất 50% mana đã trả
+M1
+B11
+Cân Bằng Mạch
+Có luật Trao Trả
+Thang điểm, mức thay đổi
+Thang0–100, bắt đầu50. Chặt 1 cây −0,2; đào 1 quặng −0,3; tiều phu/thợ mỏ −1/ngày; trồng 1 cây +0,5; nông dân +1/ngày; dâng 1 Vụn Lam Tinh ở Trụ Ấn +2 (tối đa +6/ngày); giữ > 10 Nhựa Đen trong kho −1/ngày
+M2
+B12
+Hiệu ứng Cân Bằng
+—
+Ngưỡng
+< 30: slime quanh làng ×1,3, cây trồng −20%;30–70: bình thường;> 70: cây trồng +20%, mana hồi +20% trong làng, Mộc Linh muốn ở
+M2
+B13
+Sương Mục
+Độc có sẵn
+Sát thương
+Bản 1.1 [V2]:trừ4 thể lực/giâytrước; khi thể lực = 0 mới trừ2 máu/giây, nếu không có Ánh Lam hay Thuốc giải Mục; báo trước bằng viền tím màn hình
+M3
+B14
+Slime rêu
+20 HP, 8 sát thương
+Tốc độ, rơi
+Tốc độ 70% slime xanh; rơi 1 gel + 30% rêu
+M1
+B15
+Boss
+400 / 600 HP
+Kiểm khó
+Người chơi chuẩn ở quest 8: rìu/kiếm sắt, giáp da 4 ô, 6 thuốc. Mục tiêu3–6 phút, chết ≤ 2 lần ở lần đầu
+M3
+B16
+Thời lượng chương
+6–10 giờ
+Chia nhịp
+Q1–5 ≈ 1,5 giờ; Q6–7 ≈ 2 giờ; Q8 ≈ 1 giờ; Q9–11 ≈ 1,5 giờ; nhiệm vụ phụ ≈ 2–4 giờ
+M1
+B17
+Hồi tài nguyên phép
+Lam Tinh hồi 3 ngày
+Các loại khác
+Hoa Lam Tinh 2 ngày; Sen Trăng mỗi đêm; Nhựa Lam ở Hang Rễ Cổ 1/ngày; Lam Tinh lớn 7 ngày
+M2
+4.2 Công thức chế tạo còn thiếu
+Công thức đã có: Đá Ấn, Thuốc Linh Lực, Gậy Rễ, Trụ Ấn Làng, Tinh lọc Nhựa Đen (§7.1). Còn thiếu:
+#
+Vật phẩm
+Dùng ở
+Đề xuất công thức
+Trạm
+R1
+Bàn Khắc Ấn
+Quest 4 thưởng bản thiết kế
+8 ván + 4 đá + 2 Vụn Lam Tinh
+Bàn thao tác
+R2
+Đèn Rễ (3 cái, quest 10)
+Thắp bằng Ánh Lam, không cần chế
+— (vật thể cố định ở Cây Mẹ)
+—
+R3
+Thuốc giải Mục
+Đầm lầy
+2 Hoa Lam Tinh + 1 Nước sạch + 1 Nấm (thường)
+Bàn Khắc Ấn
+R4
+Canh Sen
+side:moon_lotus
+1 Sen Trăng + 1 Nước sạch + 1 cá
+Bếp/lửa trại
+R5
+Đèn lọ đom đóm
+side:fireflies
+1 lọ thủy tinh (hoặc 1 đất sét nung) + 10 đom đóm
+Bàn thao tác
+R6
+Cọc ranh giới (8 cọc)
+Làng
+2 gỗ + 1 Vụn Lam Tinh mỗi cọc
+Bàn thao tác
+R7
+Hàng rào (quest 3)
+Làng
+2 cành + 1 dây cho 1 đoạn 2 đv
+Bàn thao tác
+R8
+Tên tẩm độc
+Nấm Mục
+5 tên + 1 Nấm Mục
+Bàn thao tác
+R9
+Áo lông Sói Bạch
+side:alpha_wolf
+1 Da sói bạch + 2 da + 2 dây
+Trạm thuộc da
+R10
+Đá Ấn từng loại
+8 ấn
+1 đá + 1 Vụn Lam Tinh (+ phụ liệu theo nguyên tố: Hỏa thêm than, Thủy thêm nước, Rễ thêm Nhựa Lam)
+Bàn Khắc Ấn
+4.3 Hội thoại
+Chưa có:toàn bộ lời thoại (chỉ có 1 đoạn then chốt của Già Lau ở quest 10).
+Đề xuất quy tắc:mỗi lần nói3–5 dòng, mỗi dòng ≤ 70 ký tự (đọc được ở độ phân giải thấp); xưng hô“ta – cậu/cô”với Già Lau,“tôi – bạn”với người trẻ; mỗi NPC có mộtcâu cửa miệng. Lời thoại để trongstory-dialogue.tstheo ID (dlg:lau:q2:01), dễ dịch sau này.
+NPC
+Tính cách
+Câu cửa miệng (đề xuất)
+Cần viết cho
+Số đoạn
+Già Lau
+Trầm, giấu chuyện, thương người
+“Lửa còn thì người còn.”
+Q2, Q7, Q10, Q11, chào hằng ngày
+~10
+Bà Mơ(thầy thuốc)
+Lắm lời, tốt bụng
+“Cây nào cũng là thuốc, cậu chỉ chưa biết thôi.”
+side:herbs, cửa hàng
+~5
+Lão Chài
+Ít nói, mê cá
+“Nước lặng thì lươn to.”
+side:fisher (F1)
+~4
+Thợ rèn Đồng
+Cộc, thật thà
+“Lò nguội thì tay cũng nguội.”
+side:smith, sửa đồ
+~4
+Khải(thợ săn)
+Kiêu, nợ ân
+“Lần này tôi đi trước.”
+side:hunter_lost, khi làm vệ binh
+~5
+Mộc Linh trưởng
+Không nói, chỉ chuông + chữ hiện trên đầu
+(chuông 4 nốt)
+Q4, Q11
+~4
+Hồn lính gác(Tháp Canh)
+Mệt mỏi, trung thành
+“Ta vẫn đang canh… canh gì nhỉ?”
+PZL-04 gợi ý
+~3
+Người Hóa Mộc×5
+Thì thầm, mỗi cây một mảnh ký ức
+—
+side:petrified
+5
+Giếng Thì Thầm
+7 câu từ 7 vùng
+(“…triều lên rồi…”,“…lửa không tắt…”)
+side:whisper (F7)
+7
+4.4 Chi tiết câu đố còn thiếu
+Câu đố
+Đã định (Phần 6)
+Còn thiếu
+Đề xuất mặc định
+Tiếng Chuông (L17)
+4 chuông, 3 vòng dài dần
+Giai điệu cụ thể; xử lý người khiếm thính
+Vòng 1: 3 nốt, vòng 2: 4, vòng 3: 5; chuôngsáng màukhi kêu để chơi được khi tắt tiếng; sai 3 lần → Mộc Linh gợi ý chậm hơn
+Bảy Tiếng Đá (L06)
+Thứ tự Mầm → Rễ → Thạch → Thủy → Mầm → Phong → Môn
+Cách“đánh nhẹ”, phản hồi
+Đánh thường vào menhir; đúng → rune sáng + nốt; sai → cả vòng tắt sau 3 giây; gợi ý ở bích họa Hang Rễ Cổ (F8)
+Thiên Cầu (L07)
+3 vòng, xoay 45°
+Vị trí đích, số bước tối thiểu
+Lời giải cố định; ít nhất 5 bước từ trạng thái đầu; hồn lính gác nhìn vềCây Mẹ(thẳng bắc), tức gợi ý hướng
+Gương Nước (L08)
+4 đá bước ảo chỉ thấy trong phản chiếu
+Camera nghiêng có khả thi không
+Nếu chưa làm được camera nghiêng: hiện đá ảo dạngbóng mờkhi đứng trên bàn thờ ban đêm hoặc khi dùng Mắt Mạch
+Tia Sáng Pha Lê (L12b)
+4 gương xoay 90°, tia tới cửa rune
+Bố cục lưới
+Lưới 5×5 ô (mỗi ô 2 đv); 1 nguồn, 4 gương, 1 đích; có đúng 1 lời giải; tia vẽ bằng VFX G-series
+Ba Cột Thanh Tẩy (L13b)
+Đốt rễ, đặt Nhựa Lam
+Giới hạn thời gian?
+Không giới hạn; mỗi cột thắp xong gọi 2 slime bùn; cả 3 cột sáng → boss
+Đá Biết Bay (L20)
+Nhảy trên đá theo nhịp
+Nhịp, số đá
+7 đá, mỗi đá nổi 3 giây chìm 2 giây, lệch pha nhau; rơi xuống thì đứng lại ở đá đầu, không mất máu
+Quy tắc chung cho mọi câu đố:không có trạng thái kẹt; có thể reset ở bệ gần đó; rời xa > 40 đv thì tự reset; giải xong lưu vĩnh viễn trong savepuzzles.
+4.5 Bố cục làng người chơi
+#
+Câu hỏi
+Đề xuất mặc định
+V1
+Làng xây tự do hay theo ô cố định?
+Tự do, nhưng cólớp gợi ý(ô mờ) khi cầm công trình: ruộng phía bắc, nhà hai bên đường, trạm phía nam (sơ đồ §5.5)
+V2
+Kích thước đất làng
+Cọc ranh giới r26(cấp 1) → r40(cấp 2). Ngoài cọc vẫn xây được nhưng không tính vào lãnh địa
+V3
+Ô trung tâm
+4×4 ô (8×8 đv)chừa trống ở Nút Mạch cho Hạt Khởi Nguyên; không cho đặt công trình khác
+V4
+Nếu người chơi đã xây nhà ở chỗ khác (save cũ)
+Vẫn cho lập lãnh địa ở nhà đó; Thung Lũng Bình Minh chỉ là gợi ý. Hạt Khởi Nguyên trồng ởô trống bất kỳ trong làng(Nút Mạch tự“dời”tới)
+V5
+Đèn Hiệu thứ hai
+Vùng an toàn r25, neoringAt(giảm độ khó quanh làng); hồi sinh ở đây được
+V6
+Mộc Linh cư dân
+Cần Cân Bằng Mạch > 70 và mộthốc cây(công trình mới, 4 Gỗ Cổ)
+4.6 Âm thanh
+#
+Mục
+Đề xuất mặc định
+A1
+Phong cách nhạc
+Cozy, ngũ cung; nhạc cụ gỗ (sáo trúc, đàn tranh, chuông gió); di tích thêm lớp synth pad lạnh
+A2
+Danh sách nhạc nền (6)
+Rừng ngày · Rừng đêm · Bến Lau · Di tích huyền bí · Đầm lầy · Boss (2 bản)
+A3
+SFX phép (≈ 20)
+8 âm“khắc ấn”(mỗi ấn một nốt), 7 âm ấn chú, ghép sai, mana cạn, học ấn mới
+A4
+SFX hiện tượng (≈ 12)
+Chuông Mộc Linh 4 nốt, giếng thì thầm (giọng lọc), thác chảy ngược (đảo âm), menhir ngân, Cây Mẹ thức, Cổng Nguyệt mở
+A5
+Định dạng
+.ogg, 44,1 kHz; nhạc stereo, SFX mono để định vị; âm lượng chuẩn −16 LUFS (nhạc), −12 LUFS (SFX)
+A6
+Khi tắt tiếng
+Mọi gợi ý âm thanh của câu đố có gợi ý hình tương ứng
+4.7 UI và điều khiển
+Phím đang dùng trong v36: W A S D, Shift, Space, B, C, E, F, G, H, I, J, L, M, N, Q, R, T, V, X, 1–9. Phím còn trống:Z, K, U, O, P, Y, Tab.
+#
+Thao tác
+Đề xuất
+U1
+Mở vòng chọn ấn
+Giữ Z(tay cầm: giữ LB); nhả để dùng ấn chú vừa ghép
+U2
+Dùng lại ấn chú gần nhất
+Nhấn Znhanh
+U3
+Nhật ký nhiệm vụ
+K
+U4
+Bản đồ M
+Thêm lớp icon địa danh, đường Linh Mạch (sau quest 1), pha trăng ở góc
+U5
+Hộp thoại
+Space/E để qua dòng; giữ để bỏ qua
+U6
+Thông báo khám phá
+Tên địa danh hiện giữa màn hình 2 giây khi lần đầu bước vàoflatRadius
+4.8 Các quyết định khác
+#
+Câu hỏi
+Đề xuất mặc định
+K1
+Town ngẫu nhiên ở (148,−224), gần Trại Thợ Săn
+Giữvà đặt tênXóm Thợ Rừng: nơi Khải sống trước khi gặp nạn, thêm 1 nhiệm vụ phụ nhỏ (P3). Nếu muốn rừng hoang hơn thì lọc bỏ trongTownField
+K2
+Site ngẫu nhiên khác trong vùng
+Ruin/camp/well ngẫu nhiên giữ lại, gắn vàoside:tower_diary(4 trang nhật ký)
+K3
+Save cũ v36 đang ở giữa map
+Sau khi cập nhật, hiện thông báo“Rừng đã thay đổi”; quest chính bắt đầu từ bước 1 nhưngtự đánh dấu xongcác bước người chơi đã làm (đã có nhà → xong Q3, đã lập lãnh địa → xong phần lãnh địa của Q7)
+K4
+Cổng Biên Giới có chặn đi lại không?
+Không chặn đi lại, chỉ chặn nội dung truyện (giữ tinh thần thế giới mở của v36); ngoài cổng vẫn là procedural vòng 4
+K5
+Độ khó tùy chọn
+Thêm sau M5:“Thư thái”(sát thương quái ×0,6) /“Chuẩn”/“Khó”(×1,4); không ảnh hưởng luật giữ đồ khi chết
+K6
+Ngôn ngữ
+Tiếng Việt trước; mọi chuỗi để theo ID để dịch sau
+K7
+Giấc mơ rễ (quest 9)
+Làm bằngbộ lọc sepia+ dịch người chơi vào một bản sao nhỏ của Vòng Đá (dùnginterior.tsnhư nhà) thay vì dựng map mới
+Phần 5 — Cốt truyện Chương 1, quest & bố cục map
+Lore nền (Tàn Lửa, Ấn Văn, Mục Khí, Hội Giữ Đèn, Vô Diện…) xem[Lore Phần I–III]. Phần này chỉ ghi phầnthực thicủa Chương 1.
+5.1 Tông màu và cảm giác
+“Ấm áp như buổi sáng đầu tiên, nhưng mỗi tàn tích đều đang thở.”Ban ngày Rừng Khởi Nguyên là khu rừng ôn đới đẹp và yên bình, đúng như code đang sinh. Phép thuật lộ ratừ từ:
+Giai đoạn chơi
+Mức huyền bí người chơi thấy
+Giờ đầu (tutorial)
+Ngọn lửa xanh ở đèn hiệu, đom đóm lạ, tiếng chuông gió không rõ từ đâu
+Sau quest 1 (có Tàn Lửa)
+Ban đêm thấyLinh Mạchsáng mờ dưới đất, rune trên đá phát sáng khi lại gần
+Giữa chương
+Di tích phản ứng với người chơi: đá trôi lơ lửng, mặt hồ phản chiếu thế giới khác, thác chảy ngược lúc hoàng hôn
+Cuối chương
+Cây Mẹ thức dậy, cả khu rừng phát sáng một đêm, Cổng Nguyệt hiện ra
+5.2 Mở đầu: vì sao nhân vật đến
+Nhân vật làNgười Mang Tàn Lửa. Suốt bảy đêm, họ mơ thấy một ngọn lửa xanh giữa rừng và nghe một giọng nói:“Hạt giống cần người gieo.”Họ đi thuyền xuôi sông lớn, thuyền mắc cạn trong sương, và khi tỉnh dậy thì đang nằm cạnhĐèn Hiệu Khởi Nguyên.
+Người thám hiểm:nhà bản đồ học, tin rằng ở giữa thế giới có một“vùng trắng”chưa ai vẽ. Câu đầu tiên:“Không có trên bản đồ nào cả… vậy mình sẽ là người vẽ nó.”
+Lữ khách trùm mũ:kẻ lưu vong mang một vết bỏng hình ngọn lửa trên tay, vết bỏng phát sáng khi gần Đèn Hiệu. Câu đầu tiên:“Lửa này… gọi mình à?”(gợi ý họ có dòng máu Hội Giữ Đèn; dùng cho các chương sau).
+Khi người chơi chạm vào Đèn Hiệu, lửa bùng lên và vòng an toàn r 25 sáng rực. Đây là lý giải trong truyện vì sao trại an toàn không sinh quái (khớp codeRINGS[0]).
+5.3 Chuỗi nhiệm vụ chính —“Hạt Giống Đầu Tiên”(11 bước)
+Chuỗi chạysau tutorial 6 bướccó sẵn. ID theo regex^[a-z0-9:_-]+$màrealm-state.tsđang dùng.
+#
+ID
+Tên
+Nơi
+Mục tiêu & cơ chế
+Phép / phần thưởng
+Lore lộ ra
+1
+main:01_ember
+Tàn Lửa Cuối Cùng
+Đèn Hiệu
+Đọc bia, đặt tay vào lửa → nhậnTàn Lửa(vật phẩm nhiệm vụ). Đêm đầu tiên: theo đường Linh Mạch về Hang Rễ Cổ
+Bậc 0 Cảm Mạch
+Thần thoại Hạt Sao (bia)
+2
+main:02_village
+Khói Bếp Bên Sông
+Làng Bến Lau
+GặpGià Lau. Ông kể chuyện“ngọn đèn không bao giờ tắt”và giấu tay đeo nhẫn
+Uy tín +5, ghim 3 địa danh
+Bến Lau, Đêm Tàn Lửa (theo bản dân gian)
+3
+main:03_roof
+Mái Nhà Đầu Tiên
+Thung Lũng Bình Minh
+Xây nhà (hệ có sẵn). Đêm đó Mộc Linh đến gõ cửa (sự kiện)
+20 đồng, công thức hàng rào
+—
+4
+main:04_spirits
+Tiếng Chuông Mộc Linh
+Hốc Mộc Linh
+Theo ma trơi qua 3 điểm, trả lời câu đố tiếng chuông (bắt chước giai điệu 4 nốt). Học ấnMầm, nhận bản thiết kếBàn Khắc Ấn
+Bậc 1 Khắc Ấn, ấn chú Ánh Lam, Gọi Mầm
+Mộc Linh là“con”của Cây Mẹ
+5
+main:05_circle
+Vòng Đá Câm Lặng
+Vòng Đá Khởi Nguyên
+Câu đố7 menhir(xem Phần 6, L06). Bàn đá thức dậy, chiếu hình 3 hốc ấn
+ẤnMôn, bản đồ cũ
+Bảy Quả Nguyên Tố, Người Gieo Hạt
+6
+main:06_shards
+Ba Mảnh Ấn
+Tháp Canh · Hồ Gương Trăng · Hang Tinh Thạch
+① câu đốthiên cầuở Tháp Canh; ② câu đốgương nước+ Lươn Chúa ở Hồ; ③ câu đốtia sáng pha lêở Hang. Làm theo thứ tự tùy chọn
+Mỗi mảnh: 1 ấn (Thạch / Thủy / Phong), Trụ Lam gần đó thức dậy. Ấn chú Khiên Lá, Rễ Trói
+Ai Vân và Trụ Lam (tên bị cạo)
+7
+main:07_charter
+Hiến Chương Làng
+Làng người chơi
+Lập lãnh địa (hệ có sẵn). DựngTrụ Ấn Làngđầu tiên (Mầm + 1 ấn bất kỳ, bản 1.1), chiêu mộ 2 cư dân
+Lãnh địa cấp 1, chỉ sốCân Bằng Mạch
+Luật Trao Trả
+8
+main:08_rot
+Nhựa Đen Dưới Đầm
+Đầm Lầy Sương Mục → Đền Chìm
+Dùng Ánh Lam xua sương Mục; câu đố3 cột thanh tẩy; hạVua Slime Mục; nhặtmặt nạ trắng
+Ấn chú Tia Lửa Lam; Lõi Mục tinh lọc
+Mục Khí, Giáo phái Vô Diện (mặt nạ)
+9
+main:09_dream
+Giấc Mơ Rễ
+Vòng Đá (đêm trăng tròn)
+Đặt 3 mảnh vào bàn đá →giấc mơ: người chơi đi trong ký ức Kỷ Lam Ấn (vùng màu sepia, 2 phút). Tỉnh dậy,Đường Rễ Sángdẫn lên bắc
+ẤnNhãn, ấn chú Mắt Mạch
+Bích họa 8 người, Ai Vân
+10
+main:10_heart
+Trái Tim Rừng
+Cây Mẹ Khởi Nguyên
+Thắp 3Đèn Rễquanh gốc (Ánh Lam) để gỡ khiên lá củaThủ Hộ Rễ, rồi hạ nó. Già Lau xuất hiện, để lộ nhẫn: ông làNgười Giữ Đèncuối cùng
+Hạt Khởi Nguyên,Gậy Rễ,Bậc 2 Ấn Chú
+Hội Giữ Đèn, sự thật về Vô Diện
+11
+main:11_second_light
+Đèn Hiệu Thứ Hai
+Làng người chơi
+Trồng Hạt Khởi Nguyên ở ô trung tâm (hệ trồng trọt, 3 ngày game, cần Gọi Mầm mỗi ngày). Đêm thứ 3, cây non bừng sáng, làng thành vùng an toàn. Cổng Đông mở; Cổng Nguyệt thoáng hiện trên trời
+Lãnh địa lên cấp 2; ấn chú Cửa Lam; mở Chương 2
+Bảy Đèn Hiệu, roadmap
+Đoạn hội thoại then chốt (quest 10, Già Lau):>“Nghìn năm nay, người giữ đèn chúng ta chỉ làm một việc: không để lửa tắt. Chúng ta không biết thắp đèn mới. Còn cậu… cậu vừa làm điều đó. Sáu ngọn đèn khác vẫn đang ngủ ở sáu phương trời. Và kẻ không có mặt kia… hắn cũng đã nghe thấy tiếng hạt nảy mầm.”
+5.4 Nhiệm vụ phụ (14)
+ID
+Tên
+Nơi
+Nội dung
+Thưởng
+Liên kết
+side:hunter_lost
+Dấu Chân Không Về
+Trại Thợ Săn → Đồi Sói
+Theo vết máu và lông sói, cứu Khải trong hang sói
+Khải gia nhập làng (vệ binh), cung tốt
+F3: bùa xương, cát đỏ
+side:alpha_wolf
+Tiếng Hú Bạch Mao
+Đồi Sói
+Đêm trăng tròn, hạ Sói Bạch Mao, kẻ có mắt nhiễm Mục
+Da sói bạch, áo cấp 2
+Mục Khí lan
+side:herbs
+Thuốc Cho Bà Mơ
+Đồng Hoa Lam Tinh
+Hái 5 hoa lam tinh + 3 bạc hà
+Công thứcThuốc Linh Lực
+—
+side:moon_lotus
+Sen Nở Lúc Trăng Lên
+Hồ Gương Trăng
+Hái sen trăng từ 22:00 đến 02:00
+Canh Sen (hồi thân nhiệt và Linh Lực)
+—
+side:fisher
+Ông Lão Và Con Lươn
+Bến Lau
+Câu 5 cá chép + 1 cá trê cho Lão Chài
+Cần câu tốt
+F1
+side:beaver_dam
+Đập Hải Ly
+Suối nhánh
+Phá hoặc giữ đập hải ly để đổi dòng, lộ ra hang nhỏ cóLam Tinh lớn
+Lam Tinh ×5
+Mạch Ngầm
+side:tower_diary
+Nhật Ký Lính Gác
+Tàn tích ngẫu nhiên (ruin)
+4 trang nhật ký, ghép lại thànhbản đồ kho báu
+Rương Lam Ấn
+Đêm Tàn Lửa
+side:fireflies
+Đom Đóm Thắp Đường
+Đồng Hoa
+Bắt 10 đom đóm (đêm, trời quang)
+Đèn lọ đom đóm
+—
+side:bridge
+Nối Lại Hai Bờ
+Cầu Đá Cổ
+Góp 20 đá + 10 ván; tượng thú đá ở đầu cầu“sống dậy”cảm ơn
+Uy tín +10, ấn chú phụCầu Rễ
+—
+side:smith
+Lò Rèn Nguội
+Bến Lau
+10 quặng sắt + 5 than cho thợ rèn Đồng
+Mở cửa hàng rèn, sửa đồ
+—
+side:whisper
+Lời Thì Thầm
+Giếng Thì Thầm
+Mỗi đêm nghe 1 câu, ghi đủ 7 câu vào nhật ký
+ẤnNhãn(sớm), bản đồ thế giới phác thảo
+F7
+side:petrified
+Những Người Hóa Mộc
+Vườn Người Hóa Mộc
+TướiNhựa Lamcho 5 cây người, mỗi cây kể một mảnh ký ức
+Mảnh ký ức ×5,Gỗ Cổ
+Đêm Tàn Lửa, Ch.6
+side:floating
+Đá Biết Bay
+Rừng Đá Lơ Lửng
+Câu đố nhảy trên đá bay, có cơ chế Phong
+ẤnPhong(sớm)
+—
+side:moongate
+Cổng Của Trăng
+Cổng Nguyệt
+Đứng ở cổng vào 3 đêm trăng khác nhau, ghi lại 3 chòm sao
+Lông Vũ Vàng,“Tiếng gọi từ trời”
+F6, Ch.7
+5.5 Bố cục map
+Kích thước & quy ước
+Vùng Rừng Khởi Nguyên:hình vuông1.280 × 1.280 đv = 640 × 640 ô ≈ 46 × 46 chunk, tâm ở Đèn Hiệu (0,0), rìa trùng vòng độ khó 4. Ngoài vùng này vẫn là thế giới procedural nhưng bịCổng Biên Giớichặn mặt truyện.
+Tọa độ(x, z)tính bằng đv thế giới. Quy ướcBắc = −z, Đông = +x.Đã xác nhận trong code (§3.2).
+Mỗi địa danh thủ công cótọa độ cố định + bán kính nền bảo vệ(giữ phẳng, không sinh cây hay quặng procedural), giống cách code đang giữ trại vàtown:origin.
+
+Sơ đồ Rừng Khởi Nguyên — 21 địa danh theo vòng độ khó
+Danh sách 21 địa danh
+Mã
+Địa danh
+Tọa độ (x,z)
+Nền r (đv)
+Vòng
+Loại
+Huyền bí
+L01
+Đèn Hiệu Khởi Nguyên
+(0,0)
+25
+0
+Di tích (có sẵn)
+★★
+L02
+Hang Rễ Cổ
+(16,−8)
+6
+0
+Hang (có sẵn)
+★★
+L03
+Làng Bến Lau
+(−80,0)
+35
+1
+Làng NPC (có sẵn)
+★
+L04
+Thung Lũng Bình Minh
+(70,50)
+26
+1
+Nơi dựng làng
+★
+L05
+Đồng Hoa Lam Tinh
+(116,80) †
+30
+1–2
+Thiên nhiên
+★★
+L06
+Vòng Đá Khởi Nguyên
+(−18,−172) †
+16
+2
+Di tích
+★★★
+L07
+Tháp Canh Đổ
+(−268,−260) †
+14
+3
+Di tích
+★★★
+L08
+Hồ Gương Trăng & Đảo Liễu
+(−220,80)
+40
+2
+Thiên nhiên + di tích
+★★★
+L09
+Cầu Đá Cổ & Sông Ngân Lam
+(142,−24) †
+12
+2
+Di tích
+★★
+L10
+Trại Thợ Săn Bỏ Hoang
+(200,−160)
+10
+2
+Trại
+★
+L11
+Thác Tơ Bạc
+(348,−232) †
+16
+3
+Thiên nhiên
+★★★
+L12
+Núi Vọng Phong & Hang Tinh Thạch
+(380,−360) / (420,−380)
+60
+3–4
+Thiên nhiên + hang
+★★★
+L13
+Đầm Lầy Sương Mục & Đền Chìm
+(−470,450) / (−458,474) †
+90 / 18
+3–4 (lõi 4)
+Thiên nhiên + di tích
+★★★
+L14
+Đồi Sói
+(260,300)
+30
+3
+Thiên nhiên
+★
+L15
+Cây Mẹ Khởi Nguyên
+(0,−566) †
+45
+4
+Di tích sống
+★★★★
+L16
+Rừng Thông Tuyết & 4 Cổng Biên Giới
+z < −500; cổng ở (80,−630) (595,−22) (0,630) (−619,26) †
+20 mỗi cổng
+4
+Thiên nhiên + cổng
+★★
+L17
+Hốc Mộc Linh(mới)
+(40,−90)
+12
+1–2
+Làng tinh linh
+★★★
+L18
+Giếng Thì Thầm(mới)
+(−150,−60)
+6
+2
+Di tích
+★★★
+L19
+Vườn Người Hóa Mộc(mới)
+(−284,168) †
+22
+3
+Di tích sống
+★★★
+L20
+Rừng Đá Lơ Lửng(mới)
+(232,−314) †
+24
+3
+Hiện tượng
+★★★
+L21
+Cổng Nguyệt(mới)
+(−200,−420)
+12
+3–4
+Di tích
+★★★★
+Ghi chú tọa độ
+† = tọa độ đãdờisau khi kiểm trên seed thật (lý do từng điểm ở bảng §3.4). Sơ đồ ASCII của bản v2 được thay bằng bản đồ vẽ trên địa hình thật ở trên.
+Vùng theo độ khó (bámRINGS)
+Vòng
+Bán kính
+Địa danh
+Quái / sinh vật
+Mục đích
+0 Trại an toàn
+0–45
+L01, L02
+không có quái; Mộc Linh ban đêm
+Tutorial, Tàn Lửa
+1 Bìa rừng
+45–140
+L03, L04, L05, L17
+slime rêu, thỏ, sóc, gà lôi, cút, nai
+Làng, rune đầu
+2 Rừng sâu
+140–320
+L06, L08, L09, L10, L18
+slime xanh, lợn rừng, cáo, sói lẻ, ma trơi (đêm)
+Mảnh ấn, câu đố
+3 Hoang dã
+320–640
+L07, L11, L13 (rìa), L14, L19, L20, L21
+slime bùn, bầy sói, gấu, cóc đầm, Hồn Mục nhỏ, Sói Bạch Mao
+Boss phụ
+4 Vùng nguy
+≥ 640 + vùng ép
+L12 (đỉnh), L13 (Đền Chìm), L15, L16
+Vua Slime Mục, Thủ Hộ Rễ, dơi/bọ hang
+Kết chương
+Sau khi dời,Đền Chìmở r ≈ 657 nên tự nhiên thuộc vòng 4.Cây Mẹ(r ≈ 566) vàCổng Nguyệt(r ≈ 465) vẫn ở vòng 3 nên cầnvùng ép độ khór 60 (MAP-06, §3.6 bước 7).
+Đường đi
+Bảng đường nối, độ dài và thời điểm mở: xem§3.8. Trụ Lam cố định: Bến Lau, Vòng Đá (tái dùng waystone ngẫu nhiên ở (−76,−172)), Tháp Canh, Núi Vọng Phong, rìa Đầm Lầy; cộng các trụ ngẫu nhiên có sẵn (sector 256), hồi chiêu 180 giây.
+Thung Lũng Bình Minh — nơi dựng làng
+Tâm (70,50), nền phẳng48 × 40 đv (24 × 20 ô), cách sông ≥ 20 đv, đất ôn đới ẩm 0,55 (tốt cho trồng trọt), có sẵn 6 cây và 4 đá giống trại đầu.
+Nút Mạch tự nhiênở tâm thung lũng (một Lam Tinh nhỏ trồi lên). Đây là lý do Người Gieo Hạt từng làm ruộng ở đây, và cũng là chỗ trồng Hạt Khởi Nguyên.
+8cọc ranh giớiđánh dấu đất lãnh địa.
+  ┌──────────────── 24 ô ────────────────┐  │ ▦▦▦▦ ruộng    ▦▦▦▦ ruộng     🌲 🌲  ⚲ │   ⚲ = đèn cột  │ ▦▦▦▦          ▦▦▦▦              🌲    │  │ ════════════ đường lát đá ══════════ │  │ 🏠 nhà   ◉ giếng    ✦ NÚT MẠCH /      │  │                     🌱 Hạt Khởi Nguyên │  ← ô 4×4 trung tâm, chừa trống  │ ⚒ trạm   ᛉ TRỤ ẤN LÀNG   🔥 lửa trại   │  │ 🏠 nhà   ▣ bảng nhiệm vụ   ⚗ Bàn Khắc Ấn│  │ ╪ cổng làng ──────────── về Đèn Hiệu ─ │  └───────────────────────────────────────┘ (20 ô)
+5.6 Cấu trúc mở của chuỗi quest (bản 1.1) [V5]
+Chuỗi 11 bước ở §5.3giữ nguyên nội dung, nhưng không bắt làm theo số thứ tự. Sơ đồ và quy tắc đầy đủ ở§10.10. Tóm tắt:
+Nhóm
+Quest
+Ràng buộc
+Trục dạy cơ chế (bắt buộc theo thứ tự)
+Q1 → Q2 → Q3 → Q4
+Mỗi quest dạy 1 cơ chế, ngắn [V4]
+Nhánh tự do (thứ tự bất kỳ)
+Q5, Mảnh ①, Mảnh ②, Mảnh ③, Q7, Q8
+Q7 cầncó nhà + Bàn Khắc Ấn + 2 ấn bất kỳ; Q8 nguy hiểm (vòng 4 ép) nhưng không bị khóa
+Kết chương (theo thứ tự, có chủ ý)
+Q9 → Q10 → Q11
+Q9 cần bàn đá đã thức (Q5) + đủ 3 mảnh + trăng tròn
+Sửa so với 1.0:Trụ Ấn Làng đầu tiên ở Q7 dùngMầm + 1 ấn bất kỳ(trước là Mầm + Thạch), để Q7 không phụ thuộc Mảnh ①. Mọi địa danh vào được khi chưa nhận quest; giải câu đố trước thì quest tự tính xong khi nhận (QST-07).
+Phần 6 — 21 địa danh: chi tiết, hiện tượng huyền bí & câu đố
+Tọa độ trong tiêu đề mỗi địa danh làtọa độ chốtsau khi kiểm trên seed thật (§3.4). Việc cần làm cho từng địa danh nằm trong backlog Phần 2; câu hỏi còn mở về câu đố ở §4.4.
+Mỗi địa danh dùng cùng một khung:Lore · Hình ảnh · Hiện tượng huyền bí · Câu đố / cơ chế · Tài nguyên · Sinh vật · Bí mật & loot · Quest · Ánh sáng & VFX · Asset(mã asset tra ở Phần 8).
+L01 — Đèn Hiệu Khởi Nguyên (0,0) · vòng 0
+Lore:ngọn đèn duy nhất Hội Giữ Đèn còn giữ được sau Đêm Tàn Lửa. Lửa cháy bằng Nguyên Khí hút từ rễ Cây Mẹ, không cần củi.
+Hình ảnh:bệ đá tròn 3 bậc, 4 trụ thấp ở bốn góc khắc 4 ấn (Mầm, Hỏa, Thủy, Thạch). Giữa bệ là chậu đồng xanh patina, ngọn lửa xanh lam-trắng cao bằng người. Phía trước có bia khắc. Rễ cây lớn (đã hóa đá) ôm lấy chân bệ.
+Hiện tượng huyền bí:ban đêm, vòng sáng lam nhạt r 25 hiện rõ trên mặt đất, viền là các rune xoay chậm. Đứng trong vòng thì máu hồi từ từ. Lửa nghiêng về hướng nhiệm vụ chính kế tiếp, như một“la bàn”.
+Cơ chế:điểm hồi sinh và vùng an toàn (có sẵn). Tương tác bia thì đọc thần thoại theo 4 trang, mỗi lần hoàn thành một quest chính mở thêm một trang.
+Tài nguyên:6 cây và 4 đá đặt sẵn (giữ như code hiện tại).
+Quest:1, 11.VFX:fx_beacon_flame,fx_beacon_safezone.
+Asset:A01, A02, A03, G23.
+L02 — Hang Rễ Cổ (16,−8) · vòng 0 (hang hướng dẫn có sẵn)
+Lore:rễ Cây Mẹ chạy ngầm tới tận đây. Đây là nơi Linh Mạch lộ ra gần mặt đất nhất.
+Hình ảnh:lối vào dùngcave_entrancecó sẵn, quấn 2–3rễ khổng lồmàu bạc. Trong hang, trần có rễ to bằng thân người rủ xuống, kẽ rễ mọc nấm sáng. Vách cuối hang cóbích họa.
+Hiện tượng:khi người chơi cầm Tàn Lửa vào, rễ trên trần phát sáng theo nhịp tim và hiện đường Linh Mạch chạy về phía bắc.
+Câu đố (nhỏ, dạy cơ chế):3 nấm sáng tắt nằm trên 3 nút rễ. Đứng cạnh từng nấm và giữ phím tương tác 2 giây để“truyền Tàn Lửa”, nấm sáng lên. Đủ 3 nấm thì bích họa hiện rõ.
+Bí mật:bích họa 8 người(F8). Học ấnRễ(sau quest 4).
+Tài nguyên:nấm sáng, than (richness 0,15 như hiện tại),Nhựa Lamnhỏ giọt từ rễ (mỗi ngày 1 lần).
+Asset:D05, C03, D01, G14.
+L03 — Làng Bến Lau (−80,0) · vòng 1 (town:origincó sẵn)
+Lore:hậu duệ lính gác Lam Ấn sống nhờ đánh cá và hái lau. Họ giữ truyền thuyết nhưng sợ rừng sâu. Trưởng làng bí mật là Người Giữ Đèn.
+Hình ảnh:nhà mái lá (house_hut) và nhà gỗ (house_cabin) dọc con đường đất. Có bến gỗ ra sông, giàn phơi cá, bụi lau sậy cao, cổng tre treo đèn lồng xanh lam (dân làng tin ánh lam xua tà). Bảng nhiệm vụ ở quảng trường. Giữa làng cóbia làngkhắc ngọn lửa xanh nhỏ, là ký hiệu của Hội Giữ Đèn mà người chơi chỉ nhận ra về sau.
+Hiện tượng nhẹ:đèn lồng lam của làng luôn sáng cùng nhịp với Đèn Hiệu.
+NPC(vai tròelder/smith/merchant/farmer/guardcó sẵn trongnpc-schedule.ts):Già Lau(elder),thợ rèn Đồng(smith),Bà Mơ(merchant/thầy thuốc),Lão Chài(ngư dân),Khải(guard, xuất hiện sau khi được cứu).
+Cơ chế:mua nhà (giátier × 180, uy tín ≥ 10), chiêu mộ cư dân, đơn hàng hằng ngày (có sẵn).
+Quest:2, phụfisher,smith,herbs.Asset:B01–B06, B11–B14, A07.
+L04 — Thung Lũng Bình Minh (70,50) · vòng 1 · nơi dựng làng
+Lore:nơi mặt trời mọc chiếu vào rừng đầu tiên. Người Gieo Hạt từng có ruộng ở đây vì cóNút Mạchtự nhiên.
+Hình ảnh:thảo nguyên nhỏ bằng phẳng, cỏ sáng hơn xung quanh. Vài bờ đá thấp phủ rêu chia ô ruộng cũ. Một cây sồi già đơn độc ở góc, giếng đá cũ. Giữa thung lũng có mộtLam Tinh nhỏtrồi lên khỏi cỏ.
+Hiện tượng:cây trồng gần Nút Mạch lớn nhanh hơn 20%. Sáng sớm (05:00–06:00), sương trong thung lũng có hạt sáng lam bay lên.
+Cơ chế:dựng nhà, lập lãnh địa, Trụ Ấn Làng, Cân Bằng Mạch, trồng Hạt Khởi Nguyên.
+Quest:3, 7, 11.Asset:A04–A13, T01, T06.
+L05 — Đồng Hoa Lam Tinh (116,80) · vòng 1–2
+Lore:hoa lam tinh chỉ mọc nơi từng có Trụ Lam. Trụ ở đây gãy trong Đêm Tàn Lửa, phấn của nó hóa thành hoa.
+Hình ảnh:đồng cỏ thoải, thảm hoa lam-tím, điểm hồng hoa hồng dại, bướm ban ngày. Giữa đồng làTrụ Lam gãynằm nghiêng phủ hoa; trên thân trụ khắc tên“AI VÂN”đã bị cạo một nửa.
+Hiện tượng:ban đêm phấn hoa phát sáng, đom đóm bay thànhhình chữ rune(mỗi đêm một rune khác) trong 5 giây lúc 21:00. Người chơi đứng đúng chỗ đó lúc đó thì nhận“cảm ngộ”(+10% tốc độ học rune).
+Tài nguyên:hoa lam tinh (mới), bạc hà, hoa hồng, bông, lanh. Sinh vật: thỏ, gà lôi, cút, bướm, đom đóm.
+Quest:phụherbs,fireflies.Asset:C09, D02, E10, E11, T04.
+L06 — Vòng Đá Khởi Nguyên (−18,−172) · vòng 2 · di tích chính
+Lore:nơi Hội đồng Người Gieo Hạt họp. Bàn đá ở giữa là“ổ khóa”mở đường tới Cây Mẹ.
+Hình ảnh:7 menhir cao 2,5–3,5 đv xếp vòng tròn đường kính 16 đv (2 tảng đổ). Sân lát đá cổ nứt, cỏ mọc kẽ, vòng rune khảm đá xanh trên sân. Giữa sân là bàn đá tròn khắc hoa văn rễ, có3 hốc lớnhình giọt nước và7 hốc nhỏquanh rìa. Tượng Người Gieo Hạt đổ nằm bên ngoài vòng.
+Hiện tượng huyền bí:
+Ban ngày: menhir ấm khi chạm vào và kêu“ù”trầm.
+Nửa đêm: cácmenhir lơ lửng lên 0,3 đvvà xoay chậm. Sương quanh vòng đáđứng yên(không trôi theo gió) và có ma trơi bay quanh.
+Đêm trăng tròn: tia sáng trăng chiếu thẳng xuống bàn đá.
+Câu đố“Bảy Tiếng Đá”(quest 5):mỗi menhir có một rune. Bích họa ở Hang Rễ Cổ vẽ thứ tự“sinh ra thế giới”:Hạt (Mầm) → Rễ → Thạch → Thủy → Mầm → Phong → Môn. Người chơi đánh nhẹ (đòn thường) vào menhir theo đúng thứ tự; mỗi menhir đúng sáng lam và ngân một nốt. Sai thì cả vòng tắt và 2 slime xanh trồi lên. Đúng hết thì bàn đá mở, chiếu hình 3 hốc lớn lên không trung, đánh dấu 3 nơi có mảnh ấn trên bản đồ.
+Gợi ý cho người chơi kém:bóng của menhir lúc bình minh chỉ đúng tảng kế tiếp.
+Quest 9“Giấc Mơ Rễ”:đêm trăng tròn, đặt 3 mảnh ấn vào bàn thì màn hình chuyển sepia (G18) và người chơi đi trong ký ức. Tỉnh dậy, Đường Rễ Sáng hiện ra.
+Tài nguyên:granite, rêu. Không có cây trong nền r 14.
+Sinh vật:slime xanh quanh rìa ban đêm, ma trơi lúc nửa đêm.
+Bí mật:bàn đá có 7 hốc nhỏ (F10); sau Chương 1 hốc Mộc sáng xanh.
+Asset:C01, C02, C11, T02, E07, G11, G16, G18.
+L07 — Tháp Canh Đổ (−268,−260) · vòng 3
+Lore:tháp gác lớn nhất của Lam Ấn, nơi đặtThiên Cầu, cỗ máy đồng đo vị trí các vì sao để canh“giờ Mục Khí”. Người lính gác cuối cùng chết ở đây và hồn còn ở lại.
+Hình ảnh:tháp đá tròn đổ nửa trên, cao khoảng 3 tầng địa hình, đặt trên mép bậc cao. Cửa vòm, bậc đá vòng ngoài thân tháp để nhảy lên (dùng Space). Đỉnh tháp lộ thiên cóThiên Cầu: các vòng đồng lồng nhau quanh một quả cầu pha lê, kẹt và gỉ xanh.
+Hiện tượng:khi trời tối mà người chơi đứng ở đỉnh,Hồn Lính Gác(bóng xanh trong suốt) hiện ra, đứng nhìn về phía tây nam (Đầm Lầy) và nói một câu, khác nhau tùy tiến độ.
+Câu đố“Thiên Cầu”(mảnh ấn ①):Thiên Cầu có 3 vòng; mỗi lần tương tác xoay một vòng 45°. Mục tiêu là xếp 3 ký hiệu (Trăng, Sao Bắc, Cây) thẳng hàng với hướng mà hồn lính gác đang nhìn. Đúng thì quả cầu sáng, chiếu một chùm sáng xuống chân tháp và rương lộ ra.
+Tài nguyên:đá, sắt vụn (rơi từ giáp cũ), dây leo.
+Sinh vật:3–5 slime, 1 cáo; đêm có sói.
+Bí mật & loot:Mảnh Ấn ①(ký hiệu lửa), trang nhật ký 1/4, ấnThạch. Đốt đống lửa hiệu trên đỉnh để mở sương bản đồ bán kính 200.
+Asset:C04, C05, C06, B08, F02, G15.
+L08 — Hồ Gương Trăng & Đảo Liễu (−220,80) · vòng 2
+Lore:mặt hồ làgương nối hai thế giới, phản chiếu“Rừng Khởi Nguyên thời Lam Ấn”. Lươn Chúa, con của Nàng Triều, canh mảnh ấn dưới đáy.
+Hình ảnh:hồ tròn khoảng 60×40 đv. Đảo nhỏ ở giữa có cây liễu rủ vàbàn thờ gương(một đĩa đá đen bóng trên chân đá). Lá sen và sen trăng (đêm). Dãyđá bướctừ bờ ra đảo, một nửa đã chìm. Bến gỗ ở phía đông.
+Hiện tượng huyền bí:
+Mặt nước phản chiếukhông đúng: hình phản chiếu cho thấy tháp, cầu, cây cối thời Lam Ấn (vẽ bằng lớp phản chiếu riêng, xem G24).
+Đêm trăng tròn, phản chiếu hiện racây cầu ánh sángở chỗ đá bước chìm.
+Câu đố“Gương Nước”(mảnh ấn ②):trên đảo, bàn thờ gương có 4 đá bước“ảo”chỉ thấy trong phản chiếu. Người chơi đứng trên bàn thờ và nhìn mặt gương (camera nghiêng xuống) để thấy vị trí đá ảo, rồi nhảy lên đúng các ô vô hình ấy (va chạm chỉ bật khi đã nhìn gương trong 60 giây trước đó). Đến hòn đá cuối thì Lươn Chúa trồi lên: boss phụ.
+Tài nguyên:cá chép, cá trê, tôm, cua, sậy, cỏ nến, rau nước, sen trăng (22:00–02:00).
+Sinh vật:vịt trời, rái cá,Lươn Chúa(đêm).
+Bí mật & loot:Mảnh Ấn ②(ký hiệu sóng), ấnThủy,Vảy Bạc(F1, báo trước Ch.2).
+Asset:C12, C13, D03, D07, E06, F15, G24 (lớp phản chiếu).
+L09 — Cầu Đá Cổ & Sông Ngân Lam (142,−24) · vòng 2
+Lore:cây cầu vòm của Lam Ấn, có hai tượngThú Giữ Cầu(hình hươu-lân) ở hai đầu.
+Hình ảnh:cầu vòm đá xám 3 nhịp, nhịp giữa sập; lan can đá vỡ; rêu và dây leo rủ xuống nước. Nước sông ở đây có ánh lam nhạt vì Linh Mạch chạy dọc lòng sông.
+Hiện tượng:khi cầu được sửa xong, hai tượng thúmở mắt(mắt lam sáng), cúi đầu chào, rồi trở về tư thế cũ. Từ đó, quái không đuổi theo người chơi qua cầu.
+Cơ chế:questbridgegóp 20 đá + 10 ván, sprite đổi từ_brokensang_repaired.
+Sinh vật:rái cá, hải ly, cá hồi suối dưới chân cầu.
+Asset:C07, C08.
+L10 — Trại Thợ Săn Bỏ Hoang (200,−160) · vòng 2
+Lore:trại của Khải, bị sói vàMặt Nạ Trắnglục soát.
+Hình ảnh:lều da rách, giá phơi da trống, bếp lửa nguội (campfiretắt), cung gãy, vết cào trên thân cây. Trên một thân cây cóký hiệu ấn Hư vẽ bằng tro.
+Bí mật:bùa xương và túi cát đỏ(F3), nhật ký Khải.
+Asset:C27, F17, F06.
+L11 — Thác Tơ Bạc (348,−232) · vòng 3
+Lore:thác từ Núi Vọng Phong đổ xuống, chảy qua một Nút Mạch lớn nên nước mang Nguyên Khí.
+Hình ảnh:vách cao 3–4 tầng địa hình,sprite thác độnggắn trên mặt vách (vì engine chưa có thác thật). Chân thác là hồ nhỏ đầy bọt trắng. Đá rêu ướt bóng, cầu vồng mờ buổi sáng.
+Hiện tượng huyền bí:“Thác Ngược”từ 18:00 đến 18:30. Nướcchảy ngược lên(đổi sang animation đảo chiều), các giọt nước bay lên thành hạt sáng lam, màn nước mỏng dần và lộ rahốc đáphía sau.
+Cơ chế:chỉ vào hốc được trong lúc thác ngược (va chạm mở). Trong hốc có rương vàTrụ Lam ẩn.
+Tài nguyên:thạch anh, đá vôi, cá hồi suối, rêu,nước thác linh(uống thì hồi một ít Linh Lực).
+Asset:D08 (gồm bản ngược, bọt, cầu vồng), G17.
+L12 — Núi Vọng Phong & Hang Tinh Thạch (380,−360) / (420,−380) · vòng 3–4
+Lore:núi gió hú, đỉnh có đài quan sát. Dưới chân là mỏ nơi Lam Ấn đẽo Trụ Lam.
+Hình ảnh:cụm bậc địa hình cao nhất map (ép highland): granite xám-xanh, cây tùng thấp, tuyết mỏng trên đỉnh. Đỉnh có đài đá tròn vớikính ngắm đồng. Miệng hang lớn viền pha lê lam-tím.
+Hiện tượng:trên đỉnh, gió manggiọng hát(âm thanh). Khi đứng yên 5 giây, người chơi“nghe”được ấnPhong.
+Câu đố“Tia Sáng Pha Lê”(mảnh ấn ③, trong hang lớn):một tia sáng lam phát ra từ khe trần. Có 4gương pha lêtrên bệ xoay (mỗi lần tương tác xoay 90°). Phải dẫn tia qua 4 gương tớicửa đá runeđể cửa mở. Thêm một lớp khó: có 1 gương bị Mục bám đen, phải dùng Ánh Lam làm sạch trước.
+Tài nguyên:granite, obsidian, lưu huỳnh, sắt, thiếc, geode pha lê,Lam Tinh lớn.
+Sinh vật:dơi hang, bọ hang, bọ phun hang (có sẵn); gấu ở sườn núi.
+Bí mật & loot:Mảnh Ấn ③(ký hiệu núi),tượng Thạch Nhân tí hon(F2). Kính ngắm trên đỉnh tự ghim Cây Mẹ, Đền Chìm và Cổng Nguyệt lên bản đồ.
+Asset:C14, C24, C25, D01, F16, G15, G10.
+L13 — Đầm Lầy Sương Mục & Đền Chìm (−470,450) / (−458,474) · vòng 3–4
+Lore:nơi Mục Khí rò lên nhiều nhất bên ngoài Vực Lầy Vạn Rễ, do một rễ phong ấn ở đây đã gãy. Đền Thủy của Lam Ấn chìm một nửa dưới bùn. Mặt Nạ Trắng đã đến đây trước người chơi.
+Hình ảnh:nước nông màu rêu-nâu, cây chết đứng xám, liễu, cỏ nến, than bùn.Rễ đen có gaibò trên mặt bùn; sương tím luôn có (ép thời tiết fog). Bọt khí đen nổi lên.Đền Chìm: cổng đá vòm nghiêng, mái sụp, cột phủ rong; giữa đền làhồ nhựa đensủi bọt.
+Hiện tượng huyền bí:trong sương Mục,bóng người(Hồn Mục) đứng xa xa và biến mất khi lại gần. Tiếng thì thầm ngược (âm thanh đảo chiều). La bàn Tàn Lửa quay loạn.
+Cơ chế:
+Bùn làm chậm 30% và tăng mất thân nhiệt (hệ có sẵn). Hít Mục Khí lâu thì nhiễm độc nhẹ (hệ độc có sẵn).
+Ánh Lamđẩy sương Mục ra trong r 6 đv (G12 bị xé ra).
+Câu đố“Ba Cột Thanh Tẩy”:3 cột đá quanh đền bị rễ đen quấn. Đốt rễ bằng đuốc hoặc Ánh Lam, rồi đặtNhựa Lamvào chén trên đỉnh cột. Cả 3 cột sáng thì hồ nhựa rút và boss xuất hiện.
+Boss:Vua Slime Mục(§7.3).
+Tài nguyên:than bùn, sậy, cỏ nến, rêu, đất sét,nấm mục,Nhựa Đen(tinh lọc ra Nhựa Lam).
+Sinh vật:slime bùn, cóc đầm, cá trê, lươn khổng lồ, Hồn Mục nhỏ.
+Bí mật & loot:Mặt nạ trắngkhắc ấn Hư (F5), Lõi Mục tinh lọc.
+Asset:C15, C16, C17, D04, D06, D09, E02, E03, E08, E09, G12, G13, G19, T03.
+L14 — Đồi Sói (260,300) · vòng 3
+Hình ảnh:đồi đá thấp, thông thưa, xương thú, hang sói dưới tảng đá lớn. Đêm trăng tròn có vệt sáng trăng chiếu lên đỉnh đồi.
+Hiện tượng:đêm trăng tròn, mắt bầy sói phát sángđỏ tím(nhiễm Mục).
+Boss phụ:Sói Bạch Mao(đêm trăng tròn).
+Asset:E05.
+L15 — Cây Mẹ Khởi Nguyên (0,−566) · vòng 4 · đích Chương 1
+Lore:chồi cuối cùng còn thức của Đại Thụ Vô Cực. Đang ngủ vì Mục Khí gặm rễ. Thủ Hộ Rễ được tạo ra để bảo vệ Cây Mẹ, nhưng giờ tấn công mọi thứ đến gần.
+Hình ảnh:cây cao khoảng 18 đv, tán rộng khoảng 14 đv. Thân gồm 3 thân xoắn quấn nhau, vỏ bạc xám có vân rune khắc chìm. Tán lá xám-xanh (lúc ngủ) hoặc ngọc lục (lúc thức). Rễ lớn tỏa 4 hướng tạo thành“phòng”tự nhiên, dưới gốc có hốc vòm. Quanh gốc là3 Đèn Rễ(đèn đá có chén).
+Hiện tượng huyền bí:
+Khi người chơi bước vào r 45,thời gian chậm lại: lá rơi chậm và hạt bụi lơ lửng (hiệu ứng). Đồng hồ game vẫn chạy.
+Ban đêm cóLinh Lộc(nai trong suốt phát sáng) đi quanh rễ.
+Khi thắng:“Đêm Rừng Thức”, cả map tăng glow trong 1 đêm, Linh Mạch sáng mọi nơi.
+Cơ chế boss:Thủ Hộ Rễ cókhiên lákhi cả 3 Đèn Rễ còn tắt. Người chơi dùng Ánh Lam thắp từng đèn (mỗi đèn cần đứng gần 3 giây và bị boss quấy). Thắp xong 3 đèn thì khiên vỡ.
+Bí mật:ở rìa phía bắc có cụcbăng ký ứckhông tan (F4).
+Quest:10.Asset:C28 (cây), C22, D05, E04, E12, D10, G17, G21.
+L16 — Rừng Thông Tuyết & 4 Cổng Biên Giới · vòng 4
+Hình ảnh:dải taiga phía bắc (z < −500): tuyết rơi, băng, quả tuyết (hình v13 có sẵn).
+Cổng Biên Giới:cổng đá và vòm gỗ cổ bịrễ đen có gaiquấn kín (phong ấn), giữa cổng là màng sương tím.
+Hiện tượng:chạm vào cổng sẽ thấyảo ảnh 2 giâycủa vùng phía sau (biển, núi, sa mạc, đầm). Sau quest 11, rễ ở Cổng Đông khô lại và rút đi.
+Asset:C23, D11, T05.
+L17 — Hốc Mộc Linh (40,−90) · vòng 1–2 · MỚI
+Lore:“làng”của Mộc Linh nằm trong gốc một cây sồi cổ rỗng ruột. Mộc Linh là chồi của Cây Mẹ, mọc lên để chăm rừng.
+Hình ảnh:gốc cây sồi khổng lồ đã chết, rỗng bên trong, có mộtcửa trònnhỏ. Quanh gốc có cầu thang nấm, ban công lá và đèn nấm treo. Ban ngày im lặng như một gốc cây bình thường; ban đêm có 5–7 Mộc Linh ra ngoài tưới hoa.
+Hiện tượng:chuông gió làm bằng vỏ hạt kêu dù không có gió. Mộc Linh“trốn”(biến thành nấm) khi người chơi chạy nhanh lại gần.
+Câu đố“Tiếng Chuông”(quest 4):4 chuông vỏ hạt treo quanh gốc, mỗi chuông một nốt. Mộc Linh trưởng gõ một giai điệu 4 nốt, người chơi đánh lại đúng thứ tự (3 vòng, mỗi vòng dài hơn).
+Phần thưởng:ấnMầm, bản thiết kếBàn Khắc Ấn, sau này chiêu mộ đượccư dân Mộc Linh(nghề mới gợi ý:“Người Chăm Mạch”, mỗi ngày +1 Cân Bằng Mạch).
+Asset:C26, B07, A10, G01.
+L18 — Giếng Thì Thầm (−150,−60) · vòng 2 · MỚI
+Lore:giếng chạm tới Linh Mạch sâu. Linh Mạch nối mọi vùng, nên âm thanh từ khắp thế giới vọng về đây.
+Hình ảnh:giếng đá tròn cổ, thành giếng khắc 7 ký hiệu nguyên tố, không có tời. Nhìn xuống thấynước phát sáng lamvà các đốm sáng trôi như sao. Xung quanh có 4 cột đá thấp và một cây du nghiêng che giếng.
+Hiện tượng huyền bí:mỗi đêm từ 20:00 đến 04:00, khi người chơi lại gần, mặt nước gợn sóng vàmột câu thì thầmhiện lên dưới dạng chữ mờ. Có 7 câu, mỗi câu từ một vùng:
+“…triều lên rồi, bạc phủ đá…”(Thủy)
+“…người khổng lồ trở mình trong giấc ngủ…”(Thạch)
+“…lửa không tắt dưới cát đỏ…”(Hỏa)
+“…băng nhớ mọi thứ…”(Băng)
+“…rễ đang mục, chúng ta không giữ được lâu…”(Ảnh)
+“…sao rơi lần nữa khi trăng tròn…”(Thiên)
+“…trả lại tên cho ta…”(Vô Diện, chỉ nghe sau quest 9)
+Cơ chế:ném 1 Lam Tinh xuống giếng thì nhận“Lời Tiên Tri”là gợi ý vị trí rương hoặc rune ẩn gần nhất (dùng hệ ghim bản đồ).
+Asset:C18, G08.
+L19 — Vườn Người Hóa Mộc (−284,168) · vòng 3 · MỚI
+Lore:trong Đêm Tàn Lửa, một nhóm Người Gieo Hạt chạy về hướng Rừng và tựhóa thành câyở đây để chặn Mục Khí tràn vào Cây Mẹ.
+Hình ảnh:khoảng rừng tròn với 9“cây người”: thân cây cóhình người(vai, đầu, tay giơ lên thành cành), gương mặt gỗ nhắm mắt, áo choàng hóa vỏ cây. Lá màu xanh bạc. Dưới gốc mọc hoa lam tinh. Ở giữa có mộtchén đácạn.
+Hiện tượng:khi người chơi đi qua, cây ngườiquay mặt theorất chậm. Ban đêm môi gỗ mấp máy, có tiếng thì thầm. Lá rơi lên trên thay vì rơi xuống.
+Cơ chế (quest phụpetrified):tưới Nhựa Lam vào gốc thì cây mở mắt (mắt lam) và kể mộtmảnh ký ức(văn bản ngắn + ảnh sepia). 5 mảnh ghép lại thành câu chuyện Đêm Tàn Lửa.
+Asset:C19, G18.
+L20 — Rừng Đá Lơ Lửng (232,−314) · vòng 3 · MỚI
+Lore:một Nút Mạch“nổ”trong Đêm Tàn Lửa. Nguyên Khí dư khiến đá ở đây mất trọng lượng.
+Hình ảnh:khoảng đất trống đầy đá xám-lamlơ lửngở nhiều độ cao (0,5–4 đv), mặt dưới mỗi tảng có rễ và rêu rủ xuống. Giữa khu là mộtLam Tinh khổng lồnứt, hạt sáng bay lên quanh nó. Cây ở đây mọc nghiêng về phía tinh thể.
+Hiện tượng:đá nhấp nhô chậm (animation 2 đv lên xuống). Người chơinhảy cao hơn 50%trong vùng (đổi hệ số nhảy). Thả vật phẩm xuống đất thì vậttrôi lênrồi mới rơi.
+Câu đố“Đá Biết Bay”(side:floating):dùng các tảng đá bay làm bậc để lên đỉnh Lam Tinh khổng lồ. Có 3 tảng chỉ hạ xuống khi đánh vàođá cộng hưởngdưới đất; mỗi đá giữ được 10 giây.
+Phần thưởng:ấnPhong(sớm), Lam Tinh lớn.
+Asset:C20, D01, G17.
+L21 — Cổng Nguyệt (−200,−420) · vòng 3–4 · MỚI
+Lore:cổng mà Người Gieo Hạt dùng để lênThiên Đảo. Chỉ“mở”vào đêm trăng tròn, và chỉ đi qua được khi có đủ 6 Hạt Nguyên (Ch.7).
+Hình ảnh:vòng đá tròn đứng thẳng, đường kính 5 đv, làm từ đá trắng ngà, khắc các chòm sao bằng bạc. Đặt trên một bệ 7 bậc. Hai bên là hai cột nhỏ có tượng chim. Bên trong vòng là không khí bình thường; đêm trăng tròn thì bên trong làbầu trời saovới hình mộtđảo baythoáng qua.
+Hiện tượng:đêm trăng tròn cótia trăngchiếu thẳng xuống cổng vàlông vũ vàngrơi chậm quanh đó. Chạm vào màng sao thì người chơi bị đẩy ra nhẹ và hiện thông báo“Chưa đến lúc…”.
+Cơ chế (side:moongate):ghi lại 3 chòm sao ở 3 đêm trăng khác nhau. Đủ 3 chòm thì nhận Lông Vũ Vàng (F6).
+Asset:C21, F14, G16.
+Phần 7 — Tài nguyên, sinh vật, quái, boss & chu kỳ
+Phân bổ theo vùng: §3.7. Số liệu còn mở (mana, ấn chú, Cân Bằng Mạch, sương Mục): §4.1. Công thức còn thiếu: §4.2.
+7.1 Tài nguyên
+Tài nguyên có sẵn(catalog 338 mục) vẫn giữ nguyên quy tắc sinh hiện tại. Phần dưới đây chỉthêm mới:
+ID đề xuất
+Tên
+Nguồn
+Dùng để
+Ghi chú
+lam_crystal_shard
+Vụn Lam Tinh
+Đập Lam Tinh nhỏ (nature_lam_crystal), Nút Mạch
+Đá Ấn, Thuốc Linh Lực, Trụ Ấn
+Mỗi Lam Tinh hồi lại sau 3 ngày game
+lam_crystal
+Lam Tinh
+Lam Tinh lớn (hang, Rừng Đá Lơ Lửng)
+Gậy Rễ, mảnh trận, ném xuống Giếng Thì Thầm
+Hiếm
+lam_sap
+Nhựa Lam
+Rễ ở Hang Rễ Cổ (1 lần/ngày), tinh lọc Nhựa Đen ở Bàn Khắc Ấn
+Câu đố, tưới Người Hóa Mộc, thuốc
+—
+black_sap
+Nhựa Đen
+Slime bùn, rễ đen ở đầm
+Tinh lọc ra Nhựa Lam; nhiên liệu xấu
+Cầm nhiều làm giảm Cân Bằng Mạch
+blue_bell
+Hoa Lam Tinh
+nature_blue_bell
+Thuốc, nhuộm lam, gieo để tăng Cân Bằng
+—
+moon_lotus
+Sen Trăng
+nature_moon_lotus, chỉ hái 22:00–02:00
+Canh Sen
+—
+rot_mushroom
+Nấm Mục
+nature_rot_mushroom(đầm)
+Thuốc độc tẩm tên; ăn sống thì trúng độc
+—
+ancient_wood
+Gỗ Cổ
+nature_giant_root, cây Người Hóa Mộc (rơi tự nhiên)
+Gậy Rễ, công trình làng cấp 2
+Chỉ chặt được rễ khô
+spirit_water
+Nước Thác Linh
+Thác Tơ Bạc
+Uống: +10 Linh Lực, giải khát
+—
+Công thức phép mới(trạm mớirune_bench, tức Bàn Khắc Ấn):-Đá Ấn [rune]= 1 đá + 1 Vụn Lam Tinh (dùng 1 lần, tạo hiệu ứng ấn chú tương ứng)-Thuốc Linh Lực= 2 Hoa Lam Tinh + 1 Nước sạch + 1 Vụn Lam Tinh-Gậy Rễ= 1 Gỗ Cổ + 1 Lam Tinh + 2 Dây (nhận từ quest 10, có thể chế thêm)-Trụ Ấn Làng= 10 đá + 4 Vụn Lam Tinh + 2 Nhựa Lam (công trình lãnh địa)-Tinh lọc Nhựa Đen= 3 Nhựa Đen + 1 Hoa Lam Tinh → 1 Nhựa Lam
+7.2 Sinh vật & quái
+Tên
+Loại
+Vùng
+Chỉ số gợi ý
+Hành vi
+Rơi
+20 loài rừng có sẵn
+Động vật
+Theo sinh cảnh
+Theo catalog
+Cần AI vào map (đã ghi trong docs)
+Theo catalog
+Slime rêu
+Quái
+Vòng 1
+20 HP, 8 dmg, chậm
+Như slime; có lúc đứng yên“quang hợp”
+Gel, rêu
+Slime xanh
+Quái (có sẵn)
+Vòng 2
+30 HP, 14 dmg
+Có sẵn
+Gel
+Slime bùn
+Quái
+Đầm lầy
+45 HP, 16 dmg
+Để lại vệt bùn làm chậm 3 giây
+Nhựa Đen, gel
+Hồn Mục
+Quái
+Đầm lầy, đêm không trăng
+35 HP, 12 dmg + độc
+Tàng hình trong sương, hiện ra khi cách 4 đv; sợ Ánh Lam (bị đẩy lùi)
+Nhựa Đen, bụi Mục
+Cóc đầm
+Quái
+Đầm lầy
+40 HP, 14 dmg
+Lưỡi kéo người chơi lại gần (2 đv)
+Da cóc, chất nhờn
+Ma trơi lam
+Sinh vật
+Di tích, đêm
+—
+Không tấn công; dẫn đường, bay theo Linh Mạch
+—
+Mộc Linh
+NPC sinh vật
+Hốc Mộc Linh
+—
+Tưới hoa; trốn khi người chơi chạy
+—
+Linh Lộc
+Sinh vật
+Cây Mẹ (đêm)
+—
+Nai trong suốt; nếu người chơi đứng yên, nó lại gần và cho hồi đầy Linh Lực một lần mỗi đêm
+—
+Sói Bạch Mao
+Boss phụ
+Đồi Sói (trăng tròn)
+180 HP, 22 dmg
+Hú gọi 3 sói; lao cắn có vòng báo hình nón
+Da sói bạch, nanh
+Lươn Chúa
+Boss phụ
+Hồ Gương Trăng (đêm)
+220 HP, 20 dmg
+Lặn, trồi lên ở 1 trong 4 điểm có bọt báo trước 1 giây; quật đuôi
+Mảnh Ấn ②, Vảy Bạc, nanh
+7.3 Boss chính
+Vua Slime Mục (Đền Chìm) — 400 HP
+Pha 1 (100–60%):nhảy đập. Vòng báo đỏ r 4 đv hiện 0,8 giây rồi nện xuống, tạosóng bùnlan r 6 đv (né bằng nhảy hoặc lướt). Cứ 10 giây phun 3 cục nhựa đen theo cung (đường đạn).
+Pha 2 (60–25%):tách ra 3 slime bùn. Thân Vua nhỏ lại và nhanh hơn. Hồ nhựa dâng lên làm sàn bị thu hẹp.
+Pha 3 (<25%):lõi đỏ lộ ra (yếu điểm, nhận ×2 sát thương từ Tia Lửa Lam). Vua cố hút 3 slime con để hồi máu, nên phải giết slime con trước.
+Luật chết:chết thì hồi sinh ở nhà hoặc đèn hiệu, giữ đồ. Boss hồi đầy máu khi người chơi rời vùng r 30.
+Thủ Hộ Rễ (Cây Mẹ) — 600 HP
+Khiên lá:miễn sát thương khi 3 Đèn Rễ còn tắt.
+Đòn:(1)Quét rễ: vệt báo hình chữ nhật dài 8 đv, 0,9 giây. (2)Rễ trồi: 5 vòng báo nhỏ ngẫu nhiên quanh người chơi. (3)Gầm lá: đẩy lùi r 5 đv, phá Khiên Lá của người chơi.
+Pha 2 (<50%):Thủ Hộ Rễ“khóc”, nhựa lam chảy từ mắt. Có thể dùngRễ Tróilên chính nó (1 giây). Gợi ý câu chuyện: nó không phải ác, chỉ là bị Mục điều khiển.
+Khi thắng:Thủ Hộ Rễkhông chếtmà quỳ xuống và hóa thành rễ ôm lấy Cây Mẹ, trở lại vai trò bảo vệ.
+7.4 Chu kỳ ngày/đêm (DAY_SECONDS = 1200) & trăng (mới, 8 ngày)
+Giờ game
+Hiện tượng
+05:00–06:00
+Hạt sáng bay trong Thung Lũng Bình Minh; menhir còn ấm
+06:00–18:00
+Ban ngày, khám phá an toàn hơn; bướm ở Đồng Hoa; Linh Mạch không thấy
+18:00–18:30
+Thác Ngược; đèn lồng Bến Lau và đèn cột làng sáng
+20:00–04:00
+Giếng Thì Thầm“nói”; Linh Mạch hiện (khi có Tàn Lửa); Mộc Linh ra ngoài
+21:00
+Đom đóm xếp rune ở Đồng Hoa
+22:00–02:00
+Sen trăng nở; Lươn Chúa có thể trồi lên
+00:00
+Menhir Vòng Đá lơ lửng; ma trơi xuất hiện
+
+Pha trăng (chu kỳ 8 ngày)
+Ngày
+Hiệu ứng
+Không trăng
+1–2
+Mục Khí mạnh: slime ×1,5, Hồn Mục xuất hiện
+Trăng khuyết
+3–4
+Bình thường
+Bán nguyệt
+5–6
+Phép +10%
+Trăng tròn
+7–8
+Phép +25%; Giấc Mơ Rễ, Cổng Nguyệt, Sói Bạch Mao, cầu ánh sáng ở Hồ
+7.5 Thời tiết (dùng 5 loại có sẵn)
+Vùng
+Thời tiết ép / ưu tiên
+Hiện tượng thêm
+Đầm Lầy
+Sương mù 70%
+Sươngtím(lớp G12)
+Núi Vọng Phong, Rừng Thông Tuyết
+Tuyết 50%
+Tuyết rơi lấp lánh lam gần Cây Mẹ
+Hồ, Thác
+Mưa nhiều hơn
+Mưa trên hồ để lại vòng gợnphát sángban đêm
+Rừng Đá Lơ Lửng
+Quang
+Giọt mưa rơilênkhi trời mưa
+Còn lại
+Theo hệ hiện tại
+—
+Phần 8 — Danh sách asset cần vẽ (chi tiết)
+8.0 Cách đọc thẻ asset
+Mỗi asset có mộtthẻgồm: mã, tên file, loại,kích thước & bố cục khung,góc nhìn,hình dạng,màu hex cho từng phần,chất liệu & ánh sáng,glow / hiệu ứng ma thuật,normal map,animation theo từng frame,biến thểvàphác thảo ASCIIkhi cần.
+Mọi sprite thế giới đều cóicon 320×320đi kèm. Icon vẽ cùng vật nhưng to hơn, nghiêng 3/4, chiếm khoảng 80% khung, không cần normal map.
+Ký hiệu trong ASCII:#viền tối,=thân chính,+vùng sáng,*phát sáng,.trong suốt.
+Nhóm:A Đèn Hiệu & làng · B NPC & chủng tộc · C Di tích huyền bí · D Thiên nhiên & tài nguyên phép · T Ô mặt đất · E Quái/boss/sinh vật · F Vật phẩm · G VFX phép thuật · H UI.
+8.A — Đèn Hiệu & làng người chơi
+A01 ·lm_beacon_altar— Bệ Đèn Hiệu ·P1
+File:v37/world/lm_beacon_altar.png+-normal+-glow; iconv37/lm_beacon_altar.png.
+Kích thước:256×256. Bệ chiếm vùng y 120–252 (rộng khoảng 220 px). Chậu đồng ở giữa, miệng chậu tại y ≈ 118.Không vẽ lửa(lửa là A02, gắn ở điểm (128,112)).
+Góc nhìn:3/4 từ trên-trước. Thấy mặt trên các bậc dạng elip dẹt tỉ lệ 2:1.
+Hình dạng:3 bậc tròn chồng nhau (đường kính 220 / 170 / 120 px). 4 trụ thấp (cao 28 px) ở 4 góc bậc dưới, đầu trụ khắc 4 ấn (Mầm, Hỏa, Thủy, Thạch) mỗi ấn 8×8 px. Chậu đồng 3 chân, rộng 56 px, cao 40 px. Rễ hóa đá bò từ sau lưng bệ xuống hai bên (bên trái 2 rễ, bên phải 1 rễ). Bia đá (A03) đặt riêng phía trước.
+Màu:
+Đá bậc: sáng#A4ABB8, chính#868D9C, bóng#677182, bóng sâu#505E71, viền#15211F.
+Rêu ở kẽ bậc:#3E9C35,#18331C.
+Đồng patina: sáng#8FD1B5, chính#4F8F7A, bóng#2C4F45; vệt đồng nguyên chưa gỉ#B07A3Aở mép miệng chậu.
+Rễ hóa đá:#9A958A/#6E6A60/#45423C.
+Rune trên trụ: rãnh#3B4756; trong lớp glow là#9FF3EC.
+Chất liệu & ánh sáng:đá nhám, sáng ở cạnh trái-trên của mỗi bậc (1 px#C9CFD8). Đồng có 2–3 pixel highlight trắng-xanh#D8FFF0ở mép trái chậu. Mặt trong chậu tối#1F2A28, có ánh hắt lam#367D7Atừ lửa.
+Glow (-glow.png):4 rune trên trụ (#9FF3EClõi, viền 1 px#367D7Aở alpha 60%) và vành trong miệng chậu (vòng elip 2 px#72C9C1). Ban ngày engine cho glow ở khoảng 0,3, ban đêm lên 1,0.
+Normal map:mặt trên bậc#8080FFhơi ngả G (#80A0F0), mặt đứng bậc trước#8060E0, trụ tròn dùng dải R từ#40(trái) tới#C0(phải).
+Biến thể:lm_beacon_altar_dormant: rune không sáng, chậu có tro xám#5A5A5A. Dùng cho Đèn Hiệu ở các vùng sau.
+              .  .  *  .  .           <- lửa A02 gắn ở đây           ####========####           chậu đồng (patina)          #===  + + +   ===#    [ᛘ]  #####################  [ᛏ]   trụ khắc ấn      ##=========================##   bậc 3   ###================================### bậc 2 ##=======================================## bậc 1  ~rễ~                              ~rễ~
+A02 ·fx_beacon_flame(+_green) — Lửa Đèn Hiệu ·P1(xanh lá: P2)
+File:v37/fx/fx_beacon_flame.png, atlas ngang512×128gồm8 frame 64×128, chạy 10 fps, lặp vòng.
+Hình dạng:ngọn lửa 3 lưỡi, cao 100–112 px, đáy rộng 40 px. Lưỡi giữa cao nhất.
+Màu (xanh lam):lõi#FFFFFF→#E8FFFF→ thân#9FF3EC→#72C9C1→ viền ngoài#367D7A(alpha 70%). Có 3–4 tia lửa nhỏ 2×2 px#C8FFE8bay lên tách khỏi ngọn.
+Màu (xanh lá_green, sau Chương 1):lõi#FFFFFF→#E9FFD0→#9EDF25→#3E9C35→ viền#0F6538. Thêm 1 chiếc lá nhỏ 6×4 px xoay tròn trong lửa.
+Frame:
+Ba lưỡi thẳng, lưỡi giữa cao 108.
+Lưỡi giữa nghiêng phải 2 px, lưỡi trái co còn 70%.
+Lưỡi giữa nghiêng phải 4 px, tia lửa thứ nhất tách ra ở y 20.
+Lưỡi phải vươn cao 96, lưỡi giữa thẳng lại.
+Lưỡi giữa nghiêng trái 2 px, tia lửa 1 bay lên y 8 và nhỏ còn 1 px.
+Lưỡi giữa nghiêng trái 4 px, tia lửa 2 tách ra.
+Lưỡi trái vươn cao 98.
+Gần giống frame 1 để vòng lặp liền.
+Render:additive.Không có normal map.Khi lửa nghiêng làm“la bàn”, code xoay nhẹ sprite hoặc chọn frame 3 và 6.
+A03 ·lm_stele— Bia khắc Ấn Văn ·P1
+Kích thước:192×192. Bia cao 120 px, rộng 64 px, đặt giữa đáy.
+Hình dạng:phiến đá dựng, đỉnh bo tròn, hơi nghiêng trái 3°. Mặt trước có 5 dòng ký tự (mỗi ký tự 5×7 px) và một ấn lớn 16×16 px ở trên cùng. Chân bia có đế đá thấp và rêu.
+Màu:đá#7D8799/#5B6577/#3B4756, rãnh chữ#2A3240, rêu#3E9C35/#18331C, vết nứt#2A3240.
+Glow:rãnh chữ trong lớp glow là#9FF3EC. Biến thể_litcho glow mạnh và thêm 6 hạt sáng 1 px quanh bia.
+Biến thể:lm_stele_village(bia làng Bến Lau): đá ấm hơn#9A8F7C, chỉ có ký hiệu ngọn lửa xanh nhỏ.
+A04 ·prop_boundary_stake— Cọc ranh giới ·P1
+Kích thước:192×192. Cọc cao 70 px, ở giữa.
+Hình dạng:cọc gỗ tròn, đầu vót nhọn, quấn 3 vòng dây đỏ. Treo mộtlá cờ vảinhỏ 20×14 px và mộtmảnh Lam Tinh4×6 px buộc ở đỉnh, phát sáng nhẹ. Gợi ý cho người chơi rằng ranh giới lãnh địa cũng là“trận”nhỏ.
+Màu:gỗ#A1764C/#815B40/#5A3A24, dây#B33A2E/#7A2018, cờ#3A6FB0/#24395E(màu lãnh địa mặc định; code tint được), Lam Tinh#9FF3EC.
+Animation (tùy chọn):cờ bay 4 frame (atlas 768×192): bình thường, cong phải, cong mạnh, hồi về.
+A05 ·prop_village_gate— Cổng làng ·P1
+Kích thước:384×320, rộng khoảng 5 đv.
+Hình dạng:2 cột gỗ tròn cao 220 px, xà ngang đôi, trên cùng có mái lá nhỏ. Bảng tên trống 96×24 px ở giữa (code vẽ tên lãnh địa lên, hoặc để trống). 2 đèn lồng giấy treo hai bên. Chân cột có đá kê.
+Màu:gỗ#A1764C/#815B40/#5A3A24, mái lá#E0B04A/#B8862E/#7A5418, đèn lồng#F2A33A(sáng#FFD86B), bảng tên#C9A877.
+Glow:đèn lồng có quầng#FFD86Balpha 50%, r 14 px.
+Biến thể:_lv2: thêm cờ đuôi nheo và 1 trụ Lam Tinh nhỏ trên nóc mái.
+A06 ·prop_fence_wood(_straight,_corner,_gate) — Hàng rào ·P1
+Kích thước:192×192 mỗi file. Đoạn thẳng dài đúng1 ô (2 đv) theo trục chéo isometric: đi lên phải với độ dốc 2:1, gồm 2 cọc và 2 thanh ngang.
+Màu:cọc#815B40/#5A3A24, thanh#A1764C, đinh#3B3B40.
+_gate:2 frame, đóng và mở (cánh xoay 70°).
+A07 ·prop_lamp_post— Đèn cột ·P1
+Kích thước:192×192. Cột cao 120 px, cần ngang 30 px, đèn lồng sắt 14×20 px.
+Màu:gỗ#815B40, sắt#2B2B30/#4A4A55, kính đèn#FFD86B(tắt:#8A7A50).
+Glow:quầng vàng#FFD86Balpha 45%, đường kính 40 px. Code bật lúc 18:00.
+Biến thể huyền bí_lam:kính đèn đựng Lam Tinh, ánh lam#9FF3EC. Mở ở lãnh địa cấp 2.
+A08 ·prop_notice_board— Bảng nhiệm vụ ·P1
+Kích thước:192×192. Bảng 70×46 px trên 2 chân, có mái che nhỏ. Ghim 3 tờ giấy#EEDFB0và 1 tờ đỏ#C84A3A(quest chính).
+Glow:khi có quest mới, một dấu“!”6×10 px#FFD86Bnảy phía trên (vẽ riêng:fx_quest_mark, 4 frame nhún).
+A09 ·prop_well_stone— Giếng đá ·P2
+Kích thước:192×192. Giếng tròn đường kính 70 px, tời gỗ, mái ngói nhỏ#F06529/#7C3E30, xô gỗ, nước#488D98. Thay giếng dạng khối hộp hiện tại.
+A10 ·furn_rune_bench—Bàn Khắc Ấn(trạm chế tạo mới) ·P1
+File:theo convention nội thấtv37/world/furn_rune_bench.png+-normal+-glow; icon 320.
+Kích thước:192×192. Bàn rộng khoảng 2,8 đv (furnitureExtentgợi ý 2,8).
+Hình dạng:bàn đá thấp mặt phẳng, chân là hai khối rễ gỗ. Trên mặt bàn có mộtphiến đá xám đang khắc dở(một rune Mầm sáng một nửa), một chiếc đục đồng, búa gỗ nhỏ, chén đựng vụn Lam Tinh. Phía sau bàn là giá treo nhỏ với 3 Đá Ấn thành phẩm.
+Màu:đá bàn#868D9C/#677182, chân rễ#7C5A3A/#4A3220, đục#B07A3A, chén gốm#B8633A, vụn Lam Tinh#9FF3EC/#72C9C1.
+Glow:rune đang khắc, chén Lam Tinh và 3 Đá Ấn.
+Animation khi trạm đang làm việc(hệ“trạm phát sáng và chuyển động nhẹ”v36 đã có): thêmfx_rune_bench_work, 6 frame 64×64. Đục gõ, tia sáng lam bắn 2–3 hạt, rune sáng dần từ 0% lên 100%.
+        [ᛘ][ᛏ][ᛉ]          <- giá 3 Đá Ấn (glow)   ######################   #  ▒▒▒▒(ᛘ½)  ◡*  ⚒   #   phiến đá khắc dở · chén tinh · đục   ######################     ╲╲rễ╱╱      ╲╲rễ╱╱
+A11 ·lm_village_rune_pillar—Trụ Ấn Làng·P1
+Kích thước:192×288. Trụ cao khoảng 3,5 đv.
+Hình dạng:cột đá vuông vát 4 góc, đế 3 bậc. Thân khắc dọc 2 rune (Mầm trên, Thạch dưới). Đỉnh trụ làtổ đá ôm một khối Lam Tinhlục giác 24×36 px. Ở giữa thân có 4 dải vải lãnh địa quấn quanh.
+Màu:đá#A4ABB8/#868D9C/#5B6577, Lam Tinh#C8FFE8/#9FF3EC/#72C9C1/#367D7A, vải#3A6FB0.
+Glow:Lam Tinh và rãnh rune. Lam Tinh“thở”: code điều chỉnh glow theo sin với chu kỳ 3 giây.
+Hiệu ứng đi kèm:vòng rune trên mặt đất r 6 đv (fx_ward_ring, G23 bản nhỏ) hiện mờ ban đêm.
+Biến thể theo cấp lãnh địa:_lv1(1 tinh thể),_lv2(thêm 2 tinh thể nhỏ hai bên, vải xanh lá),_lv3(tinh thể lơ lửng cách tổ 6 px, xoay 4 frame).
+A12 ·seed_origin_sapling— Cây Hạt Khởi Nguyên (3 giai đoạn) ·P1
+Kích thước:_s1192×192,_s2192×192,_s3256×384.
+**_s1 (mầm):** hạt tròn 18 px vỏ bạc#C9C4B8nứt đôi, mọc 2 lá non xanh ngọc#9EDF25/#3E9C35. Vân sáng#9FF3ECtrong kẽ nứt. Có glow.
+**_s2 (cây non, khoảng 1,5 đv):** thân bạc mảnh xoắn 2 vòng, 5–6 lá; vân rune chạy dọc thân phát sáng.
+**_s3 (cây trẻ, khoảng 4 đv):** 3 thân nhỏ quấn nhau, giống Cây Mẹ thu nhỏ. Tán tròn xanh ngọc pha lam#72C9C1. Gốc có vòng rễ nổi.
+Animation_s3:lá rung 4 frame; hạt sáng bay lên (dùng G17).
+Đêm thứ 3 (quest 11):dùngfx_tree_awaken(G17) cùngfx_beacon_safezone(G23).
+A13 ·nature_leyline_node— Nút Mạch (Lam Tinh trồi trên cỏ) ·P1
+Kích thước:192×192. Cụm 3 tinh thể lục giác (cao 40 / 28 / 18 px) trồi khỏi một ụ đất có rễ bạc bao quanh.
+Màu:tinh thể sáng#E8FFFF, chính#9FF3EC, giữa#72C9C1, tối#367D7A, mặt khuất#1F4C4F. Viềnkhông dùng nâu-đenmà dùng#1F4C4F.
+Ánh sáng:mỗi tinh thể có 2 mặt: trái sáng, phải tối. Highlight là đường chéo 1 px trắng.
+Glow:toàn bộ tinh thể; thêm quầng đất r 30 px#72C9C1alpha 25%.
+Normal map:mặt trái#40A0FF, mặt phải#C080FF.
+          *         /+\    *        /+ #\  /+\   *   |+ = #|/+ #\  /+\  |+ = #|+ = #| ~~rễ bạc~~ đất ~~rễ~~
+A14–A17 · Trang trí làng ·P2/P3
+Mã
+File
+Kích thước
+Mô tả & màu
+A14 (P2)
+prop_market_stall
+256×256
+Sạp mái vải sọc#C84A3A/#F1E3C8, bàn gỗ#A1764C, bày rau#3E9C35, cá#B8C4CC, bình gốm#B8633A
+A15 (P2)
+prop_barrel_crate
+192×192 ×2 biến thể
+Thùng gỗ đai sắt#815B40/#3B3B40; chồng 3 thùng vuông
+A16 (P3)
+prop_windmill
+thân 256×384 + cánh atlas 4 frame 256×256
+Tường vữa kem#F1E3C8/#C9B79A, mái#F06529, 4 cánh khung trắng. Frame cánh xoay 0°, 22,5°, 45°, 67,5° (lặp 90°)
+A17 (P3)
+prop_hay_bale
+192×192
+Kiện rơm#E8C35A/#B8902E, dây buộc#7A5418
+8.B — NPC & chủng tộc
+Khung chung cho NPC:atlas256×576, ô 64×64, 4 cột × 9 hàng. Hàng 0–2 walk (trước/ngang-phải/sau), 3–5“attack”(dùng làm hoạt ảnhnói chuyện hoặc làm việc), 6–8“hit”(dùng làmgiật mình hoặc phản ứng). Foot pivot (32,54). Nhân vật cao khoảng 44–48 px, đầu khoảng 14 px, tỉ lệ chibi nhẹ nhưv4/human.png.
+Chu kỳ walk 4 frame:(1) chân trái bước, tay phải đưa trước; (2) hai chân chụm, người nhô lên 1 px; (3) chân phải bước, tay trái đưa trước; (4) hai chân chụm, người nhô lên 1 px.
+B01 ·npc_elder_lau— Già Lau ·P1
+Ngoại hình:ông lão gầy, lưng hơi còng (đầu thấp hơn 2 px so với chuẩn). Râu bạc dài tới ngực, khăn đóng nâu, áo dài vải thô màu lau sậy, thắt lưng dây gai.Tay trái đeo nhẫn đồng có đốm lam(1 px#9FF3EC). Gậy trúc cao hơn đầu.
+Màu:da#E8B896/#C48A66, râu#F2F2EE/#C8C8C0, khăn#6B4A2E, áo#C9B27A/#9A8455/#6E5C36, gậy#C9B26A/#8A7A40.
+Hàng 3–5 (nói):f1 đứng; f2 giơ gậy chỉ về phía trước; f3 gật đầu; f4 vuốt râu.
+Hàng 6–8 (phản ứng):f1 giật mình; f2 giấu tay trái ra sau lưng (chi tiết lore); f3–4 trở lại bình thường.
+Biến thể (quest 10):npc_elder_lau_keeper, áo choàng xanh lam#24395Eviền bạc, nhẫn sáng; lớp glow riêng cho nhẫn và viền áo.
+B02 ·npc_herbalist_mo— Bà Mơ ·P1
+Bà trung niên, tóc búi, khăn vấn xanh rêu, yếm nâu. Đeo giỏ thảo dược sau lưng có lá bạc hà#7AD08Avà hoa lam tinh#6F8BE8ló ra. Thắt lưng treo 3 lọ thủy tinh nhỏ (lục, lam, đỏ).
+Màu:da#E8B896, khăn#5E7A3A/#3E5426, áo#8A6A4A, yếm#6B4A2E, giỏ#C9A35A.
+Hàng nói:f2 lấy lọ ra, f3 đưa lọ về phía trước, f4 cất lọ vào.
+B03 ·npc_hunter_khai— Khải ·P1
+Thanh niên cao gầy, áo da nâu sẫm, khăn quàng lông sói xám, cung sau lưng, ống tên bên hông, băng tay trái.
+Màu:áo#6B4A2E/#4A3220, lông#B8BCC8/#7A7E8C, cung#8A5A2A, dây cung#E8E0C8, băng#F2F2EE.
+Hàng attack:giương cung (f1 rút tên, f2 kéo dây, f3 thả, f4 hạ cung), khớp hệ cung có sẵn.
+Biến thể_wounded:băng có vệt đỏ#C84A3A, dáng khom (chỉ dùng trong hang sói).
+B04–B06 · NPC phụ ·P2
+Mã
+File
+Ngoại hình & màu
+Hàng attack
+B04
+npc_smith_dong
+Vạm vỡ, tạp dề da#5A3A24, áo xắn tay#8A3A2A, da rám#C48A66, búa#4A4A55
+Quai búa (f1 giơ cao, f2 đập, f3 tia lửa#FFB060, f4 nghỉ)
+B05
+npc_fisher_chai
+Nón lá#E0C27A, áo tơi rơm#B8902E, cần câu tre#C9B26A
+Quăng cần (f1 vung lên, f2 vung tới, f3 dây bay, f4 cầm cần)
+B06
+npc_villager_a/_b
+Nam: áo chàm#3B4F7A, quần nâu. Nữ: áo nâu#8A6A4A, khăn#C84A3A
+Làm việc chung (cuốc, xách giỏ)
+B07 ·npc_moc_linh— Mộc Linh ·P1
+Atlas:256×384 (khung sinh vật 4×6, ô 64), sinh vật cao khoảng 30 px (0,6 đv).
+Hình dạng:thân hình giọt nước bằnggỗ nonxanh nhạt, hai tay là 2 cành nhỏ có lá. Chân ngắn như rễ.Đầu là một mũ nấm-đèn lồngtròn, bên trong phát sáng. Hai mắt chấm đen 2×2 px có ánh sáng.
+Màu:thân#C8E89A/#9EC86A/#6A9A3E, lá tay#3E9C35, mũ nấm#F2E6C8/#D8C49A, đốm mũ#9FF3EC, ánh trong mũ#FFF8D8.
+Glow:mũ nấm và đốm mũ. Đêm sáng 1,0, ngày 0,2.
+Hàng 0–2 (đi):nhún nhảy (f1 chạm đất, f2 nhảy lên 3 px, f3 cao nhất 5 px, f4 hạ xuống).
+Hàng 3–5 (hành động):tưới hoa / gõ chuông (f1 giơ tay, f2 nghiêng mũ, f3 tia nước hoặc âm thanh, f4 cúi chào).
+Biến thể“trốn”:npc_moc_linh_hide, 4 frame co lại thành một cây nấm bình thường (mũ nấm che toàn thân, tắt sáng dần).
+Biến thể trưởng:npc_moc_linh_elder, mũ to gấp 1,5 lần, râu rêu#7A8A5A, chống gậy cành.
+     .-""-.    ( * . * )   <- mũ nấm-đèn (glow)     '-..-'     (o  o)     <- mặt gỗ non    ~(    )~    <- tay cành lá      |  |     ⌇    ⌇     <- chân rễ
+B08 ·npc_ghost_watchman— Hồn Lính Gác ·P2
+Atlas:256×192, 4 frame × 3 hướng, ô 64. Chỉ có idle bay lơ lửng.
+Hình dạng:lính Lam Ấn đội mũ trụ cao có chóp, áo giáp vảy, khoác áo choàng dài, tay cầm giáo.Toàn thân trong suốt, chân tan thành sương.
+Màu:một tông duy nhất,#C8FFE8(sáng) /#72C9C1/#367D7A, alpha 60–75%. Mắt#FFFFFF.
+Frame:f1 cao bình thường; f2 lên 2 px, áo choàng bay phải; f3 lên 3 px; f4 xuống 1 px, sương ở chân tách 2 hạt.
+Render:additive, không có normal map.
+B09 ·portrait_<npc>— Chân dung hội thoại ·P3
+Kích thước:128×128, bán thân, nhìn 3/4 sang phải. 2 biểu cảm mỗi NPC (bình thường và cảm xúc). Có 7 NPC: Già Lau (+ bản Giữ Đèn), Bà Mơ, Khải, Đồng, Lão Chài, Mộc Linh trưởng.
+B10 · Chủng tộc cho chương sau (concept,P3, vẽ khi làm vùng)
+Chủng tộc
+Silhouette
+Màu chủ đạo
+Ngư Nhân Triều Bạc
+Người cá đứng, vây tai, vảy bạc, giáo san hô
+#C8D8E0,#4FA8E0, san hô#F08A8A
+Thạch Nhân
+Thân khối đá vuông, khảm hổ phách ở ngực, mắt hổ phách
+#8A8070,#E0A040
+Sa Hỏa tộc
+Sừng ngắn cong, khăn trùm mặt, áo choàng cát
+#C8743A,#F2D6A0,#8A2A14
+Hồ Tuyết tộc
+Tai cáo, lông trắng, áo choàng sách cổ
+#FFFFFF,#BFE8FF,#5C8FB8
+Thiên Điểu
+Cánh vàng, mặt nạ mỏ chim, áo trắng
+#F2D06B,#FFFBE0
+B11–B14 · Công trình Làng Bến Lau ·P2
+Mã
+File
+Kích thước
+Mô tả
+B11
+prop_wooden_dock
+384×192
+Sàn ván 3 ô chạy chéo isometric, cọc tre#C9B26Acắm xuống nước, thuyền nan#8A6A3Abuộc dây
+B12
+prop_fish_rack
+192×192
+Giàn tre 2 tầng, 6 con cá bạc#B8C4CCtreo
+B13
+prop_bamboo_gate
+384×288
+Cổng tre vàng-xanh#C9C46A/#7A9A3A, 2 đèn lồnglam#9FF3EC(có glow), bảng“BẾN LAU”khắc
+B14
+prop_lantern_blue
+192×192
+Đèn lồng giấy lam treo trên sào, glow#9FF3EC. Dùng khắp làng
+8.C — Di tích huyền bí
+Bảng màu chung cho đá Lam Ấn(dùng cho mọi di tích): sáng#A9B3C4, chính#7D8799, bóng#5B6577, sâu#3B4756, viền#15211F. Rêu#3E9C35/#18331C. Rãnh rune khi tắt#2A3240; khi sáng thì trên lớp glow là#9FF3EClõi +#72C9C1viền. Đá Lam Ấnlạnh hơn và xanh hơnđá thường (#868D9C) để người chơi nhận ra ngay là di tích.
+C01 ·lm_menhir_a/b/c— Menhir Vòng Đá ·P1
+Kích thước:192×288mỗi biến thể. Đá cao 220–260 px (khoảng 2,5–3,5 đv × 28 px), rộng 60–80 px.
+Hình dạng:
+_a: thẳng đứng, đỉnh bo tròn, hơi phình ở 1/3 trên.
+_b: nghiêng phải 10°, vết nứt chéo từ đỉnh trái xuống giữa.
+_c: đổ nằm, gãy làm 2 khúc, khúc trên lệch 8 px (cao 90 px, rộng 180 px).
+Chi tiết:mặt trước khắc 1rune lớn 24×24 pxở 1/3 trên. Có 7 bản rune: Mầm, Rễ, Thạch, Thủy, Mầm (khắc kiểu 2, có vòng tròn bao), Phong, Môn. Rêu phủ 1/3 dưới. Có 2–3 lỗ thủng nhỏ (đá phong hóa).
+Ánh sáng:cạnh trái sáng#A9B3C4dày 2 px; mặt phải tối#5B6577; đỉnh có highlight 3 px.
+Glow:rãnh rune. Có3 trạng tháido code điều khiển cường độ: tắt (0), gợi ý (0,4, nhịp chậm), kích hoạt (1,0 + hạt).
+Hiệu ứng nửa đêm:code nâng sprite lên 0,3 đv và lắc sin. Dưới chân hiện bóng mờfx_float_shadow(elip tối alpha 30%).
+Normal map:khối trụ đứng với dải R từ trái sang phải; rune khắc chìm (viền trái của rãnh#C080FF, viền phải#40A0FF).
+Cấu trúc file:7 file màu (mỗi rune 1 file, chung dáng_a/_b) + 7 glow + 7 normal. Hoặc vẽ thân không rune, rồi rune đặt thànhlớp chồng riênglm_menhir_rune_<ấn>32×32 để tiết kiệm công vẽ.
+      .####.     #+====#    #+= ᛘ *=#      <- rune 24px (glow)    #+=====#    #+=====#   #+======##   #+~rêu~=#  ##~~~~~~~~##
+C02 ·lm_council_table— Bàn đá Hội đồng ·P1
+Kích thước:256×192. Mặt bàn elip 200×100 px, cao 50 px.
+Hình dạng:bàn đá tròn thấp trên trụ đơn to. Mặt bàn khắchoa văn rễ tỏa từ tâm(8 nhánh).3 hốc lớn hình giọt nước(14×18 px) cách đều trên vòng trong.7 hốc nhỏ(6×6 px) trên vòng ngoài.
+Trạng thái (file riêng hoặc lớp glow riêng):
+_s0: tối hoàn toàn.
+_s1,_s2,_s3: 1, 2, 3 hốc lớn chứa mảnh ấn (pha lê#9FF3EC), hoa văn rễ sáng dần theo từng mức.
+_awake: toàn bộ hoa văn sáng;cột sángchiếu lên (dùng G16).
+_mok: sau Chương 1, chỉ 1 hốc nhỏ (Mộc) sáng xanh lá#9EDF25.
+Màu đá:theo bảng Lam Ấn; mặt bàn sáng hơn 1 nấc vì có ánh trăng.
+Hiệu ứng câu đố:khi đúng, 3 hình chiếu giọt nước (G11) bay lên trên bàn.
+C03 ·lm_mural_eight— Bích họa 8 người (Hang Rễ Cổ) ·P1
+Loại:spritegắn vách hang, kích thước256×128.
+Nội dung:phong cách tranh hang động. Giữa làcây lớncó 3 thân, trên cây có 1 ngôi sao rơi.Bảy hình người que(đầu tròn, áo choàng tam giác) nắm tay quanh gốc.Người thứ 8đứng ngoài bên phải, cao hơn, giơ tay về phía cây; mặt bịcạo xước(vùng nhiễu ngẫu nhiên 8×8 px). Dưới chân người thứ 8 có ấn Hư. Phía dưới là 3 giọt nước (gợi ý 3 mảnh ấn) và dải sóng (Biển Hư).
+Màu:nền vách#5A4E44/#3E352E, nét son đỏ#9E3B2A, nét trắng phấn#E8E0D0, ngôi sao vàng#E8C35A, vết cạo#2A2420.
+Glow:khi 3 nấm sáng được thắp, các nét trắng phát sáng#C8FFE80,6.
+Biến thể:lm_mural_order, bích họa thứ tự 7 rune (cho câu đố Vòng Đá): 7 rune xếp quanh một vòng tròn, có mũi tên chỉ thứ tự.
+C04 ·lm_watchtower_ruin— Tháp Canh Đổ ·P2
+Kích thước:384×640(cao khoảng 7–8 đv). Đề xuấttách 2 file:_base384×384 (tầng 1–2) và_top384×320 (tầng 3 và đỉnh vỡ) để engine dither phần trên khi người chơi đứng sau tháp.
+Hình dạng:tháp tròn đường kính khoảng 220 px. Cửa vòm 40×60 px tối#14181F. 3 cửa sổ hẹp. Bậc đá xoắn ngoài thân (mỗi bậc là một khối 24×10 px nhô ra). Nửa trên vỡ răng cưa, có 1 mảng tường đổ nghiêng. Dây thường xuân phủ 1/3 mặt trái. Trên đỉnh có đống củi lửa hiệu.
+Màu:đá Lam Ấn, thường xuân#3E9C35/#0F6538, củi#7C3E30.
+Ánh sáng:mặt trái tháp sáng hơn 2 nấc; bóng dọc thân ở phía phải.
+Biến thể:_lit: lửa hiệu cháy trên đỉnh, gắnfx_beacon_flamebảncam(#FFF0C0→#FFB060→#F06529→#8A2A14).
+C05 ·lm_armillary— Thiên Cầu ·P1
+Kích thước:192×192+ atlas vòng xoay.
+Hình dạng:đế đá trụ thấp. Trên đế là3 vòng đồnglồng nhau (đường kính 120 / 96 / 72 px) quanh mộtquả cầu pha lê28 px. Mỗi vòng có 1 ký hiệu nổi: Trăng (lưỡi liềm), Sao Bắc (sao 4 cánh), Cây (3 nhánh).
+Màu:đồng#D49A4A/#B07A3A/#7A4A1A, gỉ xanh#4F8F7Aở khớp nối, pha lê#E8FFFF/#9FF3EC, đế#7D8799.
+Animation:mỗi vòng là mộtlớp riêng(_ring1/2/3, 192×192) với8 frame xoay 45°, tổng 3 atlas 1536×192. Code chọn frame theo trạng thái câu đố.
+Glow:quả cầu. Khi giải xong: sáng 1,0 và bắncột sángxuống chân tháp (G15).
+        ___     .-' ☾ '-.        vòng 1 (Trăng)    /  .-✦-.  \       vòng 2 (Sao Bắc)   |  / (*) \  |      vòng 3 (Cây) + cầu pha lê    \  '-ᛉ-'  /     '-.___.-'       [===]          đế đá
+C06 ·lm_ruined_wall_a/b— Tường đổ ·P2
+256×192._a: tường thấp còn 3 hàng đá dài 2 ô chéo._b: có nửa khung cửa vòm. Đá Lam Ấn, rêu, 1 rune mờ (glow yếu 0,3). Rải quanh Tháp Canh và siteruin.
+C07 ·lm_bridge_old— Cầu Đá Cổ ·P1
+File ghép:_end_w256×256,_end_e256×256,_span_broken256×192,_span_repaired256×192,_span256×192 (nhịp lành).
+Góc:cầu chạychéo isometric(lên phải 2:1). Mặt cầu rộng 1,5 ô.
+Hình dạng:vòm đá dưới mỗi nhịp (thấy lòng vòm tối#1F2630), lan can đá thấp có trụ vuông mỗi 40 px, dây leo#3E9C35rủ xuống._span_broken: lỗ hổng giữa nhịp, đá vụn và một mảng lan can rơi._span_repaired: lỗ được lấp bằng ván#A1764Cbuộc dây#C9B26A, có 2 cọc gỗ đỡ.
+Hiệu ứng nước:dưới chân cầu là lớpfx_water_shimmer(G-phụ, 4 frame) với ánh lam do Linh Mạch.
+C08 ·lm_bridge_guardian— Tượng Thú Giữ Cầu ·P2
+Kích thước:192×192,atlas 6 frame(1152×192).
+Hình dạng:thú đá ngồi giống lân-hươu: đầu có 2 sừng nhánh, bờm xoắn, đuôi cuộn. Đá mòn, rêu ở lưng.
+Frame“thức dậy”(sau khi sửa cầu):
+Tượng bình thường, mắt tối.
+Mắt sáng#9FF3EC(chỉ lớp glow).
+Đầu ngẩng lên 2 px, bụi rơi (3 hạt#A9B3C4).
+Đầu cúi chào 4 px.
+Đầu về giữa.
+Mắt tắt dần còn 0,3, giữ nguyên vĩnh viễn.
+Biến thể:soi gương trái/phải (hai đầu cầu).
+C09 ·lm_broken_waystone— Trụ Lam gãy (Đồng Hoa) ·P1
+Kích thước:256×192.
+Hình dạng:bệ vuông 2 bậc nghiêng 8°. Khối pha lê bát diện dài khoảng 120 pxnứt đôi, một nửa nằm trên cỏ. Trên bệ khắc“AI VÂN”: chữ“AI”rõ, chữ“VÂN”bị cạo. Hoa lam tinh mọc phủ bệ (dùng lại sprite D02 thu nhỏ).
+Màu:bệ#777866/#98947B(giống trụ trong code), pha lê nhạt#BFE8E4/#72C9C1/#367D7A(bão hòa thấp hơn trụ sống để thấy“đã chết”).
+Glow:rất yếu (0,2), nhịp 6 giây.
+C10 ·lm_waystone— Trụ Lam (thay trụ khối hộp) ·P2
+Kích thước:192×288+ atlas pha lêfx_waystone_crystal8 frame 64×64.
+Hình dạng:bệ đá 2 bậc (màu từ code:#777866/#98947B) khắc vòng rune. Ở chiều cao khoảng 1,9 đv (giống vị tríy=1.9trong code) làpha lê bát diện lơ lửng.
+Trạng thái:
+_sleep: pha lê xám-lam#8AA4A8, không xoay, glow 0,2.
+_active: pha lê#E8FFFF/#9FF3EC/#72C9C1/#367D7A, xoay 8 frame (mỗi frame 45° quanh trục đứng, thể hiện bằng việc dịch mặt sáng), glow 1,0; thêm vòng rune trên mặt đất r 2 đv (G23 nhỏ).
+Khi dịch chuyển:dùng G09.
+C11 ·lm_seeder_statue— Tượng Người Gieo Hạt ·P2
+Kích thước:256×384.
+Hình dạng:người cao gầy trùm áo choàng lá, hai tay nâng mộthạt giống tròntrên ngực. Mặt mòn không rõ nét. Tượng đổ nghiêng 20°, một tay gãy nằm cạnh. Rêu phủ vai, dây leo quấn chân.
+Màu:đá Lam Ấn; hạt giống trên tay là đá trắng ngà#E8E0D0, có rãnh xoắn.
+Glow:hạt giống sáng nhẹ#C8FFE80,4 vào đêm trăng tròn.
+C12 ·lm_lake_shrine— Bàn thờ gương (Đảo Liễu) ·P1
+Kích thước:192×192.
+Hình dạng:chân đá trụ thấp, trên làđĩa đá đen bóngđường kính 60 px đặt nghiêng 30° về phía camera. Viền đĩa khắc ấn Thủy ×3. Sau đĩa là gốc liễu (cây liễu dùngnature_willowcó sẵn).
+Màu:chân đá#7D8799, đĩa#0E1418/#1F2A30. Đĩa phản chiếu bầu trời: dải#3A5A7Atrên,#1F2A30dưới, và1 vệt sáng chéo trắng#E8FFFF.
+Glow:viền rune; đêm trăng tròn mặt đĩa hiệnhình cầu ánh sáng(ảnh nhỏ 40×20 px#9FF3EC).
+Animation (4 frame):mặt đĩa gợn sóng nhẹ (dịch vệt sáng 1 px).
+C13 ·lm_mirror_stepstone— Đá bước (thật và ảo) ·P1
+Kích thước:192×192 ×2 bản.
+_real: tảng đá tròn dẹt nhô khỏi mặt nước 6 px, rêu ở đỉnh, vòng gợn nước quanh chân (4 frame).
+_ghost: cùng hình nhưngtrong suốt, một màu#9FF3ECalpha 45%, viền nét đứt. Chỉ hiện khi người chơi đã“nhìn gương”. Mỗi 0,5 giây nhấp nháy (2 frame).
+C14 ·lm_crystal_mirror+lm_rune_door— Gương pha lê & Cửa đá rune (Hang Tinh Thạch) ·P1
+lm_crystal_mirror(192×192,4 hướng× 2 trạng thái): bệ đá xoay tròn, trên có tấm pha lê phẳng hình thoi 48×64 px đặt nghiêng. Hướng: Đông-Bắc, Đông-Nam, Tây-Nam, Tây-Bắc (4 sprite). Trạng thái_clean(pha lê#E8FFFF/#9FF3EC) và_rot(phủ mảng đen#2A1A33có gân tím#5A3A6B).
+lm_rune_door(256×320): cửa đá 2 cánh trong vòm. Giữa cửa làấn Thạchlớn 48 px, có 4 rãnh dẫn sáng chạy từ ấn ra mép. Trạng thái:_closed,_charging(rãnh sáng dần, 4 frame),_open(2 cánh lùi vào tường, 4 frame).
+Tia sáng:dùng G15 (dải sáng ghép từ đoạn 32 px).
+   ┌─────────────┐   │  ║   ◇   ║  │   ◇ = ấn Thạch 48px   │ ═╬═══╬═══╬═ │   ═ = rãnh dẫn sáng (glow khi charging)   │  ║       ║  │   └──┘       └──┘
+C15 ·lm_sunken_shrine— Đền Chìm ·P1(là sân boss)
+Kích thước:512×384(_back, phía sau người chơi) +512×192(_front, cột trước, để dither).
+Hình dạng:cổng vòm đánghiêng 15°, mái đá sụp một nửa. 4 cột phủ rong. Nửa dưới mọi thứ ngập trong bùn nâu-rêu (đường mặt bùn nằm ngang ở y ≈ 300). Các bậc đá dẫn xuốnghồ nhựa đenở giữa sân.
+Màu:đá Lam Ấnnhiễm Mục(đá có vệt tím#5A3A6Bvà đen#2A1A33chảy dọc như nước mắt), rong#4A5A2A/#2E3A1A, bùn#4B4A2E/#33321E.
+Glow:rune Thủy trên cổng (tắt, có thể sáng lam sau khi thanh tẩy), mắt đỏ mờ trong khe tối#C8324A(0,5).
+Hồ nhựa(fx_rot_pool): atlas4 frame 128×64, mặt đen#1A1420có gân tím#5A3A6B. Bọt nổi lên ở 3 vị trí luân phiên, mỗi frame một bọt to dần rồi vỡ.
+Trạng thái sau khi thắng:_purified: vệt tím mất, hồ chuyển nước trong#488D98, rune sáng lam.
+C16 ·lm_purify_pillar— Cột Thanh Tẩy ·P1
+Kích thước:192×288.
+Hình dạng:cột đá tròn cao 3 đv, đỉnh là mộtchén đánông. Thân khắc ấn Mầm.
+Trạng thái:
+_bound: thân bịrễ đen có gaiquấn 3 vòng (rễ#231A1F/#3A2A33, gai#5A3A6B, mắt rễ đỏ#C8324A2 px). Đây là lớp riêng để có thể“đốt”đi.
+_free: rễ đã cháy còn vết than#2A2420.
+_lit: chén chứa Nhựa Lam#9FF3EC, có ngọn lửa lam nhỏ (dùng A02 thu nhỏ 50%), rune thân sáng.
+Hiệu ứng đốt rễ:G19 (thanh tẩy).
+C17 ·item_white_mask(world) — Mặt nạ trắng ·P1
+Kích thước:192×192 (nằm trên đất) + icon 320.
+Hình dạng:mặt nạ oval trơnkhông có lỗ mắt, chỉ có một đường nứt mảnh.Ấn Hư(vòng tròn cắt chéo, viền răng cưa) khắc ở trán. Dây buộc đen.
+Màu:sứ#F2F0EA/#D8D4CA/#A8A49A, ấn#C8324A(glow 0,6, nhịp như tim, 1,2 giây).
+Không khí:khi nằm trên đất, quanh mặt nạ có 3 hạt Mục tím bay lên (G13 nhỏ).
+C18 ·lm_whisper_well— Giếng Thì Thầm ·P1
+Kích thước:192×192+ lớp nước động4 frame 64×32.
+Hình dạng:giếng đá Lam Ấn tròn, thành cao 30 px, đường kính 80 px, không có tời. Thành giếng khắc7 ký hiệu nguyên tố(mỗi ký hiệu 8×8 px): lá (Mộc), sóng (Thủy), núi (Thạch), lửa (Hỏa), bông tuyết (Băng), mắt (Ảnh), sao (Thiên). Sau giếng có một cây du nghiêng (dùngnature_elm).
+Nước trong giếng:tối#0E1A22, cóđốm sáng trôinhư sao (#9FF3EC,#FFFFFF, 1–2 px). Frame 1–4: các đốm dịch chậm theo vòng tròn và gợn sóng ở giữa.
+Glow:nước (0,6) và 7 ký hiệu (mỗi ký hiệu sáng bằng màu nguyên tố của nó ở bảng màu nguyên tố [Lore §1.4], chỉ khi người chơi đã có Hạt tương ứng; ở Chương 1 chỉ lá sáng).
+Hiệu ứng thì thầm:chữ mờ nổi lên từ giếng (UI text) cùng 5 hạt sáng bay lên theo xoắn ốc (G-phụfx_whisper_motes, 6 frame 64×96).
+C19 ·lm_petrified_person_a/b/c— Người Hóa Mộc ·P1
+Kích thước:256×384mỗi tư thế.
+Tư thế:
+_a: đứng thẳng, hai tay giơ lên trời thành cành.
+_b: quỳ một gối, tay ôm ngực, đầu cúi, lưng mọc thành thân cây.
+_c: hai người tựa lưng vào nhau, tay đan, chung một tán.
+Hình dạng:phần dưới là thân cây có vân gỗ xoắn, rễ bò ra đất. Từ ngực lên còn rõ hình người:khuôn mặt gỗ nhắm mắt(mũi, môi rõ nét), tóc thành rễ nhỏ, áo choàng hóa vỏ cây. Cành mọc từ tay và vai, tán lá thưa.
+Màu:vỏ/gỗ bạc#B8B0A0/#8E8A80/#5F5A52/#3A3630, mặt gỗ sáng hơn#D0C8B8, lá xanh bạc#A8C8B0/#6A9A80/#3A6A50.
+Glow:khi được tưới Nhựa Lam,mắt mở: 2 khe 4×1 px#9FF3EC, kèmvân runechạy từ ngực xuống rễ.
+Animation:_wake4 frame (mắt từ nhắm đến hé đến mở, vân sáng chạy dần từ trên xuống). Code xoay nhẹ billboard để tạo cảm giác“quay mặt theo”.
+        \  |  /           cành = tay     \ \ (‾‾) / /       \ (-‿-) /          mặt gỗ nhắm mắt (glow khi mở)         /▓▓▓▓\           vai áo choàng-vỏ        |▓ ᛉ ▓|          vân rune (glow)        |▓▓▓▓▓|       /▓▓▓▓▓▓\    ~~~rễ~~rễ~~rễ~~~
+C20 ·lm_floating_stone_s/m/l— Đá lơ lửng ·P1
+Kích thước:_s128×128,_m192×192,_l256×256.
+Hình dạng:tảng đá cómặt trên phẳng(người đứng lên được, có cỏ và hoa nhỏ). Mặt dưới nhọn như củ hành ngược. Từ mặt dướirễ và rêu rủ xuống20–40 px. 1–2 mảnh Lam Tinh nhỏ khảm ở mặt dưới.
+Màu:đá#8A96A8/#6A7688/#4A5468, cỏ mặt trên#7AC84A, rễ rủ#8E8A80, rêu#3E9C35, Lam Tinh#9FF3EC.
+Glow:Lam Tinh vàviền mặt dưới(1 px#72C9C1alpha 50%) để có cảm giác“nâng bằng phép”.
+Animation:code lắc sin (biên độ 0,5 đv, chu kỳ 4–6 giây, lệch pha mỗi tảng). Vẽ thêmfx_float_dust: 4 hạt bụi rơi chậm từ đáy, 6 frame 64×64.
+lm_resonance_stone(đá cộng hưởng dưới đất, 192×192): đá thấp có vòng rune, trạng thái_idle/_active(sóng xung 4 frame lan ra).
+C21 ·lm_moon_gate— Cổng Nguyệt ·P1
+Kích thước:384×512.
+Hình dạng:vòng đá tròn đứng thẳng, đường kính khoảng 320 px, độ dày vòng 36 px, đặt trên bệ 7 bậc (bậc vẽ elip chồng). Mặt vòng khắccác chòm saobằng chấm bạc nối nét. Đỉnh vòng có mộtlưỡi liềm bạcnhô lên. Hai bên bệ là 2 cột nhỏ cótượng chim(cánh khép, mỏ dài).
+Màu:đá trắng ngà#F2EEE2/#D8D2C0/#B0A890/#7A7460, khảm bạc#E8F0F8/#A8B8C8, tượng chim#C8C0AC.
+Trạng thái:
+_day: bên trong vòng trong suốt (thấy cảnh phía sau).
+_night: chòm sao khắc phát sáng bạc (glow 0,6).
+_fullmoon: bên trong vòng là lớpfx_moongate_portalatlas8 frame 256×256: bầu trời sao xanh đậm#0E1A3A/#24395E, sao#FFFFFF/#FFF0A0nhấp nháy, và từ frame 4 đến 6 thoáng hiệnbóng một đảo bay(silhouette#3A4A6Acó thác nước trắng nhỏ). Viền trong vòng có vòng sáng#FFF0A0.
+Hiệu ứng đi kèm:G16 (tia trăng) vàfx_golden_feather(lông vũ vàng rơi xoay, 8 frame 32×32,#F2D06B/#FFFBE0).
+           ☾       .-"""""-.     .'  ✦  ·  ✦'.    /  ·  ✦──✦  · \       chòm sao khắc bạc   |  ✦   [ ☁ ]  ✦ |      bên trong: portal (trăng tròn)    \ ·  ✦   ·  ✦ /     '.  ✦──✦  .'  [🕊]  '-.___.-'  [🕊]     ▁▁▁▁▁▁▁▁▁▁▁▁▁         bệ 7 bậc
+C22 ·lm_root_lantern— Đèn Rễ (quanh Cây Mẹ) ·P1
+Kích thước:192×192.
+Hình dạng:cột rễ gỗ bạc xoắn cao 1,6 đv, đỉnh nở thànhchén hoa gỗ4 cánh.
+Trạng thái:_off(chén tối, cánh khép hờ) →_charging(4 frame, cánh mở dần, sáng 0 → 100%) →_on(trong chén có quả cầu lửa lam 16 px, cánh mở hẳn, glow 1,0).
+Màu:gỗ bạc như Người Hóa Mộc; lửa như A02.
+C23 ·lm_border_gate— Cổng Biên Giới ·P2
+Kích thước:384×384.
+Hình dạng:2 trụ đá Lam Ấn, vòm gỗ cổ khắc ký hiệu nguyên tố của vùng phía sau (Đông: sóng, Nam: lửa, Bắc: tuyết, Tây: mắt).
+_sealed:rễ đen có gaiquấn kín, mắt rễ đỏ mờ. Giữa cổng là màng sương tím#5A4E66alpha 60%, cuộn 4 frame.
+_open:rễ khô màu xám#6A625A, rủ xuống, màng sương mất.
+Biến thể theo hướng:chỉ đổi ký hiệu trên vòm (4 lớp ký hiệu 32×32).
+C24 ·lm_cave_crystal_entrance— Miệng Hang Tinh Thạch ·P2
+288×288. Dựa trêncave_entrancecó sẵn nhưng đá granite#8A8E98/#5A5E68. Cụm pha lê lam-tím#C8B8FF/#8C7BE0/#5A4DB0mọc ở mép trên và hai bên. Ánh sáng hắt ra từ lòng hang (glow#9FF3ECalpha 40% ở đáy cửa).
+C25 ·lm_observatory_scope— Kính ngắm đỉnh núi ·P3
+192×192. Đài đá tròn, ống kính đồng#D49A4A/#B07A3Adài 70 px trên chân 3 càng, thấu kính có 1 điểm sáng#E8FFFF.
+C26 ·lm_spirit_hollow— Hốc Mộc Linh ·P1
+Kích thước:384×448.
+Hình dạng:gốc sồi khổng lồ đã chết, cao khoảng 5 đv, đỉnh gãy lởm chởm. Thân rỗng cócửa tròn36 px với khung gỗ non vàrèm lá. Quanh thân cócầu thang nấm(5 nấm kệ bám thân tạo bậc xoắn), 2 ban công bằng lá lớn,4 đèn nấmtreo bằng dây leo,4 chuông vỏ hạttreo ở cành thấp (cho câu đố).
+Màu:gỗ chết#8A7A64/#6A5A48/#4A3E32, rêu#3E9C35, nấm kệ#F2E6C8/#D8C49A/#A8906A, đèn nấm#FFF8D8(glow), đốm#9FF3EC, rèm lá#9EDF25, chuông#C9A35A.
+Glow:đèn nấm, cửa tròn (ánh vàng ấm#FFE8A0bên trong), đốm nấm.
+Chuông:4 sprite riênglm_seed_bell_1..4(32×48), mỗi cái 3 frame lắc (trái, giữa, phải). Khi kêu thì phát G-phụfx_note(nốt nhạc lam 16×16, 4 frame bay lên).
+C27 ·lm_hunter_camp_set— Bộ trại thợ săn ·P2
+prop_tent_torn256×192: lều da#A88A64/#7A6244, rách 2 chỗ lộ khung gỗ.
+prop_hide_rack192×192: giá phơi trống.
+prop_ash_symbol128×64: decal đất, ấn Hư vẽ bằng tro#3A3630trên vỏ cây (sprite gắn thân cây).
+Bếp nguội: dùngcampfirecó sẵn, thêm lớp xám (tint).
+C28 ·lm_mother_tree(_sleep,_awake) —Cây Mẹ Khởi Nguyên·P1
+Kích thước:768×960mỗi trạng thái. Đề xuất tách 3 lớp để engine dither tán khi người chơi đi dưới gốc:
+_roots768×256: rễ và gốc, có hốc vòm.
+_trunk384×640: 3 thân xoắn.
+_canopy768×512: tán.
+Hình dạng:
+Rễ:4 rễ lớn tỏa về 4 hướng, mỗi rễ dày 40–60 px, cong lên rồi cắm xuống đất tạo thành vòm (người đi qua được dưới 2 vòm). Hốc gốc hình vòm 80×100 px ở giữa, bên trong tối.
+Thân:3 thân quấn nhau xoắn ốc 1,5 vòng, tổng rộng khoảng 200 px ở gốc và thon dần.Vân runekhắc chìm chạy dọc theo đường xoắn (khoảng 30 rune nhỏ 8×8).
+Tán:5–7 cụm lá tròn lớn (giống cụm lá sồi có sẵn nhưng to gấp 4), tầng tầng. Rìa tán códây leo phát sángrủ xuống (6 sợi dài 60–120 px).
+Màu_sleep:vỏ#B8B4A8/#9A958A/#6E6A60/#45423C, rãnh rune tắt#3A3630, lá xám-xanh#9AB8AE/#7FA89A/#557A6E/#2F4A42, dây leo#6A8A80.
+Màu_awake:vỏ ấm hơn#C8C0B0; lá#C8F08A/#9EDF25/#3E9C35/#0F6538, mỗi cụm có 3–5 lálam#72C9C1; dây leo#9FF3EC.
+Glow_awake:vân rune (#9FF3EC), dây leo, hốc gốc (Hạt Khởi Nguyên sáng#E8FFFF), khoảng 40 đốm lá phát sáng nhỏ trong tán.
+Ánh sáng:mặt trái thân và cụm lá trái sáng hơn 2 nấc. Bóng tán (vẽ trên thân, không vẽ dưới đất) đậm ở 1/3 trên của thân.
+Normal map:thân là khối trụ xoắn (dải R xoay theo xoắn); tán là các khối cầu (mỗi cụm như một quả cầu normal).
+Hiệu ứng:G17 (hạt sáng bay),fx_slow_leaves(lá rơi chậm, 8 frame 32×32, xoay).
+              .-~~~~~~-._.-~~~~-.         .-~~(  ☘  ✧   )(  ✧  ☘ )~~-.        tán: cụm lá + đốm sáng        (  ✧   )~~-._.-~(   ✧    ✧   )         '-.(  ☘   ✧  )(  ✧   ☘  ).-'            '~~~|~|~|~~~~|~|~|~~~'   ⌇ ⌇     dây leo sáng rủ                 \\ \\ // //                  \\ ᛉ //                      3 thân xoắn + vân rune                   )) ((                  // ᛘ \\          ___..--//  ▄▄  \\--..___             hốc gốc (Hạt)     ~~~~( rễ  )~~~ █  █ ~~~( rễ )~~~~
+8.D — Thiên nhiên & tài nguyên phép thuật
+TNTN mới dùng đúng conventionnature_*: icon 320 + world 192 + normal, đặt vàov37/và khai báo trongnatureArtDirectory.
+D01 ·nature_lam_crystal_s/m/l— Lam Tinh (nguồn khai thác) ·P1
+Kích thước:_s192×192 (cao 50 px),_m192×192 (cao 90 px),_l256×320(cao 220 px, khoảng 4 đv, dùng ở hang lớn và Rừng Đá Lơ Lửng).
+Hình dạng:cụm tinh thểlục giác dài, đầu nhọn, mọc chéo từ một khối đá gốc._scó 3 tinh thể,_mcó 5,_lcó 7 và một tinh thể chính nứt dọc.
+Màu (5 nấc):#E8FFFF(highlight) ·#9FF3EC(mặt sáng) ·#72C9C1(mặt giữa) ·#367D7A(mặt tối) ·#1F4C4F(viền). Đá gốc#5B6577.
+Vẽ mặt tinh thể:mỗi tinh thể có 3 mặt thấy được (trái sáng, giữa, phải tối). Mỗi tinh thể có 1 đường highlight dọc 1 px. Bên trong có 2–3vết nứt sáng#FFFFFF.
+Glow:toàn bộ tinh thể ở 0,7; lõi tinh thể_lở 1,0. Code cho“thở”theo sin với chu kỳ 3 giây (±0,2).
+Khi khai thác:dùng G10 (vỡ tinh thể). Sau 5 đòn thì đổi sang sprite_depleted(chỉ còn gốc đá với 1 mẩu tinh thể mờ).
+D02 ·nature_blue_bell— Hoa Lam Tinh ·P1
+192×192; bụi hoa cao khoảng 0,6 đv (khoảng 40 px). 5–7 cành mảnh#3E9C35. Hoa chuông rủ (6×8 px mỗi hoa), cánh#8FA8FF/#6F8BE8/#4A5FC0, nhị trắng. 3–4chấm phấn sáng#CFEFFF(glow).
+Animation:gió 4 frame (cành lệch 1–2 px). Ban đêm phấn tách thành hạt bay (G-phụ).
+D03 ·nature_moon_lotus(_bud,_bloom) — Sen Trăng ·P2
+192×192. Hai lá sen tròn#2F7A4A/#1F5A34nổi trên nước (gân lá sáng#4F9A6A).
+_bud: búp hồng-trắng khép kín.
+_bloom: 8 cánh trắng ánh xanh#F6FBFF/#E6F6FF/#A7D8E8, tâm vàng#F2E6A0, glow (cánh 0,4, tâm 0,8). Có 3 hạt sáng bay lên (dùng chung G17 thu nhỏ).
+D04 ·nature_rot_mushroom— Nấm Mục ·P1
+192×192. Cụm 4 nấm mũ chuông tím-đen#5A3A6B/#3A2A44/#231A2A, đốm độc vàng-chanh#C9D23A(glow 0,3), chân trắng bẩn#C8C0B0. Có giọt nhựa đen nhỏ giọt (animation 4 frame: giọt hình thành, dài ra, rơi, biến mất).
+D05 ·nature_giant_root— Rễ khổng lồ ·P1
+Kích thước:384×192. Rễ hình vòng cung dài khoảng 2 ô theo trục chéo, cao 70 px, hai đầu cắm xuống đất.
+Màu:vỏ bạc#B8B4A8/#8E8A80/#5F5A52, vân xanh lam (glow 0,3 ngày, 0,8 đêm khi có Tàn Lửa). Rêu lốm đốm.
+Biến thể:_dry(khô, chặt được, màu#9A8A70, không có vân),_arch(vòm cao 120 px để đi qua, dùng ở Cây Mẹ).
+D06 ·nature_dead_tree_swamp— Cây chết đầm ·P2
+192×192 (cây cao khoảng 4 đv). Thân xám trắng#C8C4B8/#A8A498/#7A7668, cành trơ xoắn, rêu Tây Ban Nha#8A9A6A/#5A6A40rủ thành dải. Chân ngâm bùn với vệt nước#4B4A2E.
+D07 ·nature_lily_pad— Lá súng ·P3
+192×192. 3 lá súng#3A8A4A+ 1 hoa hồng nhạt#F2B8C8. Vòng gợn nước 4 frame.
+D08 ·fx_waterfall+fx_waterfall_reverse— Thác Tơ Bạc ·P1
+Kích thước:atlas768×384=8 frame 96×384(rộng khoảng 3,5 đv, cao khoảng 14 đv, phủ 3–4 tầng vách). Chạy 12 fps.
+Hình dạng:dải nước rơi; mép trên cong ra khỏi mép vách 6 px. Thân thác gồm 5–7sọc dọccó độ dài khác nhau.
+Màu:#F2FBFF(bọt, sọc sáng),#C8ECFA,#8FD0EA,#5BA8D0,#2F6A90(khe tối giữa các sọc). Có 2–3 sọc mangánh lam phép#9FF3EC.
+Frame (xuôi):mỗi frame các sọcdịch xuống 6 px. Sọc chạm đáy thì quay lại từ đỉnh (vòng lặp liền mạch 48 px).
+_reverse(Thác Ngược, 18:00–18:30):cùng sọc nhưng dịchlên6 px mỗi frame. Mỗi frame có thêm 4–6giọt tách khỏi đỉnhbay lên thành hạt sáng#9FF3EC. Màn nước mỏng dần: alpha 100% giảm còn 40% qua 30 frame chuyển tiếp (code lerp).
+Glow:sọc lam, ở mức 0,4.
+fx_waterfall_foam:6 frame 160×64. Bọt trắng tròn#F2FBFF/#C8ECFAbung ra ở chân thác, cùng 3 đốm sương bay.
+fx_rainbow:1 frame 192×96, cầu vồng mờ alpha 30%, chỉ hiện 06:00–09:00.
+D09 ·nature_black_root— Rễ Mục có gai ·P1
+256×128. Rễ đen bò sát mặt đất, có gai, 2–3“mắt”đỏ. Màu#231A1F/#3A2A33/#5A3A6B(gai), mắt#C8324A(glow, nhấp nháy 2 frame).
+Animation:“thở”4 frame (rễ phồng xẹp 1 px).
+Khi đốt:G19, sau đó chuyển sang_burnt(than#2A2420, khói xám).
+D10 ·nature_ice_memory— Băng Ký Ức ·P3
+192×192. Khối băng trong#E0F6FF/#BFE8FF/#5C8FB8, bên trong cócảnh nhỏ(silhouette một người mặc áo choàng đứng trước cây lớn) màu#3A5A7A. Có 2 hạt sáng. Glow 0,5.
+D11 ·nature_snow_pine— Thông phủ tuyết ·P3
+Biến thể củanature_pine: thêm lớp tuyết#FFFFFF/#DCEAF4trên mỗi tầng lá. Kiểm lại thư viện v13 trước khi vẽ, có thể đã có.
+8.T — Ô mặt đất (atlas 128×128, ô 32×32)
+Quy tắc:vẽnhìn thẳng từ trên xuống(engine dán lên mặt ô). Phần sẽ được tô màu theo biome thì vẽthang xám(#FFFFFF→#C8C8C8→#9A9A9A→#6E6E6E). Phầngiữ màu cố định(hoa, rune) cần một atlas màu riêng (gợi ý:tile_*_color.png). Mỗi loại có 4 biến thể để ghép không lặp, và các cạnh phảiliền mạch(tileable).
+Mã
+File
+Ưu tiên
+Mô tả từng biến thể
+T01
+tile_cobblestone
+P1
+Đá cuội 5–8 px, kẽ tối 1 px#6E6E6E, mỗi viên có highlight trái-trên. Biến thể 3 có viên vỡ, biến thể 4 có cỏ ở kẽ
+T02
+tile_ancient_flagstone(+_rune)
+P1
+Phiến đá vuông 14–16 px, nứt chéo, cỏ ở kẽ._rune(màu cố định): rune khảm đá lam#72C9C1trong phiến, glow khi gần Vòng Đá
+T03
+tile_swamp_mud
+P1
+Mảng bùn loang, vũng nhỏ có highlight 1 px, vài cọng rơm. Biến thể 4 có bọt đen nhỏ
+T04
+tile_flower_meadow
+P2
+Cỏ thấp + đốm hoa 1–2 px (màu cố định: lam#6F8BE8, hồng#F2A8B8, trắng)
+T05
+tile_snow
+P3
+Tuyết, vết lõm, lấp lánh 1 px, cỏ lấp ló ở biến thể 3–4
+T06
+tile_farmland
+P2
+Luống đất cày song song, chạy chéo 45°
+T07
+fx_leyline_decal
+P1
+Decal Linh Mạch, 64×64 ×6 mảnh ghép (thẳng, cong, chữ T, chữ thập, đầu mút, Nút). Đường sáng 2 px#9FF3EClõi trắng, quầng 3 px alpha 30%. Chỉ hiện ban đêm khi có Tàn Lửa
+8.E — Quái, boss & sinh vật
+Khung chung:atlas256×384(ô 64, 4×6), hàng 0–2 di chuyển (trước/ngang-phải/sau), hàng 3–5 hành động (trước/ngang/sau). Kèm icon 320 và world 192 cho bách khoa. Boss dùng512×768(ô 128).
+E01 ·monster_slime_moss— Slime rêu ·P1
+Base:dựa trênv3/slime.png(slime xanh dương có mắt), cao khoảng 26 px trong ô 64.
+Màu:thân#A8E070(highlight) /#7FBF4A/#4F8F2E/#2F5A1E(viền), bên trong hơi trong (2 pixel highlight trắng-xanh). Trên đầu mọcchồi 2 lá#3E9C35và 3 đốm rêu#18331C. Mắt hiền: 2 chấm đen, má hồng#F2A8A8.
+Hàng di chuyển (4 frame):f1 dẹt (rộng 30, cao 22); f2 co lên (rộng 26, cao 28); f3 bật lên 4 px; f4 rơi xuống và dẹt lại. Chồi lá lắc theo nhịp.
+Hàng hành động:f1 phồng to 120%; f2 nhảy lên 8 px; f3 đập xuống, dẹt 140% kèm 3 giọt bắn; f4 hồi.
+Biến thể“quang hợp”(đứng yên):dùng f1 và lá xòe ra.
+E02 ·monster_slime_bog— Slime bùn ·P1
+Màu:thân nâu-đen trong mờ#6A5A44/#4B3A2E/#2E2420, bên trong cólá mụctrôi (2 lá#7A6A3A). Mắt đỏ cam#E8743A(glow 0,5). Gân tím#5A3A6Bmờ.
+Di chuyển:như E01, thêmgiọt bùnrơi ở f3–f4. Để lại vệtfx_mud_trail(decal 32×16, mờ dần trong 3 giây).
+Hành động:phun bùn: f1 co, f2 há miệng (vùng tối), f3 phun một cục bùn (đường đạn riêng 16×16), f4 hồi.
+E03 ·boss_slime_king_rot— Vua Slime Mục ·P1
+Atlas:512×768, ô 128×128. Thân cao khoảng 100 px (khoảng 3 đv) trong ô 128.
+Hình dạng:slime khổng lồ hình giọt dẹt. Bên trong thân trong suốt thấylõi đỏ(24 px, đập nhịp).Vương miệntrên đỉnh làm từ rễ đen xoắn và 3 mảnh đá đền vỡ có rune tắt. 5 mắt nhỏ không đều (2 to, 3 nhỏ). Bề mặt có mặt nạ trắng nhỏ dính vào một bên (gợi ý Giáo phái).
+Màu:thân#7A4E8A(highlight) /#4A2E5A/#2A1A33/#14101C(viền), độ trong (có thể vẽ pha nền#1A1420), lõi#FF6A7A/#C8324A/#7A1A2A, mắt#FFD0D8với con ngươi#C8324A, rễ vương miện#231A1F.
+Glow:lõi (đập 1,2 giây), mắt, gân tím#B080E0.
+Hàng 0–2 (di chuyển, 4 frame):trườn: co ↔ giãn; vương miện lắc lệch pha.
+Hàng 3–5 (đòn nhảy đập):f1 co xuống 70% (báo đòn); f2 bật lên khỏi khung, chỉ thấy phần dưới; f3 đập xuống, thân dẹt 150%, bùn bắn 8 giọt; f4 hồi.
+Thêm (atlas phụ 512×128, 4 frame):_split, thân tách ra 3 khối nhỏ (pha 2);_core_exposed, lớp ngoài mỏng đi, lõi to gấp 1,5 lần (pha 3).
+VFX đi kèm:G20 (sóng bùn), đường đạn nhựa đenfx_rot_glob(4 frame 32×32).
+         ╱╲╱▓╲╱╲            vương miện rễ + đá đền     .-~~~~~~~~~~~~-.   .'  ◉   o    ◉   '.      5 mắt  (    o   (♥)    o   )     lõi đỏ đập (glow)  (   ~gân tím~   [◌]  )    [◌] mặt nạ dính   '-.____________.-' ~~~bùn~~~~~~~~~~~bùn~~~
+E04 ·boss_root_guardian— Thủ Hộ Rễ ·P1
+Atlas:512×768, ô 128. Thân cao khoảng 115 px (khoảng 3,5 đv).
+Hình dạng:golem 2 chân. Thân gỗ bạc xoắn như Cây Mẹ.Giáp đá rêuở vai và ngực (đá Lam Ấn có rune Thạch). Đầu là khối gỗ cóhốc mặt tốivà2 mắt lamsáng. Tay trái to như khiên gỗ;tay phải là bó rễ dài(quét được 8 đv). Lưng mọc một chồi cây nhỏ có lá.
+Màu:gỗ#C8C0B0/#9A958A/#6E6A60/#45423C, giáp đá#7D8799/#5B6577, rêu#3E9C35, mắt#E8FFFF/#9FF3EC. Khi bị Mục: vệt tím#5A3A6Btrên khớp và mắt có viền đỏ#C8324A.
+Hàng di chuyển:bước nặng (f2 và f4 rung 1 px, có bụi).
+Hàng đòn (quét rễ):f1 kéo tay rễ ra sau; f2 vung, rễ kéo dài; f3 rễ duỗi hết sang ngang khung (vượt khung, vẽ trên atlas phụ 256×128); f4 thu về.
+Atlas phụ (512×128, 4 frame mỗi trạng thái):_roar(gầm, lá bung ra),_cry(nhựa lam chảy từ mắt; pha 2),_kneel(quỳ xuống rồi hóa rễ, cảnh kết).
+Lớp khiênfx_leaf_shield_boss:6 frame 160×160. Vòng lá xanh#9EDF25/#3E9C35xoay quanh boss, có viền sáng lam.
+E05 ·monster_wolf_alpha— Sói Bạch Mao ·P2
+Base:v11/animal_wolf.png, phóng to vẽ lại khoảng 120% (vẫn ô 64, sói chiếm gần kín ô).
+Màu:lông#F2F4F8/#E6E8EE/#B8BCC8/#7A7E8C, viền#3A3E4A,sẹoqua mắt trái#C84A3A, mắt#F2C84A. Khi nhiễm Mục (trăng tròn) mắt đổi sang#C8324A+ glow. Bờm dày ở cổ.
+Hàng hành động:lao cắn (f1 hạ thấp, f2 bật, f3 há mõm, f4 tiếp đất). Thêm hàng phụhú(atlas 256×64, 4 frame: ngẩng đầu → há miệng → hơi thở trắng → hạ đầu).
+E06 ·monster_eel_lord— Lươn Chúa ·P2
+Base:recolor và vẽ thêm từv35/animal_giant_eel-atlas.png.
+Màu:#4A3A6B/#2E2440/#1A1428, bụng#8A7AA8, vây lưng đỏ#C8324A,râu dài phát sángở đầu râu#9FF3EC(glow). Vảy bạc lấp lánh 1 px#E8F0F8rải rác (gợi ý F1, liên hệ Nàng Triều).
+Hàng hành động:trồi lên khỏi nước (f1 chỉ thấy bọt, f2 đầu nhô lên, f3 há miệng, f4 lặn xuống). Đi kèmfx_splash6 frame 96×64.
+E07 ·creature_wisp— Ma trơi lam ·P1
+Atlas:256×128, ô 64, 4 frame × 2 hàng (bay / tan biến).
+Hình dạng:đốm lửa giọt nước ngược (đầu tròn ở dưới, đuôi nhọn lên trên và lượn), cao 20 px, có 2 mắt chấm trắng.
+Màu:lõi#FFFFFF, thân#C8FFE8→#9FF3EC→#72C9C1, đuôi alpha giảm dần.
+Hàng bay:đuôi lượn trái → giữa → phải → giữa, thân lên xuống 1 px.
+Hàng tan biến:thân vỡ thành 6 hạt rồi tắt dần.
+Đi kèm:fx_wisp_trail(G22).
+Render:additive, không normal.
+E08 ·monster_rot_shade— Hồn Mục ·P2
+Atlas 256×384. Bóng người cao 48 px bằngsương tím,mặt trắng trơnnhư mặt nạ (không mắt), tay dài quá gối. Chân tan thành khói.
+Màu:sương#5A4E66/#3A2E46(alpha 70%), mặt#F2F0EA, viền đỏ mờ#C8324Aquanh mặt.
+Hành động:vươn tay chụp (f1 thu, f2 duỗi dài, f3 cào, f4 tan một phần).
+Hiện / ẩn:4 frame phụ (sương tụ lại thành người và ngược lại).
+E09 ·monster_bog_toad— Cóc đầm ·P3
+Atlas 256×384. Cóc to bằng lửng. Da xanh xám sần#6A7A5A/#5A6A4A/#3A4A2E, bụng vàng#D8C86A, mắt lồi vàng.Hành động:lè lưỡi dài (lưỡi hồng#E87A8Avẽ trên atlas phụ 256×64, dài 2 đv).
+E10 ·fx_firefly— Đom đóm ·P2
+64×16, 4 frame 16×16. Thân 2×2 px#E8FF8A, quầng 1 px alpha 50%. Nhấp nháy: sáng → mờ → tắt → mờ.
+E11 ·creature_butterfly— Bướm lam ·P3
+64×16, 4 frame vỗ cánh. Cánh#6F8BE8/#4A5FC0, thân đen.
+E12 ·creature_spirit_deer— Linh Lộc ·P2
+Base:atlasanimal_deer(v11), vẽ lạitrong suốtmột tông#E8FFFF/#9FF3EC/#72C9C1(alpha 70%). Sừng phân nhánh cóđốm sángở đầu nhánh. Chân để lạidấu chân sáng(decal 16×8, mờ dần trong 2 giây).
+Render:additive; có G17 hạt nhỏ quanh thân.
+8.F — Vật phẩm (icon 320 + world 192 + normal; vật phẩm phép có thêm glow)
+Quy tắc icon 320:vật nghiêng 3/4 hướng phải-lên. Viền 2 px (icon to nên viền dày hơn sprite thế giới). Ánh sáng trên-trái. Highlight dạng3 pixel chéotrên mặt sáng. Vật phép có quầng sáng nhẹ ngay trong icon (alpha 30%), vì icon không chạy qua engine.
+Mã
+ID
+Ưu tiên
+Hình dạng
+Màu hex theo phần
+Glow / ghi chú
+F01
+beacon_ember— Tàn Lửa
+P1
+Lồng đồng nhỏ hình giọt nước (6 nan), bên trong một hòn than hình giọt có lửa lam
+Đồng#D49A4A/#B07A3A/#7A4A1A; than#2A2A30; lửa#E8FFFF/#9FF3EC/#72C9C1
+Lửa glow 1,0. World sprite lơ lửng nhún 2 px (4 frame)
+F02
+seal_shard_1/2/3— Mảnh Ấn Lam
+P1
+Pha lê giọt nước 3 mặt dài khoảng 40 px (icon 220 px), khắc ①ngọn lửa, ②sóng, ③núi
+#E8FFFF/#9FF3EC/#72C9C1/#367D7A/ viền#1F4C4F; ký hiệu khắc#FFFFFF
+Glow 0,8, ký hiệu 1,0
+F03
+origin_seed— Hạt Khởi Nguyên
+P1
+Hạt tròn to bằng nắm tay, vỏ bạc có vân xoắn 3 đường, một chồi 2 lá non
+Vỏ#E0DAD0/#C9C4B8/#9A958A; vân#9FF3EC; lá#9EDF25/#3E9C35
+Vân glow nhịp 3 giây
+F04
+rot_core_purified— Lõi Mục tinh lọc
+P1
+Viên ngọc tròn hồng trong suốt, bên trong một xoáy trắng
+#FFD0D8/#F28A9A/#C8324A; xoáy#FFFFFF
+Glow 0,6
+F05
+black_sap/lam_sap— Nhựa Đen / Nhựa Lam
+P1
+Giọt nhựa đặc to trong chén lá cuộn
+Đen#1A1420/#2A1A33/ gân#5A3A6B; Lam#C8FFE8/#9FF3EC/#367D7A; chén lá#3E9C35
+Nhựa Lam glow
+F06
+journal_page— Trang nhật ký
+P1
+Tờ giấy da cuộn một góc, 6 dòng chữ, vết máu nhỏ
+Giấy#EEDFB0/#C9B27A; chữ#5A3A24; máu#8A2A2A
+—
+F07
+old_map— Bản đồ cũ
+P2
+Da cuộn mở một nửa, vẽ vòng đá và 3 dấu X đỏ
+#D8C49A/#A8906A; mực#3A2A20; X#C84A3A
+—
+F08
+village_charter— Hiến Chương Làng
+P2
+Cuộn giấy, dấu sáp đỏ in ngọn lửa, ruy băng xanh
+Giấy#F2E6C8; sáp#B33A2E; ruy băng#3A6FB0
+—
+F09
+rune_stone_<ấn>×8 — Đá Ấn
+P1
+Viên đá dẹt bo tròn cỡ lòng bàn tay, khắc 1 rune ở giữa (8 file, cùng khung)
+Đá#A9B3C4/#7D8799/#5B6577; rune#9FF3EC
+Rune glow 1,0. Dùng xong thì đá nứt (F09_used, xám)
+F10
+root_staff— Gậy Rễ (vật dẫn phép)
+P1
+Gậy gỗ bạc dài, xoắn 2 vòng ở đầu ôm một Lam Tinh bát diện, chuôi quấn dây
+Gỗ#C8C0B0/#9A958A/#6E6A60; tinh thể như F02; dây#7A5418
+Tinh thể glow.Thêm sprite cầm tay64×64 (theo conventionweapons, giốngwood_sword)
+F11
+lam_crystal_shard/lam_crystal
+P1
+Vụn: 3 mảnh nhỏ lục giác. Thô: một tinh thể lục giác dài
+Như D01
+Glow
+F12
+blue_bell/moon_lotus/rot_mushroom(đã hái)
+P1/P2/P1
+Một cành hoa chuông; một bông sen; một cụm nấm
+Như D02 / D03 / D04
+Hoa lam và sen có glow nhẹ
+F13
+white_mask— Mặt nạ trắng
+P1
+Như C17
+Như C17
+Ấn Hư glow đỏ
+F14
+golden_feather— Lông Vũ Vàng
+P2
+Lông vũ dài cong, sống lông trắng
+#FFFBE0/#F2D06B/#C8A040; sống#FFFFFF
+Glow 0,8, lấp lánh 2 frame
+F15
+silver_scale— Vảy Bạc
+P2
+Vảy hình quạt to bằng bàn tay, có vân đồng tâm
+#F2F6FA/#C8D8E0/#8AA0B0; ánh#4FA8E0
+Glow xanh biển 0,4
+F16
+amber_figurine— Tượng Thạch Nhân tí hon
+P2
+Tượng người đá vuông vức, ngực khảm hổ phách, 2 mắt hổ phách
+Đá#8A8070/#6A6052; hổ phách#FFD070/#E0A040
+Mắt glow (mở/nhắm 2 frame)
+F17
+bone_charm+red_sand_pouch
+P2
+Bùa: xương thú xâu chuỗi hạt đỏ. Túi cát: túi da có cát đỏ rơi ra
+Xương#E8E0C8; hạt#C84A3A; cát#C8743A/#8A3A1A
+—
+F18
+memory_fragment— Mảnh Ký Ức
+P2
+Mảnh hổ phách-băng hình lá, bên trong ánh sáng sepia
+#F2E0B8/#C8A878/ viền#8A6A40
+Glow 0,5
+F19
+mana_potion— Thuốc Linh Lực
+P1
+Lọ thủy tinh tròn nút bần, nước lam có đốm sáng
+Thủy tinh#D8F0F0alpha; nước#9FF3EC/#367D7A; nút#A87A4A
+Glow nước
+F20
+alpha_wolf_pelt/eel_lord_fang/ancient_wood
+P2
+Da sói trắng gấp; nanh tím cong; khúc gỗ bạc có vân lam
+Theo E05 / E06 / D05
+Gỗ cổ glow vân
+F21
+firefly_jar— Đèn lọ đom đóm
+P3
+Lọ thủy tinh có dây treo, 5 chấm vàng-xanh
+Như F19 +#E8FF8A
+Glow, nhấp nháy 4 frame. Có thể làm nội thấtfurn_firefly_jar
+F22
+elder_ring— Nhẫn Giữ Đèn
+P3
+Nhẫn đồng có mặt ngọn lửa lam nhỏ
+#D49A4A; lửa#9FF3EC
+Glow
+F23
+hunter_bow_good— Cung của Khải
+P3
+Cung gỗ sừng, chuôi quấn da
+#8A5A2A/#E8E0C8/#4A3220
+—
+8.G — VFX phép thuật
+Quy ước VFX:dải ngang trongv37/fx/, nền trong suốt, renderadditive(trừ G12, G13, G20 dùng alpha thường). Màu phép theo nguyên tố (bảng 1.4); trong Chương 1 chủ yếu dùngMộc-Lam#E8FFFF/#9FF3EC/#72C9C1/#367D7A. Mỗi VFX ghi: kích thước ô · số frame · fps · việc của từng frame.
+G01 ·fx_cast_circle— Vòng niệm ấn dưới chân ·P1
+Ô 128×64(elip dẹt theo mặt đất isometric 2:1),8 frame, 12 fps.
+Hình:2 vòng tròn đồng tâm. Giữa 2 vòng có 8 rune nhỏ (6×6), ở tâm là rune đang dùng (12×12).
+Frame:1 chấm sáng ở tâm → 2 vòng trong lan ra 50% → 3 vòng trong đủ, vòng ngoài 50% → 4 vòng ngoài đủ, rune hiện mờ → 5 rune sáng hết → 6 cả vòng xoay 15° → 7 xoay 30°, sáng nhất → 8 mờ 50% (giữ frame 6–8 lặp lại khi đang niệm).
+G02 ·fx_rune_glyph_float×8 — Rune bay lên khi kích hoạt ·P1
+Ô 32×48,6 frame, 10 fps, mỗi rune 1 dải.
+Frame:1 rune hiện từ mặt đất (alpha 30%) → 2 bay lên 6 px, alpha 70% → 3 bay lên 12 px, sáng nhất, có viền trắng → 4 bay lên 18 px, phồng 110% → 5 bay lên 24 px, tách thành 4 hạt → 6 hạt tan.
+G03 ·fx_spell_light_orb— Ánh Lam (quả cầu sáng) ·P1
+Ô 32×32,6 frame, 8 fps, lặp. Lõi 6 px trắng, quầng#9FF3ECr 12 px, 4 tia nhỏ xoay. Frame xoay tia 15° mỗi frame, lõi nhịp 1 px.
+Thêmfx_light_orb_spawn6 frame (từ G02 chuyển thành quả cầu).
+G04 ·fx_grow_burst— Gọi Mầm ·P1
+Ô 96×96,8 frame. 1 vòng sáng xanh lá-lam bùng từ đất → 2–3 6 chồi lá non bung lên (#9EDF25) → 4–5 lá xoay bay lên, hạt sáng → 6–8 tan thành phấn lam.
+G05 ·fx_leaf_shield— Khiên Lá ·P1
+Ô 96×96,8 framelặp + 4 frame vỡ. 8 chiếc lá (8×5 px,#9EDF25/#3E9C35, viền sáng#C8FFE8) xoay quanh người theo elip. Mỗi frame xoay 45°/8 = 5,6°; lá phía sau người vẽ mờ hơn 40%.
+Vỡ (_break):lá tung ra 8 hướng, xoay và mờ dần.
+G06 ·fx_root_bind— Rễ Trói ·P1
+Ô 96×96,8 frame. 1 đất nứt (vết nứt tối) → 2–3 3 rễ bạc trồi lên, ngọn cong → 4–5 rễ quấn quanh mục tiêu (vẽ phần trước và phần sau tách lớp) → 6 giữ, rune Rễ sáng → 7 rễ khô xám → 8 rễ vỡ vụn.
+G07 ·fx_blue_fire_bolt+_impact— Tia Lửa Lam ·P1
+Bolt:ô48×24,4 framelặp. Đầu lửa tròn 10 px lõi trắng, đuôi lửa lam 30 px lượn, có 2 tia lửa nhỏ.
+Impact:ô96×96,7 frame: chớp trắng → vòng lửa lam lan ra → 6 tia lửa bắn → khói lam → tan.
+Biến thể nguyên tố(sau này): Hỏa (cam), Băng (trắng-xanh), Ảnh (tím).
+G08 ·fx_reveal_pulse— Mắt Mạch ·P1
+Ô 256×128(elip mặt đất),10 frame. Một vòng sóng mảnh lan từ tâm ra rìa (r tăng 10% mỗi frame), viền sóng có ký tự rune nhỏ. Đồ vật lộ ra được tô viền sáng bằng shader (không cần vẽ). Kèmfx_eye_glyph(ấn Nhãn 48×48 hiện trên đầu người chơi, 4 frame).
+G09 ·fx_teleport— Cửa Lam / Trụ Lam ·P1
+Ô 96×160,12 frame.
+Đi: 1–3 cột sáng mảnh từ đất lên, nhân vật trắng dần (shader) → 4–6 cột dày lên, vòng rune ở chân → 7–9 cột co lại thành một tia và bắn lên trời → 10–12 hạt rơi lả tả.
+Đến: chạy ngược 12 → 1.
+G10 ·fx_crystal_shatter— Vỡ tinh thể ·P1
+Ô 96×96,8 frame. Chớp sáng → 6 mảnh lục giác bắn ra theo parabol, xoay → mảnh rơi và tan thành bụi sáng. Dùng khi khai thác Lam Tinh và khi giải câu đố gương.
+G11 ·fx_puzzle_success— Giải đố thành công ·P1
+Ô 160×160,12 frame. Vòng rune lớn hiện ở giữa → xoay → bùng sáng trắng → 3 giọt nước sáng (hình mảnh ấn) bay lên (dùng cho Vòng Đá) → tia sáng nhỏ rơi.
+G12 ·fx_rot_fog— Sương Mục ·P1
+Tile 256×256 liền mạch(alpha thường, 25–45%). Mảng xoáy pixel#5A4E66/#3A2E46, có 3–4“mắt”đỏ mờ#C8324Aalpha 20% ẩn trong sương. Code cuộn UV chậm vàkhoét lỗquanh nguồn Ánh Lam (r 6 đv).
+G13 ·fx_rot_bubble— Bọt Mục ·P2
+Ô 32×32,6 frame. Bọt đen nổi lên mặt bùn → căng lên → vỡ, bắn 3 giọt và một làn khói tím nhỏ.
+G14 ·fx_leyline_glow— Mạch sáng ·P1
+DùngT07(decal) cùng hạt“chảy”dọc mạch:ô 16×16, 4 frame(chấm sáng chạy theo đường). Code rải hạt dọc spline.
+G15 ·fx_light_beam— Tia sáng (câu đố gương, Thiên Cầu) ·P1
+Đoạn ghép 32×16,4 frame(dòng hạt chạy dọc tia). Lõi 2 px trắng, viền#9FF3EC3 px, quầng alpha 30%. Có thêm_hit(điểm chạm, 6 frame 48×48).
+G16 ·fx_moon_rays— Tia trăng ·P2
+Ô 128×384,6 frame. Cột sáng bạc-vàng nhạt#FFFBE0/#E8F0F8alpha 20–40%, rộng phía dưới, có bụi lấp lánh đi xuống. Dùng ở Vòng Đá (trăng tròn) và Cổng Nguyệt.
+G17 ·fx_tree_awaken/fx_motes— Hạt sáng bay ·P1
+Ô 64×128,10 frame, lặp. 6–10 hạt 1–2 px#E8FFFF/#9FF3ECbay lên lượn sóng, mờ dần ở trên. Bản tofx_tree_awaken_big(ô 256×384) cho cảnh Cây Mẹ thức.
+G18 ·fx_memory_sepia— Lớp ký ức ·P2
+Không phải sprite.Thông số shader: tint sepia (#F2E0B8nhân 60%), viền tối (vignette) 30%, hạt nhiễu phim 1 px. Vẽ thêmkhung viền9-slice 64×64 (góc có hoa văn rễ, màu#8A6A40) để bao màn hình khi ở trong giấc mơ.
+G19 ·fx_purify— Thanh tẩy / đốt rễ Mục ·P1
+Ô 96×128,10 frame. Lửa lam liếm từ dưới lên rễ đen → rễ cháy đỏ rồi xám → khói đen bốc lên, chuyển dần sang hạt lam → tan.
+G20 ·fx_boss_slam_wave— Sóng bùn của Vua Slime ·P1
+Ô 256×128(elip mặt đất),8 frame(alpha thường). Vòng sóng bùn nâu-tím#4B3A2E/#5A3A6Blan ra, mép có giọt bắn, để lại vệt ẩm mờ.
+G21 ·fx_root_eruption— Rễ trồi (đòn Thủ Hộ Rễ) ·P1
+Ô 64×96,8 frame. Vòng báo đỏ nhỏ trên đất (dùng vòng báo có sẵn của slime) → nứt đất → rễ nhọn đâm lên cao 70 px → rung → rút xuống.
+G22 ·fx_wisp_trail— Vệt ma trơi ·P2
+Ô 16×16,5 frame(hạt lớn dần rồi nhỏ và tắt). Code thả theo đường bay.
+G23 ·fx_beacon_safezone/fx_ward_ring— Vòng an toàn ·P1
+Ô 512×256(elip mặt đất),8 frame, lặp chậm 6 fps. Vòng mảnh#9FF3ECalpha 35% kèm 16 rune nhỏ chạy quanh (mỗi frame dịch 1/16 vòng). Code scale theo bán kính (đèn hiệu r 25, Trụ Ấn r 6, Trụ Lam r 2).
+G24 ·fx_lake_reflection— Phản chiếu thế giới khác (Hồ Gương Trăng) ·P2
+Ảnh 512×256vẽlộn ngược, màu nhạt (alpha 35%, tint#9FC8E0): silhouettetháp cao, cầu vòm, cây cổ thời Lam Ấn. Đặt dưới mặt nước hồ và cho gợn bằng shader. Bản_fullmooncó thêmcầu ánh sáng(dải sáng#E8FFFFnối bờ ra đảo).
+8.H — UI
+Mã
+File
+Kích thước
+Ưu tiên
+Mô tả chi tiết
+H01
+ui_mana_bar
+Khung 160×16 + fill 4×10
+P1
+ThanhLinh Lựcđặt dưới thanh máu/thể lực có sẵn. Khung gỗ bạc có 2 nút Lam Tinh ở 2 đầu; fill#9FF3EC→#367D7A(gradient 3 nấc), có hạt sáng chạy
+H02
+ui_rune_icons
+Sheet 9 × 32×32 (288×32)
+P1
+8 rune + Hư, glyph theo bảng 1.3, nét 2 px#9FF3ECtrên nền đá tròn#3B4756, viền#15211F. Có bản_locked(xám#5B6577, ổ khóa nhỏ)
+H03
+ui_spell_icons
+Sheet 7 × 48×48
+P1
+7 ấn chú: Ánh Lam (quả cầu sáng), Gọi Mầm (chồi lá), Khiên Lá (vòng lá), Rễ Trói (rễ quấn), Tia Lửa Lam (tia lửa), Mắt Mạch (mắt + sóng), Cửa Lam (cổng + tia). Nền khung đá, 2 rune nhỏ ghép ở góc dưới
+H04
+ui_map_icons_landmarks
+Sheet 21 × 16×16
+P1
+Icon cho 21 địa danh, thay ký tự ▦⚑▲○★ trongexpedition-map.ts. Nền vàng nhạt#EACB78(giống marker hiện tại), viền tối; di tích huyền bí có chấm lam ở góc
+H05
+ui_quest_tracker
+9-slice 48×48 (góc 16)
+P2
+Giấy da#EEDFB0, viền gỗ#815B40, góc hoa văn rễ; dấu tick lam cho bước đã xong
+H06
+ui_boss_bar
+320×24 + fill 4×12
+P2
+Khung đá khắc rễ; fill đỏ#C8324A→#7A1A2A; tên boss trên khung; bản khiên (fill lá#9EDF25) cho Thủ Hộ Rễ
+H07
+ui_region_banner
+9-slice 384×64
+P2
+Băng rôn vải#24395E, viền vàng#E8C35A, ở giữa có ấn nguyên tố của vùng; hiện khi vào địa danh
+H08
+ui_dialogue_box
+9-slice 48×48 + khung chân dung 136×136
+P3
+Gỗ và giấy; góc khung chân dung có ngọn lửa lam nhỏ
+H09
+ui_moon_phase
+4 × 24×24
+P2
+Không trăng / khuyết / bán nguyệt / tròn, màu bạc#E8F0F8trên nền#0E1A3A; đặt cạnh đồng hồ ngày
+H10
+ui_ley_balance
+120×20
+P2
+ThanhCân Bằng Mạchcủa lãnh địa: trái tím#5A3A6B(Mục), giữa xám, phải lam#72C9C1; kim chỉ hình lá
+H11
+ui_rune_bench_panel
+9-slice + ô ghép 3 × 40×40
+P2
+Giao diện Bàn Khắc Ấn: 2 ô rune + 1 ô Môi (tinh thể) → ô kết quả; đường nối sáng khi công thức đúng
+H12
+ui_world_map_frame
+512×384
+P3
+Khung bản đồ thế giới (roadmap) hình bông hoa 7 cánh. Cánh chưa mở thì phủ sương. Dùng khi mở chương mới
+8.V — Asset bổ sung theo kỹ thuật video (bản 1.1)
+Nhóm này thêm các asset mà kỹ thuật ởPhần 10cần. Quy chuẩn kích thước, normal map và lớp-glowtheo §1.3 như mọi nhóm khác.
+V01 ·nature_oak_autumn/nature_oak_bloom— Biến thể cây phá màu xanh ·P2[V4]
+Mục đích:phá cảnh“toàn xanh lá”(K20). Rải 8–12% cây sồi trong vòng 1–2 thành biến thể.
+Khung:sprite thế giới 192×192, gốc ở giữa đáy, cùng dáng sồi v6 hiện có để không lệch hitbox; 2 biến thể × (ảnh +-normal).
+Màu:thu: tán#D98A3A/#B8642A/#7A3E1E, thân giữ màu sồi gốc. Nở hoa: tán xanh gốc điểm 20–30 chấm hoa#F2C8D8/#E8A0B8.
+Ánh sáng:sáng từ trên-trái như mọi sprite (khớp sprite light [V9]).
+V02 ·nature_mushroom_glow_a/b/c— Nấm 3 màu ·P2[V4]
+Khung:192×192, cụm 3–5 cây nấm chiếm 1/3 dưới khung; ảnh +-normal+-glow.
+Màu:a lam#5FB8E8(gần Linh Mạch), b đỏ#C84A3Achấm trắng (rừng thường, có độc), c vàng#E8C860(vòng 2, ăn được).
+Glow:chỉ mũ nấm a phát sáng ban đêm (#8AD8FF, 40% độ đậm) để làm“đường mòn sáng”dẫn tới di tích.
+V03 ·creature_bee+prop_beehive— Ong và tổ ong ·P3[V2]
+Ong:atlas 64 px/ô, 4 khung bay (cánh lên/xuống), thân#E8C040sọc#3A2E1E, cánh#E8F4FF60% đục. Bay thành đàn 3–5 con quanh hoa Đồng Hoa, chỉ ban ngày.
+Tổ ong:192×192, treo trên cành,#C89A4A/#8A6A30, có 2 khung“ong ra vào”. Đánh rơi → mật ong + sáp, ong đuổi 5 giây.
+V04 ·fx_drop_shadow— Bóng tròn dưới chân ·P1[V3]
+Khung:64×32, elip đen#000000mép mềm, độ đậm 35%.
+Dùng:vẽ tại tầng mặt đất ngay dưới người chơi khi nhảy/rơi và dưới menhir lơ lửng; nhỏ và nhạt dần theo độ cao (100% → 60% kích thước khi cao 2 bậc).
+V05 ·ui_buff_*— Icon hiệu ứng có thời gian ·P1[V2]
+Khung:32×32 (vẽ ở 320 rồi thu như icon khác), 6 icon: Linh Lực (giọt lam), Canh Sen (bông sen), Giải Mục (lá xanh trên giọt tím), Ấm (ngọn lửa), Mật ong (giọt vàng), Lạnh (bông tuyết, hiệu ứng xấu viền đỏ).
+Vòng đếm:viền tròn#FFF2D6quét ngược chiều kim đồng hồ; 3 giây cuối nháy.
+V06 ·ui_map_landmark_*+ui_map_reveal_ring— Icon địa danh và vòng mở bản đồ ·P2[V1]
+Icon:24×24, 21 icon địa danh theo màu chủ đạo vùng (§10.7); trạng thái“chưa đến”là bản xám.
+Vòng mở:khi kích hoạt Trụ Lam, vòng sáng#7FD4FFlan ra r 60 trên bản đồ trong 1 giây.
+V07 ·prop_cave_mouth_s/m/l— Cửa hang 3 cỡ theo độ sâu ·P2[V1]
+Khung:192×192 (s), 256×192 (m), 320×256 (l), gốc ở giữa đáy, ảnh +-normal.
+Phân biệt:cửa nhỏ có rễ cây#6A5A44; vừa có cọc đá đánh dấu; lớn cóLam Tinh mọc ở mép#5FB8E8với-glow(báo hiệu hang sâu, giàu, nguy). Dùng cho Hang Rễ Cổ (s), cửa Mạch Ngầm (m), Hang Tinh Thạch (l).
+V08 ·creature_marsh_frog— Ếch đầm ·P3[V2]
+Atlas:64 px/ô, 3 hướng × (2 khung đứng phồng má, 4 khung nhảy). Thân#5A7A3A/#3E5A2A, bụng#C8C890, mắt vàng#E8C040.
+Hành vi:vô hại, nhảy xuống nước khi người chơi lại gần; kêu theo nhịp làm ambient đầm (AUD-07). Rơi chân ếch (thức ăn).
+8.Z — Tổng hợp số lượng asset
+Nhóm
+P1
+P2
+P3
+Tổng mục
+A — Đèn Hiệu & làng người chơi
+12
+3
+2
+17
+B — NPC & chủng tộc
+4
+8
+2
+14
+C — Di tích huyền bí
+19
+8
+1
+28
+D — Thiên nhiên & tài nguyên phép
+6
+2
+3
+11
+T — Ô mặt đất
+4
+2
+1
+7
+E — Quái, boss, sinh vật
+5
+5
+2
+12
+F — Vật phẩm
+12
+8
+3
+23
+G — VFX phép thuật
+19
+5
+0
+24
+H — UI
+4
+6
+2
+12
+V — Bổ sung theo video (1.1)
+2
+4
+2
+8
+Tổng
+87
+51
+18
+156 mục
+Tính đủ icon 320, sprite thế giới, normal map, lớp glow, biến thể và frame animation, ước tínhkhoảng 420 file PNG.
+Gói tối thiểu để chơi thử ngay (≈ 30 mục, rút từ P1)
+Mục tiêu: chạy được quest 1–6 với không khí huyền bí đầy đủ.
+Đèn Hiệu & phép:A01, A02, A03, A10, A13, F01, F09, G01, G02, G03, H01, H02
+Vòng Đá:C01, C02, C03, G11
+Mảnh ấn:C05, C12, C13, C14, F02, G15
+Mộc Linh:C26, B07, E07
+Quái & tài nguyên:E01, D01, D02, G10, T07, F11
+Phần P1 còn lại (đầm lầy, Cây Mẹ, boss) làm ở đợt 2 để hoàn tất quest 7–11.
+Asset có sẵn dùng lại được
+Cần cho
+Dùng lại
+Nhà Bến Lau, nhà người chơi
+v8/world/house_hut,house_cabin,house_stone_house
+Hang Rễ Cổ, các hang
+v8/world/cave_entrance
+Cột rìa tàn tích
+v3/pillar(ruin_pillar)
+Lửa trại, bếp nguội
+v8/world/campfire,v9/world/furn_campfire
+Cây và khoáng mọi vùng
+50 TNTN v6/v7/v13 (sồi, thông, liễu, du, tuyết tùng, sậy, cỏ nến, rêu, than bùn, granite, obsidian, lưu huỳnh, geode, băng, quả tuyết, nấm sáng…)
+Động vật
+20 atlas v11, dơi v13, bọ hang và lươn v35
+Slime thường
+v3/slime(cũng là base cho E01, E02)
+Trạm chế tạo
+15 nội thất v9/v10
+Nhân vật chính
+v4/human,v4/hooded
+Base cho recolor
+sói → E05, lươn → E06, nai → E12, cây thông → D11
+Phần 9 — Gợi ý tích hợp kỹ thuật (bám code v36)
+Các bước dựng map (nền, biome, độ khó, đường, mapdev, test) đã viết chi tiết ởPhần 3. Phần này tóm tắt toàn bộ điểm tích hợp.
+src/openworld/handcrafted-sites.ts(mới):dữ liệu 21 địa danh.
+exportinterface HandcraftedSite {  id:string;// 'lm:stone_circle' (theo regex id hiện có)  name:string;// 'Vòng Đá Khởi Nguyên'  x:number; z:number;// đv thế giới  flatRadius:number;// giữ phẳng, không sinh TNTN procedural  biome?: BiomeId; biomeRadius?:number;// ép biome (wetland, highland, taiga)  danger?:0|1|2|3|4; dangerRadius?:number;// ép vòng độ khó  weather?:'fog'|'snow'|'rain'|'clear';// thời tiết cục bộ  props: {kind:string; dx:number; dz:number; state?:string; float?:number}[];  spawns?: {species:string; count:number; night?:boolean; moon?:'new'|'full'}[];  puzzle?:string;// id trong puzzles.ts  quest?:string;// 'main:05_circle'  mapIcon:number;// chỉ số trong ui_map_icons_landmarks}
+Địa hình (terrain.ts):trong hàm cao độ, làm phẳng trongflatRadius(giống trại r 25 vàtown:origin). ThêmheightBiascho Tháp Canh và Núi Vọng Phong. Kiểm tra bằng/mapdev.htmlvàscripts/check-world-connectivity.mjs(chi tiết ở §3.6).
+Biome (biome.ts):trongsample(), cộng trọng số biome của site gần nhất theo1 - smoothstep(r*0.7, r, d). Các site ép biome đều nằm ngoài vòngnear(r 100–220), nên không xung đột.
+Độ khó (difficulty.ts):ringAt()lấy giá trị lớn nhất giữa vòng tính theo khoảng cách vàdangercủa site. Đèn Hiệu thứ hai, Trụ Ấn và tiền đồn được đưa vàoanchorsđể giảm độ khó.
+Sprite (sprite-assets.ts,props.ts):nạpv37/world/*giống cách nạphouse_*. Thêm kích thước vào bảng size (ví dụlm_menhir_a: [2.2, 3.4]). Thêm hỗ trợlớp-glow(material additive,emissiveIntensitytheo giờ). Hàmframe()nhậnkích thước ô(64 hoặc 128) để dùng được atlas boss.
+Landmark (landmarks.ts,landmark-view.ts):mở rộngkindthêmbeacon,stele,menhir,council_table,mirror,well_whisper,moon_gate,mother_tree,border_gate. Thay khối hộp bằng sprite billboard (A01, C10).
+Phép (magic.ts, mới):
+Thêmmanavào trạng thái sinh tồn:survival.ts,SurvivalState.
+Ấn chú ={runes:[a,b], cost, cooldown, effect}. Tia Lửa Lam dùngprojectiles.tscó sẵn.
+leyBalancelưu trongRealmSnapshot, cập nhật trongadvanceDay.
+Chu kỳ trăng:moonPhase = floor(day / 2) % 4.
+Câu đố (puzzles.ts, mới):máy trạng thái chung{id, steps, state, reset}cho các câu đố Bảy Tiếng Đá, Thiên Cầu, Gương Nước, Tia Sáng, Ba Cột Thanh Tẩy, Tiếng Chuông, Đá Biết Bay. Lưu vào snapshot.
+Quest (story-quests.ts, mới):theo mẫututorial.ts(mảngSTORY_STEPS+mark/current/snapshot/restore), hoặc lưu ID vàorealm.quests(đã có lọc regex).
+Quái và boss:gom slime vào bảngMONSTERS(slime_moss, slime_bog, boss_*), với các pha và đòn dùng chung cơ chế vòng báo và cửa sổ bất tử đã có.
+NPC (npc-schedule.ts):gán tên và atlas riêng chotown:origin(seed cố định nên vị trí nhà luôn giống nhau).
+Hiện tượng theo giờ:bảngTIMED_EVENTS(giờ bắt đầu, giờ kết thúc, siteId, effect), dùng cho thác ngược, giếng thì thầm, sen nở, menhir lơ lửng.
+Lưu game:thêmstoryVersion: 1,magic,puzzles,moonvào snapshot.Không resettúi đồ và nhà, giữ nguyên tắc“giữ đồ và công trình”như lần nâng cấp địa hình v36.
+Kiểm thử (tests/):
+Mọi site nằm trên đất liền, phẳng trongflatRadiusvà tới được từ (0,0).
+Mọi câu đố giải được và reset đúng.
+Chuỗi quest hoàn tất theo đúng thứ tự.
+Chu kỳ trăng và sự kiện theo giờ chạy đúng.
+Bổ sung bản 1.1 — tích hợp kỹ thuật từ video
+#
+Việc
+File gợi ý
+Nguồn
+T1
+ThêmdecorvàtreeFalloffvàohandcrafted-sites.ts; trongforest-placementnhân mật độ cây với hệ số falloff
+handcrafted-sites.ts, nơi rải cây hiện có
+[V6]
+T2
+Logic câu đố, va chạm boss và đá lơ lửng dùngvị trí logic(x, z, tầng), không đọc vị trí sprite
+puzzles.ts(mới)
+[V3]
+T3
+Luật môi trường chungenvDrain(stamina, hp, rate)dùng cho lạnh và Sương Mục
+adventure-session.ts
+[V2]
+T4
+Buff có hạn:buffs: {id, until}trong save; UI đếm ngược
+adventure-session.ts,adventure-controller.ts
+[V2]
+T5
+Spawner theo chunk dùng chung chowildlife.tsvà quái mới; gom slime về lớp chung (G11)
+wildlife.ts,streaming.ts
+[V2]
+T6
+Trụ Lam gọiexploration.reveal(x, z, 60)khi kích hoạt
+landmarks.ts,exploration.ts
+[V1]
+T7
+ID trạng thái trong hang =spaceId + vị trí, không đè trạng thái ngoài trời
+cave-*.ts
+[V1]
+T8
+Cây Mẹ tách 2 billboard (thân, tán) để dither chỉ mờ tán
+renderer billboard
+[V4][V9]
+Phần 10 — Kỹ thuật áp dụng từ video
+Phần này ghi rõtừng kỹ thuậthọc từ loạt devlog mà agentgameđã phân tích, vàchỗ nó được áp dụngtrong spec này. Ký hiệu[V1]…[V9]là mã video ở §10.1. Khi một mục trong spec có ghi [Vn], tức là mục đó lấy ý tưởng từ video đó.
+10.1 Nguồn
+Kênh YouTube@John-Brx(https://www.youtube.com/@John-Brx): devlog của gameIsocore. Isocore là sandbox thế giới mở làm bằng Unity, hình pixel art isometric 2D, bên dưới là thế giới 3D. Đây chính là nhóm video tham chiếu khi dựng presetvideo-grove(“Rừng tham chiếu video”) của game.
+Mã
+Video
+ID
+Nội dung dùng cho spec
+V1
+I Spent 1000 Days on My Indie Game
+29I27vQM15o
+Hang là world space riêng, quặng/quái theo độ sâu, thị trấn jittered grid + WFC, bản đồ sương mù tô theo độ cao/biome
+V2
+I Turned My Indie Game Into a Living Ecosystem
+WgYpjPIWCnY
+Nước sâu tối dần, lớp Mob cơ sở, spawner theo chunk, sinh vật theo sinh cảnh có công dụng, côn trùng, năng lượng/nhiệt độ, elixir có thời gian
+V3
+Adding 3D Terrain to my 2D Game
+ez68sFkO6Qo
+Tách logic 3D khỏi hiển thị, octave + height profile tạo vách/núi, vấn đề đọc độ sâu
+V4
+Releasing the First Playable Version
+Svz50X_fg5Q
+Developer blindness, UI thống nhất, tutorial nhiệm vụ ngắn, vật rơi tự hút, chống đi lại, công cụ mở khóa khả năng, biến thể phá màu xanh, âm thanh theo biome
+V5
+I Spent 2 Years Developing My Indie Game
+lqNQcDW7rmU
+Scope nhỏ; không ép người chơi theo đường định sẵn; vật rơi từ quái phải cần cho công thức
+V6
+Expanding the open world
+7TfQkBfuDuw
+Hybrid: cụm dựng sẵn + procedural; Perlin/white noise; octave;mỗi biome có mục đích riêng
+V7
+Adding a combat system
+DuxJWwLbtls
+Combo 3 đòn (chỉ đòn 3 đẩy lùi), hit-stop, shake, dash; độ khó theo khoảng cách
+V8
+Creating the world
+wiMqixx-8EU
+Chỉ lưu seed + thay đổi của người chơi; bỏ WFC/cellular automata cho đảo vì“không vui”
+V9
+Creating 3D Lighting for my 2D Game
+UavoVWHrebM
+Normal map cho sprite, sprite light giả nắng, bóng là sprite xoay tô đen
+V10
+Making a game with two and a half dimensions
+dEMbNXdD5oI
+Không có phụ đề, không dùng
+Tài liệu đã đọc trên box:/workspace/gam1/john-brx-lessons.md(tóm tắt + 20 nguyên tắc),/workspace/gam1/transcripts/<id>.txt,/workspace/gam1/phan-tich-chi-tiet.md,/workspace/gam1/kiem-tra-lan-3.md, docs dự ánnghien-cuu-5-video-isocore.md,ap-dung-video-ban-do-va-di-chuyen.md.
+Lưu ý khi dùng:transcript là phụ đề tự động nênkhông lấy con sốtừ video làm tham số; chỉ lấy ý tưởng. Isocore chạy Unity 2D, game của Tommy chạy Three.js, nên một số kỹ thuật đượcthích nghichứ không chép (xem §10.12).
+10.2 Bảng tổng: kỹ thuật → áp dụng ở đâu
+Cột“v36”cho biết game đã có chưa (theokiem-tra-lan-3.md). Cột“Áp dụng trong spec”trỏ tới mục được sửa hoặc thêm ở bản này.
+#
+Kỹ thuật (nguồn)
+v36
+Áp dụng trong spec
+Thay đổi cụ thể ở Rừng Khởi Nguyên
+K1
+Hybrid map: cụm dựng sẵn rải trên nền procedural [V6]
+Có site ngẫu nhiên
+Phần 3 (§3.11), MAP-11
+21 địa danh là“cụm dựng sẵn”; mỗi cụm cóphần lõi cố định+phần trang trí rải bằng white noise theo seedđể không lặp
+K2
+Chỉ lưu seed + thay đổi[V8]
+Có
+§3.10, TEC-01
+Địa danhkhông lưu vào save; chỉ lưu trạng thái (câu đố, Đèn Rễ đã thắp, boss đã hạ)
+K3
+Octave + noise thứ hai + height profiletạo vách/núi [V3]
+Có (height-profile.ts)
+§3.6 bước 5, MAP-03
+Núi Vọng Phong dùngheightBiascộng vào height profile thay vì vẽ tay; giữ hình khối lớn
+K4
+White noise phá lặp, rừng không quá dày [V6]
+Có (forest placement)
+§3.11
+Mật độ cây quanh địa danh: lõi trống, mép thưa dần; hoa Lam Tinh ở Đồng Hoa rải bằng white noise × mặt nạ cụm
+K5
+Mỗi biome có mục đích[V6]
+Biome có, mục đích chưa rõ
+§3.12, §3.7
+Mỗi túi biome trong Rừng có tài nguyên chủ đạo riêng (bảng §10.4)
+K6
+Hang là world space riêng, seed = master seed + vị trí cửa;quặng/quái theo độ sâu[V1]
+Có
+§10.5, Phần 6 (L02, L12b)
+Hang Tinh Thạch: Lam Tinh lớn và câu đố tia sáng ở phòngsâu nhất; quái tăng theo độ sâu
+K7
+Jittered grid + dead zone, WFC cho thị trấn, giá khác nhau [V1]
+Có
+§4.8 (K1), NPC-06
+Bến Lau và Xóm Thợ Rừng bán giá khác nhau; Bến Lau đặc sản thuốc/cá
+K8
+Độ khó theo khoảng cáchtừ trung tâm [V7]
+Có (RINGS)
+§3.7, MAP-06
+Giữ; địa danh khó đặt xa, Đèn Hiệu thứ hai làm neo giảm độ khó
+K9
+Trụ hồi sinh + dịch chuyển có hồi chiêuchống đi lại [V4]
+Có (waystone 180 s)
+§3.8, MAG-06 (Cửa Lam)
+Mỗi cụm câu đố có Trụ Lam gần; Cửa Lam là“giữ phím dịch chuyển”bản phép
+K10
+Bản đồ sương mùlộ quanh trụ/thị trấn, tô theo độ cao/biome; dùng làmcông cụ dev[V1]
+Có
+§10.8, MAP-12, §3.6 bước 1
+Kích hoạt Trụ Lam mở sương mù r 60 quanh nó và hiện icon địa danh gần;/mapdev.htmllà công cụ dev nhìn từ trên
+K11
+Lớp Mob cơ sở + spawner theo chunkgiữ dân số ổn định [V2];“bộ lắp ráp”quái tái sử dụng [V7]
+Một phần (slime còn hệ riêng)
+MON-01, MON-09
+Quái mới (slime rêu/bùn, Hồn Mục, cóc đầm) làdữ liệutrên lớp chung; spawner đếm thân thiện/thù địch mỗi chunk
+K12
+Sinh vật theo sinh cảnh, đều có công dụng[V2];vật rơi từ quái cần cho công thức[V5]
+Một phần
+§10.6, §4.2
+Mọi quái/sinh vật mới có vật rơi dùng trong ít nhất 1 công thức (bảng §10.6)
+K13
+Côn trùng: ong, bướm, đom đóm [V2]
+Chưa
+AUD-08, 8.V
+Đom đóm (E10), bướm (E11) lên P2; thêm ong + tổ ong (V03)
+K14
+Nước càng sâu càng tối, thực vật dưới nước [V2]
+Có (underwaterShade)
+Phần 6 (L08), MAP-03
+Hồ Gương Trăng đào3 mức sâu; giữa hồ tối nhất, đảo liễu nổi rõ
+K15
+Nhiệt độ/môi trường: mất năng lượng trước, rồi mới mất máu[V2]
+Có thân nhiệt
+SYS-04, SYS-08, §4.1 (B13)
+Sương Mục và tuyết: trừthể lựctrước; chỉ khi thể lực = 0 mới trừ máu
+K16
+Elixir có hiệu ứng theo thời gian, đồng hồ trên thanh công cụ [V2]
+Chưa
+SYS-09, UI-08, 8.V
+Thuốc Linh Lực, Canh Sen, Thuốc giải Mục là buff có thời gian, hiện đồng hồ
+K17
+Tách logic 3D khỏi hiển thị[V3]
+Có
+Phần 9
+Câu đố, va chạm boss, đá lơ lửng dùng vị trí logic, không dùng vị trí sprite
+K18
+Đọc độ sâu: viền/tối mép khi tụt độ cao [V3]
+Một phần
+ART-10, §10.7
+AO giả chân vách quanh Tháp Canh, Núi; bóng tròn dưới chân khi nhảy trên Rừng Đá Lơ Lửng
+K19
+Normal map + sprite light giả nắng, bóng = sprite xoay tô đen [V9]
+Có
+§10.7, Phần 8
+Mọi asset di tích có normal; lớp-glowcho đêm; vật cao (Cây Mẹ, Tháp Canh) kiểm bóng không kéo xuyên vách
+K20
+Phá cảnh toàn xanhbằng biến thể cây/nấm/quặng [V4]
+Một phần
+ART-09, 8.V
+Đồng Hoa (lam), Đầm (tím-nâu), Rừng Tuyết (trắng), cây sồi đổi lá, nấm 3 màu
+K21
+Combo 3 đòn, chỉ đòn 3 đẩy lùi, hit-stop, shake, dash; telegraph [V7]
+Có
+Phần 7 (§7.3)
+Boss dùng vòng báo trước, né bằng dash/nhảy; Rễ Trói không đẩy lùi
+K22
+Công cụ mở khóa khả năng[V4]
+Có (rìu, cuốc chim)
+§10.9, MAG-09
+Gậy Rễmở bậc 2 Ấn Chú;Đá Ấnlà“công cụ dùng 1 lần”
+K23
+Một UI thống nhấtcho túi/chế tạo/xây [V4]
+Có
+UI-02, MAG-09
+Bàn Khắc Ấn dùngcùng giao diện chế tạo, không làm UI riêng; vòng chọn ấn cùng phong cách ô túi
+K24
+Tutorial = nhiệm vụ ngắnkiểm tra đã hiểu [V4]
+Có (6 bước)
+Phần 5 (Q1–Q5)
+Mỗi quest 1–5 dạy đúng 1 cơ chế mới, mục tiêu ngắn, có kiểm tra
+K25
+Âm thanh ambient theo biome, nhạc ngẫu nhiên định kỳ [V4]
+Một phần
+AUD-04, AUD-07
+Ambient riêng cho đầm, núi, di tích; nhạc nền phát ngắt quãng thay vì lặp liên tục
+K26
+Không ép đường đi, tự do khám phá [V5]
+—
+§10.10, Phần 5 (§5.6)
+Quest chính chuyển sang dạngtrục ngắn Q1–Q4 + 6 nhánh tự do + kết tuyến tính; mọi địa danh vào được mà không cần nhận quest
+K27
+Developer blindness: cần người chơi ngoài thử [V4]; scope nhỏ [V5];“hàng trăm việc nhỏ”[V4]
+—
+§2.1, TEC-06
+Mỗi milestone có 1 buổi chơi thử với người ngoài; cộng 30% thời gian dự phòng
+10.3 Hybrid: cụm dựng sẵn trên nền procedural [V6]
+Isocore bỏ bộ chunk dựng sẵn, sinh từng thành phần riêng (nước, vùng rừng, từng cây), nhưng vẫnrải một số thành phần chủ chốt dựng sẵnrồi sinh thế giới quanh chúng [V6]. Rừng Khởi Nguyên làm đúng mô hình này:
+Lớp
+Nguồn
+Ví dụ
+Lưu
+Nền
+Procedural (seed 20261125)
+Địa hình, biome, suối, cây, đá
+Chỉ seed [V8]
+Cụm dựng sẵn —lõi
+Dữ liệuhandcrafted-sites.ts
+Bàn đá + 7 menhir, Đền Chìm, Cây Mẹ
+Không lưu (luôn giống nhau)
+Cụm dựng sẵn —trang trí
+White noise theohash32(seed, siteId, i)[V6]
+Đá vụn, rêu, nấm, hoa quanh lõi
+Không lưu
+Trạng thái người chơi
+Save
+Câu đố đã giải, cây đã chặt, Đèn Rễ đã thắp
+Chỉ phần thay đổi [V8]
+Quy tắc mật độ quanh cụm [V6]:trongflatRadiuskhông có cây ngẫu nhiên; từflatRadiustớiflatRadius + 12mật độ cây tăng dần từ 0 lên mức biome (smoothstep), để cụm“mọc”ra từ rừng chứ không bị khoét tròn.
+10.4 Mỗi biome có mục đích [V6]
+Trong video, rừng tuyết cho vật liệu ma thuật, sa mạc cho quặng hiếm, cọ chỉ mọc gần nước [V6]. Rừng Khởi Nguyên có đủ 6 biome thật (đã đo ở §3.4), nên mỗi túi biome được gánmột lý do để đến:
+Biome (ở đâu trong Rừng)
+Tài nguyên chủ đạo
+Mối nguy
+Lý do người chơi đến
+Gắn với
+Ôn đới (trung tâm, r < 220)
+Gỗ, quả, Hoa Lam Tinh, Vụn Lam Tinh
+Thấp
+Dựng làng, học phép
+L01–L06, L17, L18
+Đầm lầy (túi tây quanh Hồ L08, L19; túi tây nam L13, L16S)
+Nhựa Đen, Nấm Mục, Sen Trăng, sậy
+Sương Mục, slime bùn
+Tinh lọc Nhựa Lam, thuốc độc, boss 1
+L08, L13, L19
+Cao nguyên (tây bắc, đỉnh tự nhiên L21; Núi L12 ép)
+Đá tốt, quặng,Lam Tinh lớn
+Vách cao, lạnh
+Vật liệu phép bậc cao
+L12, L21
+Thông tuyết / taiga (bắc: L15, L16N; túi đông nam quanh (130,130))
+Gỗ Cổ, lông thú,Băng không tan
+Lạnh (thân nhiệt)
+Vật liệu ma thuật(đúng ý [V6]), manh mối F4
+L15, L16
+Khô (tây bắc quanh L07; đông quanh L16E)
+Muối, đá vôi, Xương/bùa (F3)
+Nóng, ít nước
+Quặng bề mặt, manh mối Hỏa Sa
+L07, L10
+Ven nước (dọc suối, Sông Ngân Lam)
+Cá, sậy, đất sét, Nước Thác Linh
+Lươn
+Câu cá, Thác Tơ Bạc
+L09, L11
+10.5 Hang là world space riêng, giàu theo độ sâu [V1]
+Isocore đưa quặng hiếm khỏi bề mặt vì“đi lang thang là nhặt được”thì không có rủi ro; hang là world space riêng, seed = master seed + vị trí cửa, quặng hiếm và quái tăng khi vào sâu [V1]. Game đã có hệ hang này (cave-layout.ts,cave-spawns.ts). Áp dụng:
+Lam Tinh lớn(lam_crystal)chỉ có trong hang hoặc Rừng Đá Lơ Lửng; trên bề mặt chỉ có Vụn Lam Tinh. Điều này tạo lý do vào hang.
+Hang Tinh Thạch (L12b):3 vùng theo độ sâu: cửa (dơi, quặng thường) → giữa (bọ nổ, Lam Tinh nhỏ) →phòng sâu nhất(câu đố tia sáng PZL-06, Lam Tinh lớn, tượng Thạch Nhân F2).
+Hang Rễ Cổ (L02):giữ là hang hướng dẫn nhỏ, an toàn; bích họa F8 ở cuối hang.
+Mạch Ngầm (cửa đầu tiên ở Ch.1):dùng đúng cơ chế hang procedural với seed theo vị trí cửa; Ch.1 chỉ mở 1 phòng.
+ID trạng thái trong hang gồmspace ID + vị tríđể không đè trạng thái ngoài trời [V1].
+10.6 Sinh vật có công dụng, vật rơi cần cho công thức [V2][V5]
+Sinh vật / quái
+Sinh cảnh
+Vật rơi
+Dùng trong công thức
+Slime rêu
+Ôn đới vòng 1
+Gel, rêu
+Keo dán cán công cụ; rêu cho Thuốc Linh Lực rẻ
+Slime bùn
+Đầm
+Nhựa Đen, gel
+Tinh lọc ra Nhựa Lam
+Hồn Mục
+Đầm, đêm không trăng
+Bụi Mục
+Đá Ấn Nhãn(thêm vào công thức R10)
+Cóc đầm
+Đầm
+Da cóc, chất nhờn
+Thuốc giải Mục bản mạnh
+Sói Bạch Mao
+Đồi Sói
+Da sói bạch, nanh
+Áo lông (R9), mũi tên nanh
+Lươn Chúa
+Hồ
+Vảy Bạc
+Giáp vảy (chuẩn bị Ch.2 Bờ Sương Bạc)
+Ong (mới, V03)
+Đồng Hoa
+Mật ong, sáp
+Canh Sen bản ngọt; nến cho Đèn Rễ
+Ếch đầm (mới, V08)
+Bờ hồ, đầm
+Chân ếch
+Thức ăn; tạo âm thanh đầm lầy [V2]
+Spawner theo chunk [V2]:mỗi chunk giữ đếm riêng sinh vật thân thiện và thù địch; mỗi khung kiểm 1 chunk, thiếu thì sinh bù trong giới hạn; không sinh trong vùng nhìn thấy của người chơi và không sinh lại vô hạn khi tải/thoát chunk.
+10.7 Hình ảnh, ánh sáng, đọc độ sâu [V3][V9][V4]
+Kỹ thuật
+Áp dụng cho asset/địa danh
+Normal map cho mọi sprite [V9]
+Tất cả asset nhóm A, C, D (đã có quy ước §1.3). Ban đêm, di tích được chiếu bởi lửa Đèn Hiệu và lớp-glow→ đêm là lúc thế giới phép thuật“hiện ra”
+Sprite light giả nắng quay theo camera [V9]
+Game đã cóspriteFill; asset vẽsáng từ trên-tráiđể khớp
+Bóng = bản sao sprite tô đen, giảm đậm [V9]
+Vật cao (Cây Mẹ, Tháp Canh, menhir lơ lửng): kiểm bóng không kéo xuyên nhiều tầng vách; menhir lơ lửng có bóng nhỏ hơn và mờ hơn khi bay cao
+Viền/AO khi tụt độ cao [V3]
+AO giả chân vách quanh Tháp Canh, Núi Vọng Phong, Thác Tơ Bạc (ART-10)
+Bóng tròn dưới chân khi nhảy [V3]
+Câu đố Đá Biết Bay (PZL-08): người chơi biết mình đang ở trên đá nào
+Nước sâu tối dần [V2]
+Hồ Gương Trăng 3 mức sâu; Đền Chìm nửa chìm trong nước tối
+Phá cảnh toàn xanh [V4]
+Mỗi địa danh cómàu chủ đạo riêng: Đồng Hoa lam, Đầm tím, Rừng Tuyết trắng, Cổng Nguyệt vàng, Hồ bạc
+Vật che người chơi mờ dần [V4]
+Cây Mẹ (sprite rất lớn) táchthânvàtánthành 2 billboard để dither chỉ làm mờ tán
+10.8 Bản đồ sương mù và công cụ dev [V1]
+Trong game: kích hoạt Trụ Lam mở sương mù r 60 quanh trụ; vào làng/thị trấn mở r 40; địa danh hiện icon khi đã thấy (MAP-12).
+Bản đồ tô theo độ cao và biome [V1]; mỗi biome trong Rừng có màu bản đồ khớp bảng §10.4.
+Isocore dùng bản đồ nhìn từ trên đểđánh giá thay đổi địa hình[V1]: spec dùng/mapdev.htmlvà ảnhseed_check.png(§3.4) đúng vai trò này. Không để chế độ dev lộ toàn bản đồ cho người chơi.
+10.9 Công cụ mở khóa khả năng, UI thống nhất, tutorial ngắn [V4]
+Công cụ mở khóa khả năng:Tàn Lửa mở bậc 0 (thấy Linh Mạch); Bàn Khắc Ấn mở bậc 1;Gậy Rễmở bậc 2 và tăng mana tối đa. Đá Ấn là công cụ dùng 1 lần, cho người chưa học ấn đó vẫn dùng được hiệu ứng.
+UI thống nhất:Bàn Khắc Ấn mở bằng cùng bảng chế tạo; ấn chú hiện trên thanh công cụ như vật phẩm; buff có đồng hồ đếm trên ô [V2].
+Tutorial nhiệm vụ ngắn:Q1 dạy Tàn Lửa/Linh Mạch; Q2 dạy NPC/hội thoại; Q3 dạy xây; Q4 dạy ấn + câu đố âm thanh; Q5 dạy câu đố môi trường. Mỗi quest có 1 kiểm tra cụ thể (vd.“dùng Ánh Lam 1 lần”).
+10.10 Khám phá tự do, không ép đường đi [V5]
+Tác giả Isocore không thích game“ép đi theo đường định sẵn”[V5]. Game của Tommy là phiêu lưu có cốt truyện, nên giữ chuỗi quest nhưngmở cấu trúc:
+   Q1 Tàn Lửa ─► Q2 Bến Lau ─► Q3 Mái nhà ─► Q4 Mộc Linh        (trục ngắn dạy cơ chế, ~1 giờ)                                                  │        ┌──────────────┬──────────────┬───────────┼──────────────┬──────────────────┐        ▼              ▼              ▼           ▼              ▼                  ▼   Q5 Vòng Đá    Mảnh ① Tháp    Mảnh ② Hồ    Mảnh ③ Hang   Q7 Hiến Chương    Q8 Đầm lầy (vòng 4 ép)        └──────────────┴──────────────┴───────────┘   (khi có nhà    (làm sớm được                       │      thứ tự TỰ DO              + 2 ấn)        nếu đủ mạnh)                       ▼     Q9 Giấc Mơ Rễ (cần: bàn đá đã thức ở Q5 + đủ 3 mảnh + đêm trăng tròn)                       ▼     Q10 Trái Tim Rừng ─► Q11 Đèn Hiệu Thứ Hai          (kết chương, tuyến tính có chủ ý)
+Quy tắc:
+Mọi địa danh vào được mà không cần nhận quest.Câu đố giải trước khi có quest thì quest tự đánh dấu xong khi nhận.
+Không có tường vô hình.Vùng chưa nên đến được chặn bằngmối nguy đọc được(sương Mục, độ khó vòng, lạnh) chứ không bằng cửa khóa. Cổng Biên Giới chỉ chặn nội dung truyện (§4.8 K4).
+Điều kiện là trạng thái, không phải thứ tự:Q7 cần“có nhà + Bàn Khắc Ấn + 2 ấn bất kỳ”(Trụ Ấn Làng đầu tiên = Mầm + ấn thứ hai bất kỳ, thay cho“Mầm + Thạch”cố định); Q9 cần“bàn đá đã thức + 3 mảnh”, không cần thứ tự. Q8 làm được trước Q7.
+Lore tìm bằng khám phá:10 manh mối F1–F10 đều nằm ngoài quest chính; nhật ký ghi lại khi người chơi tự tìm thấy.
+Định hướng bằng thế giới, không bằng mũi tên:Linh Mạch ban đêm, Đường Rễ Sáng, cột sáng của Trụ Lam, ghim tùy chọn trên bản đồ M.
+10.11 Quy trình làm việc [V4][V5]
+Developer blindness [V4]:cuối mỗi milestone, 1–2 người chưa từng chơi thử 30–60 phút, không được hướng dẫn; ghi lại chỗ kẹt (TEC-06).
+Scope nhỏ [V5]:M1 chỉ cần gói tối thiểu ~30 asset; chấp nhận placeholder.
+“Hàng trăm việc nhỏ”[V4]:mỗi milestone cộng30% thời gian dự phòngcho polish, cài đặt, lỗi.
+Hỏi ý kiến người chơi [V4][V5]:các quyết định mở ở Phần 4 (ví dụ V1 xây tự do, K4 cổng có chặn không) có thể đem cho nhóm chơi thử bỏ phiếu.
+10.12 Những gì KHÔNG áp dụng (và vì sao)
+Kỹ thuật trong video
+Lý do không áp dụng
+Chết mất đồ mang theo [V7]
+Trái luật đã chốt của dự án:chết giữ túi đồ và nhà
+Sorting x+y, cắt vật cao thành lát [V3]
+Isocore dùng renderer 2D; Three.js có depth buffer. Thay bằng tách thân/tán và dither (§10.7)
+WFC / cellular automata cho đảo [V8]
+Chính tác giả bỏ vì không vui; Rừng dùng noise + cụm dựng sẵn
+Chuyển WASD sang click-để-đi A* [V5]
+Game đã có cả WASD và bấm đất để đi; giữ nguyên
+Con số tham số trong video
+Phụ đề tự động có lỗi số; mọi tham số trong spec là đề xuất riêng, chỉnh khi chơi thử
+Spawn quái tăng theo bán kính cho mọi vùng [V7]
+Đã cóRINGS; vùng an toàn và Đèn Hiệu giữ nguyên ngoại lệ
+Phụ lục A — Thứ tự sản xuất asset đề xuất
+Khớp với milestone ở §2.1: đợt 1 ↔ M1, đợt 2 ↔ M2, đợt 3 ↔ M3, đợt 4 ↔ M4, đợt 5–6 ↔ M5.
+Đợt
+Nội dung
+Asset
+Kết quả chơi được
+1
+Gói tối thiểu (8.Z)
+~30 mục P1
+Quest 1–6, phép bậc 0–1, 4 câu đố
+2
+Làng & lãnh địa phép
+A04–A08, A11, A12, H03, H10,V04, V05
+Quest 7, Trụ Ấn, Cân Bằng Mạch
+3
+Đầm lầy & Đền Chìm
+C15–C17, D04, D09, E02, E03, G12, G19, G20, T03
+Quest 8, boss 1
+4
+Cây Mẹ & kết chương
+C28, C22, E04, G17, G21, F03, F10
+Quest 9–11, boss 2, Đèn Hiệu thứ hai
+5
+Địa danh huyền bí phụ
+C18–C21, C26, E12, G16,V01, V02, V06, V07
+Quest phụ, foreshadowing
+6
+P2 rồi P3
+phần còn lại
+Hoàn thiện và chuẩn bị Chương 2
+Tọa độ địa danh đã kiểm trên seed 20261125 (§3.4); quy ước Bắc = −z đã xác nhận (§3.2).
+Phụ lục B — Tham chiếu sang Lore & nhật ký spec
+Khái niệm dùng trong spec
+Định nghĩa chuẩn ở
+Thần thoại Hạt Sao, Đại Thụ Vô Cực
+[Lore §1.1]
+Nguyên Khí, Linh Mạch, Lam Tinh, Mục Khí
+[Lore §1.2]
+Hệ phép Ấn Văn: 4 luật, 8 ấn, ấn chú, 6 bậc
+[Lore §1.3]
+Bảng màu 7 nguyên tố (dùng cho glow, VFX)
+[Lore §1.4]
+Mộc Linh, Người Hóa Mộc, ma trơi, Hồn Mục
+[Lore §1.5]
+Hội Giữ Đèn, Giáo phái Vô Diện
+[Lore §1.6]
+Vô Diện / Ai Vân
+[Lore §1.7]
+Đêm Tàn Lửa, lịch KTS
+[Lore §1.8]
+Cổng Biên Giới, thứ tự mở vùng sau
+[Lore §2.4]
+Làng → Thị trấn/Doanh trại → Thành → Quốc gia
+[Lore §2.5]
+Manh mối F1–F10
+[Lore §2.6]
+Sợi chỉ cốt truyện, 6 ký ức, hai kết
+[Lore Phần III]
+Bảng thuật ngữ chuẩn
+[Lore, trang đầu]
+Canon hình ảnh & cảm giác thế giới (đêm là lúc phép hiện ra, màu chủ đạo mỗi vùng, khám phá tự do)
+[Lore §1.9]
+Mục đích tài nguyên của từng vùng (biome có mục đích)
+[Lore §2.2, bảng“Mục đích tài nguyên”]
+
+Phiên bản
+Ngày
+Thay đổi
+Spec 1.0
+29/11/2026
+Tách từ bản thiết kế v2.Mới:Phần 0 (mục tiêu, định nghĩa“Xong”), §1.4 (đối chiếu v36 có/thiếu),Phần 2(backlog 81 việc, 6 milestone M0–M5),Phần 3(quy trình tạo map, tọa độ đã kiểm trên seed thật: 13 điểm giữ, 13 điểm dời, xác nhận Bắc = −z),Phần 4(52 quyết định mở có mã, cộng chi tiết 7 câu đố và lời thoại 9 nhân vật, mỗi mục có đề xuất mặc định). Bản đồ rừng vẽ lại trên địa hình thật. Giữ nguyên 21 địa danh, quest, câu đố, quái/boss, 148 asset và gợi ý tích hợp
+Spec 1.1 (v4)
+29/11/2026
+Áp kỹ thuật từ devlog Isocore (kênh@John-Brx, [V1]–[V9]) do agent game phân tích.Mới:Phần 10(27 kỹ thuật → chỗ áp dụng, những gì không áp dụng), §0.4, §3.11 (cụm dựng sẵn + white noise), §3.12 (biome có mục đích), §5.6 (cấu trúc quest mở), nhóm asset 8.V (+8 mục → 156).Sửa:SYS-04 và B13 (Sương Mục trừ thể lực trước), điều kiện Q7 (2 ấn bất kỳ), backlog +12 việc (MAP-11, MAP-12, SYS-08, SYS-09, QST-07, MON-09, UI-08, AUD-07, AUD-08, ART-09, ART-10, TEC-06 → 93 việc), tiêu chí thoát milestone có chơi thử người ngoài, +30% dự phòng. Sửa số đếm backlog bản 1.0 (81, không phải 74)
+
+Phụ lục hình minh họa hoàn thiện
+Bộ hình này chốt ngôn ngữ hình ảnh cho ba mốc đọc quan trọng của Rừng Khởi Nguyên: Đèn Hiệu Khởi Nguyên, Cây Mẹ Khởi Nguyên và Cổng Nguyệt. Hình dùng làm tờ tham chiếu chung cho asset P1/P2, level dressing và ánh sáng; thông số kỹ thuật chi tiết vẫn theo bảng asset ở Phần 8.
+
+Hình A — Tờ tham chiếu cảnh quan và landmark của Rừng Khởi Nguyên. Từ trái sang phải: Đèn Hiệu Khởi Nguyên, Cây Mẹ Khởi Nguyên, Cổng Nguyệt; ô nhỏ bên phải là bố cục top-down dùng để kiểm tra quan hệ không gian.
+Đèn Hiệu Khởi Nguyên: Giữ silhouette lồng đồng + tinh thể lam, lửa ấm bên trong và glow cyan quanh đế. Đối chiếu A01, F01, G01.
+Cây Mẹ Khởi Nguyên: Thân bạc xám, ba thân xoắn, rune cyan chìm, rễ tạo thành phòng tự nhiên. Đối chiếu C10, G10, G11.
+Cổng Nguyệt: Vòng đá trắng ngà, bệ bảy bậc, ký hiệu trăng; chỉ bật trạng thái sao vào đêm trăng tròn. Đối chiếu C19, G21.
+Bố cục bản đồ: Đèn Hiệu ở tâm (0,0), Cây Mẹ ở vùng lõi phía đông, Cổng Nguyệt ở rìa bắc; dùng để kiểm tra khoảng trống đi bộ và đường nhìn trước khi đặt decor.

@@ -31,8 +31,17 @@ export class Puzzles {
   rotateRing(index:number):PuzzleResult{if(this.solved.has('armillary')||index<0||index>2)return {accepted:false,message:'Thiên Cầu đã thẳng hàng.'};this.armillary[index]=(this.armillary[index]+1)%8;return this.armillary.every((n,i)=>n===ARMILLARY_TARGET[i])?this.finish('armillary','Ba ký hiệu hướng về đầm lầy. Mảnh Ấn thứ nhất hiện ra.'):ok('Vòng đồng xoay 45°.');}
   lookMirror(night:boolean,revealed:boolean):PuzzleResult{if(!night&&!revealed)return {accepted:false,message:'Mặt gương chỉ hiện đá bước vào ban đêm hoặc dưới Mắt Mạch.'};this.mirrorSeen=60;return ok('Bốn đá bước hiện trong 60 giây. Hãy đi theo ánh phản chiếu.');}
   stepMirror(index:number):PuzzleResult{if(this.solved.has('mirror')||this.mirrorSeen<=0)return {accepted:false,message:'Cần nhìn mặt gương trước.'};if(index!==this.mirrorStep)return {accepted:false,message:'Đá bước tiếp theo vẫn nằm dưới mặt gương.'};this.mirrorStep++;return this.mirrorStep===4?this.finish('mirror','Bọt nước dâng lên. Lươn Chúa đang trồi khỏi đáy hồ.'):ok('Ánh phản chiếu giữ bước chân · '+this.mirrorStep+'/4.');}
-  cleanCrystal(light:boolean):PuzzleResult{if(!light)return {accepted:false,message:'Gương bị Mục bám. Cần Ánh Lam.'};this.crystalClean=true;return ok('Lớp Mục bong khỏi mặt pha lê.');}
-  rotateMirror(index:number):PuzzleResult{if(this.solved.has('crystal')||index<0||index>3)return {accepted:false,message:'Cửa rune đã mở.'};this.mirrors[index]=(this.mirrors[index]+1)%4;return this.crystalClean&&this.crystalBeam().reached?this.finish('crystal','Tia sáng xuyên bốn gương. Cửa rune mở, lộ Mảnh Ấn thứ ba.'):ok('Gương xoay 90°.');}
+  cleanCrystal(light:boolean):PuzzleResult{
+    if(this.crystalClean)return {accepted:false,message:'Mặt gương đã sạch.'};
+    if(!light)return {accepted:false,message:'Gương bị Mục bám. Cần Ánh Lam.'};
+    this.crystalClean=true;
+    return this.checkCrystal('Lớp Mục bong khỏi mặt pha lê.');
+  }
+  rotateMirror(index:number):PuzzleResult{if(this.solved.has('crystal')||index<0||index>3)return {accepted:false,message:'Cửa rune đã mở.'};this.mirrors[index]=(this.mirrors[index]+1)%4;return this.checkCrystal('Gương xoay 90°.');}
+  private checkCrystal(message:string):PuzzleResult{
+    return this.crystalClean&&this.crystalBeam().reached?
+      this.finish('crystal','Tia sáng xuyên bốn gương. Cửa rune mở, lộ Mảnh Ấn thứ ba.'):ok(message);
+  }
   crystalBeam(){
     const directions=[[1,0],[0,-1],[-1,0],[0,1]],turns=[{from:0,to:1},{from:1,to:0},{from:0,to:3},{from:3,to:0}];
     let x=0,z=2,dir=0;const points=[{x,z}];let passed=0;
@@ -44,6 +53,7 @@ export class Puzzles {
   lightRoot(i:number,light:boolean):PuzzleResult{if(i<0||i>2||this.rootLit[i])return {accepted:false,message:'Đèn Rễ đã sáng.'};if(!light)return {accepted:false,message:'Mang Ánh Lam tới chiếc chén đá.'};this.rootLit[i]=true;return this.rootLit.every(Boolean)?this.finish('roots','Ba Đèn Rễ xé tấm khiên lá. Thủ Hộ Rễ run lên.'):ok('Đèn Rễ sáng · '+this.rootLit.filter(Boolean).length+'/3.');}
   lightMural(i:number,ember:boolean):PuzzleResult{if(i<0||i>2||this.muralLit[i])return {accepted:false,message:'Nấm đã sáng.'};if(!ember)return {accepted:false,message:'Cần mang Tàn Lửa.'};this.muralLit[i]=true;return this.muralLit.every(Boolean)?this.finish('mural','Bích họa hiện rõ: Mầm → Rễ → Thạch → Thủy → Mầm → Phong → Môn.'):ok('Nút rễ sáng lên.');}
   stepFloating(index:number):PuzzleResult{if(this.solved.has('floating')||index!==this.floatingStep)return {accepted:false,message:'Hãy bước lên đá tiếp theo.'};this.floatingStep++;return this.floatingStep===7?this.finish('floating','Gió ngân quanh bảy hòn đá. Bạn hiểu ấn Phong.'):ok('Nhịp gió · '+this.floatingStep+'/7.');}
+  resetCrystalAngles(){if(this.solved.has('crystal'))return false;this.mirrors=[1,2,3,0];return true;}
   tick(dt:number){if(!Number.isFinite(dt)||dt<=0)return;this.resonanceLeft=Math.max(0,this.resonanceLeft-dt);this.circleReset=Math.max(0,this.circleReset-dt);this.mirrorSeen=Math.max(0,this.mirrorSeen-dt);if(this.mirrorSeen===0&&!this.solved.has('mirror'))this.mirrorStep=0;}
   reset(id:PuzzleId){if(this.solved.has(id))return false;if(id==='bells'){this.bellRound=0;this.bellCursor=0;}if(id==='circle'){this.circleCursor=0;this.circleReset=0;}if(id==='armillary')this.armillary=[3,6,5];if(id==='mirror'){this.mirrorSeen=0;this.mirrorStep=0;}if(id==='crystal'){this.mirrors=[1,2,3,0];this.crystalClean=false;}if(id==='purify'){this.purifyBurned.fill(false);this.purifyLit.fill(false);}if(id==='roots')this.rootLit.fill(false);if(id==='mural')this.muralLit.fill(false);if(id==='floating'){this.floatingStep=0;this.resonanceLeft=0;}return true;}
   snapshot():PuzzleSave{return {version:1,solved:[...this.solved],guide:this.guide,bellRound:this.bellRound,bellCursor:this.bellCursor,bellFailures:this.bellFailures,circleCursor:this.circleCursor,circleReset:this.circleReset,armillary:[...this.armillary],mirrors:[...this.mirrors],crystalClean:this.crystalClean,mirrorSeen:this.mirrorSeen,mirrorStep:this.mirrorStep,purifyBurned:[...this.purifyBurned],purifyLit:[...this.purifyLit],rootLit:[...this.rootLit],muralLit:[...this.muralLit],floatingStep:this.floatingStep,resonanceLeft:this.resonanceLeft};}

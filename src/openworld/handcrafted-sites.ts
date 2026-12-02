@@ -1,3 +1,4 @@
+import {SITE_VISUAL_DESIGNS} from './site-visual-designs.ts';
 import type {BiomeId} from './biome.ts';
 import {smoothstep} from './noise.ts';
 
@@ -6,6 +7,7 @@ export const BEACON_RADIUS=25;
 export const beaconNight=(hour:number)=>hour>=19||hour<5;
 
 export interface HandcraftedSite {
+  visualRadius?:number;heroRadius?:number;fadeRadius?:number;visualTier?:'S'|'A'|'B';palette?:readonly string[];
   id:string; code:string; name:string; x:number; z:number;
   /** A clearing is distinct from the area of a lake, swamp or mountain. */
   flatRadius:number; areaRadius:number; blend:number; y?:number; heightBias?:number;
@@ -14,7 +16,7 @@ export interface HandcraftedSite {
   reuse?:string; quest?:string; mapIcon:number;
 }
 type Input=Omit<HandcraftedSite,'id'|'areaRadius'|'blend'|'mapIcon'> & Partial<Pick<HandcraftedSite,'areaRadius'|'blend'>>;
-const site=(s:Input,i:number):HandcraftedSite=>({...s,id:'lm:'+s.code.toLowerCase(),areaRadius:s.areaRadius??Math.max(12,s.flatRadius),blend:s.blend??10,mapIcon:i});
+const site=(s:Input,i:number):HandcraftedSite=>({...s,...SITE_VISUAL_DESIGNS[s.code],id:'lm:'+s.code.toLowerCase(),areaRadius:s.areaRadius??Math.max(12,s.flatRadius),blend:s.blend??10,mapIcon:i});
 /** Spec v4 §3. One data source for terrain workers, game, map and validation. */
 export const HANDCRAFTED_SITES:readonly HandcraftedSite[]=( [
   {code:'L01',name:'Đèn Hiệu Khởi Nguyên',x:0,z:0,flatRadius:0,areaRadius:18,kind:'beacon',reuse:'origin',quest:'main:01_ember'},
@@ -26,11 +28,11 @@ export const HANDCRAFTED_SITES:readonly HandcraftedSite[]=( [
   {code:'L07',name:'Tháp Canh Đổ',x:-268,z:-260,flatRadius:10,kind:'tower'},
   {code:'L08',name:'Hồ Gương Trăng',x:-220,z:80,flatRadius:0,areaRadius:40,blend:12,waterBias:-3,kind:'lake'},
   {code:'L09',name:'Cầu Đá Cổ',x:142,z:-24,flatRadius:0,areaRadius:12,kind:'bridge'},
-  {code:'L10',name:'Trại Thợ Săn',x:200,z:-160,flatRadius:14,areaRadius:22,kind:'camp'},
+  {code:'L10',name:'Trại Thợ Săn',x:200,z:-160,flatRadius:14,blend:18,areaRadius:22,kind:'camp'},
   {code:'L11',name:'Thác Tơ Bạc',x:348,z:-232,flatRadius:0,areaRadius:18,kind:'waterfall'},
   {code:'L12',name:'Núi Vọng Phong',x:380,z:-360,flatRadius:60,areaRadius:70,blend:20,heightBias:8,biome:'highland',biomeRadius:80,kind:'mountain'},
   {code:'L12b',name:'Hang Tinh Thạch',x:420,z:-380,flatRadius:4,areaRadius:8,kind:'cave'},
-  {code:'L13',name:'Đầm Lầy Sương Mục',x:-470,z:450,flatRadius:0,areaRadius:90,biome:'wetland',biomeRadius:110,kind:'swamp'},
+  {code:'L13',name:'Đầm Lầy Sương Mục',x:-470,z:450,flatRadius:0,areaRadius:90,biome:'wetland',biomeRadius:110,danger:4,kind:'swamp'},
   {code:'L13b',name:'Đền Chìm',x:-458,z:474,flatRadius:18,biome:'wetland',biomeRadius:110,danger:4,kind:'temple',quest:'main:08_rot'},
   {code:'L14',name:'Đồi Sói',x:260,z:300,flatRadius:8,areaRadius:28,kind:'hill'},
   {code:'L15',name:'Cây Mẹ',x:0,z:-566,flatRadius:45,blend:18,areaRadius:55,danger:4,kind:'mother',quest:'main:10_heart'},
@@ -42,7 +44,7 @@ export const HANDCRAFTED_SITES:readonly HandcraftedSite[]=( [
   {code:'L18',name:'Giếng Thì Thầm',x:-150,z:-60,flatRadius:6,kind:'well'},
   {code:'L19',name:'Vườn Người Hóa Mộc',x:-284,z:168,flatRadius:12,areaRadius:24,kind:'garden'},
   {code:'L20',name:'Rừng Đá Lơ Lửng',x:232,z:-314,flatRadius:12,areaRadius:28,kind:'floating'},
-  {code:'L21',name:'Cổng Nguyệt',x:-200,z:-420,flatRadius:10,areaRadius:18,kind:'moon'}
+  {code:'L21',name:'Cổng Nguyệt',x:-200,z:-420,flatRadius:10,areaRadius:18,danger:4,kind:'moon'}
 ] satisfies Input[]).map(site);
 
 export const STORY_ROADS:readonly (readonly [string,string])[]=[['L01','L03'],['L01','L04'],['L04','L05'],['L03','L18'],['L18','L06'],['L06','L07'],['L01','L09'],['L09','L10'],['L10','L11'],['L03','L08'],['L08','L19'],['L19','L13']];

@@ -91,7 +91,7 @@ export class InventoryView {
     if (gear) { const bar = document.createElement('meter'); bar.className = 'item-durability'; bar.min = 0; bar.max = GEAR[gear.id].durability; bar.value = gear.durability; bar.title = item.note; button.appendChild(bar); }
     const label = document.createElement('small'); label.textContent = item.name; button.appendChild(label);
     button.addEventListener('dragstart', event => {event.dataTransfer?.setData('text/plain', ref); if (event.dataTransfer) event.dataTransfer.effectAllowed = 'copy';});
-    button.addEventListener('click', () => {this.selectedRef=ref;(this.root.querySelector('#consume-item') as HTMLButtonElement).disabled=(!ref.startsWith('furn_')&&!isCropSeed(ref)&&!foodInfo(ref)&&!['bandage','antidote','torch','clean_water','glass_bottle','mana_potion','rot_antidote','spirit_water','rot_mushroom',...Object.keys(RESOURCES).filter(id=>id.startsWith('seal_'))].includes(ref))||item.count<=0;(this.root.querySelector('#discard-item') as HTMLButtonElement).disabled=false;document.getElementById('item-name')!.textContent = item.name; document.getElementById('item-description')!.textContent = item.note; if (ref.startsWith('gear:')) {this.actions.use(ref); this.signature = '';this.render();}});
+    button.addEventListener('click', () => {this.selectedRef=ref;(this.root.querySelector('#consume-item') as HTMLButtonElement).disabled=(!ref.startsWith('furn_')&&!isCropSeed(ref)&&!foodInfo(ref)&&!['compost','bandage','antidote','torch','clean_water','glass_bottle','mana_potion','rot_antidote','spirit_water','rot_mushroom','lotus_soup','honey',...Object.keys(RESOURCES).filter(id=>id.startsWith('seal_'))].includes(ref))||item.count<=0;(this.root.querySelector('#discard-item') as HTMLButtonElement).disabled=false;document.getElementById('item-name')!.textContent = item.name; document.getElementById('item-description')!.textContent = item.note; if (ref.startsWith('gear:')) {this.actions.use(ref); this.signature = '';this.render();}});
     return button;
   }
   private recipe(name: string, image: string, cost: Cost, note: string, action: () => void, required?: string, count=1): void {
@@ -109,7 +109,7 @@ export class InventoryView {
     this.preview.replaceChildren();
     const title=document.createElement('h3');title.textContent=name;
     const station=document.createElement('p');station.textContent=note;this.preview.append(title,station);
-    const pipeline=document.createElement('div');pipeline.className='craft-pipeline';
+    const pipeline=document.createElement('div');pipeline.className='craft-pipeline'+(required==='rune_bench'?' rune-bench-pipeline':'');
     const stock=this.actions.craftStock();let enough=true;
     for(const [id,needed] of Object.entries(cost)){
       if(needed<=0)continue;
@@ -124,6 +124,7 @@ export class InventoryView {
     const resultName=document.createElement('strong');resultName.textContent=count+' × '+(RESOURCES[image as ResourceId]??name);result.appendChild(resultName);pipeline.appendChild(result);
     const confirm=document.createElement('button');confirm.type='button';confirm.className='craft-confirm';
     const near=(!required||this.actions.station(required))&&((CATALOG_RECIPES as Record<string,{requires?:readonly string[]}>)[image]?.requires??[]).every(id=>this.actions.station(id));confirm.disabled=!enough||!near||note==='Đã học';
+    pipeline.classList.toggle('ready',enough&&near);
     confirm.textContent=!near?'Đến gần đúng trạm':!enough?'Chưa đủ nguyên liệu':this.tab==='build'?'Chọn vị trí xây':'Ghép / chế tạo';
     confirm.addEventListener('click',()=>{action();this.signature='';this.render();this.showRecipe(name,image,cost,note,action,required,count);});
     this.preview.append(pipeline,confirm);
@@ -144,7 +145,7 @@ export class InventoryView {
     const signature = JSON.stringify([stock,s.survival.progress,s.survival.tool,s.survival.accessories,s.survival.activeHand, s.survival.gear, s.survival.weapon, s.survival.body,s.survival.slots,s.stationWater,s.stationFuel,s.debugInventory,open?s.craftJobs.map(j=>[j.id,Math.ceil(j.remaining)]):s.craftJobs.length, s.survival.water, s.quickbar, s.story.recipes.size,s.magic.runes.size,s.magic.known.size,s.story.shards.size,s.story.events.size,s.story.completed.size,!!s.story.plant,s.activeHomestead.blueprints.size, s.activeHomestead.tier, s.activeHomestead.space, open,this.tab,this.active]);
     if (signature === this.signature) return; this.signature = signature;this.renderHotbars();if(!open)return;
     this.root.querySelector('#survival-title')!.textContent=({character:'Nhân vật',bag:'Túi đồ',craft:'Chế tạo',plans:'Bản vẽ',build:'Xây dựng'} as Record<string,string>)[this.tab];
-    (this.root.querySelector('#consume-item') as HTMLButtonElement).disabled=!this.selectedRef||(!this.selectedRef.startsWith('furn_')&&!isCropSeed(this.selectedRef)&&!foodInfo(this.selectedRef)&&!['bandage','antidote','torch','clean_water','glass_bottle','mana_potion','rot_antidote','spirit_water','rot_mushroom',...Object.keys(RESOURCES).filter(id=>id.startsWith('seal_'))].includes(this.selectedRef))||(stock[this.selectedRef as ResourceId]??0)<=0;
+    (this.root.querySelector('#consume-item') as HTMLButtonElement).disabled=!this.selectedRef||(!this.selectedRef.startsWith('furn_')&&!isCropSeed(this.selectedRef)&&!foodInfo(this.selectedRef)&&!['compost','bandage','antidote','torch','clean_water','glass_bottle','mana_potion','rot_antidote','spirit_water','rot_mushroom','lotus_soup','honey',...Object.keys(RESOURCES).filter(id=>id.startsWith('seal_'))].includes(this.selectedRef))||(stock[this.selectedRef as ResourceId]??0)<=0;
     this.root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tab === this.tab)));
     const character=this.tab==='character',bag=this.tab==='bag'||character;this.root.classList.toggle('character-tab',character);this.sheet.root.hidden=!character;this.root.querySelector('.bag-layout')!.toggleAttribute('hidden',this.tab!=='bag');this.recipes.hidden=bag;this.preview.hidden=bag;
     const layout=this.root.querySelector('.bag-layout')!,details=this.root.querySelector<HTMLElement>('.item-details')!;(character?this.sheet.bag:layout).append(this.grid);(character?this.sheet.details:layout).append(details);if(character)this.sheet.update();

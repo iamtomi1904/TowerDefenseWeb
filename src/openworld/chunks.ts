@@ -58,7 +58,7 @@ export class ChunkManager {
 
   private field: TerrainField;
   private rules: PropRule[];
-  private buildTemplate: (kind: PropKind, rule: PropRule) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]};
+  private buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]};
   private billboardRotation = new THREE.Quaternion();
   readonly removed = new Set<string>();
   readonly generator: WorldPropGenerator;
@@ -66,7 +66,7 @@ export class ChunkManager {
   private worker:Worker|null=null;private inFlight=new Set<string>();private ready=new Map<string,TerrainResult>();private wanted=new Set<string>();readonly generationTimes:number[]=[];private frameIndex=0;
   private installs=new FrameJobs();
   private windowOrigin="";private windowPlan:ReturnType<typeof planChunkWindow>=[];
-  private pending = 0;private batches=new Map<PropKind,PropBatch>();private colliderCache:Collider[]|null=null;private playerX=0;private playerZ=0;
+  private pending = 0;private batches=new Map<string,PropBatch>();private colliderCache:Collider[]|null=null;private playerX=0;private playerZ=0;
   private actions = new ActionClock<HarvestAction>(0.22);
   private chunks = new Map<string, ChunkData>();
   private chapterGroundAtlas?:THREE.Texture;
@@ -81,7 +81,7 @@ export class ChunkManager {
   constructor(
     field: TerrainField,
     rules: PropRule[],
-    buildTemplate: (kind: PropKind, rule: PropRule) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]},
+    buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]},
     exclude: (x: number, z: number) => boolean = () => false
   ) {
     this.field = field;
@@ -300,11 +300,12 @@ export class ChunkManager {
 
       if (items.length === 0) continue;
 
-      let batch=this.field.preset.forestLandscape?this.batches.get(rule.kind):undefined;
-      if(this.field.preset.forestLandscape&&!batch){batch=new PropBatch(this.buildTemplate(rule.kind,rule).parts);this.batches.set(rule.kind,batch);this.root.add(batch.root);}
+      const visualKind=rule.kind==='nature_pine'&&this.field.biomeAt((cx+.5)*chunkWorldSize,(cz+.5)*chunkWorldSize).weights.taiga>.55?'nature_snow_pine':rule.kind;
+      let batch=this.field.preset.forestLandscape?this.batches.get(visualKind):undefined;
+      if(this.field.preset.forestLandscape&&!batch){batch=new PropBatch(this.buildTemplate(rule.kind,rule,visualKind).parts);this.batches.set(visualKind,batch);this.root.add(batch.root);}
       const slots=batch?batch.reserve(items.length):items.map((_,i)=>i);if(batch)allocations.push({batch,slots});
       const instMeshes:THREE.InstancedMesh[]=batch?.meshes??[];
-      if(!batch){let spriteSource:THREE.InstancedMesh|undefined;for(const part of this.buildTemplate(rule.kind,rule).parts){const inst=new THREE.InstancedMesh(part.geometry,part.material,items.length);inst.userData.billboard=!!part.billboard;if(part.billboard){inst.layers.set(SPRITE_LIGHT_LAYER);spriteSource=inst;}if(part.groundShadow&&spriteSource){inst.userData.shadowSource=spriteSource;linkInstancedShadow(inst,spriteSource);}inst.castShadow=!part.isOutline&&!part.billboard&&!part.groundShadow&&rule.kind!=='mushroom';inst.receiveShadow=!part.isOutline&&!part.groundShadow;chunkGroup.add(inst);instMeshes.push(inst);}}
+      if(!batch){let spriteSource:THREE.InstancedMesh|undefined;for(const part of this.buildTemplate(rule.kind,rule,visualKind).parts){const inst=new THREE.InstancedMesh(part.geometry,part.material,items.length);inst.userData.billboard=!!part.billboard;if(part.billboard){inst.layers.set(SPRITE_LIGHT_LAYER);spriteSource=inst;}if(part.groundShadow&&spriteSource){inst.userData.shadowSource=spriteSource;linkInstancedShadow(inst,spriteSource);}inst.castShadow=!part.isOutline&&!part.billboard&&!part.groundShadow&&rule.kind!=='mushroom';inst.receiveShadow=!part.isOutline&&!part.groundShadow;chunkGroup.add(inst);instMeshes.push(inst);}}
       for(const inst of instMeshes){
         if(inst.userData.shadowSource)continue;
         for (let i = 0; i < items.length; i++) {

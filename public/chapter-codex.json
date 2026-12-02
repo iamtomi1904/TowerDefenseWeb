@@ -195,7 +195,7 @@
       "name": "Thuốc Linh Lực",
       "kind": "consumable",
       "group": "Hồi phục Ấn Văn",
-      "description": "Hồi 20 Nguyên khí. Chỉ uống khi chưa đầy.",
+      "description": "Hồi 20 Nguyên khí trong 10 giây. Không dùng chồng khi hiệu ứng còn hoạt động.",
       "image": "/openworld-art/v40/mana_potion.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
@@ -210,7 +210,7 @@
         "seconds": 8,
         "count": 1
       },
-      "uses": "Hồi 20 Nguyên khí."
+      "uses": "Hồi dần 20 Nguyên khí trong 10 giây; không cộng dồn cùng loại."
     },
     {
       "id": "rot_antidote",
@@ -653,7 +653,7 @@
       "name": "Canh Sen",
       "kind": "consumable",
       "group": "Món ăn",
-      "description": "Canh sen và cá làm ấm, hồi 25 Nguyên khí và 30 độ no. Học sau khi hái Sen Trăng.",
+      "description": "Canh sen và cá hồi 30 độ no ngay; trong 20 giây hồi 25 Nguyên khí và làm ấm 1°C. Học sau khi hái Sen Trăng.",
       "image": "/openworld-art/v40/lotus_soup.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
@@ -666,9 +666,16 @@
         },
         "station": "campfire",
         "seconds": 12,
-        "count": 1
+        "count": 1,
+        "alternatives": [
+          {
+            "moon_lotus": 1,
+            "honey": 1,
+            "clean_water": 1
+          }
+        ]
       },
-      "uses": "Làm ấm 1°C, tối đa 37°C; +25 Nguyên khí, +30 no."
+      "uses": "Trong 20 giây: làm ấm 1°C tối đa 37°C và hồi 25 Nguyên khí; +30 no ngay. Không cộng dồn cùng loại."
     },
     {
       "id": "furn_firefly_jar",
@@ -1185,7 +1192,14 @@
     "furn_firefly_jar": "Đèn lọ đom đóm",
     "white_wolf_coat": "Áo lông Sói Bạch",
     "fishing_rod_good": "Cần câu của Lão Chài",
-    "hunter_bow_good": "Cung của Khải"
+    "hunter_bow_good": "Cung của Khải",
+    "nature_beehive": "Tổ Ong Rừng",
+    "honey": "Mật Ong Rừng",
+    "beeswax": "Sáp Ong",
+    "animal_marsh_frog": "Ếch Đầm",
+    "frog_legs": "Chân Ếch",
+    "nature_lam_crystal_m": "Lam Tinh vừa",
+    "nature_dead_tree_swamp": "Cây chết đầm"
   },
   "stations": {
     "construction": "Khu xây dựng",
@@ -1588,7 +1602,7 @@
       "id": "lm:l03",
       "blend": 10,
       "mapIcon": 2,
-      "image": "/openworld-art/v40/npc_elder_lau.png",
+      "image": "/openworld-art/origin-life/npc_elder_lau.png",
       "hint": "Qua cổng tre treo đèn lam, tìm bảng việc gần chợ để xem lời nhắn của Lão Chài, Bà Mơ và Đồng. Giữa làng có bia đá khắc hình ngọn lửa. Ven sông có bến ván gỗ, nhận ra nhờ hai cụm lau cạnh lối xuống nước.",
       "sources": []
     },
@@ -1719,6 +1733,22 @@
           "tool": "hand",
           "tier": 0,
           "size": 1.8
+        },
+        {
+          "site": "beehives",
+          "x": 116,
+          "z": 80,
+          "kind": "nature_beehive",
+          "item": "honey",
+          "number": 3,
+          "rMin": 8,
+          "rMax": 10,
+          "count": 2,
+          "days": 4,
+          "hits": 5,
+          "tool": "hand",
+          "tier": 0,
+          "size": 2.9
         }
       ]
     },
@@ -1752,8 +1782,57 @@
       "blend": 10,
       "mapIcon": 6,
       "image": "/openworld-art/v40/lm_armillary.png",
-      "hint": "Quan sát Thiên Cầu trên tháp. Bốn trang nhật ký tàn tích còn dẫn tới một rương gần chân tháp.",
-      "sources": []
+      "hint": "Nhảy qua các bậc đá phía đông nam để lên đỉnh. Xoay Thiên Cầu, lần theo ánh sáng xuống rương. Thắp lửa hiệu để mở bản đồ quanh tháp.",
+      "sources": [
+        {
+          "site": "tower_granite",
+          "x": -268,
+          "z": -260,
+          "kind": "nature_granite",
+          "item": "granite",
+          "number": 4,
+          "rMin": 9,
+          "rMax": 14,
+          "count": 2,
+          "days": 4,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 1,
+          "size": 2
+        },
+        {
+          "site": "tower_iron",
+          "x": -268,
+          "z": -260,
+          "kind": "nature_iron",
+          "item": "ore",
+          "number": 3,
+          "rMin": 9,
+          "rMax": 12,
+          "count": 1,
+          "days": 4,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 1,
+          "size": 1.8
+        },
+        {
+          "site": "tower_vines",
+          "x": -268,
+          "z": -260,
+          "kind": "nature_vine_tree",
+          "item": "vine",
+          "number": 4,
+          "rMin": 10,
+          "rMax": 16,
+          "count": 2,
+          "days": 3,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 2.8
+        }
+      ]
     },
     {
       "code": "L08",
@@ -1809,10 +1888,10 @@
       "x": 200,
       "z": -160,
       "flatRadius": 14,
+      "blend": 18,
       "areaRadius": 22,
       "kind": "camp",
       "id": "lm:l10",
-      "blend": 10,
       "mapIcon": 9,
       "image": "/openworld-art/v39/prop_tent_torn.png",
       "hint": "Xem dấu ấn bằng tro trên thân cây và đọc trang cuối của Khải. Nhật ký ghi lại đường đến hang sói.",
@@ -1847,6 +1926,54 @@
           "tool": "vessel",
           "tier": 0,
           "size": 1.5
+        },
+        {
+          "site": "falls_quartz",
+          "x": 348,
+          "z": -232,
+          "kind": "nature_quartz",
+          "item": "quartz",
+          "number": 4,
+          "rMin": 8,
+          "rMax": 15,
+          "count": 2,
+          "days": 4,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 1,
+          "size": 1.6
+        },
+        {
+          "site": "falls_limestone",
+          "x": 348,
+          "z": -232,
+          "kind": "nature_limestone",
+          "item": "limestone",
+          "number": 4,
+          "rMin": 9,
+          "rMax": 17,
+          "count": 2,
+          "days": 4,
+          "hits": 5,
+          "tool": "pick",
+          "tier": 1,
+          "size": 1.8
+        },
+        {
+          "site": "falls_moss",
+          "x": 348,
+          "z": -232,
+          "kind": "nature_moss",
+          "item": "moss",
+          "number": 5,
+          "rMin": 5,
+          "rMax": 11,
+          "count": 1,
+          "days": 3,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.35
         }
       ]
     },
@@ -1879,7 +2006,7 @@
       "id": "lm:l12b",
       "blend": 10,
       "mapIcon": 12,
-      "image": "/openworld-art/v40/lm_crystal_mirror.png",
+      "image": "/openworld-art/origin-life/lm_cave_crystal_entrance.png",
       "hint": "Xoay bốn gương để dẫn tia sáng. Dùng Ánh Lam làm sạch chiếc gương bị Mục bám.",
       "sources": []
     },
@@ -1892,6 +2019,7 @@
       "areaRadius": 90,
       "biome": "wetland",
       "biomeRadius": 110,
+      "danger": 4,
       "kind": "swamp",
       "id": "lm:l13",
       "blend": 10,
@@ -1930,6 +2058,54 @@
           "tool": "axe",
           "tier": 0,
           "size": 2.3
+        },
+        {
+          "site": "swamp_clay",
+          "x": -470,
+          "z": 450,
+          "kind": "nature_clay_bank",
+          "item": "clay",
+          "number": 5,
+          "rMin": 26,
+          "rMax": 55,
+          "count": 2,
+          "days": 3,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.45
+        },
+        {
+          "site": "swamp_moss",
+          "x": -470,
+          "z": 450,
+          "kind": "nature_moss",
+          "item": "moss",
+          "number": 5,
+          "rMin": 26,
+          "rMax": 55,
+          "count": 1,
+          "days": 3,
+          "hits": 1,
+          "tool": "hand",
+          "tier": 0,
+          "size": 1.5
+        },
+        {
+          "site": "swamp_dead_trees",
+          "x": -470,
+          "z": 450,
+          "kind": "nature_dead_tree_swamp",
+          "item": "wood",
+          "number": 6,
+          "rMin": 34,
+          "rMax": 60,
+          "count": 3,
+          "days": 7,
+          "hits": 5,
+          "tool": "axe",
+          "tier": 0,
+          "size": 6.5
         }
       ]
     },
@@ -2149,6 +2325,7 @@
       "z": -420,
       "flatRadius": 10,
       "areaRadius": 18,
+      "danger": 4,
       "kind": "moon",
       "id": "lm:l21",
       "blend": 10,
@@ -2173,7 +2350,8 @@
         33,
         277,
         292
-      ]
+      ],
+      "name": "Bàn Khắc Ấn"
     },
     "lm_spirit_hollow": {
       "icon": "/openworld-art/v40/lm_spirit_hollow.png",
@@ -2192,22 +2370,15 @@
       ]
     },
     "npc_moc_linh": {
-      "icon": "/openworld-art/v40/npc_moc_linh.png",
-      "world": "/openworld-art/v40/world/npc_moc_linh.png",
+      "icon": "/openworld-art/origin-life/npc_moc_linh.png",
+      "world": "/openworld-art/origin-life/world/npc_moc_linh.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.875,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_moc_linh.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        50,
-        44,
-        270,
-        279
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_moc_linh.png",
+      "frames": 24,
+      "name": "Mộc Linh"
     },
     "lm_menhir_a": {
       "icon": "/openworld-art/v40/lm_menhir_a.png",
@@ -2287,7 +2458,8 @@
         80,
         220,
         240
-      ]
+      ],
+      "name": "Vụn Lam Tinh"
     },
     "lam_crystal": {
       "icon": "/openworld-art/v40/lam_crystal.png",
@@ -2303,7 +2475,8 @@
         36,
         216,
         290
-      ]
+      ],
+      "name": "Lam Tinh"
     },
     "blue_bell": {
       "icon": "/openworld-art/v40/blue_bell.png",
@@ -2319,7 +2492,8 @@
         48,
         247,
         280
-      ]
+      ],
+      "name": "Hoa Lam Tinh"
     },
     "lam_sap": {
       "icon": "/openworld-art/v40/lam_sap.png",
@@ -2335,7 +2509,8 @@
         90,
         245,
         250
-      ]
+      ],
+      "name": "Nhựa Lam"
     },
     "black_sap": {
       "icon": "/openworld-art/v40/black_sap.png",
@@ -2351,7 +2526,8 @@
         79,
         244,
         249
-      ]
+      ],
+      "name": "Nhựa Đen"
     },
     "moon_lotus": {
       "icon": "/openworld-art/v40/moon_lotus.png",
@@ -2367,7 +2543,8 @@
         61,
         262,
         256
-      ]
+      ],
+      "name": "Sen Trăng"
     },
     "rot_mushroom": {
       "icon": "/openworld-art/v40/rot_mushroom.png",
@@ -2383,7 +2560,8 @@
         57,
         250,
         279
-      ]
+      ],
+      "name": "Nấm Mục"
     },
     "ancient_wood": {
       "icon": "/openworld-art/v40/ancient_wood.png",
@@ -2399,7 +2577,8 @@
         87,
         255,
         240
-      ]
+      ],
+      "name": "Gỗ Cổ"
     },
     "spirit_water": {
       "icon": "/openworld-art/v40/spirit_water.png",
@@ -2415,7 +2594,8 @@
         50,
         231,
         263
-      ]
+      ],
+      "name": "Nước Thác Linh"
     },
     "mana_potion": {
       "icon": "/openworld-art/v40/mana_potion.png",
@@ -2431,7 +2611,8 @@
         46,
         227,
         274
-      ]
+      ],
+      "name": "Thuốc Linh Lực"
     },
     "rot_antidote": {
       "icon": "/openworld-art/v40/rot_antidote.png",
@@ -2447,7 +2628,8 @@
         46,
         242,
         277
-      ]
+      ],
+      "name": "Thuốc giải Mục"
     },
     "root_staff": {
       "icon": "/openworld-art/v40/root_staff.png",
@@ -2463,7 +2645,8 @@
         31,
         249,
         300
-      ]
+      ],
+      "name": "Gậy Rễ"
     },
     "furn_rune_pillar": {
       "icon": "/openworld-art/v40/furn_rune_pillar.png",
@@ -2479,7 +2662,8 @@
         27,
         219,
         292
-      ]
+      ],
+      "name": "Trụ Ấn Làng"
     },
     "furn_boundary_stake": {
       "icon": "/openworld-art/v40/furn_boundary_stake.png",
@@ -2495,7 +2679,8 @@
         39,
         245,
         269
-      ]
+      ],
+      "name": "Cọc ranh giới"
     },
     "seal_light": {
       "icon": "/openworld-art/v40/seal_light.png",
@@ -2511,7 +2696,8 @@
         45,
         261,
         273
-      ]
+      ],
+      "name": "Đá Ấn Ánh Lam"
     },
     "seal_grow": {
       "icon": "/openworld-art/v40/seal_grow.png",
@@ -2527,7 +2713,8 @@
         53,
         249,
         261
-      ]
+      ],
+      "name": "Đá Ấn Gọi Mầm"
     },
     "rune_stone_mam": {
       "icon": "/openworld-art/v40/rune_stone_mam.png",
@@ -2543,7 +2730,8 @@
         72,
         257,
         252
-      ]
+      ],
+      "name": "Đá Ấn Mầm"
     },
     "rune_stone_hoa": {
       "icon": "/openworld-art/v40/rune_stone_hoa.png",
@@ -2559,7 +2747,8 @@
         70,
         265,
         252
-      ]
+      ],
+      "name": "Đá Ấn Hỏa"
     },
     "rune_stone_thuy": {
       "icon": "/openworld-art/v40/rune_stone_thuy.png",
@@ -2575,7 +2764,8 @@
         86,
         254,
         244
-      ]
+      ],
+      "name": "Đá Ấn Thủy"
     },
     "rune_stone_thach": {
       "icon": "/openworld-art/v40/rune_stone_thach.png",
@@ -2591,7 +2781,8 @@
         67,
         264,
         264
-      ]
+      ],
+      "name": "Đá Ấn Thạch"
     },
     "rune_stone_phong": {
       "icon": "/openworld-art/v40/rune_stone_phong.png",
@@ -2607,7 +2798,8 @@
         79,
         255,
         254
-      ]
+      ],
+      "name": "Đá Ấn Phong"
     },
     "rune_stone_re": {
       "icon": "/openworld-art/v40/rune_stone_re.png",
@@ -2623,7 +2815,8 @@
         86,
         250,
         246
-      ]
+      ],
+      "name": "Đá Ấn Rễ"
     },
     "rune_stone_nhan": {
       "icon": "/openworld-art/v40/rune_stone_nhan.png",
@@ -2639,7 +2832,8 @@
         92,
         247,
         249
-      ]
+      ],
+      "name": "Đá Ấn Nhãn"
     },
     "rune_stone_mon": {
       "icon": "/openworld-art/v40/rune_stone_mon.png",
@@ -2655,7 +2849,8 @@
         77,
         255,
         247
-      ]
+      ],
+      "name": "Đá Ấn Môn"
     },
     "seal_shield": {
       "icon": "/openworld-art/v40/seal_shield.png",
@@ -2671,7 +2866,8 @@
         41,
         260,
         281
-      ]
+      ],
+      "name": "Đá Ấn Khiên Lá"
     },
     "seal_bind": {
       "icon": "/openworld-art/v40/seal_bind.png",
@@ -2687,7 +2883,8 @@
         54,
         258,
         271
-      ]
+      ],
+      "name": "Đá Ấn Rễ Trói"
     },
     "seal_bolt": {
       "icon": "/openworld-art/v40/seal_bolt.png",
@@ -2703,7 +2900,8 @@
         31,
         268,
         286
-      ]
+      ],
+      "name": "Đá Ấn Tia Lửa Lam"
     },
     "seal_sight": {
       "icon": "/openworld-art/v40/seal_sight.png",
@@ -2719,7 +2917,8 @@
         39,
         257,
         272
-      ]
+      ],
+      "name": "Đá Ấn Mắt Mạch"
     },
     "seal_gate": {
       "icon": "/openworld-art/v40/seal_gate.png",
@@ -2735,7 +2934,8 @@
         53,
         266,
         272
-      ]
+      ],
+      "name": "Đá Ấn Cửa Lam"
     },
     "seal_root_bridge": {
       "icon": "/openworld-art/v40/seal_root_bridge.png",
@@ -2751,7 +2951,8 @@
         29,
         259,
         294
-      ]
+      ],
+      "name": "Đá Ấn Cầu Rễ"
     },
     "nature_lam_crystal_s": {
       "icon": "/openworld-art/v40/nature_lam_crystal_s.png",
@@ -2767,7 +2968,8 @@
         55,
         235,
         264
-      ]
+      ],
+      "name": "Cụm Lam Tinh nhỏ"
     },
     "nature_lam_crystal_l": {
       "icon": "/openworld-art/v40/nature_lam_crystal_l.png",
@@ -2783,7 +2985,8 @@
         16,
         261,
         306
-      ]
+      ],
+      "name": "Cụm Lam Tinh lớn"
     },
     "nature_blue_bell": {
       "icon": "/openworld-art/v40/nature_blue_bell.png",
@@ -2799,7 +3002,8 @@
         35,
         257,
         299
-      ]
+      ],
+      "name": "Khóm Hoa Lam Tinh"
     },
     "nature_rot_mushroom": {
       "icon": "/openworld-art/v40/nature_rot_mushroom.png",
@@ -2815,7 +3019,8 @@
         47,
         244,
         279
-      ]
+      ],
+      "name": "Cụm Nấm Mục"
     },
     "nature_black_root": {
       "icon": "/openworld-art/v40/nature_black_root.png",
@@ -2831,7 +3036,8 @@
         56,
         278,
         266
-      ]
+      ],
+      "name": "Rễ Mục"
     },
     "nature_moon_lotus": {
       "icon": "/openworld-art/v40/nature_moon_lotus.png",
@@ -2847,23 +3053,16 @@
         65,
         249,
         260
-      ]
+      ],
+      "name": "Khóm Sen Trăng"
     },
     "nature_giant_root_dry": {
-      "icon": "/openworld-art/v40/nature_giant_root_dry.png",
-      "world": "/openworld-art/v40/world/nature_giant_root_dry.png",
-      "width": 192,
+      "icon": "/openworld-art/origin-life/nature_giant_root_dry.png",
+      "world": "/openworld-art/origin-life/world/nature_giant_root_dry.png",
+      "foot": 0.7604166666666666,
+      "width": 384,
       "height": 192,
-      "foot": 0.8385416666666666,
-      "type": "world",
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        10,
-        74,
-        310,
-        268
-      ]
+      "name": "Rễ khô"
     },
     "spirit_water_source": {
       "icon": "/openworld-art/v40/spirit_water_source.png",
@@ -2879,7 +3078,8 @@
         55,
         258,
         273
-      ]
+      ],
+      "name": "Vùng Nước Thác Linh"
     },
     "spirit_wisp": {
       "icon": "/openworld-art/v40/spirit_wisp.png",
@@ -2911,7 +3111,8 @@
         33,
         234,
         285
-      ]
+      ],
+      "name": "Rễ nhỏ Nhựa Lam"
     },
     "boss_slime_king_rot": {
       "icon": "/openworld-art/v40/boss_slime_king_rot.png",
@@ -3329,22 +3530,15 @@
       ]
     },
     "npc_elder_lau": {
-      "icon": "/openworld-art/v40/npc_elder_lau.png",
-      "world": "/openworld-art/v40/world/npc_elder_lau.png",
+      "icon": "/openworld-art/origin-life/npc_elder_lau.png",
+      "world": "/openworld-art/origin-life/world/npc_elder_lau.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.7395833333333334,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_elder_lau.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        108,
-        81,
-        214,
-        235
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_elder_lau.png",
+      "frames": 36,
+      "name": "Già Lau"
     },
     "seed_origin_sprout": {
       "icon": "/openworld-art/v40/seed_origin_sprout.png",
@@ -3656,7 +3850,8 @@
         57,
         250,
         258
-      ]
+      ],
+      "name": "Canh Sen"
     },
     "furn_firefly_jar": {
       "icon": "/openworld-art/v40/furn_firefly_jar.png",
@@ -3672,7 +3867,8 @@
         23,
         224,
         287
-      ]
+      ],
+      "name": "Đèn lọ đom đóm"
     },
     "firefly": {
       "icon": "/openworld-art/v40/firefly.png",
@@ -3688,7 +3884,8 @@
         77,
         256,
         251
-      ]
+      ],
+      "name": "Đom đóm"
     },
     "golden_feather": {
       "icon": "/openworld-art/v40/golden_feather.png",
@@ -3704,7 +3901,8 @@
         55,
         272,
         268
-      ]
+      ],
+      "name": "Lông Vũ Vàng"
     },
     "alpha_wolf_pelt": {
       "icon": "/openworld-art/v40/alpha_wolf_pelt.png",
@@ -3720,7 +3918,8 @@
         76,
         260,
         236
-      ]
+      ],
+      "name": "Da Sói Bạch"
     },
     "white_wolf_coat": {
       "icon": "/openworld-art/v40/white_wolf_coat.png",
@@ -3736,7 +3935,8 @@
         47,
         269,
         274
-      ]
+      ],
+      "name": "Áo lông Sói Bạch"
     },
     "fishing_rod_good": {
       "icon": "/openworld-art/v40/fishing_rod_good.png",
@@ -3752,7 +3952,8 @@
         43,
         283,
         280
-      ]
+      ],
+      "name": "Cần câu của Lão Chài"
     },
     "hunter_bow_good": {
       "icon": "/openworld-art/v40/hunter_bow_good.png",
@@ -3768,7 +3969,8 @@
         36,
         275,
         283
-      ]
+      ],
+      "name": "Cung của Khải"
     },
     "silver_scale": {
       "icon": "/openworld-art/v40/silver_scale.png",
@@ -3784,7 +3986,8 @@
         63,
         260,
         258
-      ]
+      ],
+      "name": "Vảy Bạc"
     },
     "eel_lord_fang": {
       "icon": "/openworld-art/v40/eel_lord_fang.png",
@@ -3800,7 +4003,8 @@
         68,
         248,
         253
-      ]
+      ],
+      "name": "Nanh Lươn Chúa"
     },
     "rot_dust": {
       "icon": "/openworld-art/v40/rot_dust.png",
@@ -3816,7 +4020,8 @@
         63,
         248,
         262
-      ]
+      ],
+      "name": "Bụi Mục"
     },
     "toad_skin": {
       "icon": "/openworld-art/v40/toad_skin.png",
@@ -3832,7 +4037,8 @@
         88,
         248,
         239
-      ]
+      ],
+      "name": "Da cóc đầm"
     },
     "toad_slime": {
       "icon": "/openworld-art/v40/toad_slime.png",
@@ -3848,43 +4054,30 @@
         86,
         249,
         241
-      ]
+      ],
+      "name": "Dịch nhờn cóc"
     },
     "npc_herbalist_mo": {
-      "icon": "/openworld-art/v40/npc_herbalist_mo.png",
-      "world": "/openworld-art/v40/world/npc_herbalist_mo.png",
+      "icon": "/openworld-art/origin-life/npc_herbalist_mo.png",
+      "world": "/openworld-art/origin-life/world/npc_herbalist_mo.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.90625,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_herbalist_mo.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        73,
-        30,
-        244,
-        290
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_herbalist_mo.png",
+      "frames": 36,
+      "name": "Bà Mơ"
     },
     "npc_hunter_khai": {
-      "icon": "/openworld-art/v40/npc_hunter_khai.png",
-      "world": "/openworld-art/v40/world/npc_hunter_khai.png",
+      "icon": "/openworld-art/origin-life/npc_hunter_khai.png",
+      "world": "/openworld-art/origin-life/world/npc_hunter_khai.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.90625,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_hunter_khai.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        92,
-        31,
-        228,
-        289
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_hunter_khai.png",
+      "frames": 36,
+      "name": "Khải"
     },
     "npc_hunter_khai_wounded": {
       "icon": "/openworld-art/v40/npc_hunter_khai_wounded.png",
@@ -3903,40 +4096,26 @@
       ]
     },
     "npc_smith_dong": {
-      "icon": "/openworld-art/v40/npc_smith_dong.png",
-      "world": "/openworld-art/v40/world/npc_smith_dong.png",
+      "icon": "/openworld-art/origin-life/npc_smith_dong.png",
+      "world": "/openworld-art/origin-life/world/npc_smith_dong.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.9010416666666666,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_smith_dong.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        65,
-        30,
-        255,
-        289
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_smith_dong.png",
+      "frames": 36,
+      "name": "Đồng"
     },
     "npc_fisher_chai": {
-      "icon": "/openworld-art/v40/npc_fisher_chai.png",
-      "world": "/openworld-art/v40/world/npc_fisher_chai.png",
+      "icon": "/openworld-art/origin-life/npc_fisher_chai.png",
+      "world": "/openworld-art/origin-life/world/npc_fisher_chai.png",
+      "foot": 0.84375,
       "width": 192,
       "height": 192,
-      "foot": 0.890625,
       "type": "actor",
-      "atlas": "/openworld-art/v40/actors/npc_fisher_chai.png",
-      "frameSize": 64,
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        69,
-        36,
-        251,
-        285
-      ]
+      "atlas": "/openworld-art/origin-life/actors/npc_fisher_chai.png",
+      "frames": 36,
+      "name": "Lão Chài"
     },
     "furn_tanning_rack": {
       "icon": "/openworld-art/v40/furn_tanning_rack.png",
@@ -3952,7 +4131,8 @@
         57,
         260,
         278
-      ]
+      ],
+      "name": "Khung thuộc da"
     },
     "tanned_leather": {
       "icon": "/openworld-art/v40/tanned_leather.png",
@@ -3968,7 +4148,8 @@
         95,
         248,
         236
-      ]
+      ],
+      "name": "Da đã thuộc"
     },
     "lm_beaver_dam": {
       "icon": "/openworld-art/v40/lm_beaver_dam.png",
@@ -4149,6 +4330,409 @@
         316,
         178
       ]
+    },
+    "nature_beehive": {
+      "icon": "/openworld-art/origin-life/nature_beehive.png",
+      "world": "/openworld-art/origin-life/world/nature_beehive.png",
+      "foot": 0.9479166666666666,
+      "width": 192,
+      "height": 192,
+      "name": "Tổ Ong Rừng"
+    },
+    "honey": {
+      "icon": "/openworld-art/origin-life/honey.png",
+      "world": "/openworld-art/origin-life/world/honey.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "name": "Mật Ong Rừng"
+    },
+    "beeswax": {
+      "icon": "/openworld-art/origin-life/beeswax.png",
+      "world": "/openworld-art/origin-life/world/beeswax.png",
+      "foot": 0.8229166666666666,
+      "width": 192,
+      "height": 192,
+      "name": "Sáp Ong"
+    },
+    "clue_tide_stone": {
+      "icon": "/openworld-art/origin-life/clue_tide_stone.png",
+      "world": "/openworld-art/origin-life/world/clue_tide_stone.png",
+      "foot": 0.9270833333333334,
+      "width": 192,
+      "height": 192
+    },
+    "clue_memory_ice": {
+      "icon": "/openworld-art/origin-life/clue_memory_ice.png",
+      "world": "/openworld-art/origin-life/world/clue_memory_ice.png",
+      "foot": 0.9114583333333334,
+      "width": 192,
+      "height": 192
+    },
+    "animal_marsh_frog": {
+      "icon": "/openworld-art/origin-life/animal_marsh_frog.png",
+      "world": "/openworld-art/origin-life/world/animal_marsh_frog.png",
+      "foot": 0.6979166666666666,
+      "width": 192,
+      "height": 192,
+      "name": "Ếch Đầm"
+    },
+    "frog_legs": {
+      "icon": "/openworld-art/origin-life/frog_legs.png",
+      "world": "/openworld-art/origin-life/world/frog_legs.png",
+      "foot": 0.6979166666666666,
+      "width": 192,
+      "height": 192,
+      "name": "Chân Ếch"
+    },
+    "prop_market_stall": {
+      "icon": "/openworld-art/origin-life/prop_market_stall.png",
+      "world": "/openworld-art/origin-life/world/prop_market_stall.png",
+      "foot": 0.90625,
+      "width": 256,
+      "height": 256,
+      "name": "Sạp chợ Bến Lau"
+    },
+    "prop_barrel_crate_barrel": {
+      "icon": "/openworld-art/origin-life/prop_barrel_crate_barrel.png",
+      "world": "/openworld-art/origin-life/world/prop_barrel_crate_barrel.png",
+      "foot": 0.8541666666666666,
+      "width": 192,
+      "height": 192,
+      "name": "Thùng gỗ đai sắt"
+    },
+    "prop_barrel_crate_stack": {
+      "icon": "/openworld-art/origin-life/prop_barrel_crate_stack.png",
+      "world": "/openworld-art/origin-life/world/prop_barrel_crate_stack.png",
+      "foot": 0.8333333333333334,
+      "width": 192,
+      "height": 192,
+      "name": "Cụm ba thùng hàng"
+    },
+    "nature_leyline_node": {
+      "icon": "/openworld-art/origin-life/nature_leyline_node.png",
+      "world": "/openworld-art/origin-life/world/nature_leyline_node.png",
+      "foot": 0.671875,
+      "width": 192,
+      "height": 192,
+      "glow": "/openworld-art/origin-life/world/nature_leyline_node-glow.png",
+      "name": "Nút Mạch"
+    },
+    "lm_cave_crystal_entrance": {
+      "icon": "/openworld-art/origin-life/lm_cave_crystal_entrance.png",
+      "world": "/openworld-art/origin-life/world/lm_cave_crystal_entrance.png",
+      "foot": 0.7048611111111112,
+      "width": 288,
+      "height": 288,
+      "glow": "/openworld-art/origin-life/world/lm_cave_crystal_entrance-glow.png",
+      "name": "Miệng Hang Tinh Thạch"
+    },
+    "prop_hay_bale": {
+      "icon": "/openworld-art/origin-life/prop_hay_bale.png",
+      "world": "/openworld-art/origin-life/world/prop_hay_bale.png",
+      "foot": 0.7708333333333334,
+      "width": 192,
+      "height": 192,
+      "name": "Kiện rơm"
+    },
+    "nature_lam_crystal_m": {
+      "icon": "/openworld-art/origin-life/nature_lam_crystal_m.png",
+      "world": "/openworld-art/origin-life/world/nature_lam_crystal_m.png",
+      "foot": 0.9010416666666666,
+      "width": 192,
+      "height": 192,
+      "glow": "/openworld-art/origin-life/world/nature_lam_crystal_m-glow.png",
+      "name": "Lam Tinh vừa"
+    },
+    "nature_dead_tree_swamp": {
+      "icon": "/openworld-art/origin-life/nature_dead_tree_swamp.png",
+      "world": "/openworld-art/origin-life/world/nature_dead_tree_swamp.png",
+      "foot": 0.984375,
+      "width": 192,
+      "height": 192,
+      "name": "Cây chết đầm"
+    },
+    "nature_lily_pad": {
+      "icon": "/openworld-art/origin-life/nature_lily_pad.png",
+      "world": "/openworld-art/origin-life/world/nature_lily_pad.png",
+      "foot": 0.7083333333333334,
+      "width": 192,
+      "height": 192,
+      "name": "Lá súng"
+    },
+    "nature_snow_pine": {
+      "icon": "/openworld-art/origin-life/nature_snow_pine.png",
+      "world": "/openworld-art/origin-life/world/nature_snow_pine.png",
+      "foot": 0.953125,
+      "width": 192,
+      "height": 192,
+      "name": "Thông phủ tuyết"
+    },
+    "old_map": {
+      "icon": "/openworld-art/origin-life/old_map.png",
+      "world": "/openworld-art/origin-life/world/old_map.png",
+      "foot": 0.9114583333333334,
+      "width": 192,
+      "height": 192,
+      "name": "Bản đồ cũ"
+    },
+    "elder_ring": {
+      "icon": "/openworld-art/origin-life/elder_ring.png",
+      "world": "/openworld-art/origin-life/world/elder_ring.png",
+      "foot": 0.8489583333333334,
+      "width": 192,
+      "height": 192,
+      "glow": "/openworld-art/origin-life/world/elder_ring-glow.png",
+      "name": "Nhẫn Giữ Đèn"
+    },
+    "nature_giant_root": {
+      "icon": "/openworld-art/origin-life/nature_giant_root.png",
+      "world": "/openworld-art/origin-life/world/nature_giant_root.png",
+      "foot": 0.828125,
+      "width": 384,
+      "height": 192,
+      "glow": "/openworld-art/origin-life/world/nature_giant_root-glow.png",
+      "name": "Rễ bạc"
+    },
+    "nature_giant_root_arch": {
+      "icon": "/openworld-art/origin-life/nature_giant_root_arch.png",
+      "world": "/openworld-art/origin-life/world/nature_giant_root_arch.png",
+      "foot": 0.90625,
+      "width": 384,
+      "height": 256,
+      "glow": "/openworld-art/origin-life/world/nature_giant_root_arch-glow.png",
+      "name": "Vòm rễ cổ"
+    },
+    "nature_moon_lotus_bud": {
+      "icon": "/openworld-art/origin-life/nature_moon_lotus_bud.png",
+      "world": "/openworld-art/origin-life/world/nature_moon_lotus_bud.png",
+      "foot": 0.8177083333333334,
+      "width": 192,
+      "height": 192,
+      "name": "Búp Sen Trăng"
+    },
+    "npc_villager_a": {
+      "icon": "/openworld-art/origin-life/npc_villager_a.png",
+      "world": "/openworld-art/origin-life/world/npc_villager_a.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/npc_villager_a.png",
+      "frames": 36,
+      "name": "Dân làng áo chàm"
+    },
+    "npc_villager_b": {
+      "icon": "/openworld-art/origin-life/npc_villager_b.png",
+      "world": "/openworld-art/origin-life/world/npc_villager_b.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/npc_villager_b.png",
+      "frames": 36,
+      "name": "Dân làng khăn đỏ"
+    },
+    "npc_elder_lau_keeper": {
+      "icon": "/openworld-art/origin-life/npc_elder_lau_keeper.png",
+      "world": "/openworld-art/origin-life/world/npc_elder_lau_keeper.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/npc_elder_lau_keeper.png",
+      "frames": 36,
+      "name": "Già Lau · Người Giữ Đèn"
+    },
+    "npc_moc_linh_elder": {
+      "icon": "/openworld-art/origin-life/npc_moc_linh_elder.png",
+      "world": "/openworld-art/origin-life/world/npc_moc_linh_elder.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/npc_moc_linh_elder.png",
+      "frames": 24,
+      "name": "Mộc Linh trưởng"
+    },
+    "npc_moc_linh_hide": {
+      "icon": "/openworld-art/origin-life/npc_moc_linh_hide.png",
+      "world": "/openworld-art/origin-life/world/npc_moc_linh_hide.png",
+      "foot": 0.84375,
+      "width": 192,
+      "height": 192,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/npc_moc_linh_hide.png",
+      "frames": 4,
+      "name": "Mộc Linh · thu mình"
+    },
+    "prop_windmill": {
+      "icon": "/openworld-art/origin-life/prop_windmill.png",
+      "world": "/openworld-art/origin-life/world/prop_windmill.png",
+      "foot": 0.8046875,
+      "width": 256,
+      "height": 384,
+      "name": "Cối xay gió"
+    },
+    "prop_windmill_wings": {
+      "icon": "/openworld-art/origin-life/prop_windmill_wings.png",
+      "world": "/openworld-art/origin-life/world/prop_windmill_wings.png",
+      "foot": 0.94921875,
+      "width": 256,
+      "height": 256,
+      "type": "actor",
+      "atlas": "/openworld-art/origin-life/actors/prop_windmill_wings.png",
+      "frames": 4,
+      "name": "Cánh cối xay"
+    },
+    "prop_cave_mouth_s": {
+      "icon": "/openworld-art/origin-life/prop_cave_mouth_s.png",
+      "world": "/openworld-art/origin-life/world/prop_cave_mouth_s.png",
+      "foot": 0.921875,
+      "width": 192,
+      "height": 192
+    },
+    "prop_cave_mouth_m": {
+      "icon": "/openworld-art/origin-life/prop_cave_mouth_m.png",
+      "world": "/openworld-art/origin-life/world/prop_cave_mouth_m.png",
+      "foot": 0.9270833333333334,
+      "width": 256,
+      "height": 192
+    },
+    "prop_cave_mouth_l": {
+      "icon": "/openworld-art/origin-life/prop_cave_mouth_l.png",
+      "world": "/openworld-art/origin-life/world/prop_cave_mouth_l.png",
+      "foot": 0.92578125,
+      "width": 320,
+      "height": 256
+    },
+    "portrait_npc_elder_lau": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_elder_lau.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_elder_lau-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Già Lau"
+    },
+    "portrait_npc_elder_lau_keeper": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_elder_lau_keeper.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_elder_lau_keeper-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Già Lau · Người Giữ Đèn"
+    },
+    "portrait_npc_herbalist_mo": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_herbalist_mo.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_herbalist_mo-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Bà Mơ"
+    },
+    "portrait_npc_hunter_khai": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_hunter_khai.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_hunter_khai-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Khải"
+    },
+    "portrait_npc_smith_dong": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_smith_dong.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_smith_dong-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Đồng"
+    },
+    "portrait_npc_fisher_chai": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_fisher_chai.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_fisher_chai-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Lão Chài"
+    },
+    "portrait_npc_moc_linh_elder": {
+      "type": "portrait",
+      "icon": "/openworld-art/origin-life/portraits/npc_moc_linh_elder.png",
+      "emotion": "/openworld-art/origin-life/portraits/npc_moc_linh_elder-emotion.png",
+      "width": 128,
+      "height": 128,
+      "name": "Chân dung · Mộc Linh trưởng"
     }
-  }
+  },
+  "clues": [
+    {
+      "id": "F1",
+      "title": "Vạch nước trên đảo",
+      "site": "L08",
+      "art": "clue_tide_stone",
+      "text": "Một chiếc vảy bạc lớn như bàn tay nằm dưới tảng đá. Ba vạch nước cũ ở cao hơn mặt hồ hiện tại; trong vảy có ánh xanh của một vùng biển xa."
+    },
+    {
+      "id": "F2",
+      "title": "Đôi mắt hổ phách",
+      "site": "L12b",
+      "art": "amber_figurine",
+      "text": "Tượng Thạch Nhân tí hon có đôi mắt khảm hổ phách. Trong phòng pha lê im lặng, đôi mắt như vừa mở ra rồi nhắm lại."
+    },
+    {
+      "id": "F3",
+      "title": "Những vật từ phương Nam",
+      "site": "L10",
+      "art": "bone_charm",
+      "text": "Chiếc bùa xương của Khải còn bám cát đỏ. Thứ cát ấy không có trong khu rừng này; một thương nhân phương Nam đã mang nó tới."
+    },
+    {
+      "id": "F4",
+      "title": "Băng không tan",
+      "site": "L15",
+      "art": "clue_memory_ice",
+      "text": "Một nhúm lông cáo trắng nằm cạnh khối băng giữa rừng. Ánh sáng chuyển động bên trong; một thoáng quá khứ hiện ra rồi mất đi. Băng vẫn lạnh dù trời đã nắng."
+    },
+    {
+      "id": "F5",
+      "title": "Mặt nạ không mắt",
+      "site": "L13b",
+      "art": "item_white_mask",
+      "text": "Mặt nạ nhặt trong Đền Chìm trơn nhẵn, không có mắt. Trên trán nó là một dấu Hư; rễ Mục vẫn run khi ở gần."
+    },
+    {
+      "id": "F6",
+      "title": "Tiếng gọi trên cao",
+      "site": "L21",
+      "art": "golden_feather",
+      "text": "Lông vũ vàng rơi rất chậm trong tia trăng. Qua vòng đá, một hòn đảo như đang trôi trên bầu trời xa."
+    },
+    {
+      "id": "F7",
+      "title": "Tiếng vọng dưới giếng",
+      "site": "L18",
+      "art": "lm_whisper_well",
+      "text": "Âm thanh từ nhiều vùng đất vọng lên qua Linh Mạch. Mỗi đêm, giếng chỉ kể thêm một lời; những lời đã nghe vẫn nằm ở đây."
+    },
+    {
+      "id": "F8",
+      "title": "Người đứng ngoài vòng",
+      "site": "L02",
+      "art": "lm_mural_eight",
+      "text": "Bảy Người Gieo Hạt nắm tay quanh cây. Người thứ tám đứng ngoài vòng; phần gương mặt trên bích họa đã bị cạo đi."
+    },
+    {
+      "id": "F9",
+      "title": "Chiếc nhẫn dưới tay áo",
+      "site": "L03",
+      "art": "npc_elder_lau",
+      "text": "Già Lau giấu bàn tay vào tay áo. Trên chiếc nhẫn đồng có một ngọn lửa lam nhỏ; ánh ấy giống ngọn đèn ở nơi bạn tỉnh lại."
+    },
+    {
+      "id": "F10",
+      "title": "Bảy hốc trên bàn đá",
+      "site": "L06",
+      "art": "lm_council_table",
+      "text": "Bảy hốc đá nhỏ nằm thành vòng. Sau khi Đèn Hiệu thứ hai thức dậy, chỉ hốc Mộc sáng; sáu hốc còn lại vẫn im lặng."
+    }
+  ]
 }

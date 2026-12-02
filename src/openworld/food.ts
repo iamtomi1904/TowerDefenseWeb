@@ -15,6 +15,7 @@ export const FOODS={
 } as const;
 export function foodInfo(id:string){return Object.hasOwn(FOODS,id)?FOODS[id as keyof typeof FOODS]:undefined;}
 export function foodNote(id:string):string{
+  if(id==='honey')return 'Mật ong tự nhiên · +10 no ngay, hồi 30 thể lực trong 30 giây. Không cộng dồn cùng loại.';
   if(id.startsWith('furn_'))return 'Nội thất đã thu gọn · Sử dụng để chọn vị trí đặt lại, không tốn lại nguyên liệu. J để di chuyển hoặc thu nội thất đã đặt.';
   if(isCropSeed(id))return 'Gieo trồng · '+CROPS[id].name+' · xới đất bằng xẻng, chọn hạt rồi bấm luống; cây lớn khi đất ẩm hoặc trời mưa.';
   if(id==='bandage')return 'Sử dụng · Hồi 25 máu; chỉ tiêu hao khi đang bị thương.';

@@ -5,11 +5,11 @@ import {CROPS}from '../src/openworld/farming.ts';
 const c=JSON.parse(await fs.readFile('public/forest-catalog.json','utf8')),available=new Set(),stations=new Set(['construction']),steps=[];let tier=0,changed=true;
 while(changed){changed=false;const unlock=[];
  // Authored chapter sources use their own harvest manager, rather than procedural ecology.
- for(const n of chapterNodes(20261125)){if(n.tool==='pick'&&n.tier>tier||n.tool==='axe'&&!available.has('wood_axe')||n.tool==='vessel'&&!available.has('glass_bottle'))continue;if(!available.has(n.item)){available.add(n.item);changed=true;}}
+ for(const n of chapterNodes(20261125)){if(n.tool==='pick'&&n.tier>tier||n.tool==='axe'&&!available.has('wood_axe')||n.tool==='vessel'&&!available.has('glass_bottle'))continue;for(const item of [n.item,...(c.entries.find(e=>e.id===n.kind)?.drops??[]).map(d=>d.id)])if(!available.has(item)){available.add(item);changed=true;}}
  for(const id of ['lam_sap','alpha_wolf_pelt','silver_scale','eel_lord_fang','rot_dust','toad_skin','toad_slime','golden_feather',...(available.has('glass_bottle')?['firefly']:[])])if(!available.has(id)){available.add(id);changed=true;}
 
  for(const e of c.entries){
-  const natural=e.kind==='nature'&&(e.ecology.enabled||['nature_coal','nature_salt','nature_glow_mushroom','nature_sulfur','nature_obsidian','nature_crystal_geode'].includes(e.id))&&(NATURE_RULES[e.id]?.minTier??0)<=tier;
+  const natural=e.kind==='nature'&&(e.ecology?.enabled||['nature_coal','nature_salt','nature_glow_mushroom','nature_sulfur','nature_obsidian','nature_crystal_geode'].includes(e.id))&&(NATURE_RULES[e.id]?.minTier??0)<=tier;
   if(natural||e.kind==='animal')for(const d of e.drops??[])if(!available.has(d.id)){available.add(d.id);changed=true;}
  }
  if(available.has('wood_shovel'))for(const [seed,crop]of Object.entries(CROPS))if(available.has(seed))for(const drop of crop.drops)if(!available.has(drop.id)){available.add(drop.id);changed=true;}

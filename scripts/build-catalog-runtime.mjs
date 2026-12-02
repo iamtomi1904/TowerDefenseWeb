@@ -1,7 +1,10 @@
 import fs from 'node:fs/promises';
 import {FOREST} from '../src/openworld/forest-data.ts';
+import {ORIGIN_LIFE_ART} from '../src/openworld/origin-life-art.ts';
 async function writeGenerated(file,text){let before;try{before=await fs.readFile(file,'utf8');}catch{}if(before===text)return;const temporary=file+'.'+process.pid+'.tmp';await fs.writeFile(temporary,text);await fs.rename(temporary,file);}
 const catalog=JSON.parse(await fs.readFile('public/forest-catalog.json','utf8'));
+let artChanged=false;for(const entry of catalog.entries){const image=ORIGIN_LIFE_ART[entry.id]?.icon;if(image&&entry.image!==image){entry.image=image;artChanged=true;}}
+if(artChanged)await writeGenerated('public/forest-catalog.json',JSON.stringify(catalog,null,2)+'\n');
 const entries=catalog.entries,byId=new Map(entries.map(e=>[e.id,e]));
 if(byId.size!==entries.length)throw Error('Catalog: duplicate id');
 for(const e of entries){
