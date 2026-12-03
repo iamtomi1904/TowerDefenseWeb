@@ -1,14 +1,5 @@
-/* Start Screen (#adventure-menu) — 2 colors, 3 shades, 4 font sizes, 2 weights, no pills/borders/dividers/animations */
+/* Start Screen (#adventure-menu) synchronized with quest-frame.png parchment HUD */
 #adventure-menu.menu-overlay {
-  --s1: #102521;
-  --s2: #16322B;
-  --s3: #1E4238;
-  --c1: #F4EFD9;
-  --c2: #EACB82;
-  --fs-micro: 12px;
-  --fs-body: 14px;
-  --fs-sub: 18px;
-  --fs-title: 24px;
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -16,79 +7,85 @@
   place-items: center;
   padding: 20px;
   overflow: auto;
-  background: rgba(16, 37, 33, 0.88);
-  backdrop-filter: none;
+  background: rgba(16, 26, 20, 0.72);
+  backdrop-filter: blur(3px);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: var(--fs-body);
-  font-weight: 400;
-  color: var(--c1);
+  font-size: 14px;
+  color: #382c21;
 }
 
 #adventure-menu .menu-card {
-  width: min(920px, 100%);
-  padding: 28px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--s2);
-  box-shadow: none;
+  width: min(640px, 100%);
+  padding: 18px 22px;
+  border: 16px solid transparent;
+  border-image: url('/openworld-art/chapter-ui/quest-frame.png') 16 fill stretch;
+  border-radius: 0;
+  background: none;
+  image-rendering: pixelated;
+  box-shadow: 4px 6px 0 rgba(16, 26, 20, 0.45);
   text-align: left;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
-  align-items: start;
-}
-
-#adventure-menu .start-col {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+#adventure-menu .start-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   min-width: 0;
 }
 
 #adventure-menu .menu-eyebrow {
-  font-size: var(--fs-micro);
+  display: block;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--c2);
+  letter-spacing: 0.12em;
+  color: #5c4430;
+  background: #d9c48d;
+  border-bottom: 1px solid #a58a56;
+  padding: 6px 10px;
 }
 
 #adventure-menu h2#menu-title {
-  font-family: inherit;
-  font-size: var(--fs-title);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.25;
   margin: 0;
-  color: var(--c2);
+  color: #382c21;
+  text-shadow: none;
 }
 
 #adventure-menu p#menu-description {
-  font-size: var(--fs-body);
-  font-weight: 400;
+  font-size: 14px;
   line-height: 1.55;
   margin: 0;
-  color: var(--c1);
+  color: #453b2c;
 }
 
 #adventure-menu .start-micro {
   display: block;
-  font-size: var(--fs-micro);
-  font-weight: 400;
-  color: rgba(244, 239, 217, 0.72);
+  font-size: 12px;
+  color: #6b5942;
   margin-top: 4px;
 }
 
 /* Visual Companion Picker */
 #adventure-menu .companion-block {
-  background: var(--s1);
-  border-radius: 8px;
-  padding: 12px;
+  background: #d9c48d;
+  border: 1px solid #a58a56;
+  border-radius: 2px;
+  padding: 11px;
+  box-shadow: none;
 }
 
 #adventure-menu .companion-label {
   display: block;
-  font-size: var(--fs-micro);
+  font-size: 11px;
   font-weight: 700;
-  color: var(--c2);
+  letter-spacing: 0.08em;
+  color: #382c21;
   margin-bottom: 8px;
 }
 
@@ -102,85 +99,97 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--s2);
-  color: var(--c1);
+  padding: 8px 10px;
+  border: 1px solid #a58a56;
+  border-radius: 2px;
+  background: #e9dbb6;
+  color: #382c21;
   text-align: left;
-  font-weight: 400;
 }
 
 #adventure-menu .companion-card:hover {
-  background: var(--s3);
+  background: #f3e8c8;
+  border-color: #815b40;
 }
 
 #adventure-menu .companion-card[aria-pressed="true"] {
-  background: var(--s3);
-  outline: 2px solid var(--c2);
+  background: #fff6dc;
+  border: 2px solid #815b40;
+  box-shadow: none;
 }
 
 #adventure-menu .companion-sprite {
-  width: 48px;
-  height: 48px;
+  width: 80px;
+  height: 96px;
   flex: none;
   background-repeat: no-repeat;
   background-position: 0 0;
-  background-size: 256px 576px;
+  background-size: contain;
   image-rendering: pixelated;
-  border-radius: 4px;
-  background-color: var(--s1);
+  border-radius: 2px;
+  border: 1px solid #a58a56;
+  background-color: #382c21;
 }
 
-#adventure-menu .companion-sprite.human {
-  background-image: url('/openworld-art/v4/human.png');
+#adventure-menu .companion-sprite.lam,
+#adventure-menu .companion-sprite.phong {
+  background-size: 96px 96px;
+  background-position: center bottom;
+  background-color: #243044;
 }
 
-#adventure-menu .companion-sprite.hooded {
-  background-image: url('/openworld-art/v4/hooded.png');
+#adventure-menu .companion-sprite.lam {
+  background-image: url('/openworld-art/heroes/lam-v3.png');
+}
+
+#adventure-menu .companion-sprite.phong {
+  background-image: url('/openworld-art/heroes/phong-v3.png');
 }
 
 #adventure-menu .companion-card strong {
   display: block;
-  font-size: var(--fs-body);
+  font-size: 13px;
   font-weight: 700;
-  color: var(--c2);
+  color: #382c21;
 }
 
 #adventure-menu .companion-card span {
   display: block;
-  font-size: var(--fs-micro);
-  color: rgba(244, 239, 217, 0.72);
+  font-size: 11px;
+  color: #5c4a35;
 }
 
 /* Controls Summary */
 #adventure-menu .start-controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 
 #adventure-menu .start-ctrl-item {
-  background: var(--s1);
-  border-radius: 6px;
-  padding: 8px 10px;
-  font-size: var(--fs-micro);
+  background: #d9c48d;
+  border: 1px solid #a58a56;
+  border-radius: 2px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: #453b2c;
 }
 
 #adventure-menu .start-ctrl-item strong {
-  color: var(--c2);
+  color: #382c21;
   font-weight: 700;
-  margin-right: 4px;
+  margin-right: 5px;
 }
 
 /* Save Slot Panel */
 #adventure-menu .save-slot-panel {
   margin: 0;
-  padding: 14px;
-  background: var(--s1);
-  border: 0;
-  border-radius: 8px;
+  padding: 12px;
+  background: #d9c48d;
+  border: 1px solid #a58a56;
+  border-radius: 2px;
   text-align: left;
+  box-shadow: none;
 }
 
 #adventure-menu .save-slot-heading {
@@ -188,68 +197,71 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
-  font-size: var(--fs-micro);
+  font-size: 11px;
   font-weight: 700;
-  color: var(--c2);
+  letter-spacing: 0.08em;
+  color: #382c21;
 }
 
 #adventure-menu .save-slot-heading small {
-  font-size: var(--fs-micro);
+  font-size: 11px;
   font-weight: 400;
-  color: rgba(244, 239, 217, 0.72);
+  letter-spacing: 0;
+  color: #5c4a35;
 }
 
 #adventure-menu .save-slots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 9px;
 }
 
 #adventure-menu .save-slot {
   min-height: 74px;
-  padding: 10px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--s2);
-  color: var(--c1);
+  padding: 8px 9px;
+  border: 1px solid #a58a56;
+  border-radius: 2px;
+  background: #e9dbb6;
+  color: #382c21;
   text-align: left;
-  font-weight: 400;
 }
 
 #adventure-menu .save-slot:hover:not(:disabled) {
-  background: var(--s3);
+  background: #f3e8c8;
+  border-color: #815b40;
 }
 
 #adventure-menu .save-slot.active {
-  background: var(--s3);
-  outline: 2px solid var(--c2);
+  background: #fff6dc;
+  border: 2px solid #815b40;
+  box-shadow: none;
   opacity: 1;
 }
 
 #adventure-menu .save-slot strong {
   display: block;
-  font-size: var(--fs-micro);
+  font-size: 12px;
   font-weight: 700;
-  color: var(--c2);
+  color: #382c21;
 }
 
 #adventure-menu .save-slot small {
   display: block;
   margin-top: 4px;
-  font-size: var(--fs-micro);
+  font-size: 11px;
   line-height: 1.35;
-  color: rgba(244, 239, 217, 0.72);
+  color: #5c4a35;
 }
 
 #adventure-menu .save-slot-message {
   min-height: 18px;
   margin: 8px 0 0;
-  font-size: var(--fs-micro);
-  color: rgba(244, 239, 217, 0.78);
+  font-size: 12px;
+  color: #453b2c;
 }
 
-/* Action Buttons */
+/* Action Buttons (matches #tutorial-next #815b40 / #5c4430 / #fff0c9) */
 #adventure-menu .start-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -257,43 +269,45 @@
 }
 
 #adventure-menu button {
-  border: 0;
-  border-radius: 6px;
+  border-radius: 2px;
   font-family: inherit;
-  font-size: var(--fs-body);
+  font-size: 14px;
   font-weight: 700;
-  padding: 11px 14px;
+  padding: 10px 14px;
 }
 
 #adventure-menu .primary-action {
   grid-column: 1 / -1;
-  background: var(--c2);
-  color: var(--s1);
-  font-size: var(--fs-sub);
-  padding: 13px 16px;
+  background: #815b40;
+  color: #fff0c9;
+  border: 1px solid #5c4430;
+  font-size: 15px;
+  padding: 12px 16px;
 }
 
 #adventure-menu .primary-action:hover:not(:disabled) {
-  background: #f5da94;
+  background: #946a4c;
 }
 
 #adventure-menu .secondary-action {
-  background: var(--s3);
-  color: var(--c1);
+  background: #cbb37c;
+  color: #382c21;
+  border: 1px solid #8c7049;
 }
 
 #adventure-menu .secondary-action:hover:not(:disabled) {
-  background: #275447;
+  background: #d8c28e;
 }
 
 #adventure-menu .danger-action {
-  background: var(--s1);
-  color: var(--c2);
-  font-size: var(--fs-micro);
+  background: #8d483a;
+  color: #fff0c9;
+  border: 1px solid #5c2e24;
+  font-size: 12px;
 }
 
 #adventure-menu .danger-action:hover:not(:disabled) {
-  background: var(--s3);
+  background: #a15444;
 }
 
 #adventure-menu button:disabled {
@@ -306,50 +320,56 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  border: 0;
-  padding: 0;
+  border-top: 1px solid #a58a56;
+  padding-top: 10px;
   margin: 0;
 }
 
 #adventure-menu .menu-links a,
 #adventure-menu .menu-links button {
-  padding: 7px 12px;
-  border-radius: 6px;
-  background: var(--s1);
-  color: var(--c2);
-  font-size: var(--fs-micro);
+  padding: 7px 11px;
+  border-radius: 2px;
+  background: #d9c48d;
+  border: 1px solid #a58a56;
+  color: #382c21;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
 
 #adventure-menu .menu-links a:hover,
 #adventure-menu .menu-links button:hover {
-  background: var(--s3);
-  text-decoration: none;
+  background: #fff6dc;
+  border-color: #815b40;
 }
 
 #adventure-menu .game-settings {
   grid-column: 1 / -1;
   margin: 0;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 14px;
-  background: var(--s1);
-  color: var(--c1);
-  font-size: var(--fs-body);
+  border: 1px solid #a58a56;
+  border-radius: 2px;
+  padding: 10px 14px;
+  background: #d9c48d;
+  color: #382c21;
+  font-size: 13px;
 }
 
 #adventure-menu .game-settings summary {
   font-weight: 700;
-  color: var(--c2);
-  font-size: var(--fs-body);
+  color: #382c21;
+}
+
+#adventure-menu .game-settings select {
+  background: #fff6dc;
+  color: #382c21;
+  border: 1px solid #a58a56;
 }
 
 @media (max-width: 820px) {
   #adventure-menu .menu-card {
     grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 18px;
+    padding: 14px;
+    gap: 14px;
   }
   #adventure-menu .save-slots,
   #adventure-menu .companion-grid,

@@ -18,6 +18,6 @@ export function faceInstancesToCamera(mesh: THREE.InstancedMesh, rotation: THREE
     mesh.setMatrixAt(i, matrix);
   }
   mesh.instanceMatrix.clearUpdateRanges();mesh.instanceMatrix.needsUpdate = true;
-  mesh.computeBoundingSphere();
+  if(!mesh.userData.batchBounds)mesh.computeBoundingSphere();
   mesh.userData.billboardRotation = rotation.clone();
 }

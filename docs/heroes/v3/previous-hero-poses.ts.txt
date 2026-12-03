@@ -1,0 +1,266 @@
+import {designFrame} from './hero-design-pixels.ts';
+
+/** Poses cut from the approved front drawing. Frame 0 facing the camera is that drawing unchanged. */
+export type HeroAction = 'walk' | 'run' | 'attack' | 'hit' | 'gather' | 'cast';
+type HeroId = 'lam' | 'phong';
+type Part = 'hair' | 'head' | 'body' | 'armL' | 'armR' | 'legL' | 'legR' | 'prop' | 'book';
+
+const N = 128;
+const CX = 64;
+const PARTS: Part[] = ['hair', 'head', 'body', 'armL', 'armR', 'legL', 'legR', 'prop', 'book'];
+
+interface Pix {x: number; y: number; r: number; g: number; b: number}
+interface Rig {parts: Record<Part, Pix[]>; fills: Pix[]; spark: [number, number, number]; hairTone: [number, number, number]}
+
+const cache = new Map<HeroId, Rig>();
+
+const skin = (r: number, g: number, b: number) => r > 175 && g > 105 && b > 80 && r > g && g + 8 > b && r - b > 35 && b < 220 && g < 235;
+const blue = (r: number, g: number, b: number) => b > r + 8 && b > 50 && b >= g - 10;
+const green = (r: number, g: number, b: number) => g > r + 10 && g > b && g > 80;
+
+function partOf(hero: HeroId, x: number, y: number, r: number, g: number, b: number): Part {
+  if (hero === 'lam') {
+    if (green(r, g, b) && y >= 86 && y <= 94) return x < 74 ? 'legL' : 'legR';
+    if (y >= 94 && x >= 56 && x <= 96 && r > 60 && g < 120 && b < 90 && r > g) return x < 78 ? 'legL' : 'legR';
+    if (x >= 97 && y >= 90) return 'prop';
+    if (skin(r, g, b) && y >= 66 && y <= 92 && x < 76) return 'armL';
+    if (skin(r, g, b) && y >= 66 && y <= 92 && x > 82) return 'armR';
+    if ((skin(r, g, b) && y < 68) || (x >= 56 && x <= 80 && y >= 40 && y <= 64)) return 'head';
+    if (y >= 80 && y <= 104 && x >= 48 && x < 97 && !green(r, g, b) && r > 90 && b < 160 && r > b + 15 && g < 230) return 'book';
+    if (blue(r, g, b) && (y < 68 || x < 52 || x > 106)) return 'hair';
+    return 'body';
+  }
+  if (y >= 84 && x < 98 && r > b + 8 && b < 130 && !(b > r + 10 && b > 90)) return x < 78 ? 'legL' : 'legR';
+  if (y >= 30 && y <= 52 && x >= 52 && x <= 96 && (b > 150 || (r > 170 && g > 130 && b < 130))) return 'head';
+  if (b > r + 10 && b > 90 && y > 68) return 'prop';
+  if (skin(r, g, b) && y >= 64 && y <= 92 && x < 70) return 'armL';
+  if (skin(r, g, b) && y >= 64 && y <= 92 && x > 88) return 'armR';
+  if ((skin(r, g, b) && y < 66) || (x >= 58 && x <= 82 && y >= 46 && y <= 64 && b < 180)) return 'head';
+  if (y < 62) return 'hair';
+  return 'body';
+}
+
+function sample(src: Uint8ClampedArray, labels: Uint8Array, x: number, y: number, prefer: Part): [number, number, number] | null {
+  for (let rad = 1; rad < 18; rad++) {
+    for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== rad) continue;
+      const xx = x + dx, yy = y + dy;
+      if (xx < 0 || yy < 0 || xx >= N || yy >= N) continue;
+      if (labels[yy * N + xx] !== PARTS.indexOf(prefer) + 1) continue;
+      const i = (yy * N + xx) * 4;
+      return [src[i], src[i + 1], src[i + 2]];
+    }
+  }
+  return null;
+}
+
+function rigOf(hero: HeroId): Rig {
+  const hit = cache.get(hero);
+  if (hit) return hit;
+  const src = designFrame(hero);
+  const labels = new Uint8Array(N * N);
+  const parts = Object.fromEntries(PARTS.map(name => [name, [] as Pix[]])) as Record<Part, Pix[]>;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = (y * N + x) * 4;
+    if (!src[i + 3]) continue;
+    const name = partOf(hero, x, y, src[i], src[i + 1], src[i + 2]);
+    labels[y * N + x] = PARTS.indexOf(name) + 1;
+    parts[name].push({x, y, r: src[i], g: src[i + 1], b: src[i + 2]});
+  }
+  const fills: Pix[] = [];
+  const prefer: Partial<Record<Part, Part>> = {legL: 'body', legR: 'body', armL: 'body', armR: 'body', book: 'body', prop: 'hair', head: 'hair'};
+  for (const name of Object.keys(prefer) as Part[]) {
+    for (const pix of parts[name]) {
+      const color = sample(src, labels, pix.x, pix.y, prefer[name]!);
+      if (color) fills.push({x: pix.x, y: pix.y, r: color[0], g: color[1], b: color[2]});
+    }
+  }
+  const spark: [number, number, number] = hero === 'lam' ? [0xb8, 0xf6, 0xff] : [0xff, 0xe6, 0xa2];
+  const crown = parts.hair[Math.floor(parts.hair.length / 3)] ?? {r: 40, g: 60, b: 120};
+  const rig = {parts, fills, spark, hairTone: [crown.r, crown.g, crown.b] as [number, number, number]};
+  cache.set(hero, rig);
+  return rig;
+}
+
+type Shift = Record<string, {dx?: number; dy?: number}>;
+
+function motion(action: HeroAction, col: number): Shift {
+  const run = action === 'run' ? 1.6 : 1;
+  const bob = {body: {dy: -3}, hair: {dy: -3}, head: {dy: -3}};
+  if (action === 'walk' || action === 'run') return [
+    {},
+    {legL: {dy: Math.round(-18 * run), dx: -6}, legR: {dx: 5}, armL: {dy: 8, dx: -3}, armR: {dy: -12, dx: 4}, prop: {dy: -12, dx: 5}, ...bob},
+    {legL: {dy: Math.round(-8 * run), dx: 4}, legR: {dy: Math.round(-8 * run), dx: -4}, armL: {dy: -6}, armR: {dy: -6}, prop: {dy: -4}, body: {dy: -6}, hair: {dy: -6}, head: {dy: -6}},
+    {legR: {dy: Math.round(-18 * run), dx: 6}, legL: {dx: -5}, armR: {dy: 8, dx: 3}, armL: {dy: -12, dx: -4}, prop: {dy: 8, dx: -4}, ...bob},
+  ][col] ?? {};
+  if (action === 'attack') return [
+    {armR: {dy: -22, dx: 6}, prop: {dy: -26, dx: 8}, armL: {dy: -8, dx: -4}, book: {dy: -20, dx: 4}, head: {dy: -2}, hair: {dy: -2}},
+    {armR: {dy: 14, dx: -14}, prop: {dy: 16, dx: -16}, book: {dy: 18, dx: -10}, armL: {dy: 8, dx: -6}, body: {dy: 2}, hair: {dy: 2}, head: {dy: 2}},
+    {armR: {dy: 8, dx: 12}, prop: {dy: 10, dx: 14}, book: {dy: 6, dx: 10}, armL: {dy: -6, dx: 4}, body: {dx: 2}},
+    {armR: {dy: -6, dx: 2}, prop: {dy: -8, dx: 3}, book: {dy: -4}, armL: {dy: -2}},
+  ][col] ?? {};
+  if (action === 'gather') return [
+    {body: {dy: 3}, hair: {dy: 2}, head: {dy: 4}, armL: {dy: 8, dx: 3}, armR: {dy: 8, dx: -3}, book: {dy: 6}, prop: {dy: 6}},
+    {body: {dy: 7}, hair: {dy: 5}, head: {dy: 8, dx: 2}, armL: {dy: 18, dx: 6}, armR: {dy: 18, dx: -6}, book: {dy: 16, dx: 1}, prop: {dy: 16, dx: -2}},
+    {body: {dy: 6}, hair: {dy: 4}, head: {dy: 7}, armL: {dy: 14, dx: 4}, armR: {dy: 14, dx: -4}, book: {dy: 12}, prop: {dy: 12}},
+    {body: {dy: 2}, hair: {dy: 1}, head: {dy: 2}, armL: {dy: 5}, armR: {dy: 5}, book: {dy: 3}, prop: {dy: 3}},
+  ][col] ?? {};
+  if (action === 'cast') return [
+    {armR: {dy: -12, dx: 2}, prop: {dy: -14, dx: 4}, armL: {dy: -6, dx: -2}, book: {dy: -4}},
+    {armR: {dy: -26, dx: 4}, prop: {dy: -30, dx: 8}, armL: {dy: -14, dx: -4}, book: {dy: -8}, head: {dy: -1}},
+    {armR: {dy: -22, dx: 2}, prop: {dy: -26, dx: 6}, armL: {dy: -16, dx: -2}, book: {dy: -6}},
+    {armR: {dy: -8}, prop: {dy: -10, dx: 2}, armL: {dy: -4}},
+  ][col] ?? {};
+  return [
+    {body: {dx: -4, dy: 1}, hair: {dx: -4, dy: 1}, head: {dx: -5, dy: 1}, armL: {dx: -3}, legL: {dy: -6}},
+    {body: {dx: -8, dy: 3}, hair: {dx: -8, dy: 2}, head: {dx: -9, dy: 2}, armR: {dy: -10}, prop: {dy: -8}, legR: {dy: -10, dx: 4}},
+    {body: {dx: -5, dy: 2}, hair: {dx: -5}, head: {dx: -6, dy: 1}, armL: {dy: 4}},
+    {body: {dx: -2}, hair: {dx: -2}, head: {dx: -2}},
+  ][col] ?? {};
+}
+
+function project(x: number, y: number, part: Part, direction: number): [number, number] | null {
+  if (direction === 0) return [x, y];
+  if (direction === 2) {
+    if (part === 'head' || part === 'book') return null;
+    if (part === 'prop') return [x - 16, y];
+    return [x, y];
+  }
+  const face = direction === 3 ? -1 : 1;
+  const squeeze = part === 'hair' || part === 'body' || part === 'head' ? 0.8 : 1;
+  let nx = CX + Math.round((x - CX) * squeeze) + face * 2;
+  if (part === 'legL') nx += face * -4;
+  if (part === 'legR') nx += face * 5;
+  if (part === 'armL') nx += face * -4;
+  if (part === 'armR' || part === 'prop') nx += face * 4;
+  if (part === 'book') nx += face * 3;
+  if (part === 'head') nx += face * 3;
+  return [nx, y];
+}
+
+const ORDER: Record<number, Part[]> = {
+  0: ['hair', 'body', 'legL', 'legR', 'book', 'armL', 'armR', 'prop', 'head'],
+  1: ['hair', 'body', 'legL', 'armL', 'head', 'legR', 'book', 'armR', 'prop'],
+  2: ['hair', 'body', 'legL', 'legR', 'armL', 'armR', 'prop'],
+  3: ['hair', 'body', 'legR', 'armR', 'head', 'legL', 'book', 'armL', 'prop'],
+};
+
+function put(buf: Uint8ClampedArray, x: number, y: number, r: number, g: number, b: number): void {
+  if (x < 0 || y < 0 || x >= N || y >= N) return;
+  const i = (y * N + x) * 4;
+  buf[i] = r; buf[i + 1] = g; buf[i + 2] = b; buf[i + 3] = 255;
+}
+
+/** The explorer's back is a solid head. Mirror the side curls into the face opening. */
+function sealBackHead(buf: Uint8ClampedArray, hero: HeroId): void {
+  const box = hero === 'lam' ? {x0: 50, x1: 86, y0: 34, y1: 63} : {x0: 50, x1: 94, y0: 28, y1: 62};
+  const at = (x: number, y: number) => (y * N + x) * 4;
+  const bright = (r: number, g: number, b: number) => hero === 'lam' ? r + g + b > 180 && b > 90 : r > 110 && r + g + b > 220 && b < 160;
+  for (let y = box.y0; y <= box.y1; y++) {
+    let left = -1, right = -1;
+    for (let x = box.x0 - 1; x >= 0; x--) if (buf[at(x, y) + 3]) { left = x; break; }
+    for (let x = box.x1 + 1; x < N; x++) if (buf[at(x, y) + 3]) { right = x; break; }
+    for (let x = box.x0; x <= box.x1; x++) {
+      const useLeft = left >= 0 && (right < 0 || x <= CX);
+      const edge = useLeft ? left : right;
+      if (edge < 0) continue;
+      const dist = useLeft ? x - box.x0 : box.x1 - x;
+      let sx = Math.max(0, Math.min(N - 1, useLeft ? edge - dist : edge + dist));
+      if (!buf[at(sx, y) + 3]) sx = edge;
+      const s = at(sx, y), d = at(x, y);
+      buf[d] = buf[s]; buf[d + 1] = buf[s + 1]; buf[d + 2] = buf[s + 2]; buf[d + 3] = 255;
+    }
+    // Goggle lenses and the dark ink core are not the back of the hair.
+    for (let x = box.x0; x <= box.x1; x++) {
+      const i = at(x, y);
+      const r = buf[i], g = buf[i + 1], b = buf[i + 2];
+      const lens = b > 160 && b > r + 30;
+      const ink = r + g + b < 90;
+      if (!lens && !ink && bright(r, g, b)) continue;
+      if (!lens && !ink) continue;
+      let src = -1;
+      for (let step = 1; step < 24 && src < 0; step++) for (const sx of [x - step, x + step]) {
+        if (sx < 0 || sx >= N || src >= 0) continue;
+        const j = at(sx, y);
+        if (buf[j + 3] && bright(buf[j], buf[j + 1], buf[j + 2])) src = j;
+      }
+      if (src >= 0) { buf[i] = buf[src]; buf[i + 1] = buf[src + 1]; buf[i + 2] = buf[src + 2]; buf[i + 3] = 255; }
+    }
+    for (let x = box.x0 + 4; x <= box.x1 - 4; x++) {
+      const up = 10 + ((x * 2 + y) % Math.max(8, box.y0 - 12));
+      if ((x + y) % 2) continue;
+      const j = at(x, up);
+      if (!buf[j + 3] || !bright(buf[j], buf[j + 1], buf[j + 2])) continue;
+      const i = at(x, y);
+      buf[i] = buf[j]; buf[i + 1] = buf[j + 1]; buf[i + 2] = buf[j + 2]; buf[i + 3] = 255;
+    }
+  }
+  if (hero === 'phong') {
+    for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) {
+      const sy = 11 + ((x + y * 2) % 14);
+      const sx = Math.max(0, Math.min(N - 1, x + (y % 2 ? 3 : -3)));
+      const j = at(sx, sy);
+      if (!buf[j + 3] || buf[j + 2] > 160 || buf[j] + buf[j + 1] + buf[j + 2] < 80) continue;
+      const i = at(x, y);
+      buf[i] = buf[j]; buf[i + 1] = buf[j + 1]; buf[i + 2] = buf[j + 2]; buf[i + 3] = 255;
+    }
+  }
+  for (let pass = 0; pass < 8; pass++) {
+    const src = buf.slice();
+    for (let y = 1; y <= 92; y++) {
+      let left = -1, right = -1;
+      for (let x = 0; x < N; x++) if (src[at(x, y) + 3]) { if (left < 0) left = x; right = x; }
+      if (left < 0 || right - left < 4) continue;
+      for (let x = left; x <= right; x++) {
+        if (src[at(x, y) + 3]) continue;
+        const s = at(x - 1, y);
+        if (!src[s + 3]) continue;
+        const d = at(x, y);
+        buf[d] = src[s]; buf[d + 1] = src[s + 1]; buf[d + 2] = src[s + 2]; buf[d + 3] = 255;
+      }
+    }
+  }
+}
+
+function closeGaps(buf: Uint8ClampedArray): void {
+  const src = buf.slice();
+  for (let y = 0; y < N; y++) for (let x = 1; x < N - 1; x++) {
+    const i = (y * N + x) * 4;
+    if (src[i + 3]) continue;
+    const l = (y * N + x - 1) * 4, r = (y * N + x + 1) * 4;
+    if (src[l + 3] && src[r + 3]) {buf[i] = src[l]; buf[i + 1] = src[l + 1]; buf[i + 2] = src[l + 2]; buf[i + 3] = 255;}
+  }
+}
+
+function sparkle(buf: Uint8ClampedArray, x: number, y: number, rgb: [number, number, number]): void {
+  for (const [dx, dy] of [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [2, 2], [-2, 2], [2, -2], [-2, -2], [7, 1], [-6, -2]] as const) put(buf, x + dx, y + dy, rgb[0], rgb[1], rgb[2]);
+}
+
+export function poseHero(hero: HeroId, direction: number, col: number, action: HeroAction): Uint8ClampedArray {
+  const rig = rigOf(hero);
+  const pose = motion(action, col);
+  const buf = new Uint8ClampedArray(N * N * 4);
+  const draw = (pix: Pix, part: Part | 'body') => {
+    const shift = pose[part] ?? {};
+    let x = pix.x + (shift.dx ?? 0);
+    const y = pix.y + (shift.dy ?? 0);
+    if (part === 'book' && action === 'attack') x += Math.round((pix.y - 90) * [0.2, 0.55, -0.35, 0.1][col]);
+    const kind = part === 'body' ? 'body' : part;
+    const placed = project(x, y, kind, direction);
+    if (placed) put(buf, placed[0], placed[1], pix.r, pix.g, pix.b);
+    else if (part === 'head') {
+      const cover = project(x, y, 'hair', direction);
+      if (cover) put(buf, cover[0], cover[1], rig.hairTone[0], rig.hairTone[1], rig.hairTone[2]);
+    }
+  };
+  for (const pix of rig.fills) draw(pix, 'body');
+  for (const part of ORDER[direction] ?? ORDER[0]) for (const pix of rig.parts[part]) draw(pix, part);
+  if (direction === 2) sealBackHead(buf, hero);
+  if (direction !== 0) closeGaps(buf);
+  if (action === 'cast' && (col === 1 || col === 2)) {
+    const raised: [number, number] = direction === 3 ? [22, 36] : direction === 2 ? [70, 4] : [116, 28];
+    sparkle(buf, raised[0], raised[1] + (col === 2 ? 6 : 0), rig.spark);
+    sparkle(buf, raised[0] + (direction === 3 ? 10 : -8), raised[1] + 12, rig.spark);
+  }
+  return buf;
+}

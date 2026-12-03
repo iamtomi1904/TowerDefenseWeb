@@ -13,6 +13,7 @@ const PALETTE_GROUND:Record<string,{family:number;tint:readonly[number,number,nu
 /** One atlas-family selection for the visible terrain and the explorer's map. */
 export function chapterGroundSample(field:ChapterGroundField,x:number,z:number,y:number,water:number):ChapterGroundSample{
  if(y<water-.08)return {family:0,blend:0};
+ if(field.biomeAt(x,z,y).id==='taiga')return {family:5,blend:1};
  if(field.preset.chapterOne){
   let family=0,blend=0,priority=0;const sites=nearbyVisualSites(x,z);
   for(const [code,kind,edge]of [['L06',2,58],['L05',6,75],['L03',7,58],['L13',3,145],['L13b',2,38],['L16N',5,48]]as const){

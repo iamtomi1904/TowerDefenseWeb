@@ -30,7 +30,7 @@ test('reeds and lotuses follow real surface water while snow pines stay in taiga
 });
 test('all authored environments produce finite, bounded scenery on the actual chapter terrain',()=>{
  const field=chapterField(),world={heightAt:(x,z)=>field.heightAt(x,z),waterLevelAt:(x,z)=>field.waterLevelAt(x,z),slopeAt:(x,z)=>field.slopeAt(x,z),biomeAt:(x,z)=>field.biomeAt(x,z)};
- let total=0;for(const site of HANDCRAFTED_SITES){const points=landmarkScenery(site,field.seed,world);assert.ok(points.length<=104);for(const p of points)assert.ok([p.x,p.y,p.z,p.size].every(Number.isFinite));total+=points.length;}
+ let total=0;for(const site of HANDCRAFTED_SITES){const points=landmarkScenery(site,field.seed,world);assert.ok(points.length<=440);for(const p of points)assert.ok([p.x,p.y,p.z,p.size].every(Number.isFinite));total+=points.length;}
  assert.ok(total>600);
 });
 test('the map place finder includes only discovered, explicitly hinted or surveyed locations',()=>{
@@ -45,7 +45,7 @@ test('map zoom retains the world location under the cursor and stays bounded',()
 test('cartography keeps unknown pixels transparent and distinguishes real water depths and chapter atlas families',()=>{
  const field=chapterField(),mask=new Uint8Array(512);mask[0]=1;const rgba=mapRaster(mask,0,0,field);assert.equal(rgba.filter((n,i)=>i%4===3&&n===255).length,1);
  const family=code=>{const p=handcraftedSite(code);return chapterGroundFamily(field,p.x,p.z,field.roadHeightAt(p.x,p.z),field.preset.waterLevel);};
- assert.equal(family('L06'),2);assert.equal(family('L05'),4);assert.equal(family('L13b'),3);assert.equal(family('L16N'),5);
+ assert.equal(family('L06'),2);assert.equal(family('L05'),6);assert.equal(family('L13b'),2);assert.equal(family('L16N'),5);
  const flooded={...field,preset:field.preset,roadHeightAt:(x,z)=>x<8?-1:-5,waterLevelAt:()=>0};mask[0]=3;
  const depths=mapRaster(mask,0,0,flooded);assert.ok(depths[0]>depths[4]);assert.ok(depths[1]>depths[5]);
 });

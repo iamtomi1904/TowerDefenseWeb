@@ -1,3 +1,7 @@
+import {writeGenerated} from './write-generated.mjs';
+import {VILLAGE_DISTRICTS} from '../src/openworld/village-districts.ts';
+import {VILLAGE_SHOPS,SHOP_OFFERS,BOUNTIES,shopLabel} from '../src/openworld/village-commerce.ts';
+import {VILLAGE_STYLES} from '../src/openworld/origin-village-design.ts';
 import {CHAPTER_CREATURES}from '../src/openworld/chapter-creatures.ts';
 import {CHAPTER_BOSSES}from '../src/openworld/chapter-encounters.ts';
 import fs from 'node:fs/promises';
@@ -14,7 +18,7 @@ const data={version:4,creatures:CHAPTER_CREATURES,bosses:CHAPTER_BOSSES,processe
 const guide={
  L01:['beacon_ember','Đọc bia bên ngọn đèn để bắt đầu hành trình của người mang Tàn Lửa.'],
  L02:['lam_sap_root','Vào hang gần Đèn Hiệu để tìm Nhựa Lam và khám phá bích họa dưới rễ cây.'],
- L03:['npc_elder_lau','Qua cổng tre treo đèn lam, tìm bảng việc gần chợ để xem lời nhắn của Lão Chài, Bà Mơ và Đồng. Giữa làng có bia đá khắc hình ngọn lửa. Ven sông có bến ván gỗ, nhận ra nhờ hai cụm lau cạnh lối xuống nước.'],
+ L03:['npc_elder_lau','Qua cổng tre treo đèn lam, tìm bảng việc gần quảng trường để xem lời nhắn của Lão Chài, Bà Mơ và Đồng. Giữa làng có bia đá khắc hình ngọn lửa. Ven sông có bến ván gỗ, nhận ra nhờ hai cụm lau cạnh lối xuống nước.'],
  L04:['nature_lam_crystal_s','Giếng đá cũ và bờ ruộng phủ rêu đánh dấu nền làng. Trong vòng 12 bước quanh Lam Tinh ở giữa thung lũng, cây trồng lớn nhanh hơn 20%. Từ 05:00 đến 06:00, hạt sáng lam bay lên quanh Nút Mạch.'],
  L05:['nature_blue_bell','Ban ngày, bướm bay giữa hoa chuông, tầm xuân, bạc hà, bông và lanh. Đọc chữ khắc trên trụ gãy. Lúc 21:00, đứng giữa hình ấn do đom đóm kết thành để nhận Cảm ngộ Đồng Hoa.'],
  L06:['lm_council_table','Sau khi học chuông Mộc Linh, dùng đòn thường gõ bảy phiến đá theo bích họa ở Hang Rễ Cổ. Lúc bình minh, bóng trên sân chỉ phiến kế tiếp. Nửa đêm, ma trơi bay quanh những tảng đá đang lơ lửng.'],
@@ -47,8 +51,10 @@ data.sites=HANDCRAFTED_SITES.map(site=>{
 });
 data.art={...CHAPTER_ART,...ORIGIN_LIFE_ART};
 for(const [id,portrait]of Object.entries(CHAPTER_PORTRAITS))data.art['portrait_'+id]={type:'portrait',icon:portrait.normal,emotion:portrait.emotion,width:128,height:128};
-const artNames={npc_elder_lau:'Già Lau',npc_elder_lau_keeper:'Già Lau · Người Giữ Đèn',npc_herbalist_mo:'Bà Mơ',npc_hunter_khai:'Khải',npc_smith_dong:'Đồng',npc_fisher_chai:'Lão Chài',npc_villager_a:'Dân làng áo chàm',npc_villager_b:'Dân làng khăn đỏ',npc_moc_linh:'Mộc Linh',npc_moc_linh_elder:'Mộc Linh trưởng',npc_moc_linh_hide:'Mộc Linh · thu mình',prop_market_stall:'Sạp chợ Bến Lau',prop_barrel_crate_barrel:'Thùng gỗ đai sắt',prop_barrel_crate_stack:'Cụm ba thùng hàng',prop_hay_bale:'Kiện rơm',prop_windmill:'Cối xay gió',prop_windmill_wings:'Cánh cối xay',nature_leyline_node:'Nút Mạch',lm_cave_crystal_entrance:'Miệng Hang Tinh Thạch',nature_lam_crystal_m:'Lam Tinh vừa',nature_dead_tree_swamp:'Cây chết đầm',nature_lily_pad:'Lá súng',nature_snow_pine:'Thông phủ tuyết',nature_moon_lotus_bud:'Búp Sen Trăng',nature_giant_root:'Rễ bạc',nature_giant_root_arch:'Vòm rễ cổ',nature_giant_root_dry:'Rễ khô',old_map:'Bản đồ cũ',elder_ring:'Nhẫn Giữ Đèn'};
+const artNames={village_pharmacy:'Tiệm thuốc · pixel 192',moc_linh_hut:'Chòi Mộc Linh · pixel 144',lam_star:'Hoa Lam Tinh hình sao',village_market:'Nhà chợ Bến Lau',village_pavilion:'Nhà sinh hoạt cộng đồng',village_granary:'Kho nông sản',village_coop:'Chuồng gia cầm',village_chicken:'Gà làng',village_pig:'Lợn làng',village_bench:'Ghế gỗ công cộng',compost:'Phân ủ',npc_elder_lau:'Già Lau',npc_elder_lau_keeper:'Già Lau · Người Giữ Đèn',npc_herbalist_mo:'Bà Mơ',npc_hunter_khai:'Khải',npc_smith_dong:'Đồng',npc_fisher_chai:'Lão Chài',npc_villager_a:'Dân làng áo chàm',npc_villager_b:'Dân làng khăn đỏ',npc_moc_linh:'Mộc Linh',npc_moc_linh_elder:'Mộc Linh trưởng',npc_moc_linh_hide:'Mộc Linh · thu mình',prop_market_stall:'Sạp chợ Bến Lau',prop_barrel_crate_barrel:'Thùng gỗ đai sắt',prop_barrel_crate_stack:'Cụm ba thùng hàng',prop_hay_bale:'Kiện rơm',prop_windmill:'Cối xay gió',prop_windmill_wings:'Cánh cối xay',nature_leyline_node:'Nút Mạch',lm_cave_crystal_entrance:'Miệng Hang Tinh Thạch',nature_lam_crystal_m:'Lam Tinh vừa',nature_dead_tree_swamp:'Cây chết đầm',nature_lily_pad:'Lá súng',nature_snow_pine:'Thông phủ tuyết',nature_moon_lotus_bud:'Búp Sen Trăng',nature_giant_root:'Rễ bạc',nature_giant_root_arch:'Vòm rễ cổ',nature_giant_root_dry:'Rễ khô',old_map:'Bản đồ cũ',elder_ring:'Nhẫn Giữ Đèn'};
+Object.assign(artNames,{nature_granite_hero:'Khối granite cổ',nature_boulder_hero:'Tảng đá lớn',nature_lam_crystal_s:'Tinh thạch lam nhỏ',nature_lam_crystal_m:'Tinh thạch lam vừa',nature_lam_crystal_l:'Tinh thạch lam lớn',lm_sunken_shrine_clean:'Đền Chìm · đã thanh tẩy',nature_moon_kelp:'Thủy sinh Nguyệt Châu',nature_blue_bell_carpet:'Cụm hoa lam',landmark_stone_bench:'Ghế đá khắc lá',landmark_wind_chimes:'Chuông gió Giếng Thì Thầm',landmark_wind_banner:'Cờ gió Vọng Phong'});
 for(const [id,art]of Object.entries(data.art))art.name=id.startsWith('portrait_')?'Chân dung · '+artNames[id.slice(9)]:artNames[id]??data.names[id];
+data.village={houses:25,styles:VILLAGE_STYLES,market:{width:32,depth:26},districts:VILLAGE_DISTRICTS,shops:VILLAGE_SHOPS.map(shop=>({...shop,offers:(SHOP_OFFERS[shop.service]??[]).map(o=>({...o,name:shopLabel(o)}))})),bounties:BOUNTIES,note:'Bấm quầy hoặc đến gần rồi G để trao đổi. Tiệm thuốc, kho gửi và bảng thưởng dùng được cả ban đêm. Con giống mua được nuôi tại trại Bến Lau; chưa có sinh sản.'};
 data.clues=CHAPTER_CLUES;
-await fs.writeFile('public/chapter-codex.json',JSON.stringify(data,null,2)+'\n');
+await writeGenerated('public/chapter-codex.json',JSON.stringify(data,null,2)+'\n');
 console.log('Chapter codex: 11 main quests, 14 side quests, 10 clues, 8 runes and '+Object.keys(data.art).length+' prepared art entries.');

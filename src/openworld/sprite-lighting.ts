@@ -94,8 +94,10 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
     shader.uniforms.spriteMotion = {value: motion};
     shader.uniforms.spriteWater=waterUniform;
     shader.uniforms.spriteSimple=simpleStyle;
-    const image=map.image as {width?:number;height?:number}|undefined,frameSize=image?.width===128&&image?.height===128?128:64;
-    shader.uniforms.spritePixelGrid={value:material.userData.spritePixelGrid??new THREE.Vector2(frameSize,frameSize)};
+    const image=map.image as {width?:number;height?:number}|undefined;
+    // Keep the source detail, including rectangular scenery. The old 64px fallback
+    // discarded most pixels of 192px plants before they reached the render buffer.
+    shader.uniforms.spritePixelGrid={value:material.userData.spritePixelGrid??new THREE.Vector2(image?.width||64,image?.height||64)};
     shader.uniforms.spriteSurfaceClip={value:material.userData.surfaceClip??new THREE.Vector2()};
     shader.vertexShader = 'uniform float spriteWind;\nuniform float spriteTime;\nuniform float spriteMotion;\nvarying float vSpriteAnchorDepth;\nvarying float vSpriteWorldY;\nvarying vec2 vSpriteAnchorXZ;\n' + shader.vertexShader;
     shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
@@ -159,7 +161,7 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
       }
     `);
   };
-  material.customProgramCacheKey = () => 'pixel-sprite-native-grid-v7';
+  material.customProgramCacheKey = () => 'pixel-sprite-native-grid-v8';
   return material;
 }
 
@@ -169,7 +171,10 @@ export function applySpriteNormalMapping(root: THREE.Object3D, enabled: boolean)
     const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
     for (const material of materials) {
       if (!(material instanceof THREE.MeshStandardMaterial) || !material.userData.spriteNormalMap) continue;
-      const desired = enabled ? material.userData.spriteNormalMap : null;
+      const stored = material.userData.spriteNormalMap as THREE.Texture;
+      // A cloned material JSON-copies userData, which turns the stored texture into a plain object.
+      if (!stored.isTexture) continue;
+      const desired = enabled ? stored : null;
       if (material.normalMap !== desired) {
         material.normalMap = desired;
         material.needsUpdate = true;
@@ -199,4 +204,20 @@ export function projectSpriteShadow(source: THREE.Matrix4, toLight: THREE.Vector
     s[2] - lz * s[1], s[6] - lz * s[5], 0, s[14],
     0, 0, 0, 1
   );
+}
+
+/** A walkable painted deck occupies a horizontal surface, not the billboard's depth. */
+export function applyHorizontalSpriteDepth(material:THREE.MeshStandardMaterial,height:number):{value:number}{
+ const deckHeight={value:height};
+ const compile=material.onBeforeCompile,cacheKey=material.customProgramCacheKey.bind(material);
+ material.onBeforeCompile=(shader,renderer)=>{
+  compile.call(material,shader,renderer);
+  shader.uniforms.spriteDeckHeight=deckHeight;
+  shader.vertexShader='varying float vSpriteDeckDepthScale;\n'+shader.vertexShader;
+  shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vSpriteDeckDepthScale=-projectionMatrix[2][2]/(2.0*max(0.05,viewMatrix[1][2]));');
+  shader.fragmentShader='uniform float spriteDeckHeight;\nvarying float vSpriteDeckDepthScale;\n'+shader.fragmentShader;
+  shader.fragmentShader=shader.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n gl_FragDepth=clamp(gl_FragCoord.z+(vSpriteWorldY-spriteDeckHeight)*vSpriteDeckDepthScale,0.0,1.0);');
+ };
+ material.customProgramCacheKey=()=>cacheKey()+'-horizontal-deck';material.needsUpdate=true;
+ return deckHeight;
 }

@@ -52,7 +52,7 @@ export class StoryInterface {
     if(this.open||!this.context.canOpen())return false;
     if(Math.hypot(p.x,p.z)<7){
       this.journal=false;this.show();this.dialog.replaceChildren();this.advance=null;this.element('small','ĐÈN HIỆU KHỞI NGUYÊN');this.element('h2','Ngọn lửa không khói');
-      this.element('p',this.game.avatar==='hooded'?'Lửa này… gọi mình à?':'Không có trên bản đồ nào cả… vậy mình sẽ là người vẽ nó.');
+      this.element('p',this.game.avatar==='phong'?'Không có trên bản đồ nào cả… vậy mình sẽ là người vẽ nó.':'Lửa này… gọi mình à?');
       this.element('p','Một bia đá đứng cạnh chậu đồng. Ngọn lửa lam vẫn cháy.');
       this.action((this.game.story.events.has('stele')?'✓ ':'')+'Đọc bia Ấn Văn',()=>{this.close();this.lines('Bia Ấn Văn',['Bảy đêm liền, bạn mơ thấy ngọn lửa xanh trắng.','Trên đá khắc một tam giác ôm lấy ngọn lửa: ấn Hỏa.','“Hạt giống cần người gieo.”'],()=>this.game.story.mark('stele'));});
       const inscriptions=[

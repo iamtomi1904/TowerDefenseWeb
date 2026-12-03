@@ -24,5 +24,5 @@ test('large landmark material keeps its native rectangular sampling grid in simp
 });
 
 test('a loaded 128-pixel boss frame retains twice the sampling detail of a regular actor',()=>{
- for(const size of [64,128]){const map=new THREE.DataTexture(new Uint8Array(size*size*4),size,size),material=createLitSpriteMaterial(map,map),shader={uniforms:{},vertexShader:'',fragmentShader:''};material.onBeforeCompile(shader);assert.deepEqual(shader.uniforms.spritePixelGrid.value.toArray(),[size,size]);material.dispose();map.dispose();}
+ for(const [width,height]of [[64,64],[128,128],[192,192],[384,192]]){const map=new THREE.DataTexture(new Uint8Array(width*height*4),width,height),material=createLitSpriteMaterial(map,map),shader={uniforms:{},vertexShader:'',fragmentShader:''};material.onBeforeCompile(shader);assert.deepEqual(shader.uniforms.spritePixelGrid.value.toArray(),[width,height]);material.dispose();map.dispose();}
 });

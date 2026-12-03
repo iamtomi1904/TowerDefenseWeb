@@ -41,15 +41,16 @@ export function blendForestGround(material:THREE.MeshStandardMaterial,chapterAtl
         if(family>0.0){
           vec2 tileUV=(clamp(vSurfaceUV,vec2(.016),vec2(.984))+vec2(column,8.0-family))*vec2(.25,.125);
           vec3 chapterColor=texture2D(chapterAtlas,tileUV).rgb*vSurfaceTint;
+          if(family==5.0)chapterColor=mix(vec3(.82,.9,.96),chapterColor,.18);
           vec2 ditherPixel=floor(vSurfaceWorld*8.0);
           float threshold=fract(sin(dot(ditherPixel,vec2(12.9898,78.233)))*43758.5453);
           float coverage=step(threshold,vSurfaceBlend);
-          diffuseColor.rgb=mix(diffuseColor.rgb,chapterColor*mix(.86,1.0,1.0-grid),coverage*(family==6.0?.66:family==4.0?.67:.84));
+          diffuseColor.rgb=mix(diffuseColor.rgb,chapterColor*mix(.86,1.0,1.0-grid),coverage*(family==5.0?1.0:family==6.0?.66:family==4.0?.67:.84));
         }
       #endif
     `);
   };
-  material.customProgramCacheKey=()=> 'forest-square-grid-dither-palette-v5';
+  material.customProgramCacheKey=()=> 'forest-square-grid-dither-palette-v6';
 }
 
 /** World-aligned mottling and broken moss at exposed cliff lips, without changing geometry. */

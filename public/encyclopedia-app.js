@@ -731,6 +731,20 @@
       ctrls.append(pivBtn);
       leftCol.append(ctrls, el('span', 'enc-micro', 'Chọn lớp ảnh và điểm chân (pivot)'));
 
+      if (designerMode && e.kind === 'landmark') {
+        const scene = el('div', 'enc-asset-card');
+        scene.append(el('h4', '', 'CẢNH TRONG GAME'));
+        scene.append(el('p', 'enc-micro', 'Ảnh phía trên là minh họa. Mở cảnh hiện hành để đối chiếu hình khối, họa tiết và ánh sáng; phiên xem riêng không ghi vào ba bản lưu.'));
+        const links = el('div', 'enc-viewer-controls');
+        for (const [hour, label] of [[12, 'Xem cảnh ban ngày'], [21, 'Xem cảnh ban đêm']]) {
+          const link = el('a', 'enc-btn-ghost', label);
+          link.href = '/adventure.html?preview=1&debug=1&review=map&site=' + encodeURIComponent(e.id) + '&hour=' + hour;
+          link.target = '_blank'; link.rel = 'noopener';
+          links.append(link);
+        }
+        scene.append(links); leftCol.append(scene);
+      }
+
       if (designerMode) {
         const card = el('div', 'enc-asset-card');
         card.append(el('h4', '', 'THẺ TÀI SẢN (NHÀ THIẾT KẾ)'));

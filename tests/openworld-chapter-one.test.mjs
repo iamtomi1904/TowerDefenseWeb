@@ -1,3 +1,4 @@
+import {fallsTerrainLevel} from '../src/openworld/chapter-waterworks.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {HANDCRAFTED_SITES,STORY_ROADS,handcraftedSite,storyVegetation,storyRoadPoint} from '../src/openworld/handcrafted-sites.ts';
@@ -33,10 +34,13 @@ test('land platforms are flat and dry, with the existing beacon and original tow
  const raw=new TerrainField({...preset,chapterOne:false},20261125);for(const [x,z]of [[0,0],[16,-8],[-80,0]])assert.equal(field.heightAt(x,z),raw.heightAt(x,z));
  assert.equal(field.heightAt(70,50),0);
 });
-test('lake has a submerged basin and dry central island; bridge and waterfall do not dam existing rivers',()=>{
+test('lake has a submerged basin and dry central island; bridge does not dam existing rivers and waterfall leaves its outer region unchanged',()=>{
  const lake=handcraftedSite('L08');assert.ok(field.heightAt(lake.x,lake.z)>preset.waterLevel);
  assert.ok(field.heightAt(lake.x+20,lake.z)<preset.waterLevel-2);
- const raw=new TerrainField({...preset,chapterOne:false},20261125);for(const code of ['L09','L11']){const s=handcraftedSite(code);for(const dx of [-4,0,4])assert.equal(field.heightAt(s.x+dx,s.z),raw.heightAt(s.x+dx,s.z));}
+ const raw=new TerrainField({...preset,chapterOne:false},20261125);
+ const bridge=handcraftedSite('L09'),falls=handcraftedSite('L11');
+ for(const dx of [-4,0,4])assert.equal(field.heightAt(bridge.x+dx,bridge.z),raw.heightAt(bridge.x+dx,bridge.z));
+ for(const dz of [-72,72])for(const dx of [-4,0,4])assert.equal(fallsTerrainLevel(falls.x+dx,falls.z+dz,0,preset.waterLevel,preset.stepHeight),undefined);
 });
 test('mountain cave shares its raised mountain and biome overrides retain normalized weights',()=>{
  assert.equal(field.heightAt(380,-360),field.heightAt(420,-380));
@@ -94,6 +98,8 @@ test('the three chapter-one sprites are distinct transparent PNGs with safe marg
 test('built worker URLs resolve beneath the actual openworld public mount and their bundles exist',async()=>{
  const dir=new URL('../public/openworld/',import.meta.url),urls=new Set();
  for(const file of (await fs.readdir(dir)).filter(f=>f.endsWith('.js'))){const code=await fs.readFile(new URL(file,dir),'utf8');for(const m of code.matchAll(/["'](\/[^"']*assets\/[^"']*-worker-[^"']+\.js)["']/g))urls.add(m[1]);}
- assert.equal(urls.size,3,'terrain, map and navigation workers must all be included');
+ for(const name of ['terrain','map','navigation','flower']){
+  assert.ok([...urls].some(path=>path.includes('/'+name+'-worker-')),name+' worker missing');
+ }
  for(const path of urls){assert.ok(path.startsWith('/openworld/assets/'),path);assert.ok((await fs.stat(new URL('../public'+path,import.meta.url))).size>0);}
 });

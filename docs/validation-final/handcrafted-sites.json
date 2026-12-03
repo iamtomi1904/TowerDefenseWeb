@@ -57,11 +57,11 @@
       "x": -80,
       "z": 0,
       "center": 1.7,
-      "flatSpan": 1.7,
+      "flatSpan": 2.55,
       "waterPercent": 0,
       "biome": "temperate",
       "streamEdge": 249.64751314754017,
-      "surfaceWaterDistance": 44.944410108488455,
+      "surfaceWaterDistance": 56.1426753904728,
       "nearestProcedural": {
         "id": "well:-1:-1",
         "distance": 100.01999800039991

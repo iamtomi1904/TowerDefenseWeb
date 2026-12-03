@@ -57,3 +57,19 @@ export function rootCaveTrail(layout:{size:number;cells:Set<number>;entry:{x:num
  }
  return points.reverse();
 }
+
+/** Pick an actual cave boundary facing the connected floor, preferring a broad wall near the clue. */
+export function rootMuralWall(layout:{size:number;cells:Set<number>},target:{x:number;z:number}){
+ const {size,cells}=layout,half=size/2;let best:{x:number;z:number;normalX:number;normalZ:number;score:number}|undefined;
+ const open=(x:number,z:number)=>x>=0&&z>=0&&x<size&&z<size&&cells.has(z*size+x);
+ for(const key of cells){const gx=key%size,gz=Math.floor(key/size);
+  for(const [dx,dz]of [[1,0],[-1,0],[0,1],[0,-1]]){
+   if(open(gx+dx,gz+dz))continue;
+   const x=(gx-half)*2+1+dx*.97,z=(gz-half)*2+1+dz*.97;
+   let narrow=0;for(const side of [-1,1])if(open(gx+dx-dz*side,gz+dz+dx*side)||!open(gx-dz*side,gz+dx*side))narrow++;
+   const score=Math.hypot(x-target.x,z-target.z)+narrow*5;
+   if(!best||score<best.score)best={x,z,normalX:-dx,normalZ:-dz,score};
+  }
+ }
+ return best;
+}

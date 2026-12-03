@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T20:18:45.793Z",
+  "generatedAt": "2026-12-02T06:39:25.899Z",
   "stats": {
-    "total": 657,
-    "inCatalog": 415,
-    "inCodexOnly": 93,
-    "noEntry": 149,
-    "full3Layers": 510,
-    "singleImage": 116,
+    "total": 672,
+    "inCatalog": 416,
+    "inCodexOnly": 106,
+    "noEntry": 150,
+    "full3Layers": 524,
+    "singleImage": 117,
     "missingWorldOrNormal": 27,
     "noCodeRef": 59
   },
@@ -1231,7 +1231,7 @@
       "catalogStatus": "runtime",
       "name": "Thuốc giải thảo mộc",
       "inCodex": false,
-      "codeRefs": 10,
+      "codeRefs": 11,
       "functions": [
         "F-04",
         "F-05",
@@ -1257,7 +1257,7 @@
       "catalogStatus": "design",
       "name": "Hạt táo",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04",
         "F-06"
@@ -1332,7 +1332,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 14,
+      "codeRefs": 15,
       "functions": [
         "F-01",
         "F-03",
@@ -1456,7 +1456,7 @@
       "catalogStatus": "runtime",
       "name": "Băng vải",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04",
         "F-05"
@@ -1692,7 +1692,7 @@
       "catalogStatus": "runtime",
       "name": "Dầm gỗ",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 7,
       "functions": [
         "F-04"
       ],
@@ -2078,7 +2078,7 @@
       "catalogStatus": "design",
       "name": "Quả mọng tím",
       "inCodex": false,
-      "codeRefs": 13,
+      "codeRefs": 15,
       "functions": [
         "F-04",
         "F-05",
@@ -2129,7 +2129,7 @@
       "catalogStatus": "design",
       "name": "Hạt quả mọng",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-04",
         "F-06"
@@ -2251,7 +2251,7 @@
       "catalogStatus": "runtime",
       "name": "Hoa Lam Tinh",
       "inCodex": true,
-      "codeRefs": 10,
+      "codeRefs": 11,
       "functions": [
         "F-04",
         "F-06"
@@ -2618,7 +2618,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 18,
+      "codeRefs": 19,
       "functions": [
         "F-03",
         "F-04"
@@ -3207,7 +3207,7 @@
       "catalogStatus": "runtime",
       "name": "Than củi",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04",
         "F-05",
@@ -3307,7 +3307,7 @@
       "catalogStatus": "design",
       "name": "Đất sét",
       "inCodex": false,
-      "codeRefs": 17,
+      "codeRefs": 18,
       "functions": [
         "F-03",
         "F-04",
@@ -3523,7 +3523,7 @@
       "catalogStatus": "design",
       "name": "Than đá",
       "inCodex": false,
-      "codeRefs": 15,
+      "codeRefs": 16,
       "functions": [
         "F-03",
         "F-04",
@@ -3557,6 +3557,31 @@
       ],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Thiết kế"
+    },
+    {
+      "id": "compost",
+      "group1": "Nguyên liệu & vật phẩm",
+      "group2": "Đã gia công",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/compost.png",
+      "world": "/openworld-art/origin-life/world/compost.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": true,
+      "catalogStatus": "runtime",
+      "name": "Phân ủ",
+      "inCodex": true,
+      "codeRefs": 6,
+      "functions": [
+        "F-04",
+        "F-07"
+      ],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Đã nối vào game"
     },
     {
       "id": "cooked_meat",
@@ -3600,7 +3625,7 @@
       "catalogStatus": "runtime",
       "name": "Nấm nướng",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04",
         "F-05",
@@ -3701,7 +3726,7 @@
       "catalogStatus": "runtime",
       "name": "Dây bện",
       "inCodex": false,
-      "codeRefs": 48,
+      "codeRefs": 59,
       "functions": [
         "F-03",
         "F-04",
@@ -3731,7 +3756,7 @@
       "catalogStatus": "design",
       "name": "Bông thô",
       "inCodex": false,
-      "codeRefs": 8,
+      "codeRefs": 10,
       "functions": [
         "F-04",
         "F-06"
@@ -3780,7 +3805,7 @@
       "catalogStatus": "design",
       "name": "Hạt bông",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-06"
@@ -4464,7 +4489,7 @@
       "catalogStatus": "design",
       "name": "Sợi thực vật",
       "inCodex": false,
-      "codeRefs": 15,
+      "codeRefs": 16,
       "functions": [
         "F-04",
         "F-05",
@@ -4638,7 +4663,7 @@
       "catalogStatus": "design",
       "name": "Hạt lanh",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-06"
@@ -4763,7 +4788,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 13,
+      "codeRefs": 14,
       "functions": [
         "F-04",
         "F-05",
@@ -4934,7 +4959,7 @@
       "catalogStatus": "runtime",
       "name": "Thùng gỗ",
       "inCodex": false,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [
         "F-04"
       ],
@@ -4982,7 +5007,7 @@
       "catalogStatus": "runtime",
       "name": "Cọc ranh giới",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [
         "F-04"
       ],
@@ -5294,7 +5319,7 @@
       "catalogStatus": "runtime",
       "name": "Bàn làm gốm",
       "inCodex": false,
-      "codeRefs": 1,
+      "codeRefs": 2,
       "functions": [
         "F-04"
       ],
@@ -5958,7 +5983,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -6006,7 +6031,7 @@
       "catalogStatus": "runtime",
       "name": "Thủy tinh thô",
       "inCodex": false,
-      "codeRefs": 12,
+      "codeRefs": 13,
       "functions": [
         "F-04",
         "F-05",
@@ -6155,7 +6180,7 @@
       "catalogStatus": "design",
       "name": "Khối granite",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-03",
         "F-04"
@@ -6351,7 +6376,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 5,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -6419,7 +6444,7 @@
       "catalogStatus": "design",
       "name": "Chòi lá",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -6467,7 +6492,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -6626,7 +6651,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -6699,7 +6724,7 @@
       "catalogStatus": "runtime",
       "name": "Mực than",
       "inCodex": false,
-      "codeRefs": 12,
+      "codeRefs": 13,
       "functions": [
         "F-04",
         "F-05"
@@ -6960,7 +6985,7 @@
       "catalogStatus": "runtime",
       "name": "Lam Tinh",
       "inCodex": true,
-      "codeRefs": 14,
+      "codeRefs": 16,
       "functions": [
         "F-04",
         "F-13"
@@ -7039,6 +7064,94 @@
       ],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Đã nối vào game"
+    },
+    {
+      "id": "lam_star",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 5,
+      "icon": "/openworld-art/origin-life/lam_star.png",
+      "world": "/openworld-art/origin-life/world/lam_star.png",
+      "normal": true,
+      "glow": true,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 2,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "landmark_stone_bench",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/landmark_stone_bench.png",
+      "world": "/openworld-art/origin-life/world/landmark_stone_bench.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 2,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "landmark_wind_banner",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/landmark_wind_banner.png",
+      "world": "/openworld-art/origin-life/world/landmark_wind_banner.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 2,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "landmark_wind_chimes",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/landmark_wind_chimes.png",
+      "world": "/openworld-art/origin-life/world/landmark_wind_chimes.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 2,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
     },
     {
       "id": "landmark-icons",
@@ -7524,7 +7637,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7546,7 +7659,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7568,7 +7681,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7590,7 +7703,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7656,7 +7769,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7678,7 +7791,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -7700,7 +7813,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -8008,7 +8121,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -8487,7 +8600,7 @@
       "catalogStatus": "design",
       "name": "Lá bạc hà",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-04",
         "F-06"
@@ -8512,13 +8625,35 @@
       "catalogStatus": "design",
       "name": "Hạt bạc hà",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-06"
       ],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Thiết kế"
+    },
+    {
+      "id": "moc_linh_hut",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/moc_linh_hut.png",
+      "world": "/openworld-art/origin-life/world/moc_linh_hut.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 2,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
     },
     {
       "id": "monster_bog_slime",
@@ -8681,7 +8816,7 @@
       "catalogStatus": "runtime",
       "name": "Sen Trăng",
       "inCodex": true,
-      "codeRefs": 9,
+      "codeRefs": 13,
       "functions": [
         "F-04",
         "F-11"
@@ -8754,7 +8889,7 @@
       "catalogStatus": "design",
       "name": "Rêu tươi",
       "inCodex": false,
-      "codeRefs": 12,
+      "codeRefs": 15,
       "functions": [
         "F-04",
         "F-13"
@@ -8779,7 +8914,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 28,
+      "codeRefs": 31,
       "functions": [
         "F-04",
         "F-05",
@@ -8905,7 +9040,7 @@
       "catalogStatus": "runtime",
       "name": "Tổ Ong Rừng",
       "inCodex": true,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04"
       ],
@@ -8929,7 +9064,7 @@
       "catalogStatus": "design",
       "name": "Bụi quả mọng",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-06"
@@ -8954,7 +9089,7 @@
       "catalogStatus": "design",
       "name": "Bạch dương",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04"
       ],
@@ -8978,7 +9113,7 @@
       "catalogStatus": "runtime",
       "name": "Rễ Mục",
       "inCodex": true,
-      "codeRefs": 5,
+      "codeRefs": 7,
       "functions": [
         "F-04"
       ],
@@ -9002,7 +9137,7 @@
       "catalogStatus": "runtime",
       "name": "Khóm Hoa Lam Tinh",
       "inCodex": true,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-06"
@@ -9027,7 +9162,7 @@
       "catalogStatus": "design",
       "name": "Đá cuội lớn",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04"
       ],
@@ -9051,7 +9186,7 @@
       "catalogStatus": "design",
       "name": "Nấm mũ nâu",
       "inCodex": false,
-      "codeRefs": 8,
+      "codeRefs": 9,
       "functions": [
         "F-04"
       ],
@@ -9221,7 +9356,7 @@
       "catalogStatus": "design",
       "name": "Bông dại",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-04",
         "F-06"
@@ -9270,7 +9405,7 @@
       "catalogStatus": "runtime",
       "name": "Cây chết đầm",
       "inCodex": true,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -9294,7 +9429,7 @@
       "catalogStatus": "design",
       "name": "Cây khô",
       "inCodex": false,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [
         "F-04"
       ],
@@ -9318,7 +9453,7 @@
       "catalogStatus": "design",
       "name": "Du rừng",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -9366,7 +9501,7 @@
       "catalogStatus": "design",
       "name": "Dương xỉ",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 8,
       "functions": [
         "F-04"
       ],
@@ -9390,7 +9525,7 @@
       "catalogStatus": "design",
       "name": "Lanh rừng",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04",
         "F-06"
@@ -9440,7 +9575,7 @@
       "catalogStatus": "design",
       "name": "Táo rừng",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 6,
       "functions": [
         "F-04",
         "F-06"
@@ -9465,7 +9600,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 6,
+      "codeRefs": 8,
       "functions": [
         "F-04"
       ],
@@ -9489,7 +9624,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -9535,7 +9670,7 @@
       "catalogStatus": "design",
       "name": "Nấm đom đóm",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-08"
@@ -9560,7 +9695,7 @@
       "catalogStatus": "design",
       "name": "Đá hoa cương",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-03",
         "F-04"
@@ -9585,7 +9720,7 @@
       "catalogStatus": "design",
       "name": "Cỏ sợi",
       "inCodex": false,
-      "codeRefs": 10,
+      "codeRefs": 11,
       "functions": [
         "F-04",
         "F-06"
@@ -9683,7 +9818,7 @@
       "catalogStatus": "runtime",
       "name": "Cụm Lam Tinh lớn",
       "inCodex": true,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04"
       ],
@@ -9731,7 +9866,7 @@
       "catalogStatus": "runtime",
       "name": "Cụm Lam Tinh nhỏ",
       "inCodex": true,
-      "codeRefs": 4,
+      "codeRefs": 6,
       "functions": [
         "F-04"
       ],
@@ -9824,7 +9959,7 @@
       "catalogStatus": "design",
       "name": "Phong đỏ",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -9848,7 +9983,7 @@
       "catalogStatus": "design",
       "name": "Bạc hà rừng",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 7,
       "functions": [
         "F-04",
         "F-06"
@@ -9873,7 +10008,7 @@
       "catalogStatus": "runtime",
       "name": "Khóm Sen Trăng",
       "inCodex": true,
-      "codeRefs": 6,
+      "codeRefs": 10,
       "functions": [
         "F-04"
       ],
@@ -9897,7 +10032,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 3,
+      "codeRefs": 5,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -9907,10 +10042,10 @@
       "group1": "Thực vật & địa hình",
       "group2": "TNTN",
       "size": "320x320",
-      "versions": "v6, v7",
-      "files": 6,
-      "icon": "/openworld-art/v7/nature_moss.png",
-      "world": "/openworld-art/v7/world/nature_moss.png",
+      "versions": "origin-life, v6, v7",
+      "files": 10,
+      "icon": "/openworld-art/origin-life/nature_moss.png",
+      "world": "/openworld-art/origin-life/world/nature_moss.png",
       "normal": true,
       "glow": false,
       "sheet": "",
@@ -9919,7 +10054,7 @@
       "catalogStatus": "design",
       "name": "Rêu đệm",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 8,
       "functions": [
         "F-04"
       ],
@@ -9943,7 +10078,7 @@
       "catalogStatus": "design",
       "name": "Sồi già",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04"
       ],
@@ -10064,7 +10199,7 @@
       "catalogStatus": "design",
       "name": "Thông rừng",
       "inCodex": false,
-      "codeRefs": 10,
+      "codeRefs": 12,
       "functions": [
         "F-04"
       ],
@@ -10161,7 +10296,7 @@
       "catalogStatus": "design",
       "name": "Sậy",
       "inCodex": false,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04"
       ],
@@ -10185,7 +10320,7 @@
       "catalogStatus": "design",
       "name": "Tầm xuân",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04"
       ],
@@ -10209,7 +10344,7 @@
       "catalogStatus": "runtime",
       "name": "Cụm Nấm Mục",
       "inCodex": true,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -10330,7 +10465,7 @@
       "catalogStatus": "runtime",
       "name": "Bụi quả tuyết",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-04"
       ],
@@ -10354,7 +10489,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 3,
+      "codeRefs": 6,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -10474,7 +10609,7 @@
       "catalogStatus": "design",
       "name": "Cây dây leo",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -10498,7 +10633,7 @@
       "catalogStatus": "design",
       "name": "Rong suối",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -10522,7 +10657,7 @@
       "catalogStatus": "design",
       "name": "Liễu ven nước",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04"
       ],
@@ -11131,7 +11266,7 @@
       "catalogStatus": "design",
       "name": "Quặng sắt",
       "inCodex": false,
-      "codeRefs": 90,
+      "codeRefs": 104,
       "functions": [
         "F-01",
         "F-02",
@@ -11698,7 +11833,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 18,
+      "codeRefs": 20,
       "functions": [
         "F-03",
         "F-04"
@@ -11835,7 +11970,7 @@
       "catalogStatus": "runtime",
       "name": "Ván gỗ",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04",
         "F-07",
@@ -12019,7 +12154,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": true,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [],
       "evalArt": "Đủ icon+world+normal",
       "lifecycle": "Có mục codex"
@@ -12041,7 +12176,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 1,
+      "codeRefs": 2,
       "functions": [],
       "evalArt": "Chỉ ảnh đơn",
       "lifecycle": "Có ảnh"
@@ -12085,7 +12220,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 1,
+      "codeRefs": 2,
       "functions": [],
       "evalArt": "Chỉ ảnh đơn",
       "lifecycle": "Có ảnh"
@@ -12925,7 +13060,7 @@
       "catalogStatus": "runtime",
       "name": "Nấm Mục",
       "inCodex": true,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-10"
@@ -13070,7 +13205,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Chỉ ảnh đơn",
       "lifecycle": "Có ảnh"
@@ -13092,7 +13227,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -13138,7 +13273,7 @@
       "catalogStatus": "runtime",
       "name": "Đá Ấn Mầm",
       "inCodex": true,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [
         "F-04"
       ],
@@ -13378,6 +13513,28 @@
       "lifecycle": "Có ảnh"
     },
     {
+      "id": "rune-particles",
+      "group1": "Phép & hiệu ứng",
+      "group2": "Rune",
+      "size": "256x32",
+      "versions": "chapter-ui",
+      "files": 1,
+      "icon": "/openworld-art/chapter-ui/rune-particles.png",
+      "world": "",
+      "normal": false,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": false,
+      "codeRefs": 1,
+      "functions": [],
+      "evalArt": "Chỉ ảnh đơn",
+      "lifecycle": "Có ảnh"
+    },
+    {
       "id": "rune-stele",
       "group1": "Phép & hiệu ứng",
       "group2": "Rune",
@@ -13440,7 +13597,7 @@
       "catalogStatus": "design",
       "name": "Cát sông",
       "inCodex": false,
-      "codeRefs": 9,
+      "codeRefs": 10,
       "functions": [
         "F-04"
       ],
@@ -13914,7 +14071,7 @@
       "catalogStatus": "runtime",
       "name": "Quả tuyết",
       "inCodex": false,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-05"
@@ -14597,7 +14754,7 @@
       "catalogStatus": "design",
       "name": "Đá vụn",
       "inCodex": false,
-      "codeRefs": 45,
+      "codeRefs": 50,
       "functions": [
         "F-03",
         "F-04",
@@ -14725,7 +14882,7 @@
       "catalogStatus": "runtime",
       "name": "Dao đá",
       "inCodex": false,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [
         "F-04",
         "F-05"
@@ -14750,7 +14907,7 @@
       "catalogStatus": "runtime",
       "name": "Cuốc đá",
       "inCodex": false,
-      "codeRefs": 6,
+      "codeRefs": 7,
       "functions": [
         "F-03",
         "F-04",
@@ -14776,7 +14933,7 @@
       "catalogStatus": "runtime",
       "name": "Liềm đá",
       "inCodex": false,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [
         "F-04"
       ],
@@ -14800,7 +14957,7 @@
       "catalogStatus": "runtime",
       "name": "Lao đá",
       "inCodex": false,
-      "codeRefs": 3,
+      "codeRefs": 4,
       "functions": [
         "F-04"
       ],
@@ -14920,7 +15077,7 @@
       "catalogStatus": "runtime",
       "name": "Kiếm đá",
       "inCodex": false,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-05"
@@ -15328,7 +15485,7 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 2,
+      "codeRefs": 3,
       "functions": [],
       "evalArt": "Có normal, thiếu world",
       "lifecycle": "Có ảnh"
@@ -15350,10 +15507,32 @@
       "catalogStatus": "",
       "name": "",
       "inCodex": false,
-      "codeRefs": 1,
+      "codeRefs": 2,
       "functions": [],
       "evalArt": "Chỉ ảnh đơn",
       "lifecycle": "Có ảnh"
+    },
+    {
+      "id": "village_bench",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_bench.png",
+      "world": "/openworld-art/origin-life/world/village_bench.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
     },
     {
       "id": "village_charter",
@@ -15378,6 +15557,160 @@
       "lifecycle": "Có mục codex"
     },
     {
+      "id": "village_chicken",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_chicken.png",
+      "world": "/openworld-art/origin-life/world/village_chicken.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 4,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_coop",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_coop.png",
+      "world": "/openworld-art/origin-life/world/village_coop.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_granary",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_granary.png",
+      "world": "/openworld-art/origin-life/world/village_granary.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_market",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_market.png",
+      "world": "/openworld-art/origin-life/world/village_market.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_pavilion",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_pavilion.png",
+      "world": "/openworld-art/origin-life/world/village_pavilion.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_pharmacy",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_pharmacy.png",
+      "world": "/openworld-art/origin-life/world/village_pharmacy.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 3,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
+      "id": "village_pig",
+      "group1": "Khác / chưa phân loại",
+      "group2": "Khác / không nhóm",
+      "size": "320x320",
+      "versions": "origin-life",
+      "files": 4,
+      "icon": "/openworld-art/origin-life/village_pig.png",
+      "world": "/openworld-art/origin-life/world/village_pig.png",
+      "normal": true,
+      "glow": false,
+      "sheet": "",
+      "sheetObj": null,
+      "inCatalog": false,
+      "catalogStatus": "",
+      "name": "",
+      "inCodex": true,
+      "codeRefs": 4,
+      "functions": [],
+      "evalArt": "Đủ icon+world+normal",
+      "lifecycle": "Có mục codex"
+    },
+    {
       "id": "vine",
       "group1": "Nguyên liệu & vật phẩm",
       "group2": "Nguyên liệu thô",
@@ -15394,7 +15727,7 @@
       "catalogStatus": "design",
       "name": "Dây leo",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04"
       ],
@@ -15537,7 +15870,7 @@
       "catalogStatus": "runtime",
       "name": "Bó lúa mì",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-06"
@@ -15562,7 +15895,7 @@
       "catalogStatus": "runtime",
       "name": "Hạt lúa mì",
       "inCodex": false,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-04",
         "F-06"
@@ -15733,7 +16066,7 @@
       "catalogStatus": "design",
       "name": "Khúc gỗ",
       "inCodex": false,
-      "codeRefs": 26,
+      "codeRefs": 28,
       "functions": [
         "F-03",
         "F-04",
@@ -15762,7 +16095,7 @@
       "catalogStatus": "runtime",
       "name": "Rìu gỗ",
       "inCodex": false,
-      "codeRefs": 7,
+      "codeRefs": 8,
       "functions": [
         "F-03",
         "F-04",
@@ -15885,7 +16218,7 @@
       "catalogStatus": "runtime",
       "name": "Xẻng gỗ",
       "inCodex": false,
-      "codeRefs": 4,
+      "codeRefs": 5,
       "functions": [
         "F-04",
         "F-05"
@@ -15934,7 +16267,7 @@
       "catalogStatus": "runtime",
       "name": "Kiếm gỗ",
       "inCodex": false,
-      "codeRefs": 5,
+      "codeRefs": 6,
       "functions": [
         "F-04",
         "F-05"

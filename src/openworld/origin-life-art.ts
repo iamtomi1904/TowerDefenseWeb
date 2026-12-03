@@ -81,9 +81,9 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "lm_cave_crystal_entrance": {
     "icon": "/openworld-art/origin-life/lm_cave_crystal_entrance.png",
     "world": "/openworld-art/origin-life/world/lm_cave_crystal_entrance.png",
-    "foot": 0.7048611111111112,
-    "width": 288,
-    "height": 288,
+    "foot": 0.765625,
+    "width": 640,
+    "height": 640,
     "glow": "/openworld-art/origin-life/world/lm_cave_crystal_entrance-glow.png"
   },
   "prop_hay_bale": {
@@ -96,9 +96,9 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "nature_lam_crystal_m": {
     "icon": "/openworld-art/origin-life/nature_lam_crystal_m.png",
     "world": "/openworld-art/origin-life/world/nature_lam_crystal_m.png",
-    "foot": 0.9010416666666666,
-    "width": 192,
-    "height": 192,
+    "foot": 0.8984375,
+    "width": 512,
+    "height": 512,
     "glow": "/openworld-art/origin-life/world/nature_lam_crystal_m-glow.png"
   },
   "nature_dead_tree_swamp": {
@@ -323,6 +323,20 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
     "height": 192,
     "glow": "/openworld-art/origin-life/world/lam_star-glow.png"
   },
+  "village_pharmacy": {
+    "icon": "/openworld-art/origin-life/village_pharmacy.png",
+    "world": "/openworld-art/origin-life/world/village_pharmacy.png",
+    "foot": 0.9375,
+    "width": 384,
+    "height": 384
+  },
+  "moc_linh_hut": {
+    "icon": "/openworld-art/origin-life/moc_linh_hut.png",
+    "world": "/openworld-art/origin-life/world/moc_linh_hut.png",
+    "foot": 0.9652777777777778,
+    "width": 288,
+    "height": 288
+  },
   "village_bench": {
     "icon": "/openworld-art/origin-life/village_bench.png",
     "world": "/openworld-art/origin-life/world/village_bench.png",
@@ -378,5 +392,228 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
     "foot": 0.75,
     "width": 320,
     "height": 320
+  },
+  "landmark_stone_bench": {
+    "icon": "/openworld-art/origin-life/landmark_stone_bench.png",
+    "world": "/openworld-art/origin-life/world/landmark_stone_bench.png",
+    "foot": 0.71875,
+    "width": 320,
+    "height": 320
+  },
+  "landmark_wind_chimes": {
+    "icon": "/openworld-art/origin-life/landmark_wind_chimes.png",
+    "world": "/openworld-art/origin-life/world/landmark_wind_chimes.png",
+    "foot": 0.8875,
+    "width": 320,
+    "height": 320
+  },
+  "landmark_wind_banner": {
+    "icon": "/openworld-art/origin-life/landmark_wind_banner.png",
+    "world": "/openworld-art/origin-life/world/landmark_wind_banner.png",
+    "foot": 0.925,
+    "width": 320,
+    "height": 320
+  },
+  "nature_moss": {
+    "icon": "/openworld-art/origin-life/nature_moss.png",
+    "world": "/openworld-art/origin-life/world/nature_moss.png",
+    "foot": 0.8229166666666666,
+    "width": 384,
+    "height": 192
+  },
+  "nature_oak": {
+    "icon": "/openworld-art/origin-life/nature_oak.png",
+    "world": "/openworld-art/origin-life/world/nature_oak.png",
+    "foot": 0.903125,
+    "width": 256,
+    "height": 320
+  },
+  "nature_pine": {
+    "icon": "/openworld-art/origin-life/nature_pine.png",
+    "world": "/openworld-art/origin-life/world/nature_pine.png",
+    "foot": 0.946875,
+    "width": 256,
+    "height": 320
+  },
+  "nature_boulder": {
+    "icon": "/openworld-art/origin-life/nature_boulder.png",
+    "world": "/openworld-art/origin-life/world/nature_boulder.png",
+    "foot": 0.94375,
+    "width": 192,
+    "height": 160
+  },
+  "nature_granite": {
+    "icon": "/openworld-art/origin-life/nature_granite.png",
+    "world": "/openworld-art/origin-life/world/nature_granite.png",
+    "foot": 0.8697916666666666,
+    "width": 192,
+    "height": 192
+  },
+  "nature_iron": {
+    "icon": "/openworld-art/origin-life/nature_iron.png",
+    "world": "/openworld-art/origin-life/world/nature_iron.png",
+    "foot": 0.8802083333333334,
+    "width": 192,
+    "height": 192
+  },
+  "nature_chestnut": {
+    "icon": "/openworld-art/origin-life/nature_chestnut.png",
+    "world": "/openworld-art/origin-life/world/nature_chestnut.png",
+    "foot": 0.915625,
+    "width": 256,
+    "height": 320
+  },
+  "nature_elm": {
+    "icon": "/openworld-art/origin-life/nature_elm.png",
+    "world": "/openworld-art/origin-life/world/nature_elm.png",
+    "foot": 0.928125,
+    "width": 256,
+    "height": 320
+  },
+  "nature_maple": {
+    "icon": "/openworld-art/origin-life/nature_maple.png",
+    "world": "/openworld-art/origin-life/world/nature_maple.png",
+    "foot": 0.909375,
+    "width": 256,
+    "height": 320
+  },
+  "nature_fruit_tree": {
+    "icon": "/openworld-art/origin-life/nature_fruit_tree.png",
+    "world": "/openworld-art/origin-life/world/nature_fruit_tree.png",
+    "foot": 0.85,
+    "width": 256,
+    "height": 320
+  },
+  "nature_blue_bell_carpet": {
+    "icon": "/openworld-art/origin-life/nature_blue_bell_carpet.png",
+    "world": "/openworld-art/origin-life/world/nature_blue_bell_carpet.png",
+    "foot": 0.875,
+    "width": 192,
+    "height": 160
+  },
+  "nature_birch": {
+    "icon": "/openworld-art/origin-life/nature_birch.png",
+    "world": "/openworld-art/origin-life/world/nature_birch.png",
+    "foot": 0.971875,
+    "width": 256,
+    "height": 320
+  },
+  "nature_willow": {
+    "icon": "/openworld-art/origin-life/nature_willow.png",
+    "world": "/openworld-art/origin-life/world/nature_willow.png",
+    "foot": 0.93125,
+    "width": 256,
+    "height": 320
+  },
+  "nature_rubber": {
+    "icon": "/openworld-art/origin-life/nature_rubber.png",
+    "world": "/openworld-art/origin-life/world/nature_rubber.png",
+    "foot": 0.946875,
+    "width": 256,
+    "height": 320
+  },
+  "nature_cedar": {
+    "icon": "/openworld-art/origin-life/nature_cedar.png",
+    "world": "/openworld-art/origin-life/world/nature_cedar.png",
+    "foot": 0.95625,
+    "width": 256,
+    "height": 320
+  },
+  "nature_palm": {
+    "icon": "/openworld-art/origin-life/nature_palm.png",
+    "world": "/openworld-art/origin-life/world/nature_palm.png",
+    "foot": 0.95,
+    "width": 256,
+    "height": 320
+  },
+  "nature_bamboo": {
+    "icon": "/openworld-art/origin-life/nature_bamboo.png",
+    "world": "/openworld-art/origin-life/world/nature_bamboo.png",
+    "foot": 0.9625,
+    "width": 256,
+    "height": 320
+  },
+  "nature_vine_tree": {
+    "icon": "/openworld-art/origin-life/nature_vine_tree.png",
+    "world": "/openworld-art/origin-life/world/nature_vine_tree.png",
+    "foot": 0.946875,
+    "width": 256,
+    "height": 320
+  },
+  "lm_mother_tree_sleep": {
+    "icon": "/openworld-art/origin-life/lm_mother_tree_sleep.png",
+    "world": "/openworld-art/origin-life/world/lm_mother_tree_sleep.png",
+    "foot": 0.9166666666666666,
+    "width": 768,
+    "height": 960,
+    "glow": "/openworld-art/origin-life/world/lm_mother_tree_sleep-glow.png"
+  },
+  "lm_mother_tree_awake": {
+    "icon": "/openworld-art/origin-life/lm_mother_tree_awake.png",
+    "world": "/openworld-art/origin-life/world/lm_mother_tree_awake.png",
+    "foot": 0.9166666666666666,
+    "width": 768,
+    "height": 960,
+    "glow": "/openworld-art/origin-life/world/lm_mother_tree_awake-glow.png"
+  },
+  "nature_moon_kelp": {
+    "icon": "/openworld-art/origin-life/nature_moon_kelp.png",
+    "world": "/openworld-art/origin-life/world/nature_moon_kelp.png",
+    "foot": 0.9553571428571429,
+    "width": 192,
+    "height": 224,
+    "glow": "/openworld-art/origin-life/world/nature_moon_kelp-glow.png"
+  },
+  "lm_sunken_shrine": {
+    "icon": "/openworld-art/origin-life/lm_sunken_shrine.png",
+    "world": "/openworld-art/origin-life/world/lm_sunken_shrine.png",
+    "foot": 0.9348958333333334,
+    "width": 768,
+    "height": 768
+  },
+  "lm_sunken_shrine_clean": {
+    "icon": "/openworld-art/origin-life/lm_sunken_shrine_clean.png",
+    "world": "/openworld-art/origin-life/world/lm_sunken_shrine_clean.png",
+    "foot": 0.9348958333333334,
+    "width": 768,
+    "height": 768,
+    "glow": "/openworld-art/origin-life/world/lm_sunken_shrine_clean-glow.png"
+  },
+  "village_water_trough": {
+    "icon": "/openworld-art/origin-life/village_water_trough.png",
+    "world": "/openworld-art/origin-life/world/village_water_trough.png",
+    "foot": 0.8375,
+    "width": 384,
+    "height": 160
+  },
+  "nature_lam_crystal_l": {
+    "icon": "/openworld-art/origin-life/nature_lam_crystal_l.png",
+    "world": "/openworld-art/origin-life/world/nature_lam_crystal_l.png",
+    "foot": 0.96484375,
+    "width": 768,
+    "height": 768,
+    "glow": "/openworld-art/origin-life/world/nature_lam_crystal_l-glow.png"
+  },
+  "nature_lam_crystal_s": {
+    "icon": "/openworld-art/origin-life/nature_lam_crystal_s.png",
+    "world": "/openworld-art/origin-life/world/nature_lam_crystal_s.png",
+    "foot": 0.828125,
+    "width": 384,
+    "height": 384,
+    "glow": "/openworld-art/origin-life/world/nature_lam_crystal_s-glow.png"
+  },
+  "nature_granite_hero": {
+    "icon": "/openworld-art/origin-life/nature_granite_hero.png",
+    "world": "/openworld-art/origin-life/world/nature_granite_hero.png",
+    "foot": 0.9361979166666666,
+    "width": 768,
+    "height": 768
+  },
+  "nature_boulder_hero": {
+    "icon": "/openworld-art/origin-life/nature_boulder_hero.png",
+    "world": "/openworld-art/origin-life/world/nature_boulder_hero.png",
+    "foot": 0.9270833333333334,
+    "width": 768,
+    "height": 768
   }
 };

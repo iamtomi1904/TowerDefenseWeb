@@ -29,9 +29,15 @@ export function animateRiverMaterial(material:THREE.MeshStandardMaterial,local=f
       float crossWave=sin(pixel.y*1.8-pixel.x*0.4-riverTime*0.7);
       float glint=smoothstep(0.91,0.995,wave)*smoothstep(0.55,0.95,crossWave);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.62,0.84,0.78),glint*0.16);
+      vec2 rippleCell=floor(pixel/9.0);
+      float rippleSeed=fract(sin(dot(rippleCell,vec2(12.9898,78.233)))*43758.5453);
+      vec2 rippleCentre=(rippleCell+0.5+vec2(rippleSeed-.5,fract(rippleSeed*7.0)-.5)*.45)*9.0;
+      float ripplePhase=fract(riverTime*.22+rippleSeed);
+      float rippleRing=(1.0-smoothstep(.035,.13,abs(length(pixel-rippleCentre)-ripplePhase*2.6)))*(1.0-ripplePhase)*step(.73,rippleSeed);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.88,.94),rippleRing*.28);
     `);
   };
-  material.customProgramCacheKey=()=> 'world-river-ripples-v2:'+local;
+  material.customProgramCacheKey=()=> 'world-river-ripples-v3:'+local;
 }
 
 export interface ShoreSegment {x0:number;z0:number;x1:number;z1:number;inX:number;inZ:number}

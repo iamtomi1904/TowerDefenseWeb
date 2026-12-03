@@ -9,6 +9,10 @@ export class ProjectileView {
  private rotation=new THREE.Quaternion();
  private texture:THREE.Texture|null=null;
  private time=0;
+ private readonly shaftGeometry=new THREE.CylinderGeometry(.025,.025,.7,4);
+ private readonly tipGeometry=new THREE.ConeGeometry(.08,.2,3);
+ private readonly shaftMaterial=new THREE.MeshBasicMaterial({color:'#b88d5b'});
+ private readonly tipMaterial=new THREE.MeshBasicMaterial({color:'#d9e1e3'});
 
  private create(a:Arrow){
    if(a.kind==='bolt'){
@@ -23,12 +27,13 @@ export class ProjectileView {
      return sprite;
    }
    const arrow=new THREE.Group();
-   const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.7,4),new THREE.MeshBasicMaterial({color:'#b88d5b'}));
-   const tip=new THREE.Mesh(new THREE.ConeGeometry(.08,.2,3),new THREE.MeshBasicMaterial({color:'#d9e1e3'}));
+   const shaft=new THREE.Mesh(this.shaftGeometry,this.shaftMaterial);
+   const tip=new THREE.Mesh(this.tipGeometry,this.tipMaterial);
    shaft.rotation.z=tip.rotation.z=-Math.PI/2;tip.position.x=.43;arrow.add(shaft,tip);return arrow;
  }
  update(arrows:readonly Arrow[],camera:THREE.Camera,dt:number){
    this.time+=dt;
+   if(!arrows.length&&!this.views.size)return;
    const live=new Set(arrows.map(a=>a.id));
    for(const [id,view]of this.views)if(!live.has(id)){this.release(view);this.views.delete(id);}
    camera.getWorldQuaternion(this.rotation).invert();
@@ -44,10 +49,8 @@ export class ProjectileView {
    if(this.texture)this.texture.offset.x=Math.floor(this.time*14)%4/4;
  }
  private release(view:THREE.Object3D){
-   view.traverse(o=>{
-     if(o instanceof THREE.Sprite)o.material.dispose();
-     else if(o instanceof THREE.Mesh){o.geometry.dispose();(o.material as THREE.Material).dispose();}
-   });view.removeFromParent();
+   if(view instanceof THREE.Sprite)view.material.dispose();
+   view.removeFromParent();
  }
- dispose(){for(const view of this.views.values())this.release(view);this.views.clear();this.texture?.dispose();this.root.removeFromParent();}
+ dispose(){for(const view of this.views.values())this.release(view);this.views.clear();this.shaftGeometry.dispose();this.tipGeometry.dispose();this.shaftMaterial.dispose();this.tipMaterial.dispose();this.texture?.dispose();this.root.removeFromParent();}
 }

@@ -1,0 +1,11 @@
+{
+  "id": "origin-medium-pixel-2026-12-02",
+  "approvedByUser": true,
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "guide": "docs/art-style-standard.md",
+  "description": "User-approved medium-fine pixel art; pixel grain one third of the rejected coarse draft, retaining hard stepped edges.",
+  "nativeGrids": {"village_pharmacy": 192, "moc_linh_hut": 144, "landmark_stone_bench":160,"landmark_wind_chimes":160,"landmark_wind_banner":160},
+  "alphaThresholds": {"landmark_stone_bench":192,"landmark_wind_chimes":192,"landmark_wind_banner":192},
+  "sampling": "nearest",
+  "scope": "All new and redrawn game images; existing images require review before claiming conformity."
+}

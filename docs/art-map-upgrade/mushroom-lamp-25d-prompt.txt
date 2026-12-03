@@ -1,0 +1,2 @@
+Built-in imagegen. Style reference: docs/art-map-upgrade/style-reference.png.
+undefined

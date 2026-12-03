@@ -1,3 +1,8 @@
+import {pickTerrainSurface} from './terrain-picking.ts';
+import {harvestAnimation} from './harvesting.ts';
+import {GamePointer,type GamePointerState} from './game-pointer.ts';
+import {MapVisualReview,mapReviewEnabled,mapReviewPoint} from './map-review.ts';
+import {logicalPixels} from './logical-pixels.ts';
 import {forestPerformance} from './forest-performance.ts';
 import {SceneColorReview} from './scene-color-review.ts';
 import {savedCaveDoors} from './cave-registry.ts';
@@ -21,7 +26,8 @@ import {applySpriteNormalMapping, setSimpleSpriteStyle, SPRITE_LIGHT_LAYER, upda
 import {ExplorerCharacter} from './character';
 import {WorldSaveStore} from './world-save';
 import {ActionEffects} from './effects';
-import {loadSpriteAssets, type AvatarId} from './sprite-assets';
+import {avatarId, type AvatarId} from './avatar.ts';
+import {loadSpriteAssets} from './sprite-assets';
 import {ADVENTURE_SAVE_KEY, ADVENTURE_SLOT_KEYS, ADVENTURE_SEED, AdventureSession} from './adventure-session';
 import {AdventureController} from './adventure-controller';
 import {ChunkManager} from './chunks';
@@ -58,15 +64,15 @@ if (isAdventure) {
   catch {adventureSession = new AdventureSession();}
 }
 // Isolated QA fixtures exercise real UI without touching the player's journey.
-if(isolatedPreview&&qaParams.get('debug')==='1'&&adventureSession){const scenario=qaParams.get('scenario');if(scenario==='death'){adventureSession.hp=0;adventureSession.deathReason='Kiểm tra hồi sinh';}if(scenario==='character'){const state=adventureSession.survival;state.gainXp(2200);for(const id of ['rough_axe','wood_sword','cloth_coat','cloth_hat','cloth_pants','cloth_boots','bark_vest','field_pack','wood_shield','copper_ring','bone_pendant','reed_charm'] as const)state.grantCrafted(id);state.equip(state.gear.find(i=>i.id==='bark_vest')!.uid);state.selectHand('weapon');adventureSession.supplies.wood=21;adventureSession.homestead.add(adventureSession.supplies,'wheat_seed',6);}if(scenario==='base'){adventureSession.survival.setTimeOfDay(19);for(const [i,kind]of (['lamp_post','lamp_post','lamp_post','forge','anvil','barrel','well','windmill'] as const).entries())adventureSession.structures.push({id:'qa-base-'+i,kind,x:8+(i%4)*3,y:0,z:8+Math.floor(i/4)*5});for(let i=0;i<3;i++){const plot=adventureSession.farm.prepare(-7+i*2,0,8)!;plot.seed='wheat_seed';plot.growth=i*.5;}adventureSession.stationFuel['qa-base-3']=180;adventureSession.craftJobs.push({id:'ingot',kind:'process',remaining:10,origin:{x:17,y:0,z:8},stationId:'qa-base-3',space:'outside'});}if(scenario==='map100k')adventureSession.exploration.restore(Array.from({length:100000},(_,i)=>(i%500-250)+','+(Math.floor(i/500)-100)));}
+if(isolatedPreview&&qaParams.get('debug')==='1'&&adventureSession){const scenario=qaParams.get('scenario');if(scenario==='death'){adventureSession.hp=0;adventureSession.deathReason='Kiểm tra hồi sinh';}if(scenario==='character'){const state=adventureSession.survival;state.gainXp(2200);for(const id of ['rough_axe','wood_sword','stone_pick','wood_bow','fishing_rod','cloth_coat','cloth_hat','cloth_pants','cloth_boots','bark_vest','field_pack','wood_shield','copper_ring','bone_pendant','reed_charm'] as const)state.grantCrafted(id);state.equip(state.gear.find(i=>i.id==='bark_vest')!.uid);state.selectHand('weapon');adventureSession.supplies.wood=21;adventureSession.homestead.add(adventureSession.supplies,'wheat_seed',6);adventureSession.homestead.add(adventureSession.supplies,'stone_arrow',30);adventureSession.homestead.add(adventureSession.supplies,'wood_grub',12);}if(scenario==='base'){adventureSession.survival.setTimeOfDay(19);for(const [i,kind]of (['lamp_post','lamp_post','lamp_post','forge','anvil','barrel','well','windmill'] as const).entries())adventureSession.structures.push({id:'qa-base-'+i,kind,x:8+(i%4)*3,y:0,z:8+Math.floor(i/4)*5});for(let i=0;i<3;i++){const plot=adventureSession.farm.prepare(-7+i*2,0,8)!;plot.seed='wheat_seed';plot.growth=i*.5;}adventureSession.stationFuel['qa-base-3']=180;adventureSession.craftJobs.push({id:'ingot',kind:'process',remaining:10,origin:{x:17,y:0,z:8},stationId:'qa-base-3',space:'outside'});}if(scenario==='map100k')adventureSession.exploration.restore(Array.from({length:100000},(_,i)=>(i%500-250)+','+(Math.floor(i/500)-100)));}
 const saveCoordinator=(()=>{try{return isAdventure&&!transient?new SaveCoordinator(window.localStorage,activeAdventureKey,crypto.randomUUID(),adventureSaveRaw):null;}catch{return null;}})();
 let adventure: AdventureController | null = null;
 
 const canvasWrap = $('viewport');
 const presetSelect = $<HTMLSelectElement>('preset-select');
 const avatarSelect = $<HTMLSelectElement>('avatar-select');
-let activeAvatar: AvatarId = 'hooded';
-try {if (window.localStorage.getItem('openworld-avatar-v2') === 'human') activeAvatar = 'human';} catch { /* Storage is optional for appearance. */ }
+let activeAvatar: AvatarId = 'lam';
+try {activeAvatar=avatarId(window.localStorage.getItem('openworld-avatar-v2'));} catch { /* Storage is optional for appearance. */ }
 if (adventureSession) activeAvatar = adventureSession.avatar;
 avatarSelect.value = activeAvatar;
 const seedInput = $<HTMLInputElement>('seed-input');
@@ -104,9 +110,10 @@ for (const preset of Object.values(WORLD_PRESETS)) {
 // Render at logical pixels, then enlarge without interpolation. HUD remains native resolution.
 const renderer = new THREE.WebGLRenderer({antialias: false, powerPreference: 'high-performance'});
 renderer.setPixelRatio(1);
+let renderScale = 1;
 function resizeRenderer(): void {
-  const scale = Math.max(1, Math.ceil(window.innerHeight / 540));
-  renderer.setSize(Math.ceil(window.innerWidth / scale), Math.ceil(window.innerHeight / scale), false);
+  const pixels=logicalPixels(window.innerWidth,window.innerHeight);
+  renderer.setSize(Math.max(1,Math.round(pixels.width*renderScale)),Math.max(1,Math.round(pixels.height*renderScale)),false);
 }
 resizeRenderer();
 renderer.domElement.style.width = '100%';
@@ -192,23 +199,9 @@ function updateSkyDome(topHex: string, bottomHex: string): void {
   col.needsUpdate = true;
 }
 
-// Isometric Tile Highlight Cursor (like ISO-CORE white grid selector)
-const tileCursor = new THREE.Mesh(
-  new THREE.PlaneGeometry(1.94, 1.94),
-  new THREE.MeshBasicMaterial({
-    color: '#ffffff',
-    transparent: true,
-    opacity: 0.28,
-    depthWrite: false
-  })
-);
-tileCursor.rotation.x = -Math.PI / 2;
-const tileBorder = new THREE.LineSegments(
-  new THREE.EdgesGeometry(new THREE.BoxGeometry(1.96, 0.04, 1.96)),
-  new THREE.LineBasicMaterial({color: '#ffffff', transparent: true, opacity: 0.85})
-);
-tileCursor.add(tileBorder);
-scene.add(tileCursor);
+const gamePointer=new GamePointer(renderer.domElement);scene.add(gamePointer.root);let pointerInWorld=false;
+renderer.domElement.addEventListener('pointerenter',e=>{pointerInWorld=e.pointerType!=='touch';});
+renderer.domElement.addEventListener('pointerleave',()=>{pointerInWorld=false;gamePointer.hide();});
 
 // Infinite water plane following player
 const waterGeo = new THREE.PlaneGeometry(240, 240, 4, 4);
@@ -364,6 +357,7 @@ function buildWorld(presetId: string, seed: number): void {
     adventure = new AdventureController(adventureSession, terrainField, {
       admin:account?.adventureAdmin===true,slotKey:activeAdventureKey,
       player: () => player!, colliders: () => chunkManager!.getActiveColliders(),
+      nearbyColliders: (x,z,r) => chunkManager!.getNearbyColliders(x,z,r),
       save: () => saveCurrentWorld(), toast: showResourceToast,
       harvest: point => chunkManager!.beginHarvestAt(point.x, point.z, player!.root.position.x, player!.root.position.z, player!.root.position.y)
     });
@@ -413,7 +407,7 @@ if(isAdventure&&!transient){
 }
 
 avatarSelect.addEventListener('change', () => {
-  activeAvatar = avatarSelect.value === 'human' ? 'human' : 'hooded';
+  activeAvatar = avatarId(avatarSelect.value);
   if (player) {
     const old = player;
     player = new ExplorerCharacter(activePreset.character, activeAvatar);
@@ -428,33 +422,51 @@ avatarSelect.addEventListener('change', () => {
 // Raycast / Mouse tile cursor & harvesting
 const pointerNdc = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
-const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const hitPoint = new THREE.Vector3();
-let downPos = {x: 0, y: 0};let lineStart:THREE.Vector3|null=null;
+let downPos={x:0,y:0},lineStart:THREE.Vector3|null=null,nextPointerSample=0;
+const draggingBuildLine=()=>!!adventure?.building&&['fence','stone_path'].includes(adventure.buildKind);
+camCtrl.allowPrimaryDrag=()=>!draggingBuildLine();
 
-renderer.domElement.addEventListener('pointerdown', (e) => {
-  downPos = {x: e.clientX, y: e.clientY};lineStart=null;if(adventure?.building&&player){pointerNdc.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);raycaster.setFromCamera(pointerNdc,camCtrl.activeCamera);groundPlane.constant=-player.root.position.y;const p=new THREE.Vector3();if(raycaster.ray.intersectPlane(groundPlane,p))lineStart=p;}
+function setPointerCoordinates(e:PointerEvent){
+  pointerNdc.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);
+}
+
+function pickPointer(target:THREE.Vector3){
+  raycaster.setFromCamera(pointerNdc,camCtrl.activeCamera);
+  const field=adventure?.movementTerrain??terrainField;
+  return pickTerrainSurface(raycaster.ray,field,!adventure?.indoors,target);
+}
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  gamePointer.click(performance.now()/1000);
+  downPos={x:e.clientX,y:e.clientY};
+  lineStart=null;
+  setPointerCoordinates(e);
+  if(draggingBuildLine()&&player&&pickPointer(hitPoint))lineStart=hitPoint.clone();
 });
 
-renderer.domElement.addEventListener('pointermove', (e) => {
-  pointerNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointerNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-});
+renderer.domElement.addEventListener('pointermove',setPointerCoordinates);
+renderer.domElement.addEventListener('pointerenter',setPointerCoordinates);
+renderer.domElement.addEventListener('pointercancel',()=>{lineStart=null;});
 
-renderer.domElement.addEventListener('pointerup', (e) => {
-  if (e.button !== 0 || !player || !chunkManager || player.isActing) return;
-  if(Math.hypot(e.clientX-downPos.x,e.clientY-downPos.y)>6){if(lineStart&&adventure?.building){pointerNdc.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);raycaster.setFromCamera(pointerNdc,camCtrl.activeCamera);groundPlane.constant=-player.root.position.y;const end=new THREE.Vector3();if(raycaster.ray.intersectPlane(groundPlane,end))adventure.placeLine(lineStart,end);}lineStart=null;return;}
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(e.button!==0)return;
+  const start=lineStart;
+  lineStart=null;
+  if(!player||!chunkManager||player.isActing)return;
+  setPointerCoordinates(e);
+  if(Math.hypot(e.clientX-downPos.x,e.clientY-downPos.y)>6){
+    if(start&&draggingBuildLine()&&pickPointer(hitPoint))adventure?.placeLine(start,hitPoint);
+    return;
+  }
 
-  pointerNdc.x = (e.clientX / window.innerWidth) * 2 - 1;
-  pointerNdc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(pointerNdc, camCtrl.activeCamera);
-  groundPlane.constant = -player.root.position.y;
-  if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) {
+  if(pickPointer(hitPoint)){
     if (adventure?.click(hitPoint, effects)) return;
     const res = chunkManager.beginHarvestAt(hitPoint.x, hitPoint.z, player.root.position.x, player.root.position.z, player.root.position.y);
     const target = res ? new THREE.Vector3(res.x, res.y, res.z) : hitPoint;
     const direction = target.clone().sub(player.root.position).setY(0).normalize();
-    player.beginAction(target);
+    player.beginAction(target, res ? harvestAnimation(res.kind) : 'attack');
     if (res) effects.swing(res.x, res.y, res.z, direction);
     else {
       effects.swing(player.root.position.x + direction.x * 1.3, player.root.position.y, player.root.position.z + direction.z * 1.3, direction);
@@ -518,10 +530,22 @@ respawnBtn.addEventListener('click', () => {
   if (player) player.placeAt(2.4, 2.4, terrainField);
 });
 
+camToggleBtn.hidden=camCtrl.fixedAngle;
 camToggleBtn.addEventListener('click', () => {
   const mode = camCtrl.toggleMode();
-  camToggleBtn.textContent = mode === 'isometric' ? 'Cam: Isometric' : 'Cam: Góc nhìn 3';
+  const label = mode === 'isometric' ? 'Góc nhìn: ô vuông' : 'Góc nhìn: sau nhân vật';
+  camToggleBtn.textContent = label;
+  const menuButton=document.getElementById('adventure-camera-mode');
+  if(menuButton)menuButton.textContent=label;
 });
+if(isAdventure&&!camCtrl.fixedAngle){
+  const button=document.createElement('button');
+  button.id='adventure-camera-mode';
+  button.type='button';
+  button.textContent='Góc nhìn: ô vuông';
+  button.onclick=()=>camToggleBtn.click();
+  document.querySelector('#adventure-menu .menu-card')?.append(button);
+}
 
 window.addEventListener('resize', () => {
   camCtrl.resize();
@@ -529,29 +553,55 @@ window.addEventListener('resize', () => {
 });
 
 const colorReview=isAdventure&&qaParams.get('debug')==='1'?new SceneColorReview(renderer,()=>({seed:terrainField.seed,position:player?.root.position.toArray(),hour:adventureSession?.survival.hour,weather:adventureSession?.survival.weather,biome:player?terrainField.biomeLabelAt(player.root.position.x,player.root.position.z):'',quality:gameSettings.quality,bloom:gameSettings.bloom,activeChunks:chunkManager?.activeChunkCount,pendingChunks:chunkManager?.pendingChunkCount}),()=>!!chunkManager&&chunkManager.pendingChunkCount===0):null;
+const reviewDefaultZoom=camCtrl.isoZoom;
+const mapReview=isAdventure&&mapReviewEnabled(qaParams)&&adventureSession?new MapVisualReview(qaParams,{
+ canvas:renderer.domElement,
+ apply:pose=>{const p=mapReviewPoint(pose);adventure!.reviewMapAt({...p,y:0});const max=streamingWindow(32,innerWidth/innerHeight,Math.PI/6,gameSettings.quality==='low').maxZoom;camCtrl.resetIsometric(pose.zoom==='far'?max:Math.min(reviewDefaultZoom,max),player!.root.position);camCtrl.update(player!.root.position,1,terrainField);effects.reset();forestPerformance.suspend();},
+ pinClock:pose=>{adventureSession!.survival.elapsed=((pose.day-1)*24+pose.hour-8)/24*DAY_SECONDS;adventureSession!.survival.weather='clear';adventureSession!.survival.weatherRemaining=600;},
+ ready:()=>!!chunkManager&&chunkManager.activeChunkCount>=9&&chunkManager.pendingChunkCount===0&&!adventure?.mapReviewStats.flowers.pending,
+ metadata:()=>({build:document.querySelector('script[src*="/openworld/openworld.js"]')?.getAttribute('src'),seed:terrainField.seed,generation:adventureSession!.worldGeneration,position:player?.root.position.toArray(),hour:adventureSession!.survival.hour,day:adventureSession!.survival.day,weather:adventureSession!.survival.weather,zoom:camCtrl.isoZoom,yaw:camCtrl.yaw,viewport:[innerWidth,innerHeight],logicalPixels:[renderer.domElement.width,renderer.domElement.height],settings:{...gameSettings},chunks:{active:chunkManager?.activeChunkCount,pending:chunkManager?.pendingChunkCount},visuals:adventure?.mapReviewStats})
+}):null;
+if(mapReview)renderer.debug.onShaderError=(gl,program,vs,fs)=>{const error={program:gl.getProgramInfoLog(program),vertex:gl.getShaderInfoLog(vs),fragment:gl.getShaderInfoLog(fs)};console.error('Map review shader error',error);mapReview.shaderError(error);};
 // Main loop
 const moveVec = new THREE.Vector2();
 const renderBufferSize = new THREE.Vector2();
 const spriteLightDirection = new THREE.Vector3();
 const crystalEffectPosition = new THREE.Vector3();
 document.addEventListener('visibilitychange',()=>forestPerformance.suspend());
-let previousRender=0;let shadowClock=0,lastCpu=0,lastRender=0,lastCalls=0;let prevTime = performance.now();const trip={frames:0,ms:0,maxMs:0,over33:0,maxCpu:0,maxRender:0,waitSpikes:0,regions:new Set<string>()};const tripOutput=document.createElement("output");tripOutput.id="performance-trip";tripOutput.hidden=qaParams.get("debug")!=="1";document.querySelector("#adventure-menu .menu-card")?.append(tripOutput);const frameSamples:number[]=[];let frameCounter=0;const performanceOutput=document.createElement('output');performanceOutput.id='performance-readout';performanceOutput.hidden=new URLSearchParams(location.search).get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(performanceOutput);const captureOutput=document.createElement('output');captureOutput.id='forest-performance-capture';captureOutput.hidden=qaParams.get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(captureOutput);if(qaParams.get('debug')==='1'){const scenario=document.createElement('select');scenario.setAttribute('aria-label','Cảnh đo hiệu năng');for(const label of ['Rừng dày','Bến Lau','Đầm Lầy','Boss VFX','Cây Mẹ','Hồ Gương Trăng','Hang']){const option=document.createElement('option');option.value=option.textContent=label;scenario.append(option);}document.querySelector('#adventure-menu .menu-card')?.append(scenario);const reset=document.createElement('button');reset.id='reset-performance';reset.textContent='Đo lại hiệu năng';reset.onclick=()=>{forestPerformance.start(scenario.value,{build:document.querySelector('script[src*="/openworld/openworld.js"]')?.getAttribute('src'),canvasPixels:[renderer.domElement.width,renderer.domElement.height],browser:navigator.userAgent,cpuThreads:navigator.hardwareConcurrency,seed:terrainField.seed,generation:adventureSession?.worldGeneration,viewport:[innerWidth,innerHeight],pixelRatio:devicePixelRatio,settings:{...gameSettings}});frameSamples.length=0;frameCounter=0;trip.frames=trip.ms=trip.maxMs=trip.over33=trip.maxCpu=trip.maxRender=trip.waitSpikes=0;trip.regions.clear();tripOutput.textContent='';performanceOutput.textContent='Đang chờ lượt đo mới';};document.querySelector('#adventure-menu .menu-card')?.append(reset);}
+let previousRender=0;let shadowClock=0,lastCpu=0,lastRender=0,lastCalls=0,lastTriangles=0;let prevTime = performance.now();const trip={frames:0,ms:0,maxMs:0,over33:0,maxCpu:0,maxRender:0,waitSpikes:0,regions:new Set<string>()};const tripOutput=document.createElement("output");tripOutput.id="performance-trip";tripOutput.hidden=qaParams.get("debug")!=="1";document.querySelector("#adventure-menu .menu-card")?.append(tripOutput);const frameSamples:number[]=[];let frameCounter=0;const performanceOutput=document.createElement('output');performanceOutput.id='performance-readout';performanceOutput.hidden=new URLSearchParams(location.search).get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(performanceOutput);const captureOutput=document.createElement('output');captureOutput.id='forest-performance-capture';captureOutput.hidden=qaParams.get('debug')!=='1';document.querySelector('#adventure-menu .menu-card')?.append(captureOutput);if(qaParams.get('debug')==='1'){const scenario=document.createElement('select');scenario.setAttribute('aria-label','Cảnh đo hiệu năng');for(const label of ['Rừng dày','Bến Lau','Đầm Lầy','Boss VFX','Đồng Hoa Lam Tinh','Cổng Nguyệt','Cây Mẹ','Hồ Gương Trăng','Hang']){const option=document.createElement('option');option.value=option.textContent=label;scenario.append(option);}document.querySelector('#adventure-menu .menu-card')?.append(scenario);const reset=document.createElement('button');reset.id='reset-performance';reset.textContent='Đo lại hiệu năng';reset.onclick=()=>{forestPerformance.start(scenario.value,{build:document.querySelector('script[src*="/openworld/openworld.js"]')?.getAttribute('src'),canvasPixels:[renderer.domElement.width,renderer.domElement.height],browser:navigator.userAgent,cpuThreads:navigator.hardwareConcurrency,seed:terrainField.seed,generation:adventureSession?.worldGeneration,viewport:[innerWidth,innerHeight],pixelRatio:devicePixelRatio,settings:{...gameSettings}});frameSamples.length=0;frameCounter=0;trip.frames=trip.ms=trip.maxMs=trip.over33=trip.maxCpu=trip.maxRender=trip.waitSpikes=0;trip.regions.clear();tripOutput.textContent='';performanceOutput.textContent='Đang chờ lượt đo mới';};document.querySelector('#adventure-menu .menu-card')?.append(reset);}
 let fpsAcc = 0;
 let fpsFrames = 0;
 let fpsDisplay = 60;
 let previousIndoor = adventureSession?.indoors ?? false;
+let nextNormalScan = 0, lastNormalSetting = normalMapsEnabled;
+let renderWindowMs = 0, renderWindowFrames = 0, healthyWindows = 0;
+let shadowWasEnabled = true;
 
 function tick(now: number): void {
-  requestAnimationFrame(tick);const cpuStart=performance.now();renderer.info.reset();if(!isAdventure||!adventure?.hasStarted||adventure.paused||document.hidden)forestPerformance.suspend();if(captureOutput.textContent!==forestPerformance.status)captureOutput.textContent=forestPerformance.status;
+  requestAnimationFrame(tick);mapReview?.beforeFrame();const cpuStart=performance.now();renderer.info.reset();if(!isAdventure||!adventure?.hasStarted||adventure.paused||document.hidden)forestPerformance.suspend();if(captureOutput.textContent!==forestPerformance.status)captureOutput.textContent=forestPerformance.status;
   performanceOutput.hidden=qaParams.get("debug")!=="1"&&!gameSettings.showFps;
   if(document.hidden){prevTime=now;return;}
   if(adventure?.paused&&chunkManager?.pendingChunkCount===0&&now-previousRender<100){prevTime=now;return;}previousRender=now;
-  const frameMs=now-prevTime;if(isAdventure&&adventure?.hasStarted&&!adventure.paused&&!document.hidden){forestPerformance.frame({ms:frameMs,cpu:lastCpu,render:lastRender,calls:lastCalls,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures});trip.frames++;trip.ms+=frameMs;trip.maxMs=Math.max(trip.maxMs,frameMs);trip.maxCpu=Math.max(trip.maxCpu,lastCpu);trip.maxRender=Math.max(trip.maxRender,lastRender);if(frameMs>33){trip.over33++;if(lastCpu+lastRender<16)trip.waitSpikes++;}if(player&&!adventure.indoors)trip.regions.add(Math.floor(player.root.position.x/28)+","+Math.floor(player.root.position.z/28));frameSamples.push(frameMs);if(frameSamples.length>600)frameSamples.shift();if(++frameCounter%60===0){tripOutput.textContent='Toàn lượt đo: '+trip.frames+' khung · '+trip.regions.size+' vùng đã đi qua · '+Math.round(trip.frames*1000/trip.ms)+' FPS TB · lớn nhất '+trip.maxMs.toFixed(1)+' ms · '+trip.over33+' khung >33 ms · CPU max '+trip.maxCpu.toFixed(1)+' ms · render max '+trip.maxRender.toFixed(1)+' ms · '+trip.waitSpikes+' khoảng chờ dài với công việc <16 ms';const sorted=[...frameSamples].sort((a,b)=>a-b);performanceOutput.textContent='Khung hình thực: '+Math.round(1000*frameSamples.length/frameSamples.reduce((n,v)=>n+v,0))+' FPS TB · trung vị '+Math.round(1000/(sorted[Math.floor(sorted.length*.5)]||16.7))+' FPS · p95 '+sorted[Math.floor(sorted.length*.95)].toFixed(1)+' ms · lớn nhất '+sorted.at(-1)!.toFixed(1)+' ms · '+frameSamples.length+' mẫu · CPU '+lastCpu.toFixed(1)+' ms · render '+lastRender.toFixed(1)+' ms · '+lastCalls+' lệnh vẽ';}}
+  const frameMs=now-prevTime;if(isAdventure&&adventure?.hasStarted&&!adventure.paused&&!document.hidden){forestPerformance.frame({ms:frameMs,cpu:lastCpu,render:lastRender,calls:lastCalls,triangles:lastTriangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures});trip.frames++;trip.ms+=frameMs;trip.maxMs=Math.max(trip.maxMs,frameMs);trip.maxCpu=Math.max(trip.maxCpu,lastCpu);trip.maxRender=Math.max(trip.maxRender,lastRender);if(frameMs>33){trip.over33++;if(lastCpu+lastRender<16)trip.waitSpikes++;}if(player&&!adventure.indoors)trip.regions.add(Math.floor(player.root.position.x/28)+","+Math.floor(player.root.position.z/28));frameSamples.push(frameMs);if(frameSamples.length>600)frameSamples.shift();if(++frameCounter%60===0){tripOutput.textContent='Toàn lượt đo: '+trip.frames+' khung · '+trip.regions.size+' vùng đã đi qua · '+Math.round(trip.frames*1000/trip.ms)+' FPS TB · lớn nhất '+trip.maxMs.toFixed(1)+' ms · '+trip.over33+' khung >33 ms · CPU max '+trip.maxCpu.toFixed(1)+' ms · render max '+trip.maxRender.toFixed(1)+' ms · '+trip.waitSpikes+' khoảng chờ dài với công việc <16 ms';const sorted=[...frameSamples].sort((a,b)=>a-b);performanceOutput.textContent='Khung hình thực: '+Math.round(1000*frameSamples.length/frameSamples.reduce((n,v)=>n+v,0))+' FPS TB · trung vị '+Math.round(1000/(sorted[Math.floor(sorted.length*.5)]||16.7))+' FPS · p95 '+sorted[Math.floor(sorted.length*.95)].toFixed(1)+' ms · lớn nhất '+sorted.at(-1)!.toFixed(1)+' ms · '+frameSamples.length+' mẫu · CPU '+lastCpu.toFixed(1)+' ms · render '+lastRender.toFixed(1)+' ms · '+lastCalls+' lệnh vẽ';}}
   const realDt = Math.min(0.05, frameMs / 1000);
+  if(gameSettings.quality==='low' && renderScale!==.75){
+    renderScale=.75;
+    resizeRenderer();
+  }else if(gameSettings.quality==='high' && !adventure?.paused && !mapReview){
+    renderWindowMs+=Math.min(100,frameMs);
+    renderWindowFrames++;
+    if(renderWindowMs>=2400){
+      const average=renderWindowMs/renderWindowFrames;
+      healthyWindows=average<20?healthyWindows+1:0;
+      const next=average>30?Math.max(.75,renderScale-.125):healthyWindows>=3?Math.min(1,renderScale+.125):renderScale;
+      if(next!==renderScale){renderScale=next;resizeRenderer();healthyWindows=0;}
+      renderWindowMs=renderWindowFrames=0;
+    }
+  }
   const dt = adventure ? adventure.simulationDelta(realDt) : realDt;
   prevTime = now;
 
-  fpsAcc += realDt;
+  fpsAcc += Math.max(0,frameMs) / 1000;
   fpsFrames++;
   if (fpsAcc >= 0.4) {
     fpsDisplay = Math.round(fpsFrames / fpsAcc);
@@ -581,7 +631,7 @@ function tick(now: number): void {
     if(entryPending&&adventure){const ready=indoors||chunkManager.activeChunkCount>=9,button=$<HTMLButtonElement>('play-adventure'),fresh=$<HTMLButtonElement>('new-adventure');const hasSlot=transient||!!readAdventureSlot(activeSlot);button.disabled=unreadableSlot||!ready||(!hasSlot&&!newWorldRequested);fresh.disabled=!ready||hasSlot;if(ready){entryPending=false;if(!adventureSession!.dead){button.textContent=unreadableSlot?'Bản lưu không đọc được':hasSlot?'Chơi tiếp':newWorldRequested?'Bắt đầu thế giới mới':'Chưa có bản lưu';fresh.textContent=hasSlot?'Xóa ô để tạo mới':'Chơi mới';}}else if(!adventureSession!.dead){button.textContent='Đang vào khu rừng…';fresh.textContent='Đang chuẩn bị…';}}
     chunkManager.root.visible = !indoors; monument.group.visible = !indoors; waterMesh.visible = !indoors; skyDome.visible = !indoors;
     if (indoors !== previousIndoor) {effects.reset(); camCtrl.impact.reset(); camCtrl.update(player.root.position, 1, movementTerrain); previousIndoor = indoors;}
-    const colliders = [...indoors ? [] : chunkManager.getActiveColliders(), ...adventure?.getColliders() ?? []];
+    const colliders = [...indoors ? [] : chunkManager.getNearbyColliders(player.root.position.x,player.root.position.z,6), ...adventure?.getColliders() ?? []];
 
     if(adventure?.steer(moveVec, camCtrl.yaw, dt, effects))jumpQueued=true;
     if(dodgeQueued&&adventureSession&&!adventure?.paused&&!player.isSwimming)adventureSession.tryDodge(moveVec.lengthSq()>.01);dodgeQueued=false;
@@ -622,10 +672,10 @@ function tick(now: number): void {
     rainBlend = THREE.MathUtils.damp(rainBlend, ['rain','snow'].includes(adventureSession?.survival.weather??'') ? 1 : 0, 0.4, dt);
     if (adventureSession) {rain.root.visible = rainBlend > 0.01; (rain.root.material as THREE.LineBasicMaterial).opacity = 0.32 * rainBlend;}
     const atm = activePreset.atmosphere;
-    sunLight.intensity = THREE.MathUtils.lerp(atm.sunIntensity, 0.12, nightBlend) * (1 - cloudBlend * 0.55);
+    sunLight.intensity = THREE.MathUtils.lerp(atm.sunIntensity, 0.24, nightBlend) * (1 - cloudBlend * 0.55);
     if (indoors) sunLight.intensity = 0;
     sunLight.color.set(atm.sunColor).lerp(weatherColor.set('#ffc18a'), adventureSession ? Math.max(0, 1 - Math.abs(sunlight) * 3) * (1 - nightBlend) : 0);
-    hemiLight.intensity = THREE.MathUtils.lerp(atm.hemiIntensity, 0.16, nightBlend);
+    hemiLight.intensity = THREE.MathUtils.lerp(atm.hemiIntensity, 0.38, nightBlend);
     if (indoors) hemiLight.intensity = 1.1;
     hemiLight.color.set(atm.hemiSky).lerp(weatherColor.set('#617dac'), nightBlend);
     skyMat.color.setRGB(1, 1, 1).lerp(weatherColor.set('#172432'), nightBlend);
@@ -645,11 +695,11 @@ function tick(now: number): void {
     spriteFill.position.copy(sunLight.position);
     spriteFill.target.position.copy(player.root.position);
     spriteFill.target.updateMatrixWorld();
-    spriteFill.intensity = THREE.MathUtils.lerp(1.35, 0.06, nightBlend);
+    spriteFill.intensity = THREE.MathUtils.lerp(1.35, 0.30, nightBlend);
     if (indoors) spriteFill.intensity = 1.2;
     player.faceCamera(camCtrl.activeCamera);
     updateSpriteFocus(camCtrl.activeCamera, player.root.position, renderer.getDrawingBufferSize(renderBufferSize));
-    chunkManager.faceCamera(camCtrl.activeCamera);
+    if(!indoors)chunkManager.faceCamera(camCtrl.activeCamera);
     for (const impact of chunkManager.updateActions(indoors ? 0 : dt, feedback => {
       if (!adventureSession) return true;
       const result = adventureSession.harvestHit(feedback.id, feedback.kind, feedback); showResourceToast(result.text);
@@ -666,32 +716,41 @@ function tick(now: number): void {
     if(adventureSession?.regrown.length){for(const r of adventureSession.regrown.splice(0)){chunkManager.regrow(r.id,r.x,r.z);adventureSession.removed.delete(r.id);}saveCurrentWorld();}
     crystalEffectPosition.copy(monument.group.position); crystalEffectPosition.y += monument.crystalMesh.position.y;
     effects.update(adventure?.paused?0:realDt, camCtrl.activeCamera, crystalEffectPosition);
-    applySpriteNormalMapping(chunkManager.root, normalMapsEnabled);
+    if(now >= nextNormalScan || normalMapsEnabled !== lastNormalSetting){
+      nextNormalScan=now+250;
+      lastNormalSetting=normalMapsEnabled;
+      if(!indoors) applySpriteNormalMapping(chunkManager.root, normalMapsEnabled);
+      if(adventure) applySpriteNormalMapping(adventure.root, normalMapsEnabled);
+      if(adventure&&indoors) applySpriteNormalMapping(adventure.interior.root, normalMapsEnabled);
+    }
     applySpriteNormalMapping(player.root, normalMapsEnabled);
-    if (adventure) applySpriteNormalMapping(adventure.root, normalMapsEnabled);
-    if (adventure) applySpriteNormalMapping(adventure.interior.root, normalMapsEnabled);
     spriteLightDirection.copy(spriteFill.position).sub(spriteFill.target.position).normalize();
     const shadowOpacity = THREE.MathUtils.lerp(0.26, 0, nightBlend);
-    chunkManager.updateSpriteShadows(spriteLightDirection, shadowOpacity);
+    if(!indoors)chunkManager.updateSpriteShadows(spriteLightDirection, shadowOpacity);
     player.updateSpriteShadow(spriteLightDirection, shadowOpacity);
 
-    updateSpriteHover(null);
-    // Update 3D Tile Cursor under mouse
-    raycaster.setFromCamera(pointerNdc, camCtrl.activeCamera);
-    groundPlane.constant = -player.root.position.y;
-    if (raycaster.ray.intersectPlane(groundPlane, hitPoint)) {
-      if(!adventure?.paused)updateSpriteHover(adventure?.hoverAt(hitPoint)??(!indoors?chunkManager.hoverAt(hitPoint.x,hitPoint.z):null));
-      const {gx, gz} = movementTerrain.worldToGrid(hitPoint.x, hitPoint.z);
-      const ts = activePreset.terrain.tileSize;
-      const cx = (gx + 0.5) * ts;
-      const cz = (gz + 0.5) * ts;
-      const cy = movementTerrain.heightAt(cx, cz);
-      tileCursor.position.set(cx, cy + 0.03, cz);
-      if (adventure) {
-        tileCursor.visible = !adventure.paused;
-        tileCursor.material.color.set(adventure.building ? adventure.session.canBuild(tileCursor.position, player.root.position, adventure.world, adventure.buildKind) ? '#a6ef89' : '#f17c61' : '#ffffff');
-        tileCursor.scale.setScalar(adventure.building ? 2 : 1);
-      }
+    if(!pointerInWorld||adventure?.paused||adventureSession?.dead){
+      updateSpriteHover(null);
+      gamePointer.hide();
+      nextPointerSample=0;
+    }else if(now>=nextPointerSample){
+      nextPointerSample=now+1000/30;
+      if(pickPointer(hitPoint)){
+        const {gx, gz} = movementTerrain.worldToGrid(hitPoint.x, hitPoint.z);
+        const ts = movementTerrain.preset.tileSize;
+        const cx = (gx + 0.5) * ts;
+        const cz = (gz + 0.5) * ts;
+        const cy = movementTerrain.heightAt(cx, cz);
+        const hover=adventure?.pointerAt(hitPoint),natural=!indoors?chunkManager.hoverAt(hitPoint.x,hitPoint.z):null;
+        updateSpriteHover(hover?.target??natural);
+        let state:GamePointerState=hover?.state??(natural?'harvest':'move');
+        const cursorPoint={x:cx,y:cy,z:cz};
+        if(adventure?.building)state=adventure.session.canBuild(cursorPoint,player.root.position,adventure.world,adventure.buildKind)?'build':'blocked';
+        else if(hover?.target){cursorPoint.x=hover.target.x;cursorPoint.z=hover.target.z;cursorPoint.y=movementTerrain.heightAt(cursorPoint.x,cursorPoint.z);}
+        else if(natural){cursorPoint.x=natural.x;cursorPoint.z=natural.z;cursorPoint.y=movementTerrain.heightAt(natural.x,natural.z);}
+        if(!indoors&&cursorPoint.y<movementTerrain.waterLevelAt(cursorPoint.x,cursorPoint.z)){cursorPoint.y=movementTerrain.waterLevelAt(cursorPoint.x,cursorPoint.z);if(state==='move')state='water';}
+        gamePointer.update(cursorPoint,state,true,now/1000,renderer.domElement.height*Math.abs(camCtrl.activeCamera.projectionMatrix.elements[5])*.5);
+      }else{updateSpriteHover(null);gamePointer.hide();}
     }
 
     const p = player.root.position;
@@ -706,20 +765,34 @@ function tick(now: number): void {
   const camera = camCtrl.activeCamera;
   // Three.js layers filter lights by camera, not by individual mesh. Separate passes
   // are required to keep the sprite sunlight off the ground and vice versa.
-  shadowClock+=realDt;if(shadowClock>=.15){renderer.shadowMap.needsUpdate=true;shadowClock=0;}const renderStart=performance.now();lastCpu=renderStart-cpuStart;
+  const shadowEnabled=gameSettings.quality!=='low'&&!adventure?.indoors;
+  if(shadowEnabled!==shadowWasEnabled){renderer.shadowMap.enabled=shadowEnabled;shadowWasEnabled=shadowEnabled;renderer.shadowMap.needsUpdate=shadowEnabled;}
+  shadowClock+=realDt;
+  if(shadowEnabled&&shadowClock>=.2){renderer.shadowMap.needsUpdate=true;shadowClock=0;}
+  const renderStart=performance.now();lastCpu=renderStart-cpuStart;
   pixelPost.setEffects(gameSettings.bloom&&gameSettings.quality!=='low',!!adventureSession?.story.dream.active,renderStart);
   pixelPost.begin(renderer);
   const background = scene.background;
   const originalMask = camera.layers.mask;
-  camera.layers.set(0);
-  renderer.autoClear = true;
-  renderer.render(scene, camera);
-  camera.layers.set(SPRITE_LIGHT_LAYER);
-  renderer.autoClear = false;
-  scene.background = null; // A Color background would force another depth/color clear.
-  renderer.render(scene, camera);
-  scene.background = background;
-  camera.layers.mask = originalMask;pixelPost.present(renderer);lastRender=performance.now()-renderStart;lastCalls=renderer.info.render.calls;colorReview?.afterRender();
+  const sceneAutoUpdate=scene.matrixWorldAutoUpdate,cameraAutoUpdate=camera.matrixWorldAutoUpdate;
+  try{
+    camera.layers.set(0);
+    renderer.autoClear = true;
+    renderer.render(scene, camera);
+    camera.layers.set(SPRITE_LIGHT_LAYER);
+    renderer.autoClear = false;
+    scene.background = null;
+    // Both passes use the same transforms and only differ by their light/object layers.
+    scene.matrixWorldAutoUpdate=false;
+    camera.matrixWorldAutoUpdate=false;
+    renderer.render(scene, camera);
+  }finally{
+    scene.background = background;
+    camera.layers.mask = originalMask;
+    scene.matrixWorldAutoUpdate=sceneAutoUpdate;
+    camera.matrixWorldAutoUpdate=cameraAutoUpdate;
+  }
+  pixelPost.present(renderer);lastRender=performance.now()-renderStart;lastCalls=renderer.info.render.calls;lastTriangles=renderer.info.render.triangles;colorReview?.afterRender();mapReview?.afterRender();
 }
 
 requestAnimationFrame(tick);

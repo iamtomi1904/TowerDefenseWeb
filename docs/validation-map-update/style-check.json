@@ -1,0 +1,57 @@
+{
+  "approvedReference": "docs/art-map-upgrade/style-reference.png",
+  "referenceHash": "dba6d4601841",
+  "assets": [
+    {
+      "id": "village_pharmacy",
+      "nativeGrid": 192,
+      "world": [
+        384,
+        384
+      ],
+      "integerScale": 2
+    },
+    {
+      "id": "moc_linh_hut",
+      "nativeGrid": 144,
+      "world": [
+        288,
+        288
+      ],
+      "integerScale": 2
+    },
+    {
+      "id": "landmark_stone_bench",
+      "nativeGrid": 160,
+      "world": [
+        320,
+        320
+      ],
+      "integerScale": 2,
+      "hardAlpha": true
+    },
+    {
+      "id": "landmark_wind_chimes",
+      "nativeGrid": 160,
+      "world": [
+        320,
+        320
+      ],
+      "integerScale": 2,
+      "hardAlpha": true
+    },
+    {
+      "id": "landmark_wind_banner",
+      "nativeGrid": 160,
+      "world": [
+        320,
+        320
+      ],
+      "integerScale": 2,
+      "hardAlpha": true
+    }
+  ],
+  "entryHash": "d1d2de663a20",
+  "checks": "Actual baked dimensions, every native pixel block, alpha cutouts; does not prove visual quality or GPU rendering.",
+  "browserRendering": "pending"
+}

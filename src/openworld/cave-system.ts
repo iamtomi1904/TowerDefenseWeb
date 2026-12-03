@@ -22,7 +22,15 @@ export class CaveSystem {
   if(this.active){this.current.updateVisibility({...p,y:this.terrain.heightAt(p.x,p.z)});return;}const region=Math.floor(p.x/160)+','+Math.floor(p.z/160);if(region===this.region)return;this.region=region;
   const sites=this.doorsAround(p),live=new Set(sites.map(d=>d.x+':'+d.z));
   for(const [k,m]of this.markers)if(!live.has(k)){this.release(m);this.markers.delete(k);}
-  for(const d of sites){const key=d.x+':'+d.z;if(this.markers.has(key))continue;const m=this.current.portal.clone(true);m.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry=o.geometry.clone();o.material=(o.material as THREE.Material).clone();}});const old=m.getObjectByName('cave-mouth'),mouth=createCaveMouth(this.field.seed,d);if(mouth&&old instanceof THREE.Mesh){old.geometry.dispose();(old.material as THREE.Material).dispose();old.removeFromParent();m.add(mouth);}m.position.set(d.x,this.field.heightAt(d.x,d.z),d.z);this.portal.add(m);this.markers.set(key,m);}
+  for(const d of sites){
+   const key=d.x+':'+d.z;
+   if(this.markers.has(key))continue;
+   const group=new THREE.Group();
+   group.add(createCaveMouth(this.field.seed,d));
+   group.position.set(d.x,this.field.heightAt(d.x,d.z),d.z);
+   this.portal.add(group);
+   this.markers.set(key,group);
+  }
  }
  private nearest(p:{x:number;z:number}){return [...this.markers.values()].find(m=>Math.hypot(p.x-m.position.x,p.z-m.position.z-2)<4);}
  clearAt(x:number,z:number){return [...this.markers.values()].some(m=>Math.hypot(x-m.position.x,z-m.position.z)<5);}
@@ -36,7 +44,7 @@ export class CaveSystem {
  take(id:string){this.current.take(id);}save(player:ExplorerCharacter){if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('preview')==='1')return;this.current.save(player);}
  restore(player:ExplorerCharacter){if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('preview')==='1')return;try{const d=JSON.parse(localStorage.getItem(this.indexKey)??'null');if(d&&[d.x,d.z].every(n=>Number.isFinite(n)&&Math.abs(n)<1e6)){this.current.dispose();this.current=new CaveWorld(this.field,d);this.root.add(this.current.root);}}catch{}this.current.restore(player);}
  forceExit(player:ExplorerCharacter,field:TerrainField){this.current.forceExit(player,field);try{if(!this.preview)localStorage.removeItem(this.indexKey);}catch{}}
- faceCamera(camera:THREE.Camera,night=0){this.current.faceCamera(camera);for(const m of this.markers.values()){const mouth=m.getObjectByName('cave-mouth');if(mouth){camera.getWorldQuaternion(mouth.quaternion);if(mouth instanceof THREE.Mesh&&(mouth.material as THREE.MeshStandardMaterial).emissiveMap)(mouth.material as THREE.MeshStandardMaterial).emissiveIntensity=.3+night*1.3;}}}
+ faceCamera(camera:THREE.Camera){this.current.faceCamera(camera);}
  private release(m:THREE.Group){m.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();(o.material as THREE.Material).dispose();}});m.removeFromParent();}
  dispose(){this.current.dispose();for(const m of this.markers.values())this.release(m);this.root.removeFromParent();this.portal.removeFromParent();}
 }

@@ -131,6 +131,7 @@ function createHedgeTexture(): THREE.CanvasTexture {
 }
 
 export function buildPropTemplate(kind: PropKind, rule: PropRule,visualKind:string=kind): PropTemplate {
+  // Surface height/collision stay 3D; forest objects use authored pixel billboards.
   const spriteSizes: Partial<Record<PropKind, [number, number]>> = {
     pine_tree: [2.7, 3.9], oak_tree: [3.1, 3.9], boulder: [1.9, 1.4],
     stump: [1.5, 1.0], fallen_log: [2.8, 0.9], mushroom: [0.9, 0.8], blue_slime: [1.3, 0.85],
@@ -142,9 +143,10 @@ export function buildPropTemplate(kind: PropKind, rule: PropRule,visualKind:stri
   if (size) {
     const textureKey = kind === 'hedge_block' ? 'bush' : visualKind;
     const extent = Math.max(...size);
-    const width = redrawnProp(kind) ? extent : size[0], height = redrawnProp(kind) ? extent : size[1];
+    const native=ORIGIN_LIFE_ART[visualKind];
+    const width = native ? extent*native.width/Math.max(native.width,native.height) : redrawnProp(kind) ? extent : size[0], height = native ? extent*native.height/Math.max(native.width,native.height) : redrawnProp(kind) ? extent : size[1];
     const geometry = new THREE.PlaneGeometry(width, height);
-    const native=ORIGIN_LIFE_ART[visualKind];geometry.translate(0,height*((native?.foot??1)-.5),0);
+    geometry.translate(0,height*((native?.foot??1)-.5),0);
     const map = getPixelSpriteTexture(textureKey);
     const material=createLitSpriteMaterial(map,getPixelSpriteNormalTexture(textureKey),kind==='blue_slime'?2:nature?(nature.mineral?0:1):['pine_tree','oak_tree','bush','hedge_block','flower_patch'].includes(kind)?1:0);if(native)material.userData.spritePixelGrid=new THREE.Vector2(native.width,native.height);
     return {parts: [

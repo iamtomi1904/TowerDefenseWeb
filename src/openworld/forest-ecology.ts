@@ -31,6 +31,7 @@ export class ForestEcology {
 }
 export function allowsHabitat(kind:string,sample:HabitatSample):boolean{
   const resource=forestResource(kind);if(!resource)return true;
+  if(sample.biome==='taiga'&&!resource.mineral&&!['nature_pine','nature_cedar','nature_snow_berry','nature_ice','nature_moss','nature_deadwood','nature_fallen_log'].includes(kind))return false;
   if(['nature_palm','nature_rubber'].includes(kind)&&sample.temperature<.7)return false;
   const homes:Record<string,readonly string[]>={nature_cedar:['taiga','highland'],nature_snow_berry:['taiga'],nature_ice:['taiga','highland'],nature_cotton:['dry'],nature_salt:['dry','coast'],nature_palm:['dry','coast'],nature_peat:['wetland'],nature_willow:['wetland','coast'],nature_reed:['wetland','coast'],nature_granite:['highland'],nature_flint:['highland','temperate'],nature_obsidian:['highland']};
   if(sample.biome&&homes[kind]&&!homes[kind].includes(sample.biome))return false;

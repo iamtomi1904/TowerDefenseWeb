@@ -1,0 +1,120 @@
+{
+  "method": "Built-in image_gen; originals preserved in workspace; deterministic nearest-neighbour/icon/normal/glow bakes.",
+  "assets": [
+    {
+      "id": "lam_star",
+      "prompt": "Create exactly ONE production game sprite: a compact clump of Lam Star flowers (Sao Lam Tinh), five-pointed star-shaped luminous cyan-blue petals atop thin curved green stems, with several broad pixelated green leaves at the base. Three blooms at different heights, central bloom highest. Cozy square-pixel survival RPG environment asset, viewed from 3/4 front-top at roughly 30 degrees; NOT an interface icon, not a star gemstone, not realistic. Match old hand-painted 48x48 pixel game sprites enlarged with crisp square pixels, a tightly limited palette, dark green stepped outline and discrete 3-tone shading. Petals deep blue #2F6FB8, sky blue #6FC3FF, pale luminous #BFE9FF; leaves olive and dark forest green, sunlight upper-left. Show five clearly separate star tips on each flower. Simple readable botanical silhouette, entire plant in frame, feet at bottom center, transparent background, no ground tile, no pot, no circular icon border, no text, no blur, no smooth gradient, no cast ground shadow. Keep empty transparent margins of at least 8 percent. This is an original in-game flower sprite matching a cozy pixel forest.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/lam_star.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/lam_star.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/lam_star.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/lam_star-normal.png"
+    },
+    {
+      "id": "village_chicken",
+      "prompt": "One single original game sprite of a small domestic hen, cream-white body, warm red comb, ochre feet, little brown wing, three-quarter facing southeast. Crisp bright 2D pixel art for an isometric square-tile forest survival game, same art direction as hand-painted 64x64 pixel farm sprites: chunky pixels, dark green-brown outline, warm upper-left light, 4-tone shading, clear friendly silhouette, no smooth gradients. One animal only, centered whole body, transparent background, no ground tile, no shadow, no text, no border. Draw at an apparent 48x48 native pixel scale enlarged with nearest-neighbor pixels.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_chicken.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_chicken.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_chicken.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_chicken-normal.png"
+    },
+    {
+      "id": "village_pig",
+      "prompt": "One single original game sprite of a domestic farm pig, dusty pink hide, rounded body, short legs, little ears, curled tail, charcoal-brown outline, three-quarter facing southeast. Crisp bright 2D pixel art for an isometric square-tile forest survival game, apparent 64x64 native pixel scale enlarged with nearest-neighbor pixels, chunky clean pixels, warm upper-left light, 4-tone shading, clear silhouette and readable face. One animal only, centered whole body, transparent background, no ground tile, no shadow, no text, no border.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_pig.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_pig.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pig.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pig-normal.png"
+    },
+    {
+      "id": "village_coop",
+      "prompt": "One single original isometric pixel art game sprite of a rustic wooden chicken coop for a bright forest survival village. Warm timber posts, small ochre straw pitched roof, one dark hen entrance with short wooden ramp, two nesting cubbies, a handful of straw visible, compact fenced little porch integrated with structure. Elevated three-quarter orthographic view consistent with 2:1 isometric square ground. Apparent 128x128 native pixel scale enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, saturated restrained forest palette, clean readable silhouette. Whole structure centered, transparent background, no surrounding scene, no ground tile, no cast shadow, no animals, no text, no UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_coop.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_coop.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_coop.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_coop-normal.png"
+    },
+    {
+      "id": "village_granary",
+      "prompt": "One single original isometric pixel art game sprite of a rustic village granary, raised timber building on four short stone footings, warm reddish terracotta gabled roof, dark plank walls, wide open front revealing three grain sacks and stacked wheat sheaves, a little front wooden step, small blue cloth pennant. Bright forest survival village aesthetic. Elevated three-quarter orthographic view for a 2:1 isometric square-tile game. Apparent 160x160 native pixel scale enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, restrained saturated forest palette. Whole structure centered, transparent background, no surrounding scene, no ground tile, no cast shadow, no characters, no text, no UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_granary.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_granary.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_granary.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_granary-normal.png"
+    },
+    {
+      "id": "village_bench",
+      "prompt": "One single original game sprite of a rustic public wooden park bench, honey brown timber seat and back with two blue painted end posts, a small moss patch on one stone foot. Three-quarter elevated orthographic isometric view for a 2:1 isometric square-tile bright forest survival game. Crisp 64x64 apparent native pixel art enlarged with nearest-neighbor pixels, dark brown outlines, 4-tone warm upper-left shading, clean silhouette. Whole bench isolated centered, transparent background, no ground tile, no shadow, no characters, no text.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_bench.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_bench.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_bench.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_bench-normal.png"
+    },
+    {
+      "id": "village_pavilion",
+      "prompt": "One single original game sprite of a rustic open community pavilion in a bright forest survival village, six warm wooden posts holding a terracotta pitched roof, two blue cloth banners, an open center with a low meeting table and a small notice panel, two hanging unlit blue lanterns. NO walls, NO people, no surrounding village. Elevated three-quarter orthographic view for a 2:1 isometric square-tile game. Crisp apparent 160x160 native pixel art enlarged with nearest-neighbor chunky pixels, dark brown outline, warm upper-left sunlight, 4-5 tone shading, restrained forest greens and warm timber. Whole structure centered, transparent background, no ground tile, no cast shadow, no text, no UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_pavilion.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_pavilion.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pavilion.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pavilion-normal.png"
+    },
+    {
+      "id": "village_market",
+      "prompt": "One single original game sprite of a large covered village market hall, substantially wider than a normal cottage. Long terracotta-and-blue patchwork canopy on timber columns over four open trading bays, clearly visible sacks of grain, crates of produce, hanging farming tools, rolled cloth, herbs, a central wide walk-through opening, a little blue flag at each roof end. Medieval rustic forest survival village, no technology or signage. Elevated three-quarter orthographic isometric view for a square-tile 2:1 isometric game. Crisp apparent 256x192 native pixel art enlarged with nearest-neighbor chunky pixels, dark brown outlines, bright warm upper-left sunlight, 4-5 tone shading, restrained saturated palette matching orange-roof timber houses. Entire long market centered and isolated on genuinely transparent background. No ground tile, no surrounding scene, no cast shadow, no people, no readable text, no UI. Open airy structure with readable goods, not a castle.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_market.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_market.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_market.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_market-normal.png"
+    },
+    {
+      "id": "compost",
+      "prompt": "One single original inventory game sprite of a small open burlap sack full of dark rich garden compost, with two small green leaves and a simple wooden scoop resting against the sack. Three-quarter elevated view, crisp bright 2D pixel art matching a square-tile isometric forest survival game, apparent 48x48 native pixels enlarged with nearest-neighbor chunky pixels, dark brown outline, 4-tone upper-left sunlight, readable small icon. Whole sack centered, genuinely transparent background, no ground tile, no cast shadow, no text, no UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/compost.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/compost.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/compost.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/compost-normal.png"
+    },
+    {
+      "id": "village_pharmacy",
+      "prompt": "Edit the attached pharmacy sprite. Keep EXACTLY the same building design, silhouette, proportions, isometric camera, green roof, cream chimney, timber frame, teal awning, hanging herbs, open counter and leaf sign. The user likes this pixel-art direction but the pixels are THREE TIMES TOO LARGE. Redraw on a 192x192 native pixel grid instead of the prior 64x64 grid: at unchanged overall building size, each visible square pixel should be ONE THIRD the previous width and height, with three times as many pixels across each edge. This requires fresh intermediate detail and finer stepped contours, NOT shrinking the building or merely enlarging/splitting the existing big blocks. Add restrained smaller pixel clusters for individual roof tiles, timber edges, herb leaves, jars and window frames. Preserve a coherent retro 16-bit game look: crisp square pixels, single-native-pixel stepped outline, limited palette around 24 colors, 3 hard flat shades per material. No smooth painted gradients, no vector outlines, no photorealism, no antialiasing, no blur, no glow haze. Aim for the balanced medium-fine pixel density of a production isometric survival-game house: clearly pixel art yet less blocky than the attached version. Entire building in frame, transparent background, no cast ground shadow, no ground tile, no text or UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/village_pharmacy.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/village_pharmacy.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pharmacy.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/village_pharmacy-normal.png"
+    },
+    {
+      "id": "moc_linh_hut",
+      "prompt": "The FIRST image is the user-approved final PIXEL ART STYLE, including its medium-fine grain, stepped clean outlines and simple 3-tone material shading. The SECOND image is the small forest-spirit hut to redraw. Redraw the hut with pixels ONE THIRD the previous size: equivalent to a 144x144 native pixel sprite instead of 48x48, while preserving its overall silhouette and proportions. Keep the hollow oak dwelling, moss-and-leaf roof, one warm arched door, two windows, three exposed roots and blue shell lantern. Add restrained finer pixel clusters for bark, leaf edges and fungi, but keep a limited retro 16-bit palette and hard-edged discrete shading just like image 1. It must be clearly pixel art at the same balanced grain as the approved pharmacy, neither coarse blocks nor smooth detailed illustration. No gradients, no antialiasing, no blur, no haze, no soft shadows. Three-quarter orthographic game view. Whole centered hut, genuinely transparent background, no ground tile, no cast shadow, no text/UI.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/moc_linh_hut.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/moc_linh_hut.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/moc_linh_hut.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/moc_linh_hut-normal.png"
+    },
+    {
+      "id": "landmark_stone_bench",
+      "prompt": "Use the attached approved pharmacy only as a STYLE reference, not as the subject. Create one original isolated dimetric/isometric 2D survival RPG sprite, viewed from above at the same angle. Medium-fine pixel art, crisp small square pixels, stepped contours, about 3 hard shades per material, light from upper left, dark warm outline. Match the approved reference's grain, not coarse 32px blocks, not smooth vector illustration, not a 3D render. Intended native drawing grid 160x160 for a medium prop; large output can magnify this grid by nearest neighbour. Transparent background and transparent empty margin; no floor tile, ground patch, cast shadow, text, letters, frame, UI or extra objects. Full subject centered, no cropping. SUBJECT: one ancient low stone bench for an origin forest shrine, a broad pale grey-green slab on two squat stone supports, chipped ends, carved simple leaf motifs along the front edge, small moss clusters and a few tiny cyan mineral flecks. Friendly weathered handmade fantasy style. Bench faces lower left; the seat top and right side are visible. This is a solid bench without a backrest, low wide silhouette.",
+      "cutoutPrompt": "Edit the FIRST image, preserving the object's exact design, shape, pixel painting, material colors and composition. The SECOND image is the approved medium-fine pixel style reference. Remove every external brown haze, halo, ground shadow, glow and stray translucent pixels outside the solid object. Clean genuinely transparent background (alpha 0), including the open gaps between legs/cords and all space under the object. Keep the object itself opaque with crisp pixel-stepped edges; no smooth faded outline, no replacement background, no new items. This is a production cutout sprite. Do not redesign the object or remove the moss/rope/leaf emblem/chimes that belong to it.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/landmark_stone_bench.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/landmark_stone_bench.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_stone_bench.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_stone_bench-normal.png"
+    },
+    {
+      "id": "landmark_wind_chimes",
+      "prompt": "Use the attached approved pharmacy only as a STYLE reference, not as the subject. Create one original isolated dimetric/isometric 2D survival RPG sprite, viewed from above at the same angle. Medium-fine pixel art, crisp small square pixels, stepped contours, about 3 hard shades per material, light from upper left, dark warm outline. Match the approved reference's grain, not coarse 32px blocks, not smooth vector illustration, not a 3D render. Intended native drawing grid 160x160 for a medium prop; large output can magnify this grid by nearest neighbour. Transparent background and transparent empty margin; no floor tile, ground patch, cast shadow, text, letters, frame, UI or extra objects. Full subject centered, no cropping. SUBJECT: one freestanding weathered wooden wind-chime frame for a mystical forest well. Two slim irregular timber legs and one curved overhead branch, with four hanging bronze and pale teal ceramic chimes on simple cords, tiny leaf-shaped clappers and one short faded cream cloth tie. The frame leaves an open space beneath the hanging chimes. Only this compact wind-chime stand, no well, no house, no people. The entire stand including both feet is visible.",
+      "cutoutPrompt": "Edit the FIRST image, preserving the object's exact design, shape, pixel painting, material colors and composition. The SECOND image is the approved medium-fine pixel style reference. Remove every external brown haze, halo, ground shadow, glow and stray translucent pixels outside the solid object. Clean genuinely transparent background (alpha 0), including the open gaps between legs/cords and all space under the object. Keep the object itself opaque with crisp pixel-stepped edges; no smooth faded outline, no replacement background, no new items. This is a production cutout sprite. Do not redesign the object or remove the moss/rope/leaf emblem/chimes that belong to it.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/landmark_wind_chimes.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/landmark_wind_chimes.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_wind_chimes.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_wind_chimes-normal.png"
+    },
+    {
+      "id": "landmark_wind_banner",
+      "prompt": "Use the attached approved pharmacy only as a STYLE reference, not as the subject. Create one original isolated dimetric/isometric 2D survival RPG sprite, viewed from above at the same angle. Medium-fine pixel art, crisp small square pixels, stepped contours, about 3 hard shades per material, light from upper left, dark warm outline. Match the approved reference's grain, not coarse 32px blocks, not smooth vector illustration, not a 3D render. Intended native drawing grid 160x160 for a medium prop; large output can magnify this grid by nearest neighbour. Transparent background and transparent empty margin; no floor tile, ground patch, cast shadow, text, letters, frame, UI or extra objects. Full subject centered, no cropping. SUBJECT: one rustic mountain wind banner on a single tall wooden pole with a short wooden crosspiece, a small muted teal cloth pennant billowing to the right, a weathered cream edging and one simple pale leaf emblem without lettering. Brown rope lashings and a small three-stone footing integral to the pole base. Tapered cloth is slightly torn at its outer edge. Clear vertical silhouette, full pole and footing visible.",
+      "cutoutPrompt": "Edit the FIRST image, preserving the object's exact design, shape, pixel painting, material colors and composition. The SECOND image is the approved medium-fine pixel style reference. Remove every external brown haze, halo, ground shadow, glow and stray translucent pixels outside the solid object. Clean genuinely transparent background (alpha 0), including the open gaps between legs/cords and all space under the object. Keep the object itself opaque with crisp pixel-stepped edges; no smooth faded outline, no replacement background, no new items. This is a production cutout sprite. Do not redesign the object or remove the moss/rope/leaf emblem/chimes that belong to it.",
+      "source": "D:/New world/TowerDefenseWeb/docs/art-map-upgrade/sources/landmark_wind_banner.png",
+      "icon": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/landmark_wind_banner.png",
+      "world": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_wind_banner.png",
+      "normal": "D:/New world/TowerDefenseWeb/public/openworld-art/origin-life/world/landmark_wind_banner-normal.png"
+    }
+  ]
+}

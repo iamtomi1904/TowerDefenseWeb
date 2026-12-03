@@ -239,6 +239,14 @@ async function main() {
     }
   }
 
+  // A deliberate redraw takes precedence over numerically named historical folders.
+  // Folder sort order is not the runtime loader's art priority.
+  const redraws=JSON.parse(await fs.readFile('docs/art-style-audit/redraws.json','utf8'));
+  const currentOrigin=JSON.parse(await fs.readFile(path.join(ART_ROOT,'origin-life/manifest.json'),'utf8'));
+  for(const {id}of redraws.assets){
+    const rec=assets.get(id),current=currentOrigin[id];
+    if(rec&&current){rec.icon=current.icon;rec.iconFull=path.resolve('public'+current.icon);rec.world=current.world;}
+  }
   const rows = [];
   for (const rec of assets.values()) {
     const size = rec.iconFull ? await readPngSize(rec.iconFull) : '';

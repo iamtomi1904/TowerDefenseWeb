@@ -1,12 +1,13 @@
 import {gameSettings} from './game-settings.ts';
 import * as THREE from 'three';
 import type {TerrainField} from './terrain';
-import {ImpactFeedback} from './impact-feedback';
+import {ImpactFeedback} from './impact-feedback.ts';
 
 export type CameraMode = 'isometric' | 'third-person';
 
 export class WorldCameraController {
   mode: CameraMode = 'isometric';
+  readonly fixedAngle = true;
   yaw = Math.PI * 0.25; // Classic 45-degree isometric angle
   pitch = Math.PI / 6; // 2:1 pixel-art dimetric projection
   isoZoom = 15; // Half-height of orthographic frustum in world units
@@ -18,6 +19,7 @@ export class WorldCameraController {
   maxIsoZoom=32;
   private yawTarget=this.yaw;
   private isDragging = false;
+  allowPrimaryDrag=()=>true;
   private lastX = 0;
   private lastY = 0;
   private previousFocus:THREE.Vector3|null=null;private lead=new THREE.Vector3();
@@ -46,7 +48,8 @@ export class WorldCameraController {
     this.perspCamera = new THREE.PerspectiveCamera(56, aspect, 0.2, 420);
 
     domElement.addEventListener('pointerdown', (e) => {
-      if (e.button === 0 || e.button === 2) {
+      if (this.fixedAngle) return;
+      if (e.button === 2 || e.button === 0 && this.allowPrimaryDrag()) {
         this.isDragging = true;
         this.lastX = e.clientX;
         this.lastY = e.clientY;
@@ -56,6 +59,7 @@ export class WorldCameraController {
     window.addEventListener('pointerup', () => {
       this.isDragging = false;
     });
+    window.addEventListener('pointercancel',()=>{this.isDragging=false;});
 
     window.addEventListener('pointermove', (e) => {
       if (!this.isDragging) return;
@@ -94,6 +98,7 @@ export class WorldCameraController {
   }
 
   toggleMode(): CameraMode {
+    if(this.fixedAngle)return this.mode;
     this.mode = this.mode === 'isometric' ? 'third-person' : 'isometric';
     if (this.mode === 'isometric') {
       this.pitch = Math.PI / 6;
@@ -105,7 +110,12 @@ export class WorldCameraController {
   }
 
   rotateStep(deltaYaw: number): void {
-    this.yawTarget += deltaYaw;
+    if(!this.fixedAngle)this.yawTarget += deltaYaw;
+  }
+
+  resetIsometric(zoom:number,focus:THREE.Vector3):void {
+    this.mode='isometric';this.isoZoom=zoom;this.pitch=Math.PI/6;this.yawTarget=this.yaw=Math.PI/4;
+    this.previousFocus=null;this.lead.set(0,0,0);this.reflectionTime=this.reflectionBlend=0;this.targetPos.copy(focus).y+=1.3;this.impact.reset();this.resize();
   }
 
   resize(): void {
@@ -130,7 +140,7 @@ export class WorldCameraController {
 
     this.reflectionTime=Math.max(0,this.reflectionTime-dt);
     this.reflectionBlend=THREE.MathUtils.damp(this.reflectionBlend,this.reflectionTime>0?1:0,7,dt);
-    const pitch=THREE.MathUtils.lerp(this.pitch,Math.max(this.pitch,1.05),this.reflectionBlend);
+    const pitch=this.fixedAngle?this.pitch:THREE.MathUtils.lerp(this.pitch,Math.max(this.pitch,1.05),this.reflectionBlend);
     const dist = this.mode === 'isometric' ? 60 : this.perspDistance;
     const horiz = Math.cos(pitch) * dist;
     const vert = Math.sin(pitch) * dist;

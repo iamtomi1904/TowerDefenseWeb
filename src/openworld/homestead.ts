@@ -5,14 +5,14 @@ const PACKED_FURNITURE=Object.fromEntries(Object.entries(CATALOG_FURNITURE).map(
 export type ResourceId = PackedFurnitureId | keyof typeof CATALOG_MATERIALS | keyof typeof RAW_RESOURCES | 'cooked_mushroom' | 'wood' | 'stone' | 'gel' | 'food' | 'branch' | 'fiber' | 'cord' | 'plank' | 'clay' | 'ore' | 'ingot' | 'charcoal' | 'compost';
 export type Cost = Partial<Record<ResourceId, number>>;
 export type Stock = Record<ResourceId, number>;
-export const RESOURCES: Record<ResourceId, string> = {compost:'Phân ủ',...PACKED_FURNITURE,...CATALOG_MATERIALS,...RAW_RESOURCES,cooked_mushroom:'Nấm chín', wood: 'Gỗ thô', stone: 'Đá', gel: 'Lõi slime', food: 'Nấm sống', branch: 'Cành khô', fiber: 'Sợi thực vật', cord: 'Dây bện', plank: 'Ván gỗ', clay: 'Đất sét', ore: 'Quặng sắt', ingot: 'Thỏi sắt', charcoal: 'Than củi'};
+export const RESOURCES: Record<ResourceId, string> = {...PACKED_FURNITURE,...CATALOG_MATERIALS,...RAW_RESOURCES,cooked_mushroom:'Nấm chín', wood: 'Gỗ thô', stone: 'Đá', gel: 'Lõi slime', food: 'Nấm sống', branch: 'Cành khô', fiber: 'Sợi thực vật', cord: 'Dây bện', plank: 'Ván gỗ', clay: 'Đất sét', ore: 'Quặng sắt', ingot: 'Thỏi sắt', charcoal: 'Than củi'};
 export type HouseTier = 1 | 2 | 3;
 export const HOUSES = {
   1: {name: 'Chòi lá', width: 18, depth: 14, scale: 1, blueprint: 'hut', cost: {wood: 12, stone: 6, fiber: 8, cord: 2}},
   2: {name: 'Nhà gỗ', width: 26, depth: 20, scale: 1.35, blueprint: 'cabin', cost: {wood: 24, stone: 16, plank: 12, cord: 6}},
   3: {name: 'Nhà đá', width: 34, depth: 26, scale: 1.7, blueprint: 'stone_house', cost: {wood: 20, stone: 60, plank: 20, ingot: 8, clay: 12}}
 } as const;
-export const PROCESSING = {...CATALOG_PROCESSING,compost:{name:'Ủ phân hữu cơ',station:'soaking_vat',cost:{fiber:3,food:1,dry_bark:2},output:{compost:3}},
+export const PROCESSING = {...CATALOG_PROCESSING,
   cooked_mushroom:{name:'Nấu nấm',station:'campfire',cost:{food:2},output:{cooked_mushroom:1}},
   cord: {name: 'Bện dây', station: 'workbench', cost: {fiber: 3}, output: {cord: 1}},
   plank: {name: 'Xẻ ván', station: 'workbench', cost: {wood: 2}, output: {plank: 2}},

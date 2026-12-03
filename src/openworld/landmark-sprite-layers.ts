@@ -10,9 +10,11 @@ export function spriteLayerGeometry(width:number,height:number,foot:number,minV:
 }
 
 export function landmarkGlowIntensity(id:string,daylight:number){
- if(id==='lm_mother_tree_sleep'||id==='lm_mother_tree_sleep-trunk')return .035+(1-daylight)*.065;
+ if(id==='lm_cave_crystal_entrance')return .2+(1-daylight)*.45;
+ if(id.startsWith('nature_lam_crystal_'))return .16+(1-daylight)*.32;
+ if(id==='lm_mother_tree_sleep'||id==='lm_mother_tree_sleep-trunk')return .35+(1-daylight)*.55;
  if(id.includes('root_lantern_off'))return 0;
  const magical=['spirit_wisp','lm_root_lantern_on','seed_origin_awake','lm_mother_tree_awake'];
  const prominent=magical.some(key=>id===key||id===key+'-trunk');
- return prominent?.35+(1-daylight)*1.05:.12+(1-daylight)*.63;
+ return prominent?.5+(1-daylight)*1.5:.18+(1-daylight)*.95;
 }

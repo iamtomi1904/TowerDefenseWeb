@@ -10,6 +10,7 @@ import {WORLD_PRESETS} from '../src/openworld/presets.ts';
 import {findRoad} from '../src/openworld/roads.ts';
 import {FrameJobs} from '../src/openworld/frame-jobs.ts';
 import {animateStationSprite} from '../src/openworld/station-visual.ts';
+import {colliderGrid} from '../src/openworld/collider-grid.ts';
 
 test('global species batches preserve live slots, colors and shadow sources across growth and chunk eviction',()=>{
  const geometry=new THREE.PlaneGeometry(1,2),batch=new PropBatch([{geometry,material:new THREE.MeshStandardMaterial(),billboard:true},{geometry,material:new THREE.MeshBasicMaterial(),groundShadow:true}]),references=batch.meshes,first=batch.reserve(50),m=new THREE.Matrix4(),position=new THREE.Vector3(),rotation=new THREE.Quaternion(),scale=new THREE.Vector3();
@@ -17,6 +18,21 @@ test('global species batches preserve live slots, colors and shadow sources acro
  const extra=batch.reserve(60);assert.equal(batch.meshes,references);assert.equal(batch.meshes[1].userData.shadowSource,batch.meshes[0]);batch.meshes[0].getMatrixAt(20,m);assert.equal(m.elements[12],30);assert.equal(batch.meshes[0].count,110);const c=new THREE.Color();batch.meshes[0].getColorAt(20,c);assert.ok(Math.abs(c.r-new THREE.Color('#aabb55').r)<1e-6);
  batch.release(first);faceInstancesToCamera(batch.meshes[0],new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),.6));batch.meshes[0].getMatrixAt(20,m);scale.setFromMatrixScale(m);assert.equal(scale.lengthSq(),0);
  const reused=batch.reserve(50);assert.deepEqual(new Set(reused),new Set(first));assert.equal(batch.meshes[0].count,110);assert.ok(extra.every(i=>!reused.includes(i)));batch.dispose();
+});
+
+test('releasing an old region does not stretch the active prop bound back to the origin',()=>{
+ const batch=new PropBatch([{geometry:new THREE.BoxGeometry(2,4,2),material:new THREE.MeshBasicMaterial()}]);
+ const old=batch.reserve(64),kept=batch.reserve(3),matrix=new THREE.Matrix4();
+ for(const i of old)batch.meshes[0].setMatrixAt(i,matrix.makeTranslation(i,0,0));
+ for(const i of kept)batch.meshes[0].setMatrixAt(i,matrix.makeTranslation(820+i,0,0));
+ batch.release(old);
+ const mesh=batch.meshes[0];
+ assert.ok(mesh.boundingSphere.center.x>880);
+ assert.ok(mesh.boundingSphere.radius<5);
+ batch.release(kept);
+ assert.equal(mesh.count,0);
+ assert.deepEqual(batch.reserve(1),[0]);
+ batch.dispose();
 });
 
 test('a 100,000-cell explored world rasterizes only the requested regions and preserves negative coordinates',()=>{
@@ -34,6 +50,14 @@ test('worker scenery survives structured clone and repeated jobs reproduce the s
 test('road search rejects corner cutting and finds a narrow bank crossing without a second whole search',()=>{
  const world={waterLevel:0,heightAt:(x,z)=>x>10&&x<18&&Math.abs(z-13)>2?-3:1},path=findRoad({x:1,z:1},{x:41,z:1},world);assert.ok(path);assert.ok(path.some(p=>p.z>=11&&p.z<=15));
  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i];for(let j=0;j<=8;j++){const t=j/8;assert.ok(world.heightAt(a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t)>=-1);}}
+});
+
+test('navigation buckets match circle intersections across negative cells and oversized obstacles',()=>{
+ const obstacles=[{x:-8.2,z:.5,radius:1.8},{x:7.8,z:-7.9,radius:2.1},{x:22,z:21,radius:14},{x:0,z:0,radius:1}];
+ const blocked=colliderGrid(obstacles);
+ for(let x=-32;x<=42;x+=.75)for(let z=-32;z<=42;z+=.75)for(const r of [0,.3,2,9]){
+  assert.equal(blocked(x,z,r),obstacles.some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius));
+ }
 });
 
 test('scenery jobs respect the frame budget and cancelled work cannot commit to a departed chunk',()=>{

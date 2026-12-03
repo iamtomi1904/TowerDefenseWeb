@@ -1,0 +1,18 @@
+{
+  "method": "image_gen built-in edit",
+  "approvedStyle": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "village_pharmacy",
+      "nativeGrid": 192,
+      "prompt": "Edit the attached pharmacy sprite. Keep EXACTLY the same building design, silhouette, proportions, isometric camera, green roof, cream chimney, timber frame, teal awning, hanging herbs, open counter and leaf sign. The user likes this pixel-art direction but the pixels are THREE TIMES TOO LARGE. Redraw on a 192x192 native pixel grid instead of the prior 64x64 grid: at unchanged overall building size, each visible square pixel should be ONE THIRD the previous width and height, with three times as many pixels across each edge. This requires fresh intermediate detail and finer stepped contours, NOT shrinking the building or merely enlarging/splitting the existing big blocks. Add restrained smaller pixel clusters for individual roof tiles, timber edges, herb leaves, jars and window frames. Preserve a coherent retro 16-bit game look: crisp square pixels, single-native-pixel stepped outline, limited palette around 24 colors, 3 hard flat shades per material. No smooth painted gradients, no vector outlines, no photorealism, no antialiasing, no blur, no glow haze. Aim for the balanced medium-fine pixel density of a production isometric survival-game house: clearly pixel art yet less blocky than the attached version. Entire building in frame, transparent background, no cast ground shadow, no ground tile, no text or UI.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e309d776-88fd-4bf5-a234-f14754ea33cc.png"
+    },
+    {
+      "id": "moc_linh_hut",
+      "nativeGrid": 144,
+      "prompt": "The FIRST image is the user-approved final PIXEL ART STYLE, including its medium-fine grain, stepped clean outlines and simple 3-tone material shading. The SECOND image is the small forest-spirit hut to redraw. Redraw the hut with pixels ONE THIRD the previous size: equivalent to a 144x144 native pixel sprite instead of 48x48, while preserving its overall silhouette and proportions. Keep the hollow oak dwelling, moss-and-leaf roof, one warm arched door, two windows, three exposed roots and blue shell lantern. Add restrained finer pixel clusters for bark, leaf edges and fungi, but keep a limited retro 16-bit palette and hard-edged discrete shading just like image 1. It must be clearly pixel art at the same balanced grain as the approved pharmacy, neither coarse blocks nor smooth detailed illustration. No gradients, no antialiasing, no blur, no haze, no soft shadows. Three-quarter orthographic game view. Whole centered hut, genuinely transparent background, no ground tile, no cast shadow, no text/UI.",
+      "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e148de1c-b67d-4618-b329-ca0cfa201f92.png"
+    }
+  ]
+}

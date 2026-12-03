@@ -2201,6 +2201,20 @@ export const CATALOG_RECIPES = {
     "kind": "tool",
     "stack": 1
   },
+  "compost": {
+    "cost": {
+      "fiber": 3,
+      "food": 1,
+      "dry_bark": 2
+    },
+    "station": "soaking_vat",
+    "seconds": 45,
+    "count": 3,
+    "id": "compost",
+    "name": "Phân ủ",
+    "kind": "processed",
+    "stack": 50
+  },
   "remelt_glass": {
     "name": "Nấu lại bình thủy tinh",
     "station": "glass_furnace",
@@ -3964,6 +3978,19 @@ export const CATALOG_PROCESSING = {
       }
     ]
   },
+  "compost": {
+    "name": "Phân ủ",
+    "cost": {
+      "fiber": 3,
+      "food": 1,
+      "dry_bark": 2
+    },
+    "output": {
+      "compost": 3
+    },
+    "station": "soaking_vat",
+    "seconds": 45
+  },
   "remelt_glass": {
     "name": "Nấu lại bình thủy tinh",
     "cost": {
@@ -4258,7 +4285,8 @@ export const CATALOG_MATERIALS = {
   "lotus_soup": "Canh Sen",
   "honey": "Mật Ong Rừng",
   "beeswax": "Sáp Ong",
-  "frog_legs": "Chân Ếch"
+  "frog_legs": "Chân Ếch",
+  "compost": "Phân ủ"
 } as const;
 export const CATALOG_FURNITURE = {
   "workbench": {
@@ -9185,6 +9213,17 @@ export const ITEM_METADATA = {
     "sources": "Đầm Lầy Sương Mục, bùn và bờ nước.",
     "uses": "Đánh thường năm lần; rìu gỗ còn ba lần, rìu thô còn hai lần. Gỗ rơi xuống đất rồi mới nhặt.",
     "tool": "Tay không hoặc rìu",
+    "power": 0
+  },
+  "compost": {
+    "name": "Phân ủ",
+    "description": "Phân hữu cơ ủ từ sợi, nấm và vỏ cây tại bể ngâm. Mang trong túi, dùng trên ô đã trồng để tăng 15% sinh trưởng và giữ ẩm tối thiểu 40%.",
+    "group": "Vật tư nông trại",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "Mỗi lần bón tiêu hao một phần; không dùng khi cây đã chín.",
+    "tool": "",
     "power": 0
   }
 } as const;

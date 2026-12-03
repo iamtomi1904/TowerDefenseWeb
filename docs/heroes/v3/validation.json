@@ -1,0 +1,113 @@
+{
+  "playable": [
+    "lam",
+    "phong"
+  ],
+  "entries": [
+    {
+      "page": "adventure.html",
+      "avatars": [
+        "lam",
+        "phong",
+        "lam",
+        "phong"
+      ]
+    },
+    {
+      "page": "openworld.html",
+      "avatars": [
+        "lam",
+        "phong"
+      ]
+    }
+  ],
+  "wearableItems": 18,
+  "bodySlots": [
+    "head",
+    "body",
+    "legs",
+    "feet"
+  ],
+  "views": 4,
+  "actions": [
+    "walk",
+    "run",
+    "attack",
+    "hit",
+    "gather",
+    "cast",
+    "chop",
+    "mine",
+    "pick",
+    "swim",
+    "bow",
+    "fish",
+    "fish_cast"
+  ],
+  "framesPerAction": 4,
+  "neckAlignment": "208 pose sockets aligned; skin neck continuity checked for both heroes across 416 rendered poses",
+  "tests": "12 passed",
+  "typescript": "passed",
+  "vite": "passed: 193 modules",
+  "buildChunk": "chunks-Ceub51RQ.js",
+  "browser": "Interactive Chrome/GPU check not verified; CPU runtime and raster review passed",
+  "http": [
+    {
+      "path": "/adventure.html",
+      "status": 200
+    },
+    {
+      "path": "/openworld.html",
+      "status": 200
+    },
+    {
+      "path": "/openworld/openworld.js",
+      "status": 200
+    },
+    {
+      "path": "/openworld/chunks-Ceub51RQ.js",
+      "status": 200
+    },
+    {
+      "path": "/openworld-art/heroes/lam-v3.png",
+      "status": 200
+    },
+    {
+      "path": "/openworld-art/heroes/phong-v3.png",
+      "status": 200
+    }
+  ],
+  "animations": [
+    {
+      "hero": "lam",
+      "pages": 4,
+      "width": 768,
+      "pageHeight": 320
+    },
+    {
+      "hero": "phong",
+      "pages": 4,
+      "width": 768,
+      "pageHeight": 320
+    }
+  ],
+  "artifacts": [
+    "neck-before-after.png",
+    "lam-outfits.png",
+    "phong-outfits.png",
+    "lam-actions.png",
+    "phong-actions.png",
+    "lam-survival-actions.png",
+    "phong-survival-actions.png",
+    "lam-survival-actions.gif",
+    "phong-survival-actions.gif"
+  ],
+  "imageGeneration": {
+    "mode": "imagegen built-in",
+    "sources": [
+      "sources/lam-heads-clean.png",
+      "sources/phong-heads-clean.png"
+    ],
+    "prompts": "head-cleanup-prompts.json"
+  }
+}

@@ -1,0 +1,423 @@
+import {type ClothSlot} from './avatar.ts';
+import {poseHero, type HeroAction} from './hero-poses.ts';
+
+/** 128×128 cell. The figure is about 92px, feet on row 108, which is the same ground fraction as the old row 54. */
+export const DOLL = 128;
+const CX = 64;
+const FOOT = 108;
+const INK: Rgba = [0x28, 0x18, 0x18, 255];
+type Rgba = readonly [number, number, number, number];
+type HeroId = 'lam' | 'phong';
+type Action = HeroAction;
+
+export interface DollPose {
+  y: number; step: number; attack: number;
+  side: boolean; back: boolean; left: boolean;
+}
+
+export function dollPose(direction: number, col: number, action: Action): DollPose {
+  const step = action === 'hit' ? 0 : [0, -3, 3, -2][col] ?? 0;
+  const bob = (action === 'walk' || action === 'run') && col % 2 ? -1 : 0;
+  const attack = action === 'attack' ? [0, 4, 9, 3][col] ?? 0 : action === 'gather' ? [2, 6, 8, 3][col] ?? 0 : action === 'cast' ? [0, -6, -10, -4][col] ?? 0 : 0;
+  const hit = action === 'hit' ? (col % 2 ? 2 : -1) : 0;
+  return {y: bob + hit, step, attack, side: direction === 1 || direction === 3, back: direction === 2, left: direction === 3};
+}
+
+const hex = (h: string): Rgba => {
+  const n = Number.parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 255];
+};
+const tone = (deep: string, shade: string, base: string, light: string, spec: string) => ({
+  deep: hex(deep), shade: hex(shade), base: hex(base), light: hex(light), spec: hex(spec),
+});
+
+export function dollBuffer(): Uint8ClampedArray {return new Uint8ClampedArray(DOLL * DOLL * 4);}
+
+function put(b: Uint8ClampedArray, x: number, y: number, c: Rgba): void {
+  x = Math.round(x); y = Math.round(y);
+  if (x < 0 || y < 0 || x >= DOLL || y >= DOLL || c[3] === 0) return;
+  const i = (y * DOLL + x) * 4;
+  b[i] = c[0]; b[i + 1] = c[1]; b[i + 2] = c[2]; b[i + 3] = c[3];
+}
+
+function clearEllipse(b: Uint8ClampedArray, cx: number, cy: number, rx: number, ry: number): void {
+  for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) {
+    if ((x * x) / (rx * rx) + (y * y) / (ry * ry) > 1) continue;
+    const px = Math.round(cx + x); const py = Math.round(cy + y);
+    if (px < 0 || py < 0 || px >= DOLL || py >= DOLL) continue;
+    b[(py * DOLL + px) * 4 + 3] = 0;
+  }
+}
+
+function ellipse(b: Uint8ClampedArray, cx: number, cy: number, rx: number, ry: number, c: Rgba): void {
+  for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) {
+    if ((x * x) / (rx * rx) + (y * y) / (ry * ry) <= 1) put(b, cx + x, cy + y, c);
+  }
+}
+
+/** One curl: five tones, a 1px spiral groove, highlight on the upper left. */
+function curl(b: Uint8ClampedArray, cx: number, cy: number, r: number, t: ReturnType<typeof tone>): void {
+  for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) {
+    if (x * x + y * y > r * r) continue;
+    const light = (-x - y) / (r * 2);
+    let color = t.base;
+    if (light > 0.42) color = t.spec;
+    else if (light > 0.16) color = t.light;
+    else if (light < -0.38) color = t.deep;
+    else if (light < -0.12) color = t.shade;
+    const gx = x - r * 0.2; const gy = y + r * 0.05;
+    const ring = Math.abs(Math.hypot(gx, gy) - r * 0.46);
+    const ang = Math.atan2(gy, gx);
+    if (ring < 0.85 && ang > -1.2 && ang < 2.1) color = t.deep;
+    put(b, cx + x, cy + y, color);
+  }
+}
+
+function capsule(b: Uint8ClampedArray, x0: number, y0: number, x1: number, y1: number, r: number, c: Rgba, shade: Rgba): void {
+  const steps = Math.max(2, Math.ceil(Math.hypot(x1 - x0, y1 - y0)));
+  for (let i = 0; i <= steps; i++) {
+    const x = x0 + (x1 - x0) * i / steps;
+    const y = y0 + (y1 - y0) * i / steps;
+    ellipse(b, x, y, r, r, i > steps * 0.55 ? shade : c);
+  }
+}
+
+function silhouette(b: Uint8ClampedArray): void {
+  const src = b.slice();
+  const on = (x: number, y: number) => x >= 0 && y >= 0 && x < DOLL && y < DOLL && src[(y * DOLL + x) * 4 + 3] > 0;
+  for (let y = 0; y < DOLL; y++) for (let x = 0; x < DOLL; x++) {
+    if (on(x, y)) continue;
+    if (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1)) put(b, x, y, INK);
+  }
+}
+
+function mirror(b: Uint8ClampedArray): void {
+  for (let y = 0; y < DOLL; y++) for (let x = 0; x < DOLL / 2; x++) {
+    const a = (y * DOLL + x) * 4;
+    const c = (y * DOLL + (DOLL - 1 - x)) * 4;
+    for (let k = 0; k < 4; k++) {const v = b[a + k]; b[a + k] = b[c + k]; b[c + k] = v;}
+  }
+}
+
+const LAM_HAIR = tone('#12244F', '#1A3268', '#1F3C78', '#6AA0E4', '#B9D7F8');
+const LAM_SKIN = tone('#C48B68', '#D9A07C', '#F3C6A5', '#F8DCC4', '#FFF4EA');
+const LAM_EYE = hex('#2BB8CC');
+const LAM_COAT = tone('#2A5580', '#3F78B0', '#6FABD8', '#8FC4E8', '#D4EEF8');
+const FUR = tone('#C8B8B4', '#E4D8D4', '#F7F3F5', '#FFFBFC', '#FFFFFF');
+const CREAM = tone('#8F6A55', '#C4B090', '#E8DCC0', '#F4EBD4', '#FFF8EC');
+const BOOT = tone('#4E3018', '#7A5233', '#A56B45', '#C48A62', '#E2B48A');
+const GOLD = tone('#A88830', '#C4A85A', '#F8E8A4', '#FFF4C8', '#FFFFFF');
+const BAG = tone('#3A3A38', '#5A5A58', '#7A7A76', '#A0A09A', '#D0D0C8');
+const GEM = hex('#7EF3F5');
+const MOUTH = hex('#C47870');
+const BLUSH = hex('#E7A090');
+
+const PHONG_HAIR = tone('#3E322D', '#6A3E28', '#8F4F2A', '#C2733E', '#E2A878');
+const PHONG_SKIN = tone('#8A5438', '#B5744C', '#D9A06E', '#E8C09A', '#F6E0C4');
+const PHONG_EYE = hex('#7A4A22');
+const SHIRT = tone('#C4B090', '#E4D0B4', '#F6E6CF', '#FFF6EA', '#FFFFFF');
+const VEST = tone('#1A3A24', '#2A4A33', '#3F6B45', '#5E8A64', '#A8C8A4');
+const SCARF = tone('#8A6418', '#B78420', '#E2A82E', '#F0C85A', '#FFE9A0');
+const PANTS = tone('#2A2018', '#3E2E24', '#4F3B2B', '#6E4A36', '#A87858');
+const PBOOT = tone('#3E2818', '#6E4A36', '#8E6448', '#B08868', '#D4B090');
+const PBAG = tone('#1A3A24', '#2A5A36', '#3F6B45', '#6E9A72', '#C8E0C0');
+const LENS = tone('#16305A', '#2A6A88', '#7EB8C8', '#D5E6E4', '#FFFFFF');
+const RIM = tone('#6A4428', '#8F4F2A', '#C2733E', '#E2A878', '#F6D2B0');
+
+interface Pose extends DollPose {}
+
+function eye(b: Uint8ClampedArray, x: number, y: number, iris: Rgba, deep: Rgba): void {
+  for (let row = 0; row < 6; row++) for (let col = 0; col < 4; col++) {
+    let color = iris;
+    if (row === 0) color = hex('#FFFFFF');
+    else if (row === 1 && col < 2) color = hex('#FFFFFF');
+    else if (row === 2 && col === 0) color = hex('#FFFFFF');
+    else if (row >= 2 && row <= 4 && (col === 1 || col === 2)) color = deep;
+    else if (row === 5) color = deep;
+    else if (col === 3) color = hex('#16305A');
+    put(b, x + col, y + row, color);
+  }
+  put(b, x - 1, y + 2, GEM);
+}
+
+function face(b: Uint8ClampedArray, o: Pose, skin: ReturnType<typeof tone>, iris: Rgba, pupil: Rgba, hairOnTop = false): void {
+  const y = 50 + o.y;
+  if (o.back) {
+    if (!hairOnTop) ellipse(b, CX, y, 14, 16, skin.shade);
+    ellipse(b, CX, y + 18, 6, 8, skin.deep);
+    return;
+  }
+  if (o.side) {
+    ellipse(b, 74, y, 12, 15, skin.base);
+    ellipse(b, 80, y + 2, 4, 3, skin.base);
+    ellipse(b, 70, y + 4, 8, 10, skin.shade);
+    eye(b, 76, y - 6, iris, pupil);
+    put(b, 84, y + 6, MOUTH); put(b, 85, y + 7, MOUTH);
+    return;
+  }
+  ellipse(b, CX, y, 16, 18, skin.base);
+  ellipse(b, CX + 4, y + 4, 12, 14, skin.shade);
+  ellipse(b, CX - 6, y - 2, 6, 8, skin.light);
+  eye(b, 54, y - 8, iris, pupil);
+  eye(b, 72, y - 8, iris, pupil);
+  put(b, CX - 1, y + 6, skin.shade); put(b, CX, y + 6, skin.shade);
+  put(b, CX - 2, y + 10, MOUTH); put(b, CX - 1, y + 11, MOUTH); put(b, CX, y + 11, MOUTH); put(b, CX + 1, y + 10, MOUTH);
+  ellipse(b, 52, y + 4, 3, 2, BLUSH);
+  ellipse(b, 76, y + 4, 3, 2, BLUSH);
+}
+
+function limbs(b: Uint8ClampedArray, o: Pose, skin: ReturnType<typeof tone>, boot: ReturnType<typeof tone>, bootsHere: boolean): void {
+  const y = o.y;
+  const legL = Math.min(o.step, 0);
+  const legR = Math.min(-o.step, 0);
+  const armL = Math.min(-o.step, 0) - (o.side ? 0 : o.attack);
+  const armR = Math.min(o.step, 0) - (o.side ? o.attack : 0);
+  if (o.side) {
+    capsule(b, 60, 78 + y, 56, 100 + y + legL, 5, skin.shade, skin.deep);
+    capsule(b, 70, 78 + y, 74, 100 + y + legR, 5, skin.base, skin.shade);
+    capsule(b, 62, 74 + y, 52, 90 + y + armL, 4, skin.shade, skin.deep);
+    capsule(b, 76, 74 + y, 86, 90 + y + armR, 4, skin.base, skin.shade);
+    ellipse(b, 86, 92 + y + armR, 4, 4, skin.light);
+    if (bootsHere) {
+      ellipse(b, 56, 103 + y + legL, 6, 4, boot.shade);
+      ellipse(b, 74, 103 + y + legR, 7, 4, boot.base);
+    }
+    return;
+  }
+  capsule(b, 56, 96 + y, 54, FOOT - 8 + y + legL, 5, skin.base, skin.shade);
+  capsule(b, 72, 96 + y, 74, FOOT - 8 + y + legR, 5, skin.shade, skin.deep);
+  capsule(b, 50, 76 + y, 46, 88 + y + armL, 4, skin.base, skin.shade);
+  capsule(b, 78, 76 + y, 81, 88 + y + armR, 4, skin.light, skin.base);
+  ellipse(b, 46, 90 + y + armL, 4, 4, skin.base);
+  ellipse(b, 81, 90 + y + armR, 4, 4, skin.light);
+  if (bootsHere) {
+    ellipse(b, 54, 103 + y + legL, 7, 4, boot.base);
+    ellipse(b, 74, 103 + y + legR, 7, 4, boot.shade);
+    ellipse(b, 52, 105 + y + legL, 6, 2, boot.light);
+    ellipse(b, 76, 105 + y + legR, 6, 2, boot.spec);
+  }
+}
+
+const LAM_CURLS: readonly (readonly [number, number, number])[] = [
+  [64, 20, 10], [50, 24, 9], [78, 24, 9], [40, 34, 9], [88, 34, 9],
+  [34, 46, 8], [94, 46, 8], [38, 58, 8], [90, 58, 8], [52, 64, 7], [76, 64, 7],
+  [58, 14, 5], [72, 14, 5], [46, 16, 5], [84, 16, 5], [30, 40, 5], [98, 40, 5], [44, 68, 5], [84, 68, 5],
+];
+const LAM_BANGS: readonly (readonly [number, number, number])[] = [
+  [52, 40, 5], [64, 36, 6], [76, 40, 5], [58, 34, 4], [70, 34, 4],
+];
+
+function paintLamHair(b: Uint8ClampedArray, o: Pose): void {
+  const y = o.y;
+  const curls = o.back
+    ? [...LAM_CURLS.map(([x, cy, r]) => [x, cy + 2, r] as const), [64, 42, 12] as const, [64, 54, 10] as const, [50, 48, 8] as const, [78, 48, 8] as const]
+    : LAM_CURLS;
+  for (const [x, cy, r] of curls) curl(b, o.side ? x - 8 : x, cy + y, r, LAM_HAIR);
+  if (!o.back) {
+    clearEllipse(b, o.side ? 74 : CX, 50 + y, o.side ? 10 : 14, o.side ? 13 : 16);
+    if (!o.side) for (const [x, cy, r] of LAM_BANGS) curl(b, x, cy + y, r, LAM_HAIR);
+    curl(b, o.side ? 86 : 90, 28 + y, 4, tone('#0E6A72', '#1498A4', '#7EF3F5', '#C8FBFC', '#FFFFFF'));
+  }
+  silhouette(b);
+}
+
+function dress(b: Uint8ClampedArray, o: Pose, cloth: ReturnType<typeof tone>, fur: boolean): void {
+  const y = o.y;
+  const top = 74 + y; const bot = 100 + y;
+  for (let row = top; row <= bot; row++) {
+    const t = (row - top) / (bot - top);
+    const half = (o.side ? 8 : 16) + t * (o.side ? 6 : 12);
+    const mid = o.side ? 70 : CX;
+    for (let x = Math.round(mid - half); x <= mid + half; x++) {
+      const u = (x - (mid - half)) / (half * 2);
+      let color = cloth.base;
+      if (u < 0.22) color = cloth.light;
+      else if (u > 0.78) color = cloth.deep;
+      else if (u > 0.62) color = cloth.shade;
+      if (!o.side && (x === CX - 4 || x === CX + 6) && row % 3 === 0) color = cloth.shade;
+      if (row > bot - 6) color = cloth.deep;
+      put(b, x, row, color);
+    }
+  }
+  if (fur) {
+    const spots = o.side ? [62, 70, 78] : [46, 54, 62, 70, 78, 86];
+    for (const x of spots) curl(b, x, 72 + y, 4, FUR);
+  }
+  if (!o.back) {
+    ellipse(b, o.side ? 84 : 86, 96 + y, 5, 7, GOLD.base);
+    ellipse(b, o.side ? 84 : 86, 97 + y, 3, 4, GEM);
+    put(b, o.side ? 84 : 86, 94 + y, GOLD.spec);
+  }
+}
+
+function paintSkin(b: Uint8ClampedArray, hero: HeroId, o: Pose, withBoots: boolean): void {
+  const skin = hero === 'lam' ? LAM_SKIN : PHONG_SKIN;
+  const boot = hero === 'lam' ? BOOT : PBOOT;
+  const y = o.y;
+  if (hero === 'phong') {
+    const curls: readonly (readonly [number, number, number])[] = o.back
+      ? [[64, 36, 12], [52, 34, 8], [76, 34, 8], [64, 48, 10], [46, 42, 6], [82, 42, 6]]
+      : [[64, 28, 8], [52, 32, 7], [76, 32, 7], [46, 42, 6], [82, 42, 6], [56, 24, 5], [72, 22, 5], [40, 36, 5], [88, 36, 5]];
+    for (const [x, cy, r] of curls) curl(b, o.side ? x - 6 : x, cy + y, r, PHONG_HAIR);
+    if (!o.back) clearEllipse(b, o.side ? 74 : CX, 50 + y, o.side ? 9 : 13, o.side ? 12 : 15);
+  }
+  ellipse(b, o.side ? 68 : CX, 78 + y, o.side ? 8 : 12, 10, skin.shade);
+  limbs(b, o, skin, boot, withBoots);
+  face(b, o, skin, hero === 'lam' ? LAM_EYE : PHONG_EYE, hero === 'lam' ? hex('#16305A') : hex('#3E322D'), hero === 'phong');
+  silhouette(b);
+}
+
+function scarf(b: Uint8ClampedArray, o: Pose): void {
+  const y = 70 + o.y;
+  const xs = o.side ? [64, 72, 80] : [50, 58, 64, 70, 78];
+  for (const x of xs) curl(b, x, y, 4, SCARF);
+  if (!o.back && !o.side) capsule(b, CX, y + 4, CX, y + 14, 2, SCARF.base, SCARF.deep);
+}
+
+function vest(b: Uint8ClampedArray, o: Pose): void {
+  const y = o.y;
+  for (let row = 78 + y; row <= 98 + y; row++) {
+    const half = o.side ? 7 : 12;
+    const mid = o.side ? 70 : CX;
+    for (let x = mid - half; x <= mid + half; x++) {
+      if (!o.side && !o.back && Math.abs(x - CX) < 3 + (row - (78 + y)) * 0.15) {put(b, x, row, SHIRT.base); continue;}
+      const u = (x - (mid - half)) / (half * 2);
+      put(b, x, row, u < 0.3 ? VEST.light : u > 0.75 ? VEST.deep : VEST.base);
+    }
+  }
+  for (let row = 74 + y; row <= 90 + y; row++) {
+    put(b, (o.side ? 60 : 48), row, SHIRT.light);
+    put(b, (o.side ? 82 : 80), row, SHIRT.base);
+  }
+}
+
+function paintPhongGoggles(b: Uint8ClampedArray, o: Pose): void {
+  const y = 33 + o.y;
+  if (o.back) {
+    for (let x = 50; x <= 78; x++) put(b, x, y, RIM.deep);
+    silhouette(b);
+    return;
+  }
+  if (o.side) {
+    ellipse(b, 78, y, 6, 5, RIM.base);
+    ellipse(b, 78, y, 4, 3, LENS.base);
+    ellipse(b, 76, y - 1, 2, 1, LENS.spec);
+    silhouette(b);
+    return;
+  }
+  for (let x = 48; x <= 80; x++) put(b, x, y - 4, RIM.deep);
+  for (const x of [56, 72]) {
+    ellipse(b, x, y, 7, 5, RIM.base);
+    ellipse(b, x, y, 5, 3, LENS.light);
+    ellipse(b, x - 1, y - 1, 2, 1, hex('#FFFFFF'));
+  }
+  silhouette(b);
+}
+
+function shorts(b: Uint8ClampedArray, o: Pose, cloth: ReturnType<typeof tone>): void {
+  const y = o.y;
+  const legL = Math.min(o.step, 0);
+  const legR = Math.min(-o.step, 0);
+  if (o.side) {
+    capsule(b, 60, 96 + y, 56, 104 + y + legL, 5, cloth.shade, cloth.deep);
+    capsule(b, 70, 96 + y, 74, 104 + y + legR, 5, cloth.base, cloth.shade);
+    return;
+  }
+  capsule(b, 56, 96 + y, 54, 104 + y + legL, 6, cloth.base, cloth.shade);
+  capsule(b, 72, 96 + y, 74, 104 + y + legR, 6, cloth.shade, cloth.deep);
+  ellipse(b, 52, 100 + y + legL, 3, 2, cloth.light);
+}
+
+function hat(b: Uint8ClampedArray, o: Pose, cloth: ReturnType<typeof tone>): void {
+  const y = 24 + o.y;
+  ellipse(b, o.side ? 70 : CX, y, o.side ? 10 : 16, 6, cloth.base);
+  for (let x = (o.side ? 58 : 46); x <= (o.side ? 86 : 82); x++) put(b, x, y + 6, cloth.deep);
+  silhouette(b);
+}
+
+function finish(b: Uint8ClampedArray, direction: number): Uint8ClampedArray {
+  if (direction === 3) mirror(b);
+  return b;
+}
+
+function paintPart(hero: HeroId, part: string, direction: number, col: number, action: Action): Uint8ClampedArray | null {
+  const o = dollPose(direction, col, action);
+  const b = dollBuffer();
+  if (part === 'skin') {
+    paintSkin(b, hero, o, false);
+    if (hero === 'phong') {/* hair is inside paintSkin */}
+  } else if (part === 'hair' && hero === 'lam') paintLamHair(b, o);
+  else if (part === 'coat') {dress(b, o, LAM_COAT, true); silhouette(b);}
+  else if (part === 'skirt') {shorts(b, o, LAM_COAT); silhouette(b);}
+  else if (part === 'boots' && hero === 'lam') {
+    const bootOnly = dollBuffer();
+    limbs(bootOnly, o, LAM_SKIN, BOOT, true);
+    copyIf(b, bootOnly, [BOOT.deep, BOOT.shade, BOOT.base, BOOT.light, BOOT.spec]);
+    silhouette(b);
+  } else if (part === 'goggles') paintPhongGoggles(b, o);
+  else if (part === 'vest') {scarf(b, o); vest(b, o); ellipse(b, o.side ? 58 : 40, 88 + o.y, 6, 7, PBAG.base); silhouette(b);}
+  else if (part === 'shorts') {shorts(b, o, PANTS); silhouette(b);}
+  else if (part === 'pboots') {
+    const bootOnly = dollBuffer();
+    limbs(bootOnly, o, PHONG_SKIN, PBOOT, true);
+    copyIf(b, bootOnly, [PBOOT.deep, PBOOT.shade, PBOOT.base, PBOOT.light, PBOOT.spec]);
+    silhouette(b);
+  }   else return null;
+  return finish(b, direction);
+}
+
+function copyIf(dst: Uint8ClampedArray, src: Uint8ClampedArray, colors: Rgba[]): void {
+  const match = (i: number) => colors.some(c => src[i] === c[0] && src[i + 1] === c[1] && src[i + 2] === c[2] && src[i + 3]);
+  for (let i = 0; i < src.length; i += 4) if (match(i)) {dst[i] = src[i]; dst[i + 1] = src[i + 1]; dst[i + 2] = src[i + 2]; dst[i + 3] = 255;}
+}
+
+const SETS: Record<string, [Rgba, Rgba, Rgba]> = {
+  leaf: [hex('#334936'), hex('#688743'), hex('#a7c96c')],
+  bark: [hex('#4b362c'), hex('#99603d'), hex('#c18d55')],
+  padded: [hex('#504332'), hex('#9a7552'), hex('#d2b086')],
+  cloth: [hex('#60573e'), hex('#afa27c'), hex('#e5d8ad')],
+};
+
+function paintSet(slot: ClothSlot, colors: [Rgba, Rgba, Rgba], direction: number, col: number, action: Action): Uint8ClampedArray {
+  const o = dollPose(direction, col, action);
+  const t = {deep: colors[0], shade: colors[0], base: colors[1], light: colors[2], spec: colors[2]};
+  const b = dollBuffer();
+  if (slot === 'head') hat(b, o, t);
+  else if (slot === 'body') {dress(b, o, t, false); silhouette(b);}
+  else if (slot === 'legs') {shorts(b, o, t); silhouette(b);}
+  else {
+    const bootOnly = dollBuffer();
+    limbs(bootOnly, o, LAM_SKIN, t, true);
+    copyIf(b, bootOnly, [t.deep, t.shade, t.base, t.light, t.spec]);
+    silhouette(b);
+  }
+  return finish(b, direction);
+}
+
+/** The approved front drawing, posed per direction and action. Clothes in that drawing are not painted again. */
+export function paintBase(hero: HeroId, direction: number, col: number, action: Action): Uint8ClampedArray {
+  return poseHero(hero, direction, col, action);
+}
+
+export function paintGarment(id: string, direction: number, col: number, action: Action): Uint8ClampedArray | null {
+  if (id === 'bark_vest') id = 'bark_coat';
+  const made = /^(leaf|bark|padded|cloth)_(hat|coat|pants|boots)$/.exec(id);
+  if (made) {
+    const slot: ClothSlot = made[2] === 'hat' ? 'head' : made[2] === 'coat' ? 'body' : made[2] === 'pants' ? 'legs' : 'feet';
+    return paintSet(slot, SETS[made[1]], direction, col, action);
+  }
+  const part = ({
+    lam_hair: 'hair', lam_coat: 'coat', lam_skirt: 'skirt', lam_boots: 'boots',
+    phong_goggles: 'goggles', phong_vest: 'vest', phong_shorts: 'shorts', phong_boots: 'pboots',
+  } as Record<string, string>)[id];
+  if (!part) return null;
+  return paintPart(part === 'hair' || part === 'coat' || part === 'skirt' || part === 'boots' ? 'lam' : 'phong', part, direction, col, action);
+}
+
+function blit(dst: Uint8ClampedArray, src: Uint8ClampedArray): void {
+  for (let i = 0; i < src.length; i += 4) if (src[i + 3]) {dst[i] = src[i]; dst[i + 1] = src[i + 1]; dst[i + 2] = src[i + 2]; dst[i + 3] = 255;}
+}
+
+export function paintPortrait(hero: HeroId): Uint8ClampedArray {
+  return paintBase(hero, 0, 0, 'walk');
+}

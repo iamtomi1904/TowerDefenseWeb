@@ -1,4 +1,9 @@
+import {colliderGrid} from './collider-grid.ts';
+import {buildingSceneryModel} from './scenery-model.ts';
+import {harvestAnimation} from './harvesting.ts';
+import type {GamePointerState} from './game-pointer.ts';
 import {forestPerformance} from './forest-performance.ts';
+import {mapReviewEnabled} from './map-review.ts';
 import {nightKey as whisperNight} from './magic.ts';
 import {RESONANCE_POINT} from './chapter-gameplay.ts';
 import {handcraftedSite,nearbyStorySites} from './handcrafted-sites.ts';
@@ -29,7 +34,7 @@ import {caveSites} from './cave-sites.ts';
 import {worldSites} from './world-sites.ts';
 import {chapterRingAt as ringAt} from './difficulty.ts';
 import {FishingView}from './fishing-view.ts';
-import {findRoute,type NavPoint}from './navigation.ts';
+import {NavigationJobs,type NavPoint}from './navigation.ts';
 import {FarmView}from './farm-view.ts';
 import {isCropSeed,type CropSeed}from './farming.ts';
 import {RealmWorld} from './realm-world.ts';
@@ -64,7 +69,7 @@ import type {ExplorerCharacter} from './character';
 import type {ActionEffects} from './effects';
 import type {WorldCameraController} from './camera';
 
-interface Context {admin:boolean;slotKey:string;player(): ExplorerCharacter; colliders(): Collider[]; save(): void; toast(text: string): void; harvest(point: Point): Point | null}
+interface Context {admin:boolean;slotKey:string;player(): ExplorerCharacter; colliders(): Collider[]; nearbyColliders(x:number,z:number,r:number):Collider[]; save(): void; toast(text: string): void; harvest(point: Point): Point | null}
 interface MobView {root: THREE.Group; sprite: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>; bar: THREE.Group; fill: THREE.Mesh; ring: THREE.Mesh}
 const $ = (id: string) => document.getElementById(id)!;
 const put = (id: string, value: string) => {const el = $(id); if (el&&el.textContent !== value) el.textContent = value;};
@@ -97,8 +102,18 @@ export class AdventureController {
   isTestMode=false;
   private pickupBatch=new Map<string,number>();private pickupWait=0;private pickupShow=0;private stationEffectWait=0;private deathShown=false;private tutorialStage:string|null=null;private discoveryWait=0;
   private started = false;get hasStarted(){return this.started;}
+  get mapReviewStats(){return this.storyWorld.reviewStats;}
+  reviewMapAt(point:Point){
+    if(!mapReviewEnabled(new URLSearchParams(location.search)))return false;
+    if(this.cave.active)this.cave.forceExit(this.context.player(),this.field);
+    this.session.realm.leave();this.session.homestead.leave();
+    if(this.session.story.dream.active){this.session.chapter.leaveDream(false);this.session.chapter.relocate=null;}
+    this.session.caveActive=false;this.context.player().placeAt(point.x,point.z,this.field);this.session.position=[point.x,point.z];this.session.hp=this.session.survival.maxHp;
+    this.destination=null;this.deathShown=false;this.started=true;this.paused=false;$('adventure-menu').hidden=true;return true;
+  }
   pauseForSaveConflict(){this.saveConflict=true;this.storyUI.close();if(this.panelOpen)this.toggleInventory();if(this.realmPanel.open)this.realmPanel.hide();if(this.map.open)this.map.close();for(const id of ['play-adventure','play-test-mode']){const b=document.getElementById(id) as HTMLButtonElement|null;if(b)b.disabled=true;}if(this.paused&&document.getElementById('reload-adventure-save'))return;this.paused=true;this.destination=null;this.building=false;$('adventure-menu').hidden=false;put('menu-title','Hành trình đã mở ở tab khác');put('menu-description','Phiên này đã dừng để giữ an toàn bản lưu mới. Đồ và công trình của phiên này được giữ trong bản phục hồi riêng.');let b=document.getElementById('reload-adventure-save');if(!b){b=document.createElement('button');b.id='reload-adventure-save';b.textContent='Tải hành trình mới nhất';b.onclick=()=>location.reload();document.querySelector('#adventure-menu .menu-card')!.appendChild(b);}}
   private fishingView=new FishingView();private farmView=new FarmView();private farming=false;private planting:CropSeed|undefined;private route:NavPoint[]=[];private routeKey='';private jumpWait=0;
+  private playerNavigation=new NavigationJobs();
   private destination: Point | null = null;
   private travelTime = 0;
   private summitBeat=-1;private compassTime=0;
@@ -133,7 +148,7 @@ export class AdventureController {
     const outdoorGroundAt=(x:number,z:number)=>field.groundHeightAt(x,z);
     field.platformHeightAt=(x,z,base)=>this.realmWorld.dockHeight(x,z,base)??session.chapter.platformAt(x,z,base,field.preset.waterLevel,outdoorGroundAt);
     this.world = {spawnAllowed,visibleAt:(x,z)=>{if(!this.spawnCamera)return true;this.spawnProjection.set(x,field.heightAt(x,z)+1,z).project(this.spawnCamera);return Math.abs(this.spawnProjection.x)<1.15&&Math.abs(this.spawnProjection.y)<1.15&&Math.abs(this.spawnProjection.z)<1;},heightAt: (x, z) => this.movementTerrain.heightAt(x, z), waterLevel: field.preset.waterLevel,watercourseAt:(x,z)=>field.watercourseAt(x,z),biomeAt:(x,z)=>field.biomeAt(x,z),habitatAt:(x,z)=>field.habitatAt(x,z),
-      blocked: (x, z, r) => [...this.indoors ? [] : context.colliders(), ...this.getColliders()].some(c => Math.hypot(x - c.x, z - c.z) < r + c.radius)};
+      blocked: (x, z, r) => [...this.indoors ? [] : context.nearbyColliders(x,z,r), ...this.getColliders()].some(c => Math.hypot(x - c.x, z - c.z) < r + c.radius)};
     session.initialize({...this.world,spawnAllowed, heightAt:(x,z)=>field.heightAt(x,z)});
     this.inventory = new InventoryView(session, {arrange:()=>arrangeToggle.click(),fuel:id=>this.transact(()=>session.loadFuel(context.player().root.position,id)),sleep:()=>this.transact(()=>session.sleep(context.player().root.position)),craftStock:()=>session.craftStock(context.player().root.position),fillWater:()=>this.transact(()=>session.fillWaterStation(context.player().root.position,this.world)),
       craft: (id, type) => this.transact(() => {
@@ -159,7 +174,7 @@ export class AdventureController {
     });
     this.map=new ExpeditionMap(session,field,()=>this.toggleMap(),()=>{this.paused=false;context.save();});
     this.storyUI=new StoryInterface(session,{canOpen:()=>this.started&&!this.paused&&!session.dead,pause:value=>{if(!this.saveConflict)this.paused=value;this.destination=null;this.building=false;},save:context.save,toast:context.toast});
-    this.chapterUI=new ChapterInterface(session,{trade:npc=>{this.paused=true;this.realmPanel.show(npc);},point:()=>context.player().root.position,groundAt:(x,z)=>field.groundHeightAt(x,z),outside:()=>!this.indoors,canOpen:()=>this.started&&!this.paused&&!session.dead,pause:value=>{if(!this.saveConflict)this.paused=value;this.destination=null;this.building=false;},save:context.save,toast:context.toast,bell:i=>this.audio.bell(i),stoneHum:()=>this.audio.stoneNote(-1),wellSound:()=>this.audio.impact('whisper'),inspectReflection:()=>{this.reflectionRequested=true;},prophecy:()=>{
+    this.chapterUI=new ChapterInterface(session,{trade:npc=>{this.paused=true;this.realmPanel.show(npc);},point:()=>context.player().root.position,groundAt:(x,z)=>field.groundHeightAt(x,z),outside:()=>!this.indoors,canOpen:()=>this.started&&!this.paused&&!session.dead,pause:value=>{if(!this.saveConflict)this.paused=value;this.destination=null;this.building=false;},save:context.save,toast:context.toast,bell:i=>{this.audio.bell(i);this.storyWorld.ringHollowBell(i);},stoneHum:()=>this.audio.stoneNote(-1),wellSound:()=>this.audio.impact('whisper'),inspectReflection:()=>{this.reflectionRequested=true;},prophecy:()=>{
         const pos=context.player().root.position;
         if(!session.chapter.atWhisperWell(pos))return 'Đến gần Giếng Thì Thầm để xin lời tiên tri.';
         const map=session.exploration;
@@ -192,7 +207,7 @@ export class AdventureController {
     this.root.add(this.groundView.root);
     const farmControls=document.createElement('div');farmControls.className='farm-controls';const farmButton=document.createElement('button');farmButton.id='farm-toggle';farmButton.textContent='V · Làm vườn';farmButton.onclick=()=>{if(this.paused||this.indoors)return;this.farming=!this.farming;this.planting=undefined;this.building=false;farmButton.setAttribute('aria-pressed',String(this.farming));context.toast(this.farming?'Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo.':'Đã rời chế độ làm vườn.');};const waterButton=document.createElement('button');waterButton.id='water-farm';waterButton.textContent='Tưới luống';waterButton.onclick=()=>{if(!this.paused)this.transact(()=>session.waterFarm(context.player().root.position));};farmControls.append(farmButton,waterButton);document.body.appendChild(farmControls);window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))farmButton.click();},{signal:this.buttons.signal});
     const arrange=document.createElement('div');arrange.className='arrange-controls';const arrangeToggle=document.createElement('button');arrangeToggle.id='arrange-toggle';arrangeToggle.textContent='J · Sắp xếp';const pack=document.createElement('button');pack.id='pack-furniture';pack.textContent='Thu vào túi';pack.hidden=true;const arrangeLabel=document.createElement('span');arrangeLabel.hidden=true;arrangeToggle.onclick=()=>{if(this.panelOpen)this.toggleInventory();if(!this.started||this.paused||this.cave.active)return;this.arranging=!this.arranging;this.selectedFurniture=null;this.building=false;this.destination=null;arrangeToggle.setAttribute('aria-pressed',String(this.arranging));context.toast(this.arranging?'Bấm đồ đã đặt để chọn; bấm ô trống để di chuyển, hoặc Thu vào túi. WASD để tới gần, J để kết thúc.':'Đã kết thúc sắp xếp.');};pack.onclick=()=>{if(this.selectedFurniture){context.toast(session.packFurniture(this.selectedFurniture,context.player().root.position));this.selectedFurniture=null;context.save();}};arrange.append(arrangeToggle,pack,arrangeLabel);document.body.appendChild(arrange);window.addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))arrangeToggle.click();},{signal:this.buttons.signal});
-    const fish=document.createElement('div');fish.className='fishing-controls';fish.hidden=true;const reel=document.createElement('button');reel.id='reel-fishing';reel.onclick=()=>this.transact(()=>session.reelFishing(context.player().root.position,this.world));const cancel=document.createElement('button');cancel.textContent='Thu dây';cancel.onclick=()=>this.transact(()=>session.cancelFishing());fish.append(reel,cancel);document.body.appendChild(fish);
+    const fish=document.createElement('div');fish.className='fishing-controls';fish.hidden=true;const reel=document.createElement('button');reel.id='reel-fishing';reel.onclick=()=>this.reelFishing();const cancel=document.createElement('button');cancel.textContent='Thu dây';cancel.onclick=()=>this.transact(()=>session.cancelFishing());fish.append(reel,cancel);document.body.appendChild(fish);
     const pickupButton = document.createElement('button'); pickupButton.id = 'pickup-item'; pickupButton.hidden = true; pickupButton.type = 'button';
     pickupButton.addEventListener('click', () => this.pickup(), {signal:this.buttons.signal}); document.body.appendChild(pickupButton);
     this.homeMarker = new THREE.Mesh(new THREE.RingGeometry(4.7, 4.85, 48), new THREE.MeshBasicMaterial({color: '#f6d07a', transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide}));
@@ -320,7 +335,7 @@ export class AdventureController {
     if(pad.released.includes(4)&&this.spellPadHeld){this.spellPadHeld=false;this.releaseSpell();return true;}
     return wheel||this.spellPadHeld;
   }
-  private castSpell(id:SpellId,source?:'seal'|'staff'|[RuneId,RuneId]){if(this.paused||this.session.dead)return;const p=this.context.player(),pos=p.root.position,target=this.spellTarget&&Math.hypot(this.spellTarget.x-pos.x,this.spellTarget.z-pos.z)<=SPELLS[id].range?this.spellTarget:{x:pos.x,y:pos.y,z:pos.z-3};const staff=this.session.magic.rank>=2&&this.session.survival.selected===1&&String(this.session.survival.weaponItem?.id)==='root_staff';const before=this.session.chapter.spellEvents.length,text=this.session.chapter.cast(id,pos,target,source??(staff?'staff':'seal'));this.context.toast(text);if(this.cave.active&&this.session.chapter.spellEvents.length>before&&(id==='bolt'||id==='bind')){const a=[...this.cave.fauna.animals.values()].find(a=>Math.hypot(a.x-target.x,a.z-target.z)<2.2&&Math.hypot(a.x-pos.x,a.z-pos.z)<=SPELLS[id].range);if(a){if(id==='bind')this.cave.fauna.bind(a.id,2);else{this.session.chapter.effects.push({id:'bolt-impact',at:{x:a.x,y:this.cave.terrain.heightAt(a.x,a.z)+1,z:a.z}});const hit=this.cave.fauna.hit(a.id,Math.round(18*moonPower(this.session.survival.day)));if(hit?.dead){this.session.loot.spawn(hit.drops,{...a,y:this.cave.terrain.heightAt(a.x,a.z)},this.cave.spaceId);this.session.survival.gainXp(18);}this.session.emitCombat({...a,type:hit?.dead?'kill':'hit',kind:a.species,text:'Tia Lửa Lam · '+Math.round(18*moonPower(this.session.survival.day))+' sát thương'});}this.cave.save(p);}}this.context.save();}
+  private castSpell(id:SpellId,source?:'seal'|'staff'|[RuneId,RuneId]){if(this.paused||this.session.dead)return;const p=this.context.player(),pos=p.root.position,target=this.spellTarget&&Math.hypot(this.spellTarget.x-pos.x,this.spellTarget.z-pos.z)<=SPELLS[id].range?this.spellTarget:{x:pos.x,y:pos.y,z:pos.z-3};const staff=this.session.magic.rank>=2&&this.session.survival.selected===1&&String(this.session.survival.weaponItem?.id)==='root_staff';const before=this.session.chapter.spellEvents.length,text=this.session.chapter.cast(id,pos,target,source??(staff?'staff':'seal'));this.context.toast(text);if(this.session.chapter.spellEvents.length>before)p.beginAction(new THREE.Vector3(target.x,target.y,target.z),'cast');if(this.cave.active&&this.session.chapter.spellEvents.length>before&&(id==='bolt'||id==='bind')){const a=[...this.cave.fauna.animals.values()].find(a=>Math.hypot(a.x-target.x,a.z-target.z)<2.2&&Math.hypot(a.x-pos.x,a.z-pos.z)<=SPELLS[id].range);if(a){if(id==='bind')this.cave.fauna.bind(a.id,2);else{this.session.chapter.effects.push({id:'bolt-impact',at:{x:a.x,y:this.cave.terrain.heightAt(a.x,a.z)+1,z:a.z}});const hit=this.cave.fauna.hit(a.id,Math.round(18*moonPower(this.session.survival.day)));if(hit?.dead){this.session.loot.spawn(hit.drops,{...a,y:this.cave.terrain.heightAt(a.x,a.z)},this.cave.spaceId);this.session.survival.gainXp(18);}this.session.emitCombat({...a,type:hit?.dead?'kill':'hit',kind:a.species,text:'Tia Lửa Lam · '+Math.round(18*moonPower(this.session.survival.day))+' sát thương'});}this.cave.save(p);}}this.context.save();}
   togglePause(): void {if(this.saveConflict)return;if(this.chapterUI.open){this.chapterUI.close();return;}if(this.storyUI.open){this.storyUI.close();return;}if(this.realmPanel.open){this.realmPanel.hide();return;}
     if(this.map.open){this.map.close();return;}
     if (this.panelOpen) {this.toggleInventory(); return;}
@@ -411,7 +426,24 @@ export class AdventureController {
   drinkAtWater(): void {if(!this.paused)this.transact(()=>this.session.drinkFromSource(this.context.player().root.position,this.world));}
   private collectItem(id?:string):string{const player=this.context.player().root.position,item=id?this.session.loot.items.find(i=>i.id===id):this.session.loot.nearest(player,this.session.itemSpace),before=item?.amount??0,text=this.session.pickup(player,id);if(item&&(item.amount<before||!this.session.loot.items.includes(item))){this.groundView.collect(item.id);this.audio.impact('pickup');}return text;}
   private ripePlot(p: {x:number; z:number}) { return [...this.session.farm.plots.values()].find(v=>v.growth>=1&&v.seed&&Math.hypot(v.x-p.x,v.z-p.z)<4.5); }
-  pickup(): void {if(this.paused||this.session.dead)return;if(this.session.fishing.cast){this.transact(()=>this.session.reelFishing(this.context.player().root.position,this.world));return;}const p=this.context.player().root.position;if(!this.session.loot.nearest(p,this.session.itemSpace)&&!this.indoors){if(this.session.wildlife.forageSource(p,this.session.survival.day)){this.transact(()=>this.session.forage(p));return;}const plot=this.ripePlot(p);if(plot){this.transact(()=>this.session.farmAction(plot,p,this.world));return;}if(this.session.terrainForaging.source(p,this.world,this.session.survival.day)){this.transact(()=>this.session.gatherTerrain(p,this.world));return;}}this.transact(()=>this.collectItem());}
+  private reelFishing(){
+    if(this.paused||this.session.dead)return;
+    const actor=this.context.player(),cast=this.session.fishing.cast;
+    this.transact(()=>this.session.reelFishing(actor.root.position,this.world));
+    if(cast)actor.beginAction(new THREE.Vector3(cast.point.x,cast.point.y,cast.point.z),'fish');
+  }
+  pickup():void {
+    if(this.paused||this.session.dead)return;
+    const actor=this.context.player();if(this.session.fishing.cast){this.reelFishing();return;}
+    const p=actor.root.position,reach=()=>actor.beginAction(p.clone(),'gather');
+    if(!this.session.loot.nearest(p,this.session.itemSpace)&&!this.indoors){
+      if(this.session.wildlife.forageSource(p,this.session.survival.day)){this.transact(()=>this.session.forage(p));reach();return;}
+      const plot=this.ripePlot(p);if(plot){this.transact(()=>this.session.farmAction(plot,p,this.world));actor.beginAction(new THREE.Vector3(plot.x,plot.y,plot.z),'pick');return;}
+      if(this.session.terrainForaging.source(p,this.world,this.session.survival.day)){this.transact(()=>this.session.gatherTerrain(p,this.world));reach();return;}
+    }
+    this.transact(()=>this.collectItem());reach();
+  }
+
   getColliders(): Collider[] {
     if(this.session.story.dream.active)return [];
     if(this.cave.active)return this.chapterCave.colliders(this.context.player().root.position);
@@ -422,15 +454,22 @@ export class AdventureController {
     for (const item of this.session.structures){if(item.kind==='stone_path')continue;colliders.push({x:item.x,z:item.z,radius:item.kind==='workbench'?.9:item.kind==='fence'?.32:.6});if(item.kind==='fence')for(const [dx,dz]of [[2,0],[0,2]])if(this.session.structures.some(o=>o.kind==='fence'&&o.x===item.x+dx&&o.z===item.z+dz))colliders.push({x:item.x+dx/2,z:item.z+dz/2,radius:.4});}
     return [...colliders,...this.storyWorld.colliders(),...this.landmarks.sites.map(s=>({x:s.x,z:s.z,radius:s.kind==='well'?1.4:.85})),...this.realmWorld.colliders()];
   }
+  pointerAt(p:Point):{state:GamePointerState;target?:{x:number;z:number}}|null{
+   if(this.paused)return null;const g=this.session;
+   const loot=g.loot.items.find(i=>i.space===g.itemSpace&&Math.hypot(i.x-p.x,i.z-p.z)<1.2);if(loot)return {state:'pickup',target:loot};
+   if(!this.indoors&&!this.cave.active){const npc=this.realmWorld.nearbyNpc(p);if(npc)return {state:'interact',target:npc};const boss=g.chapter.encounters.target(p);if(boss)return {state:'attack',target:boss};const resource=g.chapter.resourceAt(p);if(resource)return {state:'harvest',target:resource};}
+   const enemy=[...g.creatures.values(),...g.wildlife.animals.values(),...(this.cave.active?this.cave.fauna.animals.values():[])].find(a=>a.hp>0&&Math.hypot(a.x-p.x,a.z-p.z)<1.6);if(enemy)return {state:'attack',target:enemy};
+   const resource=this.hoverAt(p);return resource?{state:'harvest',target:resource}:null;
+  }
   hoverAt(p:Point):Point|null{if(this.paused)return null;const items=this.cave.active?this.cave.nodes.filter(n=>!n.taken):this.indoors?[]:[...this.session.nodes.filter(n=>!n.removed),...this.session.wildlife.animals.values()];return items.find(n=>Math.hypot(n.x-p.x,n.z-p.z)<1.6)??null;}
   click(point: Point, effects: ActionEffects, arrived = false): boolean {this.spellTarget={...point};
     if(this.cave.active){
       if(this.paused||this.session.dead||this.caveSwing||this.batSwing)return true;const p=this.context.player(),loot=this.session.loot.items.find(i=>i.space===this.session.itemSpace&&Math.hypot(i.x-point.x,i.z-point.z)<1);
       if(loot&&Math.hypot(loot.x-p.root.position.x,loot.z-p.root.position.z)<2.8){this.context.toast(this.collectItem(loot.id));this.context.save();return true;}
-      if(this.chapterCave.hit(point,p.root.position)){p.beginAction(new THREE.Vector3(point.x,point.y,point.z));this.destination=null;return true;}
+      if(this.chapterCave.hit(point,p.root.position)){p.beginAction(new THREE.Vector3(point.x,point.y,point.z),'mine');this.destination=null;return true;}
       const bat=[...this.cave.fauna.animals.values()].find(a=>Math.hypot(a.x-point.x,a.z-point.z)<1.6&&Math.hypot(a.x-p.root.position.x,a.z-p.root.position.z)<3.6);if(bat&&this.session.survival.stamina>=4){this.session.survival.stamina-=4;this.batSwing={id:bat.id,remaining:.2,weapon:this.session.survival.selected===1?this.session.survival.weaponItem?.uid:undefined};p.beginAction(new THREE.Vector3(bat.x,bat.y,bat.z));this.destination=null;return true;}
       const n=this.cave.nodes.find(n=>!n.taken&&Math.hypot(n.x-point.x,n.z-point.z)<1.7);
-      if(n&&Math.hypot(n.x-p.root.position.x,n.z-p.root.position.z)<3.6){p.beginAction(new THREE.Vector3(n.x,n.y,n.z));this.caveSwing={id:n.id,remaining:.16};this.caveNoise=1.4;this.destination=null;}
+      if(n&&Math.hypot(n.x-p.root.position.x,n.z-p.root.position.z)<3.6){p.beginAction(new THREE.Vector3(n.x,n.y,n.z),harvestAnimation(n.kind));this.caveSwing={id:n.id,remaining:.16};this.caveNoise=1.4;this.destination=null;}
       else if(!arrived){this.destination={...point};this.travelTime=0;}return true;
     }
     if (this.paused || this.session.dead || this.impactClock.active) return true;
@@ -444,7 +483,8 @@ export class AdventureController {
       if (this.buildKind === 'house' && this.session.house || this.session.structures.length > count || this.session.activeHomestead.interior.objects.length > insideCount) {this.building = false; this.interior.sync(); this.context.save();}
       return true;
     }
-    if(!this.indoors&&(this.farming||this.session.farm.at(point.x,point.z))){if(Math.hypot(point.x-player.root.position.x,point.z-player.root.position.z)>4.5){if(!arrived){this.destination={...point};this.travelTime=0;}}else{this.context.toast(this.session.farmAction(point,player.root.position,this.world,this.planting));this.context.save();this.destination=null;}return true;}
+    if(!this.indoors){const npc=this.realmWorld.nearbyNpc(point);if(npc){if(Math.hypot(npc.x-player.root.position.x,npc.z-player.root.position.z)>4){if(!arrived){this.destination={x:npc.x,y:npc.y,z:npc.z+1};this.travelTime=0;}}else{this.destination=null;if(!this.chapterUI.interact(player.root.position,npc)){this.paused=true;this.realmPanel.show(npc);}}return true;}}
+    if(!this.indoors&&(this.farming||this.session.farm.at(point.x,point.z))){if(Math.hypot(point.x-player.root.position.x,point.z-player.root.position.z)>4.5){if(!arrived){this.destination={...point};this.travelTime=0;}}else{const ripe=(this.session.farm.at(point.x,point.z)?.growth??0)>=1;this.context.toast(this.session.farmAction(point,player.root.position,this.world,this.planting));player.beginAction(new THREE.Vector3(point.x,point.y,point.z),ripe?'pick':'gather');this.context.save();this.destination=null;}return true;}
     if (this.session.acting) return true;
     const item = this.session.loot.items.find(item => item.space === this.session.itemSpace && Math.hypot(item.x-point.x,item.z-point.z)<1.0);
     if(item) {
@@ -468,10 +508,12 @@ export class AdventureController {
     }
     const stoneStep=this.session.chapter.puzzles.circleCursor;
     const menhir=this.session.chapter.hitMenhir(point,player.root.position);if(menhir!==null){if(this.session.chapter.puzzles.circleCursor>stoneStep)this.audio.stoneNote(stoneStep);this.context.toast(menhir);player.beginAction(new THREE.Vector3(point.x,point.y,point.z));this.destination=null;this.context.save();return true;}
-    const chapterNode=this.session.chapter.resourceAt(point);if(chapterNode){if(Math.hypot(chapterNode.x-player.root.position.x,chapterNode.z-player.root.position.z)>3.8){if(!arrived){this.destination={...point};this.travelTime=0;}}else{this.context.toast(this.session.chapter.harvest(chapterNode,player.root.position,this.world));player.beginAction(new THREE.Vector3(chapterNode.x,this.world.heightAt(chapterNode.x,chapterNode.z),chapterNode.z));this.destination=null;this.context.save();}return true;}
-    const fishing=this.session.tryFishing(point,player.root.position,this.world);if(fishing!==null){this.context.toast(fishing);this.destination=null;if(this.session.fishing.cast)player.beginAction(new THREE.Vector3(this.session.fishing.cast.point.x,this.session.fishing.cast.point.y,this.session.fishing.cast.point.z));this.context.save();return true;}
+    const chapterNode=this.session.chapter.resourceAt(point);if(chapterNode){if(Math.hypot(chapterNode.x-player.root.position.x,chapterNode.z-player.root.position.z)>3.8){if(!arrived){this.destination={...point};this.travelTime=0;}}else{this.context.toast(this.session.chapter.harvest(chapterNode,player.root.position,this.world));player.beginAction(new THREE.Vector3(chapterNode.x,this.world.heightAt(chapterNode.x,chapterNode.z),chapterNode.z),chapterNode.tool==='axe'?'chop':chapterNode.tool==='pick'?'mine':chapterNode.tool==='hand'?'pick':'gather');this.destination=null;this.context.save();}return true;}
+    const previousCast=this.session.fishing.cast;const fishing=this.session.tryFishing(point,player.root.position,this.world);if(fishing!==null){this.context.toast(fishing);this.destination=null;if(this.session.fishing.cast)player.beginAction(new THREE.Vector3(this.session.fishing.cast.point.x,this.session.fishing.cast.point.y,this.session.fishing.cast.point.z),previousCast?'fish':'fish_cast');else if(previousCast)player.beginAction(new THREE.Vector3(previousCast.point.x,previousCast.point.y,previousCast.point.z),'fish');this.context.save();return true;}
     const shot=this.session.tryShoot(point,player.root.position);if(shot){if(shot.text)this.context.toast(shot.text);if(shot.target){player.beginAction(new THREE.Vector3(shot.target.x,shot.target.y,shot.target.z));this.destination=null;this.context.save();}return true;}
-    const target = this.session.beginWildlifeAction(point,player.root.position)??this.session.beginAction(point, player.root.position) ?? this.context.harvest(point);
+    const wildlife = this.session.beginWildlifeAction(point,player.root.position);
+    const struck = wildlife ? null : this.session.beginAction(point, player.root.position);
+    const target = wildlife ?? struck ?? this.context.harvest(point);
     if (!target) {
       if (!arrived && Math.hypot(point.x - player.root.position.x, point.z - player.root.position.z) > 2.7) {
         const candidates = [...this.session.nodes.filter(n => !n.removed), ...[...this.session.creatures.values()].filter(m => m.hp > 0)];
@@ -482,15 +524,35 @@ export class AdventureController {
     }
     this.destination = null;
     const pos = new THREE.Vector3(target.x, target.y, target.z);
-    player.beginAction(pos);
+    player.beginAction(pos, wildlife || (struck && 'hp' in struck) ? 'attack' : 'kind' in target && typeof target.kind==='string' ? harvestAnimation(target.kind) : 'gather');
     effects.swing(pos.x, pos.y, pos.z, pos.clone().sub(player.root.position).setY(0));
     return true;
   }
   steer(input: THREE.Vector2, yaw: number, dt: number, effects: ActionEffects): boolean {
-    this.jumpWait=Math.max(0,this.jumpWait-dt);if(!this.destination||this.paused||dt<=0){this.routeKey='';return false;}
-    if(input.lengthSq()>.001){this.destination=null;this.routeKey='';return false;}
+    this.jumpWait=Math.max(0,this.jumpWait-dt);
+    if(input.lengthSq()>.001&&!this.paused)this.destination=null;
+    if(!this.destination||this.paused){this.routeKey='';this.playerNavigation.clear();return false;}
+    if(dt<=0)return false; // A brief hit pause does not invalidate the pending route.
     const p=this.context.player().root.position,target=this.destination,key=this.session.itemSpace+':'+target.x.toFixed(2)+':'+target.z.toFixed(2);this.travelTime+=dt;
-    if(key!==this.routeKey){this.routeKey=key;const colliders=[...this.indoors?[]:this.context.colliders(),...this.getColliders()];this.route=findRoute(p,target,{heightAt:(x,z)=>this.movementTerrain.heightAt(x,z),waterLevel:this.movementTerrain.preset.waterLevel,blocked:(x,z,r)=>colliders.some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius)},2.15)??[];if(!this.route.length&&Math.hypot(target.x-p.x,target.z-p.z)>2.7){this.destination=null;this.context.toast('Chưa tìm được lối đến đó. Chọn điểm ở phía lối đi hoặc gần hơn.');return false;}}
+    if(key!==this.routeKey){
+      this.routeKey=key;
+      this.route=[];
+      const terrain=this.movementTerrain;
+      const colliders=[...this.indoors?[]:this.context.colliders(),...this.getColliders()];
+      this.playerNavigation.request('player',key,p,target,{
+        heightAt:(x,z)=>terrain.heightAt(x,z),waterLevel:terrain.preset.waterLevel,blocked:colliderGrid(colliders)
+      },2.15,4096);
+    }
+    if(this.playerNavigation.size){
+      const [result]=this.playerNavigation.step(1.25);
+      if(!result)return false;
+      this.route=result.route??[];
+      if(!this.route.length&&Math.hypot(target.x-p.x,target.z-p.z)>2.7){
+        this.destination=null;
+        this.context.toast('Chưa tìm được lối đến đó. Chọn điểm ở phía lối đi hoặc gần hơn.');
+        return false;
+      }
+    }
     while(this.route.length&&Math.hypot(this.route[0].x-p.x,this.route[0].z-p.z)<.4)this.route.shift();
     if(!this.route.length||this.travelTime>45){this.destination=null;this.routeKey='';if(Math.hypot(target.x-p.x,target.z-p.z)<3)this.click(target,effects,true);return false;}
     const next=this.route[0],dx=next.x-p.x,dz=next.z-p.z,angle=Math.atan2(dx,dz)-yaw;input.set(Math.sin(angle),Math.cos(angle));
@@ -515,24 +577,7 @@ export class AdventureController {
   private createHouse(point: Point): THREE.Group {
     const house = new THREE.Group(); house.position.set(point.x, point.y, point.z);
     const tier=this.session.activeHomestead.tier;
-    const art=redrawnProp('house_'+HOUSES[tier].blueprint);
-    if(art){const geometry=new THREE.PlaneGeometry(7,7);geometry.translate(0,3.5,0);const sprite=new THREE.Mesh(geometry,createLitSpriteMaterial(art.map,art.normalMap));sprite.layers.set(1);sprite.name='painted-house';house.add(sprite);this.root.add(house);return house;}
-    const roofColor=tier===1?'#b49b4c':'#b95b38',wallColor=tier===3?'#d5c5a2':'#c79664';
-    const block = (w: number, h: number, d: number, color: string, x: number, y: number, z: number) => {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color, roughness: 1}));
-      mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true; house.add(mesh); return mesh;
-    };
-    block(4.3, 0.3, 3.8, '#a3a39a', 0, 0.15, 0);
-    block(3.8, 2.2, 3.2, wallColor, 0, 1.4, 0);
-    for (const x of [-1.85, 1.85]) for (const z of [-1.55, 1.55]) block(0.22, 2.4, 0.22, '#60412f', x, 1.5, z);
-    for (let y = 0.6; y < 2.5; y += 0.38) block(3.8, 0.045, 3.24, '#a3754e', 0, y, 0);
-    for (const sign of [-1, 1]) {const roof = block(2.5, 0.22, 4.0, roofColor, sign * 1.03, 3.0, 0); roof.rotation.z = -sign * 0.55;for(let row=0;row<5;row++){const seam=block(.035,.035,4.03,tier===1?'#8c763d':'#85432f',0,0,0);seam.position.set(sign*(.18+row*.43),3.13-(.18+row*.43-1.03)*Math.tan(.55),0);}}
-    if(tier===3){block(.65,1.3,.65,'#9b826d',1.05,3.45,-.7);block(.78,.18,.78,'#746052',1.05,4.13,-.7);}
-    block(0.95, 1.65, 0.08, '#3a302b', 0, 1.15, 1.65);
-    block(0.1, 0.1, 0.1, '#efc36b', 0.28, 1.05, 1.72);
-    for (const x of [-1.15, 1.15]) {block(0.7, 0.72, 0.10, '#5a4936', x, 1.8, 1.65); block(0.48, 0.48, 0.12, '#f5d783', x, 1.8, 1.70);}
-    block(1.6, 0.16, 0.9, '#ae9c7c', 0, 0.08, 2.1);
-    const light = new THREE.PointLight('#ffd185', 3, 9); light.position.set(0, 2, 2); light.layers.enable(SPRITE_LIGHT_LAYER); house.add(light);
+    house.add(buildingSceneryModel('house_'+HOUSES[tier].blueprint,7));
     this.root.add(house); return house;
   }
   private disposeGroup(root: THREE.Object3D): void {
@@ -602,9 +647,9 @@ export class AdventureController {
       if(this.compassText.textContent!==label)this.compassText.textContent=label;
     }
     this.beesView.update(this.paused?0:dt,player.root.position,camera);this.storyWorld.update(player.root.position,this.paused?0:dt,!this.indoors,this.session.story.hasEmber,this.session.survival.hour,camera,player.speed);this.storyUI.update();document.getElementById('chapter-spells-toggle')!.hidden=!this.session.story.hasEmber;const chapterNotices=this.session.chapter.notices.splice(0);if(chapterNotices.length)this.context.toast(chapterNotices.join(' · '));
-    this.session.caveActive=this.cave.active;this.session.caveSpace=this.cave.spaceId;this.cave.sync(player.root.position);this.cave.faceCamera(camera,this.session.survival.hour<6||this.session.survival.hour>=18?1:0);this.root.visible=true;this.cave.root.visible=this.cave.active;this.cave.portal.visible=!this.indoors;const mouth=this.cave.portal.getObjectByName('cave-mouth');if(mouth)camera.getWorldQuaternion(mouth.quaternion);
+    this.session.caveActive=this.cave.active;this.session.caveSpace=this.cave.spaceId;this.cave.sync(player.root.position);this.cave.faceCamera(camera);this.root.visible=true;this.cave.root.visible=this.cave.active;this.cave.portal.visible=!this.indoors;
     if (!this.paused) {this.session.survival.clockRate=gameSettings.dayRate;this.session.update(dt, player.root.position, this.world, player.isSprinting,player.isSwimming);if(!this.indoors){const before=Math.floor(this.session.exploration.cells.size/32);this.session.exploration.reveal(player.root.position.x,player.root.position.z);this.session.survival.gainXp((Math.floor(this.session.exploration.cells.size/32)-before)*2);} }
-    player.usingTool=!!this.session.fishing.cast;this.fishingView.update(this.session.fishing.cast,player.root.position,this.paused?0:dt);const fishControls=document.querySelector<HTMLElement>('.fishing-controls');if(fishControls){fishControls.hidden=this.paused||!this.session.fishing.cast;const b=fishControls.querySelector<HTMLButtonElement>('#reel-fishing')!;b.disabled=this.session.fishing.cast?.phase!=='bite';b.textContent=b.disabled?'Đợi phao chìm…':'R · Cá cắn! Kéo cần';}const fishNotice=this.session.takeFishingNotice();if(fishNotice)this.context.toast(fishNotice);
+    player.usingTool=!!this.session.fishing.cast;if(this.session.fishing.cast&&!this.paused)player.faceToward(this.session.fishing.cast.point);this.fishingView.update(this.session.fishing.cast,player.root.position,this.paused?0:dt,player.heldToolTip());const fishControls=document.querySelector<HTMLElement>('.fishing-controls');if(fishControls){fishControls.hidden=this.paused||!this.session.fishing.cast;const b=fishControls.querySelector<HTMLButtonElement>('#reel-fishing')!;b.disabled=this.session.fishing.cast?.phase!=='bite';const fishingLabel=b.disabled?'Đợi phao chìm…':'R · Cá cắn! Kéo cần';if(b.textContent!==fishingLabel)b.textContent=fishingLabel;}const fishNotice=this.session.takeFishingNotice();if(fishNotice)this.context.toast(fishNotice);
     if(!this.paused&&!this.indoors){this.discoveryWait-=dt;if(this.discoveryWait<=0){this.discoveryWait=.75;const p=player.root.position,discovery=this.session.exploration;
       const authored=this.session.story.discover(p.x,p.z);for(const s of authored){discovery.discover({id:s.id,x:s.x,z:s.z,label:s.name,kind:'landmark'});this.storyUI.discovery(s.name);}if(authored.length)this.context.save();
       for(const t of this.field.towns.around(p.x,p.z))if(Math.hypot(t.x-p.x,t.z-p.z)<40&&this.field.townEligible(t)){if(discovery.discover({...t,label:'Thị trấn',kind:'town'}))discovery.reveal(t.x,t.z,120);}
@@ -623,8 +668,9 @@ export class AdventureController {
       biome,night:hour>=19||hour<5,ruin:ruins,score,
       falls:{distance:Math.hypot(soundPoint.x-348,soundPoint.z+232),reverse:hour>=18&&hour<18.5},floatingDistance:Math.hypot(soundPoint.x-232,soundPoint.z+314),
     });
-    this.sites.sync(player.root.position,camera,this.indoors);
-    this.projectileView.update(this.session.projectiles.arrows,camera,this.paused?0:dt);this.projectileView.root.visible=!this.indoors;
+    this.sites.sync(player.root.position,this.indoors);
+    this.projectileView.root.visible=!this.indoors;
+    if(this.projectileView.root.visible)this.projectileView.update(this.session.projectiles.arrows,camera,this.paused?0:dt);
     this.wildlifeView.update(this.session.wildlife.animals,camera,!this.indoors,
       fullMoonNight(this.session.survival.day,this.session.survival.hour));
     this.farmView.update(this.session.farm.plots.values(),camera,!this.indoors,dt);const fc=document.querySelector<HTMLElement>('.farm-controls');if(fc)fc.hidden=this.paused||this.indoors;
@@ -748,7 +794,7 @@ export class AdventureController {
     for(const [id,view]of this.structureViews){const item=this.session.structures.find(o=>o.id===id);if(!item){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}else view.position.set(item.x,item.y,item.z);}
     for (const group of this.structureViews.values()){group.visible=!this.indoors;const sprite=group.getObjectByName('painted-station');if(sprite)camera.getWorldQuaternion(sprite.quaternion);}
     if (this.session.house) this.homeMarker.position.set(this.session.house.x, this.session.house.y + 0.04, this.session.house.z);
-    const controls=document.querySelector<HTMLElement>('.arrange-controls');if(controls){controls.hidden=this.paused||this.cave.active||!!this.session.fishing.cast;const pack=controls.querySelector<HTMLButtonElement>('#pack-furniture')!,label=controls.querySelector('span')!;pack.hidden=!this.arranging||!this.selectedFurniture;label.hidden=!this.arranging;label.textContent=this.selectedFurniture?'Chọn ô mới để di chuyển':'Chọn đồ đã đặt';}
+    const controls=document.querySelector<HTMLElement>('.arrange-controls');if(controls){controls.hidden=this.paused||this.cave.active||!!this.session.fishing.cast;const pack=controls.querySelector<HTMLButtonElement>('#pack-furniture')!,label=controls.querySelector('span')!;pack.hidden=!this.arranging||!this.selectedFurniture;label.hidden=!this.arranging;const arrangeLabel=this.selectedFurniture?'Chọn ô mới để di chuyển':'Chọn đồ đã đặt';if(label.textContent!==arrangeLabel)label.textContent=arrangeLabel;}
     this.lamps.update([...this.realmWorld.lamps,...this.session.structures.filter(o=>['lamp_post','firefly_jar'].includes(o.kind)).map(o=>({...o,id:o.id}))],player.root.position,this.session.survival.hour,!this.indoors,1+(this.session.torchRemaining>0?1:0),this.session.torchRemaining>0?player.root.position:undefined);
     if(this.debug){let readout=document.getElementById('scene-diagnostics');if(!readout){readout=document.createElement('output');readout.id='scene-diagnostics';document.querySelector('#adventure-menu .menu-card')!.append(readout);}const lamps=this.realmWorld.lamps.length+this.session.structures.filter(o=>o.kind==='lamp_post').length;readout.textContent='Cột đèn: '+this.lamps.activeLights+' thật / '+lamps+' vệt sáng · Tổng đèn ngoài trời đang bật: '+(this.indoors?0:this.lamps.activeLights+1+(this.session.torchRemaining>0?1:0))+'/4 · Slime trong công trình: '+[...this.session.creatures.values()].filter(m=>m.hp>0&&this.world.spawnAllowed?.(m.x,m.z)===false).length;}
     this.stationArtTime+=dt;const activeStations=new Map<string,boolean>();for(const job of this.session.craftJobs)if(job.stationId&&job.space===this.session.itemSpace&&!this.session.craftBlocked(job)){const station=(job.kind==='gear'?GEAR[job.id as GearId]:PROCESSING[job.id as keyof typeof PROCESSING]).station;activeStations.set(job.stationId,HEAT_STATIONS.has(station as string));}for(const root of [this.root,this.interior.root,this.realmWorld.roomRoot])root.traverse(mesh=>{if(mesh instanceof THREE.Mesh&&mesh.userData.stationId)animateStationSprite(mesh,activeStations.has(mesh.userData.stationId),activeStations.get(mesh.userData.stationId)??false,this.stationArtTime,(()=>{const job=this.session.craftJobs.find(j=>j.stationId===mesh.userData.stationId);return job?1-job.remaining/((CATALOG_RECIPES as Record<string,{seconds:number}>)[job.id]?.seconds??15):0;})());});
@@ -771,7 +817,7 @@ export class AdventureController {
         s.poisonRemaining>0?'Nhiễm độc · rời đầm hoặc dùng Thuốc giải Mục':
         'Sương Mục · '+(s.survival.stamina>0?'hao thể lực':'mất máu')+' · nhiễm độc sau '+Math.ceil(s.chapter.fogPoisonIn)+' giây');
     }
-    const hint=$('health-hint');hint.hidden=s.hp>=30||s.dead;hint.textContent='Máu thấp · H: ăn nấm chín / nghỉ tại nhà. No và nước ≥60: tự hồi khi an toàn.';
+    const hint=$('health-hint');hint.hidden=s.hp>=30||s.dead;put('health-hint','Máu thấp · H: ăn nấm chín / nghỉ tại nhà. No và nước ≥60: tự hồi khi an toàn.');
     if(s.dead&&!this.deathShown)this.showDeathMenu();
     s.hp=Math.min(s.hp,survival.maxHp);put('player-hp', `${Math.ceil(s.hp)} / ${survival.maxHp}`); ($('hp-fill') as HTMLElement).style.width = `${s.hp/survival.maxHp*100}%`;
     for (const [id, value] of [['hunger', survival.hunger], ['thirst', survival.thirst], ['stamina', survival.stamina]] as const) {put(`${id}-value`, String(Math.ceil(value))); ($(`${id}-meter`) as HTMLMeterElement).value = value;}

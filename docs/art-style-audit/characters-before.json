@@ -1,0 +1,810 @@
+[
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\heroes\\lam.png",
+    "Hash": "869BFC4A8C1E3ED63C6321DD35A8C2C8EC114CE46186863DF442E9D2A6E49232"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\heroes\\phong.png",
+    "Hash": "19034D3833C9217DA38B1D8BEF4E34E9BC403BB3D9CC795FD8B1CA20452BCB38"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_elder_lau_keeper-normal.png",
+    "Hash": "219461F9A762DD7FCD2D612A4D2623F69113730A631F7F352C752F7E6FEE3402"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_elder_lau_keeper.png",
+    "Hash": "717992FB585EA218E5C73B56ED7C8741B171D2E8F3640DCA14DE4338037890E2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_elder_lau-normal.png",
+    "Hash": "B3C0ACF53F303BB8DD5930BA93BC89F338BE3BCE01BFCC702485BFC014C4BB60"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_elder_lau.png",
+    "Hash": "482E916FE5A965C17AC144F0BE93698C80A8BBB92F60E9ED33835121DE9D3568"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_fisher_chai-normal.png",
+    "Hash": "4CF55CB4AEE274A5EEA023482A4574FA36A43C21CC20F50719A6C563EEB1156C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_fisher_chai.png",
+    "Hash": "31281EE36CE452D5D735C215CE3273B95A8C1288A7AEF56F07814B87C778BA26"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_herbalist_mo-normal.png",
+    "Hash": "F41CCA6C72975C38676A4DF06E52D1CDC2C179E139793808B8ED7E0B0722B2DB"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_herbalist_mo.png",
+    "Hash": "C144DB7074ACC5078D29282700F237E9EF916451BD15E7149371DEF091934CCD"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_hunter_khai-normal.png",
+    "Hash": "750A46134EA6FAA0B01E9F525268D7AB44A18434F0191C304CF92C231BF66659"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_hunter_khai.png",
+    "Hash": "1FD3D6D7125D47749429FFB0AE1727D1928AE58C9D4DCB04AB2BDD479273C8E5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh_elder-normal.png",
+    "Hash": "49D8A15E146A356ED85285CC14BE48C1ECBE3400D5127DF4E9A09616C86278C3"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh_elder.png",
+    "Hash": "C0B63308F4DCADCAA6739B4D0910DD18BB5165D52414859A9BA13501BC0F3682"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh_hide-normal.png",
+    "Hash": "C8A383338CFBC77AA681421BEBEE233C3245DEFACFC30C3E57B5EAFFB81BA9EA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh_hide.png",
+    "Hash": "04388C0D108CDEAAE4DA078F1611B1D7E73FFAAE5F52DD99CCE699763C4A19E2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh-normal.png",
+    "Hash": "D1E849F834BDCE915432B8C0A1C34D19F0DE246F10669372BF4B385C57297553"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_moc_linh.png",
+    "Hash": "2F42E1B8FE4D685534891BFA8599D82898859FFA3403D4AF41EAFF1A8CBA4867"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_smith_dong-normal.png",
+    "Hash": "CE02D2F211123B57E063BAD1F03D25501F1533E219F919D07010B5EEC4D8BAB1"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_smith_dong.png",
+    "Hash": "435487505FBE7E65330B8037E19132AC5B726B2D015A7C961D1167AAF6F7F5D4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_villager_a-normal.png",
+    "Hash": "0363C4B0FB85D9CAB4A88F81D9696F86E67AB8F924A81BCCC8D4B0F7C267CB9B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_villager_a.png",
+    "Hash": "074A7DC82B6D2A5B9D8A8B4F777FD12DB356D244EEB3B8F2AF503BC64CC9E050"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_villager_b-normal.png",
+    "Hash": "2FCF3F9D715C612AAA9EDA5269322F4A25DC5386996A9B204E9763E47EE62235"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\npc_villager_b.png",
+    "Hash": "EF9418E4285D8768C83B08975149D38F701AAAD0DE1A00A2A0E607BE426CD79E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_elder_lau_keeper-glow.png",
+    "Hash": "3B293085731A4F45F17207FDA77592450E96413E95BF9D2526EFE60A0E30863C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_elder_lau_keeper-normal.png",
+    "Hash": "8352E033E087BC8648EDB5FAAE1081132F96C99896019A2C0D089C520201BA95"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_elder_lau_keeper.png",
+    "Hash": "3B848E30F7DE1E3203E7926F329DD030E2C4E842D757D5B217BBEB6D87A5FB55"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_elder_lau-normal.png",
+    "Hash": "B258FE9EC5360666393F24646C378D46F4849C5B139917062F82CE94B8C095E6"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_elder_lau.png",
+    "Hash": "C900FF7507FB2F20F64276835E8AF8158C5A5916FA9A217A1F92F96CC4B9C9D7"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_fisher_chai-normal.png",
+    "Hash": "72A9462820C1582F7456E559A79616C522E96646B81F2AB8771946AA7B26CD2A"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_fisher_chai.png",
+    "Hash": "9589392BFBAE955C98443B0BD526FCDBC4EE95DBE14BEDE774BFF426C5188B16"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_herbalist_mo-normal.png",
+    "Hash": "1A0CD3C3F1C4125847F513A7E3892B11A87B9FFA15145B2830A7708130A440A7"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_herbalist_mo.png",
+    "Hash": "EA11C9C5AE813BE0405A8679A7416A592CB0A51A752522D980024311B5ACD4B9"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_hunter_khai-normal.png",
+    "Hash": "3EAF1931FDBF58956E2EDB03E6BE6870FEDE445824AEFE111F011A6897686189"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_hunter_khai.png",
+    "Hash": "4154652FA3ACB5D2FC470C4105319EDD752EA71B8DCB355E08A654363515ADD5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_elder-glow.png",
+    "Hash": "7935E7EC7F4BC93C7BAF883DE1F975D99F835C6FA54EA8F4C4E5006F1D200BDC"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_elder-normal.png",
+    "Hash": "8B152BED2B9BCC08EA69113FB6096AF07C13248821E262681AB560F454DFB235"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_elder.png",
+    "Hash": "E73C65286310BB8C2497778ADD6F5BE9E8197AA56932B6019C61AF53FC146D52"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_hide-glow.png",
+    "Hash": "B725E8F4807CDC131F0A5B584CB7BC4AC03883D98B17B2556EFE64BCA8FE58F0"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_hide-normal.png",
+    "Hash": "CF0287B2AFCD63FACC68A560158F4BCE0F60143A61B98D1615760660FED32778"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh_hide.png",
+    "Hash": "417C7AC3AD36864496682A4C6A9094D7D99DA0B6F338DE8EA3D3F5A992A2D04B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh-glow.png",
+    "Hash": "106FAEB55F99009E7AAB884C7C3BB2002495FDCA2C016CB5719EA2208BC02C14"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh-normal.png",
+    "Hash": "DCEE5B3516D21447D4CD4DC988FDA7E9D4499AEA690F17987209D5DECB968126"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_moc_linh.png",
+    "Hash": "1D6B331959395270044C797184DC5EB006204A5811C640E0E608B3E09E6CA962"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_smith_dong-normal.png",
+    "Hash": "70DDBA1C97EF4E28E091B11817816CFCE391D0FADF0654DC5B40941470BC81D6"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_smith_dong.png",
+    "Hash": "624C97FFD8AECB3A7D362FB9FFDA8D350E25BA5D9D46891F30BDC7028FCDB43A"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_villager_a-normal.png",
+    "Hash": "75BCBE4199968AEDF556394044D7B7327404C112DE1C3BF08ED0E03AC37A012D"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_villager_a.png",
+    "Hash": "CA9FD28437D64F6F605D501A99B8248584CB9BE93C378E0B1CDB30A885BD4337"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_villager_b-normal.png",
+    "Hash": "943F22678532B6D37857849D4EB5297423EEA4AD2561E8EDB02B3C2885FD2105"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\npc_villager_b.png",
+    "Hash": "D5B196BF0EB1413C949ACCA8694E48D85CE5CBA1D9E9D3EEFEFA4351185E2AA8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\prop_windmill_wings-normal.png",
+    "Hash": "9EFC62E0CDC775692A28304BD1AF5337A83F5F87919D2B145AEB821AEEA5204C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\actors\\prop_windmill_wings.png",
+    "Hash": "008EC2D8BB3F5994F0E6D2D2F26ECD880FFDF2DBDD6321E6375EBAB92334E186"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_elder_lau_keeper-emotion.png",
+    "Hash": "24BA8647E824390CFA68BB11496150C1C4D69434706A03CDDF240E1D37503A7C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_elder_lau_keeper.png",
+    "Hash": "42F1BFB09F79CE288675C02EE9D6EB234ECB5A2F427242D7496D4ACCE797A667"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_elder_lau-emotion.png",
+    "Hash": "867B9804C879DF4957E83270690FB6DF302C6349945D2EF12A6A027D80CDD5E7"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_elder_lau.png",
+    "Hash": "9E9A1EDF9573E779A985A625413EE467D56204DFA1B7EE2E43753900586E55D8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_fisher_chai-emotion.png",
+    "Hash": "37B3B613423F4606D3E39B693ECAB25EE17644B756CA87B1EA639683FC08B510"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_fisher_chai.png",
+    "Hash": "9F069BDA10827FC720FFC80324E740965AC746AD2F3063D8E76E8B085B99A2BB"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_herbalist_mo-emotion.png",
+    "Hash": "F102D271E8DBC240B6A8D62AD9903782DEA45A8FD8596EA48A0549B05EF793F3"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_herbalist_mo.png",
+    "Hash": "C4279F3D730AF57D8242B25737E0CCDE2071DD072ECE62F451E69104D12AD9A4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_hunter_khai-emotion.png",
+    "Hash": "5D004A3CA375D94BFD27FD303B68D4BEEF7FDB21F84A4E06752D0A21944EA305"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_hunter_khai.png",
+    "Hash": "ED33F2256AB1B69AC151680B3CDFC796903FD45C91C07378429D79DE782EEE00"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_moc_linh_elder-emotion.png",
+    "Hash": "753B81FEBEB2D73400A060060FE23921F6F1DB313A25F9A419C6335A838D703D"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_moc_linh_elder.png",
+    "Hash": "7B900F16B548EBD169E9F6B31E376D6709EC7D37AF3710DE53EC5B4B283B9568"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_smith_dong-emotion.png",
+    "Hash": "A10AFBA0DA4AC365C0A742D72451935AAA6B9341C58C839711FAC07B89A71F25"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\portraits\\npc_smith_dong.png",
+    "Hash": "37B97488AD83FF4E4A253634F0367794F306B6178837160D74523ACDCD2B9E07"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_elder_lau_keeper-normal.png",
+    "Hash": "8E5E3E9BB26E1BF4BA14ED6F1425573D9C24D166BECD7AAEF21299C6055FE595"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_elder_lau_keeper.png",
+    "Hash": "ED1F8C3DDBAADBBF53B7B2F18B3AAC24875FF8FD51D9AF96BBBA36CD9D49EAC2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_elder_lau-normal.png",
+    "Hash": "D2C7F1403C1E576F85500EE93D669955442F690ED867846E340532FA84FA3135"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_elder_lau.png",
+    "Hash": "C21685853E08C97850AE71DBBC906ABEA985639A145CE55B08648E060879BEAA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_fisher_chai-normal.png",
+    "Hash": "783396E62C63C00769B2EE2FF891A35236C51138E0190CCC1A18C4A2848B83E4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_fisher_chai.png",
+    "Hash": "AE337E6E4D38D3998044ECDFFD0BC3DF54B7AF322A7EEB7889807F70967D03BD"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_herbalist_mo-normal.png",
+    "Hash": "F14C249901A7E791868176279946EEE4FD0E47418F2873CACC78BF81E3CDDB67"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_herbalist_mo.png",
+    "Hash": "36EAA56551A02A5416D612C0DAC5C0C97FC47CD9C7DE2B398505FAD0AA863F41"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_hunter_khai-normal.png",
+    "Hash": "3CEAAE40FCBBA9339CFA9377C142AAAF267B93D1025F7F1E6C55310E29958C81"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_hunter_khai.png",
+    "Hash": "CDDF7CC877A68ADC88A955F2890F2BBF4753275DFB62BC35AE4C406EEE5277F3"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh_elder-normal.png",
+    "Hash": "9C1B3ABD9C53AA2E9BAAFBF24BE2BC5831D1339FFA2DA54205D5FB06C80257C9"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh_elder.png",
+    "Hash": "B57AAE5BD7AAD28E5E5B7E2B3779C4FECB8B52EB6D1C5CE69730707A5BA54D5A"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh_hide-normal.png",
+    "Hash": "177DB8AF20B81CD01CA01815B755EA1ACDF8D5E731F11F16F7205CA7C83A7FE5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh_hide.png",
+    "Hash": "E65E363F59C3367251506846DC79892DFAE3131A687D22933F22A7108ED972A5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh-normal.png",
+    "Hash": "7E349BEB86C409DC1240A78E9AE3DD4AD103AA9E6E459D31A8E0A9F05CC971FA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_moc_linh.png",
+    "Hash": "A551D86205F03AB4FE88C14DEFC0891029F8543F77F71754E2A0D32038ECE9E2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_smith_dong-normal.png",
+    "Hash": "F040076CF270E2D8AA01A40E1A287F9D424372C7B075E9FF59EC6C8069698700"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_smith_dong.png",
+    "Hash": "E0FBF11F831B6ABF7F4E06EB53B099CFE6C196FA1D4305BB678DF7BC6CF78466"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_villager_a-normal.png",
+    "Hash": "3B6A159D91872915CFE7FEEF08B85CD1F80B6FD4D2CC227953463FA72E3ACA75"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_villager_a.png",
+    "Hash": "D827A51E6052154A6D47C9EE82708ED83A821B1D62832E9039443002FDE301A8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_villager_b-normal.png",
+    "Hash": "C8DFAE67DEDA97B82459BB7F7B45BFE9B11288F99A7A41A35939EB5BFB0D02F3"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\origin-life\\world\\npc_villager_b.png",
+    "Hash": "8EC5D016D1A2E5BC4C4B658C37B6F06C5ADAB077B92591A392B41F76FD909C9B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\hooded-normal.png",
+    "Hash": "CD11457638BB69E3B80942169352AEB6492DFF791FB527D88CBF686B60833071"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\hooded-run-normal.png",
+    "Hash": "E2A1E8C117E1ECD7573E54E0FCF4FC930A027627224C36302E115111D92F9E80"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\hooded-run.png",
+    "Hash": "C36AE18F948516BAA464FCD1D67AA38D24D4AC0A2394CC6382468A22740801D8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\hooded.png",
+    "Hash": "8925E1B188513B6AA8294405AA54F0ED4E0B7150BDEACF7E340CB4EDE8C63D6C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\human-normal.png",
+    "Hash": "5CA4A7E6A7C32B04DDC3AD1B8D666B2915B3A1DA4A79C5D4734001C87C29C8D4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\human-run-normal.png",
+    "Hash": "C8B82238F1436DEF627C9BCACE4776D8601CB96F3DD15BED83CAFBCCAEFAD47C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\human-run.png",
+    "Hash": "8BF03FA773ED645C0CDE54956CB4C7E40691974F1B3A17B7A7D7A85BAF7A4C2E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v2\\human.png",
+    "Hash": "B193BDA8582FC7C7B514F399CCD1AA3694596AA05DB8C06B3243504D1C60950D"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v4\\hooded-normal.png",
+    "Hash": "95AE0FF7FD66177E8818B5ECE4A2409B5FED84FC42E132633A89537912D53805"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v4\\hooded.png",
+    "Hash": "6F6105A9D4CB52A4B8DB58FFF744755ABDBEB640CFE93E694F34EB9B52A08312"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v4\\human-normal.png",
+    "Hash": "64131E47015897BDDAB7DC2E3FAB5ADB41B359BEECE8D5CB07B8C01785CA3718"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v4\\human.png",
+    "Hash": "9DAA11DA40A7A35EEDA05D9E03485B4A6D039A3AE91AF6BA22A9C82BE1034BD2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_elder_lau-glow.png",
+    "Hash": "1864E4A4F25BE687ED02F69D7FECD865685D9F8619A39853B63F448C0F15C24B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_elder_lau-normal.png",
+    "Hash": "DED5875F6591AEA6226D12E2A598EA15AB3B08185C8002EEB37C5B9D0E053EAC"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_elder_lau.png",
+    "Hash": "0F84B008781A1451A8442A12CC46FE0D17066FFA9F33CCFA4774E014D6080DD5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_fisher_chai-glow.png",
+    "Hash": "7CAC1FD092F039DECD99765AEC4DDFD38B5563CA9334518AFC68992229EB6A40"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_fisher_chai-normal.png",
+    "Hash": "50658342330DE35A6718F1E0B5A06D87C7375FEB90EEF9660185259734EB96F8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_fisher_chai.png",
+    "Hash": "475CD5B9F1DF3895B4DC912F69E3C995A370743441CC7DD54BA7B909772C1A1C"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_ghost_watchman-glow.png",
+    "Hash": "B151C64F2A87E54A676DADA98D24064A72108091C4DD89EC20032FB3099E1624"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_ghost_watchman-normal.png",
+    "Hash": "829EF8578B2E69C3541D48866EA2E53C0B80B959429513AFDCEE501B63187E04"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_ghost_watchman.png",
+    "Hash": "64658A2ADB7CEA5CAF02D0ACFC84E9B78A2E7C32378ED970E06FFB0F291777FC"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_herbalist_mo-glow.png",
+    "Hash": "1AB519FB7675771B12E4BBF7BFD8EB0784827CFCAF29278F45C3F33B658DC625"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_herbalist_mo-normal.png",
+    "Hash": "A23484DBAB83DB0FD88885F414271589E8B3DA6C586A2B733057E4F9A01E6902"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_herbalist_mo.png",
+    "Hash": "9A63AB68381A1F41E68BEB40121F0CE3D37232DA8440E75B393BAFE8D407C111"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai_wounded-glow.png",
+    "Hash": "7CAC1FD092F039DECD99765AEC4DDFD38B5563CA9334518AFC68992229EB6A40"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai_wounded-normal.png",
+    "Hash": "19EC5501233B8CF53DCC1A93F24CE180140ADB1BB3F104D1CB9D311DFC37FD62"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai_wounded.png",
+    "Hash": "05B638884548CD79D45DF4679B58BEEBC9315D178BB349188D767DCDBEE5168F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai-glow.png",
+    "Hash": "7CAC1FD092F039DECD99765AEC4DDFD38B5563CA9334518AFC68992229EB6A40"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai-normal.png",
+    "Hash": "231654A7A3D306F733C01B9B3867ABB116D480215AD302647FBD2F8222DD1472"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_hunter_khai.png",
+    "Hash": "DF24512C21E4DE6E44345B6693252B214FCD76F40CF6FE327EA0FA22C7680FC3"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_moc_linh-glow.png",
+    "Hash": "CBFFB07F7E5B43F0BA55D5A098F2743287710BAD80AC11C20AC8794E85505B0E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_moc_linh-normal.png",
+    "Hash": "A1DD7C07E6050DCF76FC7867E949BFAF8F8D1D6D687138EFCBC5A2A6D7A44B52"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_moc_linh.png",
+    "Hash": "80FC5B85DFD1CBDA84F4012723B406561A6B80904AB54B0F24F4AFFCABFBB185"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_smith_dong-glow.png",
+    "Hash": "7CAC1FD092F039DECD99765AEC4DDFD38B5563CA9334518AFC68992229EB6A40"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_smith_dong-normal.png",
+    "Hash": "F642E5F29AA7CE349A530B52C1D6882D9775F456E8E077DE6EB8354EA827F774"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\npc_smith_dong.png",
+    "Hash": "FC7B5E24AE754E85B5ED5CD6C45F672F4BFD03112754BE9B67EF22CCF2883C3F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_root_guardian-glow.png",
+    "Hash": "57FD2563339D37B4EBF5E5A448A5ACA1416B5BA5A2FB990D15455F86EF127AFA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_root_guardian-normal.png",
+    "Hash": "8B7DCFAAEC51657F22075E4DFD9817155C87BC7DDC25AC77D262FED680B9004F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_root_guardian-phase-2-normal.png",
+    "Hash": "CE0209A75170EE5DA400B1EFF58DE630D128E80DBF2D658B2E6CEC930F088DCE"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_root_guardian-phase-2.png",
+    "Hash": "76FD1FF999FFD94AADA1AE969DE8DB1EAC69A89A98A998C975106B6B35213BB4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_root_guardian.png",
+    "Hash": "3C8A46D7F54FE53F888CFF0E3E6F9B85EE05783046ED6FDBA3F3B7CB7C8E8101"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-glow.png",
+    "Hash": "3F1B9DAB61BE5D03CABFEAEB0EFBBE2CC708FDD5A7E07ECFF763D5AE358F4ADA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-normal.png",
+    "Hash": "594E7FB6E6423A4F17795EF63E1C36CA4A21DE2B269B3047C391C2E3E54A8642"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-phase-2-normal.png",
+    "Hash": "AD84BCDE1FFE60CA4E2CF091283EE3054017D139EB7A394BFA2D6704D7DB9DAB"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-phase-2.png",
+    "Hash": "9A4BBEEB3DC84C8886FB34807BEC94E30B6C9A9D381949A741FDB60815BBF74E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-phase-3-normal.png",
+    "Hash": "A588265A7CEE9F652FB2EB0903E25F019F4C46C94762BAFF3EDCFA7E10FE01AC"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot-phase-3.png",
+    "Hash": "36E34EA89787A7CC81A66C90F92CEC1ECB4621C442C81A9509A3D0251C05E3A4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\boss_slime_king_rot.png",
+    "Hash": "D6C08E6C859F8487705BA689DC6DAA6E8DA5E09AE707C807ED539072CEE10921"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_bog_slime-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_bog_slime-normal.png",
+    "Hash": "9E527666FB01B36B3B2B02C8231EDCDBD64F2570EAFF53CD2B414B6610E59159"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_bog_slime.png",
+    "Hash": "B2CF7B7300C2F12373DEAFEA896DF67A7C3C0489AD639B6FED4D7F7EABD9923A"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_eel_lord-glow.png",
+    "Hash": "CAB693E524DECC0CCD7B3FFF349FADCC771A205E9F2AA2EC5B3941EA6E794EB1"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_eel_lord-normal.png",
+    "Hash": "CBBDE0B929A1B981D6A2710225BCD5D848E9B105BE32F6E60B461DE8A5DCC37F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_eel_lord.png",
+    "Hash": "80750A37F6E51DFA2420300EF694DD2565AED4E3DBC28E4E95D4AC5399DF3B84"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_moss_slime-glow.png",
+    "Hash": "F288142D5B75F039920A383B3A73E0062404A6B8C960D5A973A338DEAFF157CB"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_moss_slime-normal.png",
+    "Hash": "1993D32EB66BD22A2BE5F75895471A9271C603A7CFDC8FFD6DB9C9A110714710"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_moss_slime.png",
+    "Hash": "E4DCA68D7DCDD81D6E06523F030366E26860BD75080BE0F1BDB9155D1CDBCF35"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_rot_shade-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_rot_shade-normal.png",
+    "Hash": "FDD99C2D85BE5104CD824548F78BA012AB685216291397AED57B7C6A1F9F4B5B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_rot_shade.png",
+    "Hash": "6C9A5318AA535E3589349FBC4773A6E8655AFE848A63894F740997A231552D9B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_swamp_toad-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_swamp_toad-normal.png",
+    "Hash": "6FEB6515D1314EF186ACB4C8E835341F09BB9D7727843B266C77F03B9D2BE7FE"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_swamp_toad.png",
+    "Hash": "7716F06FFFBF3A3E8929E43F9B677C134144A23EB7DA87B73F8199308F5CCE28"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_wolf_alpha-glow.png",
+    "Hash": "2860055E14EB4F69F804DFBFE4995701EC4A8F3DB5B672BBFA385D5F10D9D38F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_wolf_alpha-normal.png",
+    "Hash": "3904429620BA80E2E9C760AE2A5BF2F4DF6FA4F98639C48C3BE4B3305B036980"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\monster_wolf_alpha.png",
+    "Hash": "1C4F479B3593336F0B26006679272C04BF7B081E4677EED07AB2537C7525C05F"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_elder_lau-glow.png",
+    "Hash": "4E7F70A0A7771BB8179835492AA1EE012D60C7BAF6533090683C6A102251F9F9"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_elder_lau-normal.png",
+    "Hash": "3D45AB1C2AEF34D1647ED50DDB073C2A8F4285C9E35536222ECE4FD4D758FCDD"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_elder_lau.png",
+    "Hash": "0D92D6A3C6E3C2A6420BD1CCBD70C1C66D4B933880CC7B230A58A9794193C1A8"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_fisher_chai-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_fisher_chai-normal.png",
+    "Hash": "9EFE1A2872759841DB66F5905D89CAC19F7F4123C08F1F510BF9E6A23304F66E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_fisher_chai.png",
+    "Hash": "33C22038D4137D75931FF22D7F5E0DCEC1743EB3628FE17B520E741F8937C6A0"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_ghost_watchman-glow.png",
+    "Hash": "A37742561FEB961C33AC17CC0744514A25722B567A216D422FB285C33B599461"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_ghost_watchman-normal.png",
+    "Hash": "8A2A845414EAE33ADD260E1FD894F1B86BBA413E3C3F8A3C05AC12E16A691129"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_ghost_watchman.png",
+    "Hash": "8ED020412897CDF1F54746298A1484AED743DAB518A2237268A8FBF5B600E964"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_herbalist_mo-glow.png",
+    "Hash": "BFE6D74D4998BF5FFB75E143F50A8E22735F2DAC409A40BF83DA9E9D963A2A0A"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_herbalist_mo-normal.png",
+    "Hash": "227990B47604E61368AAACA70EE27CEF964B8B0C24D850DE91F920E92909725B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_herbalist_mo.png",
+    "Hash": "A17E4FABD1C0F5D14DB180A9B69F4C7C08A945D7A946D3E9E9E08BC406007C18"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_hunter_khai-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_hunter_khai-normal.png",
+    "Hash": "AEAA493BB041A5E5FB7708C34A7CE2273076AEED6219E7B14873A6A486AB40C4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_hunter_khai.png",
+    "Hash": "D9449B91648C36B51BFAD88F87BD21239E8BB9E6B19CDE21D08F9112E76C3DFA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_moc_linh-glow.png",
+    "Hash": "3E6561266924E7D440C6B1D32E9452FEEBCB61302698B3931FA81390E967D939"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_moc_linh-normal.png",
+    "Hash": "605E40FAABE49C334B99D7B487AFCFC51B51947CB5B17A26514D18257BE55ACE"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_moc_linh.png",
+    "Hash": "57C2A42DC7B05547CB79F3895DE2D82E8586D3C2D5433BF966314853E8F808E9"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_smith_dong-glow.png",
+    "Hash": "3CF2D4E7DB65CB3BCFCEFE2FA0FB90069C9809012D7A01B8B83F1622562D9122"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_smith_dong-normal.png",
+    "Hash": "6346600577A81262E0B7ED5263165FC1C6D8F2E61A5C5587AB4F2DC9A9A5DF0D"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\npc_smith_dong.png",
+    "Hash": "4D220BC62A4B60E8945D555A7983FDD2E36904C5A8BDB5626DA35D8F295C4EA5"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\spirit_deer-glow.png",
+    "Hash": "5FA528C23C5439A43484AAAD512069E4E235CDD7E9CCEAB196FC45B446F85E76"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\spirit_deer-normal.png",
+    "Hash": "E43A67C81468AC13CBC08486EDEC9FCEBCAE64F572FD375CC618102E42F65517"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\actors\\spirit_deer.png",
+    "Hash": "DC79710DE421DD4AE047FFC2EEEA83D52EEA6B45262F1B46CE62313353ACAC20"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_elder_lau-glow.png",
+    "Hash": "3BB1BB8B931AB774671AD3BD24ECDDDC3F4716C6047F6CB351FFA6F961D3AFC9"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_elder_lau-normal.png",
+    "Hash": "3B1E7C6ABB47F02A3469DD531944C8CA36412703779FC53A323A081A54F8D465"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_elder_lau.png",
+    "Hash": "F2FFD86F8EC83CCB96E104439134BD7C75CF9177C306516A8C00601A226CEE0B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_fisher_chai-glow.png",
+    "Hash": "72E4110C0EA4073D0C55FCCDAC23CBCCF29B86CA822AA71B4953C4487B71FFF4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_fisher_chai-normal.png",
+    "Hash": "D77A93393CD08C9353C8756FB91E13119B39C0E80820236528F7970BFE7FCADD"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_fisher_chai.png",
+    "Hash": "6E77424B4025C1726529E79EA4CEC4073C91B7855847DAA7716D7077B8B763DA"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_ghost_watchman-glow.png",
+    "Hash": "FC4224392525B92B3FC5C1C64C55A31035A624FB5B9D5471A1280C420C840170"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_ghost_watchman-normal.png",
+    "Hash": "2C98707150233FDCC45DECD85A6D98A3AA09EF0A2D665FC4A56DD24592F87E8E"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_ghost_watchman.png",
+    "Hash": "766931A32D44A277135311726B3C65253B07212B226D70D6B5283DFADB9CC681"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_herbalist_mo-glow.png",
+    "Hash": "FB1025527891C693108FEB1719E0C724D37CF3E351E04868CA90F4C0D740CA50"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_herbalist_mo-normal.png",
+    "Hash": "369B3F49D27B342697DE01FEC3F1FF2398AF2223EBC7E9DF9CD1B974EB566128"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_herbalist_mo.png",
+    "Hash": "224AC330E90A32D1E837804D380E64F99D80C41EB6A3C7E42905A6A16623DA86"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai_wounded-glow.png",
+    "Hash": "72E4110C0EA4073D0C55FCCDAC23CBCCF29B86CA822AA71B4953C4487B71FFF4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai_wounded-normal.png",
+    "Hash": "DE87E49EDD7391F87ACE62A5311D929B90E3FA1860B252BD631AFF553B6C8C44"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai_wounded.png",
+    "Hash": "D84DE8098A2BFAE33FA9742DD4608BDF17D82E85EECED2D1254AB555BF4319C6"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai-glow.png",
+    "Hash": "72E4110C0EA4073D0C55FCCDAC23CBCCF29B86CA822AA71B4953C4487B71FFF4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai-normal.png",
+    "Hash": "9F1596E120628C9E6EC2AD0479103FFFF851825F91A30CEB9093EB1993A194FC"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_hunter_khai.png",
+    "Hash": "55CD4DF02458EB257E3DD2336EBA02FEA522FE1FAAEBA72A99B142CD83DCFFEB"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_moc_linh-glow.png",
+    "Hash": "BCB5838E6AA242F94C1FCAE0C83851FE013C9F9D20B099CD0D4646A5D913D51B"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_moc_linh-normal.png",
+    "Hash": "2CF530980B58B0CB6300CB70197A48BEA3C42BFEDF11F4C49D112B471B95FEC2"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_moc_linh.png",
+    "Hash": "9459E6381ECBFA26581716714A0C0BCD0EE890807008999759D4B804BFD2AD56"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_smith_dong-glow.png",
+    "Hash": "72E4110C0EA4073D0C55FCCDAC23CBCCF29B86CA822AA71B4953C4487B71FFF4"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_smith_dong-normal.png",
+    "Hash": "89179645C23238C99E368D03937A591F0EC178FEBB4270D16B1DA6951D742F37"
+  },
+  {
+    "Path": "D:\\New world\\TowerDefenseWeb\\public\\openworld-art\\v40\\world\\npc_smith_dong.png",
+    "Hash": "92C289BCACDDFDFC13C532A9A18694680C9834F8D2656174D5FA8BE0C46DEB5D"
+  }
+]

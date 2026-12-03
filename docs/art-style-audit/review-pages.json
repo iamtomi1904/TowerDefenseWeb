@@ -1,0 +1,559 @@
+{
+  "1": {
+    "status": "redraw",
+    "reason": "Bản vẽ giấy và props Bến Lau dùng nét minh họa hoặc hình học thô; cần vẽ lại theo mật độ pixel, chất liệu và góc nhìn mẫu mới.",
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "keepReason": "Icon Ấn và khung UI nhỏ có nét pixel rõ, tương phản tốt; không áp mật độ của căn nhà lên icon/khung giao diện."
+  },
+  "2": {
+    "status": "keep",
+    "reason": "Đường viền pixel, hình và màu chất liệu đọc rõ ở tỷ lệ xem; giữ cho đợt rà soát tĩnh. Atlas chưa được kiểm hoạt ảnh.",
+    "redraw": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "redrawReason": "Props cột/dấu vết v39 giản lược thành mảng hình học, thiếu mật độ chất liệu so với mẫu đã chốt."
+  },
+  "3": {
+    "status": "keep",
+    "reason": "Icon nhỏ có viền pixel rõ, hình tượng phân biệt được, bảng màu và chất liệu hợp với bộ mẫu; không cần ép icon về mật độ của nhà."
+  },
+  "4": {
+    "status": "redraw",
+    "reason": "Nguyên liệu v6 theo lối minh họa mịn; bản v12 bị rút về khối pixel quá lớn và mất chất liệu. Cần vẽ lại ở mật độ vừa/nhỏ, dùng chung hình cho icon và vật phẩm rơi.",
+    "keep": [
+      30,
+      31
+    ],
+    "keepReason": "Ảnh phân ủ mới đọc rõ bao đan, đất và chồi; pixel và chất liệu phù hợp mẫu."
+  },
+  "5": {
+    "status": "redraw",
+    "reason": "Nguyên liệu v6 theo lối minh họa mịn; bản v12 bị rút về khối pixel quá lớn và mất chất liệu. Cần vẽ lại ở mật độ vừa/nhỏ, dùng chung hình cho icon và vật phẩm rơi."
+  },
+  "6": {
+    "status": "redraw",
+    "reason": "Nguyên liệu v6 theo lối minh họa mịn; bản v12 bị rút về khối pixel quá lớn và mất chất liệu. Cần vẽ lại ở mật độ vừa/nhỏ, dùng chung hình cho icon và vật phẩm rơi."
+  },
+  "7": {
+    "status": "redraw",
+    "reason": "Nguồn v6 dùng minh họa mịn, bản v12 mất chi tiết vì pixel quá lớn; cần vẽ lại vật liệu ở mật độ vừa/nhỏ.",
+    "keep": [
+      26,
+      27,
+      34,
+      35
+    ],
+    "keepReason": "Icon thỏi thép/da thuộc nhỏ có hình và viền pixel rõ, phù hợp vai trò icon."
+  },
+  "8": {
+    "status": "keep",
+    "reason": "Ảnh công trình/địa danh có bóng khối, viền pixel và chất liệu đọc rõ; vẫn cần xét kích thước bố trí trong cảnh ở giai đoạn kiểm map.",
+    "redraw": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      18,
+      19,
+      20,
+      29
+    ],
+    "redrawReason": "Bản nguyên liệu v6/v12 sai độ hạt; các lớp đền quá tối/rối và Thú Giữ Cầu cũ cần đồng bộ lại nét, tương phản với môi trường."
+  },
+  "9": {
+    "status": "keep",
+    "reason": "Địa danh có nét pixel và hình tượng nhất quán; phần hiệu ứng được xét như hiệu ứng, chưa kiểm hoạt ảnh hoặc kích thước thật trong cảnh.",
+    "redraw": [
+      19,
+      20,
+      21
+    ],
+    "redrawReason": "Đá bước cũ có khối pixel quá lớn; bóng đá dùng mảng ellipse mịn, cần đồng bộ lại silhouette pixel của đá thật."
+  },
+  "10": {
+    "status": "redraw",
+    "reason": "Đèn rễ và trang bị cũ quá thô hoặc quá mịn; lớp đền chìm thiếu tương phản. Các mạch nước/suối dạng vật thể cần giữ làm tham chiếu cũ, dùng địa hình cho bản đồ hiện tại.",
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      12,
+      13,
+      14,
+      17,
+      18,
+      19,
+      20,
+      21,
+      25,
+      26
+    ],
+    "keepReason": "Silhouette và chất liệu pixel rõ, phù hợp phong cách hiện hành khi xét ảnh tĩnh."
+  },
+  "11": {
+    "status": "redraw",
+    "reason": "Icon trang bị v6 là minh họa mịn, v12 quá ít pixel thật làm mất vải/lá/vỏ cây. Cần vẽ lại icon; chưa chỉnh nhân vật hoặc lớp mặc trên người.",
+    "keep": [
+      7,
+      8,
+      25,
+      26,
+      27,
+      28
+    ],
+    "keepReason": "Phụ kiện v37 có silhouette pixel rõ và chi tiết đủ cho icon, chưa chỉnh lớp mặc."
+  },
+  "12": {
+    "status": "redraw",
+    "reason": "Trang bị v6/v12 và thú v6 lệch mật độ/chất liệu so với mẫu. Chỉ ghi nhận icon/ảnh sinh vật; không chỉnh nhân vật.",
+    "keep": [
+      25,
+      26,
+      27,
+      28,
+      33,
+      34
+    ],
+    "keepReason": "Phụ kiện và áo sói/thanh chắn v37/v40 có đường viền pixel, chất liệu và tương phản đọc rõ ở kích thước icon."
+  },
+  "13": {
+    "status": "redraw",
+    "reason": "Động vật v6 có chuyển sắc minh họa mịn, còn atlas v11 giảm chi tiết quá mạnh so với icon; cần bộ icon/world/atlas đồng nhất với mật độ pixel mới.",
+    "keep": [
+      2,
+      3,
+      4,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "keepReason": "Dơi và sinh vật hang v13/v35 có nét pixel rõ, hình phân biệt được. Chỉ rà phong cách tĩnh, chưa kiểm hoạt ảnh."
+  },
+  "14": {
+    "status": "redraw",
+    "reason": "Ảnh động vật v6 quá mịn và atlas v11 quá thô so với ảnh đại diện; cần vẽ theo cùng lưới và pivot.",
+    "keep": [
+      2,
+      3,
+      4,
+      8,
+      9,
+      10
+    ],
+    "keepReason": "Lươn hang và bộ ếch mới có hình pixel rõ; atlas có thể giữ cho đợt rà phong cách tĩnh."
+  },
+  "15": {
+    "status": "keep",
+    "reason": "Hiệu ứng dùng nét/hạt phát sáng nhỏ; không áp quy tắc texture vật thể đặc lên lớp FX. Đã xem toàn ảnh, chưa xác nhận thời gian/pha trộn khi chạy.",
+    "redraw": [
+      1,
+      12,
+      13,
+      14,
+      17
+    ],
+    "redrawReason": "Atlas sói quá thô; tia/fog/hồ mục/cầu vồng dùng mảng hoặc chuyển sắc mịn, cần bản FX pixel rõ hơn và kiểm lại khi pha trộn trong cảnh."
+  },
+  "16": {
+    "status": "redraw",
+    "reason": "Ảnh placeholder/hình học thô hoặc nguồn v6 mịn và bản v8 quá to hạt; cần đồng bộ với mẫu mới.",
+    "keep": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12,
+      17,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      33,
+      34,
+      35,
+      36
+    ],
+    "keepReason": "Mặt nền, FX hoặc icon nhỏ có độ hạt hợp vai trò; giữ cho rà soát tĩnh. Bộ phận mặc v4 chỉ ghi nhận, không chỉnh nhân vật."
+  },
+  "17": {
+    "status": "keep",
+    "reason": "Sprite mới/ảnh đồ vật có viền pixel rõ và đủ chi tiết ở tỷ lệ hiển thị.",
+    "redraw": [
+      7,
+      21,
+      22,
+      35
+    ],
+    "redrawReason": "Bướm và bóng sương quá thô; búp Sen Trăng đang dựng trên cành như hoa đất, cần sửa silhouette thành cây nổi tương ứng."
+  },
+  "18": {
+    "status": "keep",
+    "reason": "Sprite cảnh vật, cây non, công trình mới và lớp nền/FX có đường viền rõ; đã so với mẫu pixel.",
+    "redraw": [
+      6,
+      12,
+      13,
+      31,
+      32
+    ],
+    "redrawReason": "Slime/gốc cũ v3, kính thiên văn v39 và bàn v8 có khối thô hoặc chuyển sắc lệch bộ mẫu mới."
+  },
+  "19": {
+    "status": "redraw",
+    "reason": "Nguyên liệu động vật cũ v6/v12 không đồng bộ: bản mịn nhiều chuyển sắc, bản pixel mất chất liệu và có hình bó thịt/lông dùng hình tượng khó phân biệt. Bản vẽ hàng rào/đèn là hình placeholder.",
+    "keep": [
+      1,
+      2,
+      3,
+      6,
+      7
+    ],
+    "keepReason": "Lớp nền/FX, da sói trắng dùng nét pixel rõ và phù hợp vai trò."
+  },
+  "20": {
+    "status": "redraw",
+    "reason": "Nguồn nguyên liệu v6 quá mịn, bản v12 bị vỡ khối/mất hình tượng; cần vẽ lại và giữ icon/world cùng một nguồn.",
+    "keep": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "keepReason": "Nanh và đom đóm có hình pixel đủ rõ ở kích thước icon."
+  },
+  "21": {
+    "status": "redraw",
+    "reason": "Nguyên liệu động vật v6/v12 lệch mật độ pixel và chi tiết; cần vẽ lại theo mẫu mới.",
+    "keep": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "keepReason": "Đùi ếch và lông vàng có silhouette rõ, nét pixel phù hợp cho icon nhỏ."
+  },
+  "22": {
+    "status": "redraw",
+    "reason": "Các nguyên liệu v6 quá mịn hoặc v12 quá thô/mất hình; cần đồng bộ nguồn icon/world theo mẫu mới.",
+    "keep": [
+      6,
+      7,
+      8,
+      9,
+      16,
+      17,
+      24,
+      25,
+      26,
+      27
+    ],
+    "keepReason": "Nguyên liệu hang/Mục/vảy/da có viền pixel và dấu hiệu phân biệt rõ."
+  },
+  "23": {
+    "status": "redraw",
+    "reason": "Nguồn nguyên liệu v6 mịn như minh họa và bản v12 mất chi tiết, hạt lớn; cần vẽ lại.",
+    "keep": [
+      10,
+      11,
+      24,
+      25
+    ],
+    "keepReason": "Gỗ cổ và sáp ong có hình, chất liệu và nét pixel đủ rõ ở kích thước icon."
+  },
+  "24": {
+    "status": "redraw",
+    "reason": "Nguyên liệu thô v6/v12 không cùng mật độ/chất liệu với mẫu mới; cần vẽ lại ở lưới phù hợp kích thước icon.",
+    "keep": [
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "keepReason": "Nhựa đen, hoa chuông và bó cành có hình tượng và silhouette pixel đọc rõ."
+  },
+  "25": {
+    "status": "redraw",
+    "reason": "Ảnh thô v6 còn chuyển sắc minh họa và ảnh v12/v13 có khối lớn, làm mất mặt cắt/quặng/hạt giống. Cần redraw ở lưới vừa/nhỏ.",
+    "keep": [
+      1
+    ],
+    "keepReason": "Mảng đất sét nhỏ có silhouette bám đất rõ, có thể giữ làm bản tham chiếu cũ."
+  },
+  "26": {
+    "status": "redraw",
+    "reason": "Nguồn v6 quá mịn hoặc bản pixel v8/v12 quá giản lược; sợi/nấm/hạt và mặt quặng chưa đồng nhất với mẫu mới."
+  },
+  "27": {
+    "status": "redraw",
+    "reason": "Nguồn vật liệu v6 mịn, bản v12/v13 rút khối quá mạnh; cần đồng bộ lại vật liệu và độ hạt.",
+    "keep": [
+      8,
+      9,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "keepReason": "Mật và Lam Tinh/Nhựa Lam có đường viền và các mặt chất liệu pixel rõ, giữ cho icon nhỏ."
+  },
+  "28": {
+    "status": "redraw",
+    "reason": "Nguyên liệu v6/v12 còn chênh giữa minh họa mịn và pixel khối lớn. Rêu nguyên liệu cũ còn dạng bụi/khối, cần đồng bộ với thảm rêu tự nhiên đã vẽ mới.",
+    "keep": [
+      15,
+      16,
+      32
+    ],
+    "keepReason": "Sen Trăng nổi và mẫu quặng nhỏ có silhouette và chất liệu pixel đọc rõ."
+  },
+  "29": {
+    "status": "redraw",
+    "reason": "Nguyên liệu cũ dùng ảnh mịn v6 hoặc lưới quá thô v12; cần vẽ lại mặt chất liệu, sợi và hình dáng."
+  },
+  "30": {
+    "status": "redraw",
+    "reason": "Vật liệu v6/v12 lệch độ hạt và chuyển sắc so với mẫu pixel mới.",
+    "keep": [
+      21,
+      22
+    ],
+    "keepReason": "Nấm Mục có hình nấm và mặt dưới đọc rõ bằng nét pixel."
+  },
+  "31": {
+    "status": "redraw",
+    "reason": "Ảnh nguyên liệu v6 quá mịn, các bản v8/v12/v13 mất chi tiết, hạt quá lớn; cần vẽ lại nguồn chứ không chỉ phóng ảnh.",
+    "keep": [
+      4,
+      5,
+      33,
+      34,
+      35,
+      36
+    ],
+    "keepReason": "Nước linh và hạt/lúa v37 có nét pixel, hình tượng rõ ở kích thước icon."
+  },
+  "32": {
+    "status": "redraw",
+    "reason": "Nhà và vật liệu/nội thất v6 quá mịn; bản v8/v9 quá giản lược. Cần bộ nguồn và độ hạt đồng nhất với tiệm thuốc đã chốt.",
+    "keep": [
+      25,
+      26,
+      27,
+      28,
+      33,
+      34
+    ],
+    "keepReason": "Đe/thùng/cọc biên có silhouette, viền và chất liệu pixel rõ."
+  },
+  "33": {
+    "status": "redraw",
+    "reason": "Nội thất v6 dùng nét mịn, nhiều bản v9 vỡ khối/mất chi tiết chất liệu; cần vẽ lại ở mật độ vừa/nhỏ.",
+    "keep": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      23,
+      24,
+      25,
+      26,
+      35,
+      36
+    ],
+    "keepReason": "Giàn phơi, hàng rào/đèn v37, bàn/lò thủy tinh và bình đom đóm giữ được hình tượng pixel và chi tiết đủ đọc."
+  },
+  "34": {
+    "status": "redraw",
+    "reason": "Nội thất v6 mịn/v9 giản lược và cối xay nhỏ v37 chưa đồng bộ độ hạt/chất liệu với công trình chuẩn mới.",
+    "keep": [
+      5,
+      6,
+      7,
+      8,
+      21,
+      22,
+      23,
+      24,
+      33,
+      34
+    ],
+    "keepReason": "Bàn/trụ Ấn, đá lát, giàn thuộc da và giếng có silhouette và texture pixel đủ rõ."
+  },
+  "35": {
+    "status": "keep",
+    "reason": "Đạo cụ origin-life có viền pixel, chất liệu rõ; cánh cối xay được xét cùng thân, không yêu cầu hiện cánh cố định trong world sprite.",
+    "redraw": [
+      1,
+      2,
+      3,
+      4,
+      17,
+      20,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "redrawReason": "Bàn/khung phơi/lều cũ còn là ảnh mịn hoặc hình học thô; bộ quái dùng quá ít pixel thật và cần thêm chi tiết ở cùng tỷ lệ. Chưa sửa atlas/nhân vật."
+  },
+  "36": {
+    "status": "redraw",
+    "reason": "Quái có khối pixel quá lớn; tường/giếng thung lũng là placeholder và nhiều TNTN v6/v7 lệch độ hạt, giản lược thân/lá/đá.",
+    "keep": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16,
+      17,
+      32,
+      33,
+      34,
+      35
+    ],
+    "keepReason": "Ấn, tàn tích và cây/hoa huyền bí có đường viền, hình tượng rõ; hạt FX được đánh giá theo vai trò hiệu ứng."
+  },
+  "37": {
+    "status": "redraw",
+    "reason": "TNTN v6 có chi tiết mịn kiểu minh họa; v7/v13 giản lược thành đá/cụm lá quá to hạt, mất nhận diện từng vật liệu. Cần nguồn pixel vừa/nhỏ, không phóng lại ảnh cũ."
+  },
+  "38": {
+    "status": "redraw",
+    "reason": "Phần lớn TNTN v6/v7 lệch độ hạt và thiếu mặt cắt/lớp tán/lá rõ; cần vẽ lại đồng bộ theo kích thước thật của vật thể.",
+    "keep": [
+      2,
+      3,
+      32,
+      33,
+      34,
+      35
+    ],
+    "keepReason": "Cây chết đầm và các rễ có nét pixel, phân nhánh và chất liệu rõ; giữ hình tĩnh và pivot hiện có."
+  },
+  "39": {
+    "status": "redraw",
+    "reason": "Nấm/cây/quặng v6 còn minh họa mịn, bản v7/v13 có khối quá lớn, mất chi tiết lá và vật liệu.",
+    "keep": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "keepReason": "Ba cỡ Lam Tinh có các mặt pha lê pixel và silhouette rõ; các cỡ chia sẻ nhận diện hợp lý."
+  },
+  "40": {
+    "status": "redraw",
+    "reason": "TNTN v6/v7 lệch độ hạt; rêu cũ giống đống đá/bụi; Sen Trăng dựng như hoa đất. Cần vẽ lại nguồn để rõ từng chất liệu.",
+    "keep": [
+      6,
+      7
+    ],
+    "keepReason": "Thảm rêu mới vẽ thấp bám đất, mép tự nhiên, pixel nhỏ; icon/world lấy cùng nguồn, đúng tỷ lệ 2:1 và cùng alpha normal."
+  },
+  "41": {
+    "status": "redraw",
+    "reason": "TNTN v6 quá mịn, v7/v13 thiếu chi tiết/đọc thành khối lớn; cần vẽ lại theo mật độ và chất liệu mẫu mới.",
+    "keep": [
+      16,
+      17
+    ],
+    "keepReason": "Nấm Mục có viền pixel, phần mũ/thân/mặt dưới rõ."
+  },
+  "42": {
+    "status": "redraw",
+    "reason": "TNTN và dụng cụ cũ v6/v7/v8/v12/v14 lệch giữa ảnh mịn và khối quá lớn; cần nét chất liệu và mật độ pixel đồng bộ.",
+    "keep": [
+      26,
+      27,
+      32,
+      33
+    ],
+    "keepReason": "Cần câu/cung nâng cấp v40 giữ được cấu trúc, dây và thân pixel rõ ở kích thước icon."
+  },
+  "43": {
+    "status": "redraw",
+    "reason": "Dụng cụ v6 quá mịn hoặc các bản v8/v12 quá thô, dễ mất cán/lưỡi khi render. Cần icon/world theo cùng nguồn có mật độ nhỏ hơn.",
+    "keep": [
+      11,
+      12,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "keepReason": "Trượng rễ và bộ thép v10 có silhouette, dây quấn và lưỡi rõ bằng pixel."
+  },
+  "44": {
+    "status": "redraw",
+    "reason": "Vũ khí/công cụ cũ v4/v6/v8/v12 có nguồn mịn hoặc quá ít pixel thật, cần vẽ lại ở mật độ phù hợp. Chỉ đánh giá ảnh rời, chưa thay hình hoặc vị trí vũ khí trên nhân vật."
+  },
+  "45": {
+    "status": "redraw",
+    "reason": "Kiếm/giáo gỗ cũ mất chi tiết cán/lưỡi; lá bạc và bát đá v39 còn là hình placeholder. Cần vẽ lại cùng bộ mẫu pixel vừa/nhỏ."
+  }
+}

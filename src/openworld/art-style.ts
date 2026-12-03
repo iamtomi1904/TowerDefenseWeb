@@ -1,3 +1,4 @@
+import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
 /** Individually repainted natural resources, shared by the game and encyclopedia. */
 export const SIMPLE_NATURE_ART=[
   "nature_oak",
@@ -49,6 +50,8 @@ export const SIMPLE_NATURE_ART=[
   "nature_peat","nature_ice","nature_snow_berry","nature_crystal_geode"
 ] as const;
 export function natureArtDirectory(id:string):string{
+  const repainted=ORIGIN_LIFE_ART[id]?.world;
+  if(repainted)return repainted.slice(0,repainted.lastIndexOf('/')+1);
   if(['nature_ice','nature_snow_berry','nature_crystal_geode'].includes(id))return '/openworld-art/v13/world/';
   return (SIMPLE_NATURE_ART as readonly string[]).includes(id)?'/openworld-art/v7/world/':'/openworld-art/v6/world/';
 }

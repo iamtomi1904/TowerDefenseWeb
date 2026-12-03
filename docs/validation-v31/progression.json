@@ -69,7 +69,8 @@
       "furn_barrel",
       "furn_well",
       "furn_tanning_rack",
-      "fishing_rod_good"
+      "fishing_rod_good",
+      "compost"
     ],
     [
       "reed_mat",
@@ -201,6 +202,6 @@
     "boundary_stake",
     "firefly_jar"
   ],
-  "available": 320,
+  "available": 321,
   "lockedLater": []
 }

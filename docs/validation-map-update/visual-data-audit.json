@@ -1,0 +1,65 @@
+{
+  "seed": 20261125,
+  "method": "Actual TerrainField + shared placement predicate, before camera LOD or player-built exclusions. This is data review, not browser/GPU/FPS validation.",
+  "flowers": {
+    "instances": 4746,
+    "eligibleTiles": [
+      380,
+      1399
+    ],
+    "coreAndHeroCounts": [
+      925,
+      2678
+    ],
+    "densities": [
+      2.4342105263157894,
+      1.9142244460328806
+    ],
+    "blueShare": 0.6133586177833965,
+    "species": [
+      {
+        "id": "nature_blue_bell",
+        "count": 2022
+      },
+      {
+        "id": "lam_star",
+        "count": 889
+      },
+      {
+        "id": "nature_flax",
+        "count": 599
+      },
+      {
+        "id": "nature_rose",
+        "count": 361
+      },
+      {
+        "id": "nature_mint",
+        "count": 305
+      },
+      {
+        "id": "nature_cotton",
+        "count": 570
+      }
+    ]
+  },
+  "village": {
+    "yards": 25,
+    "styles": 8,
+    "minimumBuildingGap": 5.67721389925846,
+    "smokeSources": 14,
+    "services": 10,
+    "market": [
+      32,
+      26
+    ]
+  },
+  "authoredEnvironments": 26,
+  "mythicProfiles": 26,
+  "pending": [
+    "Actual browser rendering and shader compilation",
+    "Day/night/max-zoom screenshots",
+    "N9 performance comparison against baseline",
+    "Human visual review of N2/N5/N6/N7/N10/N12"
+  ]
+}

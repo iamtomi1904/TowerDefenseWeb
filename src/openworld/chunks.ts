@@ -1,8 +1,9 @@
 import {linkInstancedShadow,syncInstancedShadowBounds,updateInstancedShadowLight} from './instanced-shadows.ts';
 import {changedInstance} from './instance-upload.ts';
+import {enableGpuBillboard,setBillboardBasis} from './gpu-billboard.ts';
 import {buildPavers} from './base-dressing-view.ts';
 import {FrameJobs} from './frame-jobs.ts';
-import {PropBatch} from './prop-batch.ts';
+import {PropBatch,disposePropParts,solidPropBatchKey,type PropPart} from './prop-batch.ts';
 import {applyCloudShadows}from './cloud-shadows.ts';
 import {terrainFocus} from './terrain-materials.ts';
 import {unpackTerrain,type TerrainResult} from './terrain-job.ts';
@@ -48,9 +49,11 @@ interface ChunkData {
   group: THREE.Group;
   colliders: Collider[];
   harvestables: HarvestableProp[];
-  allocations:{batch:PropBatch;slots:number[]}[];
+  allocations:{key:string;batch:PropBatch;slots:number[]}[];
 }
 
+const SNOW_TINT=new THREE.Color('#dbe6f0');
+const DRY_TINT=new THREE.Color('#dbc28a');
 export class ChunkManager {
   readonly chunkCols = 14;
   viewRadius = 2; // 5x5 chunks = 70x70 tiles active around player
@@ -58,13 +61,15 @@ export class ChunkManager {
 
   private field: TerrainField;
   private rules: PropRule[];
-  private buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]};
+  private buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: PropPart[]};
   private billboardRotation = new THREE.Quaternion();
   readonly removed = new Set<string>();
   readonly generator: WorldPropGenerator;
   private shorePlants:ShorePlantGenerator;
   private worker:Worker|null=null;private inFlight=new Set<string>();private ready=new Map<string,TerrainResult>();private wanted=new Set<string>();readonly generationTimes:number[]=[];private frameIndex=0;
   private installs=new FrameJobs();
+  private dirtyBounds=new Map<string,PropBatch>();
+  private templates=new Map<string,{parts:PropPart[];solid:boolean}>();
   private windowOrigin="";private windowPlan:ReturnType<typeof planChunkWindow>=[];
   private pending = 0;private batches=new Map<string,PropBatch>();private colliderCache:Collider[]|null=null;private playerX=0;private playerZ=0;
   private actions = new ActionClock<HarvestAction>(0.22);
@@ -81,7 +86,7 @@ export class ChunkManager {
   constructor(
     field: TerrainField,
     rules: PropRule[],
-    buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: {geometry: THREE.BufferGeometry; material: THREE.Material; isOutline?: boolean; billboard?: boolean; groundShadow?: boolean}[]},
+    buildTemplate: (kind: PropKind, rule: PropRule, visualKind?:string) => {parts: PropPart[]},
     exclude: (x: number, z: number) => boolean = () => false
   ) {
     this.field = field;
@@ -121,6 +126,10 @@ export class ChunkManager {
 
   faceCamera(camera: THREE.Camera): void {
     camera.getWorldQuaternion(this.billboardRotation);
+    if(this.field.preset.forestLandscape){
+      setBillboardBasis(this.billboardRotation);
+      return;
+    }
     {
       this.root.traverse(obj => {
         if (!(obj instanceof THREE.InstancedMesh) || !obj.userData.billboard) return;
@@ -129,18 +138,27 @@ export class ChunkManager {
     }
   }
 
+  private readonly spriteShadows=new Set<THREE.InstancedMesh>();
+  private trackShadow(mesh:THREE.InstancedMesh){
+    if(this.spriteShadows.has(mesh))return;
+    this.spriteShadows.add(mesh);
+    mesh.addEventListener('dispose',()=>this.spriteShadows.delete(mesh));
+  }
+
   updateSpriteShadows(toLight:THREE.Vector3,opacity:number):void{
     updateInstancedShadowLight(toLight,this.playerX,this.playerZ);
-    this.root.traverse(obj=>{if(!(obj instanceof THREE.InstancedMesh))return;const source=obj.userData.shadowSource as THREE.InstancedMesh|undefined;if(!source)return;
+    for(const obj of this.spriteShadows){
+      const source=obj.userData.shadowSource as THREE.InstancedMesh;
       linkInstancedShadow(obj,source);(obj.material as THREE.MeshBasicMaterial).opacity=opacity;obj.visible=opacity>.005&&!obj.userData.farShadow;
       if(obj.userData.shadowVersion!==source.instanceMatrix.version){syncInstancedShadowBounds(obj,source);obj.userData.shadowVersion=source.instanceMatrix.version;}
-    });
+    }
   }
 
   regrow(id:string,x:number,z:number):void{this.removed.delete(id);const size=this.chunkCols*this.field.preset.tileSize,key=Math.floor(x/size)+','+Math.floor(z/size),chunk=this.chunks.get(key);if(chunk){this.installs.cancel(key);this.releaseChunk(chunk);this.chunks.delete(key);}}
   get pendingChunkCount(): number {return this.pending;}
 
   update(playerX: number, playerZ: number): void {
+    const moved=this.playerX!==playerX||this.playerZ!==playerZ;
     this.playerX=playerX;this.playerZ=playerZ;
     const chunkWorldSize = this.chunkCols * this.field.preset.tileSize;
     const origin=Math.floor(playerX/chunkWorldSize)+','+Math.floor(playerZ/chunkWorldSize)+':'+this.viewRadius;
@@ -159,7 +177,33 @@ export class ChunkManager {
     if(this.worker){for(const job of missing){if(this.inFlight.size>=2)break;if(this.inFlight.has(job.key)||this.ready.has(job.key))continue;this.inFlight.add(job.key);this.worker.postMessage({key:job.key,cx:job.cx,cz:job.cz,cols:this.chunkCols,preset:this.field.preset,seed:this.field.seed,foundations:this.field.foundations,rules:this.rules});}const available=missing.find(c=>this.ready.has(c.key));if(available){const result=this.ready.get(available.key)!;this.ready.delete(available.key);this.installs.add(available.key,this.loadChunkSteps(available.cx,available.cz,available.key,result));}}
     else if (next) this.installs.add(next.key,this.loadChunkSteps(next.cx,next.cz,next.key));
     this.installs.run(2);
-    if(++this.frameIndex%20===0){const maxShadow=chunkWorldSize*1.7;for(const chunk of this.chunks.values()){const distance=Math.hypot((chunk.cx+.5)*chunkWorldSize-playerX,(chunk.cz+.5)*chunkWorldSize-playerZ);chunk.group.traverse(o=>{if(o instanceof THREE.Mesh){if(o.userData.shadowSource)o.userData.farShadow=distance>maxShadow;if(o.userData.groundCover)o.visible=distance<chunkWorldSize*2.4;}});}}
+    for(const [key,batch] of this.dirtyBounds){
+      if(batch.empty){
+        batch.dispose(false);
+        this.batches.delete(key);
+      }else{
+        batch.refreshBounds();
+        if(!moved)batch.updateDetail(playerX,playerZ);
+      }
+    }
+    this.dirtyBounds.clear();
+    if(moved)for(const batch of this.batches.values())batch.updateDetail(playerX,playerZ);
+    if(++this.frameIndex%20===0){
+      for(const chunk of this.chunks.values()){
+        const distance=Math.hypot((chunk.cx+.5)*chunkWorldSize-playerX,(chunk.cz+.5)*chunkWorldSize-playerZ);
+        const farShadow=distance>chunkWorldSize*1.7,showCover=distance<chunkWorldSize*2.4;
+        const state=chunk.group.userData;
+        if(state.farShadow===farShadow&&state.showCover===showCover&&state.detailChildCount===chunk.group.children.length)continue;
+        chunk.group.traverse(object=>{
+          if(!(object instanceof THREE.Mesh))return;
+          if(object.userData.shadowSource)object.userData.farShadow=farShadow;
+          if(object.userData.groundCover)object.visible=showCover;
+        });
+        state.farShadow=farShadow;
+        state.showCover=showCover;
+        state.detailChildCount=chunk.group.children.length;
+      }
+    }
     this.pending = missing.length+this.installs.size;
   }
 
@@ -170,6 +214,25 @@ export class ChunkManager {
       for (const col of c.colliders) out.push(col);
     }
     return this.colliderCache=out;
+  }
+
+  getNearbyColliders(x: number, z: number, reach: number): Collider[] {
+    const size = this.chunkCols * this.field.preset.tileSize;
+    // Include neighboring chunks because the radius of a prop extends past its tile.
+    const padding = reach + 5;
+    const local: Collider[] = [];
+    if (Math.abs(x) < padding && Math.abs(z) < padding) local.push({x: 0, z: 0, radius: 1.35});
+    for (let cx = Math.floor((x-padding)/size); cx <= Math.floor((x+padding)/size); cx++) {
+      for (let cz = Math.floor((z-padding)/size); cz <= Math.floor((z+padding)/size); cz++) {
+        const chunk = this.chunks.get(cx + ',' + cz);
+        if (!chunk) continue;
+        for (const collider of chunk.colliders) {
+          const range = reach + collider.radius;
+          if (Math.abs(collider.x - x) <= range && Math.abs(collider.z - z) <= range) local.push(collider);
+        }
+      }
+    }
+    return local;
   }
 
   hoverAt(x:number,z:number):{x:number;z:number}|null{const size=this.chunkCols*this.field.preset.tileSize,cx=Math.floor(x/size),cz=Math.floor(z/size);let best:HarvestableProp|null=null,distance=2;for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const p of this.chunks.get((cx+dx)+','+(cz+dz))?.harvestables??[]){const d=Math.hypot(p.x-x,p.z-z);if(!p.harvested&&d<distance){best=p;distance=d;}}return best;}
@@ -292,42 +355,75 @@ export class ChunkManager {
     }
     yield;const dummy = new THREE.Object3D();
 
+    const byKind = new Map<string,typeof generated>();
+    for (const item of generated) {
+      if (this.removed.has(item.id) || this.exclude(item.x, item.z)) continue;
+      const list = byKind.get(item.kind);
+      if (list) list.push(item);
+      else byKind.set(item.kind, [item]);
+    }
     for (const rule of this.rules) {
-      const items = generated.filter(item => item.kind === rule.kind && !this.removed.has(item.id) && !this.exclude(item.x, item.z));
+      const items = byKind.get(rule.kind);
+      if (!items?.length) continue;
       for (const item of items) {
         if (rule.colliderRadius > 0) colliders.push({x: item.x, z: item.z, radius: rule.colliderRadius * item.scale});
       }
 
-      if (items.length === 0) continue;
-
       const visualKind=rule.kind==='nature_pine'&&this.field.biomeAt((cx+.5)*chunkWorldSize,(cz+.5)*chunkWorldSize).weights.taiga>.55?'nature_snow_pine':rule.kind;
-      let batch=this.field.preset.forestLandscape?this.batches.get(visualKind):undefined;
-      if(this.field.preset.forestLandscape&&!batch){batch=new PropBatch(this.buildTemplate(rule.kind,rule,visualKind).parts);this.batches.set(visualKind,batch);this.root.add(batch.root);}
-      const slots=batch?batch.reserve(items.length):items.map((_,i)=>i);if(batch)allocations.push({batch,slots});
+      let batch:PropBatch|undefined;
+      let batchKey=visualKind;
+      if(this.field.preset.forestLandscape){
+        let template=this.templates.get(visualKind);
+        if(!template){
+          const parts=this.buildTemplate(rule.kind,rule,visualKind).parts;
+          for(const part of parts)if(part.billboard)enableGpuBillboard(part.material);
+          template={parts,solid:parts.every(part=>!part.billboard&&!part.groundShadow)};
+          this.templates.set(visualKind,template);
+        }
+        if(template.solid)batchKey=solidPropBatchKey(visualKind,cx,cz);
+        batch=this.batches.get(batchKey);
+        if(!batch){
+          batch=new PropBatch(template.parts,template.solid?16:64);
+          this.batches.set(batchKey,batch);
+          this.root.add(batch.root);
+        }
+      }
+      const slots=batch?batch.reserve(items.length):items.map((_,i)=>i);
+      if(batch)allocations.push({key:batchKey,batch,slots});
       const instMeshes:THREE.InstancedMesh[]=batch?.meshes??[];
       if(!batch){let spriteSource:THREE.InstancedMesh|undefined;for(const part of this.buildTemplate(rule.kind,rule,visualKind).parts){const inst=new THREE.InstancedMesh(part.geometry,part.material,items.length);inst.userData.billboard=!!part.billboard;if(part.billboard){inst.layers.set(SPRITE_LIGHT_LAYER);spriteSource=inst;}if(part.groundShadow&&spriteSource){inst.userData.shadowSource=spriteSource;linkInstancedShadow(inst,spriteSource);}inst.castShadow=!part.isOutline&&!part.billboard&&!part.groundShadow&&rule.kind!=='mushroom';inst.receiveShadow=!part.isOutline&&!part.groundShadow;chunkGroup.add(inst);instMeshes.push(inst);}}
-      for(const inst of instMeshes){
-        if(inst.userData.shadowSource)continue;
-        for (let i = 0; i < items.length; i++) {
-          const it = items[i];
-          dummy.position.set(it.x, it.y, it.z);
-          if (inst.userData.billboard) dummy.quaternion.copy(this.billboardRotation);
-          else dummy.rotation.set(0, it.rotY, 0);
-          const appearance=forestAppearance(it.id,it.kind);
-          dummy.scale.set(it.scale*appearance.width,it.scale*appearance.height,it.scale);
+      const parts=instMeshes.filter(inst=>{
+        if(!inst.userData.shadowSource)return true;
+        this.trackShadow(inst);
+        return false;
+      });
+      for(const [i,it] of items.entries()){
+        const appearance=forestAppearance(it.id,it.kind);
+        dummy.position.set(it.x,it.y,it.z);
+        dummy.scale.set(it.scale*appearance.width,it.scale*appearance.height,it.scale);
+        let tint:THREE.Color|undefined;
+        for(const inst of parts){
           if(inst.userData.billboard){
-            const tint=new THREE.Color().setRGB(...appearance.tint);const biome=this.field.biomeAt(it.x,it.z,it.y);tint.lerp(new THREE.Color('#dbe6f0'),biome.weights.taiga*.45).lerp(new THREE.Color('#dbc28a'),biome.weights.dry*.24);
+            dummy.quaternion.copy(this.billboardRotation);
+            if(!tint){
+              const {weights}=this.field.biomeAt(it.x,it.z,it.y);
+              tint=new THREE.Color().setRGB(...appearance.tint)
+                .lerp(SNOW_TINT,weights.taiga*.45).lerp(DRY_TINT,weights.dry*.24);
+            }
             inst.setColorAt(slots[i],tint);
-            const bases=(inst.userData.baseTints??=[]) as THREE.Color[];bases[slots[i]]=tint;
-          }
+            (inst.userData.baseTints??=[])[slots[i]]=tint;
+          }else dummy.rotation.set(0,it.rotY,0);
           dummy.updateMatrix();
-          inst.setMatrixAt(slots[i], dummy.matrix);changedInstance(inst,slots[i],true);
+          inst.setMatrixAt(slots[i],dummy.matrix);
+          changedInstance(inst,slots[i],true);
         }
+      }
+      for(const inst of parts){
         inst.instanceMatrix.needsUpdate = true;
         if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
       }
 
-      batch?.refreshBounds();
+      if(batch)this.dirtyBounds.set(batchKey,batch);
       for (let i = 0; i < items.length; i++) {
         harvestables.push({
           id: items[i].id,
@@ -350,7 +446,10 @@ export class ChunkManager {
     for (const chunk of this.chunks.values()) {
       this.releaseChunk(chunk);
     }
-    this.chunks.clear();for(const batch of this.batches.values())batch.dispose();this.batches.clear();
+    this.chunks.clear();
+    for(const batch of this.batches.values())batch.dispose(false);
+    for(const template of this.templates.values())disposePropParts(template.parts);
+    this.batches.clear();this.templates.clear();this.dirtyBounds.clear();
     this.topMat.map?.dispose();
     this.sideMat.map?.dispose();
     this.stairMat.map?.dispose();
@@ -362,7 +461,11 @@ export class ChunkManager {
   }
 
   private releaseChunk(chunk: ChunkData): void {
-    this.colliderCache=null;for(const allocation of chunk.allocations)allocation.batch.release(allocation.slots);
+    this.colliderCache=null;
+    for(const {key,batch,slots} of chunk.allocations){
+      batch.release(slots,false);
+      this.dirtyBounds.set(key,batch);
+    }
     this.root.remove(chunk.group);
     for (const prop of chunk.harvestables) this.actions.cancel(prop.id);
     const geometries = new Set<THREE.BufferGeometry>();

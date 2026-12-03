@@ -1,0 +1,11 @@
+{
+  "asset": "mother-tree-v2",
+  "method": "Built-in ImageGen and hard-alpha nearest-neighbour bake",
+  "prompt": "Design an original fine-pixel-art ancient Mother Tree for a cozy isometric forest game. The reference pharmacy image is for square pixel granularity and palette discipline only. A single tall broad venerable woodland tree from a 35-degree elevated three-quarter view. Solid recognizable trunk with twisting gray-brown ochre bark tapering into three hefty spreading branches that visibly support a broad asymmetric tiered crown of many dense clusters of small muted sage, forest green and warm yellow-green foliage. Large separate buttress roots radiate outward across the bottom. A vertical oval weathered hollow in lower trunk framed naturally by ringing bark, with very subtle teal-green bioluminescent fungus near it and a few warm pinprick lights; the tree itself is living and noble. Keep open negative space between some branch forks and crowns. Ancient oak-like proportions and beautiful rough fractures in bark. Directional light above-left. Fine visible square pixel stair steps like the reference, deliberate small crisp colour clusters, no alias-smoothed outlines and no giant block pixels, not low-poly geometry. No glow across the edges, no stairway, no people, no ladder, no constructed house elements, no cables or signs. Isolated ONLY the entire tree with all roots enclosed and generous transparent padding. True transparent background, no shadow painted onto the ground, no horizon, no platform. Reproducible as a hand-drawn approximately 320-pixel-high native sprite, no text.",
+  "source": "docs/art-map-upgrade/sources/mother-tree-v2.png",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "runtime": "public/openworld-art/origin-life/world/mother-tree-v2.png",
+  "width": 374,
+  "height": 357,
+  "foot": 0.9915966386554622
+}

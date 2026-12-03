@@ -8,15 +8,19 @@ test('adventure.html preserves all controller/save-slot IDs and includes redesig
   const js = await fs.readFile('public/adventure-start.js', 'utf8');
 
   const requiredIds = [
-    'adventure-menu', 'menu-title', 'menu-description', 'avatar-select',
+    'adventure-menu', 'start-step-slots', 'start-step-character',
+    'menu-title', 'menu-description', 'avatar-select',
     'save-slot-panel', 'save-slot-help', 'save-slots', 'save-slot-message',
-    'play-adventure', 'new-adventure', 'delete-adventure-slot', 'play-test-mode',
-    'save-adventure',
+    'play-adventure', 'new-adventure', 'goto-create-step', 'back-to-slots', 'confirm-new-adventure',
+    'delete-adventure-slot', 'play-test-mode', 'save-adventure',
   ];
   for (const id of requiredIds) {
     assert.ok(html.includes(`id="${id}"`), `Missing #${id} in adventure.html`);
   }
-  assert.ok(html.includes('data-avatar="human"') && html.includes('data-avatar="hooded"'), 'Missing visual companion cards');
+  for (const av of ['lam', 'phong']) {
+    assert.ok(html.includes(`data-avatar="${av}"`), `Missing companion card for ${av}`);
+  }
+  for(const retired of ['human','hooded'])assert.ok(!html.includes(`data-avatar="${retired}"`)&&!html.includes(`value="${retired}"`));
   assert.ok(html.includes('start-micro'), 'Missing micro text below start UI components');
   assert.ok(!html.includes('—'), 'adventure.html must not contain em dash (—)');
   assert.ok(!/\b(Inter|Instrument Serif|Geist|monospace)\b/i.test(css), 'adventure-start.css must not use banned fonts');

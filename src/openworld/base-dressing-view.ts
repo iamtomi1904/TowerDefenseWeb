@@ -1,7 +1,14 @@
 import * as THREE from 'three';
+import {paintedFenceGeometry,paintedFenceMaterial} from './painted-fence.ts';
 import {fenceMask,cellKey,pathTile,pickLights,lampPoolAlpha} from './base-dressing.ts';
 export interface LampPoint{x:number;y:number;z:number;id:string}
-export function buildFence(mask:number){const root=new THREE.Group(),material=new THREE.MeshStandardMaterial({color:'#8c5637',roughness:1});const add=(w:number,h:number,d:number,x:number,y:number,z:number)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;root.add(m);};add(.23,1.4,.23,0,.7,0);for(const [bit,x,z]of [[1,0,-1],[2,1,0],[4,0,1],[8,-1,0]])if(mask&bit)for(const y of [.45,1.05])add(x?1.1:.13,.13,z?1.1:.13,x*.5,y,z*.5);return root;}
+export function buildFence(mask:number){
+ const root=new THREE.Group(),material=paintedFenceMaterial();
+ const add=(width:number,x:number,z:number,angle:number,postOnly=false)=>{const panel=new THREE.Mesh(paintedFenceGeometry(width,1.4,postOnly),material);panel.position.set(x,0,z);panel.rotation.y=angle;panel.layers.set(1);panel.userData.paintedFence=true;root.add(panel);};
+ for(const [bit,x,z]of [[1,0,-1],[2,1,0],[4,0,1],[8,-1,0]])if(mask&bit)add(1.1,x*.5,z*.5,x?0:Math.PI/2);
+ if(!(mask&15)){add(.23,0,0,0,true);add(.23,0,0,Math.PI/2,true);}
+ return root;
+}
 /** Small irregular stones, instanced across the entire path rather than one mesh per paver. */
 export function buildPavers(cells:readonly {x:number;y:number;z:number}[],seed:number,spacing=1){const geometry=new THREE.BoxGeometry(.75,.045,.68),mat=new THREE.MeshStandardMaterial({roughness:1}),mesh=new THREE.InstancedMesh(geometry,mat,cells.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),c=new THREE.Color(),scale=new THREE.Vector3();let i=0;for(const p of cells){const t=pathTile(seed,Math.floor(p.x/spacing),Math.floor(p.z/spacing));if(t.skip)continue;scale.set(spacing*(.78+t.variant*.07),1,spacing*(.8+(2-t.variant)*.06));q.setFromAxisAngle(new THREE.Vector3(0,1,0),t.variant*.035);m.compose(new THREE.Vector3(p.x+t.jx,p.y+.035,p.z+t.jz),q,scale);mesh.setMatrixAt(i,m);mesh.setColorAt(i,c.set(['#a7a99c','#bfaa9b','#c6b9a2'][t.variant]));i++;}mesh.count=i;mesh.receiveShadow=true;return mesh;}
 export class OutdoorLamps {

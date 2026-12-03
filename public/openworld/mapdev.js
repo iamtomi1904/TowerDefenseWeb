@@ -1,83 +1,105 @@
-import { M as e, _ as t, a as n, bi as r, n as i, t as a, v as o } from "./difficulty-b8HDDZ8_.js";
-import { n as s, t as c } from "./cave-sites-CPkSIXxz.js";
+import { N as e, a as t, gi as n, n as r, t as i, v as a, wi as o, y as s } from "./difficulty-CSVbBzxm.js";
+import { n as c, t as l } from "./cave-sites-BgVkP3q6.js";
 // src/openworld/mapdev.ts
-var l = document.querySelector("canvas"), u = l.getContext("2d"), d = document.querySelector("output"), f = document.querySelector("input"), p = new URLSearchParams(location.search).get("seed");
-p && Number.isSafeInteger(Number(p)) && (f.value = p);
-var m = {
+var u = document.querySelector("canvas"), d = u.getContext("2d"), f = document.querySelector("output"), p = document.querySelector("input"), m = new URLSearchParams(location.search).get("seed");
+m && Number.isSafeInteger(Number(m)) && (p.value = m);
+var h = {
 	temperate: "#78b953",
 	taiga: "#becdbb",
 	dry: "#d3bd75",
 	wetland: "#557d58",
 	highland: "#998c7b",
 	coast: "#b3c3a2"
-}, h = !1;
-function g(e) {
+}, g = !1;
+function _(e) {
 	let t = e?.filter((e) => !e.reached) ?? [];
-	return t.length ? " · Chưa đến bằng đường bộ: " + t.map((e) => (r.find((t) => t.id === e.id)?.name ?? e.id) + (e.id === "lm:l08" ? " (đảo giữa hồ, cần bơi)" : "")).join(", ") : "";
+	return t.length ? " · Chưa đến bằng đường bộ: " + t.map((e) => (o.find((t) => t.id === e.id)?.name ?? e.id) + (e.id === "lm:l08" ? " (đảo giữa hồ, cần bơi)" : "")).join(", ") : "";
 }
-async function _() {
-	if (h) return;
-	h = !0;
-	let p = document.querySelector("button");
-	p.disabled = !0;
-	let _ = Number(f.value) | 0, v = new o({
-		...t["video-grove"].terrain,
+async function v() {
+	if (g) return;
+	g = !0;
+	let m = document.querySelector("button");
+	m.disabled = !0;
+	let v = Number(p.value) | 0, y = new s({
+		...a["video-grove"].terrain,
 		forestLandscape: !0,
 		generationVersion: 2,
-		chapterOne: !0
-	}, _), y = new n(v), b = 3008, x = performance.now(), S = {}, C = 0;
-	u.fillStyle = "#1b2925", u.fillRect(0, 0, l.width, l.height);
-	let w = /* @__PURE__ */ new Float32Array(35344);
+		chapterOne: !0,
+		maxHeight: 16,
+		hasRiver: !0
+	}, v), b = new t(y), x = 3008, S = performance.now(), C = {}, w = 0;
+	d.fillStyle = "#1b2925", d.fillRect(0, 0, u.width, u.height);
+	let T = /* @__PURE__ */ new Float32Array(35344);
 	for (let e = 0; e < 188; e++) {
 		for (let t = 0; t < 188; t++) {
-			let n = (t - 94) * 16, r = (e - 94) * 16, i = v.heightAt(n, r), a = v.biomeAt(n, r).id;
-			w[e * 188 + t] = i, S[a] = (S[a] ?? 0) + 1, i < v.preset.waterLevel && C++, u.fillStyle = i < v.preset.waterLevel ? i < v.preset.waterLevel - 1 ? "#347e8a" : "#71aaa9" : m[a], u.fillRect(t * 4, e * 4, 4, 4);
+			let n = (t - 94) * 16, r = (e - 94) * 16, i = y.heightAt(n, r), a = y.biomeAt(n, r).id;
+			T[e * 188 + t] = i, C[a] = (C[a] ?? 0) + 1, i < y.preset.waterLevel && w++, d.fillStyle = i < y.preset.waterLevel ? i < y.preset.waterLevel - 1 ? "#347e8a" : "#71aaa9" : h[a], d.fillRect(t * 4, e * 4, 4, 4);
 		}
-		e % 12 == 0 && (d.textContent = "Đang dựng " + Math.round(e / 188 * 100) + "%…", await new Promise((e) => requestAnimationFrame(() => e())));
+		e % 12 == 0 && (f.textContent = "Đang dựng " + Math.round(e / 188 * 100) + "%…", await new Promise((e) => requestAnimationFrame(() => e())));
 	}
-	let T = /* @__PURE__ */ new Map();
+	let E = /* @__PURE__ */ new Map();
 	for (let e = -1500; e <= 1500; e += 256) for (let t = -1500; t <= 1500; t += 256) {
-		for (let n of v.towns.around(e, t)) v.townEligible(n) && T.set(n.id, {
+		for (let n of y.towns.around(e, t)) y.townEligible(n) && E.set(n.id, {
 			...n,
 			kind: "town"
 		});
-		for (let n of c(_, e, t, v)) T.set("cave:" + n.x + ":" + n.z, {
+		for (let n of l(v, e, t, y)) E.set("cave:" + n.x + ":" + n.z, {
 			...n,
 			kind: "cave"
 		});
-		for (let n of y.around(e, t)) T.set(n.id, n);
-		for (let n of s(_, e, t, v)) T.set(n.id, n);
+		for (let n of b.around(e, t)) E.set(n.id, n);
+		for (let n of c(v, e, t, y)) E.set(n.id, n);
 	}
-	for (let e of a.slice(1)) {
+	for (let e of i.slice(1)) {
 		let t = e.from / 16 * 4;
-		u.strokeStyle = [
+		d.strokeStyle = [
 			"",
 			"#c3dc8b",
 			"#d3ca78",
 			"#df9e65",
 			"#d06d75"
-		][e.id], u.lineWidth = 1, u.setLineDash([5, 4]), u.beginPath(), u.arc(376, 376, t, 0, Math.PI * 2), u.stroke(), u.fillStyle = u.strokeStyle, u.font = "10px system-ui", u.fillText("Vòng " + e.id, 376 + t + 3, 376);
+		][e.id], d.lineWidth = 1, d.setLineDash([5, 4]), d.beginPath(), d.arc(376, 376, t, 0, Math.PI * 2), d.stroke(), d.fillStyle = d.strokeStyle, d.font = "10px system-ui", d.fillText("Vòng " + e.id, 376 + t + 3, 376);
 	}
-	u.setLineDash([]);
-	for (let e of r) T.set(e.id, {
+	d.setLineDash([]);
+	for (let e of o) E.set(e.id, {
 		x: e.x,
 		z: e.z,
 		kind: "landmark"
 	});
-	for (let e of T.values()) {
-		let t = (e.x + b / 2) / 16 * 4, n = (e.z + b / 2) / 16 * 4;
-		t < 0 || n < 0 || t > 752 || n > 752 || (u.fillStyle = e.kind === "town" ? "#ffd27d" : e.kind === "cave" ? "#673c85" : e.kind === "waystone" ? "#d5ffef" : "#bfdcec", u.fillRect(t - 2, n - 2, e.kind === "town" ? 7 : 4, e.kind === "town" ? 7 : 4));
+	for (let e of E.values()) {
+		let t = (e.x + x / 2) / 16 * 4, n = (e.z + x / 2) / 16 * 4;
+		t < 0 || n < 0 || t > 752 || n > 752 || (d.fillStyle = e.kind === "town" ? "#ffd27d" : e.kind === "cave" ? "#673c85" : e.kind === "waystone" ? "#d5ffef" : "#bfdcec", d.fillRect(t - 2, n - 2, e.kind === "town" ? 7 : 4, e.kind === "town" ? 7 : 4));
 	}
-	u.font = "bold 11px system-ui", u.textAlign = "left";
-	for (let e of r) {
-		let t = (e.x + b / 2) / 16 * 4, n = (e.z + b / 2) / 16 * 4;
-		u.strokeStyle = v.heightAt(e.x, e.z) < v.waterLevelAt(e.x, e.z) ? "#ff6455" : e.waterBias === void 0 ? "#c8ffe8" : "#78d6ec", u.beginPath(), u.arc(t, n, Math.max(2, e.areaRadius / 16 * 4), 0, Math.PI * 2), u.stroke(), u.fillStyle = "#142b25", u.fillRect(t + 4, n - 12, 38, 14), u.fillStyle = "#e7ffee", u.fillText(e.code, t + 6, n - 1), e.danger !== void 0 && (u.strokeStyle = "#ec7a9b", u.setLineDash([3, 2]), u.beginPath(), u.arc(t, n, Math.max(60, e.areaRadius) / 16 * 4, 0, Math.PI * 2), u.stroke(), u.setLineDash([]));
+	d.font = "bold 11px system-ui", d.textAlign = "left";
+	for (let e of o) {
+		let t = (e.x + x / 2) / 16 * 4, n = (e.z + x / 2) / 16 * 4;
+		if (d.strokeStyle = y.heightAt(e.x, e.z) < y.waterLevelAt(e.x, e.z) ? "#ff6455" : e.waterBias === void 0 ? "#c8ffe8" : "#78d6ec", d.beginPath(), d.arc(t, n, Math.max(2, e.areaRadius / 16 * 4), 0, Math.PI * 2), d.stroke(), d.fillStyle = "#142b25", d.fillRect(t + 4, n - 12, 38, 14), d.fillStyle = "#e7ffee", d.fillText(e.code, t + 6, n - 1), document.getElementById("qa-visual")?.checked) {
+			for (let [r, i, a] of [
+				[
+					e.visualRadius ?? 0,
+					"#fff2d0",
+					[]
+				],
+				[
+					e.heroRadius ?? 0,
+					"#f1ba58",
+					[3, 2]
+				],
+				[
+					e.fadeRadius ?? 0,
+					"#72d2ed",
+					[1, 3]
+				]
+			]) d.strokeStyle = i, d.setLineDash([...a]), d.beginPath(), d.arc(t, n, r / 16 * 4, 0, Math.PI * 2), d.stroke();
+			d.setLineDash([]);
+		}
+		e.danger !== void 0 && (d.strokeStyle = "#ec7a9b", d.setLineDash([3, 2]), d.beginPath(), d.arc(t, n, Math.max(60, e.areaRadius) / 16 * 4, 0, Math.PI * 2), d.stroke(), d.setLineDash([]));
 	}
-	let E = document.getElementById("authored-sites");
-	E || (E = document.createElement("section"), E.id = "authored-sites", l.after(E)), E.replaceChildren();
-	let D = document.createElement("h2");
-	D.textContent = "21 địa danh chính · 26 điểm đặt theo spec v4", E.append(D);
-	let O = document.createElement("table"), k = document.createElement("tr");
+	let D = document.getElementById("authored-sites");
+	D || (D = document.createElement("section"), D.id = "authored-sites", u.after(D)), D.replaceChildren();
+	let O = document.createElement("h2");
+	O.textContent = "21 địa danh chính · 26 điểm · thiết kế hình ảnh mới", D.append(O);
+	let k = document.createElement("table"), A = document.createElement("tr");
 	for (let e of [
 		"Mã",
 		"Địa danh",
@@ -85,54 +107,62 @@ async function _() {
 		"Cao độ",
 		"Biome",
 		"Vòng",
-		"Nền"
+		"Nền",
+		"Rc / Rh / Rt",
+		"Mật độ lõi → vành"
 	]) {
 		let t = document.createElement("th");
-		t.textContent = e, k.append(t);
+		t.textContent = e, A.append(t);
 	}
-	O.append(k);
-	for (let t of r) {
-		let n = document.createElement("tr");
-		for (let r of [
+	k.append(A);
+	for (let t of o) {
+		let i = document.createElement("tr");
+		for (let a of [
 			t.code,
 			t.name,
 			t.x + ", " + t.z,
-			v.heightAt(t.x, t.z).toFixed(2),
-			e[v.biomeAt(t.x, t.z).id],
-			String(i(t.x, t.z).id),
-			v.heightAt(t.x, t.z) < v.waterLevelAt(t.x, t.z) ? "⚠ Tâm dưới nước" : "Đất khô"
+			y.heightAt(t.x, t.z).toFixed(2),
+			e[y.biomeAt(t.x, t.z).id],
+			String(r(t.x, t.z).id),
+			y.heightAt(t.x, t.z) < y.waterLevelAt(t.x, t.z) ? "⚠ Tâm dưới nước" : "Đất khô",
+			[
+				t.visualRadius,
+				t.heroRadius,
+				t.fadeRadius
+			].join(" / "),
+			n.filter((e) => e.code.split(":")[0] === t.code).map((e) => (e.category ?? "hoa") + ": " + e.corePerTile + " → " + e.heroPerTile).join("; ")
 		]) {
 			let e = document.createElement("td");
-			e.textContent = r, n.append(e);
+			e.textContent = a, i.append(e);
 		}
-		O.append(n);
+		k.append(i);
 	}
-	E.append(O);
-	let A = "Seed " + _ + " · " + Math.round(performance.now() - x) + " ms · Nước " + (C / w.length * 100).toFixed(1) + "% · " + Object.entries(S).map(([t, n]) => e[t] + ": " + (n / w.length * 100).toFixed(1) + "%").join(" · ");
-	d.textContent = A + " · Đang kiểm tra đường tới các địa điểm…";
-	let j = new Worker(new URL(
+	D.append(k);
+	let j = "Seed " + v + " · " + Math.round(performance.now() - S) + " ms · Nước " + (w / T.length * 100).toFixed(1) + "% · " + Object.entries(C).map(([t, n]) => e[t] + ": " + (n / T.length * 100).toFixed(1) + "%").join(" · ");
+	f.textContent = j + " · Đang kiểm tra đường tới các địa điểm…";
+	let M = new Worker(new URL(
 		/* @vite-ignore */
-		"/openworld/assets/navigation-worker-Bv4WGyID.js",
+		"/openworld/assets/navigation-worker-C1OMcoWG.js",
 		"" + import.meta.url
 	), { type: "module" });
-	j.onmessage = (e) => {
+	M.onmessage = (e) => {
 		let t = e.data;
-		d.textContent = A + (t.error ? " · Không kiểm tra được đường: " + t.error : " · Đi bộ/nhảy bậc thấp tới " + t.reached + "/" + t.total + " địa điểm (" + (t.reached / Math.max(1, t.total) * 100).toFixed(1) + "%) · BFS bước 4, kiểm tra địa hình mỗi 2 bước; loại nước sâu hơn 1m.") + g(t.targets);
+		f.textContent = j + (t.error ? " · Không kiểm tra được đường: " + t.error : " · Đi bộ/nhảy bậc thấp tới " + t.reached + "/" + t.total + " địa điểm (" + (t.reached / Math.max(1, t.total) * 100).toFixed(1) + "%) · BFS bước 4, kiểm tra địa hình mỗi 2 bước; loại nước sâu hơn 1m.") + _(t.targets);
 		for (let e of t.targets ?? []) if (!e.reached) {
-			let t = (e.x + b / 2) / 16 * 4, n = (e.z + b / 2) / 16 * 4;
-			u.strokeStyle = "#ff5140", u.strokeRect(t - 5, n - 5, 10, 10);
+			let t = (e.x + x / 2) / 16 * 4, n = (e.z + x / 2) / 16 * 4;
+			d.strokeStyle = "#ff5140", d.strokeRect(t - 5, n - 5, 10, 10);
 		}
-		j.terminate(), p.disabled = !1, h = !1;
-	}, j.onerror = () => {
-		j.terminate(), d.textContent = A + " · Không tải được kiểm tra đường.", p.disabled = !1, h = !1;
-	}, j.postMessage({
-		seed: _,
-		preset: v.preset,
-		targets: [...T].map(([e, t]) => ({
+		M.terminate(), m.disabled = !1, g = !1;
+	}, M.onerror = () => {
+		M.terminate(), f.textContent = j + " · Không tải được kiểm tra đường.", m.disabled = !1, g = !1;
+	}, M.postMessage({
+		seed: v,
+		preset: y.preset,
+		targets: [...E].map(([e, t]) => ({
 			...t,
 			id: e
 		})),
 		radius: 1500
 	});
 }
-document.querySelector("button").onclick = () => void _(), _();
+document.getElementById("qa-visual")?.addEventListener("change", () => void v()), document.querySelector("button").onclick = () => void v(), v();

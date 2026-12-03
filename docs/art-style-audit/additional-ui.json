@@ -1,0 +1,66 @@
+[
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/bag.svg",
+    "sha256": "4578624b6d40104ffbac4ae72e622edf8386ece5d4b66daba027fb4f6aaab66f",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/crop.svg",
+    "sha256": "510d1c5a265afd90e688ad040379cdac64e37dcfaaff12eaac6471d6921182e7",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/feather.svg",
+    "sha256": "6628fe8a023240d5927b2e244341c616315aa39739c61e1f148bb75d4330efce",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/float.svg",
+    "sha256": "c65ebd23156ce2b9e66db45871f1d2e9aab0b54c51d8c1b12b0ea9c85ca292a7",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/leaf.svg",
+    "sha256": "4dda595e0c178857041fa5f3d429c3aa38b8156df90cd1f20470d115358ed808",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/pickup/shell.svg",
+    "sha256": "0b6275b07a9171bc02e16e7eaa45f2aa33765ac4e09e98bdcf3137cf2950fb49",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/sound-off.svg",
+    "sha256": "86549510025f7bd6ca60ac740087b1802cc6c3a42a8c7fbd41667de5df04b0ef",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  },
+  {
+    "file": "public/art/rung-khoi-nguyen/sound-on.svg",
+    "sha256": "e0a70e09df89182bfb29fb1d6344aeae552046b1b163463a2553a2b196776189",
+    "width": 16,
+    "height": 16,
+    "status": "keep",
+    "reason": "UI 16px có nét vuông, ít màu, hình tượng nhận biết được ở kích thước nút nhỏ; không áp lưới của căn nhà."
+  }
+]

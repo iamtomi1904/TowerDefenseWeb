@@ -1,13 +1,37 @@
 import * as THREE from 'three';
-/** Bloom is sampled around bright pixels; the original nearest-filtered image stays sharp. */
+
+const fullscreenVertex='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
+
+/** Render only the glow at half resolution. The base and dream pixel effect stay native. */
 export class PixelPost {
  readonly target=new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,type:THREE.HalfFloatType,depthBuffer:true});enabled=true;
- private scene=new THREE.Scene();private camera=new THREE.Camera();private material=new THREE.ShaderMaterial({uniforms:{source:{value:this.target.texture},pixel:{value:new THREE.Vector2(1,1)},strength:{value:.16},memory:{value:0},memoryTint:{value:new THREE.Color('#f2e0b8')},grainFrame:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`uniform sampler2D source;uniform vec2 pixel;uniform float strength,memory,grainFrame;uniform vec3 memoryTint;varying vec2 vUv;
- vec3 bright(vec2 offset){vec3 p=texture2D(source,vUv+offset*pixel).rgb;return p*max(0.,max(p.r,max(p.g,p.b))-1.1)/max(1.,max(p.r,max(p.g,p.b)));}
+ private glowTarget=new THREE.WebGLRenderTarget(1,1,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,type:THREE.HalfFloatType,depthBuffer:false});
+ private size=new THREE.Vector2();
+ private bloom=true;
+ private scene=new THREE.Scene();
+ private glowScene=new THREE.Scene();
+ private camera=new THREE.Camera();
+ private quad=new THREE.PlaneGeometry(2,2);
+ private glowMaterial=new THREE.ShaderMaterial({
+   uniforms:{source:{value:this.target.texture},pixel:{value:new THREE.Vector2(1,1)}},
+   vertexShader:fullscreenVertex,fragmentShader:`
+   uniform sampler2D source;
+   uniform vec2 pixel;
+   varying vec2 vUv;
+   void main(){
+     vec3 glow=vec3(0.);
+     for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
+       vec3 p=texture2D(source,vUv+vec2(float(x),float(y))*2.5*pixel).rgb;
+       float peak=max(p.r,max(p.g,p.b));
+       glow+=p*max(0.,peak-1.1)/max(1.,peak);
+     }
+     gl_FragColor=vec4(glow/9.,1.);
+   }`,depthTest:false,depthWrite:false,toneMapped:false
+ });
+ private material=new THREE.ShaderMaterial({uniforms:{source:{value:this.target.texture},glowMap:{value:this.glowTarget.texture},strength:{value:.24},memory:{value:0},memoryTint:{value:new THREE.Color('#f2e0b8')},grainFrame:{value:0}},vertexShader:fullscreenVertex,fragmentShader:`uniform sampler2D source,glowMap;uniform float strength,memory,grainFrame;uniform vec3 memoryTint;varying vec2 vUv;
  void main(){
- vec3 base=texture2D(source,vUv).rgb;vec3 glow=vec3(0.);
- if(strength>0.)for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)glow+=bright(vec2(float(x),float(y))*2.5)/9.;
- vec3 color=base+glow*strength;
+ vec3 color=texture2D(source,vUv).rgb;
+ if(strength>0.) color+=texture2D(glowMap,vUv).rgb*strength;
  if(memory>0.){
    float gray=dot(color,vec3(.2126,.7152,.0722));
    float edge=smoothstep(.31,.69,length(vUv-.5));
@@ -19,14 +43,36 @@ export class PixelPost {
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  }`,depthTest:false,depthWrite:false});
- constructor(){this.scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),this.material));}
+ constructor(){
+   this.scene.add(new THREE.Mesh(this.quad,this.material));
+   this.glowScene.add(new THREE.Mesh(this.quad,this.glowMaterial));
+ }
  setEffects(bloom:boolean,memory:boolean,timeMs:number){
    this.enabled=bloom||memory;
-   this.material.uniforms.strength.value=bloom?.16:0;
+   this.bloom=bloom;
+   this.material.uniforms.strength.value=bloom?.24:0;
    this.material.uniforms.memory.value=memory?1:0;
    this.material.uniforms.grainFrame.value=memory?Math.floor(timeMs/100)%1024:0;
  }
- begin(renderer:THREE.WebGLRenderer){if(!this.enabled)return;const size=renderer.getDrawingBufferSize(new THREE.Vector2());if(this.target.width!==size.x||this.target.height!==size.y){this.target.setSize(size.x,size.y);this.material.uniforms.pixel.value.set(1/size.x,1/size.y);}renderer.setRenderTarget(this.target);}
- present(renderer:THREE.WebGLRenderer){if(!this.enabled)return;renderer.setRenderTarget(null);renderer.autoClear=true;renderer.render(this.scene,this.camera);}
- dispose(){this.target.dispose();this.material.dispose();(this.scene.children[0] as THREE.Mesh).geometry.dispose();}
+ begin(renderer:THREE.WebGLRenderer){
+   if(!this.enabled)return;
+   const {x,y}=renderer.getDrawingBufferSize(this.size);
+   if(this.target.width!==x||this.target.height!==y){
+     this.target.setSize(x,y);
+     this.glowMaterial.uniforms.pixel.value.set(1/x,1/y);
+   }
+   if(this.bloom)this.glowTarget.setSize(Math.ceil(x/2),Math.ceil(y/2));
+   renderer.setRenderTarget(this.target);
+ }
+ present(renderer:THREE.WebGLRenderer){
+   if(!this.enabled)return;
+   renderer.autoClear=true;
+   if(this.bloom){
+     renderer.setRenderTarget(this.glowTarget);
+     renderer.render(this.glowScene,this.camera);
+   }
+   renderer.setRenderTarget(null);
+   renderer.render(this.scene,this.camera);
+ }
+ dispose(){this.target.dispose();this.glowTarget.dispose();this.material.dispose();this.glowMaterial.dispose();this.quad.dispose();}
 }

@@ -15,6 +15,7 @@ import {RealmState} from '../src/openworld/realm-state.ts';
 import {findRoute} from '../src/openworld/navigation.ts';
 import {BEAVER_DAM,SILVER_FALLS,damWaterLevel,damWaterZone,damCaveDoor} from '../src/openworld/chapter-waterworks.ts';
 import {CaveFauna} from '../src/openworld/cave-fauna.ts';
+import {silverFallsWater} from '../src/openworld/terrain-waterfall.ts';
 const world={heightAt:()=>0,waterLevel:-2,blocked:()=>false};
 function ready(){const g=new AdventureSession();for(const q of TUTORIAL_STEPS)g.tutorial.mark(q.id);for(const e of ['stele','ember','elder','roof','spirits','circle'])g.story.mark(e);g.house={x:70,y:0,z:50};g.progressStory();return g;}
 function at(g,day,hour){g.survival.elapsed=((day-1)*24+hour-8)/24*1200;assert.equal(g.survival.day,day);assert.equal(Math.round(g.survival.hour),hour);}
@@ -133,6 +134,8 @@ test('repairing the old bridge gives a dry route across its real river, leaving 
  const bed=field.heightAt(142,-18);assert.ok(bed<field.preset.waterLevel);
  field.platformHeightAt=(x,z,base)=>g.chapter.platformAt(x,z,base,field.preset.waterLevel);
  assert.equal(field.heightAt(142,-18),bed);
+ assert.equal(field.heightAt(142,-13),1.7);
+ assert.equal(field.heightAt(142,-25),1.7);
  const south={x:142,z:-10,y:field.heightAt(142,-10)};
  const north={x:142,z:-28,y:field.heightAt(142,-28)};
  const reputation=g.realm.reputation;
@@ -148,6 +151,21 @@ test('repairing the old bridge gives a dry route across its real river, leaving 
  const route=findRoute({x:142,z:-28},{x:142,z:-10},{heightAt:(x,z)=>field.heightAt(x,z),waterLevel:-.25,blocked:()=>false},.5);
  assert.ok(route?.length);assert.ok(route.some(p=>p.z>-24&&p.z<-13));assert.ok(route.every(p=>field.heightAt(p.x,p.z)>=-.25));
  const r=AdventureSession.restore(JSON.stringify(g.snapshot()));assert.equal(r.chapter.platformAt(142,-18,bed,-.25),1.7);
+});
+test('Silver Falls starts from a wet elevated terrain tile and ends in the lower basin',()=>{
+ const {lipX,z}=SILVER_FALLS;
+ const terrain={...WORLD_PRESETS['video-grove'].terrain,chapterOne:true,generationVersion:2,forestLandscape:true};
+ for(const seed of [20261125,42,8139]){
+  const field=new TerrainField(terrain,seed);
+  const high=field.waterLevelAt(lipX-.05,z),low=field.waterLevelAt(lipX+.05,z);
+  assert.ok(high>low+1.5);
+  assert.ok(field.groundHeightAt(lipX+.05,z)<low);
+  const headDepth=high-field.groundHeightAt(lipX-.05,z);
+  assert.ok(headDepth>0&&headDepth<terrain.stepHeight+.14);
+  const mesh=silverFallsWater(field),positions=mesh.geometry.getAttribute('position');
+  assert.ok(Math.abs(positions.getY(2)-high)<1e-6&&Math.abs(positions.getY(4)-low-.015)<1e-6);
+  mesh.geometry.dispose();mesh.material.dispose();
+ }
 });
 test('repaired bridge approaches join both banks without a jump across five terrain seeds',()=>{
  const preset={...WORLD_PRESETS['video-grove'].terrain,chapterOne:true,generationVersion:2,forestLandscape:true};

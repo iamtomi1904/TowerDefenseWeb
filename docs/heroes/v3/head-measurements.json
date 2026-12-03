@@ -1,0 +1,197 @@
+{
+  "source": "clean connected head-neck turnarounds",
+  "targetNeck": [
+    64,
+    56
+  ],
+  "measurements": {
+    "lam": [
+      {
+        "direction": 0,
+        "sourceQuadrant": 0,
+        "sourceNeck": [
+          381,
+          449
+        ],
+        "sourceBounds": [
+          129,
+          77,
+          618,
+          500
+        ],
+        "scale": 0.10752688172043011,
+        "placement": [
+          37,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 1,
+        "sourceQuadrant": 3,
+        "sourceNeck": [
+          360,
+          378
+        ],
+        "sourceBounds": [
+          72,
+          11,
+          487,
+          441
+        ],
+        "scale": 0.10899182561307902,
+        "placement": [
+          33,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 2,
+        "sourceQuadrant": 2,
+        "sourceNeck": [
+          375,
+          445
+        ],
+        "sourceBounds": [
+          141,
+          12,
+          601,
+          452
+        ],
+        "scale": 0.09237875288683603,
+        "placement": [
+          42,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 3,
+        "sourceQuadrant": 1,
+        "sourceNeck": [
+          251,
+          449
+        ],
+        "sourceBounds": [
+          98,
+          77,
+          512,
+          504
+        ],
+        "scale": 0.10752688172043011,
+        "placement": [
+          48,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      }
+    ],
+    "phong": [
+      {
+        "direction": 0,
+        "sourceQuadrant": 0,
+        "sourceNeck": [
+          368,
+          509
+        ],
+        "sourceBounds": [
+          101,
+          33,
+          620,
+          516
+        ],
+        "scale": 0.08403361344537816,
+        "placement": [
+          42,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 1,
+        "sourceQuadrant": 1,
+        "sourceNeck": [
+          324,
+          508
+        ],
+        "sourceBounds": [
+          41,
+          34,
+          531,
+          516
+        ],
+        "scale": 0.08438818565400844,
+        "placement": [
+          40,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 2,
+        "sourceQuadrant": 2,
+        "sourceNeck": [
+          375,
+          480
+        ],
+        "sourceBounds": [
+          121,
+          14,
+          620,
+          488
+        ],
+        "scale": 0.08583690987124463,
+        "placement": [
+          42,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      },
+      {
+        "direction": 3,
+        "sourceQuadrant": 3,
+        "sourceNeck": [
+          251,
+          479
+        ],
+        "sourceBounds": [
+          46,
+          11,
+          542,
+          487
+        ],
+        "scale": 0.08547008547008547,
+        "placement": [
+          46,
+          16
+        ],
+        "neck": [
+          64,
+          56
+        ]
+      }
+    ]
+  }
+}

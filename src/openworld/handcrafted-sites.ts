@@ -1,6 +1,9 @@
+import {oldBridgeVegetation} from './chapter-crossings.ts';
 import {SITE_VISUAL_DESIGNS} from './site-visual-designs.ts';
+import {villageCourtyards} from './village-foundations.ts';
 import type {BiomeId} from './biome.ts';
 import {smoothstep} from './noise.ts';
+import {fallsVegetation,SILVER_FALLS} from './chapter-waterworks.ts';
 
 export const beaconPulse=(elapsed:number)=>Math.sin(elapsed*6);
 export const BEACON_RADIUS=25;
@@ -29,14 +32,14 @@ export const HANDCRAFTED_SITES:readonly HandcraftedSite[]=( [
   {code:'L08',name:'Hồ Gương Trăng',x:-220,z:80,flatRadius:0,areaRadius:40,blend:12,waterBias:-3,kind:'lake'},
   {code:'L09',name:'Cầu Đá Cổ',x:142,z:-24,flatRadius:0,areaRadius:12,kind:'bridge'},
   {code:'L10',name:'Trại Thợ Săn',x:200,z:-160,flatRadius:14,blend:18,areaRadius:22,kind:'camp'},
-  {code:'L11',name:'Thác Tơ Bạc',x:348,z:-232,flatRadius:0,areaRadius:18,kind:'waterfall'},
+  {code:'L11',name:'Thác Tơ Bạc',x:348,z:-232,flatRadius:0,areaRadius:64,visualRadius:14,heroRadius:64,fadeRadius:92,biome:'temperate',biomeRadius:145,kind:'waterfall'},
   {code:'L12',name:'Núi Vọng Phong',x:380,z:-360,flatRadius:60,areaRadius:70,blend:20,heightBias:8,biome:'highland',biomeRadius:80,kind:'mountain'},
   {code:'L12b',name:'Hang Tinh Thạch',x:420,z:-380,flatRadius:4,areaRadius:8,kind:'cave'},
   {code:'L13',name:'Đầm Lầy Sương Mục',x:-470,z:450,flatRadius:0,areaRadius:90,biome:'wetland',biomeRadius:110,danger:4,kind:'swamp'},
   {code:'L13b',name:'Đền Chìm',x:-458,z:474,flatRadius:18,biome:'wetland',biomeRadius:110,danger:4,kind:'temple',quest:'main:08_rot'},
   {code:'L14',name:'Đồi Sói',x:260,z:300,flatRadius:8,areaRadius:28,kind:'hill'},
-  {code:'L15',name:'Cây Mẹ',x:0,z:-566,flatRadius:45,blend:18,areaRadius:55,danger:4,kind:'mother',quest:'main:10_heart'},
-  {code:'L16N',name:'Cổng Bắc · Rừng Thông Tuyết',x:80,z:-630,flatRadius:8,biome:'taiga',biomeRadius:40,kind:'gate'},
+  {code:'L15',name:'Cây Mẹ',x:0,z:-566,flatRadius:45,blend:18,areaRadius:55,danger:4,biome:'temperate',biomeRadius:80,kind:'mother',quest:'main:10_heart'},
+  {code:'L16N',name:'Cổng Bắc · Rừng Thông Tuyết',x:80,z:-630,flatRadius:8,biome:'taiga',biomeRadius:95,kind:'gate'},
   {code:'L16E',name:'Cổng Đông',x:595,z:-22,flatRadius:8,kind:'gate',quest:'main:11_second_light'},
   {code:'L16S',name:'Cổng Nam',x:0,z:630,flatRadius:8,kind:'gate'},
   {code:'L16W',name:'Cổng Tây',x:-619,z:26,flatRadius:8,kind:'gate'},
@@ -51,12 +54,12 @@ export const STORY_ROADS:readonly (readonly [string,string])[]=[['L01','L03'],['
 export const LEYLINE_ROUTE=['L01','L17','L06','L15'] as const;
 export const handcraftedSite=(code:string)=>HANDCRAFTED_SITES.find(s=>s.code===code)!;
 /** Roads reach the shore; they must never pave over the lake to its island. */
-export const storyRoadPoint=(code:string)=>code==='L08'?{x:-172,z:80}:handcraftedSite(code);
+export const storyRoadPoint=(code:string)=>code==='L08'?{x:-172,z:80}:code==='L11'?{x:SILVER_FALLS.x-3,z:SILVER_FALLS.z+SILVER_FALLS.halfWidth+5}:handcraftedSite(code);
 const cells=new Map<string,HandcraftedSite[]>();
-for(const s of HANDCRAFTED_SITES){const r=s.areaRadius+24;for(let x=Math.floor((s.x-r)/64);x<=Math.floor((s.x+r)/64);x++)for(let z=Math.floor((s.z-r)/64);z<=Math.floor((s.z+r)/64);z++){const key=x+','+z,list=cells.get(key)??[];list.push(s);cells.set(key,list);}}
+for(const s of HANDCRAFTED_SITES){const r=Math.max(s.areaRadius+24,s.biomeRadius??0);for(let x=Math.floor((s.x-r)/64);x<=Math.floor((s.x+r)/64);x++)for(let z=Math.floor((s.z-r)/64);z<=Math.floor((s.z+r)/64);z++){const key=x+','+z,list=cells.get(key)??[];list.push(s);cells.set(key,list);}}
 export function nearbyStorySites(x:number,z:number){return cells.get(Math.floor(x/64)+','+Math.floor(z/64))??[];}
 /** Clearing edges fade over twelve units; rivers, waterfalls and swamp remain natural. */
-export function storyVegetation(x:number,z:number){let weight=1;for(const s of nearbyStorySites(x,z)){if(!s.flatRadius||s.reuse)continue;weight=Math.min(weight,smoothstep(s.flatRadius+4,s.flatRadius+16,Math.hypot(x-s.x,z-s.z)));}return weight;}
+export function storyVegetation(x:number,z:number){let weight=Math.min(fallsVegetation(x,z),oldBridgeVegetation(x,z));for(const s of nearbyStorySites(x,z)){if(!s.flatRadius||s.reuse)continue;weight=Math.min(weight,smoothstep(s.flatRadius+4,s.flatRadius+16,Math.hypot(x-s.x,z-s.z)));}return weight;}
 export function storySiteConflict(x:number,z:number){return nearbyStorySites(x,z).some(s=>Math.hypot(x-s.x,z-s.z)<s.areaRadius+20);}
 
 export interface StoryFoundation {x:number;z:number;y:number;radius:number;blend?:number}
@@ -71,5 +74,5 @@ export function storyFoundations(field:{heightAt(x:number,z:number):number;prese
     result.push({x:s.x,z:s.z,y:quantize(y),radius:s.flatRadius,blend:s.blend});
   }
   const lake=handcraftedSite('L08');result.push({x:lake.x,z:lake.z,y:quantize(field.preset.waterLevel+.8),radius:5,blend:3});
-  return result;
+  result.push(...villageCourtyards(field));return result;
 }

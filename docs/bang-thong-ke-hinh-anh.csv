@@ -34,16 +34,16 @@ animal_shrimp,Động vật,256x384,"v6, v11",5,/openworld-art/v11/animal_shrimp
 animal_squirrel,Động vật,256x384,"v6, v11",5,/openworld-art/v11/animal_squirrel.png,/openworld-art/v6/world/animal_squirrel.png,có,,"4x6 (24 khung, 64px) · front/right/back · walk, action",có,runtime,Sóc đỏ,,2,Đủ icon+world+normal
 animal_trout,Động vật,256x384,"v6, v11",5,/openworld-art/v11/animal_trout.png,/openworld-art/v6/world/animal_trout.png,có,,"4x6 (24 khung, 64px) · front/right/back · walk, action",có,runtime,Cá hồi suối,,3,Đủ icon+world+normal
 animal_wolf,Động vật,256x384,"v6, v11",5,/openworld-art/v11/animal_wolf.png,/openworld-art/v6/world/animal_wolf.png,có,,"4x6 (24 khung, 64px) · front/right/back · walk, action",có,runtime,Sói xám,,6,Đủ icon+world+normal
-antidote,Dùng ngay,320x320,v10,3,/openworld-art/v10/antidote.png,/openworld-art/v10/world/antidote.png,có,,,có,runtime,Thuốc giải thảo mộc,,10,Đủ icon+world+normal
-apple_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/apple_seed.png,/openworld-art/v12/world/apple_seed.png,có,,,có,design,Hạt táo,,5,Đủ icon+world+normal
+antidote,Dùng ngay,320x320,v10,3,/openworld-art/v10/antidote.png,/openworld-art/v10/world/antidote.png,có,,,có,runtime,Thuốc giải thảo mộc,,11,Đủ icon+world+normal
+apple_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/apple_seed.png,/openworld-art/v12/world/apple_seed.png,có,,,có,design,Hạt táo,,6,Đủ icon+world+normal
 aquatic_fiber,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/aquatic_fiber.png,/openworld-art/v12/world/aquatic_fiber.png,có,,,có,design,Sợi rong,,3,Đủ icon+world+normal
 armor,Khác / không nhóm,192x64,v4,2,/openworld-art/v4/armor.png,,có,,,KHÔNG,,,,8,"Có normal, thiếu world"
-axe,Khác / không nhóm,64x64,v4,2,/openworld-art/v4/axe.png,,có,,,KHÔNG,,,,14,"Có normal, thiếu world"
+axe,Khác / không nhóm,64x64,v4,2,/openworld-art/v4/axe.png,,có,,,KHÔNG,,,,15,"Có normal, thiếu world"
 badger_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/badger_material_1.png,/openworld-art/v12/world/badger_material_1.png,có,,,có,design,Da lửng thô,,2,Đủ icon+world+normal
 badger_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/badger_material_2.png,/openworld-art/v12/world/badger_material_2.png,có,,,có,design,Móng lửng,,2,Đủ icon+world+normal
 bamboo_pole,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/bamboo_pole.png,/openworld-art/v12/world/bamboo_pole.png,có,,,có,design,Thân tre,,3,Đủ icon+world+normal
 bamboo_shoot,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/bamboo_shoot.png,/openworld-art/v12/world/bamboo_shoot.png,có,,,có,design,Măng rừng,,5,Đủ icon+world+normal
-bandage,Dùng ngay,320x320,v10,3,/openworld-art/v10/bandage.png,/openworld-art/v10/world/bandage.png,có,,,có,runtime,Băng vải,,5,Đủ icon+world+normal
+bandage,Dùng ngay,320x320,v10,3,/openworld-art/v10/bandage.png,/openworld-art/v10/world/bandage.png,có,,,có,runtime,Băng vải,,6,Đủ icon+world+normal
 bark_boots,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/bark_boots.png,/openworld-art/v12/world/bark_boots.png,có,,,có,runtime,Giày vỏ cây,,2,Đủ icon+world+normal
 bark_coat,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/bark_coat.png,/openworld-art/v12/world/bark_coat.png,có,,,có,runtime,Áo vỏ cây,,6,Đủ icon+world+normal
 bark_hat,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/bark_hat.png,/openworld-art/v12/world/bark_hat.png,có,,,có,runtime,Nón vỏ cây,,2,Đủ icon+world+normal
@@ -53,7 +53,7 @@ bat_wing,Nguyên liệu động vật,320x320,v13,3,/openworld-art/v13/bat_wing.
 beacon_ember,Đèn hiệu,320x320,v40,6,/openworld-art/v40/beacon_ember.png,/openworld-art/v40/world/beacon_ember.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 beacon-altar,Đèn hiệu,256x256,v39,1,/openworld-art/v39/beacon-altar.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 beacon-flame,Đèn hiệu,256x256,v39,1,/openworld-art/v39/beacon-flame.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-beam,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/beam.png,/openworld-art/v12/world/beam.png,có,,,có,runtime,Dầm gỗ,,5,Đủ icon+world+normal
+beam,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/beam.png,/openworld-art/v12/world/beam.png,có,,,có,runtime,Dầm gỗ,,7,Đủ icon+world+normal
 bear_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/bear_material_1.png,/openworld-art/v12/world/bear_material_1.png,có,,,có,design,Da gấu thô,,2,Đủ icon+world+normal
 bear_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/bear_material_2.png,/openworld-art/v12/world/bear_material_2.png,có,,,có,design,Mỡ gấu,,2,Đủ icon+world+normal
 beaver_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/beaver_material_1.png,/openworld-art/v12/world/beaver_material_1.png,có,,,có,design,Da hải ly thô,,2,Đủ icon+world+normal
@@ -70,14 +70,14 @@ ben-lau-notice-board,Bến Lau (props làng),64x64,v39,1,/openworld-art/v39/ben-
 ben-lau-river-reeds,Bến Lau (props làng),64x64,v39,1,/openworld-art/v39/ben-lau-river-reeds.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 ben-lau-stele,Bến Lau (props làng),64x64,v39,1,/openworld-art/v39/ben-lau-stele.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 ben-lau-woven-boat-p2,Bến Lau (props làng),192x192,v39,1,/openworld-art/v39/ben-lau-woven-boat-p2.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
-berry,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/berry.png,/openworld-art/v12/world/berry.png,có,,,có,design,Quả mọng tím,,13,Đủ icon+world+normal
+berry,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/berry.png,/openworld-art/v12/world/berry.png,có,,,có,design,Quả mọng tím,,15,Đủ icon+world+normal
 berry_jam,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/berry_jam.png,/openworld-art/v12/world/berry_jam.png,có,,,có,runtime,Mứt quả mọng,,3,Đủ icon+world+normal
-berry_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/berry_seed.png,/openworld-art/v12/world/berry_seed.png,có,,,có,design,Hạt quả mọng,,6,Đủ icon+world+normal
+berry_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/berry_seed.png,/openworld-art/v12/world/berry_seed.png,có,,,có,design,Hạt quả mọng,,7,Đủ icon+world+normal
 birch_bark,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/birch_bark.png,/openworld-art/v12/world/birch_bark.png,có,,,có,design,Vỏ bạch dương,,3,Đủ icon+world+normal
 birch_twig,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/birch_twig.png,/openworld-art/v12/world/birch_twig.png,có,,,có,design,Cành bạch dương,,3,Đủ icon+world+normal
 black_sap,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/black_sap.png,/openworld-art/v40/world/black_sap.png,có,có,,có,runtime,Nhựa Đen,có,8,Đủ icon+world+normal
 blade_blank,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/blade_blank.png,/openworld-art/v12/world/blade_blank.png,có,,,có,runtime,Phôi lưỡi sắt,,2,Đủ icon+world+normal
-blue_bell,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/blue_bell.png,/openworld-art/v40/world/blue_bell.png,có,có,,có,runtime,Hoa Lam Tinh,có,10,Đủ icon+world+normal
+blue_bell,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/blue_bell.png,/openworld-art/v40/world/blue_bell.png,có,có,,có,runtime,Hoa Lam Tinh,có,11,Đủ icon+world+normal
 boar_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/boar_material_1.png,/openworld-art/v12/world/boar_material_1.png,có,,,có,design,Thịt lợn rừng,,2,Đủ icon+world+normal
 boar_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/boar_material_2.png,/openworld-art/v12/world/boar_material_2.png,có,,,có,design,Lông cứng lợn rừng,,2,Đủ icon+world+normal
 bog_wood,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/bog_wood.png,/openworld-art/v12/world/bog_wood.png,có,,,có,design,Gỗ ngâm bùn,,3,Đủ icon+world+normal
@@ -93,7 +93,7 @@ boss_slime_king_rot,Boss,320x320,v40,9,/openworld-art/v40/boss_slime_king_rot.pn
 boss_slime_king_rot-phase-2,Boss,512x768,v40,2,/openworld-art/v40/actors/boss_slime_king_rot-phase-2.png,,có,,spritesheet,KHÔNG,,,,0,"Có normal, thiếu world"
 boss_slime_king_rot-phase-3,Boss,512x768,v40,2,/openworld-art/v40/actors/boss_slime_king_rot-phase-3.png,,có,,spritesheet,KHÔNG,,,,0,"Có normal, thiếu world"
 boss-frame,Ấn Văn & sinh tồn,48x48,chapter-ui,1,/openworld-art/chapter-ui/boss-frame.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
-boulder,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/boulder.png,,có,,,KHÔNG,,,,18,"Có normal, thiếu world"
+boulder,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/boulder.png,,có,,,KHÔNG,,,,19,"Có normal, thiếu world"
 branch,Nguyên liệu thô,320x320,"v4, v5, v6, v12",8,/openworld-art/v12/branch.png,/openworld-art/v12/world/branch.png,có,,,có,design,Cành khô,,13,Đủ icon+world+normal
 brick,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/brick.png,/openworld-art/v12/world/brick.png,có,,,có,runtime,Gạch nung,,2,Đủ icon+world+normal
 broad_leaf,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/broad_leaf.png,/openworld-art/v12/world/broad_leaf.png,có,,,có,design,Lá rừng bản rộng,,3,Đủ icon+world+normal
@@ -118,11 +118,11 @@ chapter-glow-c,Nền chương 1,768x192,v39,1,/openworld-art/v39/chapter-glow-c.
 chapter-glow-well,Nền chương 1,768x192,v39,1,/openworld-art/v39/chapter-glow-well.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 chapter-ground-atlas,Nền chương 1,128x256,v39,1,/openworld-art/v39/chapter-ground-atlas.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 chapter-leyline-atlas,Nền chương 1,384x64,v39,1,/openworld-art/v39/chapter-leyline-atlas.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-charcoal,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/charcoal.png,/openworld-art/v12/world/charcoal.png,có,,,có,runtime,Than củi,,9,Đủ icon+world+normal
+charcoal,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/charcoal.png,/openworld-art/v12/world/charcoal.png,có,,,có,runtime,Than củi,,10,Đủ icon+world+normal
 chestnut,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/chestnut.png,/openworld-art/v12/world/chestnut.png,có,,,có,design,Hạt dẻ,,7,Đủ icon+world+normal
 chestnut_flour,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/chestnut_flour.png,/openworld-art/v12/world/chestnut_flour.png,có,,,có,runtime,Bột hạt dẻ,,2,Đủ icon+world+normal
 chestnut_husk,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/chestnut_husk.png,/openworld-art/v12/world/chestnut_husk.png,có,,,có,design,Vỏ quả dẻ,,3,Đủ icon+world+normal
-clay,Nguyên liệu thô,320x320,"v4, v5, v6, v12",8,/openworld-art/v12/clay.png,/openworld-art/v12/world/clay.png,có,,,có,design,Đất sét,,17,Đủ icon+world+normal
+clay,Nguyên liệu thô,320x320,"v4, v5, v6, v12",8,/openworld-art/v12/clay.png,/openworld-art/v12/world/clay.png,có,,,có,design,Đất sét,,18,Đủ icon+world+normal
 clay_blank,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/clay_blank.png,/openworld-art/v12/world/clay_blank.png,có,,,có,runtime,Phôi đất sét,,2,Đủ icon+world+normal
 clean_water,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/clean_water.png,/openworld-art/v12/world/clean_water.png,có,,,có,runtime,Nước đã đun,,5,Đủ icon+world+normal
 cloth_boots,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/cloth_boots.png,/openworld-art/v12/world/cloth_boots.png,có,,,có,runtime,Giày vải thô,,3,Đủ icon+world+normal
@@ -131,17 +131,18 @@ cloth_hat,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/cloth_hat.png,/open
 cloth_pants,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/cloth_pants.png,/openworld-art/v12/world/cloth_pants.png,có,,,có,runtime,Quần vải thô,,3,Đủ icon+world+normal
 clue_memory_ice,Dấu vết truyện,320x320,origin-life,4,/openworld-art/origin-life/clue_memory_ice.png,/openworld-art/origin-life/world/clue_memory_ice.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
 clue_tide_stone,Dấu vết truyện,320x320,origin-life,4,/openworld-art/origin-life/clue_tide_stone.png,/openworld-art/origin-life/world/clue_tide_stone.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
-coal,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/coal.png,/openworld-art/v12/world/coal.png,có,,,có,design,Than đá,,15,Đủ icon+world+normal
+coal,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/coal.png,/openworld-art/v12/world/coal.png,có,,,có,design,Than đá,,16,Đủ icon+world+normal
 coal_dust,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/coal_dust.png,/openworld-art/v12/world/coal_dust.png,có,,,có,design,Bụi than,,3,Đủ icon+world+normal
+compost,Đã gia công,320x320,origin-life,4,/openworld-art/origin-life/compost.png,/openworld-art/origin-life/world/compost.png,có,,,có,runtime,Phân ủ,có,6,Đủ icon+world+normal
 cooked_meat,Dùng ngay,320x320,v10,3,/openworld-art/v10/cooked_meat.png,/openworld-art/v10/world/cooked_meat.png,có,,,có,runtime,Thịt nướng,,3,Đủ icon+world+normal
-cooked_mushroom,Đã gia công,288x288,"v6, v8",4,/openworld-art/v8/cooked_mushroom.png,/openworld-art/v8/world/cooked_mushroom.png,có,,,có,runtime,Nấm nướng,,9,Đủ icon+world+normal
+cooked_mushroom,Đã gia công,288x288,"v6, v8",4,/openworld-art/v8/cooked_mushroom.png,/openworld-art/v8/world/cooked_mushroom.png,có,,,có,runtime,Nấm nướng,,10,Đủ icon+world+normal
 copper_ingot,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/copper_ingot.png,/openworld-art/v12/world/copper_ingot.png,có,,,có,runtime,Thỏi đồng,,3,Đủ icon+world+normal
 copper_ore,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/copper_ore.png,/openworld-art/v12/world/copper_ore.png,có,,,có,design,Quặng đồng,,4,Đủ icon+world+normal
 copper_ring,Đồ mặc,320x320,v37,3,/openworld-art/v37/copper_ring.png,/openworld-art/v37/world/copper_ring.png,có,,,có,runtime,Nhẫn đồng rừng,,3,Đủ icon+world+normal
-cord,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/cord.png,/openworld-art/v12/world/cord.png,có,,,có,runtime,Dây bện,,48,Đủ icon+world+normal
-cotton,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/cotton.png,/openworld-art/v12/world/cotton.png,có,,,có,design,Bông thô,,8,Đủ icon+world+normal
+cord,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/cord.png,/openworld-art/v12/world/cord.png,có,,,có,runtime,Dây bện,,59,Đủ icon+world+normal
+cotton,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/cotton.png,/openworld-art/v12/world/cotton.png,có,,,có,design,Bông thô,,10,Đủ icon+world+normal
 cotton_cloth,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/cotton_cloth.png,/openworld-art/v12/world/cotton_cloth.png,có,,,có,runtime,Vải bông,,2,Đủ icon+world+normal
-cotton_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/cotton_seed.png,/openworld-art/v12/world/cotton_seed.png,có,,,có,design,Hạt bông,,4,Đủ icon+world+normal
+cotton_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/cotton_seed.png,/openworld-art/v12/world/cotton_seed.png,có,,,có,design,Hạt bông,,5,Đủ icon+world+normal
 cotton_yarn,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/cotton_yarn.png,/openworld-art/v12/world/cotton_yarn.png,có,,,có,runtime,Chỉ bông,,2,Đủ icon+world+normal
 council-court,Hội đồng (props),128x128,v39,1,/openworld-art/v39/council-court.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 council-court-weathered,Hội đồng (props),256x256,v39,1,/openworld-art/v39/council-court-weathered.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
@@ -170,28 +171,28 @@ ember-compass-needle,Khác / không nhóm,24x24,v39,1,/openworld-art/v39/ember-c
 felt,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/felt.png,/openworld-art/v12/world/felt.png,có,,,có,runtime,Tấm nỉ nấm,,2,Đủ icon+world+normal
 fern_frond,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/fern_frond.png,/openworld-art/v12/world/fern_frond.png,có,,,có,design,Lá dương xỉ,,3,Đủ icon+world+normal
 fern_spore,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/fern_spore.png,/openworld-art/v12/world/fern_spore.png,có,,,có,design,Bào tử dương xỉ,,3,Đủ icon+world+normal
-fiber,Nguyên liệu thô,288x288,"v4, v5, v6, v8",8,/openworld-art/v8/fiber.png,/openworld-art/v8/world/fiber.png,có,,,có,design,Sợi thực vật,,15,Đủ icon+world+normal
+fiber,Nguyên liệu thô,288x288,"v4, v5, v6, v8",8,/openworld-art/v8/fiber.png,/openworld-art/v8/world/fiber.png,có,,,có,design,Sợi thực vật,,16,Đủ icon+world+normal
 field_pack,Đồ mặc,320x320,v37,3,/openworld-art/v37/field_pack.png,/openworld-art/v37/world/field_pack.png,có,,,có,runtime,Túi đeo thám hiểm,,3,Đủ icon+world+normal
 fine_grit,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/fine_grit.png,/openworld-art/v12/world/fine_grit.png,có,,,có,design,Hạt mài,,3,Đủ icon+world+normal
 firefly,Nguyên liệu động vật,320x320,v40,6,/openworld-art/v40/firefly.png,/openworld-art/v40/world/firefly.png,có,có,,có,runtime,Đom đóm,có,6,Đủ icon+world+normal
 fishing_rod,Vũ khí & công cụ,320x320,v14,3,/openworld-art/v14/fishing_rod.png,/openworld-art/v14/world/fishing_rod.png,có,,,có,runtime,Cần câu tre,,9,Đủ icon+world+normal
 fishing_rod_good,Vũ khí & công cụ,320x320,v40,6,/openworld-art/v40/fishing_rod_good.png,/openworld-art/v40/world/fishing_rod_good.png,có,có,,có,runtime,Cần câu của Lão Chài,có,4,Đủ icon+world+normal
 flax_fiber,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/flax_fiber.png,/openworld-art/v12/world/flax_fiber.png,có,,,có,runtime,Sợi lanh đã tước,,2,Đủ icon+world+normal
-flax_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/flax_seed.png,/openworld-art/v12/world/flax_seed.png,có,,,có,design,Hạt lanh,,4,Đủ icon+world+normal
+flax_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/flax_seed.png,/openworld-art/v12/world/flax_seed.png,có,,,có,design,Hạt lanh,,5,Đủ icon+world+normal
 flax_stem,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/flax_stem.png,/openworld-art/v12/world/flax_stem.png,có,,,có,design,Thân lanh,,5,Đủ icon+world+normal
 flint,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/flint.png,/openworld-art/v12/world/flint.png,có,,,có,design,Mảnh đá lửa,,6,Đủ icon+world+normal
 flint_core,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/flint_core.png,/openworld-art/v12/world/flint_core.png,có,,,có,design,Lõi đá lửa,,3,Đủ icon+world+normal
 food,Nguyên liệu thô,288x288,"v6, v8",4,/openworld-art/v8/food.png,/openworld-art/v8/world/food.png,có,,,có,design,Nấm mũ nâu,,10,Đủ icon+world+normal
-forge,Khác / không nhóm,288x288,v8,3,/openworld-art/v8/forge.png,/openworld-art/v8/world/forge.png,có,,,KHÔNG,,,,13,Đủ icon+world+normal
+forge,Khác / không nhóm,288x288,v8,3,/openworld-art/v8/forge.png,/openworld-art/v8/world/forge.png,có,,,KHÔNG,,,,14,Đủ icon+world+normal
 fox_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/fox_material_1.png,/openworld-art/v12/world/fox_material_1.png,có,,,có,design,Da cáo thô,,2,Đủ icon+world+normal
 fox_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/fox_material_2.png,/openworld-art/v12/world/fox_material_2.png,có,,,có,design,Nanh cáo,,2,Đủ icon+world+normal
 frog_legs,Nguyên liệu động vật,320x320,origin-life,4,/openworld-art/origin-life/frog_legs.png,/openworld-art/origin-life/world/frog_legs.png,có,,,có,runtime,Chân Ếch,có,2,Đủ icon+world+normal
 fruit_jerky,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/fruit_jerky.png,/openworld-art/v12/world/fruit_jerky.png,có,,,có,runtime,Táo sấy,,3,Đủ icon+world+normal
 fungal_fiber,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/fungal_fiber.png,/openworld-art/v12/world/fungal_fiber.png,có,,,có,design,Sợi nấm,,3,Đủ icon+world+normal
 furn_anvil,Nội thất & trạm,320x320,v37,3,/openworld-art/v37/furn_anvil.png,/openworld-art/v37/world/furn_anvil.png,có,,,có,runtime,Đe rèn,,3,Đủ icon+world+normal
-furn_barrel,Nội thất & trạm,320x320,v37,3,/openworld-art/v37/furn_barrel.png,/openworld-art/v37/world/furn_barrel.png,có,,,có,runtime,Thùng gỗ,,3,Đủ icon+world+normal
+furn_barrel,Nội thất & trạm,320x320,v37,3,/openworld-art/v37/furn_barrel.png,/openworld-art/v37/world/furn_barrel.png,có,,,có,runtime,Thùng gỗ,,4,Đủ icon+world+normal
 furn_bed,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_bed.png,/openworld-art/v9/world/furn_bed.png,có,,,có,runtime,Giường rơm,,1,Đủ icon+world+normal
-furn_boundary_stake,Nội thất & trạm,320x320,v40,6,/openworld-art/v40/furn_boundary_stake.png,/openworld-art/v40/world/furn_boundary_stake.png,có,có,,có,runtime,Cọc ranh giới,có,2,Đủ icon+world+normal
+furn_boundary_stake,Nội thất & trạm,320x320,v40,6,/openworld-art/v40/furn_boundary_stake.png,/openworld-art/v40/world/furn_boundary_stake.png,có,có,,có,runtime,Cọc ranh giới,có,3,Đủ icon+world+normal
 furn_campfire,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_campfire.png,/openworld-art/v9/world/furn_campfire.png,có,,,có,runtime,Lửa trại,,2,Đủ icon+world+normal
 furn_chest,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_chest.png,/openworld-art/v9/world/furn_chest.png,có,,,có,runtime,Rương gỗ,,2,Đủ icon+world+normal
 furn_clay_stove,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_clay_stove.png,/openworld-art/v9/world/furn_clay_stove.png,có,,,có,runtime,Bếp đất,,1,Đủ icon+world+normal
@@ -204,7 +205,7 @@ furn_glass_furnace,Nội thất & trạm,320x320,v10,3,/openworld-art/v10/furn_g
 furn_grinding_stone,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_grinding_stone.png,/openworld-art/v9/world/furn_grinding_stone.png,có,,,có,runtime,Cối nghiền đá,,1,Đủ icon+world+normal
 furn_kiln,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_kiln.png,/openworld-art/v9/world/furn_kiln.png,có,,,có,runtime,Lò nung đất,,1,Đủ icon+world+normal
 furn_lamp_post,Nội thất & trạm,320x320,v37,3,/openworld-art/v37/furn_lamp_post.png,/openworld-art/v37/world/furn_lamp_post.png,có,,,có,runtime,Cột đèn gỗ,,3,Đủ icon+world+normal
-furn_pottery_bench,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_pottery_bench.png,/openworld-art/v9/world/furn_pottery_bench.png,có,,,có,runtime,Bàn làm gốm,,1,Đủ icon+world+normal
+furn_pottery_bench,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_pottery_bench.png,/openworld-art/v9/world/furn_pottery_bench.png,có,,,có,runtime,Bàn làm gốm,,2,Đủ icon+world+normal
 furn_rune_bench,Nội thất & trạm,320x320,v40,6,/openworld-art/v40/furn_rune_bench.png,/openworld-art/v40/world/furn_rune_bench.png,có,có,,có,runtime,Bàn Khắc Ấn,có,5,Đủ icon+world+normal
 furn_rune_pillar,Nội thất & trạm,320x320,v40,6,/openworld-art/v40/furn_rune_pillar.png,/openworld-art/v40/world/furn_rune_pillar.png,có,có,,có,runtime,Trụ Ấn Làng,có,4,Đủ icon+world+normal
 furn_seed_press,Nội thất & trạm,320x320,"v6, v9",6,/openworld-art/v9/furn_seed_press.png,/openworld-art/v9/world/furn_seed_press.png,có,,,có,runtime,Bàn ép hạt,,1,Đủ icon+world+normal
@@ -233,15 +234,15 @@ fx_silver_rainbow,FX môi trường,192x96,v39,1,/openworld-art/v39/fx_silver_ra
 fx_waystone_crystal,FX môi trường,512x64,v39,1,/openworld-art/v39/fx_waystone_crystal.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 fx_whisper_motes,FX môi trường,384x96,v39,1,/openworld-art/v39/fx_whisper_motes.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 garden-silver-leaf,Vườn (props),12x12,v39,1,/openworld-art/v39/garden-silver-leaf.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-garden-stone-bowl,Vườn (props),48x48,v39,2,/openworld-art/v39/garden-stone-bowl.png,,có,,,KHÔNG,,,,2,"Có normal, thiếu world"
+garden-stone-bowl,Vườn (props),48x48,v39,2,/openworld-art/v39/garden-stone-bowl.png,,có,,,KHÔNG,,,,3,"Có normal, thiếu world"
 gel,Khác / không nhóm,288x288,"v6, v8",4,/openworld-art/v8/gel.png,/openworld-art/v8/world/gel.png,có,,,KHÔNG,,,,6,Đủ icon+world+normal
-glass,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/glass.png,/openworld-art/v12/world/glass.png,có,,,có,runtime,Thủy tinh thô,,12,Đủ icon+world+normal
+glass,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/glass.png,/openworld-art/v12/world/glass.png,có,,,có,runtime,Thủy tinh thô,,13,Đủ icon+world+normal
 glass_bottle,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/glass_bottle.png,/openworld-art/v12/world/glass_bottle.png,có,,,có,runtime,Bình thủy tinh,,7,Đủ icon+world+normal
 glow_cap,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/glow_cap.png,/openworld-art/v12/world/glow_cap.png,có,,,có,design,Mũ nấm phát sáng,,3,Đủ icon+world+normal
 glow_spore,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/glow_spore.png,/openworld-art/v12/world/glow_spore.png,có,,,có,design,Bào tử phát sáng,,3,Đủ icon+world+normal
 golden_feather,Nguyên liệu động vật,320x320,v40,6,/openworld-art/v40/golden_feather.png,/openworld-art/v40/world/golden_feather.png,có,có,,có,runtime,Lông Vũ Vàng,có,4,Đủ icon+world+normal
 good_axe,Vũ khí & công cụ,288x288,"v6, v8",6,/openworld-art/v8/good_axe.png,/openworld-art/v8/world/good_axe.png,có,,,có,runtime,Rìu sắt,,6,Đủ icon+world+normal
-granite,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/granite.png,/openworld-art/v12/world/granite.png,có,,,có,design,Khối granite,,9,Đủ icon+world+normal
+granite,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/granite.png,/openworld-art/v12/world/granite.png,có,,,có,design,Khối granite,,10,Đủ icon+world+normal
 grass_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/grass_seed.png,/openworld-art/v12/world/grass_seed.png,có,,,có,design,Hạt cỏ,,5,Đủ icon+world+normal
 gravel,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/gravel.png,/openworld-art/v12/world/gravel.png,có,,,có,design,Sỏi,,5,Đủ icon+world+normal
 green_pigment,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/green_pigment.png,/openworld-art/v12/world/green_pigment.png,có,,,có,runtime,Bột màu xanh,,2,Đủ icon+world+normal
@@ -249,22 +250,22 @@ heavy_sand,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/heavy_sand
 hedgehog_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/hedgehog_material_1.png,/openworld-art/v12/world/hedgehog_material_1.png,có,,,có,design,Gai nhím,,2,Đủ icon+world+normal
 hedgehog_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/hedgehog_material_2.png,/openworld-art/v12/world/hedgehog_material_2.png,có,,,có,design,Mỡ nhím,,2,Đủ icon+world+normal
 honey,Nguyên liệu thô,320x320,origin-life,4,/openworld-art/origin-life/honey.png,/openworld-art/origin-life/world/honey.png,có,,,có,runtime,Mật Ong Rừng,có,9,Đủ icon+world+normal
-hooded,Nhân vật,256x576,"v2, v4",4,/openworld-art/v4/hooded.png,,có,,,KHÔNG,,,,6,"Có normal, thiếu world"
+hooded,Nhân vật,256x576,"v2, v4",4,/openworld-art/v4/hooded.png,,có,,,KHÔNG,,,,5,"Có normal, thiếu world"
 hooded-run,Nhân vật,256x192,v2,2,/openworld-art/v2/hooded-run.png,,có,,,KHÔNG,,,,0,"Có normal, thiếu world"
 house_cabin,Nhà ở,288x288,"v6, v8",4,/openworld-art/v8/house_cabin.png,/openworld-art/v8/world/house_cabin.png,có,,,có,design,Nhà gỗ,,3,Đủ icon+world+normal
-house_hut,Nhà ở,288x288,"v6, v8",4,/openworld-art/v8/house_hut.png,/openworld-art/v8/world/house_hut.png,có,,,có,design,Chòi lá,,4,Đủ icon+world+normal
+house_hut,Nhà ở,288x288,"v6, v8",4,/openworld-art/v8/house_hut.png,/openworld-art/v8/world/house_hut.png,có,,,có,design,Chòi lá,,5,Đủ icon+world+normal
 house_stone_house,Nhà ở,288x288,"v6, v8",4,/openworld-art/v8/house_stone_house.png,/openworld-art/v8/world/house_stone_house.png,có,,,có,design,Nhà đá thô,,3,Đủ icon+world+normal
-human,Nhân vật,256x576,"v2, v4",4,/openworld-art/v4/human.png,,có,,,KHÔNG,,,,5,"Có normal, thiếu world"
+human,Nhân vật,256x576,"v2, v4",4,/openworld-art/v4/human.png,,có,,,KHÔNG,,,,6,"Có normal, thiếu world"
 human-run,Nhân vật,256x192,v2,2,/openworld-art/v2/human-run.png,,có,,,KHÔNG,,,,0,"Có normal, thiếu world"
 humus,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/humus.png,/openworld-art/v12/world/humus.png,có,,,có,design,Mùn rừng,,9,Đủ icon+world+normal
 hunter_bow_good,Vũ khí & công cụ,320x320,v40,6,/openworld-art/v40/hunter_bow_good.png,/openworld-art/v40/world/hunter_bow_good.png,có,có,,có,runtime,Cung của Khải,có,7,Đủ icon+world+normal
 hunter-ash-mark,Dấu vết thợ săn,48x48,v39,1,/openworld-art/v39/hunter-ash-mark.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 hunter-broken-bow,Dấu vết thợ săn,96x72,v39,1,/openworld-art/v39/hunter-broken-bow.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 hunter-cold-hearth,Dấu vết thợ săn,144x96,v39,1,/openworld-art/v39/hunter-cold-hearth.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-hunter-scarred-trunk,Dấu vết thợ săn,128x128,v39,2,/openworld-art/v39/hunter-scarred-trunk.png,,có,,,KHÔNG,,,,2,"Có normal, thiếu world"
+hunter-scarred-trunk,Dấu vết thợ săn,128x128,v39,2,/openworld-art/v39/hunter-scarred-trunk.png,,có,,,KHÔNG,,,,3,"Có normal, thiếu world"
 ice_shard,Nguyên liệu thô,320x320,v13,3,/openworld-art/v13/ice_shard.png,/openworld-art/v13/world/ice_shard.png,có,,,có,runtime,Mảnh băng,,3,Đủ icon+world+normal
 ingot,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/ingot.png,/openworld-art/v12/world/ingot.png,có,,,có,runtime,Thỏi sắt,,8,Đủ icon+world+normal
-ink,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/ink.png,/openworld-art/v12/world/ink.png,có,,,có,runtime,Mực than,,12,Đủ icon+world+normal
+ink,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/ink.png,/openworld-art/v12/world/ink.png,có,,,có,runtime,Mực than,,13,Đủ icon+world+normal
 iron_knife,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/iron_knife.png,/openworld-art/v12/world/iron_knife.png,có,,,có,runtime,Dao sắt,,2,Đủ icon+world+normal
 iron_pick,Vũ khí & công cụ,288x288,"v6, v8",8,/openworld-art/v8/iron_pick.png,/openworld-art/v8/world/iron_pick.png,có,,spritesheet,có,runtime,Cuốc sắt,,7,Đủ icon+world+normal
 iron_plate,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/iron_plate.png,/openworld-art/v12/world/iron_plate.png,có,,,có,runtime,Tấm sắt,,2,Đủ icon+world+normal
@@ -275,10 +276,14 @@ item_white_mask,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/item_white
 journal_page,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/journal_page.png,/openworld-art/v40/world/journal_page.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 lake-disc-moon,Hồ (FX),768x192,v39,1,/openworld-art/v39/lake-disc-moon.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 lake-disc-ripple,Hồ (FX),768x192,v39,1,/openworld-art/v39/lake-disc-ripple.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-lam_crystal,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/lam_crystal.png,/openworld-art/v40/world/lam_crystal.png,có,có,,có,runtime,Lam Tinh,có,14,Đủ icon+world+normal
+lam_crystal,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/lam_crystal.png,/openworld-art/v40/world/lam_crystal.png,có,có,,có,runtime,Lam Tinh,có,16,Đủ icon+world+normal
 lam_crystal_shard,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/lam_crystal_shard.png,/openworld-art/v40/world/lam_crystal_shard.png,có,có,,có,runtime,Vụn Lam Tinh,có,7,Đủ icon+world+normal
 lam_sap,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/lam_sap.png,/openworld-art/v40/world/lam_sap.png,có,có,,có,runtime,Nhựa Lam,có,8,Đủ icon+world+normal
 lam_sap_root,TNTN,320x320,v40,6,/openworld-art/v40/lam_sap_root.png,/openworld-art/v40/world/lam_sap_root.png,có,có,,có,runtime,Rễ nhỏ Nhựa Lam,có,3,Đủ icon+world+normal
+lam_star,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/lam_star.png,/openworld-art/origin-life/world/lam_star.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
+landmark_stone_bench,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/landmark_stone_bench.png,/openworld-art/origin-life/world/landmark_stone_bench.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
+landmark_wind_banner,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/landmark_wind_banner.png,/openworld-art/origin-life/world/landmark_wind_banner.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
+landmark_wind_chimes,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/landmark_wind_chimes.png,/openworld-art/origin-life/world/landmark_wind_chimes.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
 landmark-icons,Ấn Văn & sinh tồn,336x16,chapter-ui,1,/openworld-art/chapter-ui/landmark-icons.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 latex,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/latex.png,/openworld-art/v12/world/latex.png,có,,,có,design,Mủ cây,,3,Đủ icon+world+normal
 leaf_boots,Đồ mặc,320x320,"v6, v12",6,/openworld-art/v12/leaf_boots.png,/openworld-art/v12/world/leaf_boots.png,có,,,có,runtime,Giày lá đan,,2,Đủ icon+world+normal
@@ -299,15 +304,15 @@ lm_bridge_old,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_bridge_
 lm_broken_waystone,Địa danh chương 1,256x192,v39,2,/openworld-art/v39/lm_broken_waystone.png,,,có,,KHÔNG,,,,1,Chỉ icon+glow
 lm_cave_crystal_entrance,Địa danh chương 1,320x320,origin-life,5,/openworld-art/origin-life/lm_cave_crystal_entrance.png,/openworld-art/origin-life/world/lm_cave_crystal_entrance.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 lm_council_table,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_council_table.png,/openworld-art/v40/world/lm_council_table.png,có,có,,KHÔNG,,,có,5,Đủ icon+world+normal
-lm_crystal_mirror,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_crystal_mirror.png,/openworld-art/v40/world/lm_crystal_mirror.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_floating_stone_l,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_l.png,/openworld-art/v40/world/lm_floating_stone_l.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_floating_stone_m,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_m.png,/openworld-art/v40/world/lm_floating_stone_m.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_floating_stone_s,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_s.png,/openworld-art/v40/world/lm_floating_stone_s.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
+lm_crystal_mirror,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_crystal_mirror.png,/openworld-art/v40/world/lm_crystal_mirror.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
+lm_floating_stone_l,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_l.png,/openworld-art/v40/world/lm_floating_stone_l.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
+lm_floating_stone_m,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_m.png,/openworld-art/v40/world/lm_floating_stone_m.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
+lm_floating_stone_s,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_floating_stone_s.png,/openworld-art/v40/world/lm_floating_stone_s.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 lm_lake_shrine,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_lake_shrine.png,/openworld-art/v40/world/lm_lake_shrine.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 lm_ley_chest,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_ley_chest.png,/openworld-art/v40/world/lm_ley_chest.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_menhir_a,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_a.png,/openworld-art/v40/world/lm_menhir_a.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
-lm_menhir_b,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_b.png,/openworld-art/v40/world/lm_menhir_b.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_menhir_c,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_c.png,/openworld-art/v40/world/lm_menhir_c.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
+lm_menhir_a,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_a.png,/openworld-art/v40/world/lm_menhir_a.png,có,có,,KHÔNG,,,có,4,Đủ icon+world+normal
+lm_menhir_b,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_b.png,/openworld-art/v40/world/lm_menhir_b.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
+lm_menhir_c,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_menhir_c.png,/openworld-art/v40/world/lm_menhir_c.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 lm_mirror_stepstone,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_mirror_stepstone.png,/openworld-art/v40/world/lm_mirror_stepstone.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 lm_mirror_stepstone_ghost,Địa danh chương 1,384x192,v39,1,/openworld-art/v39/lm_mirror_stepstone_ghost.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 lm_mirror_stepstone_real,Địa danh chương 1,192x192,v39,1,/openworld-art/v39/lm_mirror_stepstone_real.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
@@ -321,7 +326,7 @@ lm_petrified_person_a,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm
 lm_petrified_person_b,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_petrified_person_b.png,/openworld-art/v40/world/lm_petrified_person_b.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 lm_petrified_person_c,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_petrified_person_c.png,/openworld-art/v40/world/lm_petrified_person_c.png,có,có,,KHÔNG,,,có,1,Đủ icon+world+normal
 lm_purify_pillar,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_purify_pillar.png,/openworld-art/v40/world/lm_purify_pillar.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-lm_root_lantern,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_root_lantern.png,/openworld-art/v40/world/lm_root_lantern.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
+lm_root_lantern,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_root_lantern.png,/openworld-art/v40/world/lm_root_lantern.png,có,có,,KHÔNG,,,có,4,Đủ icon+world+normal
 lm_root_lantern_on,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_root_lantern_on.png,/openworld-art/v40/world/lm_root_lantern_on.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 lm_rune_door,Địa danh chương 1,320x320,v40,6,/openworld-art/v40/lm_rune_door.png,/openworld-art/v40/world/lm_rune_door.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 lm_seeder_statue,Địa danh chương 1,256x384,v39,2,/openworld-art/v39/lm_seeder_statue.png,,,có,,KHÔNG,,,,1,Chỉ icon+glow
@@ -342,91 +347,92 @@ mask-heartbeat,Khác / không nhóm,1536x192,v39,1,/openworld-art/v39/mask-heart
 meadow-butterfly,Khác / không nhóm,32x32,v39,1,/openworld-art/v39/meadow-butterfly.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 memory_fragment,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/memory_fragment.png,/openworld-art/v40/world/memory_fragment.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 mica,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mica.png,/openworld-art/v12/world/mica.png,có,,,có,design,Vảy mica,,3,Đủ icon+world+normal
-mint_leaf,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mint_leaf.png,/openworld-art/v12/world/mint_leaf.png,có,,,có,design,Lá bạc hà,,6,Đủ icon+world+normal
-mint_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mint_seed.png,/openworld-art/v12/world/mint_seed.png,có,,,có,design,Hạt bạc hà,,4,Đủ icon+world+normal
+mint_leaf,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mint_leaf.png,/openworld-art/v12/world/mint_leaf.png,có,,,có,design,Lá bạc hà,,7,Đủ icon+world+normal
+mint_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mint_seed.png,/openworld-art/v12/world/mint_seed.png,có,,,có,design,Hạt bạc hà,,5,Đủ icon+world+normal
+moc_linh_hut,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/moc_linh_hut.png,/openworld-art/origin-life/world/moc_linh_hut.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_bog_slime,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_bog_slime.png,/openworld-art/v40/world/monster_bog_slime.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_eel_lord,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_eel_lord.png,/openworld-art/v40/world/monster_eel_lord.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_moss_slime,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_moss_slime.png,/openworld-art/v40/world/monster_moss_slime.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_rot_shade,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_rot_shade.png,/openworld-art/v40/world/monster_rot_shade.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_swamp_toad,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_swamp_toad.png,/openworld-art/v40/world/monster_swamp_toad.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
 monster_wolf_alpha,Quái chương 1,320x320,v40,9,/openworld-art/v40/monster_wolf_alpha.png,/openworld-art/v40/world/monster_wolf_alpha.png,có,có,type: actor,KHÔNG,,,có,2,Đủ icon+world+normal
-moon_lotus,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/moon_lotus.png,/openworld-art/v40/world/moon_lotus.png,có,có,,có,runtime,Sen Trăng,có,9,Đủ icon+world+normal
+moon_lotus,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/moon_lotus.png,/openworld-art/v40/world/moon_lotus.png,có,có,,có,runtime,Sen Trăng,có,13,Đủ icon+world+normal
 moon-phases,Ấn Văn & sinh tồn,96x24,chapter-ui,1,/openworld-art/chapter-ui/moon-phases.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 mortar,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/mortar.png,/openworld-art/v12/world/mortar.png,có,,,có,runtime,Vữa vôi,,2,Đủ icon+world+normal
-moss,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/moss.png,/openworld-art/v12/world/moss.png,có,,,có,design,Rêu tươi,,12,Đủ icon+world+normal
-mushroom,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/mushroom.png,,có,,,KHÔNG,,,,28,"Có normal, thiếu world"
+moss,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/moss.png,/openworld-art/v12/world/moss.png,có,,,có,design,Rêu tươi,,15,Đủ icon+world+normal
+mushroom,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/mushroom.png,,có,,,KHÔNG,,,,31,"Có normal, thiếu world"
 mushroom_spore,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/mushroom_spore.png,/openworld-art/v12/world/mushroom_spore.png,có,,,có,design,Bào tử nấm nâu,,3,Đủ icon+world+normal
 mushroom_stew,Dùng ngay,320x320,v10,3,/openworld-art/v10/mushroom_stew.png,/openworld-art/v10/world/mushroom_stew.png,có,,,có,runtime,Súp nấm,,3,Đủ icon+world+normal
 nails,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/nails.png,/openworld-art/v12/world/nails.png,có,,,có,runtime,Đinh sắt,,2,Đủ icon+world+normal
 nature_bamboo,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_bamboo.png,/openworld-art/v7/world/nature_bamboo.png,có,,,có,design,Bụi tre,,3,Đủ icon+world+normal
-nature_beehive,TNTN,320x320,origin-life,4,/openworld-art/origin-life/nature_beehive.png,/openworld-art/origin-life/world/nature_beehive.png,có,,,có,runtime,Tổ Ong Rừng,có,5,Đủ icon+world+normal
-nature_berry,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_berry.png,/openworld-art/v7/world/nature_berry.png,có,,,có,design,Bụi quả mọng,,4,Đủ icon+world+normal
-nature_birch,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_birch.png,/openworld-art/v7/world/nature_birch.png,có,,,có,design,Bạch dương,,5,Đủ icon+world+normal
-nature_black_root,TNTN,320x320,v40,6,/openworld-art/v40/nature_black_root.png,/openworld-art/v40/world/nature_black_root.png,có,có,,có,runtime,Rễ Mục,có,5,Đủ icon+world+normal
-nature_blue_bell,TNTN,320x320,v40,6,/openworld-art/v40/nature_blue_bell.png,/openworld-art/v40/world/nature_blue_bell.png,có,có,,có,runtime,Khóm Hoa Lam Tinh,có,7,Đủ icon+world+normal
-nature_boulder,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_boulder.png,/openworld-art/v7/world/nature_boulder.png,có,,,có,design,Đá cuội lớn,,9,Đủ icon+world+normal
-nature_cap_mushroom,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cap_mushroom.png,/openworld-art/v7/world/nature_cap_mushroom.png,có,,,có,design,Nấm mũ nâu,,8,Đủ icon+world+normal
+nature_beehive,TNTN,320x320,origin-life,4,/openworld-art/origin-life/nature_beehive.png,/openworld-art/origin-life/world/nature_beehive.png,có,,,có,runtime,Tổ Ong Rừng,có,6,Đủ icon+world+normal
+nature_berry,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_berry.png,/openworld-art/v7/world/nature_berry.png,có,,,có,design,Bụi quả mọng,,5,Đủ icon+world+normal
+nature_birch,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_birch.png,/openworld-art/v7/world/nature_birch.png,có,,,có,design,Bạch dương,,6,Đủ icon+world+normal
+nature_black_root,TNTN,320x320,v40,6,/openworld-art/v40/nature_black_root.png,/openworld-art/v40/world/nature_black_root.png,có,có,,có,runtime,Rễ Mục,có,7,Đủ icon+world+normal
+nature_blue_bell,TNTN,320x320,v40,6,/openworld-art/v40/nature_blue_bell.png,/openworld-art/v40/world/nature_blue_bell.png,có,có,,có,runtime,Khóm Hoa Lam Tinh,có,8,Đủ icon+world+normal
+nature_boulder,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_boulder.png,/openworld-art/v7/world/nature_boulder.png,có,,,có,design,Đá cuội lớn,,10,Đủ icon+world+normal
+nature_cap_mushroom,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cap_mushroom.png,/openworld-art/v7/world/nature_cap_mushroom.png,có,,,có,design,Nấm mũ nâu,,9,Đủ icon+world+normal
 nature_cattail,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cattail.png,/openworld-art/v7/world/nature_cattail.png,có,,,có,design,Cỏ nến,,4,Đủ icon+world+normal
 nature_cedar,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cedar.png,/openworld-art/v7/world/nature_cedar.png,có,,,có,design,Tuyết tùng,,4,Đủ icon+world+normal
 nature_chestnut,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_chestnut.png,/openworld-art/v7/world/nature_chestnut.png,có,,,có,design,Dẻ rừng,,4,Đủ icon+world+normal
 nature_clay_bank,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_clay_bank.png,/openworld-art/v7/world/nature_clay_bank.png,có,,,có,design,Bờ đất sét,,7,Đủ icon+world+normal
 nature_coal,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_coal.png,/openworld-art/v7/world/nature_coal.png,có,,,có,design,Vỉa than,,5,Đủ icon+world+normal
 nature_copper,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_copper.png,/openworld-art/v7/world/nature_copper.png,có,,,có,design,Mạch đồng,,5,Đủ icon+world+normal
-nature_cotton,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cotton.png,/openworld-art/v7/world/nature_cotton.png,có,,,có,design,Bông dại,,6,Đủ icon+world+normal
+nature_cotton,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_cotton.png,/openworld-art/v7/world/nature_cotton.png,có,,,có,design,Bông dại,,7,Đủ icon+world+normal
 nature_crystal_geode,TNTN,320x320,v13,3,/openworld-art/v13/nature_crystal_geode.png,/openworld-art/v13/world/nature_crystal_geode.png,có,,,có,runtime,Mạch tinh hốc,,5,Đủ icon+world+normal
-nature_dead_tree_swamp,TNTN,320x320,origin-life,4,/openworld-art/origin-life/nature_dead_tree_swamp.png,/openworld-art/origin-life/world/nature_dead_tree_swamp.png,có,,,có,runtime,Cây chết đầm,có,4,Đủ icon+world+normal
-nature_deadwood,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_deadwood.png,/openworld-art/v7/world/nature_deadwood.png,có,,,có,design,Cây khô,,3,Đủ icon+world+normal
-nature_elm,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_elm.png,/openworld-art/v7/world/nature_elm.png,có,,,có,design,Du rừng,,4,Đủ icon+world+normal
+nature_dead_tree_swamp,TNTN,320x320,origin-life,4,/openworld-art/origin-life/nature_dead_tree_swamp.png,/openworld-art/origin-life/world/nature_dead_tree_swamp.png,có,,,có,runtime,Cây chết đầm,có,5,Đủ icon+world+normal
+nature_deadwood,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_deadwood.png,/openworld-art/v7/world/nature_deadwood.png,có,,,có,design,Cây khô,,4,Đủ icon+world+normal
+nature_elm,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_elm.png,/openworld-art/v7/world/nature_elm.png,có,,,có,design,Du rừng,,5,Đủ icon+world+normal
 nature_fallen_log,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_fallen_log.png,/openworld-art/v7/world/nature_fallen_log.png,có,,,có,design,Thân cây đổ,,3,Đủ icon+world+normal
-nature_fern,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_fern.png,/openworld-art/v7/world/nature_fern.png,có,,,có,design,Dương xỉ,,5,Đủ icon+world+normal
-nature_flax,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_flax.png,/openworld-art/v7/world/nature_flax.png,có,,,có,design,Lanh rừng,,5,Đủ icon+world+normal
+nature_fern,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_fern.png,/openworld-art/v7/world/nature_fern.png,có,,,có,design,Dương xỉ,,8,Đủ icon+world+normal
+nature_flax,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_flax.png,/openworld-art/v7/world/nature_flax.png,có,,,có,design,Lanh rừng,,6,Đủ icon+world+normal
 nature_flint,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_flint.png,/openworld-art/v7/world/nature_flint.png,có,,,có,design,Đá lửa,,5,Đủ icon+world+normal
-nature_fruit_tree,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_fruit_tree.png,/openworld-art/v7/world/nature_fruit_tree.png,có,,,có,design,Táo rừng,,4,Đủ icon+world+normal
-nature_giant_root,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/nature_giant_root.png,/openworld-art/origin-life/world/nature_giant_root.png,có,có,,KHÔNG,,,có,6,Đủ icon+world+normal
-nature_giant_root_arch,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/nature_giant_root_arch.png,/openworld-art/origin-life/world/nature_giant_root_arch.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
+nature_fruit_tree,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_fruit_tree.png,/openworld-art/v7/world/nature_fruit_tree.png,có,,,có,design,Táo rừng,,6,Đủ icon+world+normal
+nature_giant_root,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/nature_giant_root.png,/openworld-art/origin-life/world/nature_giant_root.png,có,có,,KHÔNG,,,có,8,Đủ icon+world+normal
+nature_giant_root_arch,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/nature_giant_root_arch.png,/openworld-art/origin-life/world/nature_giant_root_arch.png,có,có,,KHÔNG,,,có,3,Đủ icon+world+normal
 nature_giant_root_dry,TNTN,320x320,"origin-life, v40",10,/openworld-art/v40/nature_giant_root_dry.png,/openworld-art/v40/world/nature_giant_root_dry.png,có,có,,có,runtime,Rễ Cổ khô,có,6,Đủ icon+world+normal
-nature_glow_mushroom,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_glow_mushroom.png,/openworld-art/v7/world/nature_glow_mushroom.png,có,,,có,design,Nấm đom đóm,,6,Đủ icon+world+normal
-nature_granite,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_granite.png,/openworld-art/v7/world/nature_granite.png,có,,,có,design,Đá hoa cương,,6,Đủ icon+world+normal
-nature_grass,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_grass.png,/openworld-art/v7/world/nature_grass.png,có,,,có,design,Cỏ sợi,,10,Đủ icon+world+normal
+nature_glow_mushroom,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_glow_mushroom.png,/openworld-art/v7/world/nature_glow_mushroom.png,có,,,có,design,Nấm đom đóm,,8,Đủ icon+world+normal
+nature_granite,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_granite.png,/openworld-art/v7/world/nature_granite.png,có,,,có,design,Đá hoa cương,,7,Đủ icon+world+normal
+nature_grass,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_grass.png,/openworld-art/v7/world/nature_grass.png,có,,,có,design,Cỏ sợi,,11,Đủ icon+world+normal
 nature_hemp,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_hemp.png,/openworld-art/v7/world/nature_hemp.png,có,,,có,design,Gai sợi,,3,Đủ icon+world+normal
 nature_ice,TNTN,320x320,v13,3,/openworld-art/v13/nature_ice.png,/openworld-art/v13/world/nature_ice.png,có,,,có,runtime,Mỏ băng tự nhiên,,5,Đủ icon+world+normal
 nature_iron,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_iron.png,/openworld-art/v7/world/nature_iron.png,có,,,có,design,Mạch sắt,,9,Đủ icon+world+normal
-nature_lam_crystal_l,TNTN,320x320,v40,6,/openworld-art/v40/nature_lam_crystal_l.png,/openworld-art/v40/world/nature_lam_crystal_l.png,có,có,,có,runtime,Cụm Lam Tinh lớn,có,7,Đủ icon+world+normal
+nature_lam_crystal_l,TNTN,320x320,v40,6,/openworld-art/v40/nature_lam_crystal_l.png,/openworld-art/v40/world/nature_lam_crystal_l.png,có,có,,có,runtime,Cụm Lam Tinh lớn,có,8,Đủ icon+world+normal
 nature_lam_crystal_m,TNTN,320x320,origin-life,5,/openworld-art/origin-life/nature_lam_crystal_m.png,/openworld-art/origin-life/world/nature_lam_crystal_m.png,có,có,,có,runtime,Lam Tinh vừa,có,3,Đủ icon+world+normal
-nature_lam_crystal_s,TNTN,320x320,v40,6,/openworld-art/v40/nature_lam_crystal_s.png,/openworld-art/v40/world/nature_lam_crystal_s.png,có,có,,có,runtime,Cụm Lam Tinh nhỏ,có,4,Đủ icon+world+normal
+nature_lam_crystal_s,TNTN,320x320,v40,6,/openworld-art/v40/nature_lam_crystal_s.png,/openworld-art/v40/world/nature_lam_crystal_s.png,có,có,,có,runtime,Cụm Lam Tinh nhỏ,có,6,Đủ icon+world+normal
 nature_leyline_node,Khác / không nhóm,320x320,origin-life,5,/openworld-art/origin-life/nature_leyline_node.png,/openworld-art/origin-life/world/nature_leyline_node.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 nature_lily_pad,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/nature_lily_pad.png,/openworld-art/origin-life/world/nature_lily_pad.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
 nature_limestone,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_limestone.png,/openworld-art/v7/world/nature_limestone.png,có,,,có,design,Đá vôi,,5,Đủ icon+world+normal
-nature_maple,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_maple.png,/openworld-art/v7/world/nature_maple.png,có,,,có,design,Phong đỏ,,4,Đủ icon+world+normal
-nature_mint,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_mint.png,/openworld-art/v7/world/nature_mint.png,có,,,có,design,Bạc hà rừng,,5,Đủ icon+world+normal
-nature_moon_lotus,TNTN,320x320,v40,6,/openworld-art/v40/nature_moon_lotus.png,/openworld-art/v40/world/nature_moon_lotus.png,có,có,,có,runtime,Khóm Sen Trăng,có,6,Đủ icon+world+normal
-nature_moon_lotus_bud,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/nature_moon_lotus_bud.png,/openworld-art/origin-life/world/nature_moon_lotus_bud.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
-nature_moss,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_moss.png,/openworld-art/v7/world/nature_moss.png,có,,,có,design,Rêu đệm,,6,Đủ icon+world+normal
-nature_oak,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_oak.png,/openworld-art/v7/world/nature_oak.png,có,,,có,design,Sồi già,,9,Đủ icon+world+normal
+nature_maple,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_maple.png,/openworld-art/v7/world/nature_maple.png,có,,,có,design,Phong đỏ,,5,Đủ icon+world+normal
+nature_mint,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_mint.png,/openworld-art/v7/world/nature_mint.png,có,,,có,design,Bạc hà rừng,,7,Đủ icon+world+normal
+nature_moon_lotus,TNTN,320x320,v40,6,/openworld-art/v40/nature_moon_lotus.png,/openworld-art/v40/world/nature_moon_lotus.png,có,có,,có,runtime,Khóm Sen Trăng,có,10,Đủ icon+world+normal
+nature_moon_lotus_bud,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/nature_moon_lotus_bud.png,/openworld-art/origin-life/world/nature_moon_lotus_bud.png,có,,,KHÔNG,,,có,5,Đủ icon+world+normal
+nature_moss,TNTN,320x320,"origin-life, v6, v7",10,/openworld-art/origin-life/nature_moss.png,/openworld-art/origin-life/world/nature_moss.png,có,,,có,design,Rêu đệm,,8,Đủ icon+world+normal
+nature_oak,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_oak.png,/openworld-art/v7/world/nature_oak.png,có,,,có,design,Sồi già,,10,Đủ icon+world+normal
 nature_obsidian,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_obsidian.png,/openworld-art/v7/world/nature_obsidian.png,có,,,có,design,Đá núi lửa,,6,Đủ icon+world+normal
 nature_oyster_mushroom,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_oyster_mushroom.png,/openworld-art/v7/world/nature_oyster_mushroom.png,có,,,có,design,Nấm sò rừng,,3,Đủ icon+world+normal
 nature_palm,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_palm.png,/openworld-art/v7/world/nature_palm.png,có,,,có,design,Cọ rừng,,4,Đủ icon+world+normal
 nature_peat,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_peat.png,/openworld-art/v7/world/nature_peat.png,có,,,có,design,Bãi than bùn,,4,Đủ icon+world+normal
-nature_pine,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_pine.png,/openworld-art/v7/world/nature_pine.png,có,,,có,design,Thông rừng,,10,Đủ icon+world+normal
+nature_pine,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_pine.png,/openworld-art/v7/world/nature_pine.png,có,,,có,design,Thông rừng,,12,Đủ icon+world+normal
 nature_quartz,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_quartz.png,/openworld-art/v7/world/nature_quartz.png,có,,,có,design,Thạch anh,,6,Đủ icon+world+normal
 nature_rain,Địa hình nước,320x320,v6,1,/openworld-art/v6/nature_rain.png,,,,,có,design,Vũng nước mưa,,1,Chỉ ảnh đơn
 nature_rattan,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_rattan.png,/openworld-art/v7/world/nature_rattan.png,có,,,có,design,Mây rừng,,3,Đủ icon+world+normal
-nature_reed,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_reed.png,/openworld-art/v7/world/nature_reed.png,có,,,có,design,Sậy,,7,Đủ icon+world+normal
-nature_rose,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_rose.png,/openworld-art/v7/world/nature_rose.png,có,,,có,design,Tầm xuân,,5,Đủ icon+world+normal
-nature_rot_mushroom,TNTN,320x320,v40,6,/openworld-art/v40/nature_rot_mushroom.png,/openworld-art/v40/world/nature_rot_mushroom.png,có,có,,có,runtime,Cụm Nấm Mục,có,4,Đủ icon+world+normal
+nature_reed,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_reed.png,/openworld-art/v7/world/nature_reed.png,có,,,có,design,Sậy,,8,Đủ icon+world+normal
+nature_rose,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_rose.png,/openworld-art/v7/world/nature_rose.png,có,,,có,design,Tầm xuân,,6,Đủ icon+world+normal
+nature_rot_mushroom,TNTN,320x320,v40,6,/openworld-art/v40/nature_rot_mushroom.png,/openworld-art/v40/world/nature_rot_mushroom.png,có,có,,có,runtime,Cụm Nấm Mục,có,5,Đủ icon+world+normal
 nature_rubber,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_rubber.png,/openworld-art/v7/world/nature_rubber.png,có,,,có,design,Cây nhựa mủ,,4,Đủ icon+world+normal
 nature_salt,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_salt.png,/openworld-art/v7/world/nature_salt.png,có,,,có,design,Mỏ muối lộ thiên,,6,Đủ icon+world+normal
 nature_sand_bank,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_sand_bank.png,/openworld-art/v7/world/nature_sand_bank.png,có,,,có,design,Bãi cát,,3,Đủ icon+world+normal
 nature_shelf_fungus,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_shelf_fungus.png,/openworld-art/v7/world/nature_shelf_fungus.png,có,,,có,design,Nấm tai gỗ,,3,Đủ icon+world+normal
-nature_snow_berry,TNTN,320x320,v13,3,/openworld-art/v13/nature_snow_berry.png,/openworld-art/v13/world/nature_snow_berry.png,có,,,có,runtime,Bụi quả tuyết,,6,Đủ icon+world+normal
-nature_snow_pine,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/nature_snow_pine.png,/openworld-art/origin-life/world/nature_snow_pine.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+nature_snow_berry,TNTN,320x320,v13,3,/openworld-art/v13/nature_snow_berry.png,/openworld-art/v13/world/nature_snow_berry.png,có,,,có,runtime,Bụi quả tuyết,,7,Đủ icon+world+normal
+nature_snow_pine,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/nature_snow_pine.png,/openworld-art/origin-life/world/nature_snow_pine.png,có,,,KHÔNG,,,có,6,Đủ icon+world+normal
 nature_spring,Địa hình nước,320x320,v6,1,/openworld-art/v6/nature_spring.png,,,,,có,design,Mạch nước,,1,Chỉ ảnh đơn
 nature_stream,Địa hình nước,320x320,v6,1,/openworld-art/v6/nature_stream.png,,,,,có,design,Suối rừng,,1,Chỉ ảnh đơn
 nature_sulfur,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_sulfur.png,/openworld-art/v7/world/nature_sulfur.png,có,,,có,design,Mạch lưu huỳnh,,5,Đủ icon+world+normal
 nature_tin,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_tin.png,/openworld-art/v7/world/nature_tin.png,có,,,có,design,Mạch thiếc,,5,Đủ icon+world+normal
-nature_vine_tree,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_vine_tree.png,/openworld-art/v7/world/nature_vine_tree.png,có,,,có,design,Cây dây leo,,4,Đủ icon+world+normal
-nature_water_grass,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_water_grass.png,/openworld-art/v7/world/nature_water_grass.png,có,,,có,design,Rong suối,,4,Đủ icon+world+normal
-nature_willow,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_willow.png,/openworld-art/v7/world/nature_willow.png,có,,,có,design,Liễu ven nước,,4,Đủ icon+world+normal
+nature_vine_tree,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_vine_tree.png,/openworld-art/v7/world/nature_vine_tree.png,có,,,có,design,Cây dây leo,,5,Đủ icon+world+normal
+nature_water_grass,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_water_grass.png,/openworld-art/v7/world/nature_water_grass.png,có,,,có,design,Rong suối,,5,Đủ icon+world+normal
+nature_willow,TNTN,320x320,"v6, v7",6,/openworld-art/v7/nature_willow.png,/openworld-art/v7/world/nature_willow.png,có,,,có,design,Liễu ven nước,,5,Đủ icon+world+normal
 npc_elder_lau,NPC,320x320,"origin-life, v40",16,/openworld-art/v40/npc_elder_lau.png,/openworld-art/v40/world/npc_elder_lau.png,có,có,type: actor,KHÔNG,,,có,9,Đủ icon+world+normal
 npc_elder_lau_keeper,NPC,128x128,origin-life,8,/openworld-art/origin-life/portraits/npc_elder_lau_keeper.png,/openworld-art/origin-life/world/npc_elder_lau_keeper.png,có,có,"4x9 (36 khung, undefinedpx) ·  · ",KHÔNG,,,có,7,Đủ icon+world+normal
 npc_elder_lau_keeper-emotion,NPC,128x128,origin-life,1,/openworld-art/origin-life/portraits/npc_elder_lau_keeper-emotion.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
@@ -451,7 +457,7 @@ oak_bark,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/oak_bark.png
 obsidian,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/obsidian.png,/openworld-art/v12/world/obsidian.png,có,,,có,design,Mảnh obsidian,,7,Đủ icon+world+normal
 ochre,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/ochre.png,/openworld-art/v12/world/ochre.png,có,,,có,design,Đất son,,3,Đủ icon+world+normal
 old_map,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/old_map.png,/openworld-art/origin-life/world/old_map.png,có,,,KHÔNG,,,có,2,Đủ icon+world+normal
-ore,Nguyên liệu thô,320x320,"v4, v5, v6, v12",8,/openworld-art/v12/ore.png,/openworld-art/v12/world/ore.png,có,,,có,design,Quặng sắt,,90,Đủ icon+world+normal
+ore,Nguyên liệu thô,320x320,"v4, v5, v6, v12",8,/openworld-art/v12/ore.png,/openworld-art/v12/world/ore.png,có,,,có,design,Quặng sắt,,104,Đủ icon+world+normal
 origin_seed,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/origin_seed.png,/openworld-art/v40/world/origin_seed.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
 otter_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/otter_material_1.png,/openworld-art/v12/world/otter_material_1.png,có,,,có,design,Da rái cá thô,,2,Đủ icon+world+normal
 otter_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/otter_material_2.png,/openworld-art/v12/world/otter_material_2.png,có,,,có,design,Mỡ rái cá,,2,Đủ icon+world+normal
@@ -474,13 +480,13 @@ pheasant_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-
 pillar,Cột (props),64x64,v3,2,/openworld-art/v3/pillar.png,,có,,,KHÔNG,,,,20,"Có normal, thiếu world"
 pillar-bound,Cột (props),192x192,v39,1,/openworld-art/v39/pillar-bound.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 pillar-free,Cột (props),192x192,v39,1,/openworld-art/v39/pillar-free.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-pine,Khác / không nhóm,64x96,v2,2,/openworld-art/v2/pine.png,,có,,,KHÔNG,,,,18,"Có normal, thiếu world"
+pine,Khác / không nhóm,64x96,v2,2,/openworld-art/v2/pine.png,,có,,,KHÔNG,,,,20,"Có normal, thiếu world"
 pine_resin,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/pine_resin.png,/openworld-art/v12/world/pine_resin.png,có,,,có,design,Nhựa thông,,3,Đủ icon+world+normal
 plan_cabin,Bản vẽ,320x320,v6,1,/openworld-art/v6/plan_cabin.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 plan_forge,Bản vẽ,320x320,v6,1,/openworld-art/v6/plan_forge.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 plan_hut,Bản vẽ,320x320,v6,1,/openworld-art/v6/plan_hut.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 plan_stone_house,Bản vẽ,320x320,v6,1,/openworld-art/v6/plan_stone_house.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
-plank,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/plank.png,/openworld-art/v12/world/plank.png,có,,,có,runtime,Ván gỗ,,9,Đủ icon+world+normal
+plank,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/plank.png,/openworld-art/v12/world/plank.png,có,,,có,runtime,Ván gỗ,,10,Đủ icon+world+normal
 plant_glue,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/plant_glue.png,/openworld-art/v12/world/plant_glue.png,có,,,có,runtime,Keo tinh bột,,2,Đủ icon+world+normal
 plant_oil,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/plant_oil.png,/openworld-art/v12/world/plant_oil.png,có,,,có,runtime,Dầu hạt,,2,Đủ icon+world+normal
 prop_barrel_crate_barrel,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_barrel_crate_barrel.png,/openworld-art/origin-life/world/prop_barrel_crate_barrel.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
@@ -488,10 +494,10 @@ prop_barrel_crate_stack,Props,320x320,origin-life,4,/openworld-art/origin-life/p
 prop_cave_mouth_l,Props,320x320,origin-life,5,/openworld-art/origin-life/prop_cave_mouth_l.png,/openworld-art/origin-life/world/prop_cave_mouth_l.png,có,có,,KHÔNG,,,có,1,Đủ icon+world+normal
 prop_cave_mouth_m,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_cave_mouth_m.png,/openworld-art/origin-life/world/prop_cave_mouth_m.png,có,,,KHÔNG,,,có,1,Đủ icon+world+normal
 prop_cave_mouth_s,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_cave_mouth_s.png,/openworld-art/origin-life/world/prop_cave_mouth_s.png,có,,,KHÔNG,,,có,1,Đủ icon+world+normal
-prop_hay_bale,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_hay_bale.png,/openworld-art/origin-life/world/prop_hay_bale.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
-prop_hide_rack,Props,192x192,v39,1,/openworld-art/v39/prop_hide_rack.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
+prop_hay_bale,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_hay_bale.png,/openworld-art/origin-life/world/prop_hay_bale.png,có,,,KHÔNG,,,có,4,Đủ icon+world+normal
+prop_hide_rack,Props,192x192,v39,1,/openworld-art/v39/prop_hide_rack.png,,,,,KHÔNG,,,,2,Chỉ ảnh đơn
 prop_market_stall,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_market_stall.png,/openworld-art/origin-life/world/prop_market_stall.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
-prop_tent_torn,Props,256x192,v39,1,/openworld-art/v39/prop_tent_torn.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
+prop_tent_torn,Props,256x192,v39,1,/openworld-art/v39/prop_tent_torn.png,,,,,KHÔNG,,,,2,Chỉ ảnh đơn
 prop_windmill,Props,320x320,origin-life,4,/openworld-art/origin-life/prop_windmill.png,/openworld-art/origin-life/world/prop_windmill.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
 prop_windmill_wings,Props,320x320,origin-life,6,/openworld-art/origin-life/prop_windmill_wings.png,/openworld-art/origin-life/world/prop_windmill_wings.png,có,,"4x1 (4 khung, undefinedpx) ·  · ",KHÔNG,,,có,3,Đủ icon+world+normal
 pumice,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/pumice.png,/openworld-art/v12/world/pumice.png,có,,,có,design,Đá bọt,,3,Đủ icon+world+normal
@@ -526,16 +532,16 @@ rosehip,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/rosehip.png,/
 rot_antidote,Dùng ngay,320x320,v40,6,/openworld-art/v40/rot_antidote.png,/openworld-art/v40/world/rot_antidote.png,có,có,,có,runtime,Thuốc giải Mục,có,7,Đủ icon+world+normal
 rot_core_purified,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/rot_core_purified.png,/openworld-art/v40/world/rot_core_purified.png,có,có,,KHÔNG,,,có,4,Đủ icon+world+normal
 rot_dust,Nguyên liệu động vật,320x320,v40,6,/openworld-art/v40/rot_dust.png,/openworld-art/v40/world/rot_dust.png,có,có,,có,runtime,Bụi Mục,có,3,Đủ icon+world+normal
-rot_mushroom,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/rot_mushroom.png,/openworld-art/v40/world/rot_mushroom.png,có,có,,có,runtime,Nấm Mục,có,7,Đủ icon+world+normal
+rot_mushroom,Nguyên liệu thô,320x320,v40,6,/openworld-art/v40/rot_mushroom.png,/openworld-art/v40/world/rot_mushroom.png,có,có,,có,runtime,Nấm Mục,có,8,Đủ icon+world+normal
 rot-mist-figure,Khác / không nhóm,48x64,v39,1,/openworld-art/v39/rot-mist-figure.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 rotten_wood,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/rotten_wood.png,/openworld-art/v12/world/rotten_wood.png,có,,,có,design,Gỗ mục,,3,Đủ icon+world+normal
 rough_axe,Vũ khí & công cụ,288x288,"v6, v8",6,/openworld-art/v8/rough_axe.png,/openworld-art/v8/world/rough_axe.png,có,,,có,runtime,Rìu đá,,7,Đủ icon+world+normal
 rough_cloth,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/rough_cloth.png,/openworld-art/v12/world/rough_cloth.png,có,,,có,runtime,Vải thô,,2,Đủ icon+world+normal
 rubber_seed,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/rubber_seed.png,/openworld-art/v12/world/rubber_seed.png,có,,,có,design,Hạt cây mủ,,3,Đủ icon+world+normal
-ruined-wall-arch,Tàn tích (props),192x192,v39,1,/openworld-art/v39/ruined-wall-arch.png,,,,,KHÔNG,,,,2,Chỉ ảnh đơn
-ruined-wall-low,Tàn tích (props),192x192,v39,2,/openworld-art/v39/ruined-wall-low.png,,có,,,KHÔNG,,,,4,"Có normal, thiếu world"
+ruined-wall-arch,Tàn tích (props),192x192,v39,1,/openworld-art/v39/ruined-wall-arch.png,,,,,KHÔNG,,,,3,Chỉ ảnh đơn
+ruined-wall-low,Tàn tích (props),192x192,v39,2,/openworld-art/v39/ruined-wall-low.png,,có,,,KHÔNG,,,,5,"Có normal, thiếu world"
 rune_stone_hoa,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_hoa.png,/openworld-art/v40/world/rune_stone_hoa.png,có,có,,có,runtime,Đá Ấn Hỏa,có,2,Đủ icon+world+normal
-rune_stone_mam,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_mam.png,/openworld-art/v40/world/rune_stone_mam.png,có,có,,có,runtime,Đá Ấn Mầm,có,2,Đủ icon+world+normal
+rune_stone_mam,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_mam.png,/openworld-art/v40/world/rune_stone_mam.png,có,có,,có,runtime,Đá Ấn Mầm,có,3,Đủ icon+world+normal
 rune_stone_mon,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_mon.png,/openworld-art/v40/world/rune_stone_mon.png,có,có,,có,runtime,Đá Ấn Môn,có,2,Đủ icon+world+normal
 rune_stone_nhan,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_nhan.png,/openworld-art/v40/world/rune_stone_nhan.png,có,có,,có,runtime,Đá Ấn Nhãn,có,2,Đủ icon+world+normal
 rune_stone_phong,Dùng ngay,320x320,v40,6,/openworld-art/v40/rune_stone_phong.png,/openworld-art/v40/world/rune_stone_phong.png,có,có,,có,runtime,Đá Ấn Phong,có,2,Đủ icon+world+normal
@@ -546,9 +552,10 @@ rune-bench-frame,Ấn Văn & sinh tồn,48x48,chapter-ui,1,/openworld-art/chapte
 rune-door-states,Rune,1728x192,v39,1,/openworld-art/v39/rune-door-states.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 rune-icons,Ấn Văn & sinh tồn,288x32,chapter-ui,1,/openworld-art/chapter-ui/rune-icons.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 rune-icons-locked,Ấn Văn & sinh tồn,288x32,chapter-ui,1,/openworld-art/chapter-ui/rune-icons-locked.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
+rune-particles,Rune,256x32,chapter-ui,1,/openworld-art/chapter-ui/rune-particles.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 rune-stele,Rune,256x256,v39,1,/openworld-art/v39/rune-stele.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 salt_clay,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/salt_clay.png,/openworld-art/v12/world/salt_clay.png,có,,,có,design,Đất nhiễm muối,,3,Đủ icon+world+normal
-sand,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/sand.png,/openworld-art/v12/world/sand.png,có,,,có,design,Cát sông,,9,Đủ icon+world+normal
+sand,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/sand.png,/openworld-art/v12/world/sand.png,có,,,có,design,Cát sông,,10,Đủ icon+world+normal
 seal_bind,Dùng ngay,320x320,v40,6,/openworld-art/v40/seal_bind.png,/openworld-art/v40/world/seal_bind.png,có,có,,có,runtime,Đá Ấn Rễ Trói,có,3,Đủ icon+world+normal
 seal_bolt,Dùng ngay,320x320,v40,6,/openworld-art/v40/seal_bolt.png,/openworld-art/v40/world/seal_bolt.png,có,có,,có,runtime,Đá Ấn Tia Lửa Lam,có,3,Đủ icon+world+normal
 seal_gate,Dùng ngay,320x320,v40,6,/openworld-art/v40/seal_gate.png,/openworld-art/v40/world/seal_gate.png,có,có,,có,runtime,Đá Ấn Cửa Lam,có,2,Đủ icon+world+normal
@@ -568,7 +575,7 @@ shrimp_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-ar
 shrimp_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/shrimp_material_2.png,/openworld-art/v12/world/shrimp_material_2.png,có,,,có,design,Vỏ tôm suối,,2,Đủ icon+world+normal
 silver_scale,Nguyên liệu động vật,320x320,v40,6,/openworld-art/v40/silver_scale.png,/openworld-art/v40/world/silver_scale.png,có,có,,có,runtime,Vảy Bạc,có,3,Đủ icon+world+normal
 slime,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/slime.png,,có,,,KHÔNG,,,,19,"Có normal, thiếu world"
-snow_berry,Nguyên liệu thô,320x320,v13,3,/openworld-art/v13/snow_berry.png,/openworld-art/v13/world/snow_berry.png,có,,,có,runtime,Quả tuyết,,7,Đủ icon+world+normal
+snow_berry,Nguyên liệu thô,320x320,v13,3,/openworld-art/v13/snow_berry.png,/openworld-art/v13/world/snow_berry.png,có,,,có,runtime,Quả tuyết,,8,Đủ icon+world+normal
 spell-bolt,FX phép Ấn Văn,192x24,v39,1,/openworld-art/v39/spell-bolt.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 spell-bolt-impact,FX phép Ấn Văn,672x96,v39,1,/openworld-art/v39/spell-bolt-impact.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
 spell-cast-ring,FX phép Ấn Văn,1024x64,v39,1,/openworld-art/v39/spell-cast-ring.png,,,,,KHÔNG,,,,0,Chỉ ảnh đơn
@@ -598,20 +605,20 @@ steel_axe,Vũ khí & công cụ,320x320,v10,3,/openworld-art/v10/steel_axe.png,/
 steel_ingot,Đã gia công,320x320,v10,3,/openworld-art/v10/steel_ingot.png,/openworld-art/v10/world/steel_ingot.png,có,,,có,runtime,Thỏi thép,,2,Đủ icon+world+normal
 steel_pick,Vũ khí & công cụ,320x320,v10,3,/openworld-art/v10/steel_pick.png,/openworld-art/v10/world/steel_pick.png,có,,,có,runtime,Cuốc thép,,4,Đủ icon+world+normal
 steel_sword,Vũ khí & công cụ,320x320,v10,3,/openworld-art/v10/steel_sword.png,/openworld-art/v10/world/steel_sword.png,có,,,có,runtime,Kiếm thép,,3,Đủ icon+world+normal
-stone,Nguyên liệu thô,288x288,"v6, v8",4,/openworld-art/v8/stone.png,/openworld-art/v8/world/stone.png,có,,,có,design,Đá vụn,,45,Đủ icon+world+normal
+stone,Nguyên liệu thô,288x288,"v6, v8",4,/openworld-art/v8/stone.png,/openworld-art/v8/world/stone.png,có,,,có,design,Đá vụn,,50,Đủ icon+world+normal
 stone_arrow,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_arrow.png,/openworld-art/v12/world/stone_arrow.png,có,,,có,runtime,Mũi tên đá,,4,Đủ icon+world+normal
 stone_blade,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/stone_blade.png,/openworld-art/v12/world/stone_blade.png,có,,,có,runtime,Lưỡi đá,,2,Đủ icon+world+normal
 stone_hammer,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_hammer.png,/openworld-art/v12/world/stone_hammer.png,có,,,có,runtime,Búa đá,,3,Đủ icon+world+normal
 stone_head,Đã gia công,320x320,"v6, v12",4,/openworld-art/v12/stone_head.png,/openworld-art/v12/world/stone_head.png,có,,,có,runtime,Đầu công cụ đá,,2,Đủ icon+world+normal
-stone_knife,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_knife.png,/openworld-art/v12/world/stone_knife.png,có,,,có,runtime,Dao đá,,3,Đủ icon+world+normal
-stone_pick,Vũ khí & công cụ,288x288,"v6, v8",8,/openworld-art/v8/stone_pick.png,/openworld-art/v8/world/stone_pick.png,có,,spritesheet,có,runtime,Cuốc đá,,6,Đủ icon+world+normal
-stone_sickle,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_sickle.png,/openworld-art/v12/world/stone_sickle.png,có,,,có,runtime,Liềm đá,,2,Đủ icon+world+normal
-stone_spear,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_spear.png,/openworld-art/v12/world/stone_spear.png,có,,,có,runtime,Lao đá,,3,Đủ icon+world+normal
+stone_knife,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_knife.png,/openworld-art/v12/world/stone_knife.png,có,,,có,runtime,Dao đá,,4,Đủ icon+world+normal
+stone_pick,Vũ khí & công cụ,288x288,"v6, v8",8,/openworld-art/v8/stone_pick.png,/openworld-art/v8/world/stone_pick.png,có,,spritesheet,có,runtime,Cuốc đá,,7,Đủ icon+world+normal
+stone_sickle,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_sickle.png,/openworld-art/v12/world/stone_sickle.png,có,,,có,runtime,Liềm đá,,3,Đủ icon+world+normal
+stone_spear,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/stone_spear.png,/openworld-art/v12/world/stone_spear.png,có,,,có,runtime,Lao đá,,4,Đủ icon+world+normal
 stream_water,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/stream_water.png,/openworld-art/v12/world/stream_water.png,có,,,có,runtime,Nước suối thô,,5,Đủ icon+world+normal
 stump,Khác / không nhóm,64x64,v3,2,/openworld-art/v3/stump.png,,có,,,KHÔNG,,,,7,"Có normal, thiếu world"
 sulfur,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/sulfur.png,/openworld-art/v12/world/sulfur.png,có,,,có,design,Lưu huỳnh thô,,6,Đủ icon+world+normal
 summit-telescope,Khác / không nhóm,64x64,v39,1,/openworld-art/v39/summit-telescope.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-sword,Vũ khí & công cụ,320x320,"v4, v6, v12",8,/openworld-art/v12/sword.png,/openworld-art/v12/world/sword.png,có,,,có,runtime,Kiếm đá,,7,Đủ icon+world+normal
+sword,Vũ khí & công cụ,320x320,"v4, v6, v12",8,/openworld-art/v12/sword.png,/openworld-art/v12/world/sword.png,có,,,có,runtime,Kiếm đá,,8,Đủ icon+world+normal
 tanned_leather,Đã gia công,320x320,v40,6,/openworld-art/v40/tanned_leather.png,/openworld-art/v40/world/tanned_leather.png,có,có,,có,runtime,Da đã thuộc,có,2,Đủ icon+world+normal
 temple-back,Đền (props),192x192,v39,1,/openworld-art/v39/temple-back.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 temple-front,Đền (props),192x192,v39,1,/openworld-art/v39/temple-front.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
@@ -628,31 +635,39 @@ torch,Dùng ngay,320x320,v10,3,/openworld-art/v10/torch.png,/openworld-art/v10/w
 trout_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/trout_material_1.png,/openworld-art/v12/world/trout_material_1.png,có,,,có,design,Phi lê cá suối,,2,Đủ icon+world+normal
 trout_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/trout_material_2.png,/openworld-art/v12/world/trout_material_2.png,có,,,có,design,Trứng cá suối,,2,Đủ icon+world+normal
 valley-dawn-mote,Thung lũng (props),64x64,v39,1,/openworld-art/v39/valley-dawn-mote.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
-valley-field-wall,Thung lũng (props),64x64,v39,2,/openworld-art/v39/valley-field-wall.png,,có,,,KHÔNG,,,,2,"Có normal, thiếu world"
-valley-old-well,Thung lũng (props),64x64,v39,1,/openworld-art/v39/valley-old-well.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
+valley-field-wall,Thung lũng (props),64x64,v39,2,/openworld-art/v39/valley-field-wall.png,,có,,,KHÔNG,,,,3,"Có normal, thiếu world"
+valley-old-well,Thung lũng (props),64x64,v39,1,/openworld-art/v39/valley-old-well.png,,,,,KHÔNG,,,,2,Chỉ ảnh đơn
+village_bench,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_bench.png,/openworld-art/origin-life/world/village_bench.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
 village_charter,Khác / không nhóm,320x320,v40,6,/openworld-art/v40/village_charter.png,/openworld-art/v40/world/village_charter.png,có,có,,KHÔNG,,,có,2,Đủ icon+world+normal
-vine,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/vine.png,/openworld-art/v12/world/vine.png,có,,,có,design,Dây leo,,5,Đủ icon+world+normal
+village_chicken,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_chicken.png,/openworld-art/origin-life/world/village_chicken.png,có,,,KHÔNG,,,có,4,Đủ icon+world+normal
+village_coop,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_coop.png,/openworld-art/origin-life/world/village_coop.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+village_granary,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_granary.png,/openworld-art/origin-life/world/village_granary.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+village_market,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_market.png,/openworld-art/origin-life/world/village_market.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+village_pavilion,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_pavilion.png,/openworld-art/origin-life/world/village_pavilion.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+village_pharmacy,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_pharmacy.png,/openworld-art/origin-life/world/village_pharmacy.png,có,,,KHÔNG,,,có,3,Đủ icon+world+normal
+village_pig,Khác / không nhóm,320x320,origin-life,4,/openworld-art/origin-life/village_pig.png,/openworld-art/origin-life/world/village_pig.png,có,,,KHÔNG,,,có,4,Đủ icon+world+normal
+vine,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/vine.png,/openworld-art/v12/world/vine.png,có,,,có,design,Dây leo,,6,Đủ icon+world+normal
 volcanic_ash,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/volcanic_ash.png,/openworld-art/v12/world/volcanic_ash.png,có,,,có,design,Tro khoáng,,3,Đủ icon+world+normal
 well-leaf-rune,Khác / không nhóm,192x192,v39,1,/openworld-art/v39/well-leaf-rune.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn
 wet_sediment,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/wet_sediment.png,/openworld-art/v12/world/wet_sediment.png,có,,,có,runtime,Trầm tích ướt,,4,Đủ icon+world+normal
 wheat_bread,Dùng ngay,320x320,v37,3,/openworld-art/v37/wheat_bread.png,/openworld-art/v37/world/wheat_bread.png,có,,,có,runtime,Bánh mì rừng,,3,Đủ icon+world+normal
 wheat_flour,Đã gia công,320x320,v37,3,/openworld-art/v37/wheat_flour.png,/openworld-art/v37/world/wheat_flour.png,có,,,có,runtime,Bột lúa mì,,2,Đủ icon+world+normal
-wheat_grain,Nguyên liệu thô,320x320,v37,3,/openworld-art/v37/wheat_grain.png,/openworld-art/v37/world/wheat_grain.png,có,,,có,runtime,Bó lúa mì,,4,Đủ icon+world+normal
-wheat_seed,Nguyên liệu thô,320x320,v37,3,/openworld-art/v37/wheat_seed.png,/openworld-art/v37/world/wheat_seed.png,có,,,có,runtime,Hạt lúa mì,,7,Đủ icon+world+normal
+wheat_grain,Nguyên liệu thô,320x320,v37,3,/openworld-art/v37/wheat_grain.png,/openworld-art/v37/world/wheat_grain.png,có,,,có,runtime,Bó lúa mì,,5,Đủ icon+world+normal
+wheat_seed,Nguyên liệu thô,320x320,v37,3,/openworld-art/v37/wheat_seed.png,/openworld-art/v37/world/wheat_seed.png,có,,,có,runtime,Hạt lúa mì,,8,Đủ icon+world+normal
 white_wolf_coat,Đồ mặc,320x320,v40,6,/openworld-art/v40/white_wolf_coat.png,/openworld-art/v40/world/white_wolf_coat.png,có,có,,có,runtime,Áo lông Sói Bạch,có,3,Đủ icon+world+normal
 wild_apple,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/wild_apple.png,/openworld-art/v12/world/wild_apple.png,có,,,có,design,Táo rừng,,5,Đủ icon+world+normal
 willow_bark,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/willow_bark.png,/openworld-art/v12/world/willow_bark.png,có,,,có,design,Vỏ liễu,,3,Đủ icon+world+normal
 willow_rod,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/willow_rod.png,/openworld-art/v12/world/willow_rod.png,có,,,có,design,Cành liễu,,3,Đủ icon+world+normal
 wolf_material_1,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/wolf_material_1.png,/openworld-art/v12/world/wolf_material_1.png,có,,,có,design,Da sói thô,,2,Đủ icon+world+normal
 wolf_material_2,Nguyên liệu động vật,320x320,"v6, v12",4,/openworld-art/v12/wolf_material_2.png,/openworld-art/v12/world/wolf_material_2.png,có,,,có,design,Nanh sói,,2,Đủ icon+world+normal
-wood,Nguyên liệu thô,288x288,"v6, v8",4,/openworld-art/v8/wood.png,/openworld-art/v8/world/wood.png,có,,,có,design,Khúc gỗ,,26,Đủ icon+world+normal
-wood_axe,Vũ khí & công cụ,320x320,"v4, v5, v6, v12",10,/openworld-art/v12/wood_axe.png,/openworld-art/v12/world/wood_axe.png,có,,,có,runtime,Rìu gỗ,,7,Đủ icon+world+normal
+wood,Nguyên liệu thô,288x288,"v6, v8",4,/openworld-art/v8/wood.png,/openworld-art/v8/world/wood.png,có,,,có,design,Khúc gỗ,,28,Đủ icon+world+normal
+wood_axe,Vũ khí & công cụ,320x320,"v4, v5, v6, v12",10,/openworld-art/v12/wood_axe.png,/openworld-art/v12/world/wood_axe.png,có,,,có,runtime,Rìu gỗ,,8,Đủ icon+world+normal
 wood_bow,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/wood_bow.png,/openworld-art/v12/world/wood_bow.png,có,,,có,runtime,Cung gỗ,,6,Đủ icon+world+normal
 wood_club,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/wood_club.png,/openworld-art/v12/world/wood_club.png,có,,,có,runtime,Chùy gỗ,,2,Đủ icon+world+normal
 wood_grub,Nguyên liệu thô,320x320,"v6, v12",4,/openworld-art/v12/wood_grub.png,/openworld-art/v12/world/wood_grub.png,có,,,có,design,Ấu trùng gỗ,,4,Đủ icon+world+normal
 wood_shield,Đồ mặc,320x320,"v6, v12, v37",9,/openworld-art/v37/wood_shield.png,/openworld-art/v37/world/wood_shield.png,có,,,có,runtime,Khiên gỗ,,4,Đủ icon+world+normal
-wood_shovel,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/wood_shovel.png,/openworld-art/v12/world/wood_shovel.png,có,,,có,runtime,Xẻng gỗ,,4,Đủ icon+world+normal
+wood_shovel,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/wood_shovel.png,/openworld-art/v12/world/wood_shovel.png,có,,,có,runtime,Xẻng gỗ,,5,Đủ icon+world+normal
 wood_spear,Vũ khí & công cụ,320x320,"v6, v12",6,/openworld-art/v12/wood_spear.png,/openworld-art/v12/world/wood_spear.png,có,,,có,runtime,Lao gỗ,,3,Đủ icon+world+normal
-wood_sword,Vũ khí & công cụ,320x320,"v4, v5, v6, v12",10,/openworld-art/v12/wood_sword.png,/openworld-art/v12/world/wood_sword.png,có,,,có,runtime,Kiếm gỗ,,5,Đủ icon+world+normal
+wood_sword,Vũ khí & công cụ,320x320,"v4, v5, v6, v12",10,/openworld-art/v12/wood_sword.png,/openworld-art/v12/world/wood_sword.png,có,,,có,runtime,Kiếm gỗ,,6,Đủ icon+world+normal
 workbench,Khác / không nhóm,288x288,v8,3,/openworld-art/v8/workbench.png,/openworld-art/v8/world/workbench.png,có,,,KHÔNG,,,,12,Đủ icon+world+normal
 world-map-frame,Ấn Văn & sinh tồn,512x384,chapter-ui,1,/openworld-art/chapter-ui/world-map-frame.png,,,,,KHÔNG,,,,1,Chỉ ảnh đơn

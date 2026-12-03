@@ -1,26 +1,27 @@
-import {garmentFrame} from './paperdoll.ts';
+import {outfitFrame} from './paperdoll.ts';
+import {heroHandSocket,heldWeaponPose,combatAnimation,HERO_ACTION_DURATION,HERO_CELL,HERO_PIVOT,type HeroAction} from './hero-poses.ts';
 import * as THREE from 'three';
 import {canTraverse} from './traversal.ts';
 import {waterDepth,MAX_WADING_DEPTH} from './water.ts';
-import {createExplorerFrames, type PixelSpriteFrame} from './pixel-sprites.ts';
 import {createLitSpriteMaterial, createSpriteShadowMaterial, projectSpriteShadow, SPRITE_LIGHT_LAYER} from './sprite-lighting.ts';
 import type {CharacterPreset} from './presets.ts';
 import type {Collider} from './props.ts';
 import type {TerrainField} from './terrain.ts';
-import {weaponFrame, armorFrame, type AvatarId} from './sprite-assets.ts';
+import {sharedAvatarFrame,weaponFrame, type AvatarId} from './sprite-assets.ts';
+
+const SWIM_ROOT_DEPTH=1.05;
+const SWIM_SPRITE_LIFT=SWIM_ROOT_DEPTH-.78;
 
 export class ExplorerCharacter {
   readonly root = new THREE.Group();
   readonly preset: CharacterPreset;
 
   private sprite: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>;
-  private frames: PixelSpriteFrame[][];
-  private attackFrames: PixelSpriteFrame[][];
-  private runFrames: PixelSpriteFrame[][];
-  private hitFrames: PixelSpriteFrame[][];
   private hitTime = 0;
   usingTool=false;
   private actionTime = 0;
+  private actionDuration = 0.28;
+  private actionKind: HeroAction = 'attack';
   private impactPause = 0;
   private shadowMesh: THREE.Mesh;
   private castShadowMesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
@@ -30,8 +31,8 @@ export class ExplorerCharacter {
   private weaponMesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial> | null = null;
   equippedWeapon: string | null = 'axe';
   movementFactor = 1;
-  bodyArmor = false;armorVisual:Partial<Record<'head'|'body'|'legs'|'feet',string>>={};private armorParts=new Map<string,THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>>();
-  private armorMesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial> | null = null;
+  bodyArmor = false;armorVisual:Partial<Record<'head'|'body'|'legs'|'feet',string>>={};
+  private readonly avatar: AvatarId;
 
   velocityY = 0;
   grounded = true;
@@ -45,28 +46,21 @@ export class ExplorerCharacter {
   private animTime = 0;
   private facingAngle = 0;
 
-  constructor(preset: CharacterPreset, avatar: AvatarId = 'hooded') {
+  constructor(preset: CharacterPreset, avatar: AvatarId = 'lam') {
     this.preset = preset;
+    this.avatar = avatar;
     this.root.name = 'pixel-explorer';
     this.swimRing.rotation.x=-Math.PI/2;this.swimRing.layers.set(SPRITE_LIGHT_LAYER);this.swimRing.visible=false;this.root.add(this.swimRing);
-    this.frames = createExplorerFrames(preset.colors, 'walk', avatar);
-    this.attackFrames = createExplorerFrames(preset.colors, 'attack', avatar);
-    this.runFrames = createExplorerFrames(preset.colors, 'run', avatar);
-    this.hitFrames = createExplorerFrames(preset.colors, 'hit', avatar);
+    const initial = sharedAvatarFrame(this.avatar,'walk',0,0)!;
     const geometry = new THREE.PlaneGeometry(3.0, 3.0);
-    geometry.translate(0, 1.5 - 10 / 64 * 3.0, 0); // 64px frame, common foot pivot at row 54.
-    this.sprite = new THREE.Mesh(geometry, createLitSpriteMaterial(this.frames[0][0].map, this.frames[0][0].normalMap));
+    geometry.translate(0,3*(HERO_PIVOT[1]/HERO_CELL-.5),0);
+    this.sprite = new THREE.Mesh(geometry, createLitSpriteMaterial(initial.map, initial.normalMap));
     this.sprite.layers.set(SPRITE_LIGHT_LAYER);
     this.sprite.receiveShadow = true;
     this.root.add(this.sprite);
-    const armor = armorFrame(0);
-    if (armor) {
-      this.armorMesh = new THREE.Mesh(geometry.clone(), createLitSpriteMaterial(armor.map, armor.normalMap));
-      this.armorMesh.layers.set(SPRITE_LIGHT_LAYER); this.armorMesh.visible = false; this.armorMesh.position.z = 0.015; this.sprite.add(this.armorMesh);
-    }
     const weapon = weaponFrame('axe');
     if (weapon) {
-      const geometry = new THREE.PlaneGeometry(1.4, 1.4); geometry.translate(0, 22 / 64 * 1.4, 0);
+      const geometry = new THREE.PlaneGeometry(1.4, 1.4);
       this.weaponMesh = new THREE.Mesh(geometry, createLitSpriteMaterial(weapon.map, weapon.normalMap));
       this.weaponMesh.layers.set(SPRITE_LIGHT_LAYER); this.weaponMesh.visible = false;
       this.sprite.add(this.weaponMesh);
@@ -78,7 +72,7 @@ export class ExplorerCharacter {
     this.shadowMesh.rotation.x = -Math.PI / 2;
     this.shadowMesh.position.y = 0.03;
     this.root.add(this.shadowMesh);
-    this.castShadowMesh = new THREE.Mesh(geometry, createSpriteShadowMaterial(this.frames[0][0].map));
+    this.castShadowMesh = new THREE.Mesh(geometry, createSpriteShadowMaterial(initial.map));
     this.castShadowMesh.matrixAutoUpdate = false;
     this.root.add(this.castShadowMesh);
   }
@@ -89,28 +83,33 @@ export class ExplorerCharacter {
     const relative = this.facingAngle - towardCamera;
     const front = Math.cos(relative);
     const direction = front > 0.55 ? 0 : front < -0.55 ? 2 : 1;
-    const frame = this.hitTime > 0 ? Math.min(3, Math.floor((1 - this.hitTime / 0.32) * 4))
-      : this.actionTime > 0 ? Math.min(3, Math.floor((1 - this.actionTime / 0.28) * 4))
-      : (this.grounded || this.isSwimming) && this.speed > 0.4 ? Math.floor(this.animTime) % 4 : 0;
-    const textures = (this.hitTime > 0 ? this.hitFrames : this.actionTime > 0 ? this.attackFrames : this.isSprinting ? this.runFrames : this.frames)[direction][frame];
+    const stepping = (this.grounded || this.isSwimming) && this.speed > 0.4;
+    const stride = [0, 1, 2, 3][Math.floor(this.animTime) % 4];
+    const action:HeroAction=this.hitTime>0?'hit':this.isSwimming?'swim':this.actionTime>0?this.actionKind:this.usingTool?'fish':this.isSprinting?'run':'walk';
+    const frame = action==='hit' ? Math.min(3, Math.floor((1 - this.hitTime / 0.32) * 4))
+      : action==='swim'||action==='fish'&&this.actionTime<=0 ? stride
+      : this.actionTime > 0 ? Math.min(3, Math.floor((1 - this.actionTime / this.actionDuration) * 4))
+      : stepping ? stride : 0;
+    const faceLeft = Math.sin(relative) < 0;
+    const dir = direction === 1 && faceLeft ? 3 : direction;
+    const textures = Object.values(this.armorVisual).some(Boolean)?outfitFrame(this.avatar,this.armorVisual,dir,frame,action):sharedAvatarFrame(this.avatar,action,dir,frame)!;
     this.sprite.material.map = textures.map;
     this.sprite.material.userData.spriteNormalMap = textures.normalMap;
     if (this.sprite.material.normalMap) this.sprite.material.normalMap = textures.normalMap;
     this.castShadowMesh.material.map = textures.map;
-    this.sprite.scale.x = direction === 1 && Math.sin(relative) < 0 ? -1 : 1;
-    const action=this.hitTime>0?'hit':this.actionTime>0?'attack':this.isSprinting?'run':'walk';
-    if(this.armorMesh)this.armorMesh.visible=false;
-    for(const slot of ['head','body','legs','feet'] as const){const id=this.armorVisual[slot],art=id?garmentFrame(id,slot,direction,frame,action):null;let part=this.armorParts.get(slot);if(!part&&art){const g=new THREE.PlaneGeometry(3,3);g.translate(0,1.5-10/64*3,0);part=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));part.layers.set(SPRITE_LIGHT_LAYER);part.position.z=.04;this.sprite.add(part);this.armorParts.set(slot,part);}if(part){part.visible=!!art;if(art){part.material.map=art.map;part.material.normalMap=art.normalMap;part.material.userData.spriteNormalMap=art.normalMap;}}}
+    this.sprite.scale.x = 1;
     if (this.weaponMesh) {
-      this.weaponMesh.visible = (this.actionTime > 0||this.usingTool) && this.hitTime <= 0 && this.equippedWeapon !== null;
+      const weapon=weaponFrame(this.equippedWeapon??'');
+      const emptyHands=action==='pick'||action==='gather'&&!/shovel|sickle|knife/.test(this.equippedWeapon??'')||action==='cast'&&!/staff/.test(this.equippedWeapon??'');
+      this.weaponMesh.visible = !!weapon && (this.actionTime > 0||this.usingTool) && this.hitTime <= 0 && !this.isSwimming && !emptyHands;
       if (this.weaponMesh.visible) {
-        const weapon = weaponFrame(this.equippedWeapon!);
         if (weapon) {this.weaponMesh.material.map = weapon.map; this.weaponMesh.material.normalMap = weapon.normalMap; this.weaponMesh.material.userData.spriteNormalMap = weapon.normalMap;}
-        // Logical 64px hand sockets by view/action frame. The body remains independent.
-        const sockets = direction === 0 ? [[24, 35], [23, 27], [38, 40], [24, 35]] : direction === 1 ? [[36, 37], [28, 25], [43, 39], [36, 37]] : [[40, 36], [41, 24], [43, 39], [40, 36]];
-        const [x, y] = sockets[frame];
-        this.weaponMesh.position.set((x - 32) / 64 * 3, (54 - y) / 64 * 3, direction === 2 ? -0.025 : 0.025);
-        this.weaponMesh.rotation.z = this.usingTool?-.3:['wood_bow','hunter_bow_good'].includes(this.equippedWeapon??'')?-.15:[0.1, 0.8, -1.2, -0.15][frame];
+        const [x,y]=heroHandSocket(dir,frame,action);
+        const held=heldWeaponPose(this.equippedWeapon,action,frame),facing=dir===3||dir===2?-1:1,mirror=facing*held.flipX,angle=held.angle*facing;
+        const ox=(.5-held.grip[0])*1.4*mirror,oy=(held.grip[1]-.5)*1.4;
+        this.weaponMesh.position.set((x-HERO_PIVOT[0])/HERO_CELL*3+ox*Math.cos(angle)-oy*Math.sin(angle),(HERO_PIVOT[1]-y)/HERO_CELL*3+ox*Math.sin(angle)+oy*Math.cos(angle),dir===2?-.025:.025);
+        this.weaponMesh.scale.x=mirror;
+        this.weaponMesh.rotation.z=angle;
       }
     }
   }
@@ -118,10 +117,23 @@ export class ExplorerCharacter {
   get isActing(): boolean {return this.actionTime > 0;}
   playHitAnimation(): void {this.hitTime = 0.32;} // Presentation hook; does not decide damage/HP.
   pauseOnImpact(): void {this.impactPause = 0.045;}
-  beginAction(target: THREE.Vector3): void {
-    this.actionTime = 0.28;
+  beginAction(target: THREE.Vector3, kind: HeroAction = 'attack'): void {
+    this.actionKind = kind==='attack'?combatAnimation(this.equippedWeapon):kind;
+    this.actionDuration = HERO_ACTION_DURATION[this.actionKind];
+    this.actionTime = this.actionDuration;
+    this.faceToward(target);
+  }
+
+  faceToward(target:{x:number;z:number}):void {
+    if(Math.hypot(target.x-this.root.position.x,target.z-this.root.position.z)<.001)return;
     this.facingAngle = Math.atan2(target.x - this.root.position.x, target.z - this.root.position.z);
   }
+
+  heldToolTip():THREE.Vector3|null {
+    if(!this.weaponMesh?.visible)return null;
+    return this.weaponMesh.localToWorld(new THREE.Vector3(.4*1.4,.42*1.4,0));
+  }
+
 
   updateSpriteShadow(toLight: THREE.Vector3, opacity: number): void {
     this.sprite.updateMatrix();
@@ -141,19 +153,17 @@ export class ExplorerCharacter {
     this.sprite.geometry.dispose();
     this.sprite.material.dispose();
     this.weaponMesh?.geometry.dispose(); this.weaponMesh?.material.dispose();
-    for(const part of this.armorParts.values()){part.geometry.dispose();part.material.dispose();}this.armorParts.clear();
-    this.armorMesh?.geometry.dispose(); this.armorMesh?.material.dispose();
     this.castShadowMesh.material.dispose();
     this.shadowMesh.geometry.dispose();
     (this.shadowMesh.material as THREE.Material).dispose();
-    for (const frames of [this.frames, this.attackFrames, this.runFrames, this.hitFrames]) for (const direction of frames) for (const frame of direction) {frame.map.dispose(); frame.normalMap.dispose();}
   }
 
   placeAt(x: number, z: number, terrain: TerrainField): void {
     const ground = terrain.heightAt(x, z),waterLevel=terrain.waterLevelAt?.(x,z)??terrain.preset.waterLevel;
     this.isSwimming = !!terrain.preset.forestLandscape && waterDepth(ground,waterLevel)>MAX_WADING_DEPTH;
-    const y = this.isSwimming ? waterLevel-1.05 : ground;
+    const y = this.isSwimming ? waterLevel-SWIM_ROOT_DEPTH : ground;
     this.root.position.set(x, y, z);
+    this.sprite.position.y=this.isSwimming?SWIM_SPRITE_LIFT:0;
     this.groundY = ground;
     this.velocityY = 0;
     this.grounded = true;
@@ -236,7 +246,7 @@ export class ExplorerCharacter {
     this.groundY = groundY;
     this.isSwimming=!!terrain.preset.forestLandscape&&waterDepth(groundY,waterLevel)>MAX_WADING_DEPTH;
     if(this.isSwimming){
-      this.root.position.y=waterLevel-1.05;this.velocityY=0;this.grounded=false;
+      this.root.position.y=waterLevel-SWIM_ROOT_DEPTH;this.velocityY=0;this.grounded=false;
     } else {
     if(this.grounded&&groundY<this.root.position.y-0.08){this.grounded=false;this.velocityY=0;}
     if (jumpPressed && this.grounded) {
@@ -258,7 +268,7 @@ export class ExplorerCharacter {
 
     }
     this.swimPlane.constant=-waterLevel;
-    for(const mesh of [this.sprite,this.weaponMesh,this.armorMesh,...this.armorParts.values()])if(mesh){mesh.material.clippingPlanes=this.isSwimming?[this.swimPlane]:[];mesh.material.userData.surfaceClip?.set(waterLevel,this.isSwimming?1:0);}
+    for(const mesh of [this.sprite,this.weaponMesh])if(mesh){mesh.material.clippingPlanes=this.isSwimming?[this.swimPlane]:[];mesh.material.userData.surfaceClip?.set(waterLevel,this.isSwimming?1:0);}
     this.shadowMesh.visible=!this.isSwimming;
     this.swimRing.visible=this.isSwimming;this.swimRing.position.y=waterLevel-this.root.position.y+.04;
     this.isWading = this.root.position.y < waterLevel + 0.05;
@@ -272,7 +282,7 @@ export class ExplorerCharacter {
 
   private animate(dt: number): void {
     const moving = this.speed > 0.4;
-    this.animTime += dt * (moving ? (this.isSprinting ? 14 : 9) : 2.4);
-    this.sprite.position.y = this.isSwimming ? Math.sin(this.animTime*1.5)*0.035 : this.grounded && moving ? Math.abs(Math.sin(this.animTime * Math.PI / 2)) * 0.08 : 0;
+    this.animTime += dt * (this.isSwimming?4.5:moving ? (this.isSprinting ? 14 : 9) : 2.4);
+    this.sprite.position.y = this.isSwimming ? SWIM_SPRITE_LIFT+Math.sin(this.animTime*1.5)*0.035 : this.grounded && moving ? Math.abs(Math.sin(this.animTime * Math.PI / 2)) * 0.08 : 0;
   }
 }

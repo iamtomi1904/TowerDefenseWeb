@@ -1,15 +1,21 @@
+import {detailedCouncilMenhirModel,detailedCouncilTableModel} from './landmark-25d.ts';
+import {detailedBrokenWaystoneModel} from './landmark-25d.ts';
+import {silverFallsWater,silverFallsPool} from './terrain-waterfall.ts';
+import {landmarkSprite,borderGateModel,disposeLandmarkMaterial,beaconSanctuaryModel,beaconRitualEffects,beaconFlameModel,beaconEmberModel,seedBellModel,hollowMushroomLampModel,observatoryDaisModel,crystalMirrorModel,blackRootModel,loreSteleModel,bridgeIvyModel,menhirRuneModel,giantRootModel,lamCrystalClusterModel,towerFoundationModel,rootLanternModel,purifyPillarModel,bridgeGuardianModel,petrifiedPersonModel,landmarkEffectTime,landmarkNight,stoneLandmarkModel,naturalSceneryModel,ancientTreeModel,lakeStepstoneModel,batchSceneryBlocks,floatingPlatformModel,summitTelescopeModel,campSceneryModel} from './landmark-25d.ts';
 import {MythicFx} from './mythic-fx.ts';
-import {SITE_SIGNATURE_PROPS,GATE_COLOURS} from './site-environment.ts';
+import {GATE_COLOURS} from './site-environment.ts';
+import {signatureScenery} from './signature-scenery.ts';
 import {FlowerFieldView} from './flower-field.ts';
 import {chapterResourceArt,moonLotusBlooming} from './chapter-resources.ts';
 import {landmarkScenery,type SceneryPoint} from './landmark-scenery.ts';
 import {faceInstancesToCamera} from './billboard.ts';
 import {MEADOW_RUNE,MEADOW_SIGNS,meadowRuneVisible} from './meadow-runes.ts';
-import {spriteLayerGeometry,landmarkGlowIntensity} from './landmark-sprite-layers.ts';
+import {applyHorizontalSpriteDepth} from './sprite-lighting.ts';
+import {landmarkGlowIntensity} from './landmark-sprite-layers.ts';
 import {drawMoonConstellation} from './moon-constellations.ts';
 import {nightKey} from './magic.ts';
 import {MOON_LAKE_DOCK} from './moon-lake.ts';
-import {onTowerSummit,TOWER_CHEST,TOWER_DIARY_CHEST,TOWER_STEPS,TOWER_SUMMIT,TOWER_HEIGHT} from './watchtower.ts';
+import {onTowerSummit,TOWER_CHEST,TOWER_DIARY_CHEST,TOWER_STEPS,TOWER_SUMMIT,TOWER_HEIGHT,TOWER_MODEL_SIZE,TOWER_SIGNAL_HEIGHT,ARMILLARY_CENTER_HEIGHT,ARMILLARY_RINGS} from './watchtower.ts';
 import {HOUSES}from './homestead.ts';
 import type {Collider}from './props.ts';
 import {onFallsLanding,reverseFalls,SILVER_FALLS,damWaterZone,beaverDamPoint}from './chapter-waterworks.ts';
@@ -30,12 +36,16 @@ import {MENHIR_ORDER,MENHIR_RUNES} from './puzzles.ts';
 import {RotMistView} from './rot-mist-view.ts';
 import {LeylineGlow} from './leyline-glow.ts';
 import {GARDEN_TREES} from './petrified-garden.ts';
-import {OLD_BRIDGE,OLD_BRIDGE_APPROACH} from './chapter-crossings.ts';
+import {OLD_BRIDGE,OLD_BRIDGE_APPROACH,OLD_BRIDGE_BROKEN_GAP,oldBridgeHeight} from './chapter-crossings.ts';
 import type {AdventureSession} from './adventure-session.ts';
 
 /** Authored chapter sprites streamed independently of procedural vegetation. */
 export class StoryWorld {
   private flowers:FlowerFieldView;private mythic:MythicFx;
+  private carriedEmber:THREE.Mesh|undefined;
+  private bellStruck=[-Infinity,-Infinity,-Infinity,-Infinity];
+  ringHollowBell(index:number){if(index>=0&&index<4)this.bellStruck[index]=performance.now()/1000;}
+  get reviewStats(){return {flowers:this.flowers.stats,mythic:this.mythic.stats};}
   readonly root=new THREE.Group();private models=new Map<string,THREE.Group>();private time=0;
   private materials=new Map<string,THREE.MeshLambertMaterial>();private cube=new THREE.BoxGeometry(1,1,1);
   private sceneryBatches=new Set<THREE.InstancedMesh>();private sceneryRotation=new THREE.Quaternion();
@@ -51,8 +61,8 @@ export class StoryWorld {
   private originMotes:THREE.Group|null=null;
   private chapterCards=new Map<string,THREE.Mesh>();private chapterMaterials=new Map<string,THREE.MeshStandardMaterial>();private deer:THREE.Mesh|null=null;private ghost:THREE.Mesh|null=null;private diverted:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>;private wisp:THREE.Mesh|null=null;private elder:THREE.Mesh|null=null;
   constructor(private field:TerrainField,private game?:AdventureSession){
-    this.mythic=new MythicFx(field);this.root.add(this.mythic.root);
-    this.flowers=new FlowerFieldView(field,(x,z)=>!!(game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<3)||game?.house&&Math.hypot(x-game.house.x,z-game.house.z)<7||game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<7)));this.root.add(this.flowers.root);
+    this.mythic=new MythicFx(field,()=>game?.realm.houses.values()??[],()=>[...this.models.values()].flatMap(g=>g.children.filter(m=>m.userData.visualBob).map(m=>({x:g.position.x+m.position.x,y:g.position.y+m.userData.visualBob.base,z:g.position.z+m.position.z,phase:m.userData.visualBob.phase}))));this.root.add(this.mythic.root);
+    this.flowers=new FlowerFieldView(field,(x,z)=>!!(game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<3)||game?.house&&Math.hypot(x-game.house.x,z-game.house.z)<7||game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<7)),()=>({damChoice:game?.chapter.damChoice??null,generation:game?.worldGeneration??(field.preset.generationVersion===1?1:2)}));this.root.add(this.flowers.root);
     const waterTexture=createWaterTexture(),waterMaterial=new THREE.MeshStandardMaterial({color:'#6ba9c0',map:waterTexture,transparent:true,opacity:.38,depthWrite:false,roughness:.2,metalness:.1});animateRiverMaterial(waterMaterial,true);this.textures.set('diverted-water',waterTexture);this.diverted=new THREE.Mesh(new THREE.PlaneGeometry(1,1),waterMaterial);this.diverted.rotation.x=-Math.PI/2;this.diverted.visible=false;this.root.add(this.diverted);this.root.name='chapter-one-landmarks';const points:number[]=[];
     for(let i=1;i<LEYLINE_ROUTE.length;i++){const a=handcraftedSite(LEYLINE_ROUTE[i-1]),b=handcraftedSite(LEYLINE_ROUTE[i]),n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2);for(let j=0;j<n;j++){if(j%3)continue;for(const t of [j/n,(j+.7)/n]){const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;points.push(x,field.heightAt(x,z)+.12,z);}}}
     this.ley=new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(points,3)),new THREE.LineBasicMaterial({color:'#5fd6e0',transparent:true,opacity:.65,depthWrite:false}));this.ley.frustumCulled=false;this.ley.visible=false;this.root.add(this.ley);
@@ -172,44 +182,24 @@ export class StoryWorld {
       mote.material.opacity=.9*glow;
     });
   }
-  private painted(id:string,size:number,footOverride?:number,localArt=false){const art=localArt?{world:'/openworld-art/v39/'+id+'.png',foot:.88,width:64,height:64}:(ORIGIN_LIFE_ART[id]??(CHAPTER_ART as Record<string,{world?:string;foot:number;width?:number;height?:number}>)[id]);if(!art?.world){
+  private painted(id:string,size:number,footOverride?:number,localArt=false){const art=localArt?{world:'/openworld-art/v39/'+id+'.png',foot:.88,width:192,height:192}:(ORIGIN_LIFE_ART[id]??(CHAPTER_ART as Record<string,{world?:string;foot:number;width?:number;height?:number}>)[id]);if(!art?.world){
       const frame=redrawnProp(id);if(!frame)return null;
       let material=this.chapterMaterials.get(id);
       if(!material){material=createLitSpriteMaterial(frame.map,frame.normalMap);this.chapterMaterials.set(id,material);}
       const geo=new THREE.PlaneGeometry(size,size);geo.translate(0,size*.44,0);
       const card=new THREE.Mesh(geo,material);card.layers.set(SPRITE_LIGHT_LAYER);card.userData.card=true;this.cards.add(card);return card;
-    }let mat=this.chapterMaterials.get(id);if(!mat){const load=(url:string,data=false)=>{const t=new THREE.TextureLoader().load(url);t.colorSpace=data?THREE.NoColorSpace:THREE.SRGBColorSpace;t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;this.textures.set(url,t);return t;};mat=createLitSpriteMaterial(load(art.world),load(art.world.replace('.png','-normal.png'),true));mat.userData.spritePixelGrid=new THREE.Vector2(art.width??192,art.height??192);if(ORIGIN_LIFE_ART[id]?!!ORIGIN_LIFE_ART[id].glow:Object.hasOwn(CHAPTER_ART,id)){mat.emissive.set('#ffffff');mat.emissiveMap=load(ORIGIN_LIFE_ART[id]?.glow??art.world.replace('.png','-glow.png'));}this.chapterMaterials.set(id,mat);}const h=size*(art.height??192)/(art.width??192),geo=new THREE.PlaneGeometry(size,h);geo.translate(0,h*((footOverride??art.foot)-.5),0);const mesh=new THREE.Mesh(geo,mat);mesh.layers.set(SPRITE_LIGHT_LAYER);mesh.userData.card=true;this.cards.add(mesh);return mesh;}
+    }let mat=this.chapterMaterials.get(id);if(!mat){const load=(url:string,data=false)=>{const t=new THREE.TextureLoader().load(url,texture=>{if(localArt&&url===art.world){const image=texture.image as {width:number;height:number};mat?.userData.spritePixelGrid?.set(image.width,image.height);}});t.colorSpace=data?THREE.NoColorSpace:THREE.SRGBColorSpace;t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;this.textures.set(url,t);return t;};mat=createLitSpriteMaterial(load(art.world),load(art.world.replace('.png','-normal.png'),true));mat.userData.spritePixelGrid=new THREE.Vector2(art.width??192,art.height??192);if(ORIGIN_LIFE_ART[id]?!!ORIGIN_LIFE_ART[id].glow:Object.hasOwn(CHAPTER_ART,id)){mat.emissive.set('#ffffff');mat.emissiveMap=load(ORIGIN_LIFE_ART[id]?.glow??art.world.replace('.png','-glow.png'));}this.chapterMaterials.set(id,mat);}const h=size*(art.height??192)/(art.width??192),geo=new THREE.PlaneGeometry(size,h);geo.translate(0,h*((footOverride??art.foot)-.5),0);const mesh=new THREE.Mesh(geo,mat);mesh.layers.set(SPRITE_LIGHT_LAYER);mesh.userData.card=true;this.cards.add(mesh);return mesh;}
   private card(id:string,size:number,foot:number,faceCamera=true){let mat=this.cardMaterials.get(id);if(!mat){const map=new THREE.TextureLoader().load('/openworld-art/v39/'+id+'.png');map.colorSpace=THREE.SRGBColorSpace;map.magFilter=map.minFilter=THREE.NearestFilter;map.generateMipmaps=false;this.textures.set(id,map);mat=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.3,side:THREE.DoubleSide});
       mat.onBeforeCompile=shader=>{shader.uniforms.storyFocus=focusUniform;shader.uniforms.storyFocusDepth=focusDepthUniform;shader.vertexShader='varying float storyAnchorDepth;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nstoryAnchorDepth=-(modelViewMatrix*vec4(0.0,0.0,0.0,1.0)).z;');shader.fragmentShader='uniform vec4 storyFocus;\nuniform float storyFocusDepth;\nvarying float storyAnchorDepth;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
         vec2 delta=(gl_FragCoord.xy-storyFocus.xy)/storyFocus.zw;
         if(storyAnchorDepth<storyFocusDepth&&dot(delta,delta)<1.0&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),3.0)<2.0)discard;
       `);};mat.customProgramCacheKey=()=> 'chapter-one-card-dither-v1';this.cardMaterials.set(id,mat);}const geo=new THREE.PlaneGeometry(size,size);geo.translate(0,size*(foot-.5),0);const mesh=new THREE.Mesh(geo,mat);mesh.userData.card=true;if(faceCamera)this.cards.add(mesh);return mesh;}
-  private glowStrip(parent:THREE.Mesh,id:string,size:number){
-    const glow=this.card('chapter-glow-'+id,size,.5,false);
-    glow.geometry.dispose();
-    glow.geometry=parent.geometry.clone() as THREE.PlaneGeometry;
-    glow.material.transparent=true;
-    glow.material.alphaTest=0;
-    glow.material.depthWrite=false;
-    glow.material.blending=THREE.AdditiveBlending;
-    glow.position.z=.02;
-    glow.renderOrder=1;
-    parent.add(glow);
-    return glow;
-  }
-  private glowFrame(glow:THREE.Mesh,frame:number){
-    if(glow.userData.frame===frame)return;
-    glow.userData.frame=frame;
-    const uv=glow.geometry.getAttribute('uv') as THREE.BufferAttribute;
-    for(let i=0;i<4;i++)uv.setX(i,(frame+i%2)/4);
-    uv.needsUpdate=true;
-  }
   private addMoonlight(group:THREE.Group,feathers:boolean){
     const beam=this.card('fx_moon_rays',5,.99);
     beam.scale.y=3;
     beam.material.map!.repeat.x=1/6;
     beam.material.depthWrite=false;
-    beam.material.alphaTest=.005;
+    beam.material.alphaTest=.005;beam.material.opacity=.18;beam.material.blending=THREE.AdditiveBlending;
     beam.position.y=.3;
     beam.userData.moonRay=true;
     group.add(beam);
@@ -258,7 +248,7 @@ export class StoryWorld {
   }
   private dressOutskirts(group:THREE.Group,site:HandcraftedSite){
     const points=landmarkScenery(site,this.field.seed,{
-      heightAt:(x,z)=>this.field.heightAt(x,z),waterLevelAt:(x,z)=>this.field.waterLevelAt(x,z),slopeAt:(x,z)=>this.field.slopeAt(x,z),biomeAt:(x,z)=>this.field.biomeAt(x,z),
+      heightAt:(x,z)=>this.field.groundHeightAt(x,z),waterLevelAt:(x,z)=>this.field.waterLevelAt(x,z),slopeAt:(x,z)=>this.field.slopeAt(x,z),biomeAt:(x,z)=>this.field.biomeAt(x,z),
       occupied:(x,z)=>!!(this.game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<4)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.realm.owned.some(o=>Math.hypot(x-o.x,z-o.z)<8)||this.game?.farm.at(x,z))
     });
     const families=new Map<string,SceneryPoint[]>();
@@ -278,15 +268,57 @@ export class StoryWorld {
     for(const [id,placements]of families){batch(id,placements,id==='nature_moon_lotus'?'bloom':undefined);if(id==='nature_moon_lotus')batch('nature_moon_lotus_bud',placements,'bud');}
     for(const [i,p]of points.entries())if(i%8===0&&!p.water)this.contactShadow(group,p.x-site.x,p.y-group.position.y,p.z-site.z,p.size,p.size*.65);
   }
+  private signatureVolume(art:string,size:number):THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial|THREE.MeshLambertMaterial>|null{
+    if(art.startsWith('nature_giant_root'))return giantRootModel(size,art.endsWith('_arch'));
+    if(art==='nature_black_root')return blackRootModel(size);
+    if(art.startsWith('nature_lam_crystal_'))return lamCrystalClusterModel(size,art.endsWith('_s')?'s':art.endsWith('_m')?'m':'l');
+    if(art==='lm_root_lantern')return rootLanternModel(size*.7);
+    if(art.startsWith('lm_floating_stone_')){
+      const variant=art.endsWith('_s')?0:art.endsWith('_m')?1:2;
+      const mesh=floatingPlatformModel(variant);mesh.scale.setScalar(size/2.48);return mesh;
+    }
+    if(art==='lm_crystal_mirror')return crystalMirrorModel(size);
+    if(art==='garden-stone-bowl')return stoneLandmarkModel('bowl',size);
+    if(art==='valley-old-well')return stoneLandmarkModel('old-well',size);
+    if(art==='ruined-wall-low'||art==='valley-field-wall')return stoneLandmarkModel('wall',size);
+    if(art==='ruined-wall-arch')return stoneLandmarkModel('wall-arch',size);
+    if(/^lm_menhir_[abc]$/.test(art)){
+      const fallen=art.endsWith('_c'),stone=stoneLandmarkModel(fallen?'fallen-menhir':'menhir',size);
+      if(!fallen)stone.geometry.rotateZ(art.endsWith('_b')?-Math.PI/42:.10);
+      const rune=menhirRuneModel('mam',size*.25);
+      if(fallen){rune.rotation.x=-Math.PI/2;rune.position.set(size*.11,size*.29+.025,size*.012);}
+      else rune.position.set(size*.02,size*.43,size*.177);
+      stone.add(rune);
+      if(!fallen&&!stone.userData.landmark25d){const back=rune.clone();back.geometry=rune.geometry.clone();back.rotation.y=Math.PI;back.position.z=-size*.177;back.userData={card:true};stone.add(back);}
+      return stone;
+    }
+    if(art==='nature_granite'||art==='nature_boulder'){
+      const visual=size>8?art+'_hero':art;
+      const part=naturalSceneryModel(visual,visual,size);
+      if(part){const mesh=new THREE.Mesh(part.geometry,part.material);mesh.userData={card:true,ownedMaterial:true};mesh.castShadow=mesh.receiveShadow=true;return mesh;}
+    }
+    return campSceneryModel(art,size);
+  }
   private signatureProps(group:THREE.Group,site:HandcraftedSite){
-   for(const [i,p]of (SITE_SIGNATURE_PROPS[site.code]??[]).entries()){
-    const x=site.x+p.x,z=site.z+p.z;if(this.game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<8)||this.game?.structures.some(h=>Math.hypot(x-h.x,z-h.z)<3))continue;
-    const y=this.field.heightAt(x,z);if(y<this.field.waterLevelAt(x,z)-.7&&site.kind!=='lake'&&site.kind!=='temple')continue;
-    const mesh=p.local?this.card(p.art,p.size,.88):this.painted(p.art,p.size);if(!mesh)continue;
+   for(const p of signatureScenery(site,this.field,(x,z)=>!!(this.game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<8)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.structures.some(h=>Math.hypot(x-h.x,z-h.z)<3)||this.game?.farm.at(x,z)))){
+    const i=p.index,y=p.y;
+    const mesh=this.signatureVolume(p.art,p.size)??(p.local?this.card(p.art,p.size,.88):this.painted(p.art,p.size));if(!mesh)continue;
     mesh.position.set(p.x,y-group.position.y,p.z);mesh.name=site.code+' signature '+i;
-    if(p.bob){mesh.userData.visualBob={base:mesh.position.y+3,phase:i*.91};this.contactShadow(group,p.x,y-group.position.y,p.z,p.size,p.size*.6);}
+    if(p.wind){
+     const art=ORIGIN_LIFE_ART[p.art],height=p.size*art.height/art.width;
+     mesh.geometry.dispose();mesh.geometry=new THREE.PlaneGeometry(p.size,height,16,16);mesh.geometry.translate(0,height*(art.foot-.5),0);
+     const mat=mesh.material.clone(),compile=mat.onBeforeCompile,key=mat.customProgramCacheKey();mesh.material=mat;mesh.userData.ownedMaterial=true;
+     mat.onBeforeCompile=(shader,renderer)=>{compile.call(mat,shader,renderer);shader.uniforms.signatureTime=this.lakeTime;shader.uniforms.signaturePhase={value:i*.91};shader.vertexShader='uniform float signatureTime,signaturePhase;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+      float sway=floor(sin(signatureTime*1.5+signaturePhase)*3.+.5)/3.;
+      float cloth=${p.wind==='banner'?'step(.41,uv.x)*step(.5,uv.y)':'step(.23,uv.x)*(1.-step(.8,uv.x))*step(.32,uv.y)*(1.-step(.73,uv.y))'};
+      transformed.x+=sway*cloth*.13;
+     `);if(p.wind==='banner'){shader.uniforms.signatureTint={value:new THREE.Color(p.tint??'#ffffff')};shader.fragmentShader='uniform vec3 signatureTint;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n #ifdef USE_MAP\n diffuseColor.rgb*=mix(vec3(1.),signatureTint,step(.41,vMapUv.x)*step(.5,vMapUv.y));\n #endif');}};mat.customProgramCacheKey=()=>key+':signature-wind-'+p.wind;
+    }
+    if(p.bob){mesh.userData.visualBob={base:mesh.position.y+3,phase:i*.91,period:4+i%3};this.contactShadow(group,p.x,y-group.position.y,p.z,p.size,p.size*.6);}
     if(p.art==='lm_root_lantern'){
-     mesh.material=mesh.material.clone();const mat=mesh.material as THREE.MeshStandardMaterial;mat.emissiveMap=mat.map;mat.emissive.set(site.palette?.[1]??'#9ff3ec');mat.emissiveIntensity=.15;mesh.userData.ownedMaterial=true;mesh.userData.signaturePulse=i;
+      if(mesh.morphTargetInfluences)mesh.morphTargetInfluences[0]=1;
+      const flame=mesh.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>;
+      if(flame){flame.visible=true;flame.material.opacity=.5;mesh.userData.signatureLamp=i;}
     }
     group.add(mesh);
    }
@@ -294,24 +326,21 @@ export class StoryWorld {
   private build(s:HandcraftedSite){const g=new THREE.Group();g.name=s.code+' · '+s.name;g.position.set(s.x,s.kind==='tower'?this.field.groundHeightAt(s.x,s.z):this.field.heightAt(s.x,s.z),s.z);const b=(x:number,y:number,z:number,w:number,h:number,d:number,c:string)=>this.box(g,x,y,z,w,h,d,c);
     switch(s.kind){
       case 'beacon':{
+        // Authored painted altar replaces the procedural shell.
         const ward=this.wardRing(s.x,s.z,g.position.y,BEACON_RADIUS);
         ward.userData.beaconWard=true;
         g.add(ward);
-        const altar=this.card('beacon-altar',9.2,.87109375);g.add(altar);const stele=this.card('rune-stele',4.5,.81640625);stele.position.set(-4,0,3);g.add(stele);
-        const flame=new THREE.Group();flame.position.set(0,4.5,.06);flame.add(this.card('beacon-flame',4.1,.91015625,false));altar.add(flame);this.flame=flame;break;
+        const altar=stoneLandmarkModel('beacon',8.3,'#5e8180');g.add(altar);const stele=loreSteleModel(4.5);stele.position.set(-4,0,3);g.add(stele);
+        const flame=new THREE.Group();flame.position.set(0,8.3*.55,0);flame.add(beaconFlameModel(4.1));const firelight=new THREE.PointLight('#9ff3ec',6,14,2);firelight.position.y=.9;flame.add(firelight);altar.add(flame);this.flame=flame;break;
       }
       case 'circle': {
         this.addMoonlight(g,false);
-        const statue=this.card('lm_seeder_statue',3.8,.945);
-        statue.scale.y=1.5;
+        const statue=stoneLandmarkModel('seeder',5.7);
+        statue.rotation.z=-Math.PI/9;statue.rotation.y=-Math.PI*3/4;
         statue.position.set(-10,this.field.heightAt(s.x-10,s.z+4)-g.position.y,4);
-        const seed=this.card('lm_seeder_statue-glow',3.8,.945,false);
-        seed.material.blending=THREE.AdditiveBlending;
-        seed.material.opacity=.4;
-        seed.material.alphaTest=0;
-        seed.material.depthWrite=false;
-        seed.position.z=.015;
-        seed.renderOrder=1;
+        const seed=landmarkSprite('origin_seed',.9);
+        seed.position.set(0,2.96,.74);
+        seed.userData.seederSeed=true;
         statue.add(seed);
         g.add(statue);
       }
@@ -331,11 +360,15 @@ export class StoryWorld {
         {x:4,z:-17,tree:'nature_oak',size:8.4},
         {x:14,z:-12,tree:'nature_pine',size:9},
         {x:17,z:4,tree:'nature_oak',size:8},
-        {x:-18,z:3,tree:'nature_pine',size:7.7}
+        {x:-18,z:3,tree:'nature_pine',size:7.7},
+        {x:14,z:18,tree:'nature_oak',size:8.6},
+        {x:-7,z:23,tree:'nature_pine',size:8.3}
       ];
       const understory=['nature_fern','nature_moss','nature_blue_bell','nature_cap_mushroom','nature_grass'];
       for(const [index,grove] of groves.entries()){
-        const tree=this.painted(grove.tree,grove.size);
+        const part=naturalSceneryModel(grove.tree,grove.tree,grove.size);
+        const tree=part?new THREE.Mesh(part.geometry,part.material):null;
+        if(tree)tree.userData={card:true,ownedMaterial:true};
         if(tree){
           const y=this.field.heightAt(s.x+grove.x,s.z+grove.z)-g.position.y;
           tree.position.set(grove.x,y,grove.z);
@@ -382,30 +415,32 @@ export class StoryWorld {
       shadow.material.opacity=.58;
       shadow.userData.circleShadow=true;
       for(let i=0;i<7;i++){
-        const pt=MENHIR_POINTS[i],stone=this.painted(['lm_menhir_a','lm_menhir_b','lm_menhir_c'][i%3],4.9+(i%3)*.35);
+        const fallen=i===1||i===5,size=4.9+(i%3)*.35;
+        const pt=MENHIR_POINTS[i],stone=detailedCouncilMenhirModel(size,fallen);
         if(!stone)continue;
         stone.position.set(pt.x-s.x,0,pt.z-s.z);
         stone.userData.circleStone=i;
         g.add(stone);
-        const rune=this.painted('rune_stone_'+MENHIR_RUNES[i],1.2);
+        const rune=menhirRuneModel(MENHIR_RUNES[i],1.4,i===5);
         if(rune){
           this.cards.delete(rune);
-          rune.position.set(0,1.55,.05);
-          rune.material=createLitSpriteMaterial(rune.material.map!,rune.material.userData.spriteNormalMap);
-          rune.material.emissiveMap=rune.material.map;
+          if(fallen)rune.rotation.x=stone.userData.runeRotationX;
+          rune.position.fromArray(stone.userData.runePosition);
           rune.userData.ownedMaterial=true;
           stone.add(rune);
+          if(!fallen&&!stone.userData.landmark25d){const back=rune.clone();back.geometry=rune.geometry.clone();back.rotation.y=Math.PI;back.position.z=stone.userData.runeBackZ;back.userData={card:true};stone.add(back);}
         }
       }
-      const table=this.painted('lm_council_table',7.2);
-      if(table)g.add(table);
+      const table=detailedCouncilTableModel(7.2);
+      if(table){table.userData.councilTable=true;g.add(table);}
       for(let i=0;i<7;i++){
-        const angle=i*Math.PI*2/7,socket=this.card('council-seal-socket',.9,.5,false);
-        socket.material=socket.material.clone();socket.userData.ownedMaterial=true;socket.userData.elementSocket=i;socket.rotation.x=-Math.PI/2;socket.position.set(Math.sin(angle)*3.35,.12,Math.cos(angle)*3.35);g.add(socket);
+        const angle=i*Math.PI*2/7,socket=new THREE.Mesh(new THREE.CircleGeometry(.11,8),new THREE.MeshBasicMaterial({color:'#2a3240',transparent:true,opacity:.6,depthWrite:false}));
+        socket.userData={card:true,ownedMaterial:true,elementSocket:i};socket.rotation.x=-Math.PI/2;socket.position.set(Math.cos(angle)*2.16,1.84,Math.sin(angle)*2.16);g.add(socket);
       }
       for(let i=0;i<3;i++){
-        const socket=this.card('council-seal-socket',1.4,.5);
-        socket.userData.circleSocket=i;g.add(socket);
+        const socket=landmarkSprite('seal_shard_'+(i+1),.72);
+        socket.userData.circleSocket=i;
+        socket.castShadow=true;g.add(socket);
         const wisp=this.painted('spirit_wisp',1.2);
         if(wisp){
           const trail=this.wispTrail();
@@ -417,58 +452,33 @@ export class StoryWorld {
       break;
       case 'tower':{
         for (const [id,x,z] of [['low',-6,-2],['arch',5,-4]] as const) {
-          const wall=this.card('ruined-wall-'+id,4.8,.88);
+          const wall=stoneLandmarkModel(id==='arch'?'arch':'wall',4.8);
           wall.position.set(x,this.field.heightAt(s.x+x,s.z+z)-g.position.y,z);
           g.add(wall);
         }
-        const tower=this.painted('lm_watchtower_ruin',20);
-        if(tower){tower.scale.y=.68;tower.position.z=-5.6;g.add(tower);}
-        for(const step of TOWER_STEPS){const x=step.x-s.x,z=step.z-s.z;b(x,0,z,step.width,step.rise,step.depth,'#656f67');b(x,step.rise-.13,z,step.width,.13,step.depth,'#92978b');}
+        const tower=stoneLandmarkModel('tower',TOWER_MODEL_SIZE,'#798d90');
+        if(tower){tower.position.z=0;g.add(tower);}
+        for(const step of TOWER_STEPS){
+          const x=step.x-s.x,z=step.z-s.z,thickness=step.summit?.24:.18;
+          const slab=towerFoundationModel(step.width,step.depth,thickness);
+          slab.position.set(x,step.rise-thickness,z);slab.rotation.y=step.angle;g.add(slab);
+          if(!step.summit){
+            const bracket=b(x,step.rise-.48,z,.48,.30,.65,'#5b6577');bracket.rotation.y=step.angle;
+          }
+        }
         for(const [x,z,size] of [[-8,-5,5],[8,-6,5.5],[-10,1,3.8],[9,2,4.2]]){
-          const wall=this.card('ruined-wall-low',size,.88);
+          const wall=stoneLandmarkModel(x<0?'wall-arch':'wall',size);
           wall.position.set(x,this.field.heightAt(s.x+x,s.z+z)-g.position.y,z);
           g.add(wall);
         }
         b(0,TOWER_HEIGHT,0,1.35,.22,1.25,'#657184');
         b(0,TOWER_HEIGHT+.22,0,.55,.51,.55,'#4f786c');
-        const armillaryMesh=(geometry:THREE.BufferGeometry,color:string,glow=false)=>{
-          const material=new THREE.MeshStandardMaterial({color,metalness:glow?.1:.55,roughness:.43,emissive:glow?'#72c9c1':'#000000'});
-          const mesh=new THREE.Mesh(geometry,material);
-          mesh.userData={card:true,ownedMaterial:true};
-          return mesh;
-        };
-        const crystal=armillaryMesh(new THREE.IcosahedronGeometry(.23,0),'#9ff3ec',true);
-        crystal.position.y=TOWER_HEIGHT+1.75;
-        crystal.userData.armillaryCrystal=true;
-        g.add(crystal);
+        const crystal=this.painted('lm_armillary',3.6)!;
+        crystal.position.y=TOWER_HEIGHT+.4;crystal.userData.armillaryCrystal=true;g.add(crystal);
+        // Three separate painted direction indicators retain puzzle feedback without rotating a 3D model.
         for(let i=0;i<3;i++){
-          const ring=new THREE.Group(),radius=1-i*.19,tilt=[.36,-.49,.88][i];
-          ring.position.y=crystal.position.y;
-          ring.userData.armillaryRing=i;
-          ring.rotation.y=-(this.game?.chapter.puzzles.armillary[i]??0)*Math.PI/4;
-          const rim=armillaryMesh(new THREE.TorusGeometry(radius,.045,5,32),'#b98343');
-          rim.rotation.x=Math.PI/2+tilt;
-          ring.add(rim);
-          const glyph=new THREE.Shape();
-          if(i===0){
-            glyph.moveTo(.07,.18);
-            glyph.quadraticCurveTo(-.29,.08,-.11,-.13);
-            glyph.quadraticCurveTo(-.01,-.24,.15,-.09);
-            glyph.quadraticCurveTo(-.12,-.11,.07,.18);
-          }else if(i===1){
-            glyph.moveTo(0,.21);
-            for(const [x,y] of [[.045,.045],[.17,0],[.045,-.045],[0,-.21],[-.045,-.045],[-.17,0],[-.045,.045]])glyph.lineTo(x,y);
-          }else{
-            glyph.moveTo(-.03,-.17);
-            for(const [x,y] of [[.03,-.17],[.03,-.05],[.15,.027],[.15,.115],[.105,.115],[.105,.05],[.03,.005],[.03,.18],[-.03,.18],[-.03,.005],[-.105,.05],[-.105,.115],[-.15,.115],[-.15,.027],[-.03,-.05]])glyph.lineTo(x,y);
-          }
-          glyph.closePath();
-          const geometry=new THREE.ExtrudeGeometry(glyph,{depth:.035,bevelEnabled:false,curveSegments:6});
-          const marker=armillaryMesh(geometry,'#e2c78b');
-          marker.position.set(0,-radius*Math.sin(tilt),-radius*Math.cos(tilt));
-          marker.rotation.x=-.56;
-          ring.add(marker);
-          g.add(ring);
+          const marker=this.painted(['rune_stone_thuy','rune_stone_phong','rune_stone_re'][i],.65)!;
+          marker.userData.armillaryIndicator=i;marker.position.y=ARMILLARY_CENTER_HEIGHT;g.add(marker);
         }
         const chest=this.painted('lm_ley_chest',2.6);
         const dx=TOWER_CHEST.x-s.x,dz=TOWER_CHEST.z-s.z;
@@ -499,95 +509,43 @@ export class StoryWorld {
         impact.rotation.x=-Math.PI/2;
         impact.userData={towerCache:true,towerBeamImpact:true,card:true,ownedMaterial:true};
         g.add(impact);
-        b(1.45,TOWER_HEIGHT,-.55,.75,.36,.75,'#574332');
+        const signalBase={x:0,y:TOWER_SIGNAL_HEIGHT,z:-3.0};
+        b(signalBase.x,signalBase.y-.25,signalBase.z,1.8,.25,1.6,'#677182');
+        const pyre=campSceneryModel('tower-signal-pyre',1.8)!;
+        pyre.position.set(signalBase.x,signalBase.y,signalBase.z);g.add(pyre);
         const signal=this.card('beacon-flame',2.1,.91);
-        signal.position.set(1.45,TOWER_HEIGHT+.32,-.55);signal.userData.towerSignal=true;g.add(signal);
+        signal.material=signal.material.clone();signal.userData.ownedMaterial=true;
+        signal.material.onBeforeCompile=shader=>{
+          shader.uniforms.towerSignalTime=landmarkEffectTime;
+          shader.vertexShader='uniform float towerSignalTime;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+            '#include <begin_vertex>\n float phase=floor(towerSignalTime*8.0)/8.0;float lift=position.y+.19;transformed.y=lift*(1.0+.05*sin(phase*5.0))-.19;transformed.x+=lift*.025*sin(phase*7.0);');
+          shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+            '#include <map_fragment>\n float flameLight=dot(sampledDiffuseColor.rgb,vec3(.2126,.7152,.0722));vec3 orange=mix(vec3(.254,.023,.007),vec3(.875,.133,.023),step(.12,flameLight));orange=mix(orange,vec3(1.,.434,.117),step(.42,flameLight));orange=mix(orange,vec3(1.,.871,.527),step(.78,flameLight));diffuseColor.rgb=orange;');
+        };
+        signal.material.customProgramCacheKey=()=> 'tower-orange-signal-v1';
+        signal.position.set(signalBase.x,signalBase.y+.30,signalBase.z);signal.userData.towerSignal=true;g.add(signal);
         break;}
-      case 'bridge':{const repaired=!!this.game?.story.sideDone.has('side:bridge');g.userData.repaired=repaired;
-        for (const side of [-1,1]) {
-          const statue=this.card('lm_bridge_guardian',4,.85);
-          const atlas=statue.material.map!;
-          atlas.repeat.x=1/6;
-          statue.scale.x=side;
-          statue.userData.bridgeGuardian=true;
-          const x=side*2.8,z=side*9.5;
-          const base=repaired?0:this.field.preset.waterLevel-.3;
-          statue.position.set(x,this.field.heightAt(OLD_BRIDGE.x+x,OLD_BRIDGE.z+z)-base,z);
-          g.add(statue);
-        }
-        if(!repaired){g.position.set(OLD_BRIDGE.x,this.field.preset.waterLevel-.3,OLD_BRIDGE.z);const a=this.painted('lm_bridge_broken',16);if(a)g.add(a);break;}
-        // A walkable bridge needs depth-correct geometry at exactly the collision deck height.
-        // Its native painted design remains available as the encyclopedia illustration.
-        g.position.set(OLD_BRIDGE.x,0,OLD_BRIDGE.z);b(0,1.35,0,4,.35,18,'#a0aaa7');
-        const archFace=new THREE.Shape();
-        archFace.moveTo(-3,-2);archFace.lineTo(-3,1.35);
-        archFace.lineTo(3,1.35);archFace.lineTo(3,-2);
-        for(let i=0;i<=20;i++){
-          const angle=i/20*Math.PI;
-          archFace.lineTo(2.35*Math.cos(angle),-2+2.92*Math.sin(angle));
-        }
-        archFace.closePath();
-        const archGeometry=new THREE.ExtrudeGeometry(archFace,{depth:.35,bevelEnabled:false,steps:1});
-        archGeometry.rotateY(Math.PI/2);
-        const archMaterial=this.materials.get('bridge-arch')??new THREE.MeshLambertMaterial({color:'#88989d'});
-        this.materials.set('bridge-arch',archMaterial);
-        const railEnd=OLD_BRIDGE.halfLength+OLD_BRIDGE_APPROACH;
-        for(const x of [-OLD_BRIDGE.halfWidth,OLD_BRIDGE.halfWidth]){
-          const floor=(z:number)=>this.field.heightAt(OLD_BRIDGE.x+x,OLD_BRIDGE.z+z);
-          for(let z=-railEnd;z<railEnd;z++){
-            const from=floor(z),to=floor(z+1),height=(from+to)/2,tilt=-Math.atan2(to-from,1);
-            const depth=Math.hypot(1,to-from)+.035;
-            b(x,height,z+.5,.35,.65,depth,'#77868b').rotation.x=tilt;
-            b(x,height+.65,z+.5,.48,.14,depth,'#bec4b4').rotation.x=tilt;
-          }
-          for(const z of [-11.7,-8.7,-3,3,8.7,11.7]){
-            const y=floor(z);
-            b(x,y,z,.65,1.05,.65,'#829197');b(x,y+1.05,z,.85,.2,.85,'#bec4b4');
-          }
-          for(const z of [-6,0,6]){
-            const arch=new THREE.Mesh(archGeometry,archMaterial);
-            arch.position.set(x-.175,0,z);
-            arch.userData.chapterGeometry=x===-2&&z===-6;
-            g.add(arch);
-          }
-        }
-        for(let z=-8;z<=8;z+=2)for(const x of [-1,1])b(x,1.7,z,1.94,.025,1.94,(z/2+x)%2?'#afb6ac':'#98a7a6');
-        for(let i=0;i<7;i++) b(0,1.73,(i-3)*.52,3.75,.065,.48,i%2?'#a1764c':'#906444');
-        for(const x of [-1.55,1.55]){
-          b(x,1.8,0,.09,.04,3.6,'#c9b26a');
-          b(x,-.65,0,.32,2.36,.36,'#77553c');
-        }
-        for(const side of [-1,1]){
-          const positions:number[]=[];
-          const length=OLD_BRIDGE.halfLength+OLD_BRIDGE_APPROACH;
-          for(let row=0;row<length*2;row++)for(let col=0;col<4;col++){
-            const x=col-2,z=side*row/2,nextZ=z+side*.5;
-            const corners=[[x,z],[x+1,z],[x+1,nextZ],[x,nextZ]];
-            const heights=corners.map(([dx,dz])=>this.field.heightAt(OLD_BRIDGE.x+dx,OLD_BRIDGE.z+dz));
-            if(Math.abs(nextZ)<=OLD_BRIDGE.halfLength&&heights.every(y=>y<=OLD_BRIDGE.deck+.035))continue;
-            for(const index of side>0?[0,2,1,0,3,2]:[0,1,2,0,2,3]){
-              const [dx,dz]=corners[index];
-              positions.push(dx,heights[index]+.027,dz);
-            }
-          }
-          const geometry=new THREE.BufferGeometry();
-          geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-          geometry.computeVertexNormals();
-          const ramp=new THREE.Mesh(geometry,archMaterial);
-          ramp.userData.chapterGeometry=true;
-          g.add(ramp);
-        }
-        break;}
-
+      case 'bridge':{
+        const repaired=!!this.game?.story.sideDone.has('side:bridge');g.userData.repaired=repaired;
+        g.position.set(OLD_BRIDGE.x,OLD_BRIDGE.deck,OLD_BRIDGE.z);
+        const bridge=this.painted(repaired?'lm_bridge_old':'lm_bridge_broken',20,.5);if(bridge){if(!bridge.material.userData.horizontalDeck){applyHorizontalSpriteDepth(bridge.material,OLD_BRIDGE.deck);bridge.material.userData.horizontalDeck=true;}g.add(bridge);}
+        for(const side of [-1,1]){const statue=bridgeGuardianModel(4);statue.position.set(side*2.8,this.field.heightAt(OLD_BRIDGE.x+side*2.8,OLD_BRIDGE.z+side*9.5)-g.position.y,side*9.5);g.add(statue);}
+        break;
+      }
       case 'hollow':{
-        const art=this.painted('lm_spirit_hollow',17);if(art)g.add(art);
+        const hollowTrunk=ancientTreeModel(17,true);hollowTrunk.rotation.y=Math.PI;g.add(hollowTrunk);
         this.contactShadow(g,0,0,0,13,8);
         for(const [i,x] of [-3.6,-1.35,1.35,3.6].entries()){
-          const height=3.7+.35*(i%2);
-          b(x,height,2.25,.045,.75,.045,'#726246');
-          const shell=new THREE.Mesh(new THREE.ConeGeometry(.27,.56,5),new THREE.MeshLambertMaterial({color:['#ae9c60','#79a79f','#ca9e54','#9d96b5'][i]}));
-          shell.rotation.z=Math.PI;shell.position.set(x,height,2.25);
-          shell.userData.card=true;shell.userData.ownedMaterial=true;g.add(shell);
+          const height=3.7+.35*(i%2),shell=seedBellModel(i);shell.position.set(x,height+.75,-2.25);g.add(shell);
+          const note=new THREE.Group();note.userData={hollowBellNote:i,baseY:height+.20};note.visible=false;
+          const mat=new THREE.MeshBasicMaterial({color:'#9ff3ec',transparent:true,opacity:1,depthWrite:false});
+          for(const geometry of [new THREE.SphereGeometry(.075,6,4).scale(1,.65,.35),new THREE.BoxGeometry(.035,.32,.025).translate(.055,.16,0),new THREE.BoxGeometry(.14,.04,.025).rotateZ(-.5).translate(.10,.30,0)]){
+            const part=new THREE.Mesh(geometry,mat);part.userData={card:true,ownedMaterial:note.children.length===0};note.add(part);
+          }
+          note.position.set(x+.38,height+.20,-2.35);g.add(note);
+        }
+        for(const [x,y,z]of [[-3.6,3.25,-1.1],[3.6,3.25,-1.1],[-2.1,5.4,.6],[2.1,5.4,.6]]){
+          const lantern=hollowMushroomLampModel();lantern.position.set(x,y,z);g.add(lantern);
         }
         const frame=chapterActorFrame('npc_moc_linh','walk',0,0);
         for(let i=0;frame&&i<6;i++){
@@ -609,14 +567,12 @@ export class StoryWorld {
         }
         break;
       }
-      case 'mother':{const awake=!!this.game?.story.completed.has('main:10_heart'),id=awake?'lm_mother_tree_awake':'lm_mother_tree_sleep',a=this.painted(id,34);g.userData.awake=awake;if(a){
-          const entry=CHAPTER_ART[id],width=34,height=width*entry.height/entry.width,split=.48,canopyMaterial=a.material as THREE.MeshStandardMaterial;
-          let trunkMaterial=this.chapterMaterials.get(id+'-trunk');if(!trunkMaterial){trunkMaterial=createLitSpriteMaterial(canopyMaterial.map!,canopyMaterial.normalMap!,0,false);trunkMaterial.userData.spritePixelGrid=canopyMaterial.userData.spritePixelGrid;trunkMaterial.emissive.copy(canopyMaterial.emissive);trunkMaterial.emissiveMap=canopyMaterial.emissiveMap;this.chapterMaterials.set(id+'-trunk',trunkMaterial);}
-          a.geometry.dispose();a.geometry=spriteLayerGeometry(width,height,entry.foot,0,split);a.material=trunkMaterial;a.name='mother-roots-and-trunk';
-          const canopy=new THREE.Mesh(spriteLayerGeometry(width,height,entry.foot,split,1),canopyMaterial);canopy.layers.set(SPRITE_LIGHT_LAYER);canopy.userData.card=true;canopy.name='mother-canopy';this.cards.add(canopy);g.add(a,canopy);
-        }
+      case 'mother':{
+        const awake=!!this.game?.story.completed.has('main:10_heart');
+        g.userData.awake=awake;
+        g.add(ancientTreeModel(34,false,awake));
         for(const [x,z,arch]of [[-13,-7,true],[13,-8,true],[-9,10,false],[10,12,false]] as const){
-          const root=this.painted(arch?'nature_giant_root_arch':'nature_giant_root',arch?9:8);
+          const root=giantRootModel(arch?9:8,arch);
           if(root){root.position.set(x,this.field.groundHeightAt(s.x+x,s.z+z)-g.position.y,z);root.scale.x=x<0?-1:1;g.add(root);}
         }
         for(let i=0;i<28;i++){
@@ -646,22 +602,39 @@ export class StoryWorld {
       case 'gate':case 'moon':{
         const lit=!!this.game&&fullMoonNight(this.game.survival.day,this.game.survival.hour);
         g.userData.moonLit=lit;
-        const gate=this.painted(s.kind==='moon'?(lit?'lm_moon_gate':'lm_moon_gate_dormant'):'lm_border_gate',s.kind==='moon'?15:10);
-        if(gate){if(s.kind==='gate'){gate.material=gate.material.clone();(gate.material as THREE.MeshStandardMaterial).color.set(GATE_COLOURS[s.code]??'#ffffff');gate.userData.ownedMaterial=true;}g.add(gate);}
-        if(s.kind==='gate'){
-          const veil=new THREE.Mesh(new THREE.PlaneGeometry(4.5,4.8),new THREE.MeshBasicMaterial({color:GATE_COLOURS[s.code]??'#7b589d',transparent:true,opacity:.23,depthWrite:false,side:THREE.DoubleSide}));
-          veil.position.y=2.5;veil.position.z=.06;
-          veil.userData.card=true;veil.userData.ownedMaterial=true;veil.userData.borderVeil=s.code;
-          this.cards.add(veil);g.add(veil);
-        }
+        g.userData.gateSealed=!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light'));
+        const gate=s.kind==='moon'?this.painted(lit?'lm_moon_gate':'lm_moon_gate_dormant',13)!:borderGateModel(10,g.userData.gateSealed,s.code==='L16N'?'#b7e7f3':s.code==='L16S'?'#e9ad67':s.code==='L16W'?'#bc9bdf':'#8de4d9');
+        g.add(gate);
         if(s.kind==='moon'&&lit&&gate){
           this.addMoonlight(g,true);
           const sky=this.card('fx_moon_island',15,CHAPTER_ART.lm_moon_gate.foot,false);
           sky.material.map!.repeat.x=1/8;
-          sky.material.alphaTest=.01;
-          sky.material.depthWrite=false;
-          sky.position.z=.035;
-          gate.add(sky);
+          const portalMaterial=new THREE.MeshBasicMaterial({map:sky.material.map,color:'#0e1a3a',side:THREE.DoubleSide});
+          portalMaterial.onBeforeCompile=shader=>{
+            shader.uniforms.portalTime=landmarkEffectTime;
+            shader.fragmentShader='uniform float portalTime;\n'+shader.fragmentShader;
+            shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+              vec4 celestial=texture2D(map,vMapUv);
+              diffuseColor.rgb=mix(diffuseColor.rgb,celestial.rgb,celestial.a);
+              vec2 p=floor(vec2(fract(vMapUv.x*8.0),vMapUv.y)*192.0)/192.0;
+              float frame=mod(floor(portalTime*2.0),8.0);
+              float reveal=step(3.0,frame)*(1.0-step(6.0,frame));
+              float across=abs(p.x-.60)/.14;
+              float top=.39+floor(sin(floor(p.x*60.0)*2.7)*2.0)/192.0;
+              float bottom=.21+.12*across;
+              float island=reveal*step(across,1.0)*step(bottom,p.y)*step(p.y,top);
+              vec3 islandTone=mix(vec3(.042,.069,.141),vec3(.082,.118,.205),step(top-.009,p.y));
+              diffuseColor.rgb=mix(diffuseColor.rgb,islandTone,island);
+              float falls=reveal*step(abs(p.x-.64),.003)*step(.17,p.y)*step(p.y,.392);
+              float streak=step(.22,fract(p.y*43.0+frame*.25));
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.84,.93),falls*streak);
+            `);
+          };
+          portalMaterial.customProgramCacheKey=()=> 'moon-sky-composite-v2';
+          const portalSky=new THREE.Mesh(new THREE.CircleGeometry(3.26,64),portalMaterial);
+          portalSky.position.set(0,6.11,0);portalSky.userData={card:true,ownedMaterial:true};gate.add(portalSky);
+          // The sky and island share a depth surface, so either viewing side sees both.
+          sky.geometry.dispose();this.cards.delete(sky);
           gate.userData.moonPortal=true;
           for(let index=0;index<3;index++){
             const key='moon-constellation:'+index;
@@ -671,11 +644,14 @@ export class StoryWorld {
               texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=THREE.NearestFilter;
               this.textures.set(key,texture);
             }
-            const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.82,depthWrite:false,blending:THREE.AdditiveBlending});
+            const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.82,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
             const stars=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.15),material);
-            stars.position.set(0,3.25,.07);
+            stars.position.set(0,6.11,-.035);
+            stars.renderOrder=2;
             stars.userData.card=true;stars.userData.ownedMaterial=true;stars.userData.moonStars=index;
             stars.visible=false;gate.add(stars);
+            const rear=stars.clone();rear.geometry=stars.geometry.clone();rear.position.z=.035;
+            rear.userData={...stars.userData,ownedMaterial:false};gate.add(rear);
           }
         }
         break;
@@ -693,65 +669,75 @@ export class StoryWorld {
         break;
       }
       case 'temple':{
-        for(const id of ['temple-back','temple-purified','temple-front']){
-          const layer=this.card(id,23,.865);
-          layer.position.z=id==='temple-front'?-3.8:-5;
-          layer.userData.templeState=id;
-          if(id==='temple-back'){
-            const material=layer.material;
-            const compile=material.onBeforeCompile;
-            if(material.customProgramCacheKey()!=='sunken-temple-drain'){
-              material.onBeforeCompile=(shader,renderer)=>{
-                compile.call(material,shader,renderer);
-                shader.uniforms.templeDrain=this.templeDrain;
-                shader.fragmentShader='uniform float templeDrain;\n'+shader.fragmentShader;
-                shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
-                  #include <map_fragment>
-                  vec2 poolPixel=vec2(vMapUv.x,1.-vMapUv.y)*192.;
-                  float poolMask=1.-smoothstep(.84,1.,length((poolPixel-vec2(97.,121.))/vec2(51.,15.)));
-                  float violet=smoothstep(-.012,.018,diffuseColor.b-diffuseColor.g);
-                  float shade=dot(diffuseColor.rgb,vec3(.24,.65,.11));
-                  diffuseColor.rgb=mix(diffuseColor.rgb,shade*vec3(1.04,.99,.82)+vec3(.018,.014,.01),poolMask*violet*templeDrain);
-                `);
-              };
-              material.customProgramCacheKey=()=> 'sunken-temple-drain';
-            }
-            const bubbles=this.card('fx_rot_pool',7,.5,false);
-            bubbles.scale.y=.42;
-            bubbles.position.set(0,(.865-.65)*23,.025);
-            bubbles.material.map!.repeat.x=.25;
-            bubbles.userData.templeFoam=true;
-            layer.add(bubbles);
+        g.add(this.painted(this.game?.chapter.puzzles.solved.has('purify')?'lm_sunken_shrine_clean':'lm_sunken_shrine',24)!);
+        g.userData.templeClean=!!this.game?.chapter.puzzles.solved.has('purify');
+        const dark=new THREE.Color('#1A1420'),clear=new THREE.Color('#488D98');
+        for(const [x,z,rx,rz] of [[0,-2.8,5.2,3.7]]){
+          const floor=this.field.heightAt(s.x+x,s.z+z)-g.position.y;
+          const pool=new THREE.Mesh(new THREE.CircleGeometry(1,12),new THREE.MeshStandardMaterial({
+            color:dark,roughness:.46,opacity:.82,transparent:true,depthWrite:false,
+          }));
+          const poolMaterial=pool.material as THREE.MeshStandardMaterial;
+          poolMaterial.customProgramCacheKey=()=> 'temple-resin-veins-v1';
+          poolMaterial.onBeforeCompile=shader=>{
+            shader.uniforms.resinTime=landmarkEffectTime;
+            shader.uniforms.resinDrain=this.templeDrain;
+            shader.vertexShader='varying vec2 resinUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n resinUv=uv;');
+            shader.fragmentShader='varying vec2 resinUv;\n uniform float resinTime,resinDrain;\n'+shader.fragmentShader.replace('#include <color_fragment>',
+              '#include <color_fragment>\n vec2 cell=floor(resinUv*96.0)/96.0; float branch=abs(sin(cell.x*27.0+sin(cell.y*19.0)*2.2)); float vein=1.0-step(0.075,branch); float ripple=0.75+0.25*sin(length(cell-0.5)*42.0-resinTime*1.5); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.102,0.042,0.147),vein*ripple*(1.0-resinDrain));');
+          };
+          pool.rotation.x=-Math.PI/2;
+          pool.scale.set(rx,rz,1);
+          pool.position.set(x,floor+.085,z);
+          pool.userData={card:true,ownedMaterial:true,templePool:{floor,dark,clear}};
+          g.add(pool);
+          const foam=this.card('fx_rot_pool',Math.min(rx,rz)*1.4,.5);
+          foam.position.set(x,floor+.68,z);
+          foam.material.map!.repeat.x=.25;
+          foam.material.depthWrite=false;
+          foam.userData.templeFoam=true;
+          g.add(foam);
+          for(let i=0;i<3;i++){
+            const bubble=this.rotBubble(1.35);
+            bubble.position.set(x+(i-1)*2.2,floor+.12,z+(i%2?1.1:-.7));
+            bubble.userData.templeResinBubble=i;g.add(bubble);
           }
-          g.add(layer);
         }
         break;
       }
       case 'well':{
-        for(const [x,z,h] of [[-3,-2,1.3],[3,-2,1.6],[-3,2,1.12],[3,2,1.45]]){
-          const y=this.field.heightAt(s.x+x,s.z+z)-g.position.y;
-          b(x,y,z,.66,h,.65,'#64796f');
-          b(x,y+h-.19,z,.76,.19,.74,'#95a68d');
+        const well=stoneLandmarkModel('well',5.2);
+        g.add(well);
+        const starPositions:number[]=[],starIndices:number[]=[],starColors:number[]=[];
+        for(let i=0;i<12;i++){
+          const angle=i*2.39996,r=.92*Math.sqrt((i+.5)/12),x=Math.cos(angle)*r,z=Math.sin(angle)*r,half=i%3===0?.027:.018,base=starPositions.length/3;
+          for(const [dx,dz]of [[-half,-half],[half,-half],[half,half],[-half,half]])starPositions.push(x+dx,2.25+(z+dz)*.42,.035);
+          const color=new THREE.Color(i%3===0?'#ffffff':'#9ff3ec');
+          for(let corner=0;corner<4;corner++)starColors.push(color.r,color.g,color.b);
+          starIndices.push(base,base+2,base+1,base,base+3,base+2);
         }
-        const elm=this.painted('nature_oak',8);
-        if(elm){
-          elm.position.set(-4,this.field.heightAt(s.x-4,s.z-3)-g.position.y,-3);
-          elm.userData.wellTree=true;g.add(elm);
-        }
-        const well=this.painted('lm_whisper_well',8);
-        if(well){this.glowStrip(well,'well',6);
-          const sparks=this.card('fx_whisper_motes',2,.9,false);
-          sparks.scale.y=1.5;
-          sparks.position.set(.12,1.25,.03);
-          sparks.material.map!.repeat.x=1/6;
-          sparks.material.depthWrite=false;sparks.material.alphaTest=.02;
-          well.add(sparks);
-          const leaf=this.card('well-leaf-rune',6,CHAPTER_ART.lm_whisper_well.foot,false);
-          leaf.position.z=.04;
-          leaf.material.depthWrite=false;
-          leaf.visible=false;
-          well.add(leaf);
-          well.userData.wellRipple=true;g.add(well);}
+        const starsGeometry=new THREE.BufferGeometry();starsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));starsGeometry.setIndex(starIndices);starsGeometry.setAttribute('color',new THREE.Float32BufferAttribute(starColors,3));
+        const stars=new THREE.Mesh(starsGeometry,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:.7,depthWrite:false}));
+        stars.userData={card:true,ownedMaterial:true,wellStars:true};well.add(stars);
+        const ring=new THREE.Mesh(new THREE.RingGeometry(.55,.59,18),new THREE.MeshBasicMaterial({
+          color:'#a2deca',opacity:.45,transparent:true,depthWrite:false,
+        }));
+        ring.geometry.scale(1,.42,1);
+        ring.position.set(0,2.25,.04);
+        ring.userData={card:true,ownedMaterial:true,wellWaterRing:true};
+        well.add(ring);
+        const sparks=this.card('fx_whisper_motes',2,.9);
+        sparks.position.set(0,1,0);
+        sparks.material.map!.repeat.x=1/6;
+        sparks.material.depthWrite=false;
+        sparks.material.alphaTest=.02;
+        sparks.userData.wellSparks=true;
+        g.add(sparks);
+        const leaf=this.card('well-leaf-rune',3,.5);
+        leaf.position.y=1.5;
+        leaf.material.depthWrite=false;
+        leaf.userData.wellRune=true;
+        g.add(leaf);
         break;
       }
       case 'lake': {
@@ -774,16 +760,13 @@ export class StoryWorld {
         }
         for(const ghost of [false,true]){
           const points=ghost?MIRROR_POINTS:LAKE_SHORE_STONES;
-          const id=ghost?'lm_mirror_stepstone_ghost':'lm_mirror_stepstone_ripples';
           for(const point of points){
-            const rock=this.card(id,7,.52);
-            rock.material.map!.repeat.x=ghost?.5:.25;
-            rock.material.alphaTest=.01;
-            rock.material.depthWrite=!ghost;
-            if(ghost) rock.material.opacity=.45;
-            const floor=Math.max(this.field.heightAt(point.x,point.z),this.field.preset.waterLevel+.15);
-            rock.position.set(point.x-s.x,floor-g.position.y,point.z-s.z);
-            g.add(rock);
+            const stone=lakeStepstoneModel(2.7,ghost);
+            stone.userData.lakeGhostStone=ghost;
+            stone.visible=!ghost;
+            const floor=Math.max(this.field.heightAt(point.x,point.z),this.field.waterLevelAt(point.x,point.z)+.15);
+            stone.position.set(point.x-s.x,floor-g.position.y,point.z-s.z);
+            g.add(stone);
           }
         }
         const nextStone=new THREE.Mesh(new THREE.RingGeometry(1.82,2,32),new THREE.MeshBasicMaterial({
@@ -793,21 +776,18 @@ export class StoryWorld {
         nextStone.visible=false;
         nextStone.userData={lakeNextStone:true,card:true,ownedMaterial:true};
         g.add(nextStone);
-        const altar=this.painted('lm_lake_shrine',10);
-        if(altar) {
-          for(const id of ['lake-disc-ripple','lake-disc-moon']) {
-            const layer=this.card(id,7,.5,false);
-            layer.geometry.dispose();
-            layer.geometry=altar.geometry.clone();
-            layer.material.map!.repeat.x=.25;
-            layer.material.alphaTest=0;
-            layer.material.depthWrite=false;
-            layer.material.blending=THREE.AdditiveBlending;
-            layer.position.z=.02;
-            layer.renderOrder=1;
-            altar.add(layer);
-          }
-          g.add(altar);
+        const altar=stoneLandmarkModel('mirror',6.3,'#759caf');
+        g.add(altar);
+        for(const id of ['lake-disc-ripple','lake-disc-moon']){
+          const layer=this.card(id,4.1,.5,false);
+          layer.rotation.x=-Math.PI*2/3;
+          layer.position.set(0,6.3*(.40+.029*Math.cos(-Math.PI/6)),6.3*.029*Math.sin(-Math.PI/6));
+          layer.material.map!.repeat.x=.25;
+          layer.material.alphaTest=0;
+          layer.material.depthWrite=false;
+          layer.material.blending=THREE.AdditiveBlending;
+          layer.renderOrder=1;
+          altar.add(layer);
         }
         // Put the reflected light on the same route as the four puzzle stones.
         const route=[s,...MIRROR_POINTS];
@@ -874,25 +854,24 @@ export class StoryWorld {
         break;
       }
       case 'mountain':{
-        const rings=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.7,.14,12),new THREE.MeshLambertMaterial({color:'#858a80'}));
-        rings.position.y=.07;rings.userData.card=true;rings.userData.ownedMaterial=true;g.add(rings);
-        const rim=new THREE.Mesh(new THREE.RingGeometry(3.65,4.3,12),new THREE.MeshBasicMaterial({color:'#a4a69c',side:THREE.DoubleSide}));
-        rim.rotation.x=-Math.PI/2;rim.position.y=.15;rim.userData.card=true;rim.userData.ownedMaterial=true;g.add(rim);
-        const telescope=this.card('summit-telescope',8,.89);
+        g.add(observatoryDaisModel());
+        const telescope=summitTelescopeModel(7.5);
+        telescope.rotation.y=.58;
         telescope.position.y=.15;
         g.add(telescope);break;
       }
       case 'camp':{
         const props=[
-          ['prop_tent_torn',-3,-2,6.4,4/3,.85],
-          ['prop_hide_rack',3,-3,3.7,1,.84],
+          ['prop_tent_torn',-5.6,-3.6,9.8,4/3,.85],
+          ['prop_hide_rack',3.6,-3.4,3.8,1,.84],
           ['hunter-scarred-trunk',5,2,3.2,1,.96],
           ['hunter-cold-hearth',0,1,2.7,1.5,.82],
           ['hunter-broken-bow',-1.6,3,1.9,4/3,.83],
         ] as const;
         for(const [id,x,z,width,aspect,foot] of props){
-          const prop=this.card(id,width,foot);
-          prop.scale.y=1/aspect;
+          const model=campSceneryModel(id,width);
+          const prop=model??this.card(id,width,foot);
+          if(!model)prop.scale.y=1/aspect;
           prop.position.set(x,this.field.heightAt(s.x+x,s.z+z)-g.position.y,z);
           g.add(prop);
         }
@@ -910,14 +889,15 @@ export class StoryWorld {
         break;
       }
       case 'garden':{
-        const bowl=this.card('garden-stone-bowl',2.6,.9);g.add(bowl);
+        const bowl=stoneLandmarkModel('bowl',2.6);g.add(bowl);
         const memoryLight=this.card('valley-dawn-mote',1.25,.5);
         memoryLight.userData.gardenMemoryLight=true;g.add(memoryLight);
         for(const [i,point] of GARDEN_TREES.entries()){
           const pose=['a','b','c'][i%3];
-          const tree=this.painted('lm_petrified_person_'+pose,4);
+          const tree=petrifiedPersonModel(pose,4);
           if(!tree)continue;
-          const glow=this.glowStrip(tree,pose,4);
+          const glow=tree.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>;
+          glow.userData.ownedMaterial=true;
           glow.visible=!!this.game?.story.petrified.has(i);
           tree.userData.wakeAt=glow.visible?-Infinity:null;
           tree.userData.treeIndex=i;
@@ -935,28 +915,43 @@ export class StoryWorld {
         break;
       }
       case 'waterfall':{
-        // The river remains terrain-owned; the authored spring stone gives the
-        // waterfall a readable harvest point without turning water into a prop.
-        const spring=this.painted('spirit_water_source',4.8,.92);if(spring){spring.position.set(0,.05,0);g.add(spring);}
-        const reversing=!!this.game&&reverseFalls(this.game.survival.hour);
-        for(const [id,width,aspect,frames] of [
-          ['fx_silver_falls',3.5,.25,8],['fx_silver_foam',5,2.5,6],['fx_silver_rainbow',7,2,1]
-        ] as const){
-          const layer=this.card(id,width,.98);
-          layer.scale.y=1/aspect;layer.material.map!.repeat.x=1/frames;
-          layer.material.alphaTest=.02;layer.material.depthWrite=false;
-          layer.position.set(0,id==='fx_silver_rainbow'?2:.05,id==='fx_silver_falls'?-1.7:-1);
-          layer.userData.fallsLayer=id;g.add(layer);
-          if(id==='fx_silver_falls'){
-            layer.userData.flowFrame=0;
-            layer.userData.reverseBlend=reversing?1:0;
-            layer.material.opacity=reversing?.4:1;
-          }
-          if(id==='fx_silver_rainbow')layer.material.opacity=.3;
-        }
         const exposedFloor=(x:number,z:number)=>Math.max(
           this.field.groundHeightAt(s.x+x,s.z+z),this.field.waterLevelAt(s.x+x,s.z+z)+.15,
         )-g.position.y;
+        const lip=SILVER_FALLS.lipX-s.x;
+        const foot=this.field.waterLevelAt(SILVER_FALLS.lipX+.05,s.z)-g.position.y;
+        const drop=this.field.waterLevelAt(SILVER_FALLS.lipX-.05,s.z)-g.position.y-foot;
+        const water=silverFallsWater(this.field);
+        water.position.y=-g.position.y;
+        water.userData.fallsWater.fading.value=reverseFalls(this.game?.survival.hour??12)?1:0;
+        g.add(water);
+        const pool=silverFallsPool(this.field);pool.position.y=-g.position.y;g.add(pool);
+        for(const side of [-1,1])for(const offset of [-3,4]){
+          const x=lip+offset,z=side*(SILVER_FALLS.halfWidth+2.2);
+          const size=offset<0?2.8:2.2;
+          const part=naturalSceneryModel('nature_granite','nature_granite',size);
+          if(!part)continue;
+          const rock=new THREE.Mesh(part.geometry,part.material);
+          (rock.material as THREE.MeshStandardMaterial).roughness=.32;
+          rock.position.set(x,this.field.groundHeightAt(s.x+x,s.z+z)-g.position.y,z);
+          rock.rotation.y=side*.43;
+          rock.castShadow=rock.receiveShadow=true;
+          rock.userData={card:true,ownedMaterial:true};
+          g.add(rock);
+          const moss=this.painted('nature_moss',size*.65);
+          if(moss){moss.position.set(x-size*.35,exposedFloor(x-size*.35,z+.4),z+.4);g.add(moss);}
+
+        }
+        const foam=this.card('fx_silver_foam',SILVER_FALLS.halfWidth*2+.4,.5,false);
+        foam.scale.y=.32;foam.material.map!.repeat.x=1/6;
+        foam.material.alphaTest=.04;foam.material.depthWrite=false;
+        foam.rotation.x=-Math.PI/2;foam.rotation.z=Math.PI/2;
+        foam.position.set(lip+.55,foot+.042,0);foam.renderOrder=3;
+        foam.userData.fallsLayer='fx_silver_foam';g.add(foam);
+        const rainbow=this.card('fx_silver_rainbow',SILVER_FALLS.halfWidth*2,.5);
+        rainbow.scale.y=.46;rainbow.material.opacity=.3;rainbow.material.depthWrite=false;
+        rainbow.position.set(lip+.4,foot+drop*.72,0);
+        rainbow.userData.fallsLayer='fx_silver_rainbow';g.add(rainbow);
         for(let z=-5;z<=1;z++)for(const x of [-1.5,-.5,.5,1.5]){
           const slab=b(x,exposedFloor(x,z)-.09,z,.96,.095,.96,(z+x+.5)%2?'#637b76':'#778980');
           slab.userData.fallsFloor=true;
@@ -969,7 +964,7 @@ export class StoryWorld {
         for(let i=0;i<6;i++){
           const mote=this.card('valley-dawn-mote',.55,.5);
           mote.material.depthWrite=false;mote.material.blending=THREE.AdditiveBlending;
-          mote.userData.fallsMote=i;g.add(mote);
+          mote.userData.fallsMote=i;mote.userData.fallsBase=foot;mote.userData.fallsHeight=drop;mote.userData.fallsLip=lip;g.add(mote);
         }
         const cache=this.painted('lm_ley_chest',2.8);
         if(cache){cache.position.set(0,exposedFloor(0,-4),-4);cache.userData.fallsChest=true;g.add(cache);}
@@ -984,21 +979,24 @@ export class StoryWorld {
             b(x+offset,floor+.024,z+.35,.25,.095,.19,'#ac9d7e');
           }
         }
-        const arch=this.painted('nature_boulder',6.2);
-        if(arch){arch.position.set(11.9,this.field.heightAt(s.x+11.9,s.z-1.6)-g.position.y,-1.6);g.add(arch);}
+        const rock=naturalSceneryModel('nature_granite','nature_granite',6.2)!;
+        const arch=new THREE.Mesh(rock.geometry,rock.material);
+        arch.castShadow=arch.receiveShadow=true;arch.userData={card:true,ownedMaterial:true};
+        arch.position.set(11.9,this.field.heightAt(s.x+11.9,s.z-1.6)-g.position.y,-1.6);g.add(arch);
         break;
       }
       case 'floating':{
         const summit=FLOATING_POINTS.at(-1)!;
-        const crystal=this.painted('nature_lam_crystal_l',8.8);
+        const crystal=lamCrystalClusterModel(6.2);
         if(crystal){
           const x=summit.x+2.5,z=summit.z-2;
           crystal.position.set(x-s.x,this.field.groundHeightAt(x,z)-g.position.y,z-s.z);
           g.add(crystal);
         }
         for(const [x,z,lean] of [[-11,7,-.25],[9,-8,.28],[13,6,.36],[-8,-7,-.3]]){
-          const tree=this.painted('nature_pine',7.2);
-          if(!tree)continue;
+          const volume=naturalSceneryModel('nature_pine','nature_pine',7.2);
+          if(!volume)continue;
+          const tree=new THREE.Mesh(volume.geometry,volume.material);tree.userData={card:true,ownedMaterial:true};
           tree.position.set(x,this.field.groundHeightAt(s.x+x,s.z+z)-g.position.y,z);
           tree.userData.groveLean=lean;g.add(tree);
         }
@@ -1015,11 +1013,11 @@ export class StoryWorld {
             mesh.position.set(x,this.field.heightAt(s.x+x,s.z+z)-g.position.y,z);
             g.add(mesh);
           };
-          const node=this.painted('nature_leyline_node',2.8);
+          const node=lamCrystalClusterModel(1.8,'s');
           if(node)place(node,0,0);
-          place(this.card('valley-old-well',4,.91),-14,6);
+          place(stoneLandmarkModel('old-well',4),-14,6);
           for(const [x,z,mirror] of [[7,-12,1],[10,-12,1],[-11,-8,-1],[-11,-11,-1],[12,7,1]]){
-            const wall=this.card('valley-field-wall',4,.83);
+            const wall=stoneLandmarkModel('wall',4);
             wall.scale.x=mirror;
             place(wall,x,z);
           }
@@ -1047,31 +1045,79 @@ export class StoryWorld {
           const butterfly=this.card('meadow-butterfly',.95,.5);
           butterfly.userData.butterfly=i;g.add(butterfly);
         }
-        const stone = this.card('lm_broken_waystone',8.2,.89);
-        const glimmer = this.card('lm_broken_waystone-glow',8.2,.89,false);
-        glimmer.material.blending = THREE.AdditiveBlending;
-        glimmer.material.depthWrite = false;
-        glimmer.material.alphaTest = 0;
-        glimmer.position.z = .012;
-        glimmer.renderOrder = stone.renderOrder + 1;
-        stone.add(glimmer);
-        stone.scale.y = .75;
-        g.add(stone);
+        g.add(detailedBrokenWaystoneModel(8.2));
         // Dense cosmetic flowers are instanced by FlowerFieldView.
         break;
       }
       // River shape, waterfall, mountain, swamp and hill use terrain rather than decorative steps.
       default:break;
     }
+    g.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.landmark25d)this.cards.add(o);});
+    batchSceneryBlocks(g,this.cube);
     this.signatureProps(g,s);this.dressOutskirts(g,s);
     return g;
   }
+  private releaseSite(site:HandcraftedSite,group:THREE.Group){
+    group.traverse(object=>{
+      if(!(object instanceof THREE.Mesh))return;
+      if(object.userData.chapterGeometry||object.userData.card)object.geometry.dispose();
+      if(object instanceof THREE.InstancedMesh&&object.userData.solidSceneryBatch)object.dispose();
+      if(object instanceof THREE.InstancedMesh&&object.userData.sceneryBatch){
+        this.sceneryBatches.delete(object);
+        object.dispose();
+      }
+      if(object.userData.card){
+        if(object.userData.ownedMaterial)disposeLandmarkMaterial(object.material);
+        this.cards.delete(object);
+      }
+    });
+    group.removeFromParent();
+    this.models.delete(site.id);
+    if(site.kind==='beacon')this.flame=null;
+  }
+
+  private streamSites(p:{x:number;z:number},hour:number){
+    let next:{site:HandcraftedSite;distance:number;old?:THREE.Group}|undefined;
+    let eviction:{site:HandcraftedSite;distance:number;group:THREE.Group}|undefined;
+    const awakened=!!this.game?.story.completed.has('main:10_heart');
+    const bridge=!!this.game?.story.sideDone.has('side:bridge');
+    const moon=!!this.game&&fullMoonNight(this.game.survival.day,hour);
+    for(const site of HANDCRAFTED_SITES){
+      const distance=Math.hypot(site.x-p.x,site.z-p.z);
+      const preload=Math.max(145,(site.fadeRadius??60)+90);
+      const old=this.models.get(site.id);
+      if(distance>preload+28&&old){
+        if(!eviction||distance>eviction.distance)eviction={site,distance,group:old};
+        continue;
+      }
+      if(distance>=preload)continue;
+      const refresh=old&&(
+        site.kind==='mother'&&old.userData.awake!==awakened||
+        site.kind==='temple'&&old.userData.templeClean!==!!this.game?.chapter.puzzles.solved.has('purify')||
+        site.kind==='moon'&&old.userData.moonLit!==moon||
+        site.code==='L16E'&&old.userData.gateSealed===!!this.game?.story.completed.has('main:11_second_light')||
+        site.kind==='bridge'&&old.userData.repaired!==bridge);
+      if((!old||refresh)&&(!next||distance<next.distance))next={site,distance,old};
+    }
+    // Bound the number of full-site scene graph changes in a render tick.
+    if(next){
+      const {site,old}=next;
+      if(old){
+        if(site.kind==='bridge'&&bridge)this.bridgeWakeTime=this.time;
+        this.releaseSite(site,old);
+      }
+      const group=this.build(site);
+      this.models.set(site.id,group);
+      this.root.add(group);
+    }else if(eviction)this.releaseSite(eviction.site,eviction.group);
+  }
+
   update(p:{x:number;y:number;z:number},dt:number,outside:boolean,ember:boolean,hour:number,camera:THREE.Camera,playerSpeed=0){this.root.visible=outside;if(!outside){setRiverDiversion(null);return;}const swamp=handcraftedSite('L13');
     const mistVisible=!!this.game&&!this.game.story.dream.active&&!this.game.story.events.has('rot')&&Math.hypot(p.x-swamp.x,p.z-swamp.z)<swamp.areaRadius+70;
     if(mistVisible&&!this.rotMist){this.rotMist=new RotMistView(this.field);this.root.add(this.rotMist.root);}
     if(this.rotMist){this.rotMist.root.visible=mistVisible;if(mistVisible)this.rotMist.update(p.x,p.z,dt,this.game!.magic.hasBuff('light'));}
-    const zone=damWaterZone(this.game?.chapter.damChoice??null,this.game?.worldGeneration);setRiverDiversion(zone);this.diverted.visible=!!zone;if(zone){this.diverted.position.set(zone.x,this.field.preset.waterLevel-zone.drop,zone.z);this.diverted.scale.set(zone.halfX*2,zone.halfZ*2,1);}this.time+=dt;this.flowers.update(dt,p,camera,this.time,1-Math.max(0,Math.sin((hour-6)/12*Math.PI)));this.mythic.update(dt,p,camera,{night:1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),fullMoon:!!this.game&&fullMoonNight(this.game.survival.day,hour),awake:!!this.game?.story.completed.has('main:10_heart'),purified:!!this.game?.chapter.puzzles.solved.has('purify'),bridge:!!this.game?.story.sideDone.has('side:bridge'),armillary:this.game?.chapter.puzzles.armillary??[0,0,0]});this.lakeTime.value=this.time;this.fullMoon.value=this.game && fullMoonNight(this.game.survival.day,hour)?1:0;const crystalGlow=this.cardMaterials.get('lm_broken_waystone-glow');if(crystalGlow)crystalGlow.opacity=.12+.08*Math.cos(this.time*Math.PI/3);const daylight=Math.max(0,Math.sin((hour-6)/12*Math.PI));for(const [id,mat]of this.chapterMaterials)mat.emissiveIntensity=landmarkGlowIntensity(id,daylight);
-    for(const s of HANDCRAFTED_SITES){const near=Math.hypot(s.x-p.x,s.z-p.z)<Math.max(145,(s.fadeRadius??60)+90);let old=this.models.get(s.id);if(s.kind==='bridge' && old?.userData.repaired===false && this.game?.story.sideDone.has('side:bridge')) this.bridgeWakeTime=this.time;if(old&&(s.kind==='mother'&&old.userData.awake!==!!this.game?.story.completed.has('main:10_heart')||s.kind==='bridge'&&old.userData.repaired!==!!this.game?.story.sideDone.has('side:bridge')||s.kind==='moon'&&old.userData.moonLit!==(!!this.game&&fullMoonNight(this.game.survival.day,hour)))){old.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)(o.material as THREE.Material).dispose();this.cards.delete(o);}});old.removeFromParent();this.models.delete(s.id);old=undefined;}if(near&&!old){const g=this.build(s);this.models.set(s.id,g);this.root.add(g);}else if(!near&&old){old.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)(o.material as THREE.Material).dispose();this.cards.delete(o);}});old.removeFromParent();this.models.delete(s.id);if(s.kind==='beacon')this.flame=null;}}
+    const zone=damWaterZone(this.game?.chapter.damChoice??null,this.game?.worldGeneration);setRiverDiversion(zone);this.diverted.visible=!!zone;if(zone){this.diverted.position.set(zone.x,this.field.preset.waterLevel-zone.drop,zone.z);this.diverted.scale.set(zone.halfX*2,zone.halfZ*2,1);}this.time+=dt;landmarkEffectTime.value=this.time;this.flowers.update(dt,p,camera,this.time,1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),moonLotusBlooming(hour));this.mythic.update(dt,p,camera,{night:1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),fullMoon:!!this.game&&fullMoonNight(this.game.survival.day,hour),awake:!!this.game?.story.completed.has('main:10_heart'),purified:!!this.game?.chapter.puzzles.solved.has('purify'),bridge:!!this.game?.story.sideDone.has('side:bridge'),armillary:this.game?.chapter.puzzles.armillary??[0,0,0],hour,gardenAwake:(this.game?.story.petrified.size??0)>=5});this.lakeTime.value=this.time;this.fullMoon.value=this.game && fullMoonNight(this.game.survival.day,hour)?1:0;const crystalGlow=this.cardMaterials.get('lm_broken_waystone-glow');if(crystalGlow)crystalGlow.opacity=.12+.08*Math.cos(this.time*Math.PI/3);const daylight=Math.max(0,Math.sin((hour-6)/12*Math.PI));landmarkNight.value=1-daylight;for(const [id,mat]of this.chapterMaterials)mat.emissiveIntensity=landmarkGlowIntensity(id,daylight)*(id.startsWith('lm_mother_tree')?.55+.45*Math.round((.5+.5*Math.sin(this.time*Math.PI))*3)/3:1);
+    this.streamSites(p,hour);
     const pool=this.textures.get('fx_rot_pool');
     if(pool)pool.offset.x=(Math.floor(this.time*4)%4)/4;
     this.templeDrain.value=this.game?.chapter.puzzles.solved.has('purify')?Math.min(1,this.templeDrain.value+dt/.85):0;
@@ -1081,32 +1127,61 @@ export class StoryWorld {
     if(discMoon) discMoon.visible=this.fullMoon.value===1;
     const seedGlow=this.cardMaterials.get('lm_seeder_statue-glow');
     if(seedGlow)seedGlow.visible=!!this.game && fullMoonNight(this.game.survival.day,hour);
-    for(const mesh of this.cards)camera.getWorldQuaternion(mesh.quaternion);
-    camera.getWorldQuaternion(this.sceneryRotation);for(const mesh of this.sceneryBatches)faceInstancesToCamera(mesh,this.sceneryRotation);
+    camera.getWorldQuaternion(this.sceneryRotation);
+    for(const mesh of this.cards){
+      if(!mesh.quaternion.equals(this.sceneryRotation))mesh.quaternion.copy(this.sceneryRotation);
+    }
+    for(const mesh of this.sceneryBatches)faceInstancesToCamera(mesh,this.sceneryRotation);
     if(this.game){const game=this.game,puzzles=game.chapter.puzzles;
       
-      const needed=new Set<string>();for(const n of game.chapter.resources.nodes){if(Math.hypot(n.x-p.x,n.z-p.z)>85||!game.chapter.resources.visible(n,game.survival.day,game.survival.hour))continue;needed.add(n.id);const artId=chapterResourceArt(n,game.survival.hour);let mesh=this.chapterCards.get(n.id);if(mesh&&mesh.userData.resourceArt!==artId){mesh.geometry.dispose();this.cards.delete(mesh);mesh.removeFromParent();this.chapterCards.delete(n.id);mesh=undefined;}if(!mesh){mesh=this.painted(artId,n.size)??undefined;if(!mesh)continue;mesh.userData.resourceArt=artId;this.chapterCards.set(n.id,mesh);this.root.add(mesh);}mesh.position.set(n.x,Math.max(this.field.heightAt(n.x,n.z),this.field.preset.waterLevel+.04),n.z);}
+      const needed=new Set<string>();for(const n of game.chapter.resources.nodes){if(n.kind==='spirit_water_source')continue;const crystal=n.kind.startsWith('nature_lam_crystal_'),available=game.chapter.resources.visible(n,game.survival.day,game.survival.hour);if(Math.hypot(n.x-p.x,n.z-p.z)>85||!crystal&&!available)continue;needed.add(n.id);const artId=crystal&&!available?n.kind+'_depleted':chapterResourceArt(n,game.survival.hour);let mesh=this.chapterCards.get(n.id);if(mesh&&mesh.userData.resourceArt!==artId){if(mesh.userData.ownedMaterial)(mesh.material as THREE.Material).dispose();mesh.geometry.dispose();this.cards.delete(mesh);mesh.removeFromParent();this.chapterCards.delete(n.id);mesh=undefined;}if(!mesh){const part=naturalSceneryModel(artId,artId,n.size);mesh=part?new THREE.Mesh(part.geometry,part.material):this.painted(artId,n.size)??undefined;if(!mesh)continue;if(part)mesh.userData={card:true,ownedMaterial:true};mesh.userData.resourceArt=artId;this.chapterCards.set(n.id,mesh);this.root.add(mesh);}mesh.position.set(n.x,Math.max(this.field.heightAt(n.x,n.z),this.field.preset.waterLevel+.04),n.z);}
       for(const clue of POINT_CLUES){if(Math.hypot(clue.x-p.x,clue.z-p.z)>85)continue;const key='clue:'+clue.id;needed.add(key);let mesh=this.chapterCards.get(key);if(!mesh){mesh=this.painted(clue.art,clue.size)??undefined;if(!mesh)continue;this.chapterCards.set(key,mesh);this.root.add(mesh);}mesh.position.set(clue.x,this.field.groundHeightAt(clue.x,clue.z),clue.z);}
-      const place=(key:string,id:string,pt:{x:number;z:number},size:number,y:number,visible=true,foot?:number)=>{if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)return;needed.add(key);let mesh=this.chapterCards.get(key);if(mesh&&mesh.userData.chapterArt!==id){this.cards.delete(mesh);mesh.geometry.dispose();mesh.removeFromParent();this.chapterCards.delete(key);mesh=undefined;}if(!mesh){mesh=id.startsWith('pillar-')?this.card(id,size,.95):this.painted(id,size,foot)??undefined;if(!mesh)return;mesh.userData.chapterArt=id;this.chapterCards.set(key,mesh);this.root.add(mesh);}mesh.visible=visible;mesh.position.set(pt.x,y,pt.z);};
-      for(const [i,pt]of FLOATING_POINTS.entries()){const rise=game.chapter.floatingHeight(i),height=this.field.heightAt(pt.x,pt.z);place('float:'+i,['lm_floating_stone_s','lm_floating_stone_m','lm_floating_stone_l'][i%3],pt,4.6,height+(rise===undefined?3+Math.sin(this.time*.85+i):0),true,.4);}
-      place('resonance','rune_stone_thach',RESONANCE_POINT,2.1,this.field.heightAt(RESONANCE_POINT.x,RESONANCE_POINT.z));
-      const ghostStone=this.cardMaterials.get('lm_mirror_stepstone_ghost');
-      if(ghostStone?.map){
-        ghostStone.visible=puzzles.mirrorSeen>0;
-        ghostStone.map.offset.x=(Math.floor(this.time*2)%2)/2;
+      const place=(key:string,id:string,pt:{x:number;z:number},size:number,heightOffset=0)=>{if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)return;needed.add(key);let mesh=this.chapterCards.get(key);if(mesh&&mesh.userData.chapterArt!==id){this.cards.delete(mesh);mesh.geometry.dispose();mesh.removeFromParent();this.chapterCards.delete(key);mesh=undefined;}if(!mesh){mesh=id.startsWith('pillar-')?this.card(id,size,.95):this.painted(id,size)??undefined;if(!mesh)return;mesh.userData.chapterArt=id;this.chapterCards.set(key,mesh);this.root.add(mesh);}mesh.position.set(pt.x,this.field.heightAt(pt.x,pt.z)+heightOffset,pt.z);};
+      for(const [i,pt]of FLOATING_POINTS.entries()){
+        if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)continue;
+        const key='float:'+i;
+        needed.add(key);
+        let mesh=this.chapterCards.get(key);
+        if(!mesh){
+          mesh=floatingPlatformModel(i%3);
+          mesh.userData.deckHeight=applyHorizontalSpriteDepth(mesh.material as THREE.MeshStandardMaterial,0);
+          this.chapterCards.set(key,mesh);
+          this.root.add(mesh);
+        }
+        const landingHeight=game.chapter.floatingHeight(i);
+        const height=this.field.groundHeightAt(pt.x,pt.z);
+        const idleHeight=3+.5*Math.sin(this.time*Math.PI*2/(4+i%3)+i);
+        mesh.position.set(pt.x,height+(landingHeight??idleHeight),pt.z);
+        mesh.userData.deckHeight.value=mesh.position.y;
       }
-      const realStone=this.cardMaterials.get('lm_mirror_stepstone_ripples');
-      if(realStone?.map)realStone.map.offset.x=(Math.floor(this.time*4)%4)/4;
-      for(const [i,pt]of PURIFY_PILLARS.entries())place('purify:'+i,puzzles.purifyLit[i]?'lm_purify_pillar':puzzles.purifyBurned[i]?'pillar-free':'pillar-bound',pt,4,this.field.heightAt(pt.x,pt.z));
+      place('resonance','rune_stone_thach',RESONANCE_POINT,2.1);
+      for(const [i,pt]of PURIFY_PILLARS.entries()){
+        if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)continue;
+        const key='purify:'+i,state=puzzles.purifyLit[i]?'lit':puzzles.purifyBurned[i]?'free':'bound';needed.add(key);
+        let mesh=this.chapterCards.get(key);
+        if(mesh&&mesh.userData.purifyState!==state){mesh.traverse(part=>{if(part instanceof THREE.Mesh){part.geometry.dispose();disposeLandmarkMaterial(part.material);}});mesh.removeFromParent();this.chapterCards.delete(key);mesh=undefined;}
+        if(!mesh){mesh=purifyPillarModel(4,state);this.chapterCards.set(key,mesh);this.root.add(mesh);}
+        mesh.position.set(pt.x,this.field.heightAt(pt.x,pt.z),pt.z);
+      }
       for(const [i,pt] of ROOT_LAMPS.entries()){
         const key='lamp:'+i;
-        place(key,puzzles.rootLit[i]?'lm_root_lantern_on':'lm_root_lantern',pt,3,this.field.heightAt(pt.x,pt.z));
-        const lamp=this.chapterCards.get(key);
-        if(lamp)lamp.scale.setScalar(game.chapter.rootLampStatus.index===i?1.06+.04*Math.sin(this.time*12):1);
+        if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)continue;
+        needed.add(key);let lamp=this.chapterCards.get(key);
+        if(!lamp){lamp=rootLanternModel();this.chapterCards.set(key,lamp);this.root.add(lamp);}
+        lamp.position.set(pt.x,this.field.heightAt(pt.x,pt.z),pt.z);
+        const status=game.chapter.rootLampStatus;
+        const charge=puzzles.rootLit[i]?1:status.index===i?1-(status.remaining??3)/3:0;
+        const step=Math.floor(Math.min(1,Math.max(0,charge))*3)/3;
+        if(lamp.morphTargetInfluences)lamp.morphTargetInfluences[0]=step;
+        const flame=lamp.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>;
+        flame.visible=step>0;flame.material.opacity=step;
+        flame.scale.setScalar(1);
+        flame.material.emissiveIntensity=(.65+.55*step)*(1+.07*Math.sin(Math.floor(this.time*6)));
+        // Painted lantern light stays aligned with its base sprite.
       }
-      const dam=beaverDamPoint(game.worldGeneration);if(game.chapter.damChoice!=='break')place('beaver:dam','lm_beaver_dam',dam,5,this.field.heightAt(dam.x,dam.z));
-      for(const fly of FIREFLY_POINTS)if(game.chapter.fireflyAvailable(fly.id))place(fly.id,'firefly',fly,.55,this.field.heightAt(fly.x,fly.z)+1+Math.sin(this.time*2+fly.x)*.25);
-      const plant=game.story.plant;if(plant)place('origin:plant',plant.awake?'seed_origin_awake':plant.wateredDays.length>=2?'seed_origin_sapling':'seed_origin_sprout',plant,plant.awake?4:plant.wateredDays.length>=2?2.7:1.5,this.field.heightAt(plant.x,plant.z));
+      const dam=beaverDamPoint(game.worldGeneration);if(game.chapter.damChoice!=='break')place('beaver:dam','lm_beaver_dam',dam,5);
+      for(const fly of FIREFLY_POINTS)if(game.chapter.fireflyAvailable(fly.id))place(fly.id,'firefly',fly,.55,1+Math.sin(this.time*2+fly.x)*.25);
+      const plant=game.story.plant;if(plant)place('origin:plant',plant.awake?'seed_origin_awake':plant.wateredDays.length>=2?'seed_origin_sapling':'seed_origin_sprout',plant,plant.awake?4:plant.wateredDays.length>=2?2.7:1.5);
       const originAwake=!!plant?.awake&&needed.has('origin:plant')&&!game.caveActive;
       if(originAwake&&!this.originMotes){
         this.originMotes=this.risingMotes(8,.32);
@@ -1132,7 +1207,7 @@ export class StoryWorld {
         for(const pillar of game.structures)if(pillar.kind==='rune_pillar')addWard('ward:pillar:'+pillar.id,pillar,6);
         for(const [id,stone] of game.waystones.activated)addWard('ward:stone:'+id,stone,2);
       }
-      for(const [id,mesh]of this.chapterCards)if(!needed.has(id)){this.cards.delete(mesh);mesh.geometry.dispose();mesh.removeFromParent();this.chapterCards.delete(id);}
+      for(const [id,mesh]of this.chapterCards)if(!needed.has(id)){mesh.traverse(part=>{if(!(part instanceof THREE.Mesh))return;this.cards.delete(part);if(part.userData.ownedMaterial)(part.material as THREE.Material).dispose();part.geometry.dispose();});mesh.removeFromParent();this.chapterCards.delete(id);}
       const target=WISP_POINTS[puzzles.guide];
       const showGuide=!!target&&!game.caveActive&&game.story.events.has('knock')&&(hour>=19||hour<5);
       if(showGuide&&!this.wisp){
@@ -1149,8 +1224,15 @@ export class StoryWorld {
 
     }
     if(this.game&&(hour>=19||hour<5)&&Math.hypot(p.x-SPIRIT_DEER.x,p.z-SPIRIT_DEER.z)<85){const frame=chapterActorFrame('spirit_deer',this.game.chapter.researchSeconds>.2?'act':'walk',0,Math.floor(this.time*3)%4);if(frame){if(!this.deer){const geo=new THREE.PlaneGeometry(3.2,3.2);geo.translate(0,1.3,0);const mat=createLitSpriteMaterial(frame.map,frame.normalMap);mat.opacity=.7;this.deer=new THREE.Mesh(geo,mat);this.deer.layers.set(1);this.root.add(this.deer);}const mat=this.deer.material as THREE.MeshStandardMaterial;mat.map=frame.map;mat.normalMap=frame.normalMap;mat.userData.spriteNormalMap=frame.normalMap;const approach=Math.min(.55,this.game.chapter.researchSeconds/3*.55),x=SPIRIT_DEER.x+(p.x-SPIRIT_DEER.x)*approach,z=SPIRIT_DEER.z+(p.z-SPIRIT_DEER.z)*approach;this.deer.position.set(x,this.field.heightAt(x,z),z);camera.getWorldQuaternion(this.deer.quaternion);this.deer.visible=true;}}else if(this.deer)this.deer.visible=false;
-    const summitY=this.field.groundHeightAt(TOWER_SUMMIT.x,TOWER_SUMMIT.z)+TOWER_HEIGHT;const ghostReady=!!this.game&&!this.game.caveActive&&(hour>=19||hour<5)&&onTowerSummit(p,this.field.groundHeightAt(p.x,p.z));const ghostFrame=ghostReady?chapterActorFrame('npc_ghost_watchman','walk',0,Math.floor(this.time*2)%4):null;if(ghostFrame){if(!this.ghost){const geo=new THREE.PlaneGeometry(3.4,3.4);geo.translate(0,1.3,0);const mat=createLitSpriteMaterial(ghostFrame.map,ghostFrame.normalMap);mat.transparent=true;mat.opacity=.68;mat.blending=THREE.AdditiveBlending;mat.depthWrite=false;mat.color.set('#98e9df');mat.emissive.set('#285952');this.ghost=new THREE.Mesh(geo,mat);this.ghost.layers.set(1);this.root.add(this.ghost);}const mat=this.ghost.material as THREE.MeshStandardMaterial;mat.map=ghostFrame.map;mat.normalMap=ghostFrame.normalMap;mat.userData.spriteNormalMap=ghostFrame.normalMap;this.ghost.position.set(TOWER_SUMMIT.x-.9,summitY+.32+Math.sin(this.time*2)*.16,TOWER_SUMMIT.z-.95);camera.getWorldQuaternion(this.ghost.quaternion);this.ghost.visible=true;}else if(this.ghost)this.ghost.visible=false;
+    const summitY=this.field.groundHeightAt(TOWER_SUMMIT.x,TOWER_SUMMIT.z)+TOWER_HEIGHT;const ghostReady=!!this.game&&!this.game.caveActive&&(hour>=19||hour<5)&&onTowerSummit(p,this.field.groundHeightAt(TOWER_SUMMIT.x,TOWER_SUMMIT.z));const ghostFrame=ghostReady?chapterActorFrame('npc_ghost_watchman','walk',0,Math.floor(this.time*2)%4):null;if(ghostFrame){if(!this.ghost){const geo=new THREE.PlaneGeometry(3.4,3.4);geo.translate(0,1.3,0);const mat=createLitSpriteMaterial(ghostFrame.map,ghostFrame.normalMap);mat.transparent=true;mat.opacity=.68;mat.blending=THREE.AdditiveBlending;mat.depthWrite=false;mat.color.set('#98e9df');mat.emissive.set('#285952');this.ghost=new THREE.Mesh(geo,mat);this.ghost.layers.set(1);this.root.add(this.ghost);}const mat=this.ghost.material as THREE.MeshStandardMaterial;mat.map=ghostFrame.map;mat.normalMap=ghostFrame.normalMap;mat.userData.spriteNormalMap=ghostFrame.normalMap;this.ghost.position.set(TOWER_SUMMIT.x-.9,summitY+.32+Math.sin(this.time*2)*.16,TOWER_SUMMIT.z-.95);camera.getWorldQuaternion(this.ghost.quaternion);this.ghost.visible=true;}else if(this.ghost)this.ghost.visible=false;
     if(this.game?.chapter.encounters.defeated.has('roots')&&Math.hypot(p.x,p.z+566)<100){const frame=chapterActorFrame('npc_elder_lau_keeper','walk',0,Math.floor(this.time*2)%4);if(frame){if(!this.elder){const g=new THREE.PlaneGeometry(3,3);g.translate(0,3*(54/64-.5),0);const material=createLitSpriteMaterial(frame.map,frame.normalMap);material.emissiveMap=frame.glowMap??null;material.emissive.set(frame.glowMap?'#9ff3ec':'#000000');material.emissiveIntensity=.65;this.elder=new THREE.Mesh(g,material);this.elder.layers.set(1);this.root.add(this.elder);}this.elder.visible=true;this.elder.position.set(4,this.field.heightAt(4,-556),-556);camera.getWorldQuaternion(this.elder.quaternion);}}else if(this.elder)this.elder.visible=false;
+    if(ember&&!this.carriedEmber){this.carriedEmber=beaconEmberModel();this.root.add(this.carriedEmber);}
+    if(this.carriedEmber){
+      this.carriedEmber.visible=ember;
+      const basis=camera.matrixWorld.elements;
+      this.carriedEmber.position.set(p.x+basis[0]*.28+basis[8]*.16,p.y+.82,p.z+basis[2]*.28+basis[10]*.16);
+      this.carriedEmber.rotation.z=.06*Math.sin(this.time*3)*Math.min(1,playerSpeed);
+    }
     if(this.flame){
       const quest=this.game?.story.current;
       const target=quest&&handcraftedSite(quest.target);
@@ -1167,9 +1249,10 @@ export class StoryWorld {
     this.ley.visible=awakening||ember&&(hour>=19||hour<6||!!this.game?.magic.hasBuff('sight'));
     if(this.ley.visible)this.leyGlow.update(this.time,awakening);
     (this.ley.material as THREE.LineBasicMaterial).opacity=awakening?.97:.65;
-    for(const g of this.models.values())for(const m of g.children){if(m.userData.visualBob)m.position.y=m.userData.visualBob.base+Math.sin(this.time*.65+m.userData.visualBob.phase)*.8;if(m.userData.signaturePulse!==undefined)(m as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>).material.emissiveIntensity=(.12+.38*(1-daylight))*Math.round((.6+.4*Math.sin(this.time*3+m.userData.signaturePulse))*3)/3;if(m.userData.moonLotus)m.visible=m.userData.moonLotus===(moonLotusBlooming(hour)?'bloom':'bud');if(m.userData.lakeMoonBridge){
+    for(const g of this.models.values())for(const m of g.children){if(m.userData.visualBob)m.position.y=m.userData.visualBob.base+Math.sin(this.time*Math.PI*2/(m.userData.visualBob.period??5)+m.userData.visualBob.phase)*.5;if(m.userData.signatureLamp!==undefined){const flame=m.children[0] as THREE.Mesh<THREE.BufferGeometry,THREE.MeshBasicMaterial>;flame.material.opacity=(.12+.65*(1-daylight))*(.8+.2*Math.sin(this.time*2+m.userData.signatureLamp));}if(m.userData.signaturePulse!==undefined)(m as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>).material.emissiveIntensity=(.12+.38*(1-daylight))*Math.round((.6+.4*Math.sin(this.time*Math.PI*2*m.userData.signatureHz+m.userData.signaturePulse))*3)/3;if(m.userData.moonLotus)m.visible=m.userData.moonLotus===(moonLotusBlooming(hour)?'bloom':'bud');if(m.userData.lakeMoonBridge){
         m.visible=this.fullMoon.value===1;
       }
+      if(m.userData.lakeGhostStone)m.visible=(this.game?.chapter.puzzles.mirrorSeen??0)>0;
       if(m.userData.lakeNextStone){
         const puzzle=this.game?.chapter.puzzles;
         const next=puzzle&&puzzle.mirrorSeen>0&&!puzzle.solved.has('mirror')?MIRROR_POINTS[puzzle.mirrorStep]:undefined;
@@ -1180,7 +1263,7 @@ export class StoryWorld {
         }
       }
       if(m.userData.hunterKeepsake)m.visible=!this.game?.chapter.hunterTrail;
-      if(m.userData.groveLean!==undefined)m.rotateZ(m.userData.groveLean);
+      if(m.userData.groveLean!==undefined)m.rotation.z=m.userData.groveLean;
       if(m.userData.groveMote!==undefined){
         const i=m.userData.groveMote,t=(this.time*.21+i*.618)%1,angle=i*2.399+t*1.6;
         const summit=FLOATING_POINTS.at(-1)!;
@@ -1209,7 +1292,7 @@ export class StoryWorld {
       }
       if(m.userData.borderVeil){
         m.visible=m.userData.borderVeil!=='L16E'||!this.game?.story.completed.has('main:11_second_light');
-        (m as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>).material.opacity=.19+.08*Math.sin(this.time*2);
+        (m as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>).material.opacity=.60;
       }
       if(m.userData.motherDrift!==undefined){
         const i=m.userData.motherDrift,phase=(this.time*.042+i*.618)%1,angle=i*2.399;
@@ -1244,6 +1327,10 @@ export class StoryWorld {
       }
       if(m.userData.towerDiaryCache)m.visible=(this.game?.story.journalPages.size??0)>=4&&!this.game?.chapter.treasureClaimed;
       if(m.userData.towerSignal)m.visible=!!this.game?.realm.quests.has('tower:signal');
+      if(m.userData.armillaryIndicator!==undefined){
+        const i=m.userData.armillaryIndicator,direction=this.game?.chapter.puzzles.armillary[i]??0,angle=-direction*Math.PI/4,radius=1.1+i*.25;
+        const marker=m as THREE.Mesh;marker.position.x=Math.sin(angle)*radius;marker.position.z=Math.cos(angle)*radius;marker.position.y=ARMILLARY_CENTER_HEIGHT+i*.28;
+      }
       if(m.userData.armillaryRing!==undefined){
         const direction=this.game?.chapter.puzzles.armillary[m.userData.armillaryRing]??0;
         const angle=-direction*Math.PI/4;
@@ -1257,14 +1344,14 @@ export class StoryWorld {
       if(m.userData.circleStone!==undefined){
         const i=m.userData.circleStone,midnight=hour>=23.5||hour<.5;
         m.position.y=midnight?.3:0;
-        const lean=i===1?-.85:i===5?.8:0;
-        m.rotateZ(lean+(midnight?.10*Math.sin(this.time*.45+i):0));
-        if(midnight)m.rotateY(.22*Math.sin(this.time*.4+i));
+        const lean=i===1||i===5?0:i===2?-.10:0;
+        m.rotation.set(0,midnight?.22*Math.sin(this.time*.4+i):0,lean+(midnight?.10*Math.sin(this.time*.45+i):0));
         const rune=m.children[0] as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>|undefined;
         if(rune){
           const lit=MENHIR_ORDER.slice(0,this.game?.chapter.puzzles.circleCursor??0).some(n=>n===i);
           rune.material.emissive.set(lit?'#79e8dd':'#ffffff');
-          rune.material.emissiveIntensity=lit?.85:.04;
+          const pulse=Math.round((.5+.5*Math.sin(this.time*Math.PI*2/3+i*.71))*3)/3;
+          rune.material.emissiveIntensity=(lit?.85:.3+.7*(1-daylight))*(.4+.6*pulse);
         }
       }
       if(m.userData.circleShadow){
@@ -1284,9 +1371,22 @@ export class StoryWorld {
         m.visible=trail.visible=hour>=23.5||hour<.5;
         if(m.visible)this.wispOrbit(m,trail,0,1.3,0,10,this.time*.32+m.userData.circleWisp*2*Math.PI/3,.32);
       }
+      if(m.userData.councilTable){
+        const material=(m as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>).material;
+        const finished=!!this.game?.story.completed.has('main:11_second_light');
+        const solved=!!this.game?.chapter.puzzles.solved.has('circle');
+        const shards=this.game?.story.shards.size??0;
+        material.emissiveIntensity=finished?0:solved?.15+Math.min(3,shards)*.18:0;
+      }
       if(m.userData.circleSocket!==undefined){
-        m.visible=!!this.game?.chapter.puzzles.solved.has('circle');
-        if(m.visible){const i=m.userData.circleSocket,a=this.time*.3+i*2*Math.PI/3;m.position.set(1.25*Math.cos(a),2.8+.18*Math.sin(a*2),1.25*Math.sin(a));m.scale.setScalar(this.game?.story.shards.has(i+1)?1.15:.88);}
+        const i=m.userData.circleSocket;
+        m.visible=!!this.game?.chapter.puzzles.solved.has('circle')&&!!this.game?.story.shards.has(i+1)
+          &&!this.game?.story.completed.has('main:11_second_light');
+        if(m.visible){
+          const angle=i*2*Math.PI/3;
+          m.position.set(.72*Math.cos(angle),2.10,.72*Math.sin(angle));
+          m.rotation.y=angle;
+        }
       }
       if(m.userData.elementSocket!==undefined){
         const lit=m.userData.elementSocket===0&&this.game?.story.completed.has('main:11_second_light'),material=(m as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>).material;
@@ -1330,13 +1430,32 @@ export class StoryWorld {
         m.visible=beaconNight(hour);
 
       }
-      if(m.userData.wellTree)m.rotateZ(-.21);
-      if(m.userData.wellRipple){
-        this.glowFrame(m.children[0] as THREE.Mesh,Math.floor(this.time*3)%4);
-        m.children[1].visible=(hour>=20||hour<4)&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<6;
-        m.children[2].visible=!!this.game?.story.completed.has('main:10_heart');
+      if(m.userData.hollowLamp)((m as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity=hour>=19||hour<5?1:.2;
+      if(m.userData.hollowBell!==undefined){
+        const age=performance.now()/1000-this.bellStruck[m.userData.hollowBell];
+        m.rotation.z=age<.9?[-.22,0,.22][Math.floor(age*10)%3]*(1-age/.9):0;
+      }
+      if(m.userData.hollowBellNote!==undefined){
+        const age=this.time-this.bellStruck[m.userData.hollowBellNote],frame=Math.min(3,Math.floor(age*4));m.visible=age<1;
+        if(m.visible){m.position.y=m.userData.baseY+frame*.20;camera.getWorldQuaternion(m.quaternion);((m.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity=1-frame*.22;}
+      }
+      if(m.userData.seederSeed)((m as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity=this.fullMoon.value*.4;
+      if(m.userData.beaconStele)((m as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity=ember?.65:.08;
+      if(m.userData.wellFrame){
+        ((m as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity=this.game?.story.completed.has('main:10_heart')?.7:0;
+      }
+      if(m.userData.wellStars){m.rotation.z=Math.floor(this.time*4)*.02;((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity=.30+.40*(1-daylight);}
+      if(m.userData.wellWaterRing){
+        const frame=Math.floor(this.time*2)%4,pulse=frame/4;
+        m.visible=true;
+        m.scale.setScalar(.35+pulse*1.4);
+        ((m as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity=(.25+.27*(1-daylight))*(1-pulse);
+      }
+      if(m.userData.wellSparks){
+        m.visible=(hour>=20||hour<4)&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<6;
         this.textures.get('fx_whisper_motes')!.offset.x=Math.floor(this.time*4)%6/6;
       }
+      if(m.userData.wellRune)m.visible=!!this.game?.story.completed.has('main:10_heart');
       if(m.userData.gardenMemoryLight){
         m.visible=(this.game?.story.petrified.size??0)>=5;
         if(m.visible){
@@ -1353,12 +1472,20 @@ export class StoryWorld {
         const pt=GARDEN_TREES[m.userData.treeIndex],dx=p.x-pt.x,dz=p.z-pt.z;
         const target=Math.hypot(dx,dz)<12?Math.max(-.18,Math.min(.18,dx*.045)):0;
         m.userData.gaze=THREE.MathUtils.damp(m.userData.gaze??0,target,1.1,dt);
-        m.rotateY(m.userData.gaze);
+        m.rotation.y=m.userData.gaze;
         const glow=m.children[0] as THREE.Mesh;
         glow.visible=!!this.game?.story.petrified.has(m.userData.treeIndex);
         if(glow.visible){
           if(m.userData.wakeAt===null)m.userData.wakeAt=this.time;
-          this.glowFrame(glow,Math.min(3,Math.floor((this.time-m.userData.wakeAt)*5)));
+          glow.userData.gardenWake.value=Math.min(3,Math.floor((this.time-m.userData.wakeAt)*4))/3;
+          const pulse=.5+.5*Math.sin(this.time*Math.PI*2/(3.5+m.userData.treeIndex*.25)+m.userData.treeIndex*.71);
+          (glow.material as THREE.MeshBasicMaterial).opacity=(.25+.75*Math.round(pulse*3)/3)*((this.game?.story.petrified.size??0)>=5?1:.4);
+        }
+      }
+      if(m.userData.moonFrame){
+        for(const child of m.children){
+          if(child.userData.lunarEtching)((child as THREE.Mesh).material as THREE.MeshStandardMaterial).emissiveIntensity=hour>=19||hour<5?.6:0;
+          if(child.userData.lunarHalo)child.visible=this.fullMoon.value===1;
         }
       }
       if(m.userData.moonPortal){
@@ -1378,19 +1505,52 @@ export class StoryWorld {
         m.scale.setScalar(Math.min(1,t*10,(1-t)*10));
         this.textures.get('fx_moon_feather')!.offset.x=Math.floor(this.time*5)%8/8;
       }
-      if(m.userData.templeState){
-        const purified=this.game?.chapter.encounters.defeated.has('rot')??false;
-        m.visible=m.userData.templeState==='temple-front' || m.userData.templeState===(purified?'temple-purified':'temple-back');
-        for(const child of m.children)if(child.userData.templeFoam)child.visible=!this.game?.chapter.puzzles.solved.has('purify');
+      if(m.userData.templeFoam)m.visible=!this.game?.chapter.puzzles.solved.has('purify');
+      if(m.userData.templeSurface){
+        const clean=!!this.game?.chapter.puzzles.solved.has('purify');
+        for(const detail of m.children){
+          if(detail.userData.templeCorruption)detail.visible=!clean;
+          if(detail.userData.templeWaterRune){const mat=(detail as THREE.Mesh).material as THREE.MeshStandardMaterial;mat.color.set(clean?'#ffffff':'#344944');mat.emissiveIntensity=clean?.7:0;}
+        }
+      }
+      if(m.userData.templeCorruption)m.visible=!this.game?.chapter.puzzles.solved.has('purify');
+      if(m.userData.templeWaterRune){const mat=(m as THREE.Mesh).material as THREE.MeshStandardMaterial;const clean=!!this.game?.chapter.puzzles.solved.has('purify');mat.color.set(clean?'#ffffff':'#344944');mat.emissiveIntensity=clean?.7:0;}
+      if(m.userData.templePool){
+        const {floor,dark,clear}=m.userData.templePool;
+        const drained=this.templeDrain.value;
+        const bossDefeated=this.game?.chapter.encounters.defeated.has('rot')??false;
+        const material=(m as THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>).material;
+        m.visible=drained<1||bossDefeated;
+        m.position.y=floor+.035+(bossDefeated?.055:.05*(1-drained));
+        material.color.copy(bossDefeated?clear:dark);
+        material.opacity=bossDefeated?.58:.82*(1-drained);
       }
       if(m.userData.bridgeGuardian){
         const frame=g.userData.repaired?Math.min(5,Math.floor((this.time-this.bridgeWakeTime)*4)):0;
-        this.textures.get('lm_bridge_guardian')!.offset.x=frame/6;
+        const head=m.userData.guardianHead as THREE.Mesh;
+        head.rotation.x=[0,0,-.08,.20,.08,0][frame];
+        const guardianSize=m.userData.guardianSize as number;
+        head.position.y=guardianSize*(.44+[0,0,2,-4,0,0][frame]/192);
+        const dust=m.userData.guardianDust as THREE.Group;
+        dust.visible=frame===2||frame===3;
+        if(dust.visible){
+          const elapsed=this.time-this.bridgeWakeTime-.5;
+          dust.position.y=dust.userData.base-elapsed*dust.userData.fall;
+        }
+        for(const eye of head.children){
+          if(eye.userData.guardianEye){
+            const glow=[0,1,1,1,.65,.3][frame];
+            ((eye as THREE.Mesh).material as THREE.MeshBasicMaterial).color.set('#273c3a').lerp(new THREE.Color('#9ff3ec'),glow);
+          }
+        }
       }
       if(m.userData.float!==undefined)m.position.y=m.userData.base+Math.sin(this.time+m.userData.float)*.3;
-      if(m.userData.rotBubble!==undefined){
-        const phase=(this.time*.64+m.userData.rotBubble*.618)%1;
-        m.visible=!this.game?.story.events.has('rot')&&phase<.62;
+      if(m.userData.rotBubble!==undefined||m.userData.templeResinBubble!==undefined){
+        const temple=m.userData.templeResinBubble!==undefined;
+        const index=temple?m.userData.templeResinBubble:m.userData.rotBubble;
+        const phase=(this.time*.64+index*.618)%1;
+        const cleaned=temple?this.game?.chapter.puzzles.solved.has('purify'):this.game?.story.events.has('rot');
+        m.visible=!cleaned&&phase<.62;
         if(m.visible){
           const frame=Math.floor(phase/.62*6);
           if(m.userData.bubbleFrame!==frame){
@@ -1407,28 +1567,26 @@ export class StoryWorld {
         m.visible=reverseFalls(hour);
         if(m.visible){
           const i=m.userData.fallsMote,t=(this.time*.75+i/6)%1;
-          m.position.set((i-2.5)*.47+Math.sin(t*4+i)*.36,13.2+t*3.4,-1.7+.5*Math.sin(t*3+i));
+          m.position.set(m.userData.fallsLip+.14+.22*Math.sin(t*3+i),m.userData.fallsBase+t*m.userData.fallsHeight,(i/5-.5)*SILVER_FALLS.halfWidth*1.8);
           m.scale.setScalar(.25+.75*Math.sin(t*Math.PI));
         }
       }
       if(m.userData.fallsChest)m.visible=reverseFalls(hour)&&!this.game?.chapter.fallsChest;
-      if(m.userData.fallsLayer){
-        const id=m.userData.fallsLayer,frame=Math.floor(this.time*12);
-        if(id==='fx_silver_rainbow')m.visible=hour>=6&&hour<9;
-        else if(id==='fx_silver_foam'){
-          this.textures.get(id)!.offset.x=(frame%6)/6;
-          this.cardMaterials.get(id)!.opacity=reverseFalls(hour)?.42:.95;
-        }
-        else{
-          const reversed=reverseFalls(hour),mat=this.cardMaterials.get(id)!;
-          const state=m.userData;
-          state.reverseBlend=THREE.MathUtils.clamp(state.reverseBlend+(reversed?1:-1)*dt/2.5,0,1);
-          state.flowFrame=THREE.MathUtils.euclideanModulo(state.flowFrame+(reversed?-1:1)*dt*12,8);
-          mat.opacity=1-.6*state.reverseBlend;
-          this.textures.get(id)!.offset.x=Math.floor(state.flowFrame)/8;
-        }
+      if(m.userData.fallsWater){
+        const {phase,fading}=m.userData.fallsWater,reversed=reverseFalls(hour);
+        phase.value=THREE.MathUtils.euclideanModulo(phase.value+(reversed?-1:1)*dt*20,1024);
+        fading.value=THREE.MathUtils.clamp(fading.value+(reversed?1:-1)*dt/2.5,0,1);
+      }
+      if(m.userData.fallsLayer==='fx_silver_rainbow')m.visible=hour>=6&&hour<9;
+      if(m.userData.fallsLayer==='fx_silver_foam'){
+        this.textures.get('fx_silver_foam')!.offset.x=(Math.floor(this.time*12)%6)/6;
+        this.cardMaterials.get('fx_silver_foam')!.opacity=reverseFalls(hour)?.3:.86;
       }}
+    // State animation must not rotate a painted silhouette away from the fixed camera.
+    const parentRotation=new THREE.Quaternion();
+    this.root.updateMatrixWorld(true);
+    this.root.traverse(object=>{if(!object.userData.landmark25d&&!(object instanceof THREE.Mesh&&object.geometry.userData.landmark25d))return;if(object.parent)object.parent.getWorldQuaternion(parentRotation);else parentRotation.identity();object.quaternion.copy(parentRotation.invert()).multiply(this.sceneryRotation);if(object instanceof THREE.Mesh&&object.userData.landmarkArt&&!object.userData.hollowLamp&&!object.userData.armillaryCrystal&&!object.userData.purifyState&&!object.userData.rootLanternLight){const material=object.material as THREE.MeshStandardMaterial;if(material.emissiveMap)material.emissiveIntensity=landmarkGlowIntensity(object.userData.landmarkArt,daylight);}});
   }
-  colliders():Collider[]{const out:Collider[]=[];for(const s of HANDCRAFTED_SITES){if(s.kind==='circle'){for(const p of MENHIR_POINTS)out.push({...p,radius:.65});out.push({x:s.x,z:s.z,radius:1.1});}if(s.kind==='hollow'||s.kind==='well'||s.kind==='mother')out.push({x:s.x,z:s.z+(s.kind==='hollow'?-1:0),radius:s.kind==='mother'?2.5:s.kind==='hollow'?1.5:1.1});if(s.kind==='waterfall'&&this.game&&!reverseFalls(this.game.survival.hour))for(const x of [-1.2,0,1.2])out.push({x:s.x+x,z:s.z-1.7,radius:.78});if(s.kind==='tower')for(const x of [-2,2])out.push({x:s.x+x,z:s.z-3,radius:1});if((s.kind==='gate'||s.kind==='moon')&&!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light')))for(const x of [-2.7,2.7])out.push({x:s.x+x,z:s.z,radius:.6});}if(this.game?.story.sideDone.has('side:bridge'))for(const x of [-2.2,2.2])for(let z=-11.7;z<=11.7;z+=.8)out.push({x:OLD_BRIDGE.x+x,z:OLD_BRIDGE.z+z,radius:.25});if(this.game)for(const n of this.game.chapter.resources.nodes)if((n.tool==='pick'||n.kind==='nature_dead_tree_swamp')&&this.game.chapter.resources.available(n,this.game.survival.day,this.game.survival.hour))out.push({x:n.x,z:n.z,radius:n.tier===2?.75:.45});return out.filter(c=>!this.game?.realm.owned.some(h=>Math.hypot(c.x-h.x,c.z-h.z)<7*HOUSES[h.home.tier].scale)&&!(this.game?.house&&Math.hypot(c.x-this.game.house.x,c.z-this.game.house.z)<7*HOUSES[this.game.activeHomestead.tier].scale));}
-  dispose(){this.mythic.dispose();this.flowers.dispose();this.rotMist?.dispose();this.leyGlow.dispose();setRiverDiversion(null);this.diverted.geometry.dispose();this.diverted.material.dispose();this.deer?.geometry.dispose();(this.deer?.material as THREE.Material|undefined)?.dispose();this.ghost?.geometry.dispose();(this.ghost?.material as THREE.Material|undefined)?.dispose();this.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)(o.material as THREE.Material).dispose();}});this.elder?.geometry.dispose();(this.elder?.material as THREE.Material|undefined)?.dispose();this.root.removeFromParent();this.cube.dispose();for(const m of this.materials.values())m.dispose();for(const m of this.cardMaterials.values())m.dispose();for(const m of this.chapterMaterials.values())m.dispose();for(const t of this.textures.values())t.dispose();this.cards.clear();this.ley.geometry.dispose();(this.ley.material as THREE.Material).dispose();}
+  colliders():Collider[]{const out:Collider[]=[];for(const s of HANDCRAFTED_SITES){if(s.kind==='circle'){for(const [i,p]of MENHIR_POINTS.entries()){out.push({...p,radius:.65});if(i===1||i===5)for(const offset of [-1.2,1.2])out.push({x:p.x+offset,z:p.z,radius:.65});}out.push({x:s.x,z:s.z,radius:1.1});}if(s.kind==='hollow'||s.kind==='well'||s.kind==='mother')out.push({x:s.x,z:s.z+(s.kind==='hollow'?-1:0),radius:s.kind==='mother'?2.5:s.kind==='hollow'?1.5:1.54});if(s.kind==='waterfall'&&this.game&&!reverseFalls(this.game.survival.hour))for(const x of [-1.2,0,1.2])out.push({x:s.x+x,z:s.z-1.7,radius:.78});if(s.kind==='tower')for(const x of [-2,2])out.push({x:s.x+x,z:s.z-3,radius:1});if((s.kind==='gate'||s.kind==='moon')&&!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light')))for(const side of [-1,1])out.push({x:s.x+side*(s.kind==='moon'?3.9:2.7),z:s.z,radius:s.kind==='moon'?.68:.6});}if(this.game?.story.sideDone.has('side:bridge'))for(const x of [-2.2,2.2])for(let z=-11.7;z<=11.7;z+=.8)out.push({x:OLD_BRIDGE.x+x,z:OLD_BRIDGE.z+z,radius:.25});if(this.game)for(const n of this.game.chapter.resources.nodes)if((n.tool==='pick'||n.kind==='nature_dead_tree_swamp')&&this.game.chapter.resources.available(n,this.game.survival.day,this.game.survival.hour))out.push({x:n.x,z:n.z,radius:n.tier===2?.75:.45});return out.filter(c=>!this.game?.realm.owned.some(h=>Math.hypot(c.x-h.x,c.z-h.z)<7*HOUSES[h.home.tier].scale)&&!(this.game?.house&&Math.hypot(c.x-this.game.house.x,c.z-this.game.house.z)<7*HOUSES[this.game.activeHomestead.tier].scale));}
+  dispose(){this.mythic.dispose();this.flowers.dispose();this.rotMist?.dispose();this.leyGlow.dispose();setRiverDiversion(null);this.diverted.geometry.dispose();this.diverted.material.dispose();this.deer?.geometry.dispose();(this.deer?.material as THREE.Material|undefined)?.dispose();this.ghost?.geometry.dispose();(this.ghost?.material as THREE.Material|undefined)?.dispose();this.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.solidSceneryBatch)o.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)disposeLandmarkMaterial(o.material);}});this.elder?.geometry.dispose();(this.elder?.material as THREE.Material|undefined)?.dispose();this.root.removeFromParent();this.cube.dispose();for(const m of this.materials.values())m.dispose();for(const m of this.cardMaterials.values())m.dispose();for(const m of this.chapterMaterials.values())m.dispose();for(const t of this.textures.values())t.dispose();this.cards.clear();this.ley.geometry.dispose();(this.ley.material as THREE.Material).dispose();}
 }

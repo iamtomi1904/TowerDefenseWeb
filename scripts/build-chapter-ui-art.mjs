@@ -1,3 +1,4 @@
+import {RUNE_STROKES} from '../src/openworld/rune-glyphs.ts';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import {fileURLToPath} from 'node:url';
@@ -105,7 +106,7 @@ icons.forEach((paint,index)=>{
 await save('landmark-icons',places);
 for(const locked of [false,true]){
  const sheet=surface(9*32,32),ink=locked?'#5b6577':'#9ff3ec';
- const shapes=[[[16,7,16,25],[16,15,9,9],[16,15,23,9]],[[9,23,16,8],[16,8,23,23],[9,23,23,23]],[[8,12,14,10],[14,10,20,13],[20,13,25,11],[8,19,14,17],[14,17,20,20],[20,20,25,18]],[[16,7,25,16],[25,16,16,25],[16,25,7,16],[7,16,16,7]],[[8,12,12,10],[12,10,19,14],[19,14,24,12],[8,20,12,18],[12,18,19,22],[19,22,24,20]],[[16,7,16,25],[9,10,9,17],[9,17,16,20],[16,20,23,17],[23,17,23,10]],[[7,16,16,8],[16,8,25,16],[25,16,16,24],[16,24,7,16]],[[9,25,9,11],[9,11,12,7],[12,7,20,7],[20,7,23,11],[23,11,23,25]],[[9,16,23,16],[16,9,16,23]]];
+ const shapes=RUNE_STROKES;
  for(let i=0;i<9;i++){
   const ox=i*32;for(let y=2;y<30;y++)for(let x=2;x<30;x++){const d=(x-15.5)**2+(y-15.5)**2;if(d<196)sheet.pixel(ox+x,y,d>150?'#15211f':'#3b4756');}
   for(const [x,y,a,b]of shapes[i]){sheet.line(ox+x,y,ox+a,b,ink);sheet.line(ox+x+1,y,ox+a+1,b,ink);}
@@ -113,6 +114,7 @@ for(const locked of [false,true]){
   if(locked){sheet.rect(ox+22,23,7,6,'#15211f');sheet.rect(ox+24,21,3,3,'#b1babd');sheet.rect(ox+23,24,5,4,'#8d999d');}
  }
  await save(locked?'rune-icons-locked':'rune-icons',sheet);
+ if(!locked){const particles=surface(8*32,32);for(let i=0;i<8;i++){for(const [x,y,a,b]of shapes[i]){particles.line(i*32+x,y,i*32+a,b,'#ffffff');particles.line(i*32+x+1,y,i*32+a+1,b,'#ffffff');}if(i===6)particles.diamond(i*32+16,16,2,'#ffffff');}await save('rune-particles',particles);}
 }
 const spellIds=['light','grow','shield','bind','bolt','sight','gate'],spellCells=[];
 for(const [index,id]of spellIds.entries()){

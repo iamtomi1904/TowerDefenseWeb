@@ -1,0 +1,14 @@
+{
+  "asset": "broadleaf-canopy",
+  "method": "Built-in ImageGen, then nearest-neighbor scale and hard alpha",
+  "prompt": "Create one transparent PNG pixel-art foliage atlas for an original 3D isometric forest survival game. The reference pharmacy image is ONLY a reference for fine square pixel granularity, subdued palette and stepped contours, not any object in the atlas.\nSquare 3 by 3 grid of exactly nine visibly independent cutouts, one centered in each equally sized cell, with very generous fully transparent gaps and margins (each cutout about 72% of its cell width and 62% of its cell height). First row: three different natural irregular flattened apple-tree leaf sprays (deep olive, mid green and sunlit yellow-green), with at most two small russet apples on each spray. Second row: three different irregular Japanese maple sprays (deep rust-red, copper red and orange-red), distinctive small pointed clusters. Third row: three different unfruited oak leaf sprays (dark woodland green, mid green and sunlit leaf green). Each isolated spray is a diverse arrangement of 5-9 interlocking small leafy sub-clusters with asymmetric stepped edges, openings along the edges, hints of stems, broad horizontal silhouette. As if the leaves are near a fork of a tree seen at a 35-degree elevation, light from upper left. These are branch tip silhouettes, no trunk, no full tree and no spheres, round blobs, polka dots, thick black outlines, watercolor gradients, smooth antialiasing or realistic rendering. At 1024 output the style should look like a manually authored 384px original upscaled with nearest neighbour, short square pixel steps and hard edges. True transparent background across the entire atlas. No text, labels, outlines, markers, grid lines, swatches or ground.",
+  "source": "docs/art-map-upgrade/sources/broadleaf-canopy.png",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "runtime": "public/openworld-art/origin-life/world/broadleaf-canopy.png",
+  "species": [
+    "Táo rừng",
+    "Phong đỏ",
+    "Sồi già",
+    "Dẻ rừng"
+  ]
+}

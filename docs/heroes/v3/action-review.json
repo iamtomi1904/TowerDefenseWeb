@@ -1,0 +1,49 @@
+{
+  "source": "paintHero + heroHandSocket + heldWeaponPose, the runtime functions",
+  "views": 4,
+  "frames": 4,
+  "requested": [
+    [
+      "chop",
+      "Chặt cây",
+      "rough_axe"
+    ],
+    [
+      "mine",
+      "Khai thác",
+      "stone_pick"
+    ],
+    [
+      "pick",
+      "Hái trái",
+      null
+    ],
+    [
+      "swim",
+      "Bơi",
+      null
+    ],
+    [
+      "attack",
+      "Đánh",
+      "wood_sword"
+    ],
+    [
+      "bow",
+      "Dùng cung",
+      "wood_bow"
+    ],
+    [
+      "fish_cast",
+      "Thả câu",
+      "fishing_rod"
+    ],
+    [
+      "fish",
+      "Giữ / kéo cần",
+      "fishing_rod"
+    ]
+  ],
+  "preview": "CPU raster, not a browser screenshot",
+  "swim": "Water cut at chest height; the world renderer applies the actual water plane."
+}

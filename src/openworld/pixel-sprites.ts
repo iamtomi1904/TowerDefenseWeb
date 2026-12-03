@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import {createSpriteNormalTexture} from './sprite-lighting.ts';
-import {detailedPropGrid, explorerGrid} from './pixel-art.ts';
-import {avatarFrames, redrawnPine, redrawnProp, type AvatarId, type SpriteAction} from './sprite-assets.ts';
+import {detailedPropGrid} from './pixel-art.ts';
+import {redrawnPine,redrawnProp} from './sprite-assets.ts';
+export {createExplorerFrames} from './hero-frames.ts';
 
 export interface PixelSpriteFrame {map: THREE.Texture; normalMap: THREE.Texture}
 
@@ -70,24 +71,6 @@ function gridToTexture(grid: PixelGrid, palette = PALETTE): THREE.CanvasTexture 
   tex.minFilter = THREE.NearestFilter;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
-}
-
-// Frames are drawn in texture space; the world quad stays anchored at its feet.
-export function createExplorerFrames(colors: {cloak: string; skin: string; tunic: string; boots: string}, action: SpriteAction = 'walk', avatar: AvatarId = 'hooded'): PixelSpriteFrame[][] {
-  const painted = avatarFrames(avatar, action);
-  if (painted) return painted;
-  const attacking = action === 'attack';
-  const mix = (base: string, highlight: string, amount: number) => new THREE.Color(base).lerp(new THREE.Color(highlight), amount).getStyle();
-  const palette = {...PALETTE,
-    K: mix(colors.tunic, '#518582', 0.7), k: mix(colors.cloak, '#315d65', 0.65),
-    f: mix(colors.skin, '#d5ac83', 0.5), F: '#f0d2a0', b: colors.boots
-  };
-  return (['front', 'side', 'back'] as const).map(direction =>
-    [0, 1, 2, 3].map(frame => {
-      const rows = explorerGrid(direction, frame, attacking);
-      return {map: gridToTexture(rows, palette), normalMap: createSpriteNormalTexture(rows)};
-    })
-  );
 }
 
 const PINE_TREE_GRID: PixelGrid = [

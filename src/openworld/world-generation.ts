@@ -80,7 +80,8 @@ export class WorldPropGenerator {
   }
   private candidate(rule: PropRule, gx: number, gz: number): GeneratedProp | null {
     const id = `${rule.kind}:${gx}:${gz}`;
-    if (this.cache.has(id)) return this.cache.get(id)!;
+    const cached=this.cache.get(id);
+    if(cached!==undefined)return cached;
     const rng = createRng(this.seed ^ hashText(id));
     const size = this.cellSize(rule);
     const x = (gx + 0.15 + rng() * 0.7) * size;
@@ -94,14 +95,17 @@ export class WorldPropGenerator {
         !((Math.abs(x) < 2.2 && Math.abs(z) < 10.5) || (Math.abs(z) < 2.2 && Math.abs(x) < 10.5)) &&
         chance < this.distribution.probability(rule.kind, x, z)) {
       const y = this.terrain.heightAt(x, z);
-      const sample=this.terrain.habitatAt?.(x,z);
-      const habitat= !forestResource(rule.kind) || (!!sample && allowsHabitat(rule.kind,sample));
+      if(y >= rule.minHeight && y <= rule.maxHeight){
+      const sample=nature?this.terrain.habitatAt?.(x,z):undefined;
+      if(!nature || (sample && allowsHabitat(rule.kind,sample))){
       const blend=this.terrain.biomeAt?.(x,z,y).blend,affinity=nature?.tree?(rule.kind.includes('pine')||rule.kind.includes('cedar')?['taiga','temperate']:['temperate','wetland']):nature?.mineral?['highland','dry']:['temperate','wetland','coast'];
       const density=(blend?.temperate===undefined?1:.5+.5*Math.min(1,affinity.reduce((n,id)=>n+(blend[id]??0),0)))*(this.terrain.storyVegetationAt?.(x,z)??1);
-      if (chance<density&&!this.terrain.roads?.at(x,z)&&habitat && y >= rule.minHeight && y <= rule.maxHeight && this.terrain.slopeAt(x, z) <= rule.maxSlope) {
+      if (chance<density&&!this.terrain.roads?.at(x,z)&& this.terrain.slopeAt(x, z) <= rule.maxSlope) {
         result = {id, kind: rule.kind, x, y: y - 0.04, z, scale, rotY, priority,
           spacing: Math.max(rule.minSpacing, rule.colliderRadius * scale * 2)};
       }
+    }
+    }
     }
     if(this.cache.size>=40000){let count=0;for(const key of this.cache.keys()){this.cache.delete(key);if(++count>=2000)break;}}
     this.cache.set(id, result);

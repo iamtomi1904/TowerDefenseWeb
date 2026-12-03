@@ -1,7 +1,10 @@
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 import {fileURLToPath} from 'node:url';
+import {writeGenerated} from './write-generated.mjs';
+import {applyArtRedraws} from './bake-art-redraws.mjs';
 const root=new URL('../',import.meta.url),source=new URL('docs/art-origin-life/sources/',root),output=new URL('public/openworld-art/origin-life/',root),manifest={};
+const pixelStyle=JSON.parse(await fs.readFile(new URL('docs/art-map-upgrade/style-policy.json',root)));
 await fs.mkdir(new URL('world/',output),{recursive:true});
 await fs.mkdir(new URL('actors/',output),{recursive:true});
 await fs.mkdir(new URL('portraits/',output),{recursive:true});
@@ -147,13 +150,18 @@ for(const [index,[size,width,height]]of [['s',192,192],['m',256,192],['l',320,25
  await sharp(data,{raw:info}).png().toFile(fileURLToPath(new URL('world/lam_star-glow.png',output)));
  manifest.lam_star={...details,icon:'/openworld-art/origin-life/lam_star.png',world:'/openworld-art/origin-life/world/lam_star.png',glow:'/openworld-art/origin-life/world/lam_star-glow.png',source:'imagegen built-in; map-upgrade original'};
 }
-for(const [id,size]of [['village_bench',192],['village_pavilion',320],['village_market',384],['compost',128],['village_chicken',128],['village_pig',128],['village_coop',256],['village_granary',320]]){
- const bytes=await fs.readFile(new URL('docs/art-map-upgrade/sources/'+id+'.png',root));
+for(const [id,size]of [['village_pharmacy',384],['moc_linh_hut',288],['village_bench',192],['village_pavilion',320],['village_market',384],['compost',128],['village_chicken',128],['village_pig',128],['village_coop',256],['village_granary',320],['landmark_stone_bench',320],['landmark_wind_chimes',320],['landmark_wind_banner',320]]){
+ let bytes=await fs.readFile(new URL('docs/art-map-upgrade/sources/'+id+'.png',root));
+ // Respect the approved native grain; never force the final pharmacy back down to 64px.
+ const grid=pixelStyle.nativeGrids[id];if(grid)bytes=await sharp(bytes).resize(grid,grid,{fit:'contain',kernel:pixelStyle.sampling,background:'#00000000'}).png().toBuffer();
+ // The pixel renderer uses a hard alpha test. Bake that same cutout into icons/normals too.
+ const alphaThreshold=pixelStyle.alphaThresholds?.[id];if(alphaThreshold){const {data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});for(let i=3;i<data.length;i+=4)data[i]=data[i]>=alphaThreshold?255:0;bytes=await sharp(data,{raw:info}).png().toBuffer();}
  await bake(bytes,320,320,fileURLToPath(new URL(id+'.png',output)));
  const details=await bake(bytes,size,size,fileURLToPath(new URL('world/'+id+'.png',output)));
- manifest[id]={...details,icon:'/openworld-art/origin-life/'+id+'.png',world:'/openworld-art/origin-life/world/'+id+'.png',source:'imagegen built-in; map-upgrade village original'};
+ manifest[id]={...details,icon:'/openworld-art/origin-life/'+id+'.png',world:'/openworld-art/origin-life/world/'+id+'.png',source:'imagegen built-in; map-upgrade village original',...(grid?{nativeGrid:grid,style:pixelStyle.id}:{})};
 }
-await fs.writeFile(new URL('manifest.json',output),JSON.stringify(manifest,null,2)+'\n');
+await applyArtRedraws(manifest);
+await writeGenerated(fileURLToPath(new URL('manifest.json',output)),JSON.stringify(manifest,null,2)+'\n');
 const art=Object.fromEntries(Object.entries(manifest).filter(([,entry])=>entry.world).map(([id,entry])=>{const {icon,world,foot,width,height}=entry;return [id,{icon,world,foot,width,height,...(entry.glow?{glow:entry.glow}:{}),...(entry.atlas?{type:'actor',atlas:entry.atlas,frames:entry.frames}:{})}];}));
-await fs.writeFile(new URL('src/openworld/origin-life-art.ts',root),'// Generated from preserved native imagegen sources.\nexport const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number;width:number;height:number;glow?:string;type?:"actor";atlas?:string;frames?:number}>='+JSON.stringify(art,null,2)+';\n');
+await writeGenerated(fileURLToPath(new URL('src/openworld/origin-life-art.ts',root)),'// Generated from preserved native imagegen sources.\nexport const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number;width:number;height:number;glow?:string;type?:"actor";atlas?:string;frames?:number}>='+JSON.stringify(art,null,2)+';\n');
 console.log('Prepared origin-life icons, world sprites, bee and eighteen-frame frog atlases.');

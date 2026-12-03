@@ -1,0 +1,625 @@
+{
+  "style": "origin-medium-pixel-2026-12-02",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "nature_moss",
+      "source": "docs/art-style-audit/sources/nature_moss.png",
+      "previousWorld": "public/openworld-art/v7/world/nature_moss.png",
+      "nativeGrid": [
+        192,
+        96
+      ],
+      "worldSize": [
+        384,
+        192
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw the moss resource sprite for a dimetric 2D survival game. FIRST reference is the approved medium-fine pixel-art style only (pharmacy); SECOND reference is the OLD moss sprite that currently looks like three green boulders and must be replaced. Keep the identity MOSS, but redesign the shape completely. Draw ONE very low, irregular, spreading carpet of living forest moss seen from above at a 2:1 dimetric angle: many small velvety cushions, tiny branching feathery stems, moist dark-green base, olive and fresh yellow-green tips, a few slender moss sporophytes, occasional tiny brown leaf fragments caught in the mat. Broad asymmetrical footprint with wispy natural edges and open little notches. It must read as soft moss hugging the ground, not a bush, not stones, not three round green lumps, not a stacked mound. No large rocks, no flowers, no grass tuft clump, no mushrooms. Crisp medium-small square pixels, about a 192x192 native grid for the whole sprite (three times finer than a 64px draft); limited hard material shades, top-left light, clean stepped silhouette. Same visual family as the approved reference, not smooth illustration or 3D. Transparent background, full isolated sprite with generous margin, no floor tile, no diamond tile, no painted soil base, no cast shadow, no external haze/halo/glow, no UI, no text. The moss carpet should be roughly twice as wide as its apparent height and have an immediately readable natural low silhouette.",
+      "description": "Thảm rêu thấp, mềm bám đất, mép mọc tự nhiên; thay hình cũ giống đống đá xanh."
+    },
+    {
+      "id": "nature_oak",
+      "source": "docs/art-map-upgrade/sources/oak-fine-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Built-in imagegen. Style reference: docs/art-map-upgrade/style-reference.png. Old identity: public/openworld-art/v7/world/nature_oak.png.\nRedraw ONE oak tree game sprite. Reference1 is approved pixel STYLE pharmacy only; reference2 is old oak silhouette/identity to replace. Preserve upright broad oak, warm reddish brown branching trunk and exposed modest roots, foot bottom center, same broad-canopy to short-trunk proportions. Redraw crown with MANY small readable layered lobed oak leaf clusters, natural irregular silhouette, visible fork branches in gaps, no ball-shaped or bubble canopy, no single faceted blobs. Bright forest greens with sunlit yellow-green tips and dark teal undersides, hard three-tone shading, upper-left light. 2.5D fixed 3/4 front-top dimetric pixel art. Medium-small crisp square pixels with native 256x320 detail, much finer than coarse 64px old oak, no smooth illustration, no 3D low-poly render, no blur/antialias, no ground/shadow/scene/text. One isolated full oak with generous margin on genuinely transparent background. Keep trunk grounded and foliage dense but readable.\n",
+      "description": "Sồi nhiều cụm lá nhỏ, cành phân nhánh, thay hạt pixel thô."
+    },
+    {
+      "id": "nature_pine",
+      "source": "docs/art-map-upgrade/sources/pine-fine-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Built-in imagegen. Style reference: docs/art-map-upgrade/style-reference.png. Identity reference: public/openworld-art/v7/world/nature_pine.png.\nRedraw one evergreen forest PINE TREE sprite. Reference1 = approved fine pixel STYLE pharmacy only; reference2 = OLD pine silhouette identity. Keep recognizable upright conical pine with warm red-brown trunk and small roots, centered bottom foot, 5-6 staggered spreading branch tiers, narrower top, asymmetrical drooping branch tips. Replace old coarse inflated green tiers with many small readable needle sprays, layered jagged branch fringes, subtle gaps exposing branches; avoid balloon blobs, faceted cones or smooth stacked discs. Bright yellow-green upper-left highlights, medium forest green, deep blue-green underneath, limited 3-4 hard shades. Fixed dimetric 3/4 front-top 2.5D pixel art. Small crisp square pixels at native 256x320 detail, not 64px chunky pixels, not smooth illustration or 3D model render. Complete single tree with safe margin, genuinely transparent background. No ground tile, no cast shadow, no snow, no text, no glow, no blur. Keep same game scale and pine identity.\n",
+      "description": "Thông với chùm lá kim nhỏ, nhiều tầng cành, giữ nhận diện thông."
+    },
+    {
+      "id": "nature_boulder",
+      "source": "docs/art-map-upgrade/sources/boulder-fine-25d.png",
+      "nativeGrid": [
+        192,
+        160
+      ],
+      "worldSize": [
+        192,
+        160
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw ONE ordinary mineable forest BOULDER sprite for a fixed dimetric 2.5D pixel survival game. Reference 1 is the approved pharmacy PIXEL STYLE only; reference 2 is the OLD extremely coarse blue-gray boulder identity to improve. Keep a single broad low irregular angular blue-gray stone, slightly sloped pale upper-left top plane, darker right face, ground foot bottom-center. Many medium-small crisp square pixel clusters, native 192x160 detail, readable chipped edges, layered fracture planes, a few dark hairline cracks, small pale mineral flecks and very sparse moss at its lowest crevices. Clear large stone planes remain readable, avoid noisy speckle, avoid spherical rock, avoid smooth illustration or photoreal texture. Match approved game's limited hard material shades and upper-left lighting. Fixed 3/4 top-front dimetric view, isolated complete object, safe margin, truly transparent background. No soil base, ground tile, cast shadow, plants around it, text, glow, low-poly render or huge square pixels. Preserve the broad boulder silhouette and gameplay role; add fine hand-painted pixel facets.",
+      "description": "Đá tảng nhiều mặt nứt, cạnh mẻ và hạt khoáng nhỏ, thay hình khối pixel thô."
+    },
+    {
+      "id": "nature_granite",
+      "source": "docs/art-map-upgrade/sources/granite-fine-25d.png",
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "worldSize": [
+        192,
+        192
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw one isolated mineable resource sprite for fixed 3/4 top-front dimetric 2.5D survival game. Reference1 is approved pharmacy PIXEL STYLE only. Reference2 is OLD coarse resource identity, preserve its overall upright pointed rock silhouette and bottom-center ground foot. Use much smaller crisp square pixels, native 192x192 detail, clear stepped outline, 3 hard tones per material, upper-left lighting, fine irregular fracture planes with readable larger faces. No smooth illustration, no low-poly render, no blurred edges, no huge pixel blocks, no ground tile, soil base, cast shadow, text, halo or glow. Complete isolated resource with safe margin, truly transparent background. GRANITE: muted pink-gray granite outcrop, broad heavy lower body and asymmetric sloping pointed top. Several irregular dark charcoal inclusions embedded in pink stone and pale feldspar quartz flecks, fine short cracks, chipped corners. Keep pink/gray identity distinct from ordinary blue-gray boulder. No cyan crystals, no metal, no ore lumps, no giant black holes.",
+      "description": "Granite hồng xám, hạt khoáng tối và mặt nứt nhỏ."
+    },
+    {
+      "id": "nature_iron",
+      "source": "docs/art-map-upgrade/sources/iron-fine-25d.png",
+      "nativeGrid": [
+        192,
+        192
+      ],
+      "worldSize": [
+        192,
+        192
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw one isolated mineable resource sprite for fixed 3/4 top-front dimetric 2.5D survival game. Reference1 is approved pharmacy PIXEL STYLE only. Reference2 is OLD coarse resource identity, preserve its overall upright pointed rock silhouette and bottom-center ground foot. Use much smaller crisp square pixels, native 192x192 detail, clear stepped outline, 3 hard tones per material, upper-left lighting, fine irregular fracture planes with readable larger faces. No smooth illustration, no low-poly render, no blurred edges, no huge pixel blocks, no ground tile, soil base, cast shadow, text, halo or glow. Complete isolated resource with safe margin, truly transparent background. IRON ORE: dark slate blue-gray host rock outcrop with three or four irregular rusty orange-brown iron-rich seams embedded across its faces, rough reddish hematite nodules, subtle pale cool edge highlights and hairline cracks. Keep rusty orange on dark blue-gray identity clearly readable, mineral seams embedded rather than glowing crystals. No gems, no lava, no fire, no processed ingots.",
+      "description": "Quặng sắt màu gỉ cam trên đá xanh xám, cạnh và vết nứt pixel nhỏ."
+    },
+    {
+      "id": "nature_chestnut",
+      "source": "docs/art-map-upgrade/sources/nature_chestnut-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement tree sprite for the SAME game as the references, copying the EXACT rendering language of the oak reference: dense SMALL layered pixel leaf clusters, irregular leafy edge, visible warm reddish-brown forked branches, dark teal-green undersides, upper-left yellow-green highlights, crisp stepped pixel outlines and three hard shades per material. Native 256x320 small-pixel detail. Reference1 is pharmacy approved pixel style, reference2 is the new oak for leaf/stroke consistency, reference3 is the OLD species identity only. Do NOT retain the old coarse blobs. Fixed dimetric 3/4 top-front view. Full upright tree including roots, bottom-center foot, safe margin, transparent background, no ground tile, shadow, text, glow, smooth illustration or low-poly rendering. CHESTNUT tree, dense slightly upright irregular crown, many small narrow serrated leaf sprays in the same layered style as the oak. Only 3 tiny muted ochre chestnut burr clusters half hidden among foliage, each less than 2% crown width. No large bright yellow balls, no balloon-shaped canopy.",
+      "description": "Đồng bộ lá nhỏ, thân phân nhánh và ánh sáng theo sồi mới."
+    },
+    {
+      "id": "nature_elm",
+      "source": "docs/art-map-upgrade/sources/nature_elm-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement tree sprite for the SAME game as the references, copying the EXACT rendering language of the oak reference: dense SMALL layered pixel leaf clusters, irregular leafy edge, visible warm reddish-brown forked branches, dark teal-green undersides, upper-left yellow-green highlights, crisp stepped pixel outlines and three hard shades per material. Native 256x320 small-pixel detail. Reference1 is pharmacy approved pixel style, reference2 is the new oak for leaf/stroke consistency, reference3 is the OLD species identity only. Do NOT retain the old coarse blobs. Fixed dimetric 3/4 top-front view. Full upright tree including roots, bottom-center foot, safe margin, transparent background, no ground tile, shadow, text, glow, smooth illustration or low-poly rendering. ELM tree, graceful tall forked trunk and broad vase-shaped crown with many small serrated oval leaf clusters. Same greens and leaf detail scale as reference oak, but a more spreading flatter canopy silhouette. No fruit or flowers.",
+      "description": "Đồng bộ lá nhỏ, thân phân nhánh và ánh sáng theo sồi mới."
+    },
+    {
+      "id": "nature_maple",
+      "source": "docs/art-map-upgrade/sources/nature_maple-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement tree sprite for the SAME game as the references, copying the EXACT rendering language of the oak reference: dense SMALL layered pixel leaf clusters, irregular leafy edge, visible warm reddish-brown forked branches, dark teal-green undersides, upper-left yellow-green highlights, crisp stepped pixel outlines and three hard shades per material. Native 256x320 small-pixel detail. Reference1 is pharmacy approved pixel style, reference2 is the new oak for leaf/stroke consistency, reference3 is the OLD species identity only. Do NOT retain the old coarse blobs. Fixed dimetric 3/4 top-front view. Full upright tree including roots, bottom-center foot, safe margin, transparent background, no ground tile, shadow, text, glow, smooth illustration or low-poly rendering. MAPLE tree in autumn, same small leaf-cluster scale, branching, pixel linework and hard shading as the green oak. Serrated palmate maple leaf sprays, irregular spreading crown. Restrained warm copper-orange and brick-red foliage with golden upper-left tips and dark russet underside, avoid neon saturated red fireball.",
+      "description": "Đồng bộ lá nhỏ, thân phân nhánh và ánh sáng theo sồi mới."
+    },
+    {
+      "id": "nature_fruit_tree",
+      "source": "docs/art-map-upgrade/sources/nature_fruit_tree-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement tree sprite for the SAME game as the references, copying the EXACT rendering language of the oak reference: dense SMALL layered pixel leaf clusters, irregular leafy edge, visible warm reddish-brown forked branches, dark teal-green undersides, upper-left yellow-green highlights, crisp stepped pixel outlines and three hard shades per material. Native 256x320 small-pixel detail. Reference1 is pharmacy approved pixel style, reference2 is the new oak for leaf/stroke consistency, reference3 is the OLD species identity only. Do NOT retain the old coarse blobs. Fixed dimetric 3/4 top-front view. Full upright tree including roots, bottom-center foot, safe margin, transparent background, no ground tile, shadow, text, glow, smooth illustration or low-poly rendering. APPLE tree, low broad rounded but irregular leafy crown, short forked trunk. Leaves must dominate. Only FIVE very SMALL muted burgundy-red apples, each about 1% of canopy width, half hidden in leaves with no bright white highlights. Apples subtle, not bright scarlet, not giant red circles. Keep apple identity without distracting from the green canopy.",
+      "description": "Đồng bộ lá nhỏ, thân phân nhánh và ánh sáng theo sồi mới."
+    },
+    {
+      "id": "nature_blue_bell_carpet",
+      "source": "docs/art-map-upgrade/sources/flower-readable-v2.png",
+      "nativeGrid": [
+        192,
+        160
+      ],
+      "worldSize": [
+        192,
+        160
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "One isolated small sprite cluster of SIX CLEAR READABLE blue/cyan wildflowers for a fixed dimetric 2.5D pixel game. Tiny reference pharmacy establishes crisp pixel linework, hard three-tone material shading and upper-left light. Native 192x160 pixels. SIX separated flowers with broad open five-point or bell-shaped petals and visible pale yellow centres, EACH flower head roughly one sixth the entire cluster width so it remains readable in game. Short fine stems, only 2-3 tiny light green leaves per stem, more than HALF the area between flowers genuinely transparent. Loose asymmetric staggered triangular arrangement, not a horizontal ribbon, not rows. Cheerful cornflower blue and sky cyan, one small ivory bloom for contrast, medium bright green stems. NO dark ground foliage, NO carpet base, NO solid bush, NO soil, NO backdrop, NO black/teal mass, NO painted shadow, NO sparkle/glow. Full isolated cluster with margin on transparent background, fine crisp square pixels, no smooth painting, no 3D. Designed to scatter overlapping light clusters on existing green grass, never form opaque dark mats.",
+      "description": "Sáu bông rõ cánh và nhụy, không có nền lá tối; cỏ hiện qua khoảng trống."
+    },
+    {
+      "id": "nature_birch",
+      "source": "docs/art-map-upgrade/sources/nature_birch-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. BIRCH: slender white bark trunk with a few narrow dark horizontal bark scars, forked fine branches and airy upright crown of MANY small serrated yellow-green birch leaf clusters. Same leaf detail scale as oak; white bark identity preserved. No fruit.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_willow",
+      "source": "docs/art-map-upgrade/sources/nature_willow-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. WILLOW: broad graceful weeping canopy, many separate slender drooping branch curtains of small narrow willow leaves, delicate gaps, irregular fringes, visible warm forked trunk and roots. Leaf sprays in the same crisp layered pixel language as oak, medium green and pale yellow-green tips, deep teal interiors. Do not draw a smooth green umbrella or balloon.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_rubber",
+      "source": "docs/art-map-upgrade/sources/nature_rubber-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. RUBBER TREE: tall warm red-brown straight forked trunk with subtle pale bark/tapping marks, upright open crown of small layered oval deep green leathery leaves. Same palette, small leaf detail and branching language as oak; slight pale highlights remain hard-edged, no smooth shiny shading. No collection bucket or equipment.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_cedar",
+      "source": "docs/art-map-upgrade/sources/nature_cedar-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. CEDAR: evergreen with tiered spreading horizontal branch fans, tapering asymmetric top, many small dense dark-green needle sprays, teal shaded branch undersides and warm brown visible trunk/roots. Fine jagged layered leaf fringes, no simple cone, no inflated stacked discs. Same rendering family as oak.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_palm",
+      "source": "docs/art-map-upgrade/sources/nature_palm-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. FOREST PALM: narrow gently curving segmented brown trunk, graceful radial arching fronds, every frond made of MANY small readable long narrow pinnate leaflets. Same dark outlines, crisp fine pixel density, greens and upper-left light as oak. Natural asymmetric frond lengths; no smooth green ribbon leaves or big fruit.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_bamboo",
+      "source": "docs/art-map-upgrade/sources/nature_bamboo-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. BAMBOO CLUMP: 4 slender green jointed culms of staggered heights, fine horizontal pale nodes, several airy sprays of many tiny narrow pointed leaves. Same fine stepped pixel strokes and three-tone green shading as oak reference, dark teal leaf undersides and yellow-green upper-left tips. Preserve thin segmented silhouette, no brown tree trunk, no dense round tree crown.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "nature_vine_tree",
+      "source": "docs/art-map-upgrade/sources/nature_vine_tree-family-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE replacement species sprite for the SAME fixed dimetric 2.5D pixel survival game. EXACTLY match the new oak reference's small crisp stepped pixel strokes, dark teal underside shadows, upper-left warm highlights, readable reddish-brown branching wood, and three hard material shades. Native 256x320 fine pixel detail, not old 64px blocks. Reference1 approved pharmacy pixel style; reference2 oak for consistent linework and leaf cluster detail; reference3 OLD species silhouette identity only. Redraw its foliage rather than preserving coarse shapes. Keep recognizable species shape, full upright plant including rooted foot bottom-center, safe margin, truly transparent background. No ground tile, cast shadow, text, glow, blur, smooth painting, low-poly 3D render or balloon canopy. VINE-COVERED TREE: one medium upright warm brown forked forest tree with many small layered green leaf clusters matching oak, and several thin twisting living green vines hanging from branches and lightly winding around trunk. Distinct slender dangling vine strands with little leaves; visible trunk and roots. No giant rope cylinders or smooth blob crown.",
+      "description": "Đồng bộ nét lá nhỏ, thân và ánh sáng theo họ cây pixel mới."
+    },
+    {
+      "id": "lm_mother_tree_sleep",
+      "source": "docs/art-map-upgrade/sources/mother-natural-shape-v6.png",
+      "nativeGrid": [
+        768,
+        960
+      ],
+      "worldSize": [
+        768,
+        960
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "glowMask": true,
+      "generator": "imagegen built-in",
+      "prompt": "Design a COMPLETELY NEW SHAPE for the ancient divine MOTHER TREE landmark in a fixed dimetric 2.5D pixel survival game. Reference1 approved pharmacy pixel rendering, reference2 oak small leaf detail and natural branching, reference3 aged gray-brown root wood/moss material to match. ONE immense living old-growth tree, asymmetrical broad irregular layered crown, massive gnarled trunk that forks naturally into 3 great sweeping limbs, several horizontal boughs and many small readable leaf sprays, open branch windows. NO evenly stacked round canopy balls, NO balloon puffs, NO symmetrical Christmas-tree silhouette. NO double-helix trunk, NO regular spiral ribbon, NO gold bands or artificial tower. Thick natural fluted bark and intertwined irregular buttress roots create a central dark arched root doorway at bottom centre, roots sweeping sideways like the reference root arches. Match trunk/roots: neutral aged taupe gray-brown bark ridges, deeper warm-gray grain grooves, patchy muted moss; NEVER orange wood. Living natural forest-green foliage with restrained olive upper-left highlights, ivory flowers sparingly tucked in leaves, not neon or gray dead foliage. Sacred mystery through fine cyan sap veins running irregularly in bark cracks, a few ancient cyan leaf/sprout glyphs, gentle turquoise interior light within the root doorway. NATURAL, MYSTERIOUS, DIVINE but organic, not ornamental fantasy plastic. Many fine crisp square pixels, native 768x960 detail for this huge landmark, stepped outlines, 3 hard material shades, upper-left lighting, no smooth painting/blur. Full tree within safe canvas margins, grounded bottom-centre foot, doorway central so existing gameplay entry stays aligned; broad roots readable, canopy wider than trunk, complete isolated sprite on truly transparent background. No terrain tile, environment, external glow halo, cast shadow, lettering or UI.",
+      "description": "Cổ thụ bất đối xứng, gỗ nâu xám đồng bộ rễ trồi, mạch lam và cửa rễ huyền bí."
+    },
+    {
+      "id": "lm_mother_tree_awake",
+      "source": "docs/art-map-upgrade/sources/mother-natural-shape-v6.png",
+      "nativeGrid": [
+        768,
+        960
+      ],
+      "worldSize": [
+        768,
+        960
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "glowMask": true,
+      "generator": "imagegen built-in",
+      "prompt": "Design a COMPLETELY NEW SHAPE for the ancient divine MOTHER TREE landmark in a fixed dimetric 2.5D pixel survival game. Reference1 approved pharmacy pixel rendering, reference2 oak small leaf detail and natural branching, reference3 aged gray-brown root wood/moss material to match. ONE immense living old-growth tree, asymmetrical broad irregular layered crown, massive gnarled trunk that forks naturally into 3 great sweeping limbs, several horizontal boughs and many small readable leaf sprays, open branch windows. NO evenly stacked round canopy balls, NO balloon puffs, NO symmetrical Christmas-tree silhouette. NO double-helix trunk, NO regular spiral ribbon, NO gold bands or artificial tower. Thick natural fluted bark and intertwined irregular buttress roots create a central dark arched root doorway at bottom centre, roots sweeping sideways like the reference root arches. Match trunk/roots: neutral aged taupe gray-brown bark ridges, deeper warm-gray grain grooves, patchy muted moss; NEVER orange wood. Living natural forest-green foliage with restrained olive upper-left highlights, ivory flowers sparingly tucked in leaves, not neon or gray dead foliage. Sacred mystery through fine cyan sap veins running irregularly in bark cracks, a few ancient cyan leaf/sprout glyphs, gentle turquoise interior light within the root doorway. NATURAL, MYSTERIOUS, DIVINE but organic, not ornamental fantasy plastic. Many fine crisp square pixels, native 768x960 detail for this huge landmark, stepped outlines, 3 hard material shades, upper-left lighting, no smooth painting/blur. Full tree within safe canvas margins, grounded bottom-centre foot, doorway central so existing gameplay entry stays aligned; broad roots readable, canopy wider than trunk, complete isolated sprite on truly transparent background. No terrain tile, environment, external glow halo, cast shadow, lettering or UI.",
+      "description": "Cổ thụ bất đối xứng, gỗ nâu xám đồng bộ rễ trồi, mạch lam và cửa rễ huyền bí."
+    },
+    {
+      "id": "nature_moon_kelp",
+      "source": "docs/art-map-upgrade/sources/moon-kelp-25d.png",
+      "nativeGrid": [
+        192,
+        224
+      ],
+      "worldSize": [
+        192,
+        224
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "glowMask": "pearls",
+      "generator": "imagegen built-in",
+      "prompt": "One isolated MAGICAL AQUATIC PLANT sprite for the sacred Moon Mirror Lake in a fixed dimetric 2.5D pixel survival game. Approved pharmacy reference is PIXEL STYLE only: crisp small stepped square pixels, hard three-tone materials, upper-left light. Native 192x224 detail. A graceful clump of THREE gently curving underwater stems with delicate flowing translucent-looking deep teal leaves, small moon-shaped cyan fronds and a few PALE CYAN luminous pearl buds / tiny lavender star-shaped tips. Ancient mystical sacred freshwater flora, elegant organic silhouette, not ordinary grass or land fern. Dark teal stems stay subdued; ONLY pearl buds and a few leaf tips are bright pale cyan/ivory, distinct isolated luminous points suitable for a glow mask. One larger pearly moon bud at top, two smaller lateral buds, sparse fine leaflets with airy transparent gaps. Restrained mystical blue-green/lavender palette, not rainbow neon, no giant flowers or mushroom cap. Fixed 3/4 top-front view, small roots planted at bottom-centre foot, full sprite safe margin. Truly transparent background, no ground/soil, water backdrop, bubbles, external blurry halo, cast shadow, text or UI. Pixel art, no smooth painting or 3D model.",
+      "description": "Thủy sinh Nguyệt Châu: thân lam trầm, chồi ngọc phát sáng, mọc thành đám dưới Hồ Gương Trăng."
+    },
+    {
+      "id": "nature_giant_root",
+      "source": "docs/art-map-upgrade/sources/nature_giant_root-preserved.png",
+      "nativeGrid": [
+        384,
+        192
+      ],
+      "worldSize": [
+        384,
+        192
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "glowMask": true,
+      "generator": "preserved imagegen sprite; cyan-mask bake only",
+      "prompt": "Preserve the approved exposed root sprite unchanged. Rebuild its technical emissive mask to include only cyan sap veins; wood must not emit white light.",
+      "description": "Giữ rễ trồi, chỉ cho mạch nhựa lam phát sáng, không làm toàn bộ gỗ trắng sáng."
+    },
+    {
+      "id": "nature_giant_root_arch",
+      "source": "docs/art-map-upgrade/sources/nature_giant_root_arch-preserved.png",
+      "nativeGrid": [
+        384,
+        256
+      ],
+      "worldSize": [
+        384,
+        256
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "glowMask": true,
+      "generator": "preserved imagegen sprite; cyan-mask bake only",
+      "prompt": "Preserve the approved exposed root sprite unchanged. Rebuild its technical emissive mask to include only cyan sap veins; wood must not emit white light.",
+      "description": "Giữ rễ trồi, chỉ cho mạch nhựa lam phát sáng, không làm toàn bộ gỗ trắng sáng."
+    },
+    {
+      "id": "lm_sunken_shrine",
+      "source": "docs/art-map-upgrade/sources/sunken-shrine-fine-25d.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "worldSize": [
+        768,
+        768
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Edit target first reference: redraw this SAME ancient sunken shrine sprite, keep recognizable architecture, front three-quarter fixed dimetric view, arched doorway, central spiral medallion, paired broken carved pillars, mossy stone rim surrounding a low oval pool, short front stairs, asymmetrical damaged roof. Second reference is STYLE ONLY: fine crisp small pixel art with stepped outlines and 3 hard tones per material, upper left light. Increase real detail substantially for a monumental landmark, native detail around 768x768, not chunky 64 pixel blocks. Ancient worn grey green stones with fissures, chipped layered masonry, delicate spiral/water glyph engravings, trailing little moss. Pool still CORRUPTED: deep purple-black resin water with subtle violet veins; ancient magical atmosphere but no external effects, no scene, no ground outside footprint, no characters, no text. Preserve silhouette, proportions and bottom pivot of target, center full object, transparent background, generous small safe margin. No smooth painting, gradients, blur or modern clean surfaces.",
+      "description": "Đền Chìm: chi tiết nhỏ, giữ kiến trúc cổ; trạng thái nước theo thanh tẩy."
+    },
+    {
+      "id": "lm_sunken_shrine_clean",
+      "source": "docs/art-map-upgrade/sources/sunken-shrine-clean-25d.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "worldSize": [
+        768,
+        768
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Edit this exact sunken shrine sprite into its PURIFIED state. Preserve exact camera, silhouette, dimensions, perspective, all stone and moss architecture, spiral medallion, carvings, pillars, stairs, object placement and transparent alpha background. Only replace the purple-black resin water in the low oval pool with clear deep teal/turquoise sacred water, thin pale cyan pixel ripples, a few tiny cyan glints. Change purple corruption in carved recesses into aged blue-grey stone; add very restrained cyan light in a few spiral water glyph grooves, no external halo or particles. Keep ancient worn natural look, fine small crisp stepped pixel art, same hard shading, do not make new architecture, do not repair broken stones, no text, no smooth gradients. Same full object bounds and foot pivot exactly.",
+      "description": "Đền Chìm: chi tiết nhỏ, giữ kiến trúc cổ; trạng thái nước theo thanh tẩy.",
+      "glowMask": true
+    },
+    {
+      "id": "village_water_trough",
+      "source": "docs/art-map-upgrade/sources/village-water-trough-25d.png",
+      "nativeGrid": [
+        384,
+        160
+      ],
+      "worldSize": [
+        384,
+        160
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create ONE isolated game sprite of a rustic livestock water trough, matching the fine small-pixel style of the reference pharmacy (style reference only). Fixed 3/4 dimetric view from upper front, no camera variation. A long LOW open wooden rectangular trough with clear blue teal water visible inside, four thick weathered timber sides, iron corner straps and tiny square nails, worn woodgrain, two short sturdy feet, subtle pale pixel ripples. It must read as an open drinking trough for pigs and chickens, NOT a chest, crate, barrel, boat or glass bottle. Long horizontal silhouette approximately 3 times wider than tall, small native pixel clusters like a 256x128 sprite, crisp square stepped outlines, 3 hard material tones, light upper-left. Natural warm brown wood, restrained turquoise water, no magical glow. Full object with safe margins, bottom registration centered, transparent alpha background, NO ground/floor tile, NO grass, NO animals, no text, no smooth shading or blur.",
+      "description": "Máng nước gỗ thấp cho chuồng gà/lợn; gỗ cũ, đai sắt, nước lam."
+    },
+    {
+      "id": "nature_lam_crystal_l",
+      "source": "docs/art-map-upgrade/sources/lam-crystal-large-fine-25d.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "worldSize": [
+        768,
+        768
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Edit target FIRST reference into finer pixel art for the Rung Khoi Nguyen game. SECOND reference is approved pharmacy STYLE ONLY. Preserve this crystal cluster's identity, silhouette, fixed 3/4 dimetric camera, original proportions and bottom pivot. Draw a monumental large cluster with five primary tall hexagonal cyan crystal spires and two little shards, broad dark blue-grey rock footing. Same visual family across all sizes: translucent deep turquoise sides, bright pale cyan top facets, a few fine internal fracture lines and mineral inclusions, sharp stepped edges, tiny chips on tips, subtle pale aqua veins at the crystal roots. Ancient sacred mineral, elegant and mysterious, NOT a building or smooth low-poly model. Add real small details at approximately 768x768 native pixel density; do not simply enlarge existing chunky pixels. Limited hard 3-tone material shading, upper-left light, crisp pixel outlines, no soft gradient, blur, noisy speckles or external glow halo. Full isolated object, transparent alpha background, no terrain tile, no text, no particles or other objects; safe margin. Stone stays dark and non-glowing; only crystal facets luminous.",
+      "glowMask": "crystal",
+      "description": "Tinh thạch lam cùng họ nét nhỏ, chân đá tối và mạch sáng lam."
+    },
+    {
+      "id": "nature_lam_crystal_m",
+      "source": "docs/art-map-upgrade/sources/lam-crystal-medium-fine-25d.png",
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "worldSize": [
+        512,
+        512
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Edit target FIRST reference into finer pixel art for the Rung Khoi Nguyen game. SECOND reference is approved pharmacy STYLE ONLY. Preserve this crystal cluster's identity, silhouette, fixed 3/4 dimetric camera, original proportions and bottom pivot. Draw a medium cluster with one main spire, three shorter side spires and two small foreground shards, flat slate rock footing. Same visual family across all sizes: translucent deep turquoise sides, bright pale cyan top facets, a few fine internal fracture lines and mineral inclusions, sharp stepped edges, tiny chips on tips, subtle pale aqua veins at the crystal roots. Ancient sacred mineral, elegant and mysterious, NOT a building or smooth low-poly model. Add real small details at approximately 512x512 native pixel density; do not simply enlarge existing chunky pixels. Limited hard 3-tone material shading, upper-left light, crisp pixel outlines, no soft gradient, blur, noisy speckles or external glow halo. Full isolated object, transparent alpha background, no terrain tile, no text, no particles or other objects; safe margin. Stone stays dark and non-glowing; only crystal facets luminous.",
+      "glowMask": "crystal",
+      "description": "Tinh thạch lam cùng họ nét nhỏ, chân đá tối và mạch sáng lam."
+    },
+    {
+      "id": "nature_lam_crystal_s",
+      "source": "docs/art-map-upgrade/sources/lam-crystal-small-fine-25d.png",
+      "nativeGrid": [
+        384,
+        384
+      ],
+      "worldSize": [
+        384,
+        384
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Edit target FIRST reference into finer pixel art for the Rung Khoi Nguyen game. SECOND reference is approved pharmacy STYLE ONLY. Preserve this crystal cluster's identity, silhouette, fixed 3/4 dimetric camera, original proportions and bottom pivot. Draw a small readable pair of cyan crystals, one taller than the other, emerging from a little mossy slate rock footing. Same visual family across all sizes: translucent deep turquoise sides, bright pale cyan top facets, a few fine internal fracture lines and mineral inclusions, sharp stepped edges, tiny chips on tips, subtle pale aqua veins at the crystal roots. Ancient sacred mineral, elegant and mysterious, NOT a building or smooth low-poly model. Add real small details at approximately 384x384 native pixel density; do not simply enlarge existing chunky pixels. Limited hard 3-tone material shading, upper-left light, crisp pixel outlines, no soft gradient, blur, noisy speckles or external glow halo. Full isolated object, transparent alpha background, no terrain tile, no text, no particles or other objects; safe margin. Stone stays dark and non-glowing; only crystal facets luminous.",
+      "glowMask": "crystal",
+      "description": "Tinh thạch lam cùng họ nét nhỏ, chân đá tối và mạch sáng lam."
+    },
+    {
+      "id": "nature_granite_hero",
+      "source": "docs/art-map-upgrade/sources/granite-hero-fine-25d.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "worldSize": [
+        768,
+        768
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw the FIRST reference as a monumental granite outcrop sprite for fixed dimetric 2.5D game. SECOND reference is pixel STYLE ONLY. Keep the distinctive heavy broad base and asymmetric tall sloping pointed peak, muted pink-grey granite identity, bottom-center ground foot and same 3/4 angle. Real fine small-pixel detail at about 768x768 native density for a landmark-size rock, not enlarged 192 pixel blocks. Readable irregular fracture planes, many fine narrow quartz seams, feldspar flecks and charcoal inclusions, chipped worn corners, subtle little dark moss in a few lower fissures. No huge black holes or exaggerated round pores. Restrained 3 hard shades per material, upper-left lighting, crisp stepped contour, no smooth gradients or noisy dithering. Full isolated single rock on transparent background, occupies around 85 percent of frame, safe margin, NO terrain tile, extra rocks, cyan crystals, text, shadow or glow.",
+      "description": "Bản địa danh nét nhỏ; giữ chân, góc nhìn và nhận diện vật liệu."
+    },
+    {
+      "id": "nature_boulder_hero",
+      "source": "docs/art-map-upgrade/sources/boulder-hero-fine-25d.png",
+      "nativeGrid": [
+        768,
+        768
+      ],
+      "worldSize": [
+        768,
+        768
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as one landmark-size blue-grey BOULDER sprite for fixed 3/4 dimetric 2.5D game. SECOND reference is approved small-pixel STYLE ONLY. Preserve broad low heavy silhouette, asymmetric sloping upper-left face, distinct cool blue-grey stone, bottom-center foot, same angle. Add real fine pixel details at approximately 768x768 native density for a large rock: layered worn fracture planes, chipped edges, narrow dark cracks and short pale mineral seams, a few tiny moss accents in lowest crevices. Keep large readable material shapes with only 3 hard tones, upper-left light, crisp square stepped outlines. Not pink granite, not a pile of many stones, no crystals, no enormous black holes, no smooth low-poly render, no gradient, blur or noisy dithering. One complete isolated boulder fills 85 percent width, safe margin, transparent alpha background, no ground tile, other objects, text, external halo or cast shadow.",
+      "description": "Bản địa danh nét nhỏ; giữ chân, góc nhìn và nhận diện vật liệu."
+    },
+    {
+      "id": "lm_cave_crystal_entrance",
+      "source": "docs/art-map-upgrade/sources/crystal-cave-entrance-fine-25d.png",
+      "nativeGrid": [
+        640,
+        640
+      ],
+      "worldSize": [
+        640,
+        640
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference, an ancient natural crystal cave entrance sprite, in the fine small-pixel style of SECOND reference (pharmacy STYLE ONLY). Fixed 3/4 dimetric view, same dark arched cave opening with rough broken grey slate rock rim and clusters of violet lavender quartz crystals growing from the upper left and both sides, tiny moss tufts. Keep identity and centered bottom ground foot, but draw real fine stone strata, small chipped edges, short hairline fractures and finely faceted purple crystal details at approximately 640x640 native density. The dark opening remains unobstructed and clearly walkable, around one third of object width, faint teal depth far inside, no doorway or constructed columns. Natural ancient mystical cave, not a toy arch or low-poly blocks. 3 hard material shades, upper-left light, crisp square stepped outlines, no smooth painting/gradient/blur/noisy speckles. Complete isolated cave entrance fills about 85 percent frame width with safe margin, genuine transparent alpha background, no ground tile, scenery, characters, text, particles or external glow.",
+      "description": "Bản địa danh nét nhỏ; giữ chân, góc nhìn và nhận diện vật liệu.",
+      "glowMask": "amethyst"
+    }
+  ]
+}

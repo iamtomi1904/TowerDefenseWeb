@@ -1,5 +1,6 @@
+import {FallsRiverLinks} from './falls-river-links.ts';
 import {chapterGroundSample} from './chapter-ground.ts';
-import {chapterTributary}from './chapter-waterworks.ts';
+import {chapterTributary,fallsBedLevel,fallsHeadWater,fallsTerrainLevel,fallsChannel,inSilverLake,SILVER_FALLS}from './chapter-waterworks.ts';
 import {RoadNetwork} from './roads.ts';
 import {storyFoundations,storyVegetation,storySiteConflict,nearbyStorySites,type StoryFoundation} from './handcrafted-sites.ts';
 import {profiledHeight} from './height-profile.ts';
@@ -32,7 +33,7 @@ export class TerrainField {
   readonly preset: TerrainPreset;
   readonly seed: number;
   readonly towns:TownField;private noise: Noise2D;
-  private climate:BiomeField;private hydrology:Hydrology;
+  private climate:BiomeField;private hydrology:Hydrology;private fallsLinks: FallsRiverLinks|undefined;
   private ecology: ForestEcology;
   private surface:LandscapeSurface;
   private levelCache = new LruMap<string,number>(40000);
@@ -44,7 +45,7 @@ export class TerrainField {
   constructor(preset: TerrainPreset, seed: number, foundations: readonly StoryFoundation[] = []) {
     this.foundations=foundations;
     this.preset = preset;
-    this.seed = seed;this.towns=new TownField(seed,site=>this.townEligible(site),preset.generationVersion!==2,preset.preservedTowns??[]);this.climate=new BiomeField(seed);this.hydrology=new Hydrology(seed);
+    this.seed = seed;this.towns=new TownField(seed,site=>this.townEligible(site),preset.generationVersion!==2,preset.preservedTowns??[]);this.climate=new BiomeField(seed);this.hydrology=new Hydrology(seed);if(preset.chapterOne)this.fallsLinks=new FallsRiverLinks(this.hydrology);
     this.noise = new Noise2D(seed);
     this.ecology=new ForestEcology(seed);
     this.surface=new LandscapeSurface(seed);
@@ -58,7 +59,7 @@ export class TerrainField {
   vegetationAt(x:number,z:number){return this.ecology.canopyAt(x,z);}
   habitatAt(x:number,z:number){
     const water=this.watercourseAt(x,z);
-    const y=this.heightAt(x,z);return this.ecology.sample(x,z,y,this.slopeAt(x,z),this.preset.waterLevel,water.distance-water.width,this.preset.chapterOne?this.biomeAt(x,z,y):undefined);
+    const y=this.groundHeightAt(x,z);return this.ecology.sample(x,z,y,this.slopeAt(x,z),this.waterLevelAt(x,z),water.distance-water.width,this.preset.chapterOne?this.biomeAt(x,z,y):undefined);
   }
   surfaceAt(x:number,z:number,height=this.heightAt(x,z)){
     const channel=this.watercourseAt(x,z);
@@ -69,20 +70,33 @@ export class TerrainField {
   }
   biomeAt(x:number,z:number,y=this.heightAt(x,z)){
     const sample=this.climate.sample(x,z,y);if(!this.preset.chapterOne)return sample;
-    for(const s of nearbyStorySites(x,z)){if(!s.biome||!s.biomeRadius)continue;const w=1-smoothstep(s.biomeRadius*.7,s.biomeRadius,Math.hypot(x-s.x,z-s.z));if(w<=0)continue;
-      for(const id of Object.keys(sample.blend) as (keyof typeof sample.blend)[])sample.blend[id]*=1-w;
-      sample.blend[s.biome]+=w;sample.weights={...sample.blend};sample.id=(Object.keys(sample.blend) as (keyof typeof sample.blend)[]).reduce((a,b)=>sample.blend[b]>sample.blend[a]?b:a);
-      const climate={temperate:[.62,.55],wetland:[.6,.9],highland:[.35,.5],taiga:[.15,.6],dry:[.85,.2],coast:[.6,.7]}[s.biome];sample.temp=THREE.MathUtils.lerp(sample.temp,climate[0],w);sample.wet=THREE.MathUtils.lerp(sample.wet,climate[1],w);
+    let chosen:ReturnType<typeof nearbyStorySites>[number]|undefined,weight=0;
+    for(const site of nearbyStorySites(x,z)){if(!site.biome||!site.biomeRadius)continue;const w=1-smoothstep(site.biomeRadius*.7,site.biomeRadius,Math.hypot(x-site.x,z-site.z));if(w>weight){weight=w;chosen=site;}}
+    if(chosen?.biome&&weight>0){
+      for(const id of Object.keys(sample.blend) as (keyof typeof sample.blend)[])sample.blend[id]*=1-weight;
+      sample.blend[chosen.biome]+=weight;sample.weights={...sample.blend};sample.id=(Object.keys(sample.blend) as (keyof typeof sample.blend)[]).reduce((a,b)=>sample.blend[b]>sample.blend[a]?b:a);
+      const climate={temperate:[.62,.55],wetland:[.6,.9],highland:[.35,.5],taiga:[.15,.6],dry:[.85,.2],coast:[.6,.7]}[chosen.biome];sample.temp=THREE.MathUtils.lerp(sample.temp,climate[0],weight);sample.wet=THREE.MathUtils.lerp(sample.wet,climate[1],weight);
     }return sample;
   }
   storyVegetationAt(x:number,z:number){return this.preset.chapterOne?storyVegetation(x,z):1;}
   waterLevelModifier:((x:number,z:number,base:number)=>number)|undefined;
-  waterLevelAt(x:number,z:number){return this.waterLevelModifier?.(x,z,this.preset.waterLevel)??this.preset.waterLevel;}
+  waterLevelAt(x:number,z:number){
+    const base=this.preset.waterLevel;
+    const head=this.preset.chapterOne?fallsHeadWater(x,z,base,this.preset.stepHeight):undefined;
+    return head??this.waterLevelModifier?.(x,z,base)??base;
+  }
   waterDepthAt(x:number,z:number):number{return waterDepth(this.heightAt(x,z),this.waterLevelAt(x,z));}
 
   /** Continuous world-space channels, shared by terrain, ecology and water interaction. */
   watercourseAt(x: number, z: number): {distance: number; width: number; kind: 'river' | 'stream'} {
-    if(this.preset.generationVersion===2){if(Math.hypot(x,z)<80)return {distance:1e6,width:0,kind:'river'};const river=this.hydrology.sample(x,z),stream=this.preset.chapterOne?chapterTributary(x,z):null;return stream&&stream.width>0&&stream.distance-stream.width<river.distance-river.width?stream:river;}
+    if(this.preset.generationVersion===2){
+      if(Math.hypot(x,z)<80)return {distance:1e6,width:0,kind:'river'};
+      let result:{distance:number;width:number;kind:'river'|'stream'}=this.hydrology.sample(x,z);
+      const c=this.preset.chapterOne?fallsChannel(x):undefined;
+      const source=c?{distance:Math.abs(z-c.z),width:c.halfWidth,kind:'stream' as const}:null;
+      for(const stream of [this.preset.chapterOne?chapterTributary(x,z):null,this.fallsLinks?.sample(x,z),source])if(stream&&stream.width>0&&stream.distance-stream.width<result.distance-result.width)result=stream;
+      return result;
+    }
     const riverX=38+Math.sin(z*0.018+0.5)*10+this.noise.sample(z*0.012,1.7)*6;
     let result: {distance:number; width:number; kind:'river'|'stream'}={distance:Math.abs(x-riverX),width:4.5+Math.sin(z*0.013)*0.8,kind:'river'};
     if(x<riverX+2 && x>-150){
@@ -181,8 +195,10 @@ export class TerrainField {
     const ts = this.preset.tileSize;
     const wx = (gx + 0.5) * ts;
     const wz = (gz + 0.5) * ts;
-    const lvl = Math.round(this.rawHeight(wx, wz) / this.preset.stepHeight);
-
+    const {waterLevel,stepHeight}=this.preset;
+    const rawLevel=Math.round(this.rawHeight(wx,wz)/stepHeight);
+    let lvl=this.preset.chapterOne?(fallsTerrainLevel(wx,wz,rawLevel,waterLevel,stepHeight)??rawLevel):rawLevel;
+    if(this.fallsLinks)lvl=this.fallsLinks.terrainLevel(wx,wz,lvl,waterLevel,stepHeight);
     this.levelCache.set(key, lvl);
     return lvl;
   }
@@ -249,7 +265,7 @@ export class TerrainField {
   naturalRampAtGrid(gx:number,gz:number):StairCell|null {
     if(!this.preset.forestLandscape||this.preset.generationVersion!==2)return null;const key=gx+','+gz;if(this.rampCache.has(key))return this.rampCache.get(key)!;
     const ts=this.preset.tileSize,x=(gx+.5)*ts,z=(gz+.5)*ts,lvl=this.levelAtGrid(gx,gz),sh=this.preset.stepHeight;
-    if(Math.hypot(x,z)<60||lvl*sh<=this.preset.waterLevel+.1||this.towns.near(x,z)||this.nearbyFoundations(x,z).some(f=>Math.hypot(x-f.x,z-f.z)<f.radius+6)){this.rampCache.set(key,null);return null;}
+    if(Math.hypot(x,z)<60||lvl*sh<=this.preset.waterLevel+.1||this.preset.chapterOne&&fallsBedLevel(x,z,this.preset.waterLevel,sh)!==undefined||this.towns.near(x,z)||this.nearbyFoundations(x,z).some(f=>Math.hypot(x-f.x,z-f.z)<f.radius+6)){this.rampCache.set(key,null);return null;}
     for(const [a,b,dir]of [[1,0,'px'],[-1,0,'nx'],[0,1,'pz'],[0,-1,'nz']] as const){
       if(this.levelAtGrid(gx+a,gz+b)!==lvl+1||this.levelAtGrid(gx-a,gz-b)!==lvl||this.levelAtGrid(gx+2*a,gz+2*b)!==lvl+1)continue;
       if([-1,1].some(side=>this.levelAtGrid(gx-b*side,gz+a*side)!==lvl||this.levelAtGrid(gx+a-b*side,gz+b+a*side)!==lvl+1))continue;
@@ -289,6 +305,7 @@ export class TerrainField {
   }
 
   biomeLabelAt(x: number, z: number): string {
+    if(this.preset.chapterOne&&inSilverLake(x,z,1.2))return 'Hồ Bạc · Thượng nguồn Thác Tơ Bạc';
     const h = this.heightAt(x, z);
     if(this.preset.forestLandscape){
       if(Math.hypot(x,z)<22)return 'Trại Rừng Khởi Nguyên';

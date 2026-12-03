@@ -1,6 +1,14 @@
 import {forestResource} from './forest-data.ts';
 import type {GearId} from './survival.ts';
 import {ITEM_METADATA,NATURE_RULES} from './catalog-data.ts';
+/** The presentation follows the struck resource, including bare-hand harvesting. */
+export function harvestAnimation(kind:string):'chop'|'mine'|'pick'|'gather'{
+ const resource=forestResource(kind);
+ if(resource?.mineral||['boulder','iron_ore','ruin_pillar','clay','pebble','crystal'].includes(kind))return 'mine';
+ if(resource?.tree||['pine_tree','oak_tree','stump','fallen_log'].includes(kind))return 'chop';
+ if(resource?.group==='Nấm'||resource?.group==='Cỏ & cây thấp'||['mushroom','loose_branch','fiber_patch'].includes(kind))return 'gather';
+ return 'pick';
+}
 export function harvestTool(kind:string,tool:GearId|null):{allowed:boolean;power:number;required:string}{
   if(tool==='hunter_bow_good'||tool==='wood_bow'||tool==='stone_arrow')return {allowed:false,power:0,required:'tay không hoặc công cụ khai thác'};
   const entry=forestResource(kind),tree=entry?.tree||['pine_tree','oak_tree','stump','fallen_log'].includes(kind);

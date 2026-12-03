@@ -34,6 +34,7 @@ import {allowsHabitat,type HabitatSample} from './forest-ecology.ts';
 import {GroundItems, type GroundItem} from './ground-items.ts';
 import type {PropKind} from './presets';
 import {SurvivalState, GEAR, type GearId, type SurvivalSnapshot} from './survival.ts';
+import {avatarId, type AvatarId} from './avatar.ts';
 import {HomesteadState, BLUEPRINTS, HOUSES, RESOURCES, type BlueprintId, type HomesteadSnapshot, type ResourceId, type Cost, type Stock} from './homestead.ts';
 
 export const ADVENTURE_SAVE_KEY = 'the-world-adventure-v1';
@@ -78,7 +79,7 @@ export interface AdventureSnapshot {pendingTerrainMigration?:boolean;dodgeCooldo
   wildlife?:ReturnType<Wildlife['snapshot']>;
   craftJobs?: {id:string;kind:'gear'|'process';remaining:number;origin?:Point;space?:SpaceId;stationId?:string}[];
   version: 1 | 2 | 3; explored?: ReturnType<Exploration['snapshot']>|string[]; seed: number; hp: number; supplies: Supplies; axe: boolean; house: House | null;
-  position: [number, number]; avatar: 'human' | 'hooded'; removed: string[];
+  position: [number, number]; avatar: AvatarId; removed: string[];
   nodes: string[]; killed: string[]; creatures: Creature[]; savedAt: number;
   survival?: SurvivalSnapshot; structures?: Structure[];
   homestead?: HomesteadSnapshot; resourceDamage?: Record<string, number>; quickbar?: (string | null)[]; groundItems?: GroundItem[];
@@ -168,7 +169,7 @@ export class AdventureSession {
   readonly killed = new Set<string>();
   readonly removed = new Set<string>();
   position: [number, number] = [2.4, 2.4];
-  avatar: 'human' | 'hooded' = 'human';
+  avatar: AvatarId = 'lam';
   private swing: Swing | null = null;
   private readonly combat = new CombatChain();
   private invulnerable = 0;
@@ -591,7 +592,7 @@ export class AdventureSession {
       if(Array.isArray(s.lootedSites))for(const id of s.lootedSites.slice(0,10000))if(typeof id==='string'&&/^site:(?:(?:ruin|camp):)?-?\d+:-?\d+$/.test(id))game.lootedSites.add(id);
       if(Number.isFinite(s.dodgeCooldown))game.dodge.cooldown=Math.max(0,Math.min(3,s.dodgeCooldown!));game.waystones.restore(s.waystones);game.pendingTerrainMigration=s.pendingTerrainMigration===true;game.worldGeneration=s.worldGeneration===2?2:1;game.tutorial.restore(s.tutorial);game.deathReason=typeof s.deathReason==='string'?s.deathReason.slice(0,120):'';if(Array.isArray(s.slimeRespawns))for(const [id,day]of s.slimeRespawns.slice(0,50000))if(typeof id==='string'&&isPopulationSlimeId(id)&&Number.isSafeInteger(day)&&day>0)game.slimeRespawns.set(id,day);game.slimeDefeated=Number.isSafeInteger(s.slimeDefeated)&&s.slimeDefeated!>=0?s.slimeDefeated!:s.killed.length;game.terrainForaging.restore(s.terrainForaging);if(s.stationWaterType&&typeof s.stationWaterType==='object')for(const [id,kind]of Object.entries(s.stationWaterType).slice(0,164))if(id.length<100&&['stream_water','spring_water','rain_water'].includes(kind))game.stationWaterType[id]=kind;game.fishing.restore(s.fishing);game.farm.restore(s.farm);game.wildlife.restore(s.wildlife);game.exploration.restore(s.explored);
       game.realm=RealmState.restore(s.realm);game.debugInventory=s.debugInventory===true;game.hp = s.hp; game.supplies = {...s.supplies}; game.axe = s.axe; game.house = s.house; game.position = [...s.position];
-      game.avatar = s.avatar === 'hooded' ? 'hooded' : 'human';
+      game.avatar = avatarId(s.avatar);
       game.survival = SurvivalState.restore(s.survival, s.axe);game.hp=Math.min(game.hp,game.survival.maxHp);const queued=new Set<string>();game.craftJobs=game.craftJobs.filter(j=>{if(j.kind!=='gear'||j.id==='stone_arrow')return true;if(queued.has(j.id)||game.survival.gear.some(i=>i.id===j.id))return false;queued.add(j.id);return true;});
       if(s.stationFuel&&typeof s.stationFuel==='object')for(const [id,n]of Object.entries(s.stationFuel).slice(0,13000))if(id.length<140&&Number.isFinite(n)&&n>=0&&n<=1980)game.stationFuel[id]=n;
       if(Number.isFinite(s.torchRemaining))game.torchRemaining=Math.max(0,Math.min(300,s.torchRemaining!));if(Number.isFinite(s.poisonRemaining))game.poisonRemaining=Math.max(0,Math.min(120,s.poisonRemaining!));

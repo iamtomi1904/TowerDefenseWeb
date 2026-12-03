@@ -1,8 +1,9 @@
+import {paintedFenceGeometry,paintedFenceMaterial} from './painted-fence.ts';
+import {colliderGrid} from './collider-grid.ts';
 import {originVillageClear} from './village-clearance.ts';
-import {originVillagePlan,VILLAGE_STYLES,ORIGIN_VILLAGE_LAMPS,type VillageStyleId} from './origin-village-design.ts';
+import {fitPublicVillage,originVillagePlan,VILLAGE_STYLES,ORIGIN_VILLAGE_LAMPS,ORIGIN_WINDMILL_HEIGHT,type VillageStyleId} from './origin-village-design.ts';
 import {VILLAGE_SHOPS,type VillageService} from './village-commerce.ts';
 import {VILLAGE_DISTRICTS} from './village-districts.ts';
-import {villageRoof} from './village-roof.ts';
 import {DOCK_HALF_WIDTH,dockContains,findVillageDock,type VillageDock} from './village-dock.ts';
 import {beaconPulse} from './handcrafted-sites.ts';
 import {villageFrame} from './village-art.ts';
@@ -16,7 +17,7 @@ import * as THREE from 'three';
 import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
 import {villagerAppearance,elderAppearance} from './village-appearance.ts';
 import {generateTown,generateTownLegacy,type TownSite} from './settlement-layout.ts';
-import {redrawnProp,sharedAvatarFrame,chapterActorFrame} from './sprite-assets.ts';
+import {redrawnProp,chapterActorFrame} from './sprite-assets.ts';
 import {createLitSpriteMaterial} from './sprite-lighting.ts';
 import {InteriorWorld} from './interior.ts';
 import {HOUSES} from './homestead.ts';
@@ -57,13 +58,12 @@ export class RealmWorld {
     if(d.id==='grain'){this.sprite('village_granary',at(d.x,d.z-11),7.5);this.sprite('prop_hay_bale',at(d.x+6,d.z-8),2.6);}
     else this.sprite('furn_barrel',at(d.x+6,d.z+5),1.5);
    }else if(d.kind==='orchard'){
-    for(let x=-4;x<=4;x+=4)for(let z=-4;z<=4;z+=4){const q=at(d.x+x,d.z+z);if(land(q))this.sprite('nature_oak',q,4.6);}
+    for(let x=-4;x<=4;x+=4)for(let z=-4;z<=4;z+=4){const q=at(d.x+x,d.z+z);if(land(q))this.sprite('nature_fruit_tree',q,4.6);}
     this.sprite('prop_barrel_crate_stack',at(d.x+6,d.z),2);
    }else if(d.kind==='pen'){
     const poultry=d.id==='poultry';this.sprite(poultry?'village_coop':'house_hut',at(d.x,d.z-4),poultry?5.4:6.2);this.sprite('prop_hay_bale',at(d.x-5,d.z-3),2);
-    // Water/feed troughs are deliberately open wooden vessels, not free glass bottles.
-    const trough=new THREE.Group();const wood=new THREE.MeshStandardMaterial({color:'#8d603d'});for(const [x,z,w,h,l]of [[0,0,3,.15,1.1],[-1.5,0,.15,.55,1.1],[1.5,0,.15,.55,1.1],[0,-.55,3,.55,.15],[0,.55,3,.55,.15]]){const box=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),wood);box.position.set(x,h/2,z);trough.add(box);}const water=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.85),new THREE.MeshStandardMaterial({color:'#70a7af',roughness:.35}));water.rotation.x=-Math.PI/2;water.position.y=.3;trough.add(water);const point=at(d.x+4,d.z+3);trough.position.set(point.x,point.y,point.z);this.root.add(trough);
-    for(let i=0;i<(poultry?7+this.session.realm.livestock.chicken:4+this.session.realm.livestock.pig);i++){const q=at(d.x+(i%4-1.5)*1.5,d.z+Math.floor(i/4)*.9);if(!land(q))continue;const mesh=this.sprite(poultry?'village_chicken':'village_pig',q,poultry?1.25:2.2);if(mesh)this.livestock.push({mesh,centre:q,radius:poultry?.75:.5,phase:i*1.73});}
+    this.sprite('village_water_trough',at(d.x+4,d.z+3),4.2);
+    for(let i=0;i<(poultry?7+this.session.realm.livestock.chicken:4+this.session.realm.livestock.pig);i++){const q=at(d.x+(i%4-1.5)*1.5,d.z-1+Math.floor(i/4)*.8);if(!land(q))continue;const mesh=this.sprite(poultry?'village_chicken':'village_pig',q,poultry?1.25:2.2);if(mesh)this.livestock.push({mesh,centre:q,radius:poultry?.75:.5,phase:i*1.73});}
    }else if(d.kind==='public'){
     this.root.add(buildPavers(Array.from({length:49},(_,i)=>at(d.x+(i%7-3),d.z+(Math.floor(i/7)-3))),site.seed+71));
     for(const side of [-1,1]){this.sprite('village_bench',at(d.x+side*5,d.z),2.4);this.sprite('furn_lamp_post',at(d.x+side*5,d.z-4),2.8);}
@@ -129,18 +129,47 @@ export class RealmWorld {
      }
    }
  }
- private clear(){this.livestock=[];this.villageSigns=[];this.navigation.clear();this.townFarm.dispose();this.townFarm=new FarmView();this.gardens=[];this.lamps.length=0;this.wells.length=0;this.dressingColliders=[];this.root.traverse(o=>{if(o instanceof THREE.Mesh||o instanceof THREE.Line){o.geometry.dispose();(o.material as THREE.Material).dispose();}});this.root.clear();this.root.add(this.townFarm.root);this.npcViews=[];this.motion.clear();this.doors=[];this.npcs=[];}
- private sprite(id:string,p:Point,size:number){const art=redrawnProp(id);if(!art)return;const entry=ORIGIN_LIFE_ART[id],height=entry?size*entry.height/entry.width:size,g=new THREE.PlaneGeometry(size,height);g.translate(0,((entry?.foot??1)-.5)*height,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.position.set(p.x,p.y,p.z);m.layers.set(1);m.userData.billboard=true;m.userData.artId=id;if(entry)(m.material as THREE.MeshStandardMaterial).userData.spritePixelGrid=new THREE.Vector2(entry.width,entry.height);if(id==='prop_windmill'){const frame=chapterActorFrame('prop_windmill_wings','walk',0,0);if(frame&&entry){const rotor=new THREE.Mesh(new THREE.PlaneGeometry(size*.79,size*.79),createLitSpriteMaterial(frame.map,frame.normalMap,0,false));rotor.position.set(size*(.476-.5),height*(entry.foot-.453),.04);rotor.material.userData.spritePixelGrid=new THREE.Vector2(256,256);rotor.layers.set(1);rotor.name='windmill-rotor';m.add(rotor);}}this.root.add(m);return m;}
- private house(id:string,p:Point,tier:1|2|3,label:string,dx=0,dz=1,style?:VillageStyleId,width?:number,mirror=false){const h=this.session.realm.ensureHouse(id,p,tier,label);p={x:h.x,y:h.y,z:h.z};tier=h.home.tier;const scale=HOUSES[tier].scale,mesh=this.sprite('house_'+HOUSES[tier].blueprint,p,width??6.8*scale);if(mesh&&style){villageRoof(mesh.material as THREE.MeshStandardMaterial,VILLAGE_STYLES[style].roof);if(mirror)mesh.scale.x=-1;mesh.userData.villageStyle=style;}const door={...p,id,tier,dx:dx*(2.4*scale),dz:dz*(2.4*scale)};if(style)door.y=this.field.heightAt(p.x+door.dx,p.z+door.dz)+.03;this.doors.push(door);const step=new THREE.Mesh(new THREE.BoxGeometry(dx?1.2:2,.06,dz?1.2:2),new THREE.MeshStandardMaterial({color:'#d4bd88'}));step.position.set(p.x+dx*2.8*scale,door.y+.05,p.z+dz*2.8*scale);this.root.add(step);}
+ private navigationTerrain:Collider[]|undefined;
+ private navigationBlocked:ReturnType<typeof colliderGrid>|undefined;
+ private clear(){this.navigationTerrain=undefined;this.livestock=[];this.villageSigns=[];this.navigation.clear();this.townFarm.dispose();this.townFarm=new FarmView();this.gardens=[];this.lamps.length=0;this.wells.length=0;this.dressingColliders=[];this.root.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.dispose();if(o instanceof THREE.Mesh||o instanceof THREE.Line){o.geometry.dispose();const materials=Array.isArray(o.material)?o.material:[o.material];for(const material of materials){for(const texture of material.userData.ownedFenceTextures??[])texture.dispose();material.dispose();}}});this.root.clear();this.root.add(this.townFarm.root);this.npcViews=[];this.motion.clear();this.doors=[];this.npcs=[];}
+ private sprite(id:string,p:Point,size:number,roofColor?:string){
+   const art=redrawnProp(id);if(!art)return;const entry=ORIGIN_LIFE_ART[id],height=entry?size*entry.height/entry.width:size,g=new THREE.PlaneGeometry(size,height);g.translate(0,((entry?.foot??1)-.5)*height,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.position.set(p.x,p.y,p.z);m.layers.set(1);m.userData.billboard=true;m.userData.artId=id;if(entry)(m.material as THREE.MeshStandardMaterial).userData.spritePixelGrid=new THREE.Vector2(entry.width,entry.height);this.root.add(m);return m;}
+ private house(id:string,p:Point,tier:1|2|3,label:string,dx=0,dz=1,style?:VillageStyleId,width?:number,mirror=false){
+  const h=this.session.realm.ensureHouse(id,p,tier,label);
+  p={x:h.x,y:h.y,z:h.z};tier=h.home.tier;
+  const size=width??6.8*HOUSES[tier].scale;
+  const mesh=this.sprite('house_'+HOUSES[tier].blueprint,p,size,style?VILLAGE_STYLES[style].roof:undefined);
+  const angle=Math.atan2(dx,dz);
+  if(mesh){
+   mesh.rotation.y=angle;
+   if(style){if(mirror)mesh.scale.x=-1;mesh.userData.villageStyle=style;}
+  }
+  const offset=size*.285+.43;
+  const door={...p,id,tier,dx:dx*offset,dz:dz*offset};
+  door.y=this.field.heightAt(p.x+door.dx,p.z+door.dz)+.03;
+  this.doors.push(door);
+  const step=new THREE.Mesh(new THREE.BoxGeometry(Math.max(1.2,size*.16),.12,.8),new THREE.MeshStandardMaterial({color:'#d4bd88'}));
+  step.position.set(p.x+door.dx,door.y+.05,p.z+door.dz);
+  step.rotation.y=angle;this.root.add(step);
+ }
  private originVillage(site:TownSite,placed:Set<string>){
-  const at=(x:number,z:number):Point=>({x:site.x+x,y:this.field.heightAt(site.x+x,site.z+z)+.03,z:site.z+z}),yards=originVillagePlan(site.seed),legacy=generateTownLegacy(site.seed).buildings;
+  const at=(x:number,z:number):Point=>({x:site.x+x,y:this.field.heightAt(site.x+x,site.z+z)+.03,z:site.z+z}),baseYards=originVillagePlan(site.seed),legacy=generateTownLegacy(site.seed).buildings;
+  const publicIds=baseYards.map((yard,i)=>site.id+':'+(legacy[i]?.id??yard.id)),locked=[...this.session.realm.houses.values()].filter(h=>(h.owned||h.id===this.session.realm.current)&&Math.hypot(h.x-site.x,h.z-site.z)<90).map(h=>({id:h.id,x:h.x-site.x,z:h.z-site.z,width:6.8*HOUSES[h.home.tier].scale}));
+  const fitted=fitPublicVillage(baseYards.map((yard,i)=>({...yard,id:publicIds[i]})),locked),yards=baseYards.map((yard,i)=>({...yard,x:fitted[i].x,z:fitted[i].z,dx:-fitted[i].x/(Math.hypot(fitted[i].x,fitted[i].z)||1),dz:-fitted[i].z/(Math.hypot(fitted[i].x,fitted[i].z)||1)}));
   const road:{x:number;y:number;z:number}[]=[],fences:{p:Point;rotation:number;length:number}[]=[];
-  for(let x=-44;x<=44;x++)for(let z=-44;z<=44;z++){const d=Math.hypot(x,z);if(d<7||Math.abs(x)<2||Math.abs(z)<2||Math.abs(d-18)<1)road.push(at(x,z));}
+  const inYard=(x:number,z:number)=>yards.some(yard=>{
+   const localX=x-yard.x,localZ=z-yard.z;
+   return Math.abs(localX*yard.dz-localZ*yard.dx)<yard.yard*.5&&Math.abs(localX*yard.dx+localZ*yard.dz)<yard.yard*.5;
+  });
+  for(let x=-44;x<=44;x++)for(let z=-44;z<=44;z++){
+   const d=Math.hypot(x,z);
+   if((d<7||Math.abs(x)<2||Math.abs(z)<2||Math.abs(d-18)<.85||Math.abs(d-32)<.85)&&!inYard(x,z))road.push(at(x,z));
+  }
   this.session.realm.townLayouts[site.id]=3;
   for(const [i,yard]of yards.entries()){
    const id=site.id+':'+(legacy[i]?.id??yard.id),style=VILLAGE_STYLES[yard.style],point=at(yard.x,yard.z),old=this.session.realm.houses.get(id);
    // Relocate only public exteriors. Owned houses and the currently occupied room keep all coordinates/state.
-   if(old&&!old.owned&&this.session.realm.current!==id){old.x=point.x;old.y=point.y;old.z=point.z;old.home.tier=style.tier;}
+   this.session.realm.updatePublicExterior(id,point,style.tier);
    this.house(id,point,style.tier,style.label,yard.dx,yard.dz,yard.style,old?.owned?undefined:yard.width,yard.mirror);placed.add(id);
    const h=this.session.realm.houses.get(id)!,r=yard.yard/2,angle=Math.atan2(yard.dx,yard.dz),pointAt=(a:number,b:number)=>at(h.x-site.x+a,h.z-site.z+b);
    const fenceAt=(a:number,b:number)=>pointAt(a*Math.cos(angle)+b*Math.sin(angle),-a*Math.sin(angle)+b*Math.cos(angle));
@@ -148,30 +177,43 @@ export class RealmWorld {
    fences.push({p:fenceAt(0,-r),rotation:angle,length:yard.yard});
    for(const side of [-1,1])fences.push({p:fenceAt(side*(r+1.3)/2,r),rotation:angle,length:r-1.3});
    for(let n=0;n<5;n++){
-    const p=pointAt((n-2)*1.1,-r+1);this.gardens.push({id:id+':garden:'+n,...p,seed:(i+n)%2?'berry_seed':'wheat_seed',growth:(n%3)*.4,water:.8,cycle:0});
+    const p=fenceAt((n-2)*1.1,-r+1);this.gardens.push({id:id+':garden:'+n,...p,seed:(i+n)%2?'berry_seed':'wheat_seed',growth:(n%3)*.4,water:.8,cycle:0});
    }
-   this.sprite(i%3?'nature_rose':'nature_mint',pointAt(r-1.1,r-1.2),1.4);
-   if(i%4===0)this.sprite('nature_oak',pointAt(-r+1,-r+1),4);
+   this.sprite(i%3?'nature_rose':'nature_mint',fenceAt(r-1.1,r-1.2),1.4);
+   if(i%4===0)this.sprite('nature_fruit_tree',fenceAt(-r+1,-r+1),4);
    if(yard.style==='H'){const pole=new THREE.Mesh(new THREE.BoxGeometry(.14,5,.14),new THREE.MeshStandardMaterial({color:'#906747'}));pole.position.set(h.x,h.y+7,h.z);this.root.add(pole);const flag=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),new THREE.MeshStandardMaterial({color:'#7fb3d9',side:THREE.DoubleSide}));flag.position.set(h.x+1.2,h.y+8.7,h.z);this.root.add(flag);}
-   // A 2u private path meets the loop without crossing neighbouring yards.
-   for(let n=0;n<Math.max(2,Math.hypot(yard.x,yard.z)-18-r);n++)for(const side of [-.5,.5])road.push(at(yard.x+yard.dx*(r+n)+yard.dz*side,yard.z+yard.dz*(r+n)-yard.dx*side));
+   // Each row of homes connects to its own road so the outer paths do not cut across inner yards.
+   const doorway=this.doors.at(-1)!;
+   const distance=Math.hypot(yard.x,yard.z);
+   const end=Math.max(r+.5,distance-(distance>33?32:18));
+   for(let n=Math.hypot(doorway.dx,doorway.dz)+.3;n<=end;n+=1)for(const side of [-.5,.5])
+    road.push(fenceAt(side,n));
   }
   this.villageActivities(site,fences,road);
-  // One instanced fence batch, including posts/rails; never adds navigation blockers to decorative yards.
-  const geo=new THREE.BoxGeometry(1,1,1),mat=new THREE.MeshStandardMaterial({color:'#90633e',roughness:1}),batch=new THREE.InstancedMesh(geo,mat,fences.length*12),matrix=new THREE.Matrix4(),q=new THREE.Quaternion(),pos=new THREE.Vector3(),scale=new THREE.Vector3();let n=0;
-  for(const f of fences){const count=Math.max(2,Math.ceil(f.length/3));for(let k=0;k<count;k++){const t=(k/(count-1)-.5)*f.length,x=f.p.x+Math.cos(f.rotation)*t,z=f.p.z-Math.sin(f.rotation)*t,y=this.field.heightAt(x,z);q.setFromAxisAngle(new THREE.Vector3(0,1,0),f.rotation);batch.setMatrixAt(n++,matrix.compose(pos.set(x,y+.65,z),q,scale.set(.18,1.3,.18)));}for(const y of [.45,1]){q.setFromAxisAngle(new THREE.Vector3(0,1,0),f.rotation);batch.setMatrixAt(n++,matrix.compose(pos.set(f.p.x,f.p.y+y,f.p.z),q,scale.set(f.length,.12,.12)));}}
-  batch.count=n;batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();this.root.add(batch);this.root.add(buildPavers(road,site.seed));
+  // Vertical painted panels retain world direction and depth, with one draw call for every yard.
+  const geo=paintedFenceGeometry(1,1);
+  const mat=paintedFenceMaterial();
+  const panelCount=fences.reduce((sum,f)=>sum+Math.max(1,Math.ceil(f.length/2.6)),0);
+  const batch=new THREE.InstancedMesh(geo,mat,panelCount),matrix=new THREE.Matrix4(),q=new THREE.Quaternion(),pos=new THREE.Vector3(),scale=new THREE.Vector3();let n=0;
+  batch.layers.set(1);
+  for(const f of fences){const count=Math.max(1,Math.ceil(f.length/2.6)),width=f.length/count;
+   for(let k=0;k<count;k++){const t=((k+.5)/count-.5)*f.length,x=f.p.x+Math.cos(f.rotation)*t,z=f.p.z-Math.sin(f.rotation)*t,y=this.field.heightAt(x,z);
+    q.setFromAxisAngle(new THREE.Vector3(0,1,0),f.rotation);batch.setMatrixAt(n++,matrix.compose(pos.set(x,y,z),q,scale.set(width,1.4,1)));
+   }
+  }
+  const roadTiles=[...new Map(road.map(point=>[`${Math.round(point.x*2)},${Math.round(point.z*2)}`,point])).values()];
+  batch.count=n;batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();this.root.add(batch);this.root.add(buildPavers(roadTiles,site.seed));
   const market=at(0,0);this.sprite('furn_well',market,3);this.wells.push(market);
-  for(const [id,x,z,size]of [['prop_market_stall',-5,-4,4.8],['furn_forge',5,-4,2.8],['furn_anvil',7,-4,1.5],['furn_workbench',5,-7,2.8],['prop_hay_bale',8,4,2.4],['prop_windmill',-9,-7,5]] as const){const p=at(x,z),m=this.sprite(id,p,size);if(m&&id==='furn_forge')m.userData.townForge=true;this.dressingColliders.push({...p,radius:id==='prop_windmill'?1.2:.65});}
+  for(const [id,x,z,size]of [['prop_market_stall',-5,-4,4.8],['furn_forge',5,-4,2.8],['furn_anvil',7,-4,1.5],['furn_workbench',5,-7,2.8],['prop_hay_bale',8,4,2.4],['prop_windmill',-10,-9,ORIGIN_WINDMILL_HEIGHT]] as const){const p=at(x,z),m=this.sprite(id,p,size);if(m&&id==='furn_forge')m.userData.townForge=true;this.dressingColliders.push({...p,radius:id==='prop_windmill'?size*.24:.65});}
   for(let i=0;i<3;i++){const a=i*Math.PI*2/3,p=at(Math.cos(a)*32,Math.sin(a)*32);this.sprite('furn_well',p,1.8);this.wells.push(p);}
-  for(let i=0;i<8;i++){const a=i*Math.PI/4;this.sprite(i%2?'nature_oak':'nature_rose',at(Math.cos(a)*55,Math.sin(a)*55),i%2?5.5:2.1);}
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;this.sprite(i%2?'nature_fruit_tree':'nature_rose',at(Math.cos(a)*55,Math.sin(a)*55),i%2?5.5:2.1);}
   for(const [i,p]of ORIGIN_VILLAGE_LAMPS.entries()){const point=at(p.x,p.z);this.lamps.push({...point,id:site.id+':lamp:'+i});this.villageArt('blue-lantern-p2',point,3);const glow=this.villageArt('blue-lantern-p2-glow',point,3);glow.material.blending=THREE.AdditiveBlending;glow.material.depthWrite=false;glow.userData.beaconLight=true;}
   for(const [kind,x,z]of [['notice-board',-5,5],['stele',5,5],['fish-rack-p2',-10,7]] as const){const p=at(x,z);this.villageArt(kind,p,kind==='fish-rack-p2'?4.6:3.5);if(kind!=='fish-rack-p2')this.villageSigns.push({kind:kind==='stele'?'stele':'board',p});}
   this.villageArt('gate-p2',at(44,0),8.2);
   // The market is a 32×26u district, larger than every residence (maximum 17u).
   this.sprite('village_market',at(0,82),27);
   const marketRoad:Point[]=[];for(let z=44;z<=96;z++)for(let x=-2;x<=2;x++)marketRoad.push(at(x,z));for(let x=-16;x<=16;x++)for(let z=70;z<=96;z++)marketRoad.push(at(x,z));this.root.add(buildPavers(marketRoad,site.seed+89));
-  this.sprite('house_cabin',at(-52,20),10);this.sprite('furn_pottery_bench',at(-48,23),2.1);this.sprite('village_granary',at(-52,-29),8);
+  this.sprite('village_pharmacy',at(-52,20),10);this.sprite('furn_pottery_bench',at(-48,23),2.1);this.sprite('village_granary',at(-52,-29),8);
   for(const shop of VILLAGE_SHOPS){if(Math.abs(shop.z-82)<=10&&Math.abs(shop.x)===10)this.sprite('prop_market_stall',at(shop.x,shop.z),5.2);this.addNpc({id:site.id+':service:'+shop.service,name:shop.name,role:'merchant',...at(shop.x,shop.z+2),town:site.id,service:shop.service});}
   for(const [i,z]of [58,70,82,94].entries())for(const side of [-1,1]){const point=at(side*3.8,z);this.sprite('furn_lamp_post',point,3);this.lamps.push({...point,id:site.id+':market-lamp:'+i+':'+side});}
 if(this.dock)this.buildDock(this.dock);
@@ -232,9 +274,14 @@ if(this.dock)this.buildDock(this.dock);
   if(this.session.acting&&!this.wasActing)for(const npc of this.npcs)if(Math.hypot(npc.x-p.x,npc.z-p.z)<6)this.reactions.set(npc.id,.8);
   this.wasActing=this.session.acting;
   for(const [id,time]of this.reactions)if(time<=dt)this.reactions.delete(id);else this.reactions.set(id,time-dt);
-  for(const m of this.root.children){const rotor=m.getObjectByName('windmill-rotor') as THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>|undefined;if(rotor){rotor.rotation.z=-(Math.floor(this.artTime*3)%4)*Math.PI/8;const frame=chapterActorFrame('prop_windmill_wings','walk',0,0);if(frame){rotor.material.map=frame.map;rotor.material.normalMap=frame.normalMap;rotor.material.userData.spriteNormalMap=frame.normalMap;}}if(m.userData.billboard)camera.getWorldQuaternion(m.quaternion);if(m instanceof THREE.Mesh&&m.userData.beaconLight)m.material.opacity=.65+.3*beaconPulse(this.session.survival.elapsed);if(m instanceof THREE.Mesh&&m.userData.townForge)animateStationSprite(m,this.session.survival.hour>=8&&this.session.survival.hour<18,true,this.artTime,.5);}
+  for(const m of this.root.children){const rotor=m.children.find(child=>child.name==='windmill-rotor');if(rotor)rotor.rotation.z=-(Math.floor(this.artTime*20)/20)*.8;if(m.userData.billboard)camera.getWorldQuaternion(m.quaternion);if(m instanceof THREE.Mesh&&m.userData.beaconLight)m.material.opacity=.65+.3*beaconPulse(this.session.survival.elapsed);if(m instanceof THREE.Mesh&&m.userData.townForge)animateStationSprite(m,this.session.survival.hour>=8&&this.session.survival.hour<18,true,this.artTime,.5);}
   for(const plot of this.gardens)plot.growth=((this.session.survival.elapsed/420+Math.abs(plot.x*.017+plot.z*.023))%1.5)/1.1;this.townFarm.update(this.gardens,camera,true,dt);
-  const obstacles=[...this.colliders(),...this.naturalColliders()];const nav={heightAt:(x:number,z:number)=>this.field.heightAt(x,z),waterLevel:this.field.preset.waterLevel,blocked:(x:number,z:number,r:number)=>obstacles.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius+r)};
+  const terrainObstacles=this.naturalColliders();
+  if(this.navigationTerrain!==terrainObstacles||!this.navigationBlocked){
+   this.navigationTerrain=terrainObstacles;
+   this.navigationBlocked=colliderGrid([...this.colliders(),...terrainObstacles]);
+  }
+  const nav={heightAt:(x:number,z:number)=>this.field.heightAt(x,z),waterLevel:this.field.preset.waterLevel,blocked:this.navigationBlocked};
   for(const ready of this.navigation.step()){const state=this.motion.get(ready.id);if(state?.key===ready.key)state.route=ready.route??[];}
     for(let i=0;i<this.npcViews.length;i++){const m=this.npcViews[i],n=this.npcs[i],v=this.motion.get(n.id)!;const resident=this.session.realm.residents.find(r=>r.id===n.id),h=resident?(this.session.realm.owned[0]??this.session.house):null;
    if(h){v.home={x:h.x,z:h.z+4};const offset={woodcutter:[-10,6],miner:[10,6],farmer:[6,10],guard:[0,0],artisan:[4,3],ley_keeper:[3,5]}[resident!.role];const plot=[...this.session.farm.plots.values()].find(f=>Math.hypot(f.x-h.x,f.z-h.z)<35);v.work=resident!.role==='farmer'&&plot?{x:plot.x+1.4,z:plot.z}:{x:h.x+offset[0],z:h.z+offset[1]};}
@@ -245,7 +292,7 @@ if(this.dock)this.buildDock(this.dock);
   }
 
  }
- private addNpc(n:TownNpc){const art=sharedAvatarFrame('human','walk',0,0);if(!art)return;this.npcs.push(n);const geo=new THREE.PlaneGeometry(2.8,2.8);geo.translate(0,2.8*(54/64-.5),0);const mesh=new THREE.Mesh(geo,createLitSpriteMaterial(art.map,art.normalMap));mesh.layers.set(1);this.root.add(mesh);this.npcViews.push(mesh);const door=this.doors.find(d=>d.id.startsWith(n.town+':'));this.motion.set(n.id,{key:'',route:[],work:{x:n.x,z:n.z},home:door?{x:door.x+door.dx,z:door.z+door.dz}:{x:n.x,z:n.z},phase:0,heading:0});}
+ private addNpc(n:TownNpc){const art=chapterActorFrame('npc_villager_a','walk',0,0);if(!art)return;this.npcs.push(n);const geo=new THREE.PlaneGeometry(2.8,2.8);geo.translate(0,2.8*(54/64-.5),0);const mesh=new THREE.Mesh(geo,createLitSpriteMaterial(art.map,art.normalMap));mesh.layers.set(1);this.root.add(mesh);this.npcViews.push(mesh);const door=this.doors.find(d=>d.id.startsWith(n.town+':'));this.motion.set(n.id,{key:'',route:[],work:{x:n.x,z:n.z},home:door?{x:door.x+door.dx,z:door.z+door.dz}:{x:n.x,z:n.z},phase:0,heading:0});}
  nearbyNpc(p:Point){if(this.session.caveActive||this.session.indoors)return null;return this.npcs.filter(n=>(n.service==='medicine'||n.service==='warehouse'||n.service==='bounty'||this.session.survival.hour>=6&&this.session.survival.hour<=21)&&Math.hypot(p.x-n.x,p.z-n.z)<4).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]??null;}
  nearDoor(p:Point){return this.doors.filter(d=>Math.hypot(p.x-d.x-d.dx,p.z-d.z-d.dz)<4&&Math.abs(p.y-d.y)<1).sort((a,b)=>Math.hypot(p.x-a.x-a.dx,p.z-a.z-a.dz)-Math.hypot(p.x-b.x-b.dx,p.z-b.z-b.dz))[0];}
  colliders():Collider[]{return [...this.dressingColliders,...this.doors.map(d=>({x:d.x,z:d.z,radius:2.1*HOUSES[d.tier].scale}))];}

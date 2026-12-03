@@ -20,6 +20,7 @@ export class RealmState {
   house={id,label,...point,owned,home};this.houses.set(id,house);return house;
  }
  createOwned(point:{x:number;y:number;z:number}){return this.ensureHouse('owned:'+this.nextId++,point,1,'Nhà mới',true);}
+ updatePublicExterior(id:string,point:{x:number;y:number;z:number},tier:1|2|3){const h=this.houses.get(id);if(h&&!h.owned&&this.current!==id){h.x=point.x;h.y=point.y;h.z=point.z;h.home.tier=tier;}return h;}
  enter(id:string,from:{x:number;z:number}){const house=this.houses.get(id);if(!house)return null;this.returned={...from};this.current=id;house.home.enter();return house;}
  leave(){this.activeHome?.leave();this.current=null;return {...this.returned};}
  buyHouse(id:string):string{const h=this.houses.get(id);if(!h)return 'Không tìm thấy căn nhà.';if(h.owned)return 'Nhà này đã thuộc về bạn.';const price=h.home.tier*180;if(this.reputation<10)return 'Cần uy tín 10 với cư dân để mua nhà.';if(this.wallet<price)return 'Cần '+price+' đồng.';this.wallet-=price;h.owned=true;return 'Đã nhận quyền sở hữu '+h.label+'.';}
