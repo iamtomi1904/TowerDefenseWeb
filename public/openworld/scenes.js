@@ -1,5 +1,5 @@
 import { G as e, Gr as t, K as n, Kr as r, Lt as i, Ni as a, Sr as o, T as s, Tt as c, Y as l, Yi as u, _ as d, _n as f, an as p, bn as m, cn as ee, dt as te, in as h, it as ne, jt as re, ln as ie, v as ae, wi as g, xt as oe, y as se, z as ce, zt as le } from "./difficulty-CSVbBzxm.js";
-import { $t as ue, Bt as de, Ht as fe, O as pe, Qt as me, S as he, V as ge, Vt as _e, Y as ve, Zt as ye, a as be, c as xe, fn as Se, hn as Ce, l as we, ln as Te, mn as Ee, n as De, o as Oe, ot as ke, s as Ae, t as je, yn as Me } from "./chunks-DXi_e3LE.js";
+import { $t as ue, Bt as de, Ht as fe, O as pe, Qt as me, S as he, V as ge, Vt as _e, Y as ve, Zt as ye, a as be, c as xe, fn as Se, hn as Ce, l as we, ln as Te, mn as Ee, n as De, o as Oe, ot as ke, s as Ae, t as je, yn as Me } from "./chunks-BIA6arYr.js";
 // src/openworld/forest-overview.ts
 var Ne = {
 	beacon: "beacon-altar",

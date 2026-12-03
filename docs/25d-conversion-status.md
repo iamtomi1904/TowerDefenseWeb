@@ -123,3 +123,16 @@ Không đánh dấu toàn bộ chuyển đổi hoàn thành trước khi các m�
 - Giữ cỡ/điểm chân theo metadata alpha, normal cùng hình, glow chỉ tinh thể. Chỉnh mask riêng crystal để bao cả mặt tinh thể tối, tránh mảng sáng trắng rời rạc; emission .16 ban ngày/.48 ban đêm, chân đá không sáng.
 - Game/bách khoa ưu tiên cả bộ mới. Thêm tên dễ đọc cho tinh thạch và một số ảnh mới trước đó trong bách khoa.
 - Đã xem L12b ngày/23:30: cụm lớn đọc được mặt cắt/vết nứt, chân đá tối, không lỗi console. TypeScript/Vite và6 kiểm tra trạng thái đạt. Miệng hang và khối đá địa danh phụ vẫn là ảnh cũ, không nằm trong đợt vẽ bộ tinh thạch này.
+
+## Hồ Bạc và lưu vực Thác Tơ Bạc
+
+- Thêm Hồ Bạc lớn ở thượng nguồn; nền cao chia bậc, suối dài nối hồ tới mép thác. Mực nước và đáy theo từng bậc, có các đoạn nước đổ xuống giữa bậc.
+- Nối hai nhánh hạ lưu với sông tự nhiên lân cận; cây và thủy sinh xét đất/mực nước thật. Chưa khẳng định toàn bộ mạng sông thế giới liên thông với mọi seed.
+- Mặt Hồ Bạc tĩnh: shader không chạy vệt nước, lấp lánh hay nhịp chuyển động bên trong hồ. Chuyển động giữ ở suối ra hồ, các bậc thác, màn thác và sóng/bọt hồ chân thác.
+- Thêm xem toàn Rừng Khởi Nguyên bằng địa hình tổng quan và biểu tượng địa danh có thể chọn; đây là mức chi tiết tổng quan, không dựng toàn bộ cây cùng lúc.
+- Kiểm tra lưu vực, nhánh nối và Hồ Bạc đạt trên ba seed; TypeScript/Vite đạt. Lần kiểm tra trình duyệt cuối không thực hiện được do Local browser access is unavailable; thay đổi mặt hồ tĩnh chưa được xác nhận trực quan trong phiên này.
+
+## Đá địa danh và cửa hang tinh thể
+
+- Vẽ mới granite/boulder bản hero nét nhỏ và cửa hang tinh thể. Nguồn và prompt trong docs/art-map-upgrade; cập nhật normal, glow riêng tinh thể và bách khoa.
+- Sửa lựa chọn ảnh boulder bị dùng nhầm granite; cụm lớn dùng bản hero. Build đạt; kiểm tra ảnh nguồn và cảnh tinh thể ban ngày đã thực hiện.

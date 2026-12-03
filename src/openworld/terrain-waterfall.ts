@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {SILVER_FALLS,fallsChannel} from './chapter-waterworks.ts';
+import {SILVER_FALLS,SILVER_LAKE,fallsChannel} from './chapter-waterworks.ts';
 import type {TerrainField} from './terrain.ts';
 
 /** Mesh the channel surface and cliff face along the same tile edges used by terrain. */
@@ -36,11 +36,12 @@ export function silverFallsWater(field:TerrainField) {
   const phase={value:0},fading={value:0};
   const material=new THREE.MeshBasicMaterial({color:'#6cbce0',side:THREE.DoubleSide,transparent:true,depthWrite:false});
   const detailGrid={value:new THREE.Vector2(Math.ceil(outside*16),Math.max(19,Math.ceil((surface-outlet)*4)))};
-  material.customProgramCacheKey=()=> 'silver-falls-terraced-lake-v4';
+  material.customProgramCacheKey=()=> 'silver-falls-calm-lake-v5';
   material.onBeforeCompile=shader=>{
     shader.uniforms.fallsPhase=phase;shader.uniforms.fallsFade=fading;shader.uniforms.fallsGrid=detailGrid;
-    shader.vertexShader='varying vec2 fallsUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfallsUv=uv;');
-    shader.fragmentShader='varying vec2 fallsUv;\nuniform float fallsPhase, fallsFade;\nuniform vec2 fallsGrid;\n'+shader.fragmentShader.replace('#include <color_fragment>',
+    shader.vertexShader='varying vec2 fallsUv;\n varying vec2 fallsWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfallsUv=uv;fallsWorld=(modelMatrix*vec4(position,1.0)).xz;');
+    shader.uniforms.silverLakeBounds={value:new THREE.Vector4(SILVER_LAKE.x,SILVER_LAKE.z,SILVER_LAKE.radiusX,SILVER_LAKE.radiusZ)};
+    shader.fragmentShader='varying vec2 fallsUv;\n varying vec2 fallsWorld;\n uniform vec4 silverLakeBounds;\nuniform float fallsPhase, fallsFade;\nuniform vec2 fallsGrid;\n'+shader.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
       float lane=floor(fallsUv.x*fallsGrid.x);
       float cell=floor((fallsUv.y*fallsGrid.y-fallsPhase)+mod(lane*5.,17.));
@@ -50,7 +51,11 @@ export function silverFallsWater(field:TerrainField) {
       float glint=step(.972,fract(sin(lane*61.17+cell*83.13)*18273.19));
       float twinkle=step(.7,sin(fallsPhase*2.2+lane*1.73+cell));
       diffuseColor.rgb += vec3(.65,.74,.85)*glint*twinkle;
-      diffuseColor.a *= mix(.91,.29,fallsFade);
+      float lakeRadius=length((fallsWorld-silverLakeBounds.xy)/silverLakeBounds.zw);
+      float calmLake=1.0-step(1.0,lakeRadius);
+      vec3 stillWater=mix(vec3(.23,.52,.60),vec3(.34,.63,.67),step(.88,lakeRadius)*.35);
+      diffuseColor.rgb=mix(diffuseColor.rgb,stillWater,calmLake);
+      diffuseColor.a *= mix(mix(.91,.29,fallsFade),.90,calmLake);
       `);
   };
   const mesh=new THREE.Mesh(geometry,material);
