@@ -337,6 +337,23 @@ namespace Fixcel25D {
    GUILayout.EndScrollView();
    return cancel;
   }
+  readonly System.Collections.Generic.Dictionary<string,int> craftChoices=new System.Collections.Generic.Dictionary<string,int>();
+  string expandedRecipe;
+  int craftBatch=1;
+  void DrawIngredientOptions(Recipe recipe,int selected){
+   if(recipe.alternatives==null||recipe.alternatives.Length==0)return;
+   bool open=expandedRecipe==recipe.id;
+   if(GUILayout.Button((open?"▾ ":"▸ ")+(selected==0?"Tự chọn nguyên liệu":"Đã chọn nguyên liệu thủ công")))expandedRecipe=open?null:recipe.id;
+   if(!open)return;
+   if(selected!=0&&GUILayout.Button("Trở về tự chọn"))craftChoices.Remove(recipe.id);
+   for(int i=1;i<=PixelCrafting.BaseOption(recipe);i++){
+    var parts=PixelCrafting.IngredientsFor(recipe,i);
+    if(i==PixelCrafting.BaseOption(recipe)&&Array.Exists(recipe.alternatives,a=>a.cost.Length==parts.Length&&
+      Array.TrueForAll(parts,c=>Array.Exists(a.cost,x=>x.id==c.id&&x.count==c.count))))continue;
+    string state=Craft.CanPayCraftCost(parts,Position)?"Đủ":"Thiếu";
+    if(GUILayout.Button((selected==i?"✓ ":"")+state+" · "+CraftMaterials(parts)))craftChoices[recipe.id]=i;
+   }
+  }
   void DrawCraft(){
    SyncInteriorCraftStations();
    craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
@@ -350,7 +367,17 @@ namespace Fixcel25D {
    search=GUILayout.TextField(search);
    readyRecipesOnly=GUILayout.Toggle(readyRecipesOnly,"Có thể chế tạo",GUILayout.Width(150));
    GUILayout.EndHorizontal();
+   GUILayout.BeginHorizontal();
+   if(readyRecipesOnly&&craftChoices.Count>0&&GUILayout.Button("Tự chọn tất cả"))craftChoices.Clear();
+   GUILayout.Label("Số lần chế tạo",GUILayout.Width(125));
+   int limit=Math.Max(1,32-Craft.Jobs.Count);
+   if(limit==1){craftBatch=1;GUILayout.FlexibleSpace();}
+   else craftBatch=1+Mathf.RoundToInt(GUILayout.HorizontalSlider(Math.Min(limit,craftBatch)-1,0,limit-1));
+   GUILayout.Label("× "+craftBatch,GUILayout.Width(46));
+   if(GUILayout.Button("Đặt lại",GUILayout.Width(80)))craftBatch=1;
+   GUILayout.EndHorizontal();
    var cancel=DrawCraftJobs();
+   int requestedChoice=0;
    string requested=null;
    scroll=GUILayout.BeginScrollView(scroll);
    if(!readyRecipesOnly&&string.IsNullOrWhiteSpace(search))DrawBlueprintCrafting();
@@ -359,7 +386,8 @@ namespace Fixcel25D {
     string name=recipe.name??Catalog.Name(recipe.id);
     string stationName=Catalog.StationName(recipe.station)??"";
     if(search.Length>0&&name.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0&&stationName.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0)continue;
-    string blocked=Craft.PrepareRecipe(recipe.id,Position,out _,out var station,out var cost);
+    craftChoices.TryGetValue(recipe.id,out int choice);
+    string blocked=Craft.PrepareRecipe(recipe.id,Position,out _,out var station,out var cost,choice);
     if(readyRecipesOnly&&blocked!=null)continue;
     visible++;
     GUILayout.BeginVertical(GUI.skin.box);
@@ -367,10 +395,11 @@ namespace Fixcel25D {
     GUILayout.Label($"{name} ×{Math.Max(1,recipe.count)} · {stationName} · {recipe.seconds:0.#}s",label);
     bool enabled=GUI.enabled;
     GUI.enabled=enabled&&blocked==null;
-    if(GUILayout.Button("Chế tạo",GUILayout.Width(108)))requested=recipe.id;
+    if(GUILayout.Button("Chế tạo",GUILayout.Width(108))){requested=recipe.id;requestedChoice=choice;}
     GUI.enabled=enabled;
     GUILayout.EndHorizontal();
-    GUILayout.Label(CraftMaterials(cost),label);
+    GUILayout.Label((craftBatch>1?"Mỗi lần · ":"")+CraftMaterials(cost),label);
+    DrawIngredientOptions(recipe,choice);
     if(blocked!=null)GUILayout.Label(blocked,label);
     else if(station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0)
      GUILayout.Label("Có thể xếp hàng. Tiếp nhiên liệu để trạm hoạt động.",label);
@@ -380,7 +409,16 @@ namespace Fixcel25D {
    GUILayout.EndScrollView();
    int before=Craft.Jobs.Count;
    if(cancel!=null)Say(Craft.Cancel(cancel));
-   else if(requested!=null)Say(Craft.Queue(requested,Position));
+   else if(requested!=null){
+    string result="";
+    for(int i=0;i<craftBatch;i++){
+     result=Craft.Queue(requested,Position,requestedChoice);
+     if(Craft.Jobs.Count==before+i)break;
+    }
+    int added=Craft.Jobs.Count-before;
+    Say(added==0||craftBatch==1?result:$"Đã xếp {added}/{craftBatch} đơn {Catalog.Name(requested)}. "+(added<craftBatch?result:""));
+    if(added>0)craftBatch=1;
+   }
    if(Craft.Jobs.Count!=before)Save();
   }
   int fittingDirection;

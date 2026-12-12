@@ -62,14 +62,22 @@ namespace Fixcel25D {
         public PixelCrafting(PixelInventory bag){this.bag=bag;}
         public static bool Heated(string id)=>id=="campfire"||id=="forge"||id=="kiln"||id=="clay_stove"||id=="glass_furnace";
         public PlacedStation Near(string kind,Vector3 p){PlacedStation best=null;float load=float.PositiveInfinity;foreach(var s in Stations){if(s.unavailable||(s.room??"")!=(ActiveRoom??"")||s.kind!=kind&&!(kind=="grinding_stone"&&s.kind=="windmill"))continue;bool inside=!string.IsNullOrEmpty(ActiveRoom);if(WebMath.Hypot(s.x-p.x,s.z-p.z)>=(inside?4:5)||!inside&&Math.Abs(s.y-p.y)>=.65)continue;float queued=0;foreach(var job in Jobs)if(job.station==s.uid)queued+=job.remaining;if(best==null||queued<load||queued==load&&string.CompareOrdinal(s.uid,best.uid)<0){best=s;load=queued;}}return best;}
+        // Zero follows the web selection order. The last option explicitly selects the base cost.
+        public static int BaseOption(Recipe recipe)=>(recipe.alternatives?.Length??0)+1;
+        public static Ingredient[] IngredientsFor(Recipe recipe,int choice){
+            if(choice==BaseOption(recipe))return recipe.cost;
+            return choice>0&&choice<BaseOption(recipe)?recipe.alternatives[choice-1].cost:null;
+        }
         public string PrepareRecipe(string id,Vector3 p,out Recipe r,out PlacedStation station,out Ingredient[] cost,int alternative=0){
             r=bag.Catalog.Recipe(id);station=null;cost=r?.cost;
+            if(r!=null&&alternative!=0){
+                cost=IngredientsFor(r,alternative);
+                if(cost==null)return "Không có cách chế tạo này.";
+            }
             if(Alive!=null&&!Alive())return "Cần hồi sinh trước.";if(RecipeAllowed!=null&&!RecipeAllowed(id))return "Chưa học công thức này trong hành trình Khởi Nguyên.";if(r==null)return "Không có công thức chế tạo.";if(id!="stone_arrow"&&bag.Catalog.Rules.Gear(id)!=null&&(bag.Count(id)>0||Jobs.Exists(j=>j.recipe==id)))return "Đã có món này trong túi hoặc đang chế tạo.";if(Jobs.Count>=32)return "Hàng chế tạo đã đủ 32 công việc.";
             station=r.station=="construction"?null:Near(r.station,p);if(r.station!="construction"&&station==null)return "Cần đứng cạnh "+bag.Catalog.StationName(r.station)+".";
             var required=Array.Find(bag.Catalog.Requirements.entries,e=>e.id==id)?.requires;foreach(var kind in required??Array.Empty<string>())if(Near(kind,p)==null)return "Cần đe đặt cạnh lò rèn để chế món này.";
-            if(alternative<0||alternative>(r.alternatives?.Length??0))return "Không có cách chế tạo này.";
-            if(alternative>0)cost=r.alternatives[alternative-1].cost;
-            else if(r.alternatives!=null)
+            if(alternative==0&&r.alternatives!=null)
                 foreach(var choice in r.alternatives)
                     if(CanPayCraftCost(choice.cost,p)){cost=choice.cost;break;}
             return CanPayCraftCost(cost,p)?null:"Chưa đủ nguyên liệu.";
