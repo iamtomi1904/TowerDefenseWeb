@@ -110,7 +110,92 @@ namespace Fixcel25D {
    GUI.Label(new Rect(rect.x+44,rect.y+2,width-48,22),target.label,bearingLabel);
    GUI.Label(new Rect(rect.x+44,rect.y+22,width-48,22),(distance<=3?"Gần đích":distance+" bước")+" · M mở bản đồ",bearingLabel);
   }
-  void DrawExpeditionMap(){GUILayout.Label(mapFullPreview&&TestMode?"Toàn bản đồ · chỉ xem, không lưu":"Dấu chân trong rừng",title);GUILayout.BeginHorizontal();if(GUILayout.Button("Gần")){mapFullPreview=false;mapSpan=96;}if(GUILayout.Button("Vùng")){mapFullPreview=false;mapSpan=192;}if(GUILayout.Button("Xa")){mapFullPreview=false;mapSpan=384;}if(GUILayout.Button("Về người chơi")){mapFullPreview=false;CenterExpeditionMap();}if(TestMode&&GUILayout.Button(mapFullPreview?"Thoát toàn bản đồ":"Toàn rừng · xem thử")){mapFullPreview=!mapFullPreview;if(mapFullPreview)ShowFullMapPreview();else mapSpan=192;}mapPins=GUILayout.Toggle(mapPins,"Ghim");mapPlaces=GUILayout.Toggle(mapPlaces,"Địa danh");mapLey=GUILayout.Toggle(mapLey,"Linh Mạch");GUILayout.EndHorizontal();if(HunterTrailKnown||State.summitSurveyed){GUILayout.BeginHorizontal();if(HunterTrailKnown&&GUILayout.Button("Dấu vết Khải"))CenterMapAt(270,300);if(State.summitSurveyed){if(GUILayout.Button("Tầm nhìn · Cây Mẹ"))CenterMapAtSite("L15");if(GUILayout.Button("Đền Chìm"))CenterMapAtSite("L13b");if(GUILayout.Button("Cổng Nguyệt"))CenterMapAtSite("L21");}GUILayout.EndHorizontal();}GUILayout.BeginHorizontal();float size=Mathf.Max(96,Mathf.Min(512,Screen.height-250,Screen.width-340));var area=GUILayoutUtility.GetRect(size,size,GUILayout.Width(size),GUILayout.Height(size));DrawMapCanvas(area);GUILayout.BeginVertical(GUILayout.Width(260));DrawTrackedDestination();mapListScroll=GUILayout.BeginScrollView(mapListScroll);GUILayout.Label(mapFullPreview&&TestMode?"Địa danh · toàn bản đồ":"Địa danh đã biết");foreach(var site in World.Sites)if(mapFullPreview&&TestMode||discoveredSites.Contains(site.id)||Array.IndexOf(State.chapterUnlocks.hints??Array.Empty<string>(),site.id)>=0){if(GUILayout.Button((discoveredSites.Contains(site.id)?"✓ ":mapFullPreview&&TestMode?"◉ ":"○ ")+site.code+" · "+site.name)){CenterMapAt(site.x,site.z);Discovery.Track(site.x,site.z,site.name);}if(TestMode&&GUILayout.Button("Đến xem · "+site.code))Teleport(site);}GUILayout.Space(8);DrawMapNavigation();GUILayout.EndScrollView();GUILayout.EndVertical();GUILayout.EndHorizontal();var p=InCave?caveReturn:Indoors?interiorReturn:Position;GUILayout.Label(JournalMoons[LunarRules.Phase(State.day)]+" · "+Mathf.RoundToInt(p.x)+", "+Mathf.RoundToInt(p.z)+" · Khung "+Math.Round(mapSpan)+" × "+Math.Round(mapSpan)+" · "+Discovery.Count+" ô đã khám phá");GUILayout.Label("Kéo hoặc phím mũi tên để di chuyển · cuộn / + / - để phóng · Home về người chơi · chuột phải ghim ô đã khám phá.");}
+  bool showSurfaceInCave;
+  readonly HashSet<int> exploredCave=new HashSet<int>();
+  readonly HashSet<int> caveRoute=new HashSet<int>();
+  int surveyCell=-1;
+  void BeginCaveSurvey(){
+   showSurfaceInCave=false;
+   surveyCell=-1;
+   exploredCave.Clear();
+   caveRoute.Clear();
+   var layout=CrystalCave.Layout;
+   foreach(int k in caveState.exploredCells??Array.Empty<int>())if(layout.Contains(k))exploredCave.Add(k);
+   SurveyCavePosition();
+  }
+  void StoreCaveSurvey(){
+   caveState.exploredCells=new int[exploredCave.Count];
+   exploredCave.CopyTo(caveState.exploredCells);
+  }
+  static int CaveCell(int n,double x,double z)=>((int)Math.Floor(z/2)+n/2)*n+(int)Math.Floor(x/2)+n/2;
+  void SurveyCavePosition(){
+   var layout=CrystalCave.Layout;
+   int n=layout.size;
+   int cell=CaveCell(n,Position.x,Position.z);
+   if(cell==surveyCell||!layout.Contains(cell))return;
+   surveyCell=cell;
+   // Flood only through open neighbours, so a thin wall hides the room beyond.
+   TraceCave(layout,cell,exploredCave,caveRoute);
+  }
+  static void TraceCave(SourceCaveLayout layout,int cell,HashSet<int> known,HashSet<int> route){
+   int n=layout.size,exit=CaveCell(n,layout.entry.x,layout.entry.z);
+   var queue=new Queue<int>();
+   var parent=new Dictionary<int,int>();
+   route.Clear();
+   known.Add(cell);
+   parent[cell]=-1;
+   queue.Enqueue(cell);
+   int[] offsets={-1,1,-n,n};
+   for(int depth=0;queue.Count>0;depth++){
+    for(int left=queue.Count;left>0;left--){
+     int here=queue.Dequeue();
+     foreach(int offset in offsets){
+      int next=here+offset;
+      if(Math.Abs(next%n-here%n)>1||parent.ContainsKey(next)||!layout.Contains(next))continue;
+      if(depth>=3&&!known.Contains(next))continue;
+      known.Add(next);
+      parent[next]=here;
+      queue.Enqueue(next);
+     }
+    }
+   }
+   if(parent.ContainsKey(exit))for(int k=exit;k>=0;k=parent[k])route.Add(k);
+  }
+  void DrawCaveSurvey(){
+   var layout=CrystalCave.Layout;
+   string name=wolfCaveMode?"Hang Sói":beaverCaveMode?"Hang Hải Ly":rootCaveMode?"Hang Rễ Cổ":"Hang Pha Lê";
+   GUILayout.Label(name+" · "+exploredCave.Count+"/"+layout.Cells.Count+" ô đã khám phá",title);
+   GUILayout.Label("Vàng · vị trí của bạn     Lam · cửa hang     Ngọc · đường về cửa",label);
+   float side=Mathf.Clamp(Mathf.Min(Screen.width-100,Screen.height-360),120,550);
+   var rect=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
+   if(Event.current.type==EventType.Repaint){
+    int n=layout.size;
+    float unit=Mathf.Min(rect.width,rect.height)/n;
+    var mid=rect.center;
+    var old=GUI.color;
+    GUI.color=new Color(.05f,.09f,.13f);
+    GUI.DrawTexture(rect,Texture2D.whiteTexture);
+    void Tile(int k,Color color,float scale){
+     GUI.color=color;
+     float size=scale*unit;
+     GUI.DrawTexture(new Rect(mid.x+(k%n-n/2+.5f)*unit-size/2,mid.y+(k/n-n/2+.5f)*unit-size/2,size,size),Texture2D.whiteTexture);
+    }
+    foreach(int k in exploredCave)Tile(k,new Color(.44f,.51f,.55f),.96f);
+    foreach(int k in caveRoute)Tile(k,new Color(.32f,.96f,.71f),.53f);
+    var entry=layout.entry;
+    int door=CaveCell(n,entry.x,entry.z);
+    if(exploredCave.Contains(door))Tile(door,Color.cyan,1.65f);
+    if(surveyCell>=0)Tile(surveyCell,Color.yellow,1.12f);
+    GUI.color=old;
+   }
+   GUILayout.Label(WebMath.Hypot(Position.x-layout.entry.x,Position.z-layout.entry.z)<=4?"Đã gần cửa · đóng bản đồ và nhấn E để ra ngoài.":caveRoute.Count>0?"Đường về cửa qua "+(caveRoute.Count-1)+" ô.":"Chưa ghi nhận đường liên tục tới cửa hang.",label);
+  }
+  void DrawExpeditionMap(){
+   if(InCave){
+    if(GUILayout.Button(showSurfaceInCave?"Xem sơ đồ hang":"Xem bản đồ mặt đất"))showSurfaceInCave=!showSurfaceInCave;
+    if(!showSurfaceInCave){DrawCaveSurvey();return;}
+   }
+   GUILayout.Label(mapFullPreview&&TestMode?"Toàn bản đồ · chỉ xem, không lưu":"Dấu chân trong rừng",title);GUILayout.BeginHorizontal();if(GUILayout.Button("Gần")){mapFullPreview=false;mapSpan=96;}if(GUILayout.Button("Vùng")){mapFullPreview=false;mapSpan=192;}if(GUILayout.Button("Xa")){mapFullPreview=false;mapSpan=384;}if(GUILayout.Button("Về người chơi")){mapFullPreview=false;CenterExpeditionMap();}if(TestMode&&GUILayout.Button(mapFullPreview?"Thoát toàn bản đồ":"Toàn rừng · xem thử")){mapFullPreview=!mapFullPreview;if(mapFullPreview)ShowFullMapPreview();else mapSpan=192;}mapPins=GUILayout.Toggle(mapPins,"Ghim");mapPlaces=GUILayout.Toggle(mapPlaces,"Địa danh");mapLey=GUILayout.Toggle(mapLey,"Linh Mạch");GUILayout.EndHorizontal();if(HunterTrailKnown||State.summitSurveyed){GUILayout.BeginHorizontal();if(HunterTrailKnown&&GUILayout.Button("Dấu vết Khải"))CenterMapAt(270,300);if(State.summitSurveyed){if(GUILayout.Button("Tầm nhìn · Cây Mẹ"))CenterMapAtSite("L15");if(GUILayout.Button("Đền Chìm"))CenterMapAtSite("L13b");if(GUILayout.Button("Cổng Nguyệt"))CenterMapAtSite("L21");}GUILayout.EndHorizontal();}GUILayout.BeginHorizontal();float size=Mathf.Max(96,Mathf.Min(512,Screen.height-250,Screen.width-340));var area=GUILayoutUtility.GetRect(size,size,GUILayout.Width(size),GUILayout.Height(size));DrawMapCanvas(area);GUILayout.BeginVertical(GUILayout.Width(260));DrawTrackedDestination();mapListScroll=GUILayout.BeginScrollView(mapListScroll);GUILayout.Label(mapFullPreview&&TestMode?"Địa danh · toàn bản đồ":"Địa danh đã biết");foreach(var site in World.Sites)if(mapFullPreview&&TestMode||discoveredSites.Contains(site.id)||Array.IndexOf(State.chapterUnlocks.hints??Array.Empty<string>(),site.id)>=0){if(GUILayout.Button((discoveredSites.Contains(site.id)?"✓ ":mapFullPreview&&TestMode?"◉ ":"○ ")+site.code+" · "+site.name)){CenterMapAt(site.x,site.z);Discovery.Track(site.x,site.z,site.name);}if(TestMode&&GUILayout.Button("Đến xem · "+site.code))Teleport(site);}GUILayout.Space(8);DrawMapNavigation();GUILayout.EndScrollView();GUILayout.EndVertical();GUILayout.EndHorizontal();var p=InCave?caveReturn:Indoors?interiorReturn:Position;GUILayout.Label(JournalMoons[LunarRules.Phase(State.day)]+" · "+Mathf.RoundToInt(p.x)+", "+Mathf.RoundToInt(p.z)+" · Khung "+Math.Round(mapSpan)+" × "+Math.Round(mapSpan)+" · "+Discovery.Count+" ô đã khám phá");GUILayout.Label("Kéo hoặc phím mũi tên để di chuyển · cuộn / + / - để phóng · Home về người chơi · chuột phải ghim ô đã khám phá.");}
  }
 }
 
