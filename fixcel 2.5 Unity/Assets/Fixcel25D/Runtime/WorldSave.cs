@@ -54,6 +54,10 @@ namespace Fixcel25D {
    string path=FileName(slot);
    var primary=ReadCandidate(path,out bool newer);
    if(primary!=null||newer)return primary;
+   return LoadRecovery(slot);
+  }
+  internal static WorldSave LoadRecovery(int slot){
+   string path=FileName(slot);
    WorldSave best=null;
    DateTime latest=DateTime.MinValue;
    foreach(string suffix in new[]{".bak",".tmp",".pending"}){
