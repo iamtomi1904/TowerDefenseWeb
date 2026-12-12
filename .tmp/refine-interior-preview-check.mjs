@@ -1,0 +1,1 @@
+import fs from 'node:fs/promises';const p='tests/openworld-interior-placement.test.mjs';let s=await fs.readFile(p,'utf8');s=s.replace("{x:3.1,y:0,z:-3.2},player).valid,false","{x:blocker.x+.1,y:0,z:blocker.z+.1},player).valid,false");await fs.writeFile(p,s);

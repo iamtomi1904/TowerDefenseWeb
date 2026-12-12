@@ -1,0 +1,1 @@
+import fs from 'node:fs/promises';const p='tests/openworld-map-village-upgrade.test.mjs';let s=await fs.readFile(p,'utf8');s=s.replace('assert.equal((q.x-p.x)%2,0);assert.equal((q.z-p.z)%2,0);','assert.equal(Math.abs((q.x-p.x)%2),0);assert.equal(Math.abs((q.z-p.z)%2),0);');await fs.writeFile(p,s);

@@ -1,0 +1,20 @@
+✔ large markets use full footprint for overlap and can be placed from a reachable edge (4.876ms)
+✔ all footprint corners reject water, terraces, natural obstacles and planted crops (1.7857ms)
+✔ rotation swaps rectangular occupancy and shared preview footprint (1.1046ms)
+✔ upgrade reserves expanded area and refuses obstructed expansion before accepting materials (1.1609ms)
+✔ upgrade checks expanded terrain, and large foundations can receive supplies at their edge (3.113ms)
+✔ housing preserves selected homes, reallocates demolished homes and leaves overflow residents intact (1.5633ms)
+✔ a built resident house has four dedicated beds, recruits four and preserves assignment after load (14.7543ms)
+✔ job destinations use real farm, pen and projects; guards patrol at night while farmers rest (1.898ms)
+✔ builders stand outside rotated large foundations and prioritize missing materials on pinned projects (1.081ms)
+✔ builders leave at six for the actual morning hauling window (0.1572ms)
+✔ processors approach the actual rotated entrance in both private and public villages (2.0893ms)
+✔ buying a public house preserves its visible entrance and saved interior (1.2065ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 694.846

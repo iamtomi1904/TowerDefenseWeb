@@ -1,0 +1,14 @@
+
+> openworld:check
+> node scripts/build-catalog-runtime.mjs && tsc -p tsconfig.openworld.json --noEmit && node scripts/check-openworld-world.mjs && node scripts/check-catalog-progression.mjs && node scripts/check-handcrafted-sites.mjs && node scripts/check-world-connectivity.mjs --chapter-only
+
+Validated 456 unique entries, art, ingredients, stations and acyclic recipes; generated runtime.
+[{"seed":20261125,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":1,"checkMs":103},{"seed":42,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":3,"checkMs":80},{"seed":997,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":5,"checkMs":68},{"seed":8139,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":4,"checkMs":87},{"seed":117,"reachableCells":3721,"campToWater":true,"campToCave":true,"sampledCaveDoors":4,"checkMs":73}]
+file:///D:/New%20world/TowerDefenseWeb/scripts/check-catalog-progression.mjs:20
+const unexpected=locked.filter(id=>!allowedLater.has(id));if(unexpected.length)throw Error('Unreachable first-map recipes: '+unexpected.join(', '));
+                                                                                     ^
+
+Error: Unreachable first-map recipes: boiled_egg, warm_milk, carrot_soup, deer_cheese
+    at file:///D:/New%20world/TowerDefenseWeb/scripts/check-catalog-progression.mjs:20:86
+
+Node.js v24.20.0

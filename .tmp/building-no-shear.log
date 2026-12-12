@@ -1,0 +1,13 @@
+✔ all building images retain their proportions without folding roofs or shearing walls (6.8104ms)
+✔ ground alignment preserves house coordinates and parent scale; goddess and round fixtures stay untouched (3.812ms)
+✔ house interaction stands outside the grounded front wall at every tier and facing (1.4001ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (0.9563ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (0.2292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 326.2918

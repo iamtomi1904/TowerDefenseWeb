@@ -1,0 +1,17 @@
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 275 modules transformed.
+rendering chunks...
+computing gzip size...
+public/openworld/assets/navigation-worker-ByA1cygU.js    129.18 kB
+public/openworld/assets/map-worker-Y1XWdFs9.js           131.35 kB
+public/openworld/assets/flower-worker-DMzoVqLp.js        143.72 kB
+public/openworld/assets/terrain-worker-BBLuKTey.js       241.51 kB
+public/openworld/cave-sites-B8Q-HBxi.js                    2.62 kB │ gzip:   1.15 kB
+public/openworld/mapdev.js                                 6.92 kB │ gzip:   3.04 kB
+public/openworld/scenes.js                                38.73 kB │ gzip:  13.60 kB
+public/openworld/openworld.js                            414.39 kB │ gzip: 124.61 kB
+public/openworld/difficulty-_OUepSH7.js                  479.53 kB │ gzip: 117.53 kB
+public/openworld/chunks-DCPZyKbJ.js                    1,738.23 kB │ gzip: 446.61 kB
+
+✓ built in 872ms

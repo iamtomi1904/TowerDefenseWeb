@@ -1,0 +1,26 @@
+✔ 25 compact public yards keep distinct footprints, inner services and outer residences (13.5454ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (19.2674ms)
+✔ public yards adapt around legacy owned homes instead of placing a new building over them (6.1555ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (10.3807ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (17.0152ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (7.139ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (0.818ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (586.7237ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (3.2075ms)
+✔ named NPCs show identity and job, unnamed ambient people use simple Vietnamese labels (3.8059ms)
+✔ eight gate sentries and four patrols coexist with a quest-free plaza crowd (2.461ms)
+✔ dancer performs fifteen seconds and rests ten; music stops for the resting interval (0.366ms)
+✔ canopies stay outside building parcels with a full tile of clearance (16.7828ms)
+✔ window lighting switches at eighteen and twenty-three (0.3609ms)
+✔ ambient waypoint loops remain routable on streets and accept the actual A* endpoint (390.094ms)
+✔ expanded working fields and six independent herds survive streaming and saving (20.5409ms)
+✔ every field cell stays inside its fence and leaves a clear southern entrance aisle (0.5022ms)
+✔ obsolete public plots refund seeds and ripe produce only once when clearing old road overflow (1.3278ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2022.1842

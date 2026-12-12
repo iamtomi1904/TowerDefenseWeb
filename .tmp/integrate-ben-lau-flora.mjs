@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const p='src/openworld/realm-world.ts';let s=fs.readFileSync(p,'utf8');
+s="import {buildVillageFlora} from './village-flora.ts';\n"+s;
+s=s.replace("   for(const side of [-1,1])fences.push({p:at(d.x+side*r,d.z)","   if(['farm','orchard','pen'].includes(d.kind)){for(const side of [-1,1])fences.push({p:at(d.x+side*r,d.z)");
+s=s.replace("length:r-gate});}\n   const distance=Math.hypot(d.x,d.z);for(let n=18;n<distance-r;n++)for(const width of [-.5,.5])road.push(at(d.x/distance*n+d.z/distance*width,d.z/distance*n-d.x/distance*width));", "length:r-gate});}}\n");
+const marker='  const finalObstacles=colliderGrid(this.colliders());';
+s=s.replace(marker,"  {const flora=buildVillageFlora(at,(x,z)=>!locked.some(h=>Math.hypot(x-h.x,z-h.z)<h.width/2+4));this.root.add(flora.root);for(const p of flora.trees)this.dressingColliders.push({...at(p.x,p.z),radius:.55});}\n"+marker);
+s=s.replace("(['merchant','smith','elder'] as const).entries())this.addNpc({id:site.id+':npc:'+role,name:['Bà Mơ · Thảo dược','Đồng · Thợ rèn','Già Lau'][i],role,...at((i-1)*3,8)","(['merchant','smith','elder'] as const).entries())this.addNpc({id:site.id+':npc:'+role,name:['Bà Mơ · Thảo dược','Đồng · Thợ rèn','Già Lau'][i],role,...at(...([[-21,-17],[-19,20],[0,-19]] as const)[i])");
+fs.writeFileSync(p,s);
+const landscape='src/openworld/village-landscape.ts';s=fs.readFileSync(landscape,'utf8');s=s.replace(/ for\(const \[x,z\]of \[\[-53,43\].*?\n/,'');fs.writeFileSync(landscape,s);

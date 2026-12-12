@@ -1,0 +1,32 @@
+✔ 25 compact public yards keep distinct footprints, inner services and outer residences (9.2697ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (10.0811ms)
+✔ public yards adapt around legacy owned homes instead of placing a new building over them (8.0893ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (20.6657ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (19.8923ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (11.7621ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (1.1736ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (278.7554ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (5.2441ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (11.0256ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (65.9868ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (4.671ms)
+✔ road curbs match the 510 exposed tile edges from the design (8.4277ms)
+✔ street flora is bounded, unique and uses the documented population (29.7177ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (168.0697ms)
+✔ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (6.9066ms)
+✔ residential area and all public districts share one dry level terrace (272.5088ms)
+✔ streets connect both sides of a fenced courtyard through its actual gate (37.6926ms)
+✔ upgraded village paving has no missing stones and uses one instanced draw (5.5349ms)
+✔ final street validation detects a physical fence left across an otherwise painted road (0.9723ms)
+✔ planning places services inside and residences outside, with distinct land parcels (8.849ms)
+✔ planned street fragments reconnect around a building instead of becoming driveway islands (42.9664ms)
+✔ every outskirts road and its walking shoulders share the village terrace (49.0207ms)
+✔ village expansion reserves the beacon sanctuary instead of leveling or clearing it (1.3656ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1638.7509

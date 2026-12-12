@@ -1,0 +1,28 @@
+✔ every calibrated building view meets its real ground rectangle from both game camera sides (67.6857ms)
+✔ ground alignment preserves house coordinates and parent scale; goddess and round fixtures stay untouched (15.0801ms)
+✔ preview keyboard input matches screen directions with no diagonal speed boost (3.2465ms)
+✔ bold terrain grid follows terrain heights and stays one cached draw when toggled (2.2094ms)
+✔ preview grid excludes cave collision sentinel and clips to real one-unit interior cells (0.9306ms)
+✔ maple relief preserves its authored broad silhouette without a round revolved crown (13.7499ms)
+✔ one complete two-unit terrain tile contains four staggered courses and two bricks across (7.3945ms)
+✔ brick surface fills its authored ground rectangles without half-unit shifts or unit seams (23.2961ms)
+✔ dark outside course runs only around each civic rectangle, never around each unit cell (1.1038ms)
+✔ council opening clears a normal character across all eight units, including the boundary lanes (19.9015ms)
+✔ maple variants are deterministic per tile/seed and never enlarge the authored footprint (16.1038ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (4.9372ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (24.4965ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (5.7127ms)
+✔ road curbs match the 510 exposed tile edges from the design (2.5391ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (9.0815ms)
+✔ street flora is bounded, unique and uses the documented population by district (13.3363ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (81.8061ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (15.0194ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (119.0809ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 908.8844

@@ -1,0 +1,30 @@
+✔ GAM-7 buildings, house lots and road tiles never overlap (5.4144ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (48.7709ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (9.5421ms)
+✔ road curbs match the 510 exposed tile edges from the design (4.3828ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (14.044ms)
+✔ street flora is bounded, unique and uses the documented population by district (11.1553ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (194.8643ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (33.4637ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (289.5728ms)
+✔ three authored well alcoves use one draw and retain their world positions (10.0833ms)
+✔ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (4.4061ms)
+✔ residential area and all public districts share one dry level terrace (180.6358ms)
+✔ streets connect both sides of a fenced courtyard through its actual gate (40.1329ms)
+✔ upgraded village paving has no missing stones and uses one instanced draw (8.8174ms)
+✔ final street validation detects a physical fence left across an otherwise painted road (1.0233ms)
+✔ planning places services inside and residences outside, with distinct land parcels (8.1006ms)
+✔ planned street fragments reconnect around a building instead of becoming driveway islands (29.7736ms)
+✔ every outskirts road and its walking shoulders share the village terrace (63.6653ms)
+✔ village expansion reserves the beacon sanctuary instead of leveling or clearing it (0.6403ms)
+✔ every authored house and courtyard tile stays level beside the beacon transition (173.9798ms)
+✔ saved house foundations override the new village terrace without moving their saved elevation (55.7862ms)
+✔ eastern gate approach never requires climbing more than one terrain step (105.9793ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1306.2599

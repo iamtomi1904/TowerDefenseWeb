@@ -1,0 +1,20 @@
+✔ large civic buildings block their visible body instead of a single tiny centre point (13.4061ms)
+✔ pen footprints and open workbenches do not become solid blocks around the animals or interaction spot (0.7505ms)
+✔ grounded rectangular buildings block all painted wall corners and leave the real frontage accessible (1.8995ms)
+✔ every calibrated building view meets its real ground rectangle from both game camera sides (41.8872ms)
+✔ ground alignment preserves house coordinates and parent scale; goddess and round fixtures stay untouched (3.5544ms)
+✔ civic definitions use separate approved-style art and select all four saved orientations (1.9922ms)
+✔ each baked civic view is distinct, padded, binary-transparent, and has an exactly matching normal alpha (2369.0357ms)
+✔ all three farm pens resolve four dedicated views through the same player and village architecture (1.9952ms)
+✔ farm infrastructure has dedicated icon art with all four saved orientations (0.2666ms)
+✔ well inventory uses the shared four-view village art (0.122ms)
+✔ production stations use shared four-view art in both packed and original recipe icons (0.249ms)
+✔ owned and currently occupied legacy shop residences survive without replacing public service slots (9.01ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2889.1688

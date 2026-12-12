@@ -1,0 +1,4 @@
+
+> mmo:check
+> tsc --noEmit
+

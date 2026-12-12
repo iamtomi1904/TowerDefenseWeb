@@ -1,0 +1,20 @@
+✔ preview keyboard input matches screen directions with no diagonal speed boost (9.2172ms)
+✔ bold terrain grid follows terrain heights and stays one cached draw when toggled (5.0234ms)
+✔ maple relief preserves its authored broad silhouette without a round revolved crown (27.7223ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (6.8233ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (53.8182ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (14.3583ms)
+✔ road curbs match the 510 exposed tile edges from the design (5.1017ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (24.4778ms)
+✔ street flora is bounded, unique and uses the documented population by district (24.4415ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (200.959ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (58.7424ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (341.3739ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1714.1378

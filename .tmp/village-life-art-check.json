@@ -1,0 +1,79 @@
+[
+  {
+    "id": "guard",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2498,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "man",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2373,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "woman",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 3015,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "child",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 3060,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "bard",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 3495,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "lau",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2728,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "mo",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 6565,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "dong",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2613,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "chai",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 3526,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "khai",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2463,
+    "normalAlphaMismatch": 0
+  },
+  {
+    "id": "dancer",
+    "frames": 32,
+    "cell": 128,
+    "minVisiblePixels": 2352,
+    "normalAlphaMismatch": 0
+  }
+]

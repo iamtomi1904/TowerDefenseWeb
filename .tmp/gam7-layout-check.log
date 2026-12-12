@@ -1,0 +1,14 @@
+✔ GAM-7 buildings, house lots and road tiles never overlap (3.2092ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (22.1883ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (1.5152ms)
+✔ road curbs match the 510 exposed tile edges from the design (3.7088ms)
+✔ street flora is bounded, unique and uses the documented population (8.2892ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (65.812ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 426.787

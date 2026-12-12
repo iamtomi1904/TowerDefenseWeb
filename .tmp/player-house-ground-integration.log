@@ -1,0 +1,63 @@
+✖ large markets use full footprint for overlap and can be placed from a reachable edge (3.9043ms)
+✔ all footprint corners reject water, terraces, natural obstacles and planted crops (1.6192ms)
+✔ rotation swaps rectangular occupancy and shared preview footprint (1.1326ms)
+✔ upgrade reserves expanded area and refuses obstructed expansion before accepting materials (1.5822ms)
+✖ upgrade checks expanded terrain, and large foundations can receive supplies at their edge (3.3169ms)
+✔ civic definitions use separate approved-style art and select all four saved orientations (1.8385ms)
+✔ each baked civic view is distinct, padded, binary-transparent, and has an exactly matching normal alpha (2260.9505ms)
+✔ all three farm pens resolve four dedicated views through the same player and village architecture (2.2138ms)
+✔ farm infrastructure has dedicated icon art with all four saved orientations (0.2394ms)
+✔ well inventory uses the shared four-view village art (0.1184ms)
+✔ production stations use shared four-view art in both packed and original recipe icons (0.2368ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (2.1376ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (0.3563ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 11
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2644.194
+
+✖ failing tests:
+
+test at tests\openworld-building-footprint.test.mjs:5:1
+✖ large markets use full footprint for overlap and can be placed from a reachable edge (3.9043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-building-footprint.test.mjs:5:181)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-building-footprint.test.mjs:9:1
+✖ upgrade checks expanded terrain, and large foundations can receive supplies at their edge (3.3169ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Đã đặt móng/. Input:
+  
+  'Chọn nền bằng, đủ diện tích và không vướng công trình/luống. Đứng ngoài ô chân, trong 9 bước từ mép và cách đèn hiệu ít nhất 5 bước.'
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-building-footprint.test.mjs:9:368)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Chọn nền bằng, đủ diện tích và không vướng công trình/luống. Đứng ngoài ô chân, trong 9 bước từ mép và cách đèn hiệu ít nhất 5 bước.',
+    expected: /Đã đặt móng/,
+    operator: 'match',
+    diff: 'simple'
+  }

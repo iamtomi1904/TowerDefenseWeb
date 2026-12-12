@@ -1,0 +1,27 @@
+✔ saved homes block every wall corner while leaving their door approach open (12.419ms)
+✔ large civic buildings block their visible body instead of a single tiny centre point (18.0729ms)
+✔ pen footprints and open workbenches do not become solid blocks around the animals or interaction spot (0.6309ms)
+✔ grounded rectangular buildings block all painted wall corners and leave the real frontage accessible (7.7016ms)
+✔ council opening clears a normal character across all eight units, including the boundary lanes (19.4441ms)
+✔ maple variants are deterministic per tile/seed and never enlarge the authored footprint (19.7911ms)
+✔ house interaction stands outside the grounded front wall at every tier and facing (2.3871ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (2.0557ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (1.8148ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (3.5348ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (25.7489ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (6.7151ms)
+✔ road curbs match the 510 exposed tile edges from the design (2.6326ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (12.3649ms)
+✔ street flora is bounded, unique and uses the documented population by district (10.4713ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (95.4442ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (16.5164ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (133.6936ms)
+✔ owned and currently occupied legacy shop residences survive without replacing public service slots (10.4729ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 940.1838

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {villageLandscape} from '../src/openworld/village-landscape.ts';
+import {originVillageStreetPlan,connectVillageStreets,checkVillageStreetAccess} from '../src/openworld/village-streets.ts';
+import {ORIGIN_SHOP_PLAN} from '../src/openworld/origin-village-design.ts';
+import {architectureFor} from '../src/openworld/building-architecture.ts';
+import {architectureBodyColliders} from '../src/openworld/architecture-colliders.ts';
+import {buildingFacing} from '../src/openworld/construction.ts';
+const bodies=ORIGIN_SHOP_PLAN.flatMap(b=>architectureBodyColliders(b)),blocked=(x,z,r=.45)=>bodies.some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius),entrances=ORIGIN_SHOP_PLAN.map(b=>{const f=buildingFacing(b.rotation),n=architectureFor(b.kind).depth/2+1;return {x:b.x+f.x*n,z:b.z+f.z*n};});
+const network=connectVillageStreets(originVillageStreetPlan(),entrances,blocked),items=villageLandscape(network.cells,entrances,blocked),solid=items.filter(p=>p.kind==='bench'||p.kind==='tree');
+assert.equal(network.unreachable.length,0);assert.equal(checkVillageStreetAccess(network.cells,network.connected,network.root,(x,z)=>blocked(x,z,.35)||solid.some(p=>Math.hypot(x-p.x,z-p.z)<p.radius+.35)),0);
+console.log({plannedAmenities:Object.fromEntries(['bench','tree','flowers','lamp'].map(k=>[k,items.filter(p=>p.kind===k).length])),streetEntrances:entrances.length,unreachableAfterDecoration:0,note:'Component check with public building bodies; full rendered scene not inspected'});

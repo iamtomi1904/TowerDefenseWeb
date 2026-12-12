@@ -1,0 +1,33 @@
+✔ public crops are persistent shared farm plots, seeded once, harvest into public rather than player stock (30.2726ms)
+✔ public animal pens respect shared capacity and never respawn animals on streaming or reload (7.2476ms)
+✔ public water is a bounded daily well allocation, not free per frame, and no well makes no water (3.3388ms)
+✔ session saves public assets separately, rejects farming them, and recruitment transfers a worker only on success (22.8617ms)
+✔ public processing needs a real processor and recruitment does not respawn that worker on reload (8.99ms)
+✔ public pens keep products in the pen when no rancher remains (2.6696ms)
+✔ public small-animal nursery produces real wool and seeds without duplicating its herd after reload (6.2523ms)
+✔ registered civic services operate before fields or pens stream in, and paid jobs survive reload (1.8807ms)
+✔ relocating legacy public pens preserves herd identity, products and trough stores without seeding again (3.4186ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (3.8361ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (52.0481ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (12.1439ms)
+✔ road curbs match the 510 exposed tile edges from the design (3.7961ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (34.4362ms)
+✔ street flora is bounded, unique and uses the documented population by district (20.5955ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (154.3042ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (13.7906ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (129.0572ms)
+✔ three authored well alcoves use one draw and retain their world positions (6.0547ms)
+✔ eight gate sentries and four patrols coexist with a quest-free plaza crowd (1.6368ms)
+✔ dancer performs fifteen seconds and rests ten; music stops for the resting interval (0.241ms)
+✔ canopies stay outside building parcels with a full tile of clearance (29.3053ms)
+✔ window lighting switches at eighteen and twenty-three (0.6875ms)
+✔ ambient waypoint loops remain routable on streets and accept the actual A* endpoint (246.5888ms)
+✔ expanded working fields and six independent herds survive streaming and saving (10.0287ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1258.0763

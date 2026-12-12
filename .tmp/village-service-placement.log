@@ -1,0 +1,17 @@
+✔ 25 compact public yards keep distinct footprints, inner services and outer residences (2.7351ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (3.2159ms)
+✔ public yards adapt around legacy owned homes instead of placing a new building over them (1.7681ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (3.1782ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (7.715ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (5.3236ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (0.5099ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (112.196ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (2.3945ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 578.4716

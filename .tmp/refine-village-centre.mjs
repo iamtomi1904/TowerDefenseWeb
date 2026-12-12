@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';
+let p='src/openworld/realm-world.ts',s=await fs.readFile(p,'utf8');s=s.replace('[[68,-52],[-60,-26]]','[[72,-51],[-60,-26]]');await fs.writeFile(p,s);
+p='tests/openworld-village-renewal.test.mjs';s=await fs.readFile(p,'utf8');s=s.replace('p.x===13&&p.z===8','p.x===15&&p.z===8');s=s.replace("assert.equal(ORIGIN_SHOP_PLAN.filter(p=>p.kind==='village_market').length,1);","assert.equal(ORIGIN_SHOP_PLAN.filter(p=>p.kind==='village_market').length,1);assert.deepEqual(ORIGIN_SHOP_PLAN.find(p=>p.kind==='town_hall'),{kind:'town_hall',name:'Tòa thị chính',x:0,z:0,rotation:0});");await fs.writeFile(p,s);
+p='tests/openworld-map-village-upgrade.test.mjs';s=await fs.readFile(p,'utf8');s=s.replace('25 public yards keep 5u separation, inner services and outer residential ring','25 compact public yards keep distinct footprints, inner services and outer residences');await fs.writeFile(p,s);

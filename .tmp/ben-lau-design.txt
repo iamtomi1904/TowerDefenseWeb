@@ -1,0 +1,287 @@
+Rừng Khởi Nguyên
+Thiết kế lại cấu trúc làng Bến Lau
+Toà thị chính thay chỗ chợ · đài phun nước ở giữa · quảng trường lát gạch · tường làng + 4 cổng · cây, hoa, trang trí
+Mã việc: GAM-7 · Scene tham chiếu: /openworld-scenes.html?scene=town-wide · Ngày: 04/12/2026 (giờ Hà Nội/Bangkok)
+Tóm tắt trong 30 giâyLàng hiện tại xấu vì: (1) chợ chiếm trục Bắc, toà thị chính nằm giữa nhưng bị đường cắt ngang, đài phun nước lệch xuống (0,16) cạnh nhà thờ; (2) đường chỉ là các vòng vuông + đảo sân, không có quảng trường; (3) không có tường, chỉ 1 cổng tre ở (44,0); (4) hàng rào mọi công trình đều là cùng một loại hàng rào gỗ; (5) gần như không có cây/hoa/đèn đường/lề đường/biển chỉ đường.Giải pháp: vẽ lại làng trên lưới ô sẵn có (1 ô = 2×2 đơn vị): tường đá vuông 56×56 ô có 4 cổng đúng 4 hướng; đại lộ 4 ô nối 4 cổng vào quảng trường 16×16 ô lát gạch, đài phun nước 4×4 ô đặt đúng tâm (0,0); toà thị chính ở mặt Bắc quảng trường trong sân có lan can đá (khác hàng rào gỗ); chợ dời xuống góc Đông–Nam; 14 nhà dân sát tường; 1 loài cây (Phong), dải hoa ven đường, đèn, biển chỉ đường, tượng nhỏ, bồn hoa, lề đường.Con số chính: 176 ô tường + 8 tháp cổng + 4 tháp góc · 83 cây phong · 206 ô dải hoa · 44 đèn · 16 biển chỉ đường · 8 tượng nhỏ · 8 bồn hoa · 30 ô lan can đá cho toà thị chính.
+
+Yêu cầu của anh → đã giải quyết thế nào
+Yêu cầu | Giải pháp trong thiết kế | Mục
+Toà thị chính thay chỗ chợ | Toà thị chính 6×5 ô đặt ở mặt Bắc quảng trường, tâm (0,−25) – đúng trục Bắc, nhìn xuống quảng trường | 4.2
+Chợ ra 1 góc | Chợ dời góc Đông–Nam, tâm (48,46), có sân chợ lát gạch 3×11 ô nối vành đường R2 | 4.7
+Đài phun nước ở giữa | Đài 4×4 ô tâm đúng (0,0); quảng trường đối xứng quanh đài | 4.1
+Rào toà thị chính loại khác | Lan can đá + trụ đá (30 ô), không dùng furn_fence | 4.2, 8
+Cây (1 loại) | Cây Phong (nature_maple) – đúng 1 loài, 3D low-poly; số lượng và luật đặt ở mục 6 | 6
+Hoa ven đường | Dải hoa 1 ô hai bên đại lộ, vành R2 và viền quảng trường: 206 ô | 6
+Quảng trường lát gạch full | 256 ô (16×16) lát gạch chồng lệch; chỉ chừa chân đài, bồn hoa, hố cây, đèn, tượng | 4.1, 5
+Tượng nhỏ, lề đường, chỉ đường, đèn, bồn hoa | Danh mục + số lượng + luật đặt ở mục 7 | 7
+Cổng làng, tường làng, 4 cổng | Tường đá 1 ô dày + 4 cổng 4 ô trên 4 trục + 4 tháp góc | 4.8
+Thiết kế lại cấu trúc + docx | Toàn bộ tài liệu này; kế hoạch triển khai + prompt cho GPT ở mục 10–11 | —
+
+
+1. Hiện trạng: làng town-wide được dựng thế nào
+Kết quả đọc mã (chỉ đọc, không sửa gì) từ D:\New world\TowerDefenseWeb, HEAD f32b0a0 (03/12/2026 17:12 +07) cộng thay đổi chưa commit. Số dòng có thể lệch vài dòng khi repo đang được sửa.
+1.1 Ảnh chụp scene hiện tại
+
+IMAGE: rId10
+Hình 1. scene=town-wide (chụp bằng Chrome headless). Lưu ý: nền địa hình chưa kịp dựng nên hiện nước/đen ("còn 81 vùng"); công trình, đường và bố cục vẫn đọc được.
+1.2 Sơ đồ hiện trạng từ mã
+
+IMAGE: rId11
+Hình 2. Hiện trạng nhìn từ trên xuống, vẽ lại từ toạ độ trong mã: chợ đỏ ở Bắc, toà thị chính xanh ở tâm bị đường ngang cắt, đài phun nước lệch (0,16).
+1.3 Bảng tra mã (file:dòng)
+Thành phần | Hiện trạng | Vị trí trong mã
+Scene town-wide | Tâm (−80,0) z=25, zoom 80, bán kính nhìn 4; nút data-scene="town-wide" trong public/openworld-scenes.html | scene-review-v32.ts:94,119,128–131,168
+Kế hoạch công trình công cộng | ORIGIN_SHOP_PLAN: chợ (0,−26) rot 0; toà thị chính (0,0); vũ khí (26,−8); dụng cụ (26,8); tạp hóa (26,26); hội (9,29); nhà thờ (−9,29); hạt (−26,26); lò (−26,8); kho (−26,−8); y tế (−26,−26) | origin-village-design.ts:12–24
+Đài phun nước | ORIGIN_VILLAGE_FOUNTAIN={x:0,z:16}; sprite village_moon_fountain cỡ 10 + hiệu ứng + collider r=3,4 | origin-village-design.ts:4; realm-world.ts:247; moon-fountain.ts:3–22
+Nhà dân | 14 ô nhà ở ±48, kích thước sân theo công thức yard=ceil((w+4)/2)*2; fitPublicVillage dời sân công cộng quanh nhà người chơi (khoảng cách tối thiểu +5,05, bán kính <58) | origin-village-design.ts:29–37,41–51
+Đường | Vòng vuông r=15 và r=39 (dải rộng 3), làn x=±18 (z −39…−15), quảng trường tròn r=9 tại (0,16); đường ngoại ô dọc z=0 và x=0 | village-streets.ts:1,44–54
+Khu quy hoạch | quảng trường (0,16) r7; chợ (0,−26) r12; sân ăn (26,−26) r8; ruộng/chuồng ngoài làng | village-districts.ts:5–15
+Hàng rào | Mỗi sân công cộng và sân nhà có hàng rào gỗ furn_fence (cùng 1 loại); chợ không có hàng rào; panel dựng bằng InstancedMesh | realm-world.ts:199–212,265–270; painted-fence.ts:3–16; fence-grid.ts:2–5
+Lát đường / sân | buildPavers hộp 0,96×0,045 mỗi ô đơn vị; màu sân #b6a57b | base-dressing-view.ts:5–13; realm-world.ts:262–263
+Cổng | Chỉ 1 sprite ben-lau-gate-p2 (cổng tre) tại (44,0) | realm-world.ts:255
+Cây | Vòng 8 cây/hoa hồng bán kính 55, cứ 4 sân thì 1 cây ăn quả | realm-world.ts:199–238,252
+Đèn / giếng / đồ đạc | 18 đèn cố định; 3 giếng (20,−18) (−20,−18) (20,18); bảng tin (−8,12), bia (8,12), giá cá (−11,18); chòi canh (6,−43); cối xay (−68,−5) | origin-village-design.ts:38,54; realm-world.ts:248–254
+Điểm dịch vụ cửa hàng | Toạ độ cố định cho bounty, hạt, dụng cụ, vũ khí… | village-commerce.ts:5–12
+Địa hình bậc làng | Trọng số bậc originVillageGroundWeight: smoothstep 58→66 theo max(|x|,|z|) – bằng phẳng trong |x|,|z|≤58 | village-ground.ts:5–16; village-clearance.ts:5–13; village-foundations.ts:3–13
+NPC / hoạt động | Vị trí NPC và hoạt động làng gắn với toạ độ công trình | realm-world.ts:74–108,273–275
+
+1.4 Vật trang trí: có sẵn và còn thiếu
+Loại | Có sẵn trong repo | Còn thiếu
+Rào | furn_fence (rào gỗ), ruined-wall-low (tường đổ thấp) | Lan can đá + trụ; tường làng; tháp
+Cổng | ben-lau-gate-p2 (cổng tre), lm_border_gate | Cổng làng có tháp (billboard không đủ cho tường 3D)
+Đèn | village_lamp_post (billboard + mặt nạ phát sáng), civic-lamp.ts | Bản 3D
+Cây | nature_oak/maple/birch/fruit_tree/willow/elm/cedar/chestnut/pine (art), cây "hero" 3D theo hướng GAM-5 | Hệ cây phố một loài, đặt theo luật
+Hoa | nature_rose, nature_mint, nature_blue_bell_carpet | Dải hoa theo ô ven đường; bồn hoa
+Tượng | lm_seeder_statue (cỡ cảnh quan lớn) | Tượng nhỏ 1×1 ô (nai, đứa trẻ, ông lão), bản thu nhỏ Người Gieo Hạt
+Biển / bảng | ben-lau-notice-board, ben-lau-stele | Biển chỉ đường (cột + mũi tên)
+Đồ đạc | village_bench, landmark_stone_bench, giếng, prop_market_stall, prop_hay_bale | —
+Nền | Pavers đơn sắc | Texture gạch quảng trường; lề đường (curb)
+
+1.5 Phát hiện quan trọng khi đọc mã
+Đường ngoại ô chạy trùng chỗ đặt tường. ORIGIN_OUTSKIRT_ROADS (village-streets.ts:1) có các đoạn dọc x=±58 (ví dụ [58,39,58,69], [58,−39,58,−51], [−58,0,−58,−11]) và hai đoạn ngang bên trong ranh [39,39,58,39], [39,−39,58,−39], [−39,−26,−57,−26]. Tường ô ±58 sẽ đè lên các đoạn này → phải dời ra x=±62 và bỏ đoạn trong tường (mục 9).
+Điểm dịch vụ cửa hàng gắn toạ độ cứng (village-commerce.ts:5–12), ví dụ phân bón (−57,−26) sẽ nằm sát tường; cần tính lại từ "điểm trước cửa" của từng công trình mới (bảng 4.3).
+Chợ trong GAM-6 v1 ghi 16×13 ô nhưng mã hiện tại là 20×16 đơn vị = 10×8 ô (building-architecture.ts: village_market 20×16, extent 18). Tài liệu này dùng số theo mã; chợ quay 90° nên chiếm 8×10 ô.
+Bậc đất làng (`village-ground.ts:5–16`) phẳng đến 58 rồi mới dốc – tường đặt đúng ô ±57…58 nằm trọn trong vùng phẳng; chỉ chân tháp cổng thò ra 1 ô (2 đơn vị) vào sườn dốc (trọng số ≈ 6% tại 60) nên coi như không đáng kể.
+Toà thị chính hiện dùng chung loại hàng rào gỗ với mọi sân (realm-world.ts:204–212), chợ là công trình duy nhất không có rào (:209).
+Các file khác có dùng định danh làng: map-cartography.ts:2,4 (lọc vùng nhìn thấy), mythic-fx.ts:5,102 (khói nhà), farm-building-art.ts, scripts/audit-map-visual-update.mjs, scripts/build-chapter-codex.mjs, cùng bản bundle public/openworld/chunks-*.js (sinh lại bằng npm run openworld:build). Không thấy test trong test/*.test.mjs khớp tên hàm/hằng của làng; kiểm tra bằng check-world-connectivity.mjs và check-handcrafted-sites.mjs (cần chạy sau mỗi phase).
+2. Nguyên tắc thiết kế
+Dùng đúng lưới ô của GAM-6: 1 ô = 2×2 đơn vị; công trình W×D ô neo góc Tây-Bắc; hướng 0=Nam(+z), 1=Đông, 2=Bắc, 3=Tây. Gốc bố cục mới (0,0) là góc ô ở tâm làng, trùng gốc cục bộ hiện tại của làng (thế giới x = −80 + x).
+Hai trục đối xứng: trục Bắc–Nam (x=0) và Đông–Tây (z=0). 4 cổng nằm trên 2 trục này; quảng trường và đài ở giao điểm.
+Phân cấp rõ: tường → khu dân cư (ngoài) → vành R2 → dải xanh → dải công trình công cộng → quảng trường → đài. Đi từ cổng vào luôn thấy quảng trường và toà thị chính.
+Toà thị chính là điểm nhìn cuối trục Bắc: từ cổng Nam nhìn thẳng qua đài tới toà thị chính.
+Một loài cây, một kiểu rào cho từng mục đích: rào gỗ cho nhà dân, lan can đá cho toà thị chính, tường đá cho làng.
+3D thấp-đa-giác theo hướng GAM-5: tường, tháp, lề, bồn hoa, tượng, biển, đèn, cây dựng mesh thủ tục (atlas pixel nearest-filter), dùng InstancedMesh; mục tiêu ≥55 FPS; không cờ tính năng; mỗi giai đoạn một commit.
+Không động vào tài liệu/lore gốc; art tham chiếu chỉ để lấy phong cách, không sao chép.
+Kích thước tổng
+Hạng mục | Ô | Đơn vị
+Khu trong tường (ô −28…27) | 56×56 = 3.136 ô | 112×112
+Vòng tường (ô −29 và 28) | 58×58, chu vi 228 ô | 116×116 (tâm tường ±57)
+Quảng trường | 16×16 = 256 ô | 32×32
+Đài phun nước | 4×4 ô | 8×8
+Đại lộ | rộng 4 ô | 8
+Vành R2 | rộng 2 ô, tâm ±38 đv (ô −20…−19 và 18…19) | 4
+Chiều rộng cổng | mở 4 ô; cụm cổng 10×3 ô | 8; 20×6
+
+3. Bố cục mới – tổng quan
+
+IMAGE: rId12
+Hình 3. Bố cục mới trên lưới ô (1 ô vuông trên hình = 1 ô = 2×2 đơn vị). Tâm đài (0,0); toà thị chính phía Bắc quảng trường; chợ góc Đông–Nam.
+
+IMAGE: rId13
+Hình 4. Phân vùng chức năng và 4 trục vào quảng trường.
+4. Chi tiết từng khu
+4.1 Quảng trường và đài phun nước
+Quảng trường: ô x,z ∈ [−8,7] = 16×16 ô = 256 ô, đơn vị [−16,16)². Trùng đúng vòng đường r=15 cũ nên ít phải dời nền.
+Đài phun nước: ô [−2,1]² = 4×4 ô, tâm đúng (0,0). Sprite cũ cỡ 10 đơn vị được thay bằng mesh 3D (bệ + tượng cung thủ-nai + nước phát sáng); collider tròn r≈3,4 đv giữ nguyên.
+Bốn cửa ngõ rộng 4 ô ở giữa mỗi cạnh (x hoặc z ∈ [−2,1]): Bắc = cổng sân toà thị chính, Đông/Tây/Nam = đại lộ.
+Bốn góc quảng trường là 4 bồn hoa 2×2 ô; kề mỗi bồn có 1 hố cây phong, 1 đèn; mỗi cạnh có 2 đèn + 2 hố cây (tổng 8 đèn, 8 cây); 4 tượng nai nhỏ ở các đường chéo quanh đài (±4,±4).
+Lát gạch: 256 − 16 (đài) − 16 (4 bồn hoa) − 8 (hố cây) − 8 (đèn) − 4 (tượng) = 204 ô gạch; hố cây/đèn/tượng cũng có viền gạch.
+
+IMAGE: rId14
+Hình 5. Chi tiết quảng trường và sân toà thị chính, có kích thước.
+4.2 Toà thị chính và sân lan can đá
+Thân 6×5 ô (12×10 đv, đúng kích thước town_hall trong building-architecture.ts), ô x∈[−3,2], z∈[−15,−11], tâm (0,−25), hướng Nam.
+Sân: 10×9 ô, x∈[−5,4], z∈[−17,−9] (hàng ô ngoài cùng là vòng lan can). Cổng sân mở 4 ô ở hàng z=−9, thẳng với đài.
+Lan can: 30 ô × 2 đv = 60 đv chiều dài, mỗi ô 1 đoạn lan can; trụ đá ở 4 góc + 2 trụ cổng; khác hẳn `furn_fence` (xem mục 8).
+Trong sân: 2 tượng Người Gieo Hạt hai bên lối vào, 2 bồn hoa nhỏ 1×1, 2 đèn, 2 cây phong.
+Hai làn 3 ô (x∈[−8,−6] và [5,7]) chạy từ vành R2 xuống hai góc quảng trường, nối tuyến phía Bắc; hàng ô z=−18 (1 ô) là lối ngang phía sau sân.
+4.3 Bảng toạ độ công trình công cộng
+Công trình | Ô (rộng×sâu) | Ô chiếm | Tâm mới (đv cục bộ) | Hướng cửa | Điểm trước cửa | Tâm cũ
+Toà thị chính | 6×5 | x -3…2; z -15…-11 | (0,-25) | Nam | (0,-19) | (0,0)
+Bệnh viện (herbal_clinic) | 5×5 | x -13…-9; z -14…-10 | (-21,-23) | Nam | (-21,-17) | (−26,−26)
+Nhà hàng (dining_hall) | 6×5 | x 8…13; z -14…-10 | (22,-23) | Nam | (22,-17) | (26,−26)
+Tiệm vũ khí | 3×4 | x 9…11; z -7…-4 | (21,-10) | Tây | (17,-10) | (26,−8)
+Tiệm dụng cụ | 3×4 | x 9…11; z 3…6 | (21,10) | Tây | (17,10) | (26,8)
+Tiệm tạp hóa | 4×3 | x 9…12; z 9…11 | (22,21) | Bắc | (22,17) | (26,26)
+Kho trung tâm | 3×4 | x -12…-10; z -7…-4 | (-21,-10) | Đông | (-17,-10) | (−26,−8)
+Tiệm hạt giống | 3×4 | x -12…-10; z 3…6 | (-21,10) | Đông | (-17,10) | (−26,26)
+Lò rèn | 2×2 | x -12…-11; z 9…10 | (-22,20) | Đông | (-19,20) | (−26,8)
+Nhà thờ | 6×6 | x -9…-4; z 9…14 | (-12,24) | Bắc | (-12,17) | (−9,29)
+Hội thám hiểm | 6×5 | x 3…8; z 9…13 | (12,23) | Bắc | (12,17) | (9,29)
+Chợ | 8×10 | x 20…27; z 18…27 | (48,46) | Tây | (39,46) | (0,−26)
+Đồn quân | 7×6 | x 21…27; z -27…-22 | (49,-48) | Nam | (49,-41) | (48,−48)
+Chòi canh | 3×3 | x -27…-25; z -27…-25 | (-51,-51) | Nam | (-51,-47) | (6,−43)
+
+Ghi chú: forge + bàn thao tác (workbench 2×1 ô) chung một lô; tiệm tạp hóa quay mặt Bắc vì phía Tây của nó là hội thám hiểm. Đồn quân 14×12 đv = 7×6 ô. "Điểm trước cửa" là tâm ô viền ngay trước mặt công trình – dùng để tính lại điểm dịch vụ trong village-commerce.ts:5–12 và vị trí NPC.
+4.4 Đại lộ, vành R2 và làn
+Tuyến | Vị trí (ô) | Rộng | Số ô lát | Ghi chú
+Đại lộ Bắc | x∈[−2,1], z từ −28 đến −19 | 4 ô | 40 | từ cổng Bắc tới vành R2 (T-junction); sau đó đi qua 2 làn
+Đại lộ Nam | x∈[−2,1], z từ 8 đến 27 | 4 ô | 80 | từ quảng trường ra cổng Nam, giữa nhà thờ và hội
+Đại lộ Đông | z∈[−2,1], x từ 8 đến 27 | 4 ô | 80 | giữa tiệm vũ khí và dụng cụ
+Đại lộ Tây | z∈[−2,1], x từ −28 đến −9 | 4 ô | 80 | giữa kho và tiệm hạt
+Vành R2 | ô −20,−19 và 18,19 (cả hai trục); Đông/Nam kết thúc ở sân chợ | 2 ô | 296 | đường vòng quanh dải xanh, nhà dân quay mặt vào
+Hai làn Bắc | x∈[−8,−6] và [5,7], z từ −18 đến −9, cộng lối ngang z=−18 | 3 ô | 70 | nối R2 xuống góc quảng trường
+Sân chợ | x∈[17,19], z∈[17,27] | 3 ô | 33 | lát gạch như quảng trường
+
+Tổng ô đường + quảng trường (loại trùng): 903 ô; đại lộ cắt R2 tại 4 ngã tư (mỗi ngã 2×4 = 8 ô trùng).
+4.5 Lề đường
+Lề đường chạy ở mọi biên giữa ô đường/quảng trường và ô không phải đường: 510 đoạn dài 1 ô (mỗi đoạn 2 đv, dày 0,25 ô, cao ≈0,35 ô, đá xám #8B8B8B). Dựng bằng 1 InstancedMesh; đoạn đặt giữa hai ô cạnh nhau. Lề thấp có thể đi qua (không collider) nhưng chặn ngựa/xe nếu sau này có.
+4.6 Khu dân cư (14 nhà)
+Nhà dân nằm trong dải sâu 8 ô sát tường, lưng quay vào tường, mặt quay vào vành R2. Thứ tự duyệt giữ nguyên index cũ (Bắc → Đông → Nam → Tây) để fitPublicVillage và dữ liệu nhà người chơi không bị xáo.
+# | Đoạn | Cỡ lô (gồm sân+rào) | Ô chiếm | Tâm (đv) | Mặt quay
+0 | N-trái | Bậc 2 (8×7) | x -20…-13; z -27…-21 | (-32, -47) | Nam
+1 | N-trái | Bậc 2 (8×7) | x -12…-5; z -27…-21 | (-16, -47) | Nam
+2 | N-phải | Bậc 3 (10×8) | x 3…12; z -28…-21 | (16, -48) | Nam
+3 | N-phải | Bậc 1 (7×6) | x 13…19; z -26…-21 | (33, -46) | Nam
+4 | Đ-bắc | Bậc 2 (8×7) | x 20…26; z -20…-13 | (47, -32) | Tây
+5 | Đ-bắc | Bậc 2 (8×7) | x 20…26; z -12…-5 | (47, -16) | Tây
+6 | Đ-nam | Bậc 3 (10×8) | x 20…27; z 3…12 | (48, 16) | Tây
+7 | Nam-tây | Bậc 3 (10×8) | x -20…-11; z 20…27 | (-30, 48) | Bắc
+8 | Nam-tây | Bậc 1 (7×6) | x -10…-4; z 20…25 | (-13, 46) | Bắc
+9 | Nam-đông | Bậc 2 (8×7) | x 3…10; z 20…26 | (14, 47) | Bắc
+10 | T-bắc | Bậc 2 (8×7) | x -27…-21; z -20…-13 | (-47, -32) | Đông
+11 | T-bắc | Bậc 2 (8×7) | x -27…-21; z -12…-5 | (-47, -16) | Đông
+12 | T-nam | Bậc 3 (10×8) | x -28…-21; z 3…12 | (-48, 16) | Đông
+13 | T-nam | Bậc 1 (7×6) | x -26…-21; z 13…19 | (-46, 33) | Đông
+
+Phân bổ: 4 lô bậc 3, 7 lô bậc 2, 3 lô bậc 1 (mã cũ: 5/7/2 – chỉ là phong cách hiển thị VILLAGE_STYLES, không ảnh hưởng game; bảng GAM-6 vẫn dùng bậc 1–4 cho nhà người chơi). Lô thấp hơn 8 ô sâu để chừa vườn sau sát tường.
+4.7 Bốn góc
+Góc | Nội dung | Ô
+Đông–Nam | Chợ 8×10 ô (rot 3, cửa quay Tây) + sân chợ gạch + giếng + 3 đèn | chợ x 20…27, z 18…27; sân x 17…19, z 17…27
+Đông–Bắc | Đồn quân 7×6 ô | x 21…27, z −27…−22
+Tây–Bắc | Chòi canh 3×3 ô, giếng 2×2, 3 cây phong | x −27…−25, z −27…−25
+Tây–Nam | Vườn làng: giếng, 2 bồn hoa, 3 ghế, tượng đứa trẻ cầm đèn + tượng ông lão, 5 cây phong | x −28…−21, z 20…27
+
+4.8 Tường làng và 4 cổng
+
+IMAGE: rId15
+Hình 6. Cổng làng (lập diện chính) và mặt bằng cổng Bắc.
+Phần | Số lượng | Kích thước | Ghi chú
+Vòng tường | 228 ô (chu vi 58×58) | 1 ô dày (2 đv), cao 3 đv, chắn mái răng cưa | ô x hoặc z = −29 hoặc 28
+— đoạn tường thẳng | 176 ô |  | = 228 − 40 (4 cụm cổng) − 12 (4 tháp góc); dài 352 đv
+Tháp cổng | 8 (2 / cổng) | 3×3 ô, cao 6 đv, lỗ châu mai, mái ngói | thò ra ngoài 1 ô
+Cửa cổng | 4 | mở 4 ô (8 đv) = rộng đại lộ | cánh gỗ mở sẵn, xà ngang, 2 đèn lồng cyan #9fe7ed
+Tháp góc | 4 | 3×3 ô | tại 4 góc vòng tường
+Cổng Bắc | x∈[−2,1] tại z=−29 | thế giới z=−57 | tâm (−80,−57)
+Cổng Nam | x∈[−2,1] tại z=28 | thế giới z=57 | tâm (−80,57)
+Cổng Đông | z∈[−2,1] tại x=28 | thế giới x=−23 | tâm (−23,0)
+Cổng Tây | z∈[−2,1] tại x=−29 | thế giới x=−137 | tâm (−137,0)
+
+Chiều cao tường 3 đv, tháp 6 đv là mặc định đề xuất – phải kiểm tra bằng ảnh scene so với chiều cao nhà (toà thị chính extent 16) trong giai đoạn P2. Collider: tường + tháp là hộp cố định; cửa cổng là khoảng trống để NPC và người chơi đi qua (đúng yêu cầu "cổng là lối mở thật").
+5. Lát gạch, mặt cắt đại lộ, lan can
+
+IMAGE: rId16
+Hình 7. (A) mặt cắt đại lộ, (B) lan can đá so với rào gỗ thường, (C) kiểu lát gạch quảng trường.
+Quảng trường: gạch chồng lệch #C9A66B / #C19A5C / #D1B07A (3 sắc nhẹ), mạch #A8814F, viền ngoài 1 hàng gạch tối; 1 ô = 4 hàng × 2 gạch. Nên làm 1 tile texture 32×32 px (atlas pixel, nearest) lặp theo ô để rẻ.
+Đại lộ / R2: đá lát nhạt #D8C79A (giữ buildPavers hiện có để không đổi cảm giác đường), có lề đá xám hai bên.
+Sân chợ: dùng chung texture gạch quảng trường để chợ cảm giác "trung tâm thương mại" gắn với quảng trường.
+6. Cây và hoa
+6.1 Một loài cây: Phong (nature_maple)
+Chọn Phong vì sắc cam–đỏ nổi trên nền xanh của bố cục, khớp với hạt/cây trồng maple_seed đã có trong game; mặc định thay thế: Sồi (nature_oak).
+Dựng 3D low-poly bằng kỹ thuật cây "hero" (1 InstancedMesh, 1–2 biến thể ngẫu nhiên theo seed ô); không dùng billboard.
+Xoá vòng 8 cây/hoa hồng bán kính 55 (realm-world.ts:252). Vườn cây ăn quả ngoài tường (22,68) giữ nguyên (không thuộc "cây trong làng").
+Vị trí | Luật đặt | Số cây
+Quảng trường | 8 hố cây 1×1 ô: mỗi cạnh 2 hố, nằm giữa đèn và bồn hoa góc | 8
+Sân toà thị chính | 2 cây ở hàng ô x=−4 và x=3, z=−14 | 2
+Dải ven đại lộ | mỗi 4 ô một cây, ô dải 1 ô hai bên, so le 2 ô so với đèn | 20
+Dải xanh (giữa công trình công cộng và R2) | 1 cây trên ~1/11 số ô trống (hash theo toạ độ ô để tự nhiên) | 45
+Vườn làng TN | 5 cây | 5
+Góc TB | 3 cây quanh chòi canh + giếng | 3
+Tổng |  | 83
+
+6.2 Hoa ven đường
+Dải hoa 1 ô hai bên 4 đại lộ (ngoài R2), hai bên R2 (phía dải xanh) và hàng ô sát viền quảng trường: 206 ô; mỗi ô 4–6 bông (billboard thấp) → khoảng 1030 instance, chia 1 InstancedMesh cho mỗi loài.
+Ba loài luân phiên theo ô: hoa hồng (nature_rose), bạc hà (nature_mint), chuông xanh (nature_blue_bell_carpet); màu hiển thị trong sơ đồ: hồng/tím/cam.
+Quảng trường lát gạch full nên không có dải hoa trên mặt gạch – chỉ có 4 bồn hoa góc.
+7. Vật trang trí: danh mục và luật đặt
+
+IMAGE: rId17
+Hình 8. Danh mục vật trang trí. Xanh = đã có art/mã; đỏ = cần làm mới.
+Vật | Kích thước | Dạng | Vật liệu / màu | Luật đặt | SL
+Đèn đường | 1×1 ô, cao ≈2,2 đv | 3D + glow | cột #444, chao vàng #F4C430 | Đại lộ: 1/6 ô mỗi bên, so le 3 ô; R2: mép trong mỗi 6 ô; quảng trường 8; sân TT 2; chợ 3 | 44 (đại lộ 17, R2 14, QT 8, sân 2, chợ 3)
+Biển chỉ đường | 1×1 ô, cao ≈2 đv | 3D | cột gỗ #7A4A1E, bảng #C98F4F | Trong cổng (4), ngã tư đại lộ–R2 (4), góc ngoài quảng trường (4), ngoài cổng hướng về ruộng/chuồng (4) | 16
+Bồn hoa lớn | 2×2 ô | 3D | viền đá #9A9A9A, đất #6B4A2B | 4 góc quảng trường, 2 trong vườn làng | 6
+Bồn hoa nhỏ | 1×1 ô | 3D | như trên | trong sân toà thị chính | 2
+Tượng nai nhỏ | 1×1 ô | 3D | đá trắng #D8D4C8 + bệ #A5A096 | 4 đường chéo quanh đài | 4
+Tượng Người Gieo Hạt (thu nhỏ) | 1×1 ô | 3D | đá | hai bên lối vào sân toà thị chính | 2
+Tượng đứa trẻ cầm đèn | 1×1 ô | 3D | đá + đèn cyan | vườn làng | 1
+Tượng ông lão | 1×1 ô | 3D | đá | vườn làng | 1
+Ghế | 2×1 ô | 3D (village_bench) | gỗ | vườn làng | 3
+Giếng | 2×2 ô | 3D (giếng cũ) | đá + mái ngói | NW, vườn làng, sân chợ (3 giếng cũ dời) | 3
+Lề đường | đoạn 1 ô, dày 0,25 ô | 3D | #8B8B8B | mọi biên đường/quảng trường | 510
+Dải hoa | 1 ô | billboard thấp | hồng #E0457B / tím #7A5CD6 / cam #F2A93B | xem 6.2 | 206
+Tường làng | 1 ô, cao 3 đv | 3D | đá #8E8878, mạch #6D6759 | vòng ô −29/28 | 176
+Tháp (cổng + góc) | 3×3 ô, cao 6 đv | 3D | đá #6D6759, mái #8B3A2B | 8 + 4 | 12
+Lan can đá | 1 ô + trụ | 3D | đá #EDEAE0/#B9B4A9 | sân toà thị chính | 30
+
+Biển chỉ đường mặc định chỉ tên: Cổng Bắc → "Rừng Bắc / Chuồng gia súc", Cổng Đông → "Chuồng gia cầm / Vườn cây", Cổng Nam → "Ruộng rau – sợi / Vườn thỏ-sóc", Cổng Tây → "Cối xay / Ruộng lúa" (khớp VILLAGE_DISTRICTS); biển trong làng chỉ "Quảng trường", "Toà thị chính", "Chợ".
+8. Hàng rào của toà thị chính
+ | Hàng rào thường (`furn_fence`) | Lan can toà thị chính (mới)
+Vật liệu | gỗ nâu #8B5A2B | đá sáng #EDEAE0 + trụ #B9B4A9
+Hình dạng | cọc + 2 thanh ngang, thấp | đế đá + con tiện + thanh đỡ + mũ trụ, cao ≈1,1 ô
+Cổng | khoảng trống 1–2 ô | mở 4 ô, 2 trụ cổng cao hơn có mũ
+Mã | painted-fence.ts:3–16, fence-grid.ts:2–5 | mới balustrade-fence.ts cạnh painted-fence.ts, cùng interface; realm-world.ts chọn loại theo kind
+Va chạm | collider panel | collider panel cùng cách, trừ khoảng cổng
+
+9. Tương thích với mã hiện tại và rủi ro
+Vấn đề | Cách xử lý | File
+Đường ngoại ô x=±58 đè lên tường | Dời [58,39,58,69], [58,−39,58,−51], [−58,0,−58,−11] ra x=±62; xoá 3 đoạn trong tường; đường z=0 nối cổng Đông/Tây (kéo dài tới x=60/−62); đường x=0 qua cổng Nam; thêm 1 đoạn ngắn ra phía Bắc cổng Bắc | village-streets.ts:1
+Điểm dịch vụ cố định | Tính lại bằng "điểm trước cửa" (bảng 4.3); phân bón (−57,−26) chuyển ra x≈−66 ngoài cổng Tây | village-commerce.ts:5–12
+Nhà người chơi trong làng | Giữ fitPublicVillage – công trình công cộng mới có vị trí cố định nên lô trống của nhà dân luôn nằm trong 14 lô; kiểm tra chồng với min-gap | origin-village-design.ts:37,41–51
+Truy cập đường (route) | checkVillageStreetAccess phải thấy mọi cửa công trình nối được tới đại lộ/R2; cổng tường là khoảng trống 4 ô | village-streets.ts:36
+Địa hình bậc | Tường trong vùng phẳng ≤58; tháp thò ra ngoài 1 ô: chấp nhận | village-ground.ts:5–16
+Camera scene town-wide | Tâm (−80,0) z=25 hiện lệch xuống Nam; nên đặt z=0 và zoom 80→ ~62 để thấy trọn tường | scene-review-v32.ts:94,119,128–131
+NPC / hoạt động | Cập nhật toạ độ NPC :273–275 và villageActivities :74–108 theo công trình mới | realm-world.ts
+Hiệu năng | Tất cả InstancedMesh: tường ~176 + tháp 12, lề 510, cây 83, đèn 44, hoa ~1030 instance → < 20 draw call thêm; giữ ≥55 FPS; đo trước/sau từng phase | —
+Bundle | public/openworld/chunks-*.js được sinh lại bởi npm run openworld:build; không sửa tay | —
+Kiểm tra hiện có | npm run openworld:check (gồm check-world-connectivity.mjs, check-handcrafted-sites.mjs), npm test, npm run mmo:check | package.json
+
+10. Kế hoạch triển khai theo giai đoạn
+Mỗi giai đoạn = một commit, không cờ tính năng, bản cũ bị xoá trong cùng commit (hướng GAM-5). Sau mỗi giai đoạn: npm run openworld:check, npm test, chụp scene=town-wide (đợi địa hình dựng xong) và đo FPS.
+Giai đoạn | Việc | File chính | Kiểm tra
+P0 Dữ liệu bố cục | Một nguồn sự thật village-layout.ts (hằng số ô, tileToUnit, danh sách công trình/lô nhà). Đổi ORIGIN_VILLAGE_FOUNTAIN→(0,0), ORIGIN_SHOP_PLAN, HOUSING; cập nhật village-districts.ts, village-civic.ts, village-commerce.ts, NPC; test tự động (không chồng, đúng toạ độ) | origin-village-design.ts:4,12–24,33; village-districts.ts:5–15; village-civic.ts; village-commerce.ts:5–12; realm-world.ts:273–275 | test mới village-layout.test.mjs
+P1 Đường, quảng trường, lề | Viết lại originVillageStreetPlan theo layout; texture gạch; lề đường; dời đường ngoại ô | village-streets.ts:1,44–54; base-dressing-view.ts:5–13; realm-world.ts:262–263; mới village-curb.ts | check-world-connectivity; ảnh quảng trường
+P2 Tường + 4 cổng | Mesh tường, tháp, cổng, collider; bỏ gate-p2; điều chỉnh ground/clearance/foundations | mới village-wall.ts; realm-world.ts:255; village-ground.ts; village-clearance.ts; village-foundations.ts | đi qua được cả 4 cổng; FPS
+P3 Lan can toà thị chính | Loại rào mới + chọn theo kind | mới balustrade-fence.ts; realm-world.ts:204–212,265–270; fence-grid.ts | ảnh sân; collider cổng 4 ô
+P4 Cây phong + hoa | Cây 3D một loài, dải hoa; bỏ vòng cây r=55 | mới village-flora.ts; realm-world.ts:252 | đếm = 83 cây / 206 ô hoa
+P5 Trang trí | Đèn 3D, biển chỉ đường, bồn hoa, tượng, ghế; chuyển bảng tin/bia/giá cá | mới village-decor.ts; civic-lamp.ts; realm-world.ts:253,254 | đếm từng loại theo bảng mục 7
+P6 Dọn dẹp + di trú + kiểm | Giếng dời; kiểm fitPublicVillage; checkVillageStreetAccess; cập nhật scripts; camera scene; đo FPS | realm-world.ts:251; origin-village-design.ts:37,41–51,54; village-streets.ts:36; scene-review-v32.ts; scripts/check-*.mjs | toàn bộ bộ kiểm; ảnh trước–sau
+
+11. Prompt để dán cho GPT
+Bạn là kỹ sư game cho repo TowerDefenseWeb (Rừng Khởi Nguyên). Nhiệm vụ GAM-7: dựng lại cấu trúc làng Bến Lau theo tài liệu "Thiết kế lại cấu trúc làng".RÀNG BUỘC CHUNG- Mỗi giai đoạn P0…P6 là MỘT commit riêng, thông điệp tiếng Việt, nêu giai đoạn.- KHÔNG dùng feature flag / cờ cấu hình; thay thế trực tiếp, xoá mã và art cũ không còn dùng trong cùng commit.- Không ghi đè file lore gốc. Art tham chiếu chỉ để lấy phong cách.- Hướng 3D của GAM-5: mesh thấp-đa-giác thủ tục, atlas pixel nearest-filter, InstancedMesh, mục tiêu ≥55 FPS.- Lưới: 1 ô = 2×2 đơn vị; hướng 0=Nam(+z),1=Đông,2=Bắc,3=Tây. Toạ độ cục bộ làng: thế giới x = −80 + x.- Sau mỗi giai đoạn chạy: npm run mmo:check, npm run openworld:check, npm test; chụp /openworld-scenes.html?scene=town-wide (đợi địa hình dựng xong).BỐ CỤC ĐÍCH (ô; gốc (0,0) = góc ô tâm làng)- Tường: vòng ô x/z = −29 và 28, dày 1 ô, cao 3 đv. 4 cổng mở 4 ô tại x∈[−2,1] (Bắc z=−29, Nam z=28) và z∈[−2,1] (Tây x=−29, Đông x=28), mỗi cổng có 2 tháp 3×3 ô cao 6 đv; 4 tháp góc 3×3.- Quảng trường: ô [−8,7]² lát gạch (256 ô). Đài phun nước: ô [−2,1]² (tâm 0,0).- Toà thị chính 6×5 ô x∈[−3,2], z∈[−15,−11], hướng Nam; sân x∈[−5,4], z∈[−17,−9] với lan can đá (loại rào MỚI, không phải furn_fence), cổng sân mở 4 ô ở z=−9.- Đại lộ rộng 4 ô trên hai trục: Bắc x∈[−2,1] z −28…−19; Nam z 8…27; Đông x 8…27; Tây x −28…−9. Vành R2 2 ô: ô −20,−19 và 18,19 (Đông/Nam kết thúc ở sân chợ). Hai làn 3 ô x∈[−8,−6], [5,7] z −18…−9; lối ngang z=−18.- Công trình quanh quảng trường: bệnh viện x −13…−9 z −14…−10; nhà hàng x 8…13 z −14…−10; vũ khí x 9…11 z −7…−4 (cửa Tây); dụng cụ x 9…11 z 3…6 (cửa Tây); tạp hóa x 9…12 z 9…11 (cửa Bắc); kho x −12…−10 z −7…−4 (cửa Đông); hạt x −12…−10 z 3…6 (cửa Đông); lò x −12…−11 z 9…10; nhà thờ x −9…−4 z 9…14 (cửa Bắc); hội x 3…8 z 9…13 (cửa Bắc).- Góc: chợ x 20…27 z 18…27 (cửa Tây) + sân chợ x 17…19 z 17…27; đồn quân x 21…27 z −27…−22; chòi canh x −27…−25 z −27…−25; vườn làng x −28…−21 z 20…27.- 14 nhà dân theo bảng lô trong tài liệu (mục 4.6), giữ thứ tự index Bắc→Đông→Nam→Tây; vẫn đi qua fitPublicVillage.- Cây: MỘT loài duy nhất – Phong (nature_maple), 3D, theo luật mục 6. Hoa: dải 1 ô ven đại lộ/R2/viền quảng trường, 3 loài luân phiên.- Trang trí: đèn, biển chỉ đường, bồn hoa, tượng nhỏ, ghế, lề đường theo mục 7 (số lượng phải khớp bảng: đèn 44, biển 16, cây 83, ô hoa 206, lề 510).- Dời đường ngoại ô: các đoạn dọc x=±58 → x=±62; xoá các đoạn trong tường; đường z=0 và x=0 đi qua cổng.GIAI ĐOẠNP0 Dữ liệu bố cục: tạo src/openworld/village-layout.ts (một nguồn sự thật), cập nhật origin-village-design.ts (ORIGIN_VILLAGE_FOUNTAIN, ORIGIN_SHOP_PLAN, HOUSING), village-districts.ts, village-civic.ts, village-commerce.ts (điểm trước cửa), toạ độ NPC trong realm-world.ts. Thêm test/village-layout.test.mjs: không chồng ô, đúng toạ độ, 4 cổng, đài ở (0,0).P1 Đường/quảng trường/lề: viết lại originVillageStreetPlan; texture gạch; village-curb.ts; dời đường ngoại ô.P2 Tường + 4 cổng: village-wall.ts (mesh, collider, cửa mở), gỡ gate-p2, chỉnh village-ground/clearance/foundations nếu cần.P3 Lan can toà thị chính: balustrade-fence.ts + chọn loại theo kind trong realm-world.ts.P4 Cây Phong + hoa: village-flora.ts; gỡ vòng cây r=55.P5 Trang trí: village-decor.ts (đèn 3D, biển chỉ đường, bồn hoa, tượng, ghế); chuyển bảng tin/bia/giá cá.P6 Dọn dẹp: dời giếng, kiểm fitPublicVillage và checkVillageStreetAccess, cập nhật scripts kiểm tra, camera scene town-wide, đo FPS.BÁO CÁO CUỐI MỖI GIAI ĐOẠN: hash commit, file đã đổi, kết quả 3 lệnh kiểm tra, ảnh scene, FPS trước/sau.CÂU HỎI MỞ: nếu gặp điểm chưa rõ, dùng mặc định ghi trong mục 12 của tài liệu và ghi chú vào commit.
+12. Câu hỏi mở và mặc định
+# | Câu hỏi | Mặc định đã dùng
+1 | Loài cây duy nhất: Phong hay Sồi? | Phong (khớp maple_seed)
+2 | Mở cổng 4 ô và tháp 3×3? | Có – bằng đúng bề rộng đại lộ
+3 | Chợ ở góc nào? | Đông–Nam; góc ĐB đồn quân, TB chòi canh, TN vườn làng
+4 | Đài phun nước cỡ? | 4×4 ô (8×8 đv)
+5 | Quảng trường cỡ? | 16×16 ô
+6 | Tường làng và nông trại? | Tường 1 ô dày; ruộng/chuồng/cối xay nằm ngoài tường, đi qua cổng
+7 | Rào toà thị chính? | Lan can đá + trụ
+8 | Kiểu gạch? | Chồng lệch 3 sắc
+9 | Có dời nhà người chơi theo bố cục mới không? | Không – fitPublicVillage lo; 14 lô nhà dân giữ chỗ
+10 | Chiều cao tường/tháp? | 3 và 6 đv; chỉnh theo ảnh ở P2
+11 | Tên tượng nhỏ (đứa trẻ cầm đèn, ông lão)? | Tạm gọi như vậy; đổi theo lore nếu anh muốn
+12 | Cho phép cổng làng đóng về đêm? | Không – cánh gỗ luôn mở
+
+Phụ lục A. Kiểm tra tự động của bố cục
+Số đối tượng bố cục: 34 (công trình, khu, 14 lô nhà). Kiểm tra chồng nhau và đè lên đường: 0 lỗi.
+Kiểm tra trang trí: không có hai vật trang trí cùng ô; tượng/đèn/cây/biển không đè lên công trình hoặc đường (trừ biển ngã tư trên ô dải).
+Kiểm tra toạ độ: mọi ô nằm trong [−28,27]² (khu trong tường) trừ tường/tháp/biển ngoài cổng.
+Ô đất dùng: công trình + lô nhà 1245 ô; đường+quảng trường 903 ô; phần còn lại là dải xanh, vườn sau.
+Phụ lục B. Tệp liên quan trong thư mục làm việc
+/workspace/gam1/village/vlayout.py, vdecor.py – dữ liệu bố cục và luật đặt trang trí (nguồn của mọi bảng/con số)
+/workspace/gam1/village/vfig.py, vfig2.py – sinh hình
+/workspace/gam1/village/fig/ – 8 hình dùng trong tài liệu
+/workspace/gam1/village/snap/ – bản chụp mã src/openworld và art tham khảo (chỉ đọc)
+

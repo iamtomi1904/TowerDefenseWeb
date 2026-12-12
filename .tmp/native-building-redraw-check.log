@@ -1,0 +1,19 @@
+✔ all building images retain their proportions without folding roofs or shearing walls (6.8582ms)
+✔ ground alignment preserves house coordinates and parent scale; goddess and round fixtures stay untouched (3.3919ms)
+✔ civic definitions use separate approved-style art and select all four saved orientations (1.5386ms)
+✔ each baked civic view is distinct, padded, binary-transparent, and has an exactly matching normal alpha (2185.0359ms)
+✔ all three farm pens resolve four dedicated views through the same player and village architecture (2.1117ms)
+✔ farm infrastructure has dedicated icon art with all four saved orientations (0.2844ms)
+✔ well inventory uses the shared four-view village art (0.1233ms)
+✔ production stations use shared four-view art in both packed and original recipe icons (0.2418ms)
+✔ house interaction stands outside the grounded front wall at every tier and facing (1.4356ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (1.0042ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (0.2515ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2682.4843

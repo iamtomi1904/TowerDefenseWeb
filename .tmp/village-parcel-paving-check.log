@@ -1,0 +1,22 @@
+✔ civic courtyard paving stays within its authored parcel and off village roads (2.8235ms)
+✔ one complete two-unit terrain tile contains four staggered courses and two bricks across (2.5878ms)
+✔ brick surface fills its authored ground rectangles without half-unit shifts or unit seams (33.1115ms)
+✔ dark outside course runs only around each civic rectangle, never around each unit cell (1.0033ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (3.2519ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (23.1658ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (5.1764ms)
+✔ road curbs match the 510 exposed tile edges from the design (2.3054ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (9.1591ms)
+✔ street flora is bounded, unique and uses the documented population by district (9.7025ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (116.5072ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (14.6347ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (118.8ms)
+✔ three authored well alcoves use one draw and retain their world positions (5.1391ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 772.7541

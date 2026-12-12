@@ -1,0 +1,38 @@
+✔ 25 compact public yards keep distinct footprints, inner services and outer residences (22.8258ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (20.6469ms)
+✔ public yards adapt around legacy owned homes instead of placing a new building over them (21.8905ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (22.9536ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (51.6896ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (23.6807ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (2.3402ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (700.9246ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (10.542ms)
+✔ preview keyboard input matches screen directions with no diagonal speed boost (16.999ms)
+✔ bold terrain grid follows terrain heights and stays one cached draw when toggled (12.7565ms)
+✔ maple relief preserves its authored broad silhouette without a round revolved crown (116.3374ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (19.8672ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (133.2818ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (27.7272ms)
+✔ road curbs match the 510 exposed tile edges from the design (19.9442ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (67.0934ms)
+✔ street flora is bounded, unique and uses the documented population by district (73.9155ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (603.7847ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (98.5925ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (541.2146ms)
+✔ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (10.2307ms)
+✔ residential area and all public districts share one dry level terrace (649.6578ms)
+✔ streets connect both sides of a fenced courtyard through its actual gate (86.5677ms)
+✔ upgraded village paving has no missing stones and uses one instanced draw (14.6787ms)
+✔ final street validation detects a physical fence left across an otherwise painted road (1.9101ms)
+✔ planning places services inside and residences outside, with distinct land parcels (40.1772ms)
+✔ planned street fragments reconnect around a building instead of becoming driveway islands (143.2065ms)
+✔ every outskirts road and its walking shoulders share the village terrace (147.0536ms)
+✔ village expansion reserves the beacon sanctuary instead of leveling or clearing it (1.4916ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4100.8361

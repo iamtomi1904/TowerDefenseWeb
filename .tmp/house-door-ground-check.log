@@ -1,0 +1,22 @@
+✔ council opening clears a normal character across all eight units, including the boundary lanes (18.3943ms)
+✔ maple variants are deterministic per tile/seed and never enlarge the authored footprint (17.0355ms)
+✔ house interaction stands outside the grounded front wall at every tier and facing (3.4451ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (3.6977ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (0.4308ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (3.2187ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (22.0193ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (6.8895ms)
+✔ road curbs match the 510 exposed tile edges from the design (2.4546ms)
+✔ fountain and statue colliders do not punch holes in the finished plaza paving (9.5996ms)
+✔ street flora is bounded, unique and uses the documented population by district (10.2681ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (82.0796ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (15.4501ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (132.5755ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 744.8192

@@ -1,0 +1,26 @@
+✔ village and player lamp definitions use one registered four-view sprite family (1.4692ms)
+✔ emissive masks cover only the cyan glass and never spill outside the actual lamp (109.3324ms)
+✔ lamp glass has a modest daytime emission and brightens for the same night hours as its ward (1.4898ms)
+✔ public crops are persistent shared farm plots, seeded once, harvest into public rather than player stock (12.2842ms)
+✔ public animal pens respect shared capacity and never respawn animals on streaming or reload (4.8974ms)
+✔ public water is a bounded daily well allocation, not free per frame, and no well makes no water (1.7619ms)
+✔ session saves public assets separately, rejects farming them, and recruitment transfers a worker only on success (17.8379ms)
+✔ public processing needs a real processor and recruitment does not respawn that worker on reload (1.1765ms)
+✔ public pens keep products in the pen when no rancher remains (0.6386ms)
+✔ public small-animal nursery produces real wool and seeds without duplicating its herd after reload (1.9015ms)
+✔ registered civic services operate before fields or pens stream in, and paid jobs survive reload (0.8827ms)
+✔ relocating legacy public pens preserves herd identity, products and trough stores without seeding again (1.8923ms)
+✔ eight gate sentries and four patrols coexist with a quest-free plaza crowd (2.0255ms)
+✔ dancer performs fifteen seconds and rests ten; music stops for the resting interval (0.3096ms)
+✔ canopies stay outside building parcels with a full tile of clearance (12.4179ms)
+✔ window lighting switches at eighteen and twenty-three (0.3279ms)
+✔ ambient waypoint loops remain routable on streets and accept the actual A* endpoint (153.7731ms)
+✔ expanded working fields and six independent herds survive streaming and saving (11.45ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 673.4095

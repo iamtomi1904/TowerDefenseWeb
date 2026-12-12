@@ -1,0 +1,20 @@
+✔ saved homes block every wall corner while leaving their door approach open (7.5935ms)
+✔ large civic buildings block their visible body instead of a single tiny centre point (8.8383ms)
+✔ pen footprints and open workbenches do not become solid blocks around the animals or interaction spot (0.3061ms)
+✔ grounded rectangular buildings block all painted wall corners and leave the real frontage accessible (1.2419ms)
+✔ house upgrade phases sum exactly to the full tier costs (1.8074ms)
+✔ upgrading in place survives save and preserves interior identity, positions and chest stock (18.2605ms)
+✔ cancelling an upgrade never changes the existing house and refunds only delivered materials (1.2895ms)
+✔ four registered orientations survive completed houses and save, and change the actual door (23.9422ms)
+✔ a second completed house keeps its residence ID rather than inheriting the project ID (5.7603ms)
+✔ house interaction stands outside the grounded front wall at every tier and facing (1.6214ms)
+✔ every original village public yard resolves painted architecture and a doorway facing its selected view (1.0728ms)
+✔ owned original homes and homes outside Ben Lau keep their tier-specific exterior and original facing (0.2422ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 629.1373

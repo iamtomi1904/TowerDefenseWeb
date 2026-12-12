@@ -1,0 +1,140 @@
+✖ 25 compact public yards keep distinct footprints, inner services and outer residences (5.2429ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (3.58ms)
+✖ public yards adapt around legacy owned homes instead of placing a new building over them (15.2676ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (3.9259ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (12.6261ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (6.5128ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (1.3837ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (157.8123ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (0.998ms)
+✖ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (10.1529ms)
+✔ residential area and all public districts share one dry level terrace (135.9173ms)
+✔ streets connect both sides of a fenced courtyard through its actual gate (23.3183ms)
+✔ upgraded village paving has no missing stones and uses one instanced draw (5.2812ms)
+✔ final street validation detects a physical fence left across an otherwise painted road (0.9398ms)
+✖ planning places services inside and residences outside, with distinct land parcels (3.4705ms)
+✔ planned street fragments reconnect around a building instead of becoming driveway islands (31.3214ms)
+✖ every outskirts road and its walking shoulders share the village terrace (16.2744ms)
+✔ village expansion reserves the beacon sanctuary instead of leveling or clearing it (0.6006ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 13
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 906.0724
+
+✖ failing tests:
+
+test at tests\openworld-map-village-upgrade.test.mjs:18:1
+✖ 25 compact public yards keep distinct footprints, inner services and outer residences (5.2429ms)
+  AssertionError [ERR_ASSERTION]: 0: -2.8019609728144292
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-map-village-upgrade.test.mjs:19:155)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\openworld-map-village-upgrade.test.mjs:28:1
+✖ public yards adapt around legacy owned homes instead of placing a new building over them (15.2676ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(villageMinimumGap(fitted)>=1)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-map-village-upgrade.test.mjs:29:222)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\openworld-village-renewal.test.mjs:12:1
+✖ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (10.1529ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(villageMinimumGap(yards)>=1)
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-village-renewal.test.mjs:13:76)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\openworld-village-renewal.test.mjs:41:1
+✖ planning places services inside and residences outside, with distinct land parcels (3.4705ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   door: {
+  +     x: 0,
+  +     z: -19
+  +   },
+      kind: 'town_hall',
+      name: 'Tòa thị chính',
+      rotation: 0,
+  +   tiles: [
+  +     -3,
+  +     -15,
+  +     2,
+  +     -11
+  +   ],
+      x: 0,
+  +   z: -25
+  -   z: 0
+    }
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-village-renewal.test.mjs:43:86)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'town_hall', name: 'Tòa thị chính', tiles: [ -3, -15, 2, -11 ], rotation: 0, x: 0, z: -25, door: { x: 0, z: -19 } },
+    expected: { kind: 'town_hall', name: 'Tòa thị chính', x: 0, z: 0, rotation: 0 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\openworld-village-renewal.test.mjs:56:1
+✖ every outskirts road and its walking shoulders share the village terrace (16.2744ms)
+  AssertionError [ERR_ASSERTION]: road -74,0,60,0 at 124
+  
+  0.85 !== 1.7
+  
+      at TestContext.<anonymous> (file:///D:/New%20world/TowerDefenseWeb/tests/openworld-village-renewal.test.mjs:58:183)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0.85,
+    expected: 1.7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

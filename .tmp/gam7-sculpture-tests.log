@@ -1,0 +1,34 @@
+✔ 25 compact public yards keep distinct footprints, inner services and outer residences (6.0268ms)
+✔ public exterior migration leaves owned coordinates, interiors and occupied rooms intact (11.5994ms)
+✔ public yards adapt around legacy owned homes instead of placing a new building over them (4.9779ms)
+✔ every shop offer points to a real resource or durable gear, and failed purchases never charge (9.9062ms)
+✔ shop daily quota, livestock ownership and depot gear survive reload without duplicate rewards (24.3596ms)
+✔ bounties pay once a day and compost consumes an actual bag item on a planted plot (18.2356ms)
+✔ district details never reveal unexplored footprints and every authored site has a bounded FX design (4.0821ms)
+✔ the expanded public services stand on dry level courtyards across five world seeds (406.0613ms)
+✔ an unrelated owned residence does not scatter the authored village; moved lots and vendors remain on their grid (4.5711ms)
+✔ GAM-7 buildings, house lots and road tiles never overlap (12.5604ms)
+✔ all four gates have an unobstructed eight-unit opening through the masonry (68.0506ms)
+✔ council stone balustrade has thirty panels and a real four-tile gate (3.6425ms)
+✔ road curbs match the 510 exposed tile edges from the design (11.421ms)
+✔ street flora is bounded, unique and uses the documented population by district (28.0936ms)
+✔ public front doors and four gates connect around physical masonry and building bodies (255.8917ms)
+✔ decorations and flower strips leave buildings, private parcels and other furnishings clear (60.9067ms)
+✔ small statues, benches and roofed wells are finite volumetric geometry in bounded batches (416.9379ms)
+✔ same house type uses one exact size across all seeds; distinct tiers keep distinct sizes (8.8031ms)
+✔ residential area and all public districts share one dry level terrace (314.2297ms)
+✔ streets connect both sides of a fenced courtyard through its actual gate (47.9624ms)
+✔ upgraded village paving has no missing stones and uses one instanced draw (7.6266ms)
+✔ final street validation detects a physical fence left across an otherwise painted road (1.1125ms)
+✔ planning places services inside and residences outside, with distinct land parcels (11.9347ms)
+✔ planned street fragments reconnect around a building instead of becoming driveway islands (54.1509ms)
+✔ every outskirts road and its walking shoulders share the village terrace (72.1412ms)
+✔ village expansion reserves the beacon sanctuary instead of leveling or clearing it (1.4777ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2134.2015

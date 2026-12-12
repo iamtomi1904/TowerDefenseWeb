@@ -1,0 +1,25 @@
+✔ public crops are persistent shared farm plots, seeded once, harvest into public rather than player stock (13.7516ms)
+✔ public animal pens respect shared capacity and never respawn animals on streaming or reload (3.2978ms)
+✔ public water is a bounded daily well allocation, not free per frame, and no well makes no water (2.9936ms)
+✔ session saves public assets separately, rejects farming them, and recruitment transfers a worker only on success (14.3878ms)
+✔ public processing needs a real processor and recruitment does not respawn that worker on reload (1.7789ms)
+✔ public pens keep products in the pen when no rancher remains (1.4939ms)
+✔ public small-animal nursery produces real wool and seeds without duplicating its herd after reload (3.7941ms)
+✔ registered civic services operate before fields or pens stream in, and paid jobs survive reload (4.6047ms)
+✔ relocating legacy public pens preserves herd identity, products and trough stores without seeding again (2.3043ms)
+✔ eight gate sentries and four patrols coexist with a quest-free plaza crowd (2.2178ms)
+✔ dancer performs fifteen seconds and rests ten; music stops for the resting interval (0.3204ms)
+✔ canopies stay outside building parcels with a full tile of clearance (12.2644ms)
+✔ window lighting switches at eighteen and twenty-three (0.3209ms)
+✔ ambient waypoint loops remain routable on streets and accept the actual A* endpoint (188.2218ms)
+✔ expanded working fields and six independent herds survive streaming and saving (16.8158ms)
+✔ every field cell stays inside its fence and leaves a clear southern entrance aisle (0.5073ms)
+✔ obsolete public plots refund seeds and ripe produce only once when clearing old road overflow (1.1888ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 857.9427
