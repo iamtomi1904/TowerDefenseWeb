@@ -31,9 +31,54 @@ namespace Fixcel25D{public partial class PixelGame{
   Row("Vật phẩm · ngày "+day,"Nhập","Xuất","Chênh lệch");
   foreach(var f in rows)Row(Catalog.Name(f.id),f.received.ToString(),f.spent.ToString(),(f.received-f.spent).ToString("+0;-0;0"));
  }
+ int warehouseFilter,warehouseLot=2;
+ static readonly string[] stockFilters={"Tất cả","Trong túi","Trong kho","Hết hạn ≤ 1 ngày"};
+ static readonly string[] stockLotLabels={"1 món","5 món","10 món"};
+ static readonly int[] stockLots={1,5,10};
+ readonly System.Collections.Generic.List<(string id,string name,int bag,int stored,double? days)> stockRows=new();
  void DrawSettlementStock(){
   DrawStockReport(Settlement.Ledger,"Kho lãnh địa",ref privateReportDay);
-  GUILayout.Label("Thời gian bảo quản ×"+(1/SettlementFoodPreservation).ToString("0")+" · Dùng lô cũ trước.");GUILayout.Label("Kho lãnh địa · Ngân khố "+Settlement.Treasury+" đồng");GUILayout.BeginHorizontal();if(GUILayout.Button("Nộp 100 đồng"))TransferSettlementMoney(100,true);if(GUILayout.Button("Rút 100 đồng"))TransferSettlementMoney(100,false);GUILayout.EndHorizontal();bool near=NearSettlementWarehouse();
- if(!near)GUILayout.Label("Đến kho trung tâm để gửi/rút vật phẩm.");
- else DrawSettlementGear();foreach(var id in Settlement.ResourceIds){int carried=Bag.Count(id),stored=Settlement.Stored(id);if(carried==0&&stored==0)continue;GUILayout.BeginHorizontal();var remaining=Settlement.Food.RemainingDays(id,SettlementFoodPreservation);GUILayout.Label(Catalog.Name(id)+" · Túi "+carried+" · Kho "+stored+(remaining.HasValue?" · còn "+remaining.Value.ToString("0.0")+" ngày":""));if(near&&GUILayout.Button("Gửi 10",GUILayout.Width(80)))Say(TransferSettlementStock(id,10,true));if(near&&GUILayout.Button("Rút 10",GUILayout.Width(80)))Say(TransferSettlementStock(id,10,false));GUILayout.EndHorizontal();}}
+  double factor=SettlementFoodPreservation;
+  GUILayout.Label("Thời gian bảo quản ×"+(1/factor).ToString("0.#")+" · Dùng lô cũ trước.");
+  GUILayout.Label("Ví "+Housing.Wallet+" đồng · Ngân khố "+Settlement.Treasury+" đồng");
+  GUILayout.BeginHorizontal();
+  if(GUILayout.Button("Nộp 100 đồng"))TransferSettlementMoney(100,true);
+  if(GUILayout.Button("Rút 100 đồng"))TransferSettlementMoney(100,false);
+  GUILayout.EndHorizontal();
+  bool near=NearSettlementWarehouse();
+  if(!near)GUILayout.Label("Đến kho trung tâm để gửi/rút vật phẩm.");
+  else DrawSettlementGear();
+  warehouseFilter=GUILayout.Toolbar(warehouseFilter,stockFilters);
+  if(near)warehouseLot=GUILayout.Toolbar(warehouseLot,stockLotLabels);
+  int lot=stockLots[warehouseLot];
+  stockRows.Clear();
+  foreach(var id in Settlement.ResourceIds){
+   int carried=Bag.Count(id),stored=Settlement.Stored(id);
+   if(carried==0&&stored==0||warehouseFilter==1&&carried==0||warehouseFilter==2&&stored==0)continue;
+   var days=Settlement.Food.RemainingDays(id,factor);
+   if(warehouseFilter==3&&(!days.HasValue||days.Value>1||stored==0))continue;
+   stockRows.Add((id,Catalog.Name(id),carried,stored,days));
+  }
+  stockRows.Sort((a,b)=>{
+   int order=(a.days??double.MaxValue).CompareTo(b.days??double.MaxValue);
+   return order!=0?order:string.Compare(a.name,b.name,StringComparison.CurrentCulture);
+  });
+  if(stockRows.Count==0)GUILayout.Label(warehouseFilter==3?"Không có lô nào sắp hết hạn.":"Không có vật phẩm phù hợp.");
+  foreach(var row in stockRows){
+   GUILayout.BeginHorizontal();
+   string expiry=row.days.HasValue?" · còn "+(row.days.Value<=1?(row.days.Value*24).ToString("0.#")+" giờ":row.days.Value.ToString("0.0")+" ngày"):"";
+   GUILayout.Label(row.name+" · Túi "+row.bag+" · Kho "+row.stored+expiry,label);
+   if(near){
+    bool enabled=GUI.enabled;
+    int send=Math.Min(lot,Math.Min(row.bag,100000000-row.stored));
+    int take=Math.Min(lot,Math.Min(row.stored,Bag.Room(row.id)));
+    GUI.enabled=enabled&&send>0;
+    if(GUILayout.Button("Gửi "+send,GUILayout.Width(80)))Say(TransferSettlementStock(row.id,send,true));
+    GUI.enabled=enabled&&take>0;
+    if(GUILayout.Button("Rút "+take,GUILayout.Width(80)))Say(TransferSettlementStock(row.id,take,false));
+    GUI.enabled=enabled;
+   }
+   GUILayout.EndHorizontal();
+  }
+ }
 }}
