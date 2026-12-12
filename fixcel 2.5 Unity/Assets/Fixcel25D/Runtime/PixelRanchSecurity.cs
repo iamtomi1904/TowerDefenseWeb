@@ -86,7 +86,7 @@ namespace Fixcel25D {
    foreach(var h in houseDoors.doors)if(h.profile!="cellar"&&h.profile!="residents")yield return HomeTarget(h);
   }
   void RestoreBuildingWear(){
-   homeTargets.Clear();wearCheckedDay=-1;
+   homeTargets.Clear();repairPage=0;wearCheckedDay=-1;
    var saved=new Dictionary<string,BuildingWear>();
    foreach(var w in State.buildingWear??Array.Empty<BuildingWear>())if(!string.IsNullOrEmpty(w?.id))saved[w.id]=w;
    void Restore(string id,PlacedStation b){
@@ -120,10 +120,13 @@ namespace Fixcel25D {
     b.weatherWearDay=State.day;b.condition=Math.Max(10,StationHealth(b)-2);
    }
   }
-  string RepairOutdoorStation(PlacedStation b){
+  static bool WithinRepairReach(PlacedStation b,Vector3 player){
+   if(Math.Abs(b.y-player.y)>1.5)return false;
    var f=SourceBuildingFootprints.Get(b.kind,b.rotation);
-   if(OutsideUnavailable||State.health<=0||Math.Abs(b.y-Position.y)>1.5||
-     WebMath.Hypot(Math.Max(0,Math.Abs(Position.x-b.x)-f.width/2),Math.Max(0,Math.Abs(Position.z-b.z)-f.depth/2))>5)
+   return WebMath.Hypot(Math.Max(0,Math.Abs(player.x-b.x)-f.width/2),Math.Max(0,Math.Abs(player.z-b.z)-f.depth/2))<=5;
+  }
+  string RepairOutdoorStation(PlacedStation b){
+   if(OutsideUnavailable||State.health<=0||!WithinRepairReach(b,Position))
     return "Đến gần công trình ngoài trời, cùng bậc đất để sửa.";
    int health=StationHealth(b);
    if(health>=100)return "Công trình còn nguyên vẹn.";
@@ -134,10 +137,35 @@ namespace Fixcel25D {
    b.condition=Math.Min(100,health+25);State.stamina-=3;Bag.Wear(tool.uid,1);Save();
    return "Đã sửa "+RepairName(b)+" · độ bền "+b.condition+"%.";
   }
+  readonly List<(PlacedStation target,double distance)> repairRows=new();
+  int repairPage;
   void DrawStationRepairs(){
+   const int pageSize=8;
+   var player=Position;
+   repairRows.Clear();
    foreach(var b in RepairTargets()){
-    if(StationHealth(b)>=100)continue;
-    if(GUILayout.Button("Sửa "+RepairName(b)+" · "+Math.Round(b.x)+", "+Math.Round(b.z)+" · "+StationHealth(b)+"% · 2 gỗ, 1 đá"))Say(RepairOutdoorStation(b));
+    if(StationHealth(b)<100)repairRows.Add((b,WebMath.Hypot(player.x-b.x,player.z-b.z)));
+   }
+   if(repairRows.Count==0){repairPage=0;return;}
+   repairRows.Sort((a,b)=>a.distance.CompareTo(b.distance));
+   int last=(repairRows.Count-1)/pageSize;
+   repairPage=Math.Clamp(repairPage,0,last);
+   GUILayout.Label("Bảo trì · "+repairRows.Count+" công trình · gần nhất trước",title);
+   GUILayout.Label("Búa đá · 2 gỗ, 1 đá, 3 thể lực mỗi lần sửa",label);
+   int first=repairPage*pageSize;
+   for(int i=first;i<Math.Min(first+pageSize,repairRows.Count);i++){
+    var (b,distance)=repairRows[i];
+    string info=RepairName(b)+" · "+StationHealth(b)+"% · "+Math.Round(distance)+" bước ("+Math.Round(b.x)+", "+Math.Round(b.z)+")";
+    if(WithinRepairReach(b,player)){
+     if(GUILayout.Button(info+" · Sửa lên "+Math.Min(100,StationHealth(b)+25)+"%"))Say(RepairOutdoorStation(b));
+    }else GUILayout.Label(info+(Math.Abs(player.y-b.y)>1.5&&distance<6?" · Đến cùng bậc đất":" · Đến gần để sửa"),label);
+   }
+   if(last>0){
+    GUILayout.BeginHorizontal();
+    if(GUILayout.Button("‹ Trước"))repairPage=Math.Max(0,repairPage-1);
+    GUILayout.Label((repairPage+1)+" / "+(last+1));
+    if(GUILayout.Button("Sau ›"))repairPage=Math.Min(last,repairPage+1);
+    GUILayout.EndHorizontal();
    }
   }
   void RaidPrivatePen(RanchPenState p){
