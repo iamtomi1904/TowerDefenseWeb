@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {root,load} from './web-export-runtime.mjs';
+const {SurvivalState,GEAR}=await load('survival');const pack=o=>Object.entries(o).filter(([,count])=>count>0).map(([id,count])=>({id,count}));
+const definitions=Object.entries(GEAR).map(([id,g])=>({id,durability:g.durability,station:g.station===true?'workbench':String(g.station),cost:pack(g.cost)}));
+await fs.writeFile(path.join(root,'Assets/StreamingAssets/Fixcel25D/equipment-repair.json'),JSON.stringify({definitions}));
+const cases=[];for(const d of definitions)for(const damage of [0,.5,1])for(const stations of [[],[d.station],['wrong_station']])for(const enough of [false,true]){const state=new SurvivalState();state.gear=[{uid:'gear-1',id:d.id,durability:d.durability*(1-damage)}];const stock=Object.fromEntries(d.cost.map(c=>[c.id,enough?c.count:0])),input=pack(stock);const text=state.repairAtStation(stock,new Set(stations));cases.push({id:d.id,durability:d.durability*(1-damage),stations,input,text,expectedDurability:state.gear[0].durability,stock:pack(stock)});}
+await fs.writeFile(path.join(root,'Assets/Fixcel25D/Editor/Fixtures/equipment-repair-reference.json'),JSON.stringify({cases}));console.log('EQUIPMENT_REPAIR_EXPORTED',definitions.length,cases.length);

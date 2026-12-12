@@ -1,0 +1,24 @@
+{
+  "implemented": [
+    "Public stock overview at warehouse service",
+    "Source donation resources and exact source command text",
+    "Donation pays bag and adds only public stock",
+    "Source strict distance under eight and same-level height rule",
+    "Donation persists through public economy snapshot"
+  ],
+  "sourceCases": 264,
+  "nativeChecks": [
+    "Actual bag spends five wood",
+    "Public stock gains five without private stock changes",
+    "Distance eight rejected",
+    "WorldSave contains donation"
+  ],
+  "log": "unity-public-donation-build.log",
+  "buildBytes": 514879939,
+  "exitCode": 0,
+  "pending": [
+    "Public stock ledger and clinic interaction",
+    "Full service UI visual acceptance",
+    "Public market economy and surplus UI"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "implemented": [
+    "Read-only export of original public agriculture snapshots for three seeds",
+    "Initial stock and worker roster export",
+    "CSharp public plot registration with 512 capacity and source ownership",
+    "Duplicate registration updates height without paying seed again"
+  ],
+  "sourceChecks": 16,
+  "seedSnapshots": [
+    20261125,
+    42,
+    701
+  ],
+  "plotsPerSeed": 398,
+  "residentsPerSeed": 22,
+  "stationKindsPerSeed": 24,
+  "runtimeIntegrated": false,
+  "previewRebuilt": false,
+  "pending": [
+    "Replace baked public farm visuals with live plots",
+    "Connect public meals water workers industry and husbandry in source order",
+    "WorldSave public economy persistence",
+    "Native integration and visual acceptance"
+  ]
+}

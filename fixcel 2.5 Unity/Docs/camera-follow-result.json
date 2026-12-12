@@ -1,0 +1,8 @@
+{
+    "frames": 540,
+    "projections": 2160,
+    "liveFrames": 180,
+    "maxEyeError": 0.0000152587890625,
+    "maxViewportError": 6.880400178488344e-7,
+    "scope": "Actual web camera.ts moving fixed-camera projection; does not certify whole map visual parity"
+}

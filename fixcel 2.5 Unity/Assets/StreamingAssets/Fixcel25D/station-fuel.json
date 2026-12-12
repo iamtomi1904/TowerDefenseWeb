@@ -1,0 +1,1 @@
+{"fuels":[{"id":"wood","seconds":45,"label":"Gỗ thô"},{"id":"charcoal","seconds":120,"label":"Than củi"},{"id":"coal","seconds":180,"label":"Than đá"},{"id":"peat","seconds":80,"label":"Than bùn ướt"}],"heatStations":["campfire","forge","kiln","clay_stove","glass_furnace"]}

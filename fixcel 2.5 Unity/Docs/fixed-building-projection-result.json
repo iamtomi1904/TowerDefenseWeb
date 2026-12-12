@@ -1,0 +1,14 @@
+{
+    "seeds": 3,
+    "buildings": 102,
+    "sourceViews": 408,
+    "liveBuildings": 34,
+    "panChecks": 170,
+    "legacyQuadrantChanges": 42,
+    "calibratedRedraws": 16,
+    "maxPixelPlaneError": 4.003949811703933e-7,
+    "maxRedrawFootFitError": 0.10729401558637619,
+    "originalSpriteBytesUnchanged": true,
+    "footprintsUnchanged": true,
+    "limitation": "Fixes fixed-camera facade/quadrant instability and oblique billboard projection. Does not certify painted foundation angles or wall-ground calibration."
+}

@@ -1,0 +1,9 @@
+{
+    "rooms": 6,
+    "sourceMeshes": 7668,
+    "colliders": 1134,
+    "lights": 30,
+    "maxBoundsError": 1.1920928955078125e-7,
+    "entryConnected": false,
+    "limitation": "Source room templates and lighting render; dynamic furniture, doors/save integration and full indoor lighting acceptance remain pending."
+}

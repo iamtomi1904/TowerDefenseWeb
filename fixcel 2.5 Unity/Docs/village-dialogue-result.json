@@ -1,0 +1,23 @@
+{
+  "implemented": [
+    "Dedicated dialogue route for Ba Mo Dong and Lao Chai",
+    "Original source dialogue text and 136 pixel portrait assets",
+    "Shared existing turn-in repair and fishing commands",
+    "Trade and settlement transition preserves selected NPC"
+  ],
+  "nativeChecks": [
+    "All three NPCs open dedicated dialogue",
+    "Original portrait assets load",
+    "Missing materials rejected",
+    "Selected herbs quest consumes exact costs and completes",
+    "Repeated turn-in does not reward again"
+  ],
+  "log": "unity-village-dialogue-build.log",
+  "buildBytes": 514018690,
+  "exitCode": 0,
+  "pending": [
+    "Full native UI visual acceptance",
+    "Remaining chapter and landmark dialogue priority audit",
+    "Complete chapter quest playthrough"
+  ]
+}

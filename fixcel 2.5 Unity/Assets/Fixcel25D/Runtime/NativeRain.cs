@@ -1,0 +1,11 @@
+using System;using UnityEngine;
+namespace Fixcel25D {
+ [Serializable] public class WeatherDefinition {public double[] rainColor,snowColor;}
+ public sealed class NativeRain:MonoBehaviour {
+  public GameObject RainRoot=>root;double cloudTime;public double CloudBlend{get;private set;}public double RainBlend{get;private set;}RainMotion motion;Mesh mesh;Material material;GameObject root;WeatherDefinition definition;Vector3[] vertices;
+  public void Initialize(){definition=Content.Json<WeatherDefinition>("weather.json");motion=new RainMotion();mesh=new Mesh();mesh.MarkDynamic();vertices=new Vector3[840];mesh.vertices=vertices;var indices=new int[840];for(int i=0;i<840;i++)indices[i]=i;mesh.SetIndices(indices,MeshTopology.Lines,0);material=new Material(Shader.Find("Fixcel25D/WeatherLines"));root=new GameObject("Original 420 rain / snow segments");root.transform.SetParent(transform,false);root.AddComponent<MeshFilter>().sharedMesh=mesh;root.AddComponent<MeshRenderer>().sharedMaterial=material;root.SetActive(false);}
+  public void Reset(string weather){CloudBlend=weather!="clear"?1:0;RainBlend=weather=="rain"||weather=="snow"?1:0;}
+  public void UpdateView(float dt,Vector3 focus,string weather){Shader.SetGlobalFloat("_FixcelForestWind",weather=="rain"?1.8f:weather=="snow"?1.3f:.8f);cloudTime+=dt;CloudBlend+=( (weather!="clear"?1:0)-CloudBlend)*(1-Math.Exp(-.25*dt));RainBlend+=((weather=="rain"||weather=="snow"?1:0)-RainBlend)*(1-Math.Exp(-.4*dt));Shader.SetGlobalFloat("_FixcelCloudTime",(float)cloudTime);Shader.SetGlobalFloat("_FixcelCloudCoverage",(float)CloudBlend);bool visible=RainBlend>.01;root.SetActive(visible);if(!visible)return;bool snow=weather=="snow";motion.Update(dt,snow,true,focus.x);for(int i=0;i<840;i++)vertices[i]=WorldCoordinates.ToUnity(new Vector3(motion.Positions[i*3],motion.Positions[i*3+1],motion.Positions[i*3+2]));mesh.vertices=vertices;mesh.RecalculateBounds();root.transform.position=WorldCoordinates.ToUnity(focus);material.SetColor("_WeatherColor",SkyPalette.ColorOf(snow?definition.snowColor:definition.rainColor));material.SetFloat("_Opacity",(float)(.32*RainBlend));}
+  void OnDestroy(){RuntimeObjects.Release(mesh);RuntimeObjects.Release(material);if(root)RuntimeObjects.Release(root);}
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "implemented": [
+    "28 original farm market goods and prices",
+    "Source visit calendar days one four seven and hours eight to eighteen",
+    "Daily limit thirty per item",
+    "Food sales preserve two resident evening meals",
+    "Sales credit settlement treasury and debit private stock",
+    "Sale counters and 32-entry trade ledger persist in settlement save",
+    "Market panel available near public or private market"
+  ],
+  "sourceSaleCases": 168,
+  "sourceVisitCases": 48,
+  "nativeChecks": [
+    "Actual sale stock treasury and counter",
+    "Public stock unchanged",
+    "Closed day prevents sale",
+    "WorldSave reload retains counter ledger treasury",
+    "Private stock ledger records sale"
+  ],
+  "log": "unity-farm-market-build.log",
+  "buildBytes": 514895717,
+  "exitCode": 0,
+  "pending": [
+    "Market blueprints and animal commerce",
+    "Market visitor moving and visibility calendar alignment",
+    "Full visual service UI acceptance"
+  ]
+}

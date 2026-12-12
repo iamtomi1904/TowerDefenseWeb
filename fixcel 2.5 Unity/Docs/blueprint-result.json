@@ -1,0 +1,26 @@
+{
+  "implemented": [
+    "Eight source blueprint recipes at source station and material costs",
+    "Three house upgrade blueprint purchases at market",
+    "Prior blueprint reputation treasury and already-learned gates",
+    "Shared persistent blueprint knowledge uses chapter unlock list",
+    "Blueprint purchases recorded in settlement market ledger"
+  ],
+  "sourceMakeCases": 128,
+  "sourceBuyCases": 72,
+  "nativeChecks": [
+    "Hut blueprint made at actual public workbench",
+    "Materials consumed once",
+    "Cabin purchase costs 200 treasury",
+    "Repeat purchase does not charge",
+    "WorldSave retains knowledge and purchase ledger"
+  ],
+  "log": "unity-blueprint-build.log",
+  "buildBytes": 514902520,
+  "exitCode": 0,
+  "pending": [
+    "Actual house upgrades and construction project integration",
+    "Blueprint UI visual acceptance",
+    "Player ranch animal commerce"
+  ]
+}

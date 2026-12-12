@@ -1,0 +1,17 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "requests": [
+    {
+      "name": "village_council",
+      "prompt": "Paint this SINGLE reference geometry sketch into finished rich fine pixel-art for a fixed 2:1 dimetric forest RPG. Keep the sketch geometry and canvas placement EXACTLY. THREE-STOREY MEDIEVAL TOWN HALL: warm pale limestone ground plinth, cream plaster and carved dark brown half-timber walls, rows of arched amber glass windows, moss-green tiled hipped roof, small open bell cupola topped by gold finial. Fine pixel clusters, controlled texture, readable grain and masonry, no coarse blocks and no smooth airbrushed illustration. Do not alter the foundation perspective: on the 1280-square sketch the left ground corner is (110,831), nearest corner (688,1120), right corner (1170,879). Nearest vertical corner is x688. Left facade ground width578, right482. Both foundation slopes must be EXACTLY 1 rise per 2 horizontal pixels. Trace those edges rather than invent a new angle. No steps, terrace, wings, plants, people, cast shadows or ground outside the rectangular stone plinth. No text. Replace white by real transparency. Full isolated sprite, unchanged margins. FRONT-LEFT: left visible facade has the large central arched double entrance, two lanterns, two forest-green civic banners with gold embroidery and a prominent gold shield crest above. Retain the central decorative gable and all three storeys. Cupola contains a bronze bell."
+    },
+    {
+      "name": "village_council_r3",
+      "prompt": "Paint this SINGLE reference geometry sketch into finished rich fine pixel-art for a fixed 2:1 dimetric forest RPG. Keep the sketch geometry and canvas placement EXACTLY. THREE-STOREY MEDIEVAL TOWN HALL: warm pale limestone ground plinth, cream plaster and carved dark brown half-timber walls, rows of arched amber glass windows, moss-green tiled hipped roof, small open bell cupola topped by gold finial. Fine pixel clusters, controlled texture, readable grain and masonry, no coarse blocks and no smooth airbrushed illustration. Do not alter the foundation perspective: on the 1280-square sketch the left ground corner is (110,831), nearest corner (688,1120), right corner (1170,879). Nearest vertical corner is x688. Left facade ground width578, right482. Both foundation slopes must be EXACTLY 1 rise per 2 horizontal pixels. Trace those edges rather than invent a new angle. No steps, terrace, wings, plants, people, cast shadows or ground outside the rectangular stone plinth. No text. Replace white by real transparency. Full isolated sprite, unchanged margins. REAR-LEFT: this is the rear of the same town hall: NO entrance, NO banners or civic crest, regular arched windows across both facades and a little window in the decorative roof gable. Retain all three storeys. Cupola contains a bronze bell."
+    }
+  ],
+  "derivedViews": {
+    "village_council_r1": "village_council mirrored in native UVs",
+    "village_council_r2": "village_council_r3 mirrored in native UVs"
+  }
+}

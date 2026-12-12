@@ -1,0 +1,41 @@
+{
+  "name": "village_council_r2",
+  "passed": true,
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    105,
+    863.4761564425417
+  ],
+  "corner": [
+    580.2804252966936,
+    1094.4816198531012
+  ],
+  "right": [
+    1147,
+    818.769451602628
+  ],
+  "leftSlope": 0.48604034821411884,
+  "rightSlope": -0.4865054615323921,
+  "contourSamples": 730,
+  "maxContourResidualPixels": 1.7079268618238075,
+  "worldFitErrors": [
+    0.09333005424003497,
+    0.10575799783693718
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 18.827316915232796,
+  "sha256": "df7d1376b96e805e20801c1cb0e637492d99c692810d14600a5d907cee5c6017",
+  "resampling": "none",
+  "sourceFootprint": [
+    10,
+    12
+  ],
+  "gableFace": "right",
+  "front": false,
+  "mirrorX": true,
+  "mirrorOf": "village_council_r3",
+  "endpointSearchMarginPixels": 12
+}

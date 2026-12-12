@@ -1,0 +1,31 @@
+{
+  "implemented": [
+    "Tier4 stairs down and up using source reach and local coordinates",
+    "Separate cellar identity and interior snapshot per parent house",
+    "Parent ownership grants cellar storage and arrangement rights",
+    "Save visit retains parent and exact stair return point",
+    "Restore cellar before loading interior state",
+    "Exterior door picker excludes cellars",
+    "Removed blanket tier4 furniture movement prohibition"
+  ],
+  "nativeChecks": [
+    "Remote stair use refused",
+    "Descent into cellar profile",
+    "Parent ownership and storage permission",
+    "Grid furniture movement in cellar",
+    "Whole world JSON resume inside cellar",
+    "Storage contents and moved position survive reload",
+    "Exact stair return to parent",
+    "Reentry preserves contents",
+    "Parent exit returns outdoors"
+  ],
+  "log": "unity-cellar-final-build.log",
+  "exitCode": 0,
+  "buildBytes": 521893960,
+  "pending": [
+    "Purchased village home upgrade exterior replacement",
+    "Manual stair visibility route and furniture acceptance",
+    "Source food preservation policy for cellar storage",
+    "Multiple parent cellars and invalid save recovery regression"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "tool": "built-in image_gen.imagegen for selected paintings; native UV reflection for derived views",
+  "selected": [
+    {
+      "name": "house_hut",
+      "prompt": "Use case: sketch-to-render. Production fine pixel-art sprite for a fixed 2:1 dimetric 2.5D forest RPG. Image1 is the EXACT geometry edit target; image2 is only the OLD subject/material reference. Paint the sketch while preserving its full building volume, steep gable roof, wall dimensions, three foundation corner positions, straight foundation slopes ±1/2 and vertical wall corner. Do NOT copy image2's shallow foundation perspective. This is the FRONT-LEFT view: entrance and gable on the LEFT visible facade. A small rustic THATCHED HUT: golden straw roof with fine bundled fibres and slightly frayed eaves, warm cream infill and simple brown timber frame, plain plank front door with simple iron hardware, one green-shuttered side window, small grey stone chimney and stone plinth. No attic window or expensive ornament. Match the hand-painted pixel materials and colour palette of image2, but follow image1's exact geometry. Crisp small pixel clusters and readable fine detail, no smooth airbrush and no coarse voxel blocks. Foundation outline must be one clean rectangular footprint: no steps, threshold projection, plants, flower pots, ground or cast shadow outside the plinth. Threshold stays flush. Single full house on true transparent background replacing the sketch white, no scenery, no people, no labels or grid. Keep safe margins and canvas framing; don't enlarge or recrop the building."
+    },
+    {
+      "name": "house_hut_r3",
+      "family": "house_hut",
+      "prompt": "Use case: sketch-to-render. Image1 is the EXACT 2:1 dimetric geometry target; image2 is the finished front-left view of this same hut, for identical materials and fine pixel-art style. Paint image1's geometry without moving its rectangular stone foundation, any ground corner, either ±1/2 base slope, vertical wall corner or roof ridge. This is the REAR view, gable facade on the LEFT of the drawing. The gable facade is the BACK: solid horizontal timber planking and diagonal bracing, NO door and no false entrance. Keep one green-shuttered amber side window, simple timber/cream infill walls, a golden straw roof with bundled fine fibres and frayed eaves, and a small grey stone chimney. This is a humble one-storey hut, not a large cabin or shop. The footprint proportions and silhouette must follow image1 exactly; never copy a different perspective from image2. Fine crisp small-pixel materials, no smooth illustration or coarse voxels. True transparent background; no ground, steps, plants, planters, signs, people or cast shadows outside the rectangular foundation. Full isolated building with unchanged canvas framing and margins.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut_r3-sketch.png",
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut-candidate.png"
+      ]
+    },
+    {
+      "name": "house_hut_r2",
+      "family": "house_hut",
+      "prompt": "Use case: sketch-to-render. Image1 is the EXACT 2:1 dimetric geometry target; image2 is the finished front-left view of this same hut, for identical materials and fine pixel-art style. Paint image1's geometry without moving its rectangular stone foundation, any ground corner, either ±1/2 base slope, vertical wall corner or roof ridge. This is the REAR view, gable facade on the RIGHT of the drawing. The gable facade is the BACK: solid horizontal timber planking and diagonal bracing, NO door and no false entrance. Keep one green-shuttered amber side window, simple timber/cream infill walls, a golden straw roof with bundled fine fibres and frayed eaves, and a small grey stone chimney. This is a humble one-storey hut, not a large cabin or shop. The footprint proportions and silhouette must follow image1 exactly; never copy a different perspective from image2. Fine crisp small-pixel materials, no smooth illustration or coarse voxels. True transparent background; no ground, steps, plants, planters, signs, people or cast shadows outside the rectangular foundation. Full isolated building with unchanged canvas framing and margins.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut_r2-sketch.png",
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut-candidate.png"
+      ]
+    },
+    {
+      "name": "house_stone_house",
+      "prompt": "Paint this SINGLE reference sketch into finished rich fine pixel-art game artwork, keeping the sketch's EXACT geometry. This is a two-storey medieval STONE HOUSE in a fixed 2:1 dimetric view. Do not reshape, recrop or move its outline. MOST IMPORTANT: trace the rectangular foundation EXACTLY: left ground corner at (110,808), nearest ground corner at (734,1120), right ground corner at (1170,902) on the 1280 square canvas. Keep the nearest vertical wall corner along x=734. Both bottom foundation edges must have exactly 1 rise per 2 horizontal pixels. Left visible foundation width is 624 pixels, right width is 436 pixels; do NOT make the right facade wider or the left narrower. Colour and detail the existing sketch rather than interpreting a different perspective. FRONT LEFT: retain one arched wooden entrance on the left gable facade and two small iron lanterns next to it. Preserve TWO full wall storeys, one loft/gable window, TWO small dormers on the visible roof slope and a single limestone chimney. Warm pale limestone block masonry, brown structural timbers with carved joints and wood grain, blue-grey slate tiles with subtle weathering, amber glass in dark wood frames. Charming detailed 2.5D forest RPG style, crisp small pixel clusters, tiny controlled texture highlights, no coarse voxel blocks and no smooth painting. Trace the sketch foundation before adding details; its geometry is locked. No steps, wings, terrace, plants, props, people, ground or cast shadows outside that foundation. Replace sketch white background by real transparency. Full isolated sprite with the same canvas placement and margins. No text or guide marks."
+    },
+    {
+      "name": "house_stone_house_r3",
+      "prompt": "Paint this SINGLE reference sketch into finished rich fine pixel-art game artwork, keeping the sketch's EXACT geometry. This is a two-storey medieval STONE HOUSE in a fixed 2:1 dimetric view. Do not reshape, recrop or move its outline. MOST IMPORTANT: trace the rectangular foundation EXACTLY: left ground corner at (110,808), nearest ground corner at (734,1120), right ground corner at (1170,902) on the 1280 square canvas. Keep the nearest vertical wall corner along x=734. Both bottom foundation edges must have exactly 1 rise per 2 horizontal pixels. Left visible foundation width is 624 pixels, right width is 436 pixels; do NOT make the right facade wider or the left narrower. Colour and detail the existing sketch rather than interpreting a different perspective. BACK LEFT: no entrance anywhere, only the existing rear windows and timber bracing. Preserve TWO full wall storeys, one loft/gable window, TWO small dormers on the visible roof slope and a single limestone chimney. Warm pale limestone block masonry, brown structural timbers with carved joints and wood grain, blue-grey slate tiles with subtle weathering, amber glass in dark wood frames. Charming detailed 2.5D forest RPG style, crisp small pixel clusters, tiny controlled texture highlights, no coarse voxel blocks and no smooth painting. Trace the sketch foundation before adding details; its geometry is locked. No steps, wings, terrace, plants, props, people, ground or cast shadows outside that foundation. Replace sketch white background by real transparency. Full isolated sprite with the same canvas placement and margins. No text or guide marks."
+    },
+    {
+      "name": "house_hut_r1",
+      "source": "house_hut",
+      "method": "Byte-identical PNG with native whole-sprite UV mirrorX; no raster deformation."
+    },
+    {
+      "name": "house_stone_house_r1",
+      "source": "house_stone_house",
+      "method": "Byte-identical PNG with native whole-sprite UV mirrorX; no raster deformation."
+    },
+    {
+      "name": "house_stone_house_r2",
+      "source": "house_stone_house_r3",
+      "method": "Byte-identical PNG with native whole-sprite UV mirrorX; no raster deformation."
+    }
+  ],
+  "rejectedHistoricalRequests": [
+    {
+      "name": "house_hut_r1",
+      "family": "house_hut",
+      "prompt": "Use case: sketch-to-render. Image1 is the EXACT 2:1 dimetric geometry target; image2 is the finished front-left view of this same hut, for identical materials and fine pixel-art style. Paint image1's geometry without moving its rectangular stone foundation, any ground corner, either ±1/2 base slope, vertical wall corner or roof ridge. This is the FRONT view, gable facade on the RIGHT of the drawing. One simple plank entrance with iron fittings on the RIGHT gable facade, flush threshold with no steps. Keep one green-shuttered amber side window, simple timber/cream infill walls, a golden straw roof with bundled fine fibres and frayed eaves, and a small grey stone chimney. This is a humble one-storey hut, not a large cabin or shop. The footprint proportions and silhouette must follow image1 exactly; never copy a different perspective from image2. Fine crisp small-pixel materials, no smooth illustration or coarse voxels. True transparent background; no ground, steps, plants, planters, signs, people or cast shadows outside the rectangular foundation. Full isolated building with unchanged canvas framing and margins.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut_r1-sketch.png",
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut-candidate.png"
+      ]
+    },
+    {
+      "name": "house_hut_r3",
+      "family": "house_hut",
+      "prompt": "Use case: sketch-to-render. Image1 is the EXACT 2:1 dimetric geometry target; image2 is the finished front-left view of this same hut, for identical materials and fine pixel-art style. Paint image1's geometry without moving its rectangular stone foundation, any ground corner, either ±1/2 base slope, vertical wall corner or roof ridge. This is the REAR view, gable facade on the LEFT of the drawing. The gable facade is the BACK: solid horizontal timber planking and diagonal bracing, NO door and no false entrance. Keep one green-shuttered amber side window, simple timber/cream infill walls, a golden straw roof with bundled fine fibres and frayed eaves, and a small grey stone chimney. This is a humble one-storey hut, not a large cabin or shop. The footprint proportions and silhouette must follow image1 exactly; never copy a different perspective from image2. Fine crisp small-pixel materials, no smooth illustration or coarse voxels. True transparent background; no ground, steps, plants, planters, signs, people or cast shadows outside the rectangular foundation. Full isolated building with unchanged canvas framing and margins.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut_r3-sketch.png",
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut-candidate.png"
+      ]
+    },
+    {
+      "name": "house_hut_r2",
+      "family": "house_hut",
+      "prompt": "Use case: sketch-to-render. Image1 is the EXACT 2:1 dimetric geometry target; image2 is the finished front-left view of this same hut, for identical materials and fine pixel-art style. Paint image1's geometry without moving its rectangular stone foundation, any ground corner, either ±1/2 base slope, vertical wall corner or roof ridge. This is the REAR view, gable facade on the RIGHT of the drawing. The gable facade is the BACK: solid horizontal timber planking and diagonal bracing, NO door and no false entrance. Keep one green-shuttered amber side window, simple timber/cream infill walls, a golden straw roof with bundled fine fibres and frayed eaves, and a small grey stone chimney. This is a humble one-storey hut, not a large cabin or shop. The footprint proportions and silhouette must follow image1 exactly; never copy a different perspective from image2. Fine crisp small-pixel materials, no smooth illustration or coarse voxels. True transparent background; no ground, steps, plants, planters, signs, people or cast shadows outside the rectangular foundation. Full isolated building with unchanged canvas framing and margins.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut_r2-sketch.png",
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/residential/house_hut/house_hut-candidate.png"
+      ]
+    },
+    {
+      "name": "house_stone_house",
+      "family": "house_stone_house",
+      "prompt": "Use case: precise-object-edit, production 2.5D RPG pixel sprite. Image1 is the geometry EDIT TARGET, a correctly calibrated cabin. KEEP ITS ENTIRE STONE FOUNDATION OUTLINE, all three ground corners, both base slopes, crop, scale, viewpoint, main roof outline and wall/roof volume UNCHANGED. Image2 is ONLY the intended stone-house materials and architectural-detail reference, not its perspective. Convert the architecture in image1 into a TWO-STOREY STONE HOUSE: replace cream plaster with warm pale limestone block masonry, retaining substantial brown timber reinforcing beams; split wall facades into TWO clearly readable full rows of windows separated by a horizontal floor beam. Use smaller lower-storey windows and a proportionate arched iron-strapped wooden entrance centered on the ground floor of the LEFT gable facade, plus two small iron lanterns beside it; upper-storey windows above the floor beam. This is the FRONT view with gable on the LEFT side. Change the main roof to blue-grey slate and add TWO small blue-roofed dormer windows on its visible slope; keep one pale limestone chimney. Warm amber window glass, dark wood frames; remove green cabin shutters if needed to match the stone-house reference. Keep the same fine small-pixel hand-painted material style, detailed masonry and slate, no smooth airbrush or big voxel blocks. Do not move or reshape the plinth to accommodate new detail. No steps, threshold protrusion, wings, ground, plants, props, signs, people or cast shadows outside the original foundation. True alpha transparency remains. Preserve image1's correct geometry; recolour and repaint facade/roof details instead of copying image2's incorrect ground perspective.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/cabins/house_cabin-candidate.png",
+        "D:/New world/fixcel 2.5 Unity/Assets/StreamingAssets/Fixcel25D/openworld-art/public-buildings/house_stone_house.png"
+      ]
+    },
+    {
+      "name": "house_stone_house_r1",
+      "family": "house_stone_house",
+      "prompt": "Use case: precise-object-edit, production 2.5D RPG pixel sprite. Image1 is the geometry EDIT TARGET, a correctly calibrated cabin. KEEP ITS ENTIRE STONE FOUNDATION OUTLINE, all three ground corners, both base slopes, crop, scale, viewpoint, main roof outline and wall/roof volume UNCHANGED. Image2 is ONLY the intended stone-house materials and architectural-detail reference, not its perspective. Convert the architecture in image1 into a TWO-STOREY STONE HOUSE: replace cream plaster with warm pale limestone block masonry, retaining substantial brown timber reinforcing beams; split wall facades into TWO clearly readable full rows of windows separated by a horizontal floor beam. Use smaller lower-storey windows and a proportionate arched iron-strapped wooden entrance centered on the ground floor of the RIGHT gable facade, plus two small iron lanterns beside it; upper-storey windows above the floor beam. This is the FRONT view with gable on the RIGHT side. Change the main roof to blue-grey slate and add TWO small blue-roofed dormer windows on its visible slope; keep one pale limestone chimney. Warm amber window glass, dark wood frames; remove green cabin shutters if needed to match the stone-house reference. Keep the same fine small-pixel hand-painted material style, detailed masonry and slate, no smooth airbrush or big voxel blocks. Do not move or reshape the plinth to accommodate new detail. No steps, threshold protrusion, wings, ground, plants, props, signs, people or cast shadows outside the original foundation. True alpha transparency remains. Preserve image1's correct geometry; recolour and repaint facade/roof details instead of copying image2's incorrect ground perspective.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/cabins/house_cabin_r1-candidate.png",
+        "D:/New world/fixcel 2.5 Unity/Assets/StreamingAssets/Fixcel25D/openworld-art/public-buildings/house_stone_house_r1.png"
+      ]
+    },
+    {
+      "name": "house_stone_house_r3",
+      "family": "house_stone_house",
+      "prompt": "Use case: precise-object-edit, production 2.5D RPG pixel sprite. Image1 is the geometry EDIT TARGET, a correctly calibrated cabin. KEEP ITS ENTIRE STONE FOUNDATION OUTLINE, all three ground corners, both base slopes, crop, scale, viewpoint, main roof outline and wall/roof volume UNCHANGED. Image2 is ONLY the intended stone-house materials and architectural-detail reference, not its perspective. Convert the architecture in image1 into a TWO-STOREY STONE HOUSE: replace cream plaster with warm pale limestone block masonry, retaining substantial brown timber reinforcing beams; split wall facades into TWO clearly readable full rows of windows separated by a horizontal floor beam. Use smaller lower-storey windows and NO door or entrance on either visible rear wall; windows on both storeys. This is the BACK view with gable on the LEFT side. Change the main roof to blue-grey slate and add TWO small blue-roofed dormer windows on its visible slope; keep one pale limestone chimney. Warm amber window glass, dark wood frames; remove green cabin shutters if needed to match the stone-house reference. Keep the same fine small-pixel hand-painted material style, detailed masonry and slate, no smooth airbrush or big voxel blocks. Do not move or reshape the plinth to accommodate new detail. No steps, threshold protrusion, wings, ground, plants, props, signs, people or cast shadows outside the original foundation. True alpha transparency remains. Preserve image1's correct geometry; recolour and repaint facade/roof details instead of copying image2's incorrect ground perspective.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/cabins/house_cabin_r3-candidate.png",
+        "D:/New world/fixcel 2.5 Unity/Assets/StreamingAssets/Fixcel25D/openworld-art/public-buildings/house_stone_house_r3.png"
+      ]
+    },
+    {
+      "name": "house_stone_house_r2",
+      "family": "house_stone_house",
+      "prompt": "Use case: precise-object-edit, production 2.5D RPG pixel sprite. Image1 is the geometry EDIT TARGET, a correctly calibrated cabin. KEEP ITS ENTIRE STONE FOUNDATION OUTLINE, all three ground corners, both base slopes, crop, scale, viewpoint, main roof outline and wall/roof volume UNCHANGED. Image2 is ONLY the intended stone-house materials and architectural-detail reference, not its perspective. Convert the architecture in image1 into a TWO-STOREY STONE HOUSE: replace cream plaster with warm pale limestone block masonry, retaining substantial brown timber reinforcing beams; split wall facades into TWO clearly readable full rows of windows separated by a horizontal floor beam. Use smaller lower-storey windows and NO door or entrance on either visible rear wall; windows on both storeys. This is the BACK view with gable on the RIGHT side. Change the main roof to blue-grey slate and add TWO small blue-roofed dormer windows on its visible slope; keep one pale limestone chimney. Warm amber window glass, dark wood frames; remove green cabin shutters if needed to match the stone-house reference. Keep the same fine small-pixel hand-painted material style, detailed masonry and slate, no smooth airbrush or big voxel blocks. Do not move or reshape the plinth to accommodate new detail. No steps, threshold protrusion, wings, ground, plants, props, signs, people or cast shadows outside the original foundation. True alpha transparency remains. Preserve image1's correct geometry; recolour and repaint facade/roof details instead of copying image2's incorrect ground perspective.",
+      "paths": [
+        "D:/New world/fixcel 2.5 Unity/Docs/ArtReview/cabins/house_cabin_r2-candidate.png",
+        "D:/New world/fixcel 2.5 Unity/Assets/StreamingAssets/Fixcel25D/openworld-art/public-buildings/house_stone_house_r2.png"
+      ]
+    }
+  ]
+}

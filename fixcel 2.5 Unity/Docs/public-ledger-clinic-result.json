@@ -1,0 +1,28 @@
+{
+  "implemented": [
+    "Public stock ledger records production consumption spoilage and donations by source day",
+    "Ledger is persisted in public economy snapshot and shown at warehouse",
+    "Seven-day retention and catchup day attribution",
+    "Clinic command prioritizes antidote then bandage",
+    "Public clinic uses public medicine while private clinic uses settlement stock",
+    "Medicine service UI exposes nearby clinic action"
+  ],
+  "sourceEconomyLedgerSteps": 16,
+  "sourceClinicCases": 96,
+  "nativeChecks": [
+    "Actual public clinic removes poison",
+    "Bandage heals 25 and restores 30 stamina",
+    "Private medicine stock unchanged",
+    "Medicine spending in public ledger and WorldSave",
+    "Seven-day retention"
+  ],
+  "log": "unity-public-ledger-clinic-build.log",
+  "buildBytes": 514885760,
+  "exitCode": 0,
+  "pending": [
+    "Visual service UI acceptance",
+    "Player-built clinic placement playthrough",
+    "Public stock corrupted-save resource validation",
+    "Remaining village market economy interfaces"
+  ]
+}

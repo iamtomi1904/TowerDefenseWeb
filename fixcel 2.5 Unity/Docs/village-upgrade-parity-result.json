@@ -1,0 +1,23 @@
+{
+  "finding": "Existing village lots also fail original web upgrade clearance because expanded reservations overlap public crops and static obstacles",
+  "sourceProbe": "Docs/village-upgrade-source-probe.json",
+  "sourceScope": "42 sequential buy/resync/enter/upgrade probes, 3 seeds, actual web session and realm static colliders; natural forest colliders excluded",
+  "implemented": [
+    "House panel explains public farm collision separately from private crops buildings resources and terrain"
+  ],
+  "verified": [
+    "42 actual source calls refuse insufficient expansion area",
+    "14 native current-seed lots return exact same source command text",
+    "All 14 native lots show public farm explanation",
+    "No upgrade foundation created or material charged"
+  ],
+  "log": "unity-village-upgrade-parity-build.log",
+  "exitCode": 0,
+  "buildBytes": 522111023,
+  "notProven": [
+    "Successful upgrade on a naturally occupied village lot",
+    "Full parity of layout resync after ownership changes",
+    "Manual UI acceptance",
+    "Whole game completion"
+  ]
+}

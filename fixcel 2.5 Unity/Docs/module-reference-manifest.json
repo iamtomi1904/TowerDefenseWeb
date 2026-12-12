@@ -1,0 +1,1555 @@
+{
+  "note": "Reference is retained, not executed or automatically converted. See PORT-STATUS.md for implemented scope.",
+  "modules": [
+    {
+      "file": "actions.ts",
+      "sha256": "d57c3dfb1b9fccfdf8b66372efbab1f16133c0aa1e092c2f89ccfa3dd53c9604",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "adventure-audio.ts",
+      "sha256": "1ff3d48648a17e5c3d88c6a5855cfd05fd644bd8ffc3db787236236b17825b8d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "adventure-controller.ts",
+      "sha256": "31add8f51959a755e37289c30963f25d4a131deb8c86d2b6251937b3f649d23a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "adventure-session.ts",
+      "sha256": "5c4809d408bcc5af1cf18df96ba03908c9fb094e5b506c54712777fba41e12df",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ambient-life.ts",
+      "sha256": "70831f1d3c35fa88199a298f795fcc931aeacb2b676033ddb718dba1eac3a27a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "architecture-colliders.ts",
+      "sha256": "4b3b11423f1fd79fb04cce8f4b52ccefdb92db6d1ef34321629b75e6ac53b593",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "art-style.ts",
+      "sha256": "c28177e634d90237e6e9bb96df3eddea543a8d62c1f9b9d87d875affbb71c8be",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "avatar.ts",
+      "sha256": "78624dfac359215d2eee2ae9312b45c3dbe2681fddae7694f9aaa83a1c677899",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "balustrade-fence.ts",
+      "sha256": "77605f4f58380e72d421244e544303a0976d857de5cf2a5dc53b997d980a6fc1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "base-dressing-view.ts",
+      "sha256": "f8d74495b770162dca929a6d1178aa8171e444db1076ea58cb4357b081eef1b4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "base-dressing.ts",
+      "sha256": "021c077e71e4a99f2c9f5843005a1fd3a62d59f14e5546aad30bd3ca06e61736",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "bee-swarm.ts",
+      "sha256": "abce63b013088db8b63ed42e310d7c490e3d73910ac0d12acb3c136fd379f015",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "billboard.ts",
+      "sha256": "4f184c03ebf3f8e3c5afe5fd04d7e80060a8ffbd4b8609a4dcf72bd0595c1a73",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "biome.ts",
+      "sha256": "2592cdd3f6ef30dfd66bec552c0a67454e463241f6b1160c1a480f59dde1cd85",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "broken-waystone-detail.ts",
+      "sha256": "1ae51bb64110e0020404d5d6583be8d15ca3aae2e45de58834191ee2ce52e75f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-architecture.ts",
+      "sha256": "d639602adbe5bb955feea5c45828afd21e67e65af8d385f9083736ffc2386afc",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-footprint.ts",
+      "sha256": "192e44a5b1e134a9dff574e42cb7b13157f08eae500cbf6460be657a1cb2462e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-ground-data.ts",
+      "sha256": "61dcd9d88bbff3b82dd0e54e38f259e41d0a9e3786ff968d60b54631da25f2fa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-ground-projection.ts",
+      "sha256": "6a463265c042acc5c71bb93d6e54dea19e2cb25d49bbd34e9ebe86fa7009b89c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-sign-design.ts",
+      "sha256": "bb9f62fc505739997ef804eacee2635cbf4b53707b946e52a8d6d47245955c0b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "building-sign-view.ts",
+      "sha256": "48fa2a7929ea44417fdc84272d26357975afaaf12b35e186262a1075328c5fa1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "camera.ts",
+      "sha256": "9a191f5e8b3d1636dcf0d3701c3e076dde781d5f0ec0709c47a3797f13b9b1b6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "catalog-data.ts",
+      "sha256": "552924dd348e2a07b95d9462092026664eba3389d5111c316d3c4703890c5031",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-fauna.ts",
+      "sha256": "826b52fa5d8fe3b01c47bb051102700a057db70270be06aa7b1e170d1c9c6697",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-hazard-view.ts",
+      "sha256": "0de69ad17152cbf2b6a2e0a0e051dc8d43c20e77082b193070228111d202f26d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-layout.ts",
+      "sha256": "df938adf18afdf1671f356f38a216f8c2930874c3c511bb2023d960d00a38e8d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-mouth.ts",
+      "sha256": "2a254d97af6f459accc789d5915635a5faaf31478b9f2d50a3001e6db1488655",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-registry.ts",
+      "sha256": "3b159b153d453a65ee117667098c6f3f76d6e81282d77c0ce4ed93fd81f1c89a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-sites.ts",
+      "sha256": "d03e8b482363e3ae17a26a33e8f6dd114ef95ca916695539a43d9d6c5efe96c4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-spawns.ts",
+      "sha256": "3d2416a7909c8b8f3a2882def20df4f5ae8ca00e6b68604a2055cdfac22e49e8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-surfaces.ts",
+      "sha256": "a7a5c85134494f125d20cee94073634f8df29466ac816047e40c23b97cb78cb6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave-system.ts",
+      "sha256": "999030ddefcefaa0c700dd793922cb73c4dd82d8be369e82951c98b6fb0b264c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cave.ts",
+      "sha256": "0d53cbf69b9250d35de100c3a9967690a31c8069d2a5b06efba994488acddc81",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-art.ts",
+      "sha256": "affdc06d57a3be953c0ae618848b7145f3b9ceeff3e08b79fe72766edd591565",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-buff-hud.ts",
+      "sha256": "f05e250c62bb31de734e1be231a475455d77f677a74a68134c7ce20a32b1eaf9",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-cave-layout.ts",
+      "sha256": "f8269a192ea2f8a09de4623aeb2f9f20ca99414de42183e6584ff0c9b71ec386",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-cave.ts",
+      "sha256": "7378351abcc1805f4b9940fb5285377597b449023ce4f6e542bdcd5178c221c4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-clues.ts",
+      "sha256": "b560e14ab2614662ac97681443531755fb4f60686ae3b4bc61977bc640744f3a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-creatures.ts",
+      "sha256": "1ef6744a6d1de04759baf905c35a89c962882a68cb7efcac1a4375782b6e84d2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-crossings.ts",
+      "sha256": "f8ada35aacedac5c131ffd1a9d333f89fa22c014b65530395c9f4bc029366dc9",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-encounter-view.ts",
+      "sha256": "06eba78f30c7ab7c953c2343f606724e9f8b1aa7fb0f00a995bbade539493daa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-encounters.ts",
+      "sha256": "65d29a4b639dc551bc389e88a9eb7e3685a71a5f287d2784f2dfef669b751d7a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-gameplay.ts",
+      "sha256": "ce8ba00999dff0e7609a557bde6ddd939ac0db1f010d67dd4f9dce6b8d030076",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-ground.ts",
+      "sha256": "08ef22d9524e7eecca02a2b3ef243d7f9c1894526e673c550565d7880f0a68e0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-interface.ts",
+      "sha256": "7338f757043fdcb7d3c016d37f3091a3eb7342d2d5c5e0b5ace5d855ee5feed8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-items.ts",
+      "sha256": "6bd9cbaa40859674e19da14ccb6965c1ad68c31fa767a585e046af29a847e10a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-magic-view.ts",
+      "sha256": "7cbfd6f0646463c477f37f074f8aa2d74cb119e90299f867b84649891739550b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-memory.ts",
+      "sha256": "999540ff2d33230ae39cebd96f60a3c5cea1308d0300c325be975a2232a73820",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-mud-trails.ts",
+      "sha256": "e5f9588919a4ff25ed446f9246d52f08d4f84baeaaf1b393f44457952cb7d537",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-resources.ts",
+      "sha256": "cb51f420c7276681394628adfb789ff1cf869c08bde20d3b573192b585b8932c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-test-panel.ts",
+      "sha256": "e5cc78393c2b99515f1df2c6d04d3a6a0e129bb2aa7e55f70eee66fb9492a042",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chapter-waterworks.ts",
+      "sha256": "cf83d90fc5b347ca65d85046940b666314dae8fe419628154b6063f5199b5bf0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "character-sheet-view.ts",
+      "sha256": "8017ee325a24059c76c5484117e5c86e11e33b306ab1f6476d5fe8f4299d1ab5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "character-sheet.ts",
+      "sha256": "7a8fc4a6bab3c7a624d1584ab6265921c6a5d70d5dfb3356325d39b6766944b1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "character.ts",
+      "sha256": "db20f8b3c52fcd7c61833eee949744e809f23f74e01f11f16ba6f98bbcea6bae",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "chunks.ts",
+      "sha256": "a570a414339c5b7a687c2239d02fc2b76ae6db671eeaa7d3774fa3716b7e6b07",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "civic-lamp.ts",
+      "sha256": "25b247fd5a2b5d684dc71f91fb8e4e08619b1f1fd516c636476c07ebbd09f0a6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "cloud-shadows.ts",
+      "sha256": "a767929d95da38ad70346da11c744e090915fccaa29d48d0a25acb8f9a99bbac",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "codex-discovery.ts",
+      "sha256": "9d74dc55bf4057703e11545bcf42f5d2eeae3db735467858f2790be16ae86d75",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "codex-schema.ts",
+      "sha256": "7fa28a212a510a5a41477aecb5fb0bbb1485f6f0b99407d11465d90e63f17f48",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "collider-grid.ts",
+      "sha256": "d69f15b610733c7c25565591d7a9aefa719373a679370f091aec42aed101c459",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "combat-feedback.ts",
+      "sha256": "2a6f39fa7f456ddea89ec568912e8f744ce768dc01ec6239298ba83922305e35",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "combat.ts",
+      "sha256": "2c57d1682648794adbbf944ba6a802c384a2be15a02eba7027627cb084e7c6f4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "construction-review.ts",
+      "sha256": "5826657184a31ef4d1e12cdcac4de7df55cbf1d4f10e3a9ebddbb235cfb7ff12",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "construction-view.ts",
+      "sha256": "42bec679aff57511d3a902d658db62973b7b2f21c69b97e9c1b6f5fa7fbd0fee",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "construction.ts",
+      "sha256": "ab845e5645fe3c063250257ae89be2d98fd58ddcb2fd084f6c68d01572b748ac",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "council-landmark-detail.ts",
+      "sha256": "b6c794146ceae39e10260f6f3a52a3b5492c2fad6fa6493257f07898eabd9158",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "crop-art.ts",
+      "sha256": "67dd425276281b851729f388c256293d42997c8229da8dd770adb13c43dfdc2d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "dialogue-portrait.ts",
+      "sha256": "28843751824d1d5d267cd2f8fa13859e0eb47d4b284d45881a521cb685861d09",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "difficulty.ts",
+      "sha256": "991da8102b73e36f01f83974755aad26374b19b2a36a471350a5fd1d2c25ecb3",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "dodge.ts",
+      "sha256": "02838b16550d360384b545e55ba2ad38929f20aaf296b60edd64ee2e7fafb611",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "drop-tables.ts",
+      "sha256": "0ddb90e4a831fb8ab8791fbd89af5ec7a95c0a472085762f7d6a83d09e972b6e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "effects.ts",
+      "sha256": "0dcaef282192645a8a950abaa007d58547cacc3e36f4d2cf5c83627e31ea64b6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "expedition-map.ts",
+      "sha256": "f504d29eadd8e8d5eaa4becaf02230e607273739b1ee0e8b96d6e0f1fe7c3a24",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "exploration.ts",
+      "sha256": "517d22060edefed70910833143ae136111cafecceb59fbc78091c651af507172",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "falls-river-links.ts",
+      "sha256": "e1f054347e4259b0e1ecebe8bbb592a616d35b706d236b2120864fc875c141e0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farm-building-art.ts",
+      "sha256": "61250af2f94804d0e7f4cf3d2a0302022bf4b681d0976e57689edd4bd6923c33",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farm-buildings.ts",
+      "sha256": "f522433ec62dcb0053ed508f091568fcf04165b052080cbd0cad5718d394d1b7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farm-infrastructure.ts",
+      "sha256": "84aef8096b86a3f5fdf449e4285ddfd76214d91e16bb874a6cd9fc313cc8fa79",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farm-review.ts",
+      "sha256": "fd551a0099323e35aed5f8487af52ace4c171a402d81880a509412b1e41b756a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farm-view.ts",
+      "sha256": "a4b4c3aa1a67b228d7042a10cf779e46d346ab986b53bfc9862f3c5012435436",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "farming.ts",
+      "sha256": "657244ffdc01a51d8e702a2b11e52e034c870310c971bd5f195ebadd4b96eba5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "fence-grid.ts",
+      "sha256": "d6ab6b12b92c67cb62e91395927bbbb9b63439784d53fc95bcc0dd94d88dd7ae",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "fishing-view.ts",
+      "sha256": "2367e9a0e9453b4572135dfe06e44e7f21b41ca8e4505193cf78dab2e83415a2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "fishing.ts",
+      "sha256": "47f3bd850fbb86188125b878532353835cdf4115c4d09a6d550eb47f58cf9ccd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "flower-density.ts",
+      "sha256": "946a8f0d8f97a2f93fe24a6050d0f898fc29276e14a013c7f7eec9ac710e2628",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "flower-field.ts",
+      "sha256": "00c2d2b6854180b9f5b946e608dd0a1210e52b05f7e47263e2d3ac52b414de43",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "flower-job.ts",
+      "sha256": "0424b2a74a96d78ee065443ca2bb368b5104c7abff7cf93bed73d64f9ba04920",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "flower-placement.ts",
+      "sha256": "0516aa78a7519d13aaae391d6e208c077d81b9f3143205c6377564da3466cbc4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "flower-worker.ts",
+      "sha256": "457d092389f6b228e8f29264d9d925619440b599649cddffa18022419acb9c19",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "food-storage.ts",
+      "sha256": "2fff6653268c1da006cd497f8763ae60fca3b559d3a7e81d68028e241b104299",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "food.ts",
+      "sha256": "4d426f03f91fe8b1106714dda13d4f74e3dc201c4e33856e9c425d8151deea7a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-data.ts",
+      "sha256": "951a4c85e8ab118ccab08b243f8afc7a74f5f972d40b20ede04202463a8c1a33",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-ecology.ts",
+      "sha256": "feb37411c6d66abe2430bc8f35af6856b8a371e492fc03dfaf1b38c3a91013dc",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-motion.ts",
+      "sha256": "64ac93dc937d4e8dcfebba30118cec3b61134deeb6cb6bd6f2f705ba04862624",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-overview.ts",
+      "sha256": "2b0e53a432c6dd610053c871887cb44a8119cc7d6f1b75035369dbc448fbd87e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-performance.ts",
+      "sha256": "e2c05ad5a2a4ab16d13fc313c77138d33c9c296a64997c2c0ab5bf2a7fd80af0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest-placement.ts",
+      "sha256": "2031db40d354c90088264e31647c281f1592233fe1ab3b8ec2184f90f80a570e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "forest.ts",
+      "sha256": "615708ff12d17997797dd44c40f580ad5e07cb836f0f599c8d3685196cb2e483",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "frame-jobs.ts",
+      "sha256": "5078ddf49bed2d4c36185a3f3b9541dee8dab42baf8f40de663a4d76c5e8a862",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "game-pointer.ts",
+      "sha256": "0471658f727c2c9b5619b733018cde775fe784fcaf60d575f25926946123bc5a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "game-settings.ts",
+      "sha256": "0ed0efbb05819202e4b5a5acfb30183198e3f5f68d813fe8ae0de0e8271b8da7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "gamepad.ts",
+      "sha256": "1f3cf9bf776c7c6a0385dd3422028919957f8eb0d7f6dc105c9ca923ca04f8c7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "gpu-billboard.ts",
+      "sha256": "21e0e8307a50946f488e73c6d47edaef9e113214c6ff701f2b4934774c4d61b5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ground-cover.ts",
+      "sha256": "d022d021a2ef1fc337124f09a5bf4c8de5662c30da80c296ce458f274eb61a51",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ground-item-view.ts",
+      "sha256": "c7837e817239085914654b223cc9679c782dddedc2047cc4db0ef8215e117c4e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ground-items.ts",
+      "sha256": "2da5a85e262d0ce1ab58c689e32c630d876f340232c1bb293d2ff3dd7205e9b6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "handcrafted-sites.ts",
+      "sha256": "5308a549beb125dd7a525c52a6d382db5c1f5e8c5efc9a91fced6b2ec1922041",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "harvesting.ts",
+      "sha256": "b26a9a527113971fdfd3567bbbd320cf58f40f14cfc3c51f9cd24b4775c9a97d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "height-profile.ts",
+      "sha256": "93da7dbc70b0b68be715ec0869c097307c81d6a01ea10c58ea42eba4fc91c635",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-design-pixels.ts",
+      "sha256": "56eb39dec8f689998f1e2ddd13b53003c1e4b6ac63aadcfccf3072d268b6d67b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-doll.ts",
+      "sha256": "4be5c6f00a5772bd468da8393254bb5ec997fd1086ec5b959689a904956c12ac",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-fitting-review.ts",
+      "sha256": "f370a29e58359104231f828d9e951872314af7b89f782bf0a3429ae87bf9ba8a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-fitting-state.ts",
+      "sha256": "6485ce6b85f6f992603f88bc90b61031f4b0c0e205cbb0c058dbbbe352bfbfea",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-frames.ts",
+      "sha256": "007d5e7d4ad37d212a8c2dc4410272562299266eaefcd795fd5034b8ae802622",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-head-pixels.ts",
+      "sha256": "ca357e585520d0e07a3f00da835d2e74b4e06286cee54f18d69ac2a8dcfb2d0b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hero-poses.ts",
+      "sha256": "232bfa0f25074105b588ce3461031869cf0682269ea70725edbe6ffe79939639",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "homestead.ts",
+      "sha256": "47f34e6c94f2991b5fe1de58f1e7a39d37fabcd49a44d7291088896bcd9b53f7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "house-review.ts",
+      "sha256": "0633245d39999265dac19ef60e860f004b677400a5be0984ada18786a8f72608",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "husbandry.ts",
+      "sha256": "49576ec358460393c3d2fd36678bb198e7bb4a789515c100753dcc2c428fdbd7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "hydrology.ts",
+      "sha256": "92d3e90087c23b7ee9470711cb946585dab1417f81aaae91f157870c9b5cfcdd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "impact-feedback.ts",
+      "sha256": "f85515d1948f717e75735fce4be2594f485bdac2d179043178a5f31351ccc83f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "instance-upload.ts",
+      "sha256": "d0ddd8c10dd7007ce4a7a918f9edca93a9336eb7c7adcc86298bd93de1aa4f17",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "instanced-shadows.ts",
+      "sha256": "fe750c57056b94e27eff9c9cc47fc0324b532cc93265ac533d77fc79e266cf57",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "interior-gallery.ts",
+      "sha256": "d9021ef536d867fe8a33ed9f0e3bb3ec72ff17301cd84ea7b7cda3206e4130fa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "interior-grid.ts",
+      "sha256": "13114185e30c05f8db54e7c018e51e7407f7655cefe49edcdcfcdbf7e33aff61",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "interior-review-controls.ts",
+      "sha256": "5bd1c58bdd151f6367c6a5966ae59d5182d0f0361772599feed97b1b64cec721",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "interior-shell-details.ts",
+      "sha256": "56276a582248114c21a678cb7e64b03ed4593d803432ec4012b4fb1f13c2d27c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "interior.ts",
+      "sha256": "60882b4be12151e8f98e1d95b7158fc720eb6292ca47d8b966a640ab3453de1c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "inventory-rules.ts",
+      "sha256": "1d89a4fba2b195ea53fdcfee98ff2d6bbeb990d158102cbd84a9ee3d1d6c52f0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "inventory-view.ts",
+      "sha256": "d60b0957b64502e0462fe822e76a723b15d68e1c782023abc5e3274d99d89e62",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "irrigation-view.ts",
+      "sha256": "d196e4cf506bc392872f954757e7fa8445022b09a956cfdc281c1dc4fef44265",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "item-art-v12.ts",
+      "sha256": "51a57649a2e7b8199a90efb7cd72f0fa1470d976bd0572707401266d548f62a6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "item-art-v13.ts",
+      "sha256": "352c97a50aed2f29b497b87878c38be06ef86627ad4f531823516c12be641479",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "item-art.ts",
+      "sha256": "df9e186b4c104465b343e0c3548d521592f18318d32056fead92192a9f18764a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmark-25d.ts",
+      "sha256": "6766734c199dce2032e7e0521327be983dff2b1fa7a02ce7914593366ac8eb8e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmark-outskirts.ts",
+      "sha256": "ba7ce559e536b77d0bb4ac34af7fc83c032adc6846fa5157c246e18be69275c6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmark-scenery.ts",
+      "sha256": "1d0bd6f21da3d4252fe6e0a2a188e2fe50d3913b09e83bef6fe3dea81db86a31",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmark-sprite-layers.ts",
+      "sha256": "b0998da352536ae3a6f518566dd93bdcd22701cdb9f8dba995ecdfd645f37794",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmark-view.ts",
+      "sha256": "f392551222ff5b3d7493b93a533fd8650583332235ad7cf2a92398188bbcdd13",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landmarks.ts",
+      "sha256": "fe57ca5df1899c9f976c32df4e1c859586c18b844dbcdc8e55f845304554d8e9",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "landscape-surface.ts",
+      "sha256": "7c02c0f7601664277ea9c95c525ff3f5c4f90228b30d1fd3a2cf64cbc3877795",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "leyline-glow.ts",
+      "sha256": "00e1a15b2e957ee6d481522c9ba1c48c76f7e897c0e847f9f11031e4906384be",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "logical-pixels.ts",
+      "sha256": "8d37f846e243b392f4da533c574e18883d4cfb6abb53c1036524bac59781d3a3",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "lru.ts",
+      "sha256": "61d0b7f77b99dd5ee11c3edb5a982c59530e2fb97b1433076f4459030789fbc2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "lunar-harvest.ts",
+      "sha256": "3fd53ad1b7afdae30db772746717068776fb10eae9faa39bdc5eecebfac2ec60",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "lunar-item-art.ts",
+      "sha256": "9fa693c449c167c674e5a343c7169b6f0b163e3ea0e346e83d71d9af720048a8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "lunar-plant-visual.ts",
+      "sha256": "579bcff0ea8b18160da72010c5d3b3c46aad99e90de2d8b3448b60511e836814",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "magic.ts",
+      "sha256": "668b775cfba2bc6993bdfa7e849cc05d809ee23ee8b43f0d086f64a5c6f4d228",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "main.ts",
+      "sha256": "a3455b040715ad8e79867417482ade9d444fb8967ab5cc26806b311555de9de2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "map-cartography.ts",
+      "sha256": "a40b3a10c768b7acafe83827977c7086c5ac83c5239352957df4dfd5b75f72b6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "map-job.ts",
+      "sha256": "b070a16af56a79154a0fe005c641a96e31c5f7e3efdcbf2c45326677525b608d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "map-raster.ts",
+      "sha256": "f02b8e1323446d9ff24037d3826d392a95808ca6504ffcdb53ebea44cc8c5201",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "map-review.ts",
+      "sha256": "b193597488a228717241986bba164bd51fc3a746ffda3031c304cf68f0aa25b0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "map-worker.ts",
+      "sha256": "f1241dfe1fc6b3834e6bde28b586fb4f5cc3fc54210395c9969f5a7c9dea101d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "mapdev.ts",
+      "sha256": "389d5710d558bf55cfc0add447fe81176c7e55a341f60d51fc0b4b84a7aecf0c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "meadow-bees.ts",
+      "sha256": "42ad28183be83989190c457f96529270852c630b163c0e67ffff1a3987cf44e2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "meadow-runes.ts",
+      "sha256": "831374f87de473f45f6bcea6232799d6777150861d48f4ea86e40b1cd119da29",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-constellations.ts",
+      "sha256": "70aea175069ac508c4eee0ab03d267ebcfd0b943b7a6b5e4e5f93cec3a6ed064",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-fountain.ts",
+      "sha256": "3569012a1ad26c0b67c7331313b421d070960c4ada2287723b44925c84579db1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-gate-art.ts",
+      "sha256": "a185187cadebd388ae62d64733e622cb378839ecae4c8feb1a455a9a9e0ee44d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-gate-garden-plan.ts",
+      "sha256": "c2cbf7d6ca978eded2f88a83628e48d4e55e76e3269ef0b83fb972ab87f5f895",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-gate-garden.ts",
+      "sha256": "a409b11f3a635080cb9df4598c905969c2a999e07ca4827e4ca5636b67b174aa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-gate-opening.ts",
+      "sha256": "22b28844fcbc1493401e8f20a26db0096b839c980fc40e1849e0944dfe0470aa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-gate-petals.ts",
+      "sha256": "ba2758056b43742b3a63a29fddb0ef8406858aceea50d93e714e4f7170be438b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-lake.ts",
+      "sha256": "67e97662da4c7ff641bb8319340529be5388e37edb24d9cefc450ba09a723537",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "moon-relics.ts",
+      "sha256": "89cf05fe80674cc3227fe72997dc6f52998fbb283d41cfafac77060ff6022d55",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "mythic-fx-design.ts",
+      "sha256": "6ceab5dfc70d6e4f5e907174392f2fce26be05f944917cbf2d91e156b80b22bf",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "mythic-fx.ts",
+      "sha256": "589c377bc80af0c6f6279e5f503cad89a0e8ea0f60c2d7d4c310bdef42f98253",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "navigation-worker.ts",
+      "sha256": "6e646d88554b99fa0a1b281b249d89f1ab309a00d40a973af0368319ad70ecbb",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "navigation.ts",
+      "sha256": "221c433d754980a4e921d2e5a2d3843f73c36240f7b272d1867b0c156ca0fe31",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "noise.ts",
+      "sha256": "f58faab199aaeb06653719ae02520d1c2dcfa9663e22abdf154d0bbf51279b12",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "npc-nameplates.ts",
+      "sha256": "74d5395c532121b22594e2bc4dd947a9dca1996a31eca004a34b427c0b020979",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "npc-schedule.ts",
+      "sha256": "d21d46fda8ae079864f5b63339adad820ab5843b060aec1b62f9fb11a8d506b1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "origin-life-art.ts",
+      "sha256": "c9f37e6acfe6da6cfbde881e5dfa67cc3e6689626edac23f3b7db8ec629de424",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "origin-village-design.ts",
+      "sha256": "ef0f46a831113f0e95189e29c235e4b14548023fb649f0ebcafebd0250a1e8c1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "painted-fence.ts",
+      "sha256": "e80310efab0756dda8cd5a5797fedf9ff8812d5c20a76d7f647ee47d0bbbd4b0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "painted-landmark-volume.ts",
+      "sha256": "bdf2d99df25f134bbd1de65705f8e81927134fe93e4ed3575a8bbc0df2dc3eee",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "paperdoll.ts",
+      "sha256": "8c78e9009f8e036c59245a26f5910a995ecc234d7bde717bf2cc715ce1c9c869",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "petrified-garden.ts",
+      "sha256": "d7a92d091cd12093d4af9bb283c8fc86dc33dfd2faf8fa9d3ffdd3fd12a8fb18",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "pixel-art.ts",
+      "sha256": "9e9f2376f10da6fc942ae2614add4b75e59c33efd763acf8908b3559883bbc82",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "pixel-post.ts",
+      "sha256": "5f04984a23d7d11ba9924b6f7951c99a0b0b3e2213dfa0cf799e49f1b8a6d262",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "pixel-sprites.ts",
+      "sha256": "ce409623a57ffb711615b037a111a182a6814d74be7724308df2be74eccea71f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "pixel-tree-model.ts",
+      "sha256": "5438451a56082c57577dc95511513f467ccfd59ac0a118b5bfa1b16f8302bf05",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "player-bridge.ts",
+      "sha256": "53e134f290bd5887d485efab3f1cfd0607320be0afbc2b9070dd6b27650b21ae",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "portrait-art.ts",
+      "sha256": "ba640ec00b44ef581b18c4dbc1a1013ba640276ce4190f65edb7bd60a9b65acf",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "presets.ts",
+      "sha256": "57f4ff0ecb2ce96c473ed6231fc097f7aba4b452fe5308399957eac264e652c6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "preview-explorer-controls.ts",
+      "sha256": "925c90de1bac7a91943f71dfb3cc9ff80da256554ef7d621b6f729d2586f8401",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "preview-terrain-grid.ts",
+      "sha256": "9aaf54a944931773b8b41da30a938d9249a294d41242e0616fbf1b041d0e501e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "projectile-view.ts",
+      "sha256": "c4dca073b448bd50bad97e252d9bcf9021f0997118b75f800c919c107cbf8d09",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "projectiles.ts",
+      "sha256": "1e3cc1426942e22ff59fc206778e5b1d7dbadcb01fd763497cff6bf853daaafa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "prop-batch.ts",
+      "sha256": "cf9eb5be9bac36bec8aa9b1cebc21ef1362f6643c8e6483aea06cf2df57dc1d0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "prop-visual-variants.ts",
+      "sha256": "8f03670c85bb92e8d041e4b314b4d57d1b012c700960bd114e3590ce67957f8b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "props.ts",
+      "sha256": "9fc77e1075ac1d1b23512b0a4c3bef7f3b073da4d0ef197c9b38a055e270b74c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "public-building-art.ts",
+      "sha256": "6f3376751f34b649c1992dd115c7e2725cae95ef8c1ebf04660d15d445b73e1a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "puzzles.ts",
+      "sha256": "1014fe36cb45157240f2f74d4edc5130bba3f16fc3e7304dcf76f47145b084d0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ranch-item-art.ts",
+      "sha256": "b5ceb97d505835b998321bf098b79a1af0f4252d159100b891a40645e66bd749",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ranch-security.ts",
+      "sha256": "1d2bf9a2c82075bc4d09b521f1d753182c0e8351fb626ebc6949758e3de896ba",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "reachability.ts",
+      "sha256": "a0a05cbb4ba6dcf59a89e1f3795e6085ec76d3aaebf47411be3cbecf76acc398",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "realm-panel.ts",
+      "sha256": "65125643feb4d7db0e9d242f1de18664462a8902c8c1d90e421dc3a9872112d2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "realm-state.ts",
+      "sha256": "70e805720ab2c84d58ce9eaf4b3ac555779abefb5ab86eb8f15a7d5cfbda2946",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "realm-world.ts",
+      "sha256": "8622b41eb19ffb586569bb3b39ecea9f5a852f9cd1bc9fbbe7c172f8d6b944eb",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "river-surface.ts",
+      "sha256": "346680ed37a4a08045b352c37d5f6299385691a27aa03dfb5e3062aea6eab131",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "roads.ts",
+      "sha256": "fff26e3ee07a210c6f82c4361c2dd29d0384b2c2161af0e0d5530b1ee176e8bd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "root-cave-detail.ts",
+      "sha256": "89ede550fb59a1e1648b5bb15bbfe5806fcb7af7b9fa94ae3478dfbb17436f8c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "rot-mist-view.ts",
+      "sha256": "2a9be6924577550afc2f8a6e37df63c3b60db45e7fb295c097525a977f957d6e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ruin-ground-glow.ts",
+      "sha256": "a52a41e59bc4a1831074b05eb0a6a9aa4f26d2ad08084f5076079a28567984cf",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "ruin-ground.ts",
+      "sha256": "d3ff7652f3d372851fff9ba758a0223fc1cdc9aebe14931868a781c8c7073745",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "rune-glyphs.ts",
+      "sha256": "de4386a7f859e6bfa9d60ad240f02faeba9b4bd8de9dbc5094c5985c8f5522fd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "save-coordinator.ts",
+      "sha256": "089d551f5dfa4b521fd0cf1d8e5bd1c2b659a29f1d4b4ab66b4715fec6b25857",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "scene-color-review.ts",
+      "sha256": "7a313d8e4a4396d4f16b6d81a9b43e4b4a5fd4ddd3ddf88507af2c5ce06e65dd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "scene-color.ts",
+      "sha256": "58c2578bef93c156e8f3e4d3e6b182b34d226cc000ae88fef36af072ab2aec14",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "scene-review-v32.ts",
+      "sha256": "5b93aa26c42225eb15893316814e72ecf9149840a2b50831534fe32284cd7727",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "scene-review.ts",
+      "sha256": "bf7b1a9162014aac64e676f3f9135b6a77ec04e5006782ecffeb62d5703f7b3b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "scenery-model.ts",
+      "sha256": "835f5dd01a6faa5f67e54a5cbaa51a99f8f8d543461b5e13e1acad8c1afef352",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "settlement-layout.ts",
+      "sha256": "090dca970017c387bfe5dfb2aabbd706ec5b3dd7db4a15ee24dd1a5aa28da997",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "shore-plants.ts",
+      "sha256": "cae5b6d3f97466ddda72d47795a873847b4ef46982c93e84b8cca4d16b8cd61d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "signature-scenery.ts",
+      "sha256": "11be4b975fe14ef7d127e0ea3925e1493d8ff4f8d04b1f346d96a1f9d76801ee",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-art.ts",
+      "sha256": "c62636aadbc640a931009d813472bffdab61b0f832eaf2897d49bca03ffebdee",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-habitat.ts",
+      "sha256": "db91d9aca0c73baf2c86446273ef3fa76289f632ccce1d733220a6b6bd4a7a06",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-insects.ts",
+      "sha256": "d34aceaf7541fe149bd6adce2baf4f90305d9fe94c2a9e21b758501d5fb322ab",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-light.ts",
+      "sha256": "c6be020845238204e92107f8f95d540cc20dec3e0db490678045497227eefe8f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-moonlight.ts",
+      "sha256": "0bac1263b48d0302dac052d497e83cc56f6ac863ea57bc3e54fcc4c267ade64a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-petals.ts",
+      "sha256": "b702cd2be98878a87ec00ea42b7785bb4aec0ce622dbf437a3767d24ab2aed51",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-shore.ts",
+      "sha256": "bfb6ea899e7dfd6f7731455564ef0436b25c18340c61b32ae1e72e8ba974ddb5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-lake-view.ts",
+      "sha256": "bbceefd23993d669a2113ca0e8bb486d007c560f17e7a99158791598fdffc041",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "silver-sparkles.ts",
+      "sha256": "0e57d8e0c2d1c7f5ab9710ec011189b39c324bbaac3bc8db4e1e0fa1cb33ba25",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "site-environment.ts",
+      "sha256": "27bb35803ac2b0513aeec11f651a184f2eef43c54f5917cf857fcd9bb6e5b6d2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "site-sampler.ts",
+      "sha256": "65562ec2a09f7aa56c1003891ecf3471cbc36f9fc2821008d057c5ce80c7bf02",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "site-visual-designs.ts",
+      "sha256": "ed4ff3261c35decf15b3e0786f943f004ad63b2710128e5a7404274eec370079",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "sky-palette.ts",
+      "sha256": "f679982b56f49188b950cef17b7c358bc4406c8699c6672b0e6cbc800d1fe4e0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "sprite-assets.ts",
+      "sha256": "8097cf792f47432eedf11980c43a6bf52c3e45ee7351910f704c112d83fd917a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "sprite-lighting.ts",
+      "sha256": "6a2c916e5cadfe3fc3fe093a721d57fb4b93c871af933eddbf4d77c41834fc1b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "station-fuel.ts",
+      "sha256": "ef31ce5ef8e3ee231e1dd61472d888fbde3ecda94c368c533cafc7cc472d2cce",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "station-visual.ts",
+      "sha256": "250f7867a640af96819057aefa3f74b29775e24a44b3b6d2338ebfbdc7c4c8f8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "stock-ledger-view.ts",
+      "sha256": "d43bf92c30409ca431c4241a66a15c27c4e114823e84508fbca9cf0b133a0011",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "stock-ledger.ts",
+      "sha256": "4c67c27656bb6e4fb8a950fb1415eae3b9eea3bcef40c3930d05e14723e8210d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "story-chapter.ts",
+      "sha256": "71293b91568722ef6f103458a8c1510137ad7ba42df145a60436c5009df67ad1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "story-interface.ts",
+      "sha256": "dff12f332f9400b1e2c910900b60e77a34b6eacc11fbce015fefa20ee6a6d8b3",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "story-quests.ts",
+      "sha256": "3cf43c946382eec9404096bdff2ea21a94f1ac324b1969070407ed946ff97c0d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "story-world.ts",
+      "sha256": "7e3f111f9351f2e18f1b67ebf33fe1e56830f1ae78e75204cb6fdf8b94e34773",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "streaming.ts",
+      "sha256": "c2b61792d6cdc6410942b115cefcc5bd0afd610f6c40abe75a02797cc0078050",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "structure-condition.ts",
+      "sha256": "040e582b4a7dfb6a2d861e31fe302cb0ba636ae07a6964eef7bac08f1baf49a8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "summit-observatory-art.ts",
+      "sha256": "21c7f77a12527b98fba42e1add47ad15b83e2c0cd494e000d737eea22ed8c56f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "survival.ts",
+      "sha256": "34c4c8bac7c1353872a40814916dc7be4c9f6bcc496b0b6d79896d8cf17f509e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-foraging.ts",
+      "sha256": "c1e9028258183a05ad4bb79c0061cc3a267ab403342067f0a8fecf24fd3a2f34",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-job.ts",
+      "sha256": "4249e8e9416b0f970deb611c43c8e5dcfd7587be5fd92f88d095c9566f495412",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-materials.ts",
+      "sha256": "48d55285a1c07660df190a5b8d097dd898d57dfec6fd55d4c8eb85e3a3ac0406",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-picking.ts",
+      "sha256": "33c4ec6c579bda65ea8ef65ba88bab9f98c5ee5c146e155200882f9f76d1d0aa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-waterfall.ts",
+      "sha256": "8f27bdc2ee1cbe2074f1b1ccffabb41dd3615c12fb4c3663769cd6ac2bf38dd4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain-worker.ts",
+      "sha256": "9a3296a13cb76a20479493e9afd07b82bbd6227c55050411c3fee67663409876",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "terrain.ts",
+      "sha256": "31fe9d1c0c666354d2cb03e0ee3eb887982f57bf7f77381040b3d930be64a6f4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-clinic.ts",
+      "sha256": "a18ab48dc95d3a902be61c6028cdf649d3ca11847fc467bd7337d960e83305bc",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-housing.ts",
+      "sha256": "36d42b11f1a534801d1db1147fc1aebd6e5fe6c4ce03c518442eece92b6292b5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-hud.ts",
+      "sha256": "9923c87d8d7224f922721805dccb480ac591c63b0e4b7758d556d939a4436b15",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-infrastructure.ts",
+      "sha256": "b5247544d5658a8d4f4254b10a316ee03f47542c44903e39831d4b5f9045a2e5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-market.ts",
+      "sha256": "a9fd32e75df15ed364486a4423a86fbc0fb03c1cb9b680552b929a1a160ffd2d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-meals.ts",
+      "sha256": "e3058ed6d7c170a2ec39bf62b97238f17919d297a602e33c07b71346b661ad22",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-operations.ts",
+      "sha256": "7c2b73b13e6128bda506bcdf144543425549b67dabc8a248d224cdcd303d7787",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-overview.ts",
+      "sha256": "d462a4162459a11500c9c810bfdd0c2ca6c4ecdf93e2c214d96bfea052e301c8",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "town-trade.ts",
+      "sha256": "b532d87c9447b997afa9834d2e26445ce431a58ec789da1f0d4e232158a18bfc",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "traversal.ts",
+      "sha256": "2ffb004320e2b46306a5608bedadedbac5330d26f97ca523e423270706d38a79",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "tutorial.ts",
+      "sha256": "19729808db5a57a7391194bcb9234dcb54bf98a6ab470382bcb056e7b3a944e7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-agriculture.ts",
+      "sha256": "556db95796da49b65a761d5cbae7a60923bbb9d199e23eee4d59ce4e33e4f9c4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-appearance.ts",
+      "sha256": "4ca38ea0fbeb95840fb957bb0cc4bedacc39ade2ad2ce0c6d0b1ba55c3aea770",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-art.ts",
+      "sha256": "e998a674b4c765b92946cec265a37719f8e0abf81e7769ca218d452931e38ed0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-civic.ts",
+      "sha256": "5c9db9b8eabbc2936ccfae9c6f4bf29ad9e6a48f0d3977f8f062cb7a9428639d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-clearance.ts",
+      "sha256": "e5a3e8c264fbf4ad94148b4bdb867dfe32904306ac11ae3412540e0e9cdb9e05",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-commerce.ts",
+      "sha256": "c0971123a941c738877d7e49261813a6595ae71a5939a6ce9d79bb6679a2b0e9",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-curb.ts",
+      "sha256": "dd18a7bd4b38ff0f5893771d1c1054f4cccde8a9f5d013550a2eae3485da3c4a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-decor.ts",
+      "sha256": "f40d8d69c9a28f8eb2e4a1181a5890ed17b32a8b4f61ef040f23920303d4acf6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-districts.ts",
+      "sha256": "f6a428ebd31fdf237b94ecfb7500a5a6c692963a06e3f06239a539beefc0be62",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-dock.ts",
+      "sha256": "de2b1ee4f9d627128e83f4b40799c77d481c704c0bf1a73283f1cc2a349f830d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-flora.ts",
+      "sha256": "fb2730bf2fd243e9e4890a86a69b90d60efca005d3349dd82afbdf4915535355",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-flower-art.ts",
+      "sha256": "efe8d891b64ab315e7e3a2e2709606cb69a62d0d3656d4f03f9c7a9435bce36c",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-foundations.ts",
+      "sha256": "1d2b833c906dac480bb43f6f18904f0465bf25f85185d64730fd9bba48b67ec7",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-ground.ts",
+      "sha256": "6db9cab3c85de5ed77a4ab16eceef93471559a77d18a15e0ab7780b7056479b6",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-house-art.ts",
+      "sha256": "d3fc9cd1832cf4a6234156c0a4e987b23af1ae6d190c7097e304c719dc05f916",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-layout.ts",
+      "sha256": "ddfa12df2d0e2965d410bb38b8c9b98aafa7dccbe4c45ae46d390cdeede061c4",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-life-art.ts",
+      "sha256": "db17593887b74988833a0f98b0516f82fef246748067aa4c63c93de34c599d6d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-life-view.ts",
+      "sha256": "8f6f55520ac3a790935d98d79c796e0412e710fca2817ada656f58cee5c65948",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-life.ts",
+      "sha256": "8b3be48c4915fc152690dac44cda0bfda90b1eb3d6443a1677c957286948a5c0",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-map-buildings.ts",
+      "sha256": "5b5a7578a2fa2130f2f6b2beb7e75e5abecb86d4dc7a168ada212065f28b75aa",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-material.ts",
+      "sha256": "152ca562a5a43c5b13f946243737954201d42016b1904882eeea22d2a5cbf262",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-music-effects.ts",
+      "sha256": "e5ba532ca039fc8a9b6f783bc45754292ebddb9eab6db2be6a79837303c1c1fc",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-outskirts.ts",
+      "sha256": "99e287e83a22db4ceb3c0eb96781f88d97067c4027a6013fe51ddc7711e8c052",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-quest-markers.ts",
+      "sha256": "7bb4958716c59aacec6c103f59388dddf9d1849f38d15169a8f73e87355803a5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-roof.ts",
+      "sha256": "bb0aa9b1737477ca9f810710a04306e12016339cbb2ff05337a142a5949365cd",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-safe-position.ts",
+      "sha256": "e4de98eb42cbc1822b73f5a6c1f8beba9466562ceb10baa2e9844c3b75c0f942",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-sculpture.ts",
+      "sha256": "cc0058d33ae17faa63f5fbad25c2770413b85c13fe429142106d1849e7f88f89",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-street-view.ts",
+      "sha256": "9a76ce371f29f34fd5216e523b48f76d9ebc246035268d666caa366639c971ff",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-streets.ts",
+      "sha256": "8bb530071bd6116c50963978aad4a86c707099caf5f8461f60826245a424dd5a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "village-wall.ts",
+      "sha256": "f38072c55c63f56ed5ce864d114902d62605e988bcc6bc23082ae388447ee88d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "villager-review.ts",
+      "sha256": "319dbae1e667e5bcae126590a84873f7b9afaf6527f4d45a9c7959e61c1daf28",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "visual-regions.ts",
+      "sha256": "2a72cc60c22a8f2f3041b13be2803afe1cef419612fb87f4b1495a9431d9c5c5",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "watchtower-art.ts",
+      "sha256": "fa2bae4c289153cc8a39176770e32bd62888314167a483ccc0b763b958afe38d",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "watchtower-masonry.ts",
+      "sha256": "f3e63ee7608e90730776a97020d8902711d053202a56ce06408a89a814edbeb1",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "watchtower.ts",
+      "sha256": "6e86fabd657f7aaf28b4010cee8cef7845f71ed21287bb2fa0a4895d65f83d00",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "water-garden.ts",
+      "sha256": "13b7d849b9786f2054cc55001831290f2d461dbfdfe1fcfc52d9205e4ac3867e",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "water-view.ts",
+      "sha256": "158c1613158309951a856e7e762e23a06393c9099323a0b243d8d8a002d5e5be",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "water.ts",
+      "sha256": "44ab539eabc3809731df6e13faf85aa56f4ef5b1ce41d335a3dbd514a806f867",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "weather.ts",
+      "sha256": "5f8d787e5974f5933b89c3e4b4f30fdb94ff4427d5f70793859fba5535ff8553",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "wildlife-view.ts",
+      "sha256": "71110075203b1c95a46f4c1fa6b34742b93eafb62abd46a33146066069a73b5b",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "wildlife.ts",
+      "sha256": "54bc8eae3f35b6547958dd1679d47b621dcfc8ec83f07998454f6e9070818b5f",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "work-inspection-view.ts",
+      "sha256": "18061594ddb5f1a6352a27ffd61aa77fa1da088a5b1c3cd50e73a44a3e3a9980",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "work-inspection.ts",
+      "sha256": "d2787cc4653d9b42f781eb85cefc28a7c9c11dfc0322e7ae7941fef6420ba97a",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "world-generation.ts",
+      "sha256": "46a3382a8c43a48539176ec30a76aecbd8caa5b65f6e02897a0de3423d3ba392",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "world-save.ts",
+      "sha256": "630cb6b0a5720f1356362854c84a629ad94e1a353f15efade429a1188d500628",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "world-sites-view.ts",
+      "sha256": "2e5328a7a321ab401a3989fda10209c49fedecfd6fd153a5781ec4cf70d238f2",
+      "nativeParity": "not-certified"
+    },
+    {
+      "file": "world-sites.ts",
+      "sha256": "db79d8e1aea615e84131698295c823d2c4b44a768e88df9c64adfce8fcda4182",
+      "nativeParity": "not-certified"
+    }
+  ]
+}

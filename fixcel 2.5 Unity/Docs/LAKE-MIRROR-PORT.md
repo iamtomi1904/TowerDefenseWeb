@@ -1,0 +1,17 @@
+# Hồ Gương Trăng — native C# port
+
+Scope: L08 Hồ Gương Trăng, distinct from L22 Hồ Bạc. Original web source is unchanged.
+
+The altar interaction (E/G within seven units, Look within 4.5 units) now calls the native puzzle. Look requires night (19:00–05:00) or active Mắt Mạch, reveals four original ghost stones for 60 seconds, and keeps the original ordered stepping rule. Wrong indices do not reset progress. Expiry resets only an unsolved sequence. Shore stones and revealed stones supply real platform height before the hero is placed on world load. Solving records mirror and wakes the eel at night; it does not award a shard directly.
+
+Mắt Mạch is available through the spell book, rune pair, rank-2 held staff, seal hotbar and Q reuse. It shares native payment/cooldown/buff rules and source underfoot cast runes. The original reveal-pulse (10 frames, 10×5, .9 s), eye-glyph (4 frames, 1×1, .8 s) and puzzle-success strip (12 frames, 3.8×3.8, 1 s) have native billboard lifetimes and disposal. Test 999 now has a four-spell kit. Sight's world-wide ley-line visibility is not implemented by this group.
+
+Twelve source L08 parts per exported seed (20261125, 42, 701) are removed from static batching and owned by NativeMirrorView: four ghost stones, next-step ring, altar ripple/moon layers, four full-moon route ribbons and lake reflection. Geometry, transforms and textures come from the original StoryWorld build, matched to exact-scene mesh indices. MirrorWater ports source ribbon and reflection shader equations; ripple uses the source four-frame offset. Full-moon visibility uses the preceding night for hours before 05:00. Full browser/GPU pixel equivalence is not claimed.
+
+Lươn Chúa uses the original 4×6 actor atlas and normal map at source size 4. Its native model retains night eligibility, 45-unit spawning / 30-unit reset range, valid underwater surfacing spots, delayed bubble warning, hunt, .8-second tail telegraph and recovery/dive cycle. Warning bitmaps are exported from the original Canvas drawWarning function. Native melee spends stamina, commits after .18 seconds, checks current weapon/range, and wears the weapon. Incoming attacks share armor/shield/invulnerability rules with native moss combat. Death grants 100 XP and drops three silver scales, one fang and quest loot seal_shard_2. Picking up the quest object advances shard/story progress. Other chapter bosses remain unported.
+
+Native saves now include mirror visibility/progress/solved state and eel HP/defeated state; transient warnings and swings are reset on reload as in source. Test slot -1 is used for verification and writes no world slot.
+
+Tools/export-lake-mirror.mjs exports metadata, original warning textures and source puzzle traces. Tools/export-eel-encounter.mjs runs the actual TypeScript encounter kernel; warning records are copied at each sample to avoid later mutation of fixture history. LakeMirrorCheck compares 540 puzzle operations and 2,000 encounter updates, then exercises native Look/Sight/stones/spawn/sprite/melee/drops/reload/quest pickup. See unity-lake-mirror.log and lake-mirror-result.json for the latest terminal result. Previews/unity-mirror-eel.png is a native render capture, not manual gameplay acceptance.
+
+Still open: manual continuous walk and fight acceptance, all-seed dynamic visual review, source/Unity shader image comparisons, full Mắt Mạch ley reveal, other puzzles, bosses and complete chapter progression. This does not complete G08, G12 or the full Unity game.

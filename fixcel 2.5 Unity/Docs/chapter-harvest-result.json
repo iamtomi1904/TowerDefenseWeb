@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "Exact chapter node tool tier and strike power",
+    "Accepted hit costs 3 stamina, 0.35 cooldown and source wear",
+    "Moon harvest context and surface reach gates",
+    "Vessel capacity for spirit water",
+    "Hive drops honey and beeswax",
+    "Five-second bee pursuit and sting reaction, saved across resume",
+    "Single source four-frame bee batch capped at 24",
+    "Crystal impact and moon lotus story event"
+  ],
+  "sourceCases": 770,
+  "beeTraces": 16,
+  "nativeChecks": [
+    "Hive drop and stamina integration",
+    "Bee batch and WorldSave resume",
+    "Equipped iron pick power durability and loot",
+    "Cooldown prevents repeated payment"
+  ],
+  "log": "unity-chapter-harvest-fixed-build.log",
+  "buildBytes": 513557280,
+  "exitCode": 0,
+  "pending": [
+    "Pointer-based exact chapter node target selection audit",
+    "Non-chapter procedural resource harvesting power and deterministic drops",
+    "Full world visual and player acceptance",
+    "Bee collision with player-placed structures audit"
+  ]
+}

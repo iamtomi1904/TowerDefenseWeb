@@ -1,0 +1,23 @@
+{
+  "implemented": [
+    "Boss clicks beyond four units request approach without stamina spending",
+    "Arrival retries bow boss chapter resource wildlife and ordinary melee priority",
+    "Submerged bosses cannot be selected",
+    "Outdoor combat uses source terrain point instead of player-height planes",
+    "Ground destinations prefer session resources before ordinary creature candidates"
+  ],
+  "nativeChecks": [
+    "Far boss approach and no early stamina cost",
+    "Submerged boss excluded",
+    "Near boss arrival spends four stamina and starts strike",
+    "Ordinary creature arrival dispatch"
+  ],
+  "log": "unity-combat-pointer-final-build.log",
+  "buildBytes": 514014711,
+  "exitCode": 0,
+  "pending": [
+    "All real-world combat navigation routes",
+    "Moving targets can leave clicked location as in source",
+    "Full visual input acceptance and overlapping target coverage"
+  ]
+}

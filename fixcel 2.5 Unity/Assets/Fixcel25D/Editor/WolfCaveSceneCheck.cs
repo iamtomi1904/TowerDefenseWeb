@@ -1,0 +1,4 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class WolfCaveSceneCheck {
+ public static void Run(){foreach(int seed in new[]{20261125,42,701}){var root=new GameObject("Wolf cave source scene");var cave=root.AddComponent<NativeWolfCaveView>();cave.Initialize(seed);if(cave.Details.animals.Length!=2||cave.Details.points.Length<1)throw new Exception("Original wolf encounter missing");foreach(var wolf in cave.Details.animals)if(cave.Floor.Height(wolf.x,wolf.z)>=10)throw new Exception("Wolf outside cave");var hunter=cave.Details.points[0];if(cave.Floor.Height(hunter.x,hunter.z)>=10)throw new Exception("Hunter outside cave");if(cave.GetComponentsInChildren<MeshRenderer>().Length<1)throw new Exception("Wolf cave scene missing");cave.Present(true);UnityEngine.Object.DestroyImmediate(root);}Debug.Log("FIXCEL_WOLF_CAVE_SCENES_PASSED seeds=3");}
+}}

@@ -1,0 +1,41 @@
+{
+  "name": "house_cabin",
+  "passed": true,
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    100,
+    799.1479852611345
+  ],
+  "corner": [
+    714.01025692125,
+    1104.4857168104143
+  ],
+  "right": [
+    1154,
+    891.9439632292211
+  ],
+  "leftSlope": 0.49728441521529965,
+  "rightSlope": -0.48306070067445184,
+  "contourSamples": 729,
+  "maxContourResidualPixels": 2.1145189020619455,
+  "worldFitErrors": [
+    0.04610637322419565,
+    0.09219293777824263
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 13.192266092390769,
+  "sha256": "8d44e6355c94a2bfe9f3b41b8611ae3ec7df23ace4d01015f5b9463eec8460f9",
+  "resampling": "none",
+  "sourceFootprint": [
+    9.18,
+    6.426
+  ],
+  "gableFace": "left",
+  "front": true,
+  "mirrorX": false,
+  "mirrorOf": null,
+  "endpointSearchMarginPixels": 12
+}

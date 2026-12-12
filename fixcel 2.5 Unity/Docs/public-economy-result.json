@@ -1,0 +1,22 @@
+{
+  "implemented": [
+    "Eight ranch species source definitions and pen capacities",
+    "Food type reservation for three days water consumption neglect and friendship",
+    "Daily products bonuses blocked production and seven-day catchup",
+    "Public farm ranch collection and industry stages share stock in source order",
+    "Independent economy snapshot and reload between steps"
+  ],
+  "sourceRanchSteps": 48,
+  "sourceEconomySteps": 16,
+  "runtimeIntegrated": true,
+  "previewRebuilt": true,
+  "pending": [
+    "Live ranch animal visual replacement and worker field routes",
+    "Public building condition weathering",
+    "Full native visual and multi-day playthrough acceptance",
+    "Player husbandry commands and validated corrupted-save restoration"
+  ],
+  "nativeLog": "unity-public-economy-build.log",
+  "buildBytes": 514864019,
+  "exitCode": 0
+}

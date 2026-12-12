@@ -1,0 +1,13 @@
+{
+    "seeds": 4,
+    "chunks": 52,
+    "props": 554,
+    "reverseOrderProps": 554,
+    "comparisons": 13324,
+    "visualTemplates": 51,
+    "templateProbes": 51,
+    "shadowCases": 12,
+    "maxError": 5.684341886080802e-14,
+    "maxVertexError": 0.00005052958874784963,
+    "note": "Direct web generator references: IDs, order, positions, scale, spacing, appearance, visual variant, realm clearance and dock; repeated with reverse chunk load order."
+}

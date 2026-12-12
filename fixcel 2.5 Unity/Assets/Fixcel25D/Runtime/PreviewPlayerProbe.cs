@@ -1,0 +1,5 @@
+using System;using System.Collections;using UnityEngine;
+namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
+ [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void StartProbe(){if(!Debug.isDebugBuild||Array.IndexOf(Environment.GetCommandLineArgs(),"--fixcel-preview-smoke")<0)return;new GameObject("Preview startup probe").AddComponent<PreviewPlayerProbe>().StartCoroutine(Run());}
+ static IEnumerator Run(){yield return null;var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();if(!game){Debug.LogError("FIXCEL_PLAYER_SMOKE_NO_GAME");Application.Quit(2);yield break;}bool failed=false;try{game.NewWorld(-1,20261125,"lam",true);}catch(Exception error){Debug.LogException(error);failed=true;}if(failed){Application.Quit(4);yield break;}yield return null;yield return new WaitForEndOfFrame();if(!game.Running||game.World==null||game.Hero==null){Debug.LogError("FIXCEL_PLAYER_SMOKE_NOT_READY");Application.Quit(3);yield break;}Debug.Log("FIXCEL_PLAYER_SMOKE_READY test-no-save world/hero/render-frame");Application.Quit(0);}
+}}

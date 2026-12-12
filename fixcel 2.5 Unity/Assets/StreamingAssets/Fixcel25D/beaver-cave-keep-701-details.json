@@ -1,0 +1,1 @@
+{"door":{"x":176,"z":18},"entry":{"x":1,"z":17},"points":[{"x":13,"z":-19},{"x":-5,"z":-19},{"x":7,"z":-19},{"x":1,"z":-19}],"resources":[{"x":13,"z":-19,"id":"chapter:beaver:crystal","kind":"nature_lam_crystal_l","item":"lam_crystal","count":5,"days":7,"hits":5,"tool":"pick","tier":2,"space":"beaver_cave","size":3}],"animals":[],"tier":"tutorial","size":24}

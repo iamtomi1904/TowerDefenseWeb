@@ -1,0 +1,55 @@
+{
+  "crop_carrot_s0": {
+    "source": "docs/art-map-upgrade/sources/crop_carrot-stages.png",
+    "stage": 0,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_carrot_s1": {
+    "source": "docs/art-map-upgrade/sources/crop_carrot-stages.png",
+    "stage": 1,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_carrot_s2": {
+    "source": "docs/art-map-upgrade/sources/crop_carrot-stages.png",
+    "stage": 2,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_carrot_s3": {
+    "source": "docs/art-map-upgrade/sources/crop_carrot-stages.png",
+    "stage": 3,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_wood_mushroom_s0": {
+    "source": "docs/art-map-upgrade/sources/crop_wood_mushroom-stages.png",
+    "stage": 0,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_wood_mushroom_s1": {
+    "source": "docs/art-map-upgrade/sources/crop_wood_mushroom-stages.png",
+    "stage": 1,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_wood_mushroom_s2": {
+    "source": "docs/art-map-upgrade/sources/crop_wood_mushroom-stages.png",
+    "stage": 2,
+    "size": 192,
+    "foot": 0.94
+  },
+  "crop_wood_mushroom_s3": {
+    "source": "docs/art-map-upgrade/sources/crop_wood_mushroom-stages.png",
+    "stage": 3,
+    "size": 192,
+    "foot": 0.94
+  },
+  "carrot_item": {
+    "source": "docs/art-map-upgrade/sources/carrot-item.png",
+    "size": 160,
+    "foot": 0.94
+  }
+}

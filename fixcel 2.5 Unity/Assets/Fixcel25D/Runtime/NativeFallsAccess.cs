@@ -1,0 +1,14 @@
+using System;using System.Collections.Generic;using UnityEngine;
+namespace Fixcel25D {
+ [Serializable]public sealed class FallsAccessVisual {public int mesh,index;public string kind;public bool landing;public float @base,height,lip;}
+ [Serializable]public sealed class FallsAccessVisuals {public FallsAccessVisual[] entries;}
+ public sealed class NativeFallsAccess:MonoBehaviour {
+  sealed class Part {public FallsAccessVisual entry;public GameObject go;public Mesh mesh;public Material material;public Vector3[] original,output;public Vector3 origin;}
+  PixelGame game;GameObject root;readonly List<Part> parts=new List<Part>();public bool ChestVisible{get;private set;}public int VisibleFloors{get;private set;}
+  public static void ApplyMetadata(WebSceneReference scene){var site=Array.Find(scene.sites,s=>s.id=="L11");if(site==null)return;foreach(var e in Content.Json<FallsAccessVisuals>("falls-access-visuals-"+scene.seed+".json").entries)site.meshes[e.mesh].runtimeOwned=true;}
+  public void Initialize(PixelGame owner){game=owner;root=new GameObject("Thác Tơ Bạc · source pocket floor, chest and motes");root.transform.SetParent(transform,false);var site=Array.Find(game.World.Exact.Reference.sites,s=>s.id=="L11");foreach(var e in Content.Json<FallsAccessVisuals>("falls-access-visuals-"+game.State.seed+".json").entries){var source=site.meshes[e.mesh];var go=game.World.Exact.CreateDynamicObject(source,root.transform);var mesh=go.GetComponent<MeshFilter>().sharedMesh;parts.Add(new Part{entry=e,go=go,mesh=mesh,material=go.GetComponent<MeshRenderer>().sharedMaterial,original=mesh.vertices,output=new Vector3[mesh.vertexCount],origin=WorldCoordinates.ToUnity(new Vector3(source.matrix[12],source.matrix[13],source.matrix[14]))});}Present(0);}
+  public void Present(double time){ChestVisible=false;VisibleFloors=0;bool outside=!game.OutsideUnavailable&&!game.World.InteriorActive&&WebMath.Hypot(game.Position.x-348,game.Position.z+232)<155;root.SetActive(outside);if(!outside)return;bool reverse=FallsEffectState.Reversed(game.State.hour),active=game.Waystones.Activated.ContainsKey("waystone:silver-falls");foreach(var p in parts){var e=p.entry;bool show=e.kind=="floor"?reverse||e.landing&&active:e.kind=="chest"?reverse&&!game.State.fallsChest:e.kind=="waystone"?reverse&&!active:reverse;p.go.SetActive(show);if(!show)continue;if(e.kind=="chest")ChestVisible=true;if(e.kind=="floor")VisibleFloors++;if(e.kind=="mote"){double t=(time*.75+e.index/6d)%1;var position=new Vector3((float)(e.lip+.14+.22*Math.Sin(t*3+e.index)),(float)(e.@base+t*e.height),(e.index/5f-.5f)*8*1.8f);var world=p.origin+WorldCoordinates.ToUnity(position);float scale=(float)(.25+.75*Math.Sin(t*Math.PI));for(int i=0;i<p.output.Length;i++)p.output[i]=world+(p.original[i]-p.origin)*scale;p.mesh.vertices=p.output;p.mesh.RecalculateBounds();}}}
+  void OnDestroy(){foreach(var p in parts){RuntimeObjects.Release(p.mesh);RuntimeObjects.Release(p.material);}}
+ }
+}
+

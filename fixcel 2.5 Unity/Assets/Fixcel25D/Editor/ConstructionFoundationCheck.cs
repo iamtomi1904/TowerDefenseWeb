@@ -1,0 +1,10 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class ConstructionFoundationCheck {
+ public static void Run(){RuntimeSmoke.Run();var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();var context=g.ConstructionWorld();MotionPoint point=default;bool found=false;
+  for(int x=-150;x<=150&&!found;x+=4)for(int z=-150;z<=150;z+=4){var at=new MotionPoint(x,g.World.Terrain.Height(x,z),z);var player=new MotionPoint(x+6,g.World.Terrain.Height(x+6,z),z);if(SourceConstructionPlacement.CanBuild("campfire",at,player,1,context,SourceBuildingFootprints.Get)){point=at;found=true;break;}}
+  if(!found)throw new Exception("No source-valid foundation fixture");g.PlaceMovement(point.x+6,point.z);int before=g.Construction.Projects.Count;string text=g.PlaceConstructionFoundation("campfire",new Vector3((float)point.x,(float)point.y,(float)point.z),1);if(g.Construction.Projects.Count!=before+1)throw new Exception("Actual foundation command: "+text);var p=g.Construction.Projects[before];if(p.rotation!=1||p.spent.Length!=0||p.delivered.Length!=0)throw new Exception("Foundation rotation or early payment");
+  if(g.PlaceConstructionFoundation("campfire",new Vector3((float)point.x,(float)point.y,(float)point.z),1).StartsWith("Đã đặt móng"))throw new Exception("Duplicate foundation accepted");
+  if(g.ConstructionPlanProblem("house_upgrade_2")==null)throw new Exception("Upgrade offered as new foundation");if(!g.BeginConstructionFoundation("campfire")||!g.StationAiming)throw new Exception("Begin foundation aiming");g.RotateStationPlacement();if(g.StationPlacementRotation!=1)throw new Exception("Foundation aiming rotation");g.CancelStationPlacement();if(g.StationAiming)throw new Exception("Cancel foundation aiming");
+  var model=new SourceConstruction(Content.Json<ConstructionData>("construction.json"));model.Restore(g.Construction.Snapshot());if(model.Projects.Count!=before+1||model.Projects[before].rotation!=1)throw new Exception("Foundation save reload");Debug.Log("FIXCEL_NATIVE_FOUNDATION_PASSED actual-placement rotation no-early-payment overlap aim cancel restore");PreviewBuild.Run();
+ }
+}}

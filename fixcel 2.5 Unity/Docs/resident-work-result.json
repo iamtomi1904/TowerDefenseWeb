@@ -1,0 +1,26 @@
+{
+  "implemented": [
+    "Recruited named NPCs replace their baked source sprite",
+    "32 original frames per kind, seven fine actor kinds",
+    "Farmer plot targeting, artisan and processor work entrances, guard towers",
+    "Home dining clinic schedules and independent path requests",
+    "Moved interaction endpoints nameplates and quest books",
+    "Resting hides NPC at home",
+    "Kh\u1ea3i role target now uses resident work resolver",
+    "Navigation checks placed station colliders"
+  ],
+  "sourceTargetCases": 108,
+  "sourceMappings": 84,
+  "frameTemplates": 224,
+  "nativeCheckLog": "unity-resident-work-build.log",
+  "buildLog": "unity-resident-final-build.log",
+  "buildBytes": 513179264,
+  "exitCode": 0,
+  "limits": [
+    "M\u1ed9c Linh special actor not included in generic fine sprite renderer",
+    "Public non-recruited economy workers retain previous rendering",
+    "Builder project and ranch pen target systems still pending",
+    "Test paths used a controlled field; full world routes and rendered appearance not accepted yet",
+    "Source fine actors idle on arrival as in web; new specialized tool animations not added"
+  ]
+}

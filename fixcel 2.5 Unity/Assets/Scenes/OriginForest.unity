@@ -1,0 +1,619 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 2
+    m_PVRDenoiserTypeIndirect: 2
+    m_PVRDenoiserTypeAO: 2
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &863252269
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 863252271}
+  - component: {fileID: 863252270}
+  m_Layer: 0
+  m_Name: "Fixcel 2.5D \u2022 C# bootstrap"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &863252270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863252269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961b212940accf044abec51cbc81de12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Fixcel25D.PixelGame
+  Loot: {fileID: 0}
+  World: {fileID: 0}
+  Hero: {fileID: 0}
+  State:
+    cellarVisit:
+      parent: 
+      x: 0
+      z: 0
+    dynamicHomes: []
+    construction:
+      haulHour: -1
+      haulBonus: 0
+      nextId: 1
+      projects: []
+    publicEconomy:
+      work:
+        ledger:
+          day: 1
+          flows: []
+        plots: []
+        stock: []
+        residents: []
+        meals:
+          lastDay: 0
+          fed: 0
+          needed: 0
+          variety: 0
+          cooked: 0
+          happiness: 50
+          servedInHall: 0
+        foodAge: []
+        waterDay: 0
+        clinicHour: -1
+        farmWorkHour: -1
+      ranch:
+        lastDay: 1
+        nextId: 1
+        pens: []
+        animals: []
+      industry:
+        hour: -1
+        waterDay: 0
+        grainDay: 0
+        grainBatches: 0
+        wellDay: 0
+        wellProduced: 0
+        enabled: []
+        jobs: []
+        fuel: []
+      stations: []
+      waterSources: 0
+    harvestCycles: []
+    beeSwarm:
+      x: 0
+      z: 0
+      remaining: 0
+      stingWait: 0
+    terrainForaging: []
+    mudTrails: []
+    mudRemaining: 0
+    creaturePopulation:
+      mobs: []
+      killed: []
+      respawns: []
+      defeated: 0
+    version: 1
+    seed: 20261125
+    day: 1
+    hero: lam
+    name: "R\u1EEBng Kh\u1EDFi Nguy\xEAn"
+    x: 2.4
+    y: 0
+    z: 2.4
+    hour: 8
+    health: 100
+    hunger: 100
+    thirst: 100
+    stamina: 100
+    mana: 50
+    settlement:
+      market:
+        sold: []
+        ledger: []
+      version: 1
+      level: 0
+      treasury: 0
+      lastDay: 1
+      clinicHour: -1
+      farmWorkHour: -1
+      log: []
+      industry:
+        hour: -1
+        waterDay: 0
+        grainDay: 0
+        grainBatches: 0
+        wellDay: 0
+        wellProduced: 0
+        enabled: []
+        jobs: []
+        fuel: []
+      meals:
+        lastDay: 0
+        fed: 0
+        needed: 0
+        variety: 0
+        cooked: 0
+        happiness: 50
+        servedInHall: 0
+      foodAge: []
+      ledger:
+        day: 1
+        flows: []
+      gear: []
+      stock: []
+      name: 
+      residents: []
+    rootGuardian:
+      version: 1
+      exists: 0
+      defeated: 0
+      hp: 0
+    rootLamps:
+      version: 1
+      solved: 0
+      lit: 000000y
+    memoryDream:
+      active: 0
+      remaining: 0
+      visited: 
+      local:
+      - 0
+      - 0
+      returned:
+      - 0
+      - 0
+    rotEncounter:
+      version: 1
+      exists: 0
+      defeated: 0
+      adds: 0
+      enraged: 0
+      hp: 0
+    purifyPillars:
+      version: 1
+      solved: 0
+      burned: 000000y
+      lit: 000000y
+    waystones:
+      activated: []
+      respawnId: 
+      cooldown: 0
+    gateAnchors: []
+    originPlant:
+      x: 0
+      z: 0
+      plantedDay: 0
+      wateredDays: 
+      awake: 0
+    growPlots: []
+    grownPlots: []
+    fogExposure: 0
+    leyBalance:
+      value: 50
+      day: 1
+      offeringDay: 0
+      offerings: 0
+    caughtFireflies: []
+    fireflies: 0
+    inspectedClues: []
+    wolfCave:
+      version: 1
+      active: 0
+      figurineTaken: 0
+      x: 0
+      z: 0
+      returnX: 420
+      returnZ: -378
+      puzzle:
+        version: 1
+        clean: 0
+        solved: 0
+        mirrors:
+        - 1
+        - 2
+        - 3
+        - 0
+      fauna:
+        bound: []
+        dead: []
+        animals: []
+      deposits: []
+      takenOres: []
+      oreProgress: []
+    beaverCave:
+      version: 1
+      active: 0
+      figurineTaken: 0
+      x: 0
+      z: 0
+      returnX: 420
+      returnZ: -378
+      puzzle:
+        version: 1
+        clean: 0
+        solved: 0
+        mirrors:
+        - 1
+        - 2
+        - 3
+        - 0
+      fauna:
+        bound: []
+        dead: []
+        animals: []
+      deposits: []
+      takenOres: []
+      oreProgress: []
+    damChoice: 
+    floatingPuzzle:
+      version: 1
+      step: 0
+      resonance: 0
+      solved: 0
+    petrified: 
+    whispers: 
+    whisperDay: 0
+    summitSurveyed: 0
+    meadowInsight: 0
+    fallsChest: 0
+    constellationDays: 
+    elapsed: -1
+    needsVersion: 0
+    exhausted: 0
+    rootCave:
+      version: 1
+      active: 0
+      figurineTaken: 0
+      x: 0
+      z: 0
+      returnX: 420
+      returnZ: -378
+      puzzle:
+        version: 1
+        clean: 0
+        solved: 0
+        mirrors:
+        - 1
+        - 2
+        - 3
+        - 0
+      fauna:
+        bound: []
+        dead: []
+        animals: []
+      deposits: []
+      takenOres: []
+      oreProgress: []
+    rootMural:
+      version: 1
+      solved: 0
+      lit: 000000y
+      resinReadyDay: 0
+    crystalCave:
+      version: 1
+      active: 0
+      figurineTaken: 0
+      x: 0
+      z: 0
+      returnX: 420
+      returnZ: -378
+      puzzle:
+        version: 1
+        clean: 0
+        solved: 0
+        mirrors:
+        - 1
+        - 2
+        - 3
+        - 0
+      fauna:
+        bound: []
+        dead: []
+        animals: []
+      deposits: []
+      takenOres: []
+      oreProgress: []
+    leyAwakening:
+      version: 1
+      nights: 
+    lakeMirror:
+      version: 1
+      step: 0
+      seen: 0
+      solved: 0
+    eelEncounter:
+      version: 1
+      exists: 0
+      defeated: 0
+      hp: 0
+    rootBridge:
+      from:
+        x: 0
+        y: 0
+        z: 0
+      to:
+        x: 0
+        y: 0
+        z: 0
+      remaining: 0
+      followsBanks: 0
+    stoneCircle:
+      version: 1
+      cursor: 0
+      ambushSerial: 0
+      reset: 0
+      solved: 0
+      ambushes: []
+    magic:
+      version: 1
+      rank: 0
+      mana: 50
+      runes: []
+      known: []
+      cooldowns: []
+      buffs: []
+      last: light
+    consumables:
+      version: 1
+      rank: 0
+      buffs: []
+    carriedWater: 0
+    bodyTemperature: 37
+    poisonRemaining: 0
+    torchRemaining: 0
+    invulnerableRemaining: 0
+    deathReason: 
+    towerPuzzle:
+      version: 1
+      angles: 030000000600000005000000i
+      solved: 0
+      ghostSeen: 0
+      cacheOpened: 0
+      signalLit: 0
+    discovery:
+      version: 2
+      chunks: []
+      pins: []
+      poi: []
+    discoveredSites: []
+    journalPages: []
+    spiritBells:
+      version: 1
+      guide: 0
+      bellRound: 0
+      bellCursor: 0
+      bellFailures: 0
+      solved: 0
+    knockDay: 0
+    held: 
+    fishPopulation:
+      forageDays: []
+      animals: []
+      dormant: []
+      respawn: []
+    fishing:
+      counter: 0
+      cast:
+        target: 
+        weapon: 
+        phase: 
+        origin:
+          x: 0
+          y: 0
+          z: 0
+        point:
+          x: 0
+          y: 0
+          z: 0
+        remaining: 0
+    questProgress:
+      version: 1
+      events: []
+      completed: []
+      sideDone: []
+      shards: 
+    tutorialDone: []
+    realmLevel: 0
+    carpCatches: 0
+    catfishCatches: 0
+    chapterUnlocks:
+      magicTier: 0
+      solvedPuzzles: []
+      blueprints: []
+      hints: []
+      sideDone: []
+      recipes: []
+      runes: []
+      spells: []
+    housing:
+      version: 1
+      wallet: 0
+      reputation: 0
+      claims: []
+      trades: []
+      owned: []
+    interiors: []
+    interiorVisit:
+      house: 
+      x: 0
+      z: 0
+      outsideX: 0
+      outsideY: 0
+      outsideZ: 0
+    weather: clear
+    weatherRemaining: 180
+    weatherRng: 20261125
+    progress:
+      level: 1
+      xp: 0
+      skillPoints: 0
+      skills:
+        mining: 0
+        combat: 0
+        survival: 0
+    nextGearId: 2
+    groundItems: []
+    silverStags:
+      animals: []
+      dormant: []
+      respawn: []
+    bagSlots: []
+    hotbar: []
+    equipment: []
+    inventory: []
+    stations: []
+    craftJobs: []
+    resources: []
+    completedQuests: []
+    savedAt: 
+  Slot: -1
+  TestMode: 0
+  Panel: 0
+  Message: 
+  Tab: "T\xFAi"
+  Rules:
+    main: []
+    side: []
+  Held: 
+  ForcedAction: idle
+--- !u!4 &863252271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863252269}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 863252271}

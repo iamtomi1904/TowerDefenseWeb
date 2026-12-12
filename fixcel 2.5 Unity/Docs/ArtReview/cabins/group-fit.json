@@ -1,0 +1,170 @@
+{
+  "views": 4,
+  "installed": true,
+  "reports": [
+    {
+      "name": "house_cabin",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        100,
+        799.1479852611345
+      ],
+      "corner": [
+        714.01025692125,
+        1104.4857168104143
+      ],
+      "right": [
+        1154,
+        891.9439632292211
+      ],
+      "leftSlope": 0.49728441521529965,
+      "rightSlope": -0.48306070067445184,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 2.1145189020619455,
+      "worldFitErrors": [
+        0.04610637322419565,
+        0.09219293777824263
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 13.192266092390769,
+      "sha256": "8d44e6355c94a2bfe9f3b41b8611ae3ec7df23ace4d01015f5b9463eec8460f9",
+      "resampling": "none",
+      "sourceFootprint": [
+        9.18,
+        6.426
+      ],
+      "gableFace": "left",
+      "front": true,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_cabin_r1",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        97,
+        906.6487537268933
+      ],
+      "corner": [
+        520.3451311995691,
+        1123.8454702081115
+      ],
+      "right": [
+        1129,
+        822.3905251164108
+      ],
+      "leftSlope": 0.5130488116534627,
+      "rightSlope": -0.4952805942156085,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 1.492774804706869,
+      "worldFitErrors": [
+        0.052824744092379826,
+        0.027518677432651538
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 13.395352108269378,
+      "sha256": "6b67874b7fb28eb93dd6d5abaff09210e3be5eee7576a836a78f0621bec2dd25",
+      "resampling": "none",
+      "sourceFootprint": [
+        6.426,
+        9.18
+      ],
+      "gableFace": "right",
+      "front": true,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_cabin_r3",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        99,
+        805.7214692863464
+      ],
+      "corner": [
+        711.1602962137416,
+        1114.5216868004165
+      ],
+      "right": [
+        1150,
+        898.6764678126054
+      ],
+      "leftSlope": 0.504443394032614,
+      "rightSlope": -0.49185435393726584,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 1.985739392824712,
+      "worldFitErrors": [
+        0.05236233642497491,
+        0.07203292247137973
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 13.190050655317572,
+      "sha256": "2dd8a5b8a43cda7ad099400a7ccb442589ac4bf9759a5d3abe0f46c790a9c9a8",
+      "resampling": "none",
+      "sourceFootprint": [
+        9.18,
+        6.426
+      ],
+      "gableFace": "left",
+      "front": false,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_cabin_r2",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        98,
+        905.8962915143502
+      ],
+      "corner": [
+        522.1049203672015,
+        1122.5157527159963
+      ],
+      "right": [
+        1126,
+        821.9075442705523
+      ],
+      "leftSlope": 0.5107685640951565,
+      "rightSlope": -0.4977821786993705,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 2.154520383559884,
+      "worldFitErrors": [
+        0.0523325155605032,
+        0.024179651046997538
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 13.453082354301436,
+      "sha256": "2084228bb63c535a77f8a83ecfc500823d8ee3a95745a0590230f0972df014bb",
+      "resampling": "none",
+      "sourceFootprint": [
+        6.426,
+        9.18
+      ],
+      "gableFace": "right",
+      "front": false,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    }
+  ]
+}

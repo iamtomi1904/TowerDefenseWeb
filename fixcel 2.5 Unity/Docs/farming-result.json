@@ -1,0 +1,30 @@
+{
+  "feature": "Player farming base loop",
+  "sourceCases": 144,
+  "cropDefinitions": 12,
+  "sourceVisualTemplates": 49,
+  "nativeMarker": "FIXCEL_NATIVE_FARM_PASSED 49-source-visuals harvest ground-loot world-save",
+  "log": "unity-farming-build.log",
+  "buildBytes": 509017825,
+  "exitCode": 0,
+  "implemented": [
+    "V mode and seed controls",
+    "2x2 tilled cells",
+    "planting material payment",
+    "water and fertilizer",
+    "climate dependent growth",
+    "perennial harvest cycles",
+    "R ripe harvest priority",
+    "same GrowPlot objects for grow magic",
+    "WorldSave farming state"
+  ],
+  "pending": [
+    "Full placement overlap audit for public agriculture and construction footprints",
+    "Irrigation raised beds frost canopy environment integration",
+    "Public farmer autonomous work and wildlife crop grazing",
+    "Visual acceptance in actual world including dry frozen and raised variants",
+    "Inventory seed and fertilizer shortcut parity",
+    "Sleep and cave clock integration audit",
+    "Availability-aware crystal growth multiplier audit"
+  ]
+}

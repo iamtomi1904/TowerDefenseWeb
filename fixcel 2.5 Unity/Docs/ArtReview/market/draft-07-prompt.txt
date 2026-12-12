@@ -1,0 +1,1 @@
+Code-authored pixel-art redraw; see Tools/draw-market-redraw.py. Target: exact fixed-camera isometric 16x20 contact frame, three connected timber-and-stone market bays, central arched entrance, moss-green roofs, produce arcades, crisp 2.5D pixel clusters. No image warp/resampling. Geometry calibration is reproduced by Tools/calibrate-market-redraw.py draft-07.png.
