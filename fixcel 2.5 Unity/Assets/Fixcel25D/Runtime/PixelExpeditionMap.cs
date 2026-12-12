@@ -114,6 +114,7 @@ namespace Fixcel25D {
   readonly HashSet<int> exploredCave=new HashSet<int>();
   readonly HashSet<int> caveRoute=new HashSet<int>();
   int surveyCell=-1;
+  IReadOnlyList<CaveBlocker> surveyedWalls;
   void BeginCaveSurvey(){
    showSurfaceInCave=false;
    surveyCell=-1;
@@ -132,12 +133,14 @@ namespace Fixcel25D {
    var layout=CrystalCave.Layout;
    int n=layout.size;
    int cell=CaveCell(n,Position.x,Position.z);
-   if(cell==surveyCell||!layout.Contains(cell))return;
+   var walls=ActiveVaultWalls();
+   if((cell==surveyCell&&surveyedWalls==walls)||!layout.Contains(cell))return;
+   surveyedWalls=walls;
    surveyCell=cell;
    // Flood only through open neighbours, so a thin wall hides the room beyond.
-   TraceCave(layout,cell,exploredCave,caveRoute);
+   TraceCave(layout,cell,exploredCave,caveRoute,walls,Movement.definition.colliderRadius);
   }
-  static void TraceCave(SourceCaveLayout layout,int cell,HashSet<int> known,HashSet<int> route){
+  static void TraceCave(SourceCaveLayout layout,int cell,HashSet<int> known,HashSet<int> route,IReadOnlyList<CaveBlocker> walls=null,double radius=.42){
    int n=layout.size,exit=CaveCell(n,layout.entry.x,layout.entry.z);
    var queue=new Queue<int>();
    var parent=new Dictionary<int,int>();
@@ -153,6 +156,17 @@ namespace Fixcel25D {
       int next=here+offset;
       if(Math.Abs(next%n-here%n)>1||parent.ContainsKey(next)||!layout.Contains(next))continue;
       if(depth>=3&&!known.Contains(next))continue;
+      if(walls!=null&&walls.Count>0){
+       double x=(here%n-n/2)*2+1,z=(here/n-n/2)*2+1;
+       double dx=next%n-here%n,dz=next/n-here/n;
+       bool blocked=false;
+       for(int i=0;i<walls.Count;i++){
+        var b=walls[i];
+        double t=Math.Max(0,Math.Min(2,(b.x-x)*dx+(b.z-z)*dz));
+        if(WebMath.Hypot(x+t*dx-b.x,z+t*dz-b.z)<b.radius+radius){blocked=true;break;}
+       }
+       if(blocked)continue;
+      }
       known.Add(next);
       parent[next]=here;
       queue.Enqueue(next);
@@ -165,7 +179,7 @@ namespace Fixcel25D {
    var layout=CrystalCave.Layout;
    string name=wolfCaveMode?"Hang Sói":beaverCaveMode?"Hang Hải Ly":rootCaveMode?"Hang Rễ Cổ":"Hang Pha Lê";
    GUILayout.Label(name+" · "+exploredCave.Count+"/"+layout.Cells.Count+" ô đã khám phá",title);
-   GUILayout.Label("Vàng · vị trí của bạn     Lam · cửa hang     Ngọc · đường về cửa",label);
+   GUILayout.Label("Vàng · vị trí của bạn     Lam · cửa hang     Ngọc · đường về cửa     Cam · tương tác     Tím · tài nguyên     Trắng · đồ rơi",label);
    float side=Mathf.Clamp(Mathf.Min(Screen.width-100,Screen.height-360),120,550);
    var rect=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
    if(Event.current.type==EventType.Repaint){
@@ -182,6 +196,35 @@ namespace Fixcel25D {
     }
     foreach(int k in exploredCave)Tile(k,new Color(.44f,.51f,.55f),.96f);
     foreach(int k in caveRoute)Tile(k,new Color(.32f,.96f,.71f),.53f);
+    void Mark(double x,double z,Color color,float scale){
+     int k=CaveCell(n,x,z);
+     if(exploredCave.Contains(k))Tile(k,color,scale);
+    }
+    var gold=new Color(1,.65f,.12f);
+    if(rootCaveMode){
+     for(int i=0;i<RootMural.Points.Length;i++){
+      var p=RootMural.Points[i];
+      bool done=i==3?State.day<RootMural.ResinReadyDay:RootMural.Lit[i];
+      Mark(p.x,p.z,done?Color.gray:gold,1.1f);
+     }
+    }else if(wolfCaveMode&&!StoryProgress.SideDone.Contains("side:hunter_lost")){
+     var p=CrystalCave.Wolf.Details.points[0];
+     Mark(p.x,p.z,gold,1.1f);
+    }else if(CrystalCave.Room!=null&&!CrystalPuzzle.Solved){
+     for(int i=0;i<4;i++){
+      var p=SourceCrystalVault.WorldCell(CrystalCave.Room,SourceCrystalPuzzle.MirrorCells[i,0],SourceCrystalPuzzle.MirrorCells[i,1]);
+      Mark(p.x,p.z,gold,1.1f);
+     }
+    }
+    foreach(var node in CrystalDeposits.Nodes)
+     if(CrystalDeposits.Available(node.id,State.day))Mark(node.x,node.z,new Color(.82f,.54f,1),.85f);
+    foreach(var drop in Loot.Model.Items)
+     if(drop.space==CrystalCaveSpace)Mark(drop.x,drop.z,Color.white,.8f);
+    foreach(var b in ActiveVaultWalls()){
+     if(!exploredCave.Contains(CaveCell(n,b.x,b.z)))continue;
+     GUI.color=new Color(.18f,.09f,.12f);
+     GUI.DrawTexture(new Rect(mid.x+((float)b.x*.5f-.12f)*unit,mid.y+((float)b.z*.5f-.12f)*unit,.24f*unit,.24f*unit),Texture2D.whiteTexture);
+    }
     var entry=layout.entry;
     int door=CaveCell(n,entry.x,entry.z);
     if(exploredCave.Contains(door))Tile(door,Color.cyan,1.65f);
