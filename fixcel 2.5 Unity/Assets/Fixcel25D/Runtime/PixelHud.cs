@@ -391,7 +391,7 @@ namespace Fixcel25D {
   void DrawCraft(){
    SyncInteriorCraftStations();
    craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
-   if(GUILayout.Button("Lấy nước vào bể gần đây"))FillNearbyWaterVat();
+   DrawNearbyWaterVats();
    DrawNearbyFurnaces();
    if(GUILayout.Button("Sửa trang bị tại trạm gần đây"))RepairEquipmentAtStation();
    GUILayout.BeginHorizontal();

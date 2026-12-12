@@ -82,11 +82,13 @@ namespace Fixcel25D {
                     if(CanPayCraftCost(choice.cost,p)){cost=choice.cost;break;}
             return CanPayCraftCost(cost,p)?null:"Chưa đủ nguyên liệu.";
         }
+        public string OutputSpace=>string.IsNullOrEmpty(ActiveRoom)?"outside":
+            ActiveRoom=="memory"?"memory:roots":ActiveRoom.StartsWith("cave:",StringComparison.Ordinal)?ActiveRoom:"room:"+ActiveRoom;
         public string Queue(string id,Vector3 p,int alternative=0){
             string blocked=PrepareRecipe(id,p,out var r,out var station,out var cost,alternative);
             if(blocked!=null)return blocked;
             if(!PayCraftCost(cost,p))return "Chưa đủ nguyên liệu.";
-            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,space=string.IsNullOrEmpty(ActiveRoom)?"outside":"room:"+ActiveRoom,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
+            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
         }
         float CraftRate(PlacedStation station,CraftJob job){
             if(station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room))return 1.5f;
