@@ -1,0 +1,23 @@
+{
+  "scope": "Unambiguous geometry/material/map matches; unmatched runtime layers retained unchanged; generated canvas PNG hashes compared",
+  "reports": [
+    {
+      "seed": 20261125,
+      "matched": 959,
+      "additive": 147,
+      "unresolved": []
+    },
+    {
+      "seed": 42,
+      "matched": 967,
+      "additive": 147,
+      "unresolved": []
+    },
+    {
+      "seed": 701,
+      "matched": 962,
+      "additive": 147,
+      "unresolved": []
+    }
+  ]
+}

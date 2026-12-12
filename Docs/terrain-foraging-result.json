@@ -1,0 +1,17 @@
+{
+  "feature": "Terrain foraging",
+  "sourceCases": 96,
+  "checks": [
+    "shore proximity eight directions",
+    "strict canopy moisture and elevation thresholds",
+    "deterministic source drops",
+    "negative coordinate cell keys",
+    "daily save and next-day renewal",
+    "garden soil type and height gates"
+  ],
+  "nativeMarker": "FIXCEL_NATIVE_TERRAIN_FORAGE_PASSED gather world-save daily-reset",
+  "log": "unity-terrain-forage-build.log",
+  "buildBytes": 508783228,
+  "exitCode": 0,
+  "pending": "Full world playthrough, farming harvest priority and other farming systems"
+}

@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "Full building and house-lot overlap with source margins",
+    "House rotation included in footprint checks",
+    "398 public farm cells protected per seed",
+    "Farmer pending till uses same land validation",
+    "Crystal crop bonus respects harvested node availability",
+    "Chapter resource cooldown follows day or night key",
+    "Legacy resource ready time interpreted at correct day"
+  ],
+  "sourceChecks": {
+    "overlapBoundaries": 96,
+    "resourceDayNightCases": 84
+  },
+  "nativeChecks": [
+    "public farm action rejected without creating private plot",
+    "crystal growth 1.2 to 1 after harvest and back after regrowth",
+    "resource timing fields survive WorldSave JSON"
+  ],
+  "log": "unity-farm-land-build.log",
+  "buildBytes": 513545368,
+  "exitCode": 0,
+  "pending": [
+    "Construction-project footprints when project system is ported",
+    "Full public crop economy and visual updates",
+    "Full chapter harvesting power wear and feedback parity",
+    "Actual scene acceptance"
+  ]
+}

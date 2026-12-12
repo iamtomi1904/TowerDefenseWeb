@@ -1,0 +1,65 @@
+{
+    "houses": 7,
+    "views": 4,
+    "footprintRetained": true,
+    "allViewsBound": true,
+    "entries": [
+        {
+            "view": 2,
+            "width": 9.180000305175781,
+            "depth": 6.426000118255615,
+            "imageHeight": 13.190051078796387,
+            "texture": "building-redraws/house_cabin_r3.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-0.png"
+        },
+        {
+            "view": 2,
+            "width": 9.180000305175781,
+            "depth": 6.426000118255615,
+            "imageHeight": 13.190051078796387,
+            "texture": "building-redraws/house_cabin_r3.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-1.png"
+        },
+        {
+            "view": 1,
+            "width": 6.426000118255615,
+            "depth": 9.180000305175781,
+            "imageHeight": 13.410120010375977,
+            "texture": "building-redraws/house_cabin_r1.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-2.png"
+        },
+        {
+            "view": 1,
+            "width": 6.426000118255615,
+            "depth": 9.180000305175781,
+            "imageHeight": 13.410120010375977,
+            "texture": "building-redraws/house_cabin_r1.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-3.png"
+        },
+        {
+            "view": 0,
+            "width": 9.180000305175781,
+            "depth": 6.426000118255615,
+            "imageHeight": 13.233013153076172,
+            "texture": "building-redraws/house_cabin.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-4.png"
+        },
+        {
+            "view": 3,
+            "width": 6.426000118255615,
+            "depth": 9.180000305175781,
+            "imageHeight": 13.453082084655762,
+            "texture": "building-redraws/house_cabin_r2.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-5.png"
+        },
+        {
+            "view": 3,
+            "width": 6.426000118255615,
+            "depth": 9.180000305175781,
+            "imageHeight": 13.453082084655762,
+            "texture": "building-redraws/house_cabin_r2.png",
+            "preview": "Docs/Previews/Cabins/unity-cabin-6.png"
+        }
+    ],
+    "limitation": "Covers the four cabin images and seven original cabin placements. Other house families and public buildings remain to review; no claim of pixel-perfect whole-game parity."
+}

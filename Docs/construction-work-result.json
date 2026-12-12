@@ -1,0 +1,34 @@
+{
+  "implemented": [
+    "Hold-to-work construction management control with 0.1 second capped steps",
+    "Source material reach height and 256 outdoor infrastructure gates",
+    "Revalidate footprint before every phase boundary",
+    "Bridge completion checks connected bank support instead of dry land",
+    "Completed infrastructure uses original outdoor station renderer",
+    "Completed structure IDs survive crafting station restore",
+    "Unknown structure kind rejected on restore"
+  ],
+  "nativeChecks": [
+    "Missing material refusal",
+    "Contribution and work through every source stone path phase",
+    "Capped work despite dt=10",
+    "Completed structure created and project removed",
+    "Original renderer invoked",
+    "JSON reload retains completed station",
+    "Unknown kind rejected",
+    "Repeated completion refused",
+    "Supported bridge accepted over water",
+    "Unsupported bridge refused"
+  ],
+  "log": "unity-construction-work-final-build.log",
+  "exitCode": 0,
+  "buildBytes": 521718218,
+  "pending": [
+    "Player foundation placement and ghost preview",
+    "House creation and upgrades with ownership interior and exterior",
+    "Builder schedules and runtime hauling",
+    "Work action animation",
+    "Manual hold-button and visual acceptance",
+    "Full 57-kind completion acceptance"
+  ]
+}

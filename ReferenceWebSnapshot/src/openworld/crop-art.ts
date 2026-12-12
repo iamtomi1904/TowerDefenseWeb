@@ -1,0 +1,2 @@
+export const CROP_ART:Record<string,{icon:string;world:string;width:number;height:number;foot:number}>=Object.fromEntries(['crop_carrot','crop_wood_mushroom'].flatMap(base=>Array.from({length:4},(_,stage)=>{const id=base+'_s'+stage,path='/openworld-art/crops/'+id+'.png';return [id,{icon:path,world:path,width:192,height:192,foot:.94}];})));
+export const cultivatedCropArt=(base:string,stage:number)=>Object.hasOwn(CROP_ART,base+'_s'+stage)?base+'_s'+stage:null;

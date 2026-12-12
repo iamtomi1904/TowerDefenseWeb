@@ -1,0 +1,5 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class SummitSurveyCheck {
+ public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();game.TeleportTo(380,-360);if(!game.AtSummitSurvey()||!game.TryOpenStoryInteraction())throw new Exception("Summit interaction unreachable");game.SurveySummit();if(!game.State.summitSurveyed)throw new Exception("Survey state missing");foreach(var code in new[]{"L15","L13b","L21"}){var site=Array.Find(game.World.Sites,s=>s.code==code);if(Array.IndexOf(game.State.chapterUnlocks.hints,site.id)<0)throw new Exception("Missing sighting "+code);}int count=game.State.chapterUnlocks.hints.Length;game.SurveySummit();if(game.State.chapterUnlocks.hints.Length!=count)throw new Exception("Duplicate sightings");if(!JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(game.State)).summitSurveyed)throw new Exception("Survey save lost");game.TeleportTo(390,-360);if(game.AtSummitSurvey())throw new Exception("Distant survey allowed");Debug.Log("FIXCEL_SUMMIT_SURVEY_PASSED");}
+ public static void Build(){Run();PreviewBuild.Run();}
+}}

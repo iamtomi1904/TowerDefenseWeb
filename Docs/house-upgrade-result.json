@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "Owned built-home upgrade planning from house panel",
+    "Next-tier blueprint and maximum tier gates",
+    "Duplicate plan prevention",
+    "Source old-footprint exemption and new footprint clearance",
+    "Work completion advances house tier exterior door and colliders",
+    "Interior snapshot profile migration keeps furniture IDs and chest contents"
+  ],
+  "nativeChecks": [
+    "Missing blueprint refused",
+    "Plans for tiers 2 3 4",
+    "Duplicate upgrade refused",
+    "All upgrade material and work phases",
+    "Interior room tier matches completed house",
+    "Same chest ID and 7 wood retained after each upgrade",
+    "Full world reload at tier4 retains chest and entry",
+    "Maximum tier refused"
+  ],
+  "log": "unity-house-upgrade-final-build.log",
+  "exitCode": 0,
+  "buildBytes": 521889988,
+  "pending": [
+    "Purchased village house exterior replacement and upgrade lifecycle",
+    "Tier4 cellar stair use and separate cellar state",
+    "Manual exterior alignment and upgrade UI acceptance",
+    "Multiple-home and cancelled stale-target regression"
+  ]
+}

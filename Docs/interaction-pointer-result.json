@@ -1,0 +1,25 @@
+{
+  "implemented": [
+    "Pointer NPC selection respects clicked NPC rather than player-nearest NPC",
+    "Remote NPC approach uses source z+1 offset and four unit range",
+    "Commerce and resident panels retain selected NPC within reach",
+    "Source opening hours with night medicine warehouse and bounty services",
+    "Pointer pickup selects exact item id and requests remote approach",
+    "Arrival interaction order NPC farm loot combat resources"
+  ],
+  "nativeChecks": [
+    "Clicked resident B selected over nearer A",
+    "Remote NPC offset",
+    "Closed NPC excluded and night medicine allowed",
+    "Clicked stone collected while nearer wood remains",
+    "Remote loot approach"
+  ],
+  "log": "unity-interaction-pointer-build.log",
+  "buildBytes": 514016803,
+  "exitCode": 0,
+  "pending": [
+    "Complete NPC-specific chapter dialogue routing",
+    "All moving NPC route acceptance",
+    "Full UI and overlapping interaction visual acceptance"
+  ]
+}

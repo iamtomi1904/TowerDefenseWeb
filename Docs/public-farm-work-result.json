@@ -1,0 +1,20 @@
+{
+  "implemented": [
+    "Public farm work stage with independent stock and worker roster",
+    "Hourly clinic recovery and medicine consumption",
+    "Morning water supply with work eligibility",
+    "Meals and food aging before farm work",
+    "Public farmers use source harvest replant water fertilizer priority",
+    "Farm crop climate update and independent snapshot"
+  ],
+  "sourceSteps": 24,
+  "registrationCases": 16,
+  "runtimeIntegrated": false,
+  "previewRebuilt": false,
+  "pending": [
+    "Public husbandry and industry stage ordering",
+    "Static farm mesh replacement and live rendering",
+    "Native WorldSave integration",
+    "Public worker visual routes and full-world acceptance"
+  ]
+}

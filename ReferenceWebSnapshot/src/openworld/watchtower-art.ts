@@ -1,0 +1,1 @@
+export const WATCHTOWER_ART={world:'/openworld-art/landmark-25d/watchtower-ruin.png?v=wide-stairs-1',width:512,height:384,foot:.94,glow:'/openworld-art/landmark-25d/watchtower-ruin-glow.png?v=wide-stairs-1'} as const;

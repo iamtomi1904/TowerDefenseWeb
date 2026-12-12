@@ -1,0 +1,14 @@
+{
+  "canvas": [
+    1402,
+    1122
+  ],
+  "leftSlope": 0.36384568590343846,
+  "rightSlope": -0.3266493950058669,
+  "requiredSlopes": [
+    0.5,
+    -0.5
+  ],
+  "integrated": false,
+  "reason": "Foundation angles do not match fixed-camera grid; retained as rejected draft."
+}

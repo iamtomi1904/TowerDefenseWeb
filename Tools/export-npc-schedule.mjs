@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {root,load} from './web-export-runtime.mjs';
+const {npcSchedule}=await load('npc-schedule');const cases=[];
+for(const role of ['guard','farmer','builder','merchant','smith','elder','processor','rancher','woodcutter','miner','artisan','ley_keeper'])for(const hour of [0,5.99,6,6.99,7,11.99,12,12.99,13,17.99,18,19.99,20,20.99,21,23.99])for(const elapsed of [0,24.99,25,50,75,100])for(const mode of [0,1,2,3]){const home={x:3,z:-5},work={x:13,z:7},dining={x:8,z:9},clinic={x:1,z:2},care=mode?{needed:mode>=2,canWork:mode!==3,clinic}:undefined;cases.push({role,hour,elapsed,mode,expected:npcSchedule(hour,home,work,role,elapsed,mode?dining:undefined,care)});}
+await fs.writeFile(path.join(root,'Assets/Fixcel25D/Editor/Fixtures/npc-schedule.json'),JSON.stringify({cases}));console.log('NPC_SCHEDULE_CASES',cases.length);

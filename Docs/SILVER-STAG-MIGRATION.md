@@ -1,0 +1,15 @@
+# Đàn nai Bạc — AI, sprite và lưu trạng thái C#
+
+Nguồn: wildlife.ts streamSilverLake/update/hit/snapshot/restore, wildlife-view.ts, silver-lake-habitat.ts và silver-lake-art.ts. Chỉ nhóm silver-stag, không coi là hoàn thành toàn Wildlife.
+
+- Giữ 7 home/ID animal:-703:0..6, HP/tốc độ/activity/drop từ catalog gốc, size 1.25. Chỉ spawn trong bán kính 105; normal game tránh xuất hiện sát người/đang nhìn thấy; preview/test có thể bỏ guard khoảng cách/visibility theo cờ preview gốc. Vẫn kiểm tra đất, vùng ven hồ và vật cản.
+- Logic rest/roam/flee theo khoảng cách, leash, giờ hoạt động, phase ăn cỏ 6/14, kiểm tra nước/độ cao/blocked, timer và heading được chuyển sang SilverStagPopulation. Spawn visibility dùng điểm height+1, NDC margin 1.15 và near/far như adventure-controller.ts. Population queue/region 25 lượt và reset 5 giây; ra xa 110 chuyển dormant, về lại giữ trạng thái.
+- Renderer giữ plane 3.5 × 3.5 và pivot body gốc, offset y riêng, scale/mirror theo hướng tương đối camera. Atlas đi 4 × 6 và ăn cỏ 4 × 3 dùng đúng row/column/chuỗi [0,1,2,1,2,3]. Glow markings giữ màu #c5e8ff và cường độ .2 + lakeNight × 2.1; 9 glint điểm mỗi con giữ local transform và pixel size 3.5.
+- WorldSave thêm silverStags; StartWorld restore trước stream, Save chụp active/dormant/cooldown vào cùng save. Restore chuẩn hóa roam/timer/phase/face như source, giữ ID/HP/heading, kiểm tra dữ liệu. Mode test vẫn không ghi save vì đi qua guard hiện có.
+- Backend Hit giữ HP, flee, deterministic drops theo seed/ID/day và ngày respawn. Đã nối đánh gần qua pointer (`SourceWildlifeSwing`/`PixelWildlifeHunting`) và cung qua bộ chọn mục tiêu outdoor; đòn đánh hợp lệ gây damage theo stat hiện tại, loot rơi xuống đất để nhặt, XP được cấp và durability giảm 1 như web. Projectile/hit route của cung dùng pipeline chung với fauna khác. Chưa nghiệm thu thao tác trong Unity; vẫn cần xác nhận cận cảnh hit, vật phẩm rơi/nhặt, cung và lưu/tải.
+
+Bằng chứng: silver-stag-parity-result.json, 4 seed × 900 bước (3.600 frame), 25.380 trạng thái động vật, 8 hit case và 24 trường hợp sprite/UV/mirror/pivot từ Wildlife/WildlifeView thực. Có so save JSON roundtrip với restore nguồn, dormant, trở về trước cooldown và respawn sau cooldown. Kết quả mô phỏng sai số tối đa 2.02e-13 (geometry GPU so ở float precision). Các test dùng world adapter/obstacle được ghi rõ trong exporter, không chứng minh toàn hệ collider/ward game đã chuyển.
+
+unity-silver-stags.log: runtime render có 7 con tại habitat thật, shader thành công, exit 0. Kiểm tra hình đặt pose có kiểm soát để so atlas: 14.685 pixel đổi đi → ăn cỏ và 4.786 đổi khi tăng glow; không dùng ảnh này thay bằng chứng AI chạy tự nhiên. Đã xem Docs/Previews/unity-silver-stags-graze.png.
+
+Giới hạn: shader normal/PBR/sprite lighting chưa hoàn chỉnh. `SafeAt` nay được nối qua `WorldSafetyAt`, nhưng world hiện chưa có toàn bộ nhà/waystone/puzzle-state nên chưa chứng minh mọi vùng bảo vệ tương đương. Farm/lure context, combat/loot UI và các loài khác vẫn cần chuyển. Mục tiêu toàn bản Unity còn tiếp tục.

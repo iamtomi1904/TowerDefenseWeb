@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "Runtime morning construction hauling through source Haul kernel",
+    "Builder health stamina and meal work gates",
+    "Owned-territory private central warehouse eligibility",
+    "Priority pinned projects and hourly no-repeat",
+    "Stock debits recorded through settlement food storage and ledger",
+    "Builder work destination uses reserved footprint rotation and source 1.2 offset"
+  ],
+  "nativeChecks": [
+    "One builder delivers 4 wood to pinned project",
+    "No transfer twice in same hour",
+    "Unhealthy builder does not haul",
+    "Unfed second-day builder does not haul",
+    "Fed builder transfers 4 stone",
+    "Public Ben Lau stock unchanged",
+    "Rotated work destination matches source",
+    "Haul hour and delivered counts retained after JSON"
+  ],
+  "log": "unity-construction-hauling-final-build.log",
+  "exitCode": 0,
+  "buildBytes": 521727183,
+  "pending": [
+    "Manual route and carrying animation acceptance",
+    "Full builder group destination indexing acceptance",
+    "House completion and upgrades",
+    "Full chapter and world parity acceptance"
+  ]
+}

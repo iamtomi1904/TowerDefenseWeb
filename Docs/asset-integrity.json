@@ -1,0 +1,7 @@
+{
+  "originalPngCount": 3469,
+  "bytes": 161888879,
+  "hashMismatches": [],
+  "nativeCharacterAtlases": 1088,
+  "verification": "Unity ProjectSetup.Verify and RuntimeSmoke.Run; see unity-runtime.log. No full web gameplay parity certified."
+}

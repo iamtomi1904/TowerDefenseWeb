@@ -1,0 +1,43 @@
+{
+    "views": 4,
+    "maxContactError": 0.10729401558637619,
+    "entries": [
+        {
+            "view": 0,
+            "mirrored": false,
+            "width": 12.0,
+            "depth": 10.0,
+            "contactError": 0.02697143517434597,
+            "map": "building-redraws/village_council.png",
+            "preview": "Docs/Previews/Civic/unity-council-0.png"
+        },
+        {
+            "view": 1,
+            "mirrored": true,
+            "width": 10.0,
+            "depth": 12.0,
+            "contactError": 0.027040956541895866,
+            "map": "building-redraws/village_council_r1.png",
+            "preview": "Docs/Previews/Civic/unity-council-1.png"
+        },
+        {
+            "view": 2,
+            "mirrored": false,
+            "width": 12.0,
+            "depth": 10.0,
+            "contactError": 0.10729401558637619,
+            "map": "building-redraws/village_council_r3.png",
+            "preview": "Docs/Previews/Civic/unity-council-2.png"
+        },
+        {
+            "view": 3,
+            "mirrored": true,
+            "width": 10.0,
+            "depth": 12.0,
+            "contactError": 0.10575873404741287,
+            "map": "building-redraws/village_council_r2.png",
+            "preview": "Docs/Previews/Civic/unity-council-3.png"
+        }
+    ],
+    "limitation": "Town-hall exterior only. Other public buildings and whole-game parity remain incomplete."
+}

@@ -1,0 +1,170 @@
+{
+  "views": 4,
+  "installed": true,
+  "reports": [
+    {
+      "name": "village_council",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        104,
+        819.2366254484103
+      ],
+      "corner": [
+        674.6753532782978,
+        1102.6423512470953
+      ],
+      "right": [
+        1149,
+        866.4614955289435
+      ],
+      "leftSlope": 0.4966146236571011,
+      "rightSlope": -0.49793081036483655,
+      "contourSamples": 730,
+      "maxContourResidualPixels": 1.2504381861567708,
+      "worldFitErrors": [
+        0.0269708295332227,
+        0.01631737216278782
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 18.686600812626704,
+      "sha256": "c988c07816e2d3cfccd788fd3a84f579e9239d8650ef4c8206d6b75d85753872",
+      "resampling": "none",
+      "sourceFootprint": [
+        12,
+        10
+      ],
+      "gableFace": "left",
+      "front": true,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "village_council_r1",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        104,
+        866.4521190830112
+      ],
+      "corner": [
+        578.3076066929069,
+        1102.6468872349203
+      ],
+      "right": [
+        1149,
+        819.2340026299562
+      ],
+      "leftSlope": 0.4979780311742602,
+      "rightSlope": -0.49661233955234785,
+      "contourSamples": 730,
+      "maxContourResidualPixels": 1.245878262785709,
+      "worldFitErrors": [
+        0.016209520718853936,
+        0.02704154499614106
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 18.686411498261066,
+      "sha256": "c988c07816e2d3cfccd788fd3a84f579e9239d8650ef4c8206d6b75d85753872",
+      "resampling": "none",
+      "sourceFootprint": [
+        10,
+        12
+      ],
+      "gableFace": "right",
+      "front": true,
+      "mirrorX": true,
+      "mirrorOf": "village_council",
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "village_council_r3",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        106,
+        818.8356274469068
+      ],
+      "corner": [
+        672.8852689147901,
+        1094.4857602448892
+      ],
+      "right": [
+        1148,
+        863.3896838271679
+      ],
+      "leftSlope": 0.48625382932541156,
+      "rightSlope": -0.48640057084711846,
+      "contourSamples": 730,
+      "maxContourResidualPixels": 1.7625344768956666,
+      "worldFitErrors": [
+        0.10729281492397653,
+        0.09056389450205057
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 18.826798980103938,
+      "sha256": "df7d1376b96e805e20801c1cb0e637492d99c692810d14600a5d907cee5c6017",
+      "resampling": "none",
+      "sourceFootprint": [
+        12,
+        10
+      ],
+      "gableFace": "left",
+      "front": false,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "village_council_r2",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        105,
+        863.4761564425417
+      ],
+      "corner": [
+        580.2804252966936,
+        1094.4816198531012
+      ],
+      "right": [
+        1147,
+        818.769451602628
+      ],
+      "leftSlope": 0.48604034821411884,
+      "rightSlope": -0.4865054615323921,
+      "contourSamples": 730,
+      "maxContourResidualPixels": 1.7079268618238075,
+      "worldFitErrors": [
+        0.09333005424003497,
+        0.10575799783693718
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 18.827316915232796,
+      "sha256": "df7d1376b96e805e20801c1cb0e637492d99c692810d14600a5d907cee5c6017",
+      "resampling": "none",
+      "sourceFootprint": [
+        10,
+        12
+      ],
+      "gableFace": "right",
+      "front": false,
+      "mirrorX": true,
+      "mirrorOf": "village_council_r3",
+      "endpointSearchMarginPixels": 12
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "buildings": [
+    {
+      "art": "village_trade_market",
+      "image": "Docs/Previews/BuildingGrid/00-village_trade_market.png",
+      "view": 1,
+      "width": 16.0,
+      "depth": 20.0,
+      "calibrated": false,
+      "visualReview": "uses original detailed web sprite and source frame foundation; remove simplified redraw override; current scene capture is stale (2026-12-08), re-capture needed for visual review"
+    },
+    {
+      "art": "village_council",
+      "image": "Docs/Previews/BuildingGrid/01-village_council.png",
+      "view": 2,
+      "width": 12.0,
+      "depth": 10.0,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "village_weapon_shop",
+      "image": "Docs/Previews/BuildingGrid/02-village_weapon_shop.png",
+      "view": 1,
+      "width": 6.0,
+      "depth": 8.0,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "village_tool_shop",
+      "image": "Docs/Previews/BuildingGrid/03-village_tool_shop.png",
+      "view": 1,
+      "width": 6.0,
+      "depth": 8.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_general_shop",
+      "image": "Docs/Previews/BuildingGrid/04-village_general_shop.png",
+      "view": 0,
+      "width": 8.0,
+      "depth": 6.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_adventurer_guild",
+      "image": "Docs/Previews/BuildingGrid/05-village_adventurer_guild.png",
+      "view": 0,
+      "width": 12.0,
+      "depth": 10.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_church",
+      "image": "Docs/Previews/BuildingGrid/06-village_church.png",
+      "view": 0,
+      "width": 12.0,
+      "depth": 12.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_seed_shop",
+      "image": "Docs/Previews/BuildingGrid/07-village_seed_shop.png",
+      "view": 3,
+      "width": 6.0,
+      "depth": 8.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration; foreground vegetation occludes building in capture"
+    },
+    {
+      "art": "village_central_store",
+      "image": "Docs/Previews/BuildingGrid/08-village_central_store.png",
+      "view": 3,
+      "width": 6.0,
+      "depth": 8.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration; foreground vegetation occludes building in capture"
+    },
+    {
+      "art": "village_herbal_clinic",
+      "image": "Docs/Previews/BuildingGrid/09-village_herbal_clinic.png",
+      "view": 2,
+      "width": 10.0,
+      "depth": 10.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration; foreground vegetation occludes building in capture"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/10-house_cabin.png",
+      "view": 2,
+      "width": 9.180000305175781,
+      "depth": 6.426000118255615,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/11-house_cabin.png",
+      "view": 2,
+      "width": 9.180000305175781,
+      "depth": 6.426000118255615,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_stone_house",
+      "image": "Docs/Previews/BuildingGrid/12-house_stone_house.png",
+      "view": 2,
+      "width": 11.5600004196167,
+      "depth": 8.092000007629395,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_hut",
+      "image": "Docs/Previews/BuildingGrid/13-house_hut.png",
+      "view": 2,
+      "width": 6.800000190734863,
+      "depth": 4.760000228881836,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/14-house_cabin.png",
+      "view": 1,
+      "width": 6.426000118255615,
+      "depth": 9.180000305175781,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/15-house_cabin.png",
+      "view": 1,
+      "width": 6.426000118255615,
+      "depth": 9.180000305175781,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_stone_house",
+      "image": "Docs/Previews/BuildingGrid/16-house_stone_house.png",
+      "view": 1,
+      "width": 8.092000007629395,
+      "depth": 11.5600004196167,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_stone_house",
+      "image": "Docs/Previews/BuildingGrid/17-house_stone_house.png",
+      "view": 0,
+      "width": 11.5600004196167,
+      "depth": 8.092000007629395,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_hut",
+      "image": "Docs/Previews/BuildingGrid/18-house_hut.png",
+      "view": 0,
+      "width": 6.800000190734863,
+      "depth": 4.760000228881836,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/19-house_cabin.png",
+      "view": 0,
+      "width": 9.180000305175781,
+      "depth": 6.426000118255615,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/20-house_cabin.png",
+      "view": 3,
+      "width": 6.426000118255615,
+      "depth": 9.180000305175781,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_cabin",
+      "image": "Docs/Previews/BuildingGrid/21-house_cabin.png",
+      "view": 3,
+      "width": 6.426000118255615,
+      "depth": 9.180000305175781,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_stone_house",
+      "image": "Docs/Previews/BuildingGrid/22-house_stone_house.png",
+      "view": 3,
+      "width": 8.092000007629395,
+      "depth": 11.5600004196167,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "house_hut",
+      "image": "Docs/Previews/BuildingGrid/23-house_hut.png",
+      "view": 3,
+      "width": 4.760000228881836,
+      "depth": 6.800000190734863,
+      "calibrated": true,
+      "visualReview": "foundation axes broadly consistent; not exact-pixel acceptance"
+    },
+    {
+      "art": "farm_poultry_coop",
+      "image": "Docs/Previews/BuildingGrid/24-farm_poultry_coop.png",
+      "view": 2,
+      "width": 8.0,
+      "depth": 6.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "farm_small_hutch",
+      "image": "Docs/Previews/BuildingGrid/25-farm_small_hutch.png",
+      "view": 2,
+      "width": 8.0,
+      "depth": 8.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "farm_large_barn",
+      "image": "Docs/Previews/BuildingGrid/26-farm_large_barn.png",
+      "view": 2,
+      "width": 12.0,
+      "depth": 12.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_barracks",
+      "image": "Docs/Previews/BuildingGrid/27-village_barracks.png",
+      "view": 2,
+      "width": 14.0,
+      "depth": 12.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_central_store",
+      "image": "Docs/Previews/BuildingGrid/28-village_central_store.png",
+      "view": 2,
+      "width": 8.0,
+      "depth": 6.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration; foreground vegetation occludes building in capture"
+    },
+    {
+      "art": "farm_poultry_coop",
+      "image": "Docs/Previews/BuildingGrid/29-farm_poultry_coop.png",
+      "view": 2,
+      "width": 8.0,
+      "depth": 6.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "farm_small_hutch",
+      "image": "Docs/Previews/BuildingGrid/30-farm_small_hutch.png",
+      "view": 2,
+      "width": 8.0,
+      "depth": 8.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "farm_large_barn",
+      "image": "Docs/Previews/BuildingGrid/31-farm_large_barn.png",
+      "view": 2,
+      "width": 12.0,
+      "depth": 12.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_dining_house",
+      "image": "Docs/Previews/BuildingGrid/32-village_dining_house.png",
+      "view": 2,
+      "width": 12.0,
+      "depth": 10.0,
+      "calibrated": false,
+      "visualReview": "original art requires individual foundation calibration"
+    },
+    {
+      "art": "village_watchtower",
+      "image": "Docs/Previews/BuildingGrid/33-village_watchtower.png",
+      "view": 2,
+      "width": 6.0,
+      "depth": 6.0,
+      "calibrated": false,
+      "visualReview": "INCONCLUSIVE: foreground gate roof hides watchtower foundation"
+    }
+  ],
+  "limitation": "Visual footprint review; not a certification of all original painted foundations.",
+  "visualScope": "34 live buildings in seed 20261125; all five review sheets inspected. Original art alignment is not certified."
+}

@@ -1,0 +1,36 @@
+{
+  "implemented": [
+    "Source tile-ordered terrain ray picker including cliffs ramps and water",
+    "Chapter node selection uses clicked point with strict radius 1.4",
+    "Procedural resource point selection with source reach and collider radius",
+    "Ordinary session resource point selection",
+    "Far chapter and farm clicks request navigation approach",
+    "Ground clicks navigate and WASD cancels",
+    "Player route reach 2.15, max 4096 nodes, 45 second limit and low step jump",
+    "Spells and placement use corrected terrain point",
+    "Resource clicks take priority over ordinary bow and wildlife targets after bosses"
+  ],
+  "sourceChecks": {
+    "terrain": 240,
+    "chapterTargets": 56,
+    "natureTargets": 72
+  },
+  "managedChecks": [
+    "controlled arrival",
+    "manual input cancels route"
+  ],
+  "nativeChecks": [
+    "pointed node chosen over player-nearest node",
+    "terrain ray coordinate reflection",
+    "far resource creates approach target",
+    "manual input cancels approach"
+  ],
+  "log": "unity-pointer-travel-build.log",
+  "buildBytes": 513570570,
+  "exitCode": 0,
+  "pending": [
+    "Full real-world routes and cliff/water visual acceptance",
+    "Complete cave click travel and combat arrival dispatch",
+    "Procedural resource action timing power and deterministic reward parity"
+  ]
+}

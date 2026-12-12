@@ -1,0 +1,343 @@
+{
+  "entries": [
+    {
+      "sourceMap": "openworld-art/public-buildings/village_weapon_shop_r1.png",
+      "map": "building-redraws/village_weapon_shop_r1.png",
+      "width": 6,
+      "depth": 8,
+      "imageHeight": 14.882090125105865,
+      "corner": [
+        0.46820985348906724,
+        0.8643622549141777
+      ],
+      "left": [
+        0.17783094098883573,
+        0.7216429452222963
+      ],
+      "right": [
+        0.8460925039872408,
+        0.6781773678553134
+      ]
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_cabin.png",
+      "map": "building-redraws/house_cabin.png",
+      "width": 9.18,
+      "depth": 6.426,
+      "imageHeight": 13.192266092390769,
+      "corner": [
+        0.5693861697936602,
+        0.8807701090992139
+      ],
+      "left": [
+        0.07974481658692185,
+        0.637279095104573
+      ],
+      "right": [
+        0.9202551834130781,
+        0.7112790775352641
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_cabin_r1.png",
+      "map": "building-redraws/house_cabin_r1.png",
+      "width": 6.426,
+      "depth": 9.18,
+      "imageHeight": 13.395352108269378,
+      "corner": [
+        0.41494827049407423,
+        0.896208508937888
+      ],
+      "left": [
+        0.0773524720893142,
+        0.7230053857471239
+      ],
+      "right": [
+        0.9003189792663477,
+        0.6558138158823053
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_cabin_r3.png",
+      "map": "building-redraws/house_cabin_r3.png",
+      "width": 9.18,
+      "depth": 6.426,
+      "imageHeight": 13.190050655317572,
+      "corner": [
+        0.5671134738546584,
+        0.8887732749604598
+      ],
+      "left": [
+        0.07894736842105263,
+        0.6425211078838489
+      ],
+      "right": [
+        0.9170653907496013,
+        0.7166479009669899
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_cabin_r2.png",
+      "map": "building-redraws/house_cabin_r2.png",
+      "width": 6.426,
+      "depth": 9.18,
+      "imageHeight": 13.453082354301436,
+      "corner": [
+        0.41635161113811925,
+        0.8951481281626765
+      ],
+      "left": [
+        0.07814992025518341,
+        0.7224053361358455
+      ],
+      "right": [
+        0.89792663476874,
+        0.6554286636926254
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_hut.png",
+      "map": "building-redraws/house_hut.png",
+      "width": 6.8,
+      "depth": 4.76,
+      "imageHeight": 9.736992495853768,
+      "corner": [
+        0.5664423670624771,
+        0.8774429783197024
+      ],
+      "left": [
+        0.07894736842105263,
+        0.6323608273026384
+      ],
+      "right": [
+        0.9202551834130781,
+        0.7009115372709647
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_hut_r1.png",
+      "map": "building-redraws/house_hut_r1.png",
+      "width": 4.76,
+      "depth": 6.8,
+      "imageHeight": 9.737004081288163,
+      "corner": [
+        0.43273503001010394,
+        0.8774387968920692
+      ],
+      "left": [
+        0.07894736842105263,
+        0.7009016666432452
+      ],
+      "right": [
+        0.9202551834130781,
+        0.6323754170202156
+      ],
+      "mirrorX": true
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_hut_r3.png",
+      "map": "building-redraws/house_hut_r3.png",
+      "width": 6.8,
+      "depth": 4.76,
+      "imageHeight": 9.760382724313907,
+      "corner": [
+        0.5676534168695546,
+        0.8776778974453274
+      ],
+      "left": [
+        0.07894736842105263,
+        0.6330721056283108
+      ],
+      "right": [
+        0.9178628389154705,
+        0.7026175467753882
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_hut_r2.png",
+      "map": "building-redraws/house_hut_r2.png",
+      "width": 4.76,
+      "depth": 6.8,
+      "imageHeight": 9.848505965825403,
+      "corner": [
+        0.42613773232511676,
+        0.8778317164696721
+      ],
+      "left": [
+        0.0773524720893142,
+        0.7038047723833472
+      ],
+      "right": [
+        0.9122807017543859,
+        0.6421336201887341
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_stone_house.png",
+      "map": "building-redraws/house_stone_house.png",
+      "width": 11.56,
+      "depth": 8.092,
+      "imageHeight": 16.678758737138455,
+      "corner": [
+        0.5742225789509593,
+        0.879151279683667
+      ],
+      "left": [
+        0.08293460925039872,
+        0.6361804166733197
+      ],
+      "right": [
+        0.9170653907496013,
+        0.707653228517472
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_stone_house_r1.png",
+      "map": "building-redraws/house_stone_house_r1.png",
+      "width": 8.092,
+      "depth": 11.56,
+      "imageHeight": 16.67716270000934,
+      "corner": [
+        0.4248896040272271,
+        0.8791894016936534
+      ],
+      "left": [
+        0.08213716108452951,
+        0.7075424027837417
+      ],
+      "right": [
+        0.916267942583732,
+        0.6362031967799489
+      ],
+      "mirrorX": true
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_stone_house_r3.png",
+      "map": "building-redraws/house_stone_house_r3.png",
+      "width": 11.56,
+      "depth": 8.092,
+      "imageHeight": 16.622355612254047,
+      "corner": [
+        0.5716148210049412,
+        0.8798524457005202
+      ],
+      "left": [
+        0.08054226475279107,
+        0.6343253479934812
+      ],
+      "right": [
+        0.9170653907496013,
+        0.7077350838188475
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/house_stone_house_r2.png",
+      "map": "building-redraws/house_stone_house_r2.png",
+      "width": 8.092,
+      "depth": 11.56,
+      "imageHeight": 16.62212177128056,
+      "corner": [
+        0.42758666767906806,
+        0.8798608598428861
+      ],
+      "left": [
+        0.08213716108452951,
+        0.7077282135788868
+      ],
+      "right": [
+        0.9186602870813397,
+        0.6343192733280076
+      ],
+      "mirrorX": true
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/village_council.png",
+      "map": "building-redraws/village_council.png",
+      "width": 12,
+      "depth": 10,
+      "imageHeight": 18.686600812626704,
+      "corner": [
+        0.5380186230289457,
+        0.8793001206117188
+      ],
+      "left": [
+        0.08293460925039872,
+        0.6532987443767228
+      ],
+      "right": [
+        0.916267942583732,
+        0.6909581304058561
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/village_council_r1.png",
+      "map": "building-redraws/village_council_r1.png",
+      "width": 10,
+      "depth": 12,
+      "imageHeight": 18.686411498261066,
+      "corner": [
+        0.461170340265476,
+        0.8793037378268902
+      ],
+      "left": [
+        0.08293460925039872,
+        0.6909506531762449
+      ],
+      "right": [
+        0.916267942583732,
+        0.6532966528149571
+      ],
+      "mirrorX": true
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/village_council_r3.png",
+      "map": "building-redraws/village_council_r3.png",
+      "width": 12,
+      "depth": 10,
+      "imageHeight": 18.826798980103938,
+      "corner": [
+        0.5365911235365153,
+        0.8727956620772641
+      ],
+      "left": [
+        0.08452950558213716,
+        0.6529789692559065
+      ],
+      "right": [
+        0.9154704944178629,
+        0.6885085197983796
+      ],
+      "mirrorX": false
+    },
+    {
+      "sourceMap": "openworld-art/public-buildings/village_council_r2.png",
+      "map": "building-redraws/village_council_r2.png",
+      "width": 10,
+      "depth": 12,
+      "imageHeight": 18.827316915232796,
+      "corner": [
+        0.46274356084265833,
+        0.8727923603294268
+      ],
+      "left": [
+        0.08373205741626795,
+        0.6885774772269072
+      ],
+      "right": [
+        0.9146730462519936,
+        0.6529261974502616
+      ],
+      "mirrorX": true
+    }
+  ]
+}

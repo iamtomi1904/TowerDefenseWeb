@@ -1,0 +1,4 @@
+namespace Fixcel25D{public partial class PixelGame{
+ public bool TogglePlacedGate(string uid){if(OutsideUnavailable||State.health<=0)return false;var gate=Craft.Stations.Find(s=>s.uid==uid&&s.kind=="pen_gate"&&!s.unavailable&&string.IsNullOrEmpty(s.room));if(gate==null||WebMath.Hypot(gate.x-Position.x,gate.z-Position.z)>3||System.Math.Abs(gate.y-Position.y)>1.5)return false;gate.gateOpen=!gate.gateOpen;RefreshBarriers();Save();Say(gate.gateOpen?"Đã mở cổng.":"Đã đóng cổng.");return true;}
+ bool TryUsePlacedGate(){if(OutsideUnavailable)return false;PlacedStation nearest=null;double distance=3;foreach(var s in Craft.Stations)if(s.kind=="pen_gate"&&string.IsNullOrEmpty(s.room)&&!s.unavailable){double d=WebMath.Hypot(s.x-Position.x,s.z-Position.z);if(d<distance){distance=d;nearest=s;}}return nearest!=null&&TogglePlacedGate(nearest.uid);}
+}}

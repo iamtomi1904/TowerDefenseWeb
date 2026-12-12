@@ -1,0 +1,10 @@
+using System;using System.Collections.Generic;using UnityEngine;
+namespace Fixcel25D {
+ [Serializable]public sealed class CellarVisit {public string parent;public float x,z;}
+ public partial class PixelGame {
+ bool OwnsCurrentInterior=>Housing!=null&&(Housing.Owns(InteriorHouse)||InteriorHouse!=null&&InteriorHouse.StartsWith("cellar:",StringComparison.Ordinal)&&Housing.Owns(InteriorHouse.Substring(7)));
+ void EnsureCellarDoors(){var doors=new List<HouseDoor>(houseDoors.doors);foreach(var parent in houseDoors.doors)if(parent.tier==4&&parent.profile!="cellar"&&parent.profile!="residents"&&Housing.Owns(parent.id)&&!doors.Exists(d=>d.id=="cellar:"+parent.id))doors.Add(new HouseDoor{id="cellar:"+parent.id,label="Hầm bảo quản",profile="cellar",tier=4,centerX=parent.centerX,centerZ=parent.centerZ,x=parent.x,y=parent.y,z=parent.z,rotation=parent.rotation});houseDoors.doors=doors.ToArray();}
+ bool ValidCellarVisit(){var v=State.cellarVisit;return v!=null&&!string.IsNullOrEmpty(v.parent)&&float.IsFinite(v.x)&&float.IsFinite(v.z)&&Array.Exists(houseDoors.doors,h=>h.id==v.parent&&h.tier==4&&Housing.Owns(h.id))&&Math.Abs(v.x)<20&&Math.Abs(v.z)<15;}
+ public bool UseCellarStairs(){if(!Indoors||InCave||State.health<=0)return false;if(interiorDoor.profile=="cellar"){if(!ValidCellarVisit()||WebMath.Hypot(Position.x,Position.z-(Interior.Rules.Depth/2-2.2))>3)return false;var visit=State.cellarVisit;var parent=Array.Find(houseDoors.doors,h=>h.id==visit.parent);var outside=interiorReturn;DisposeInterior();OpenInterior(parent,outside,new InteriorVisit{x=visit.x,z=visit.z});State.cellarVisit=null;Say("Đã trở lên nhà.");Save();return true;}if(interiorDoor.tier!=4||!OwnsCurrentInterior||WebMath.Hypot(Position.x-(Interior.Rules.Width/2-4),Position.z-(Interior.Rules.Depth/2-4))>3)return false;EnsureCellarDoors();var cellar=Array.Find(houseDoors.doors,d=>d.id=="cellar:"+InteriorHouse);var down=new CellarVisit{parent=InteriorHouse,x=Position.x,z=Position.z};var returned=interiorReturn;DisposeInterior();State.cellarVisit=down;OpenInterior(cellar,returned,null);Say("Đã xuống hầm bảo quản · G gần cầu thang để trở lên.");Save();return true;}
+ }
+}

@@ -1,0 +1,9 @@
+using System;using System.Collections.Generic;using UnityEngine;
+namespace Fixcel25D {
+ public sealed class NativeBoltView:MonoBehaviour {
+  PixelGame game;Mesh mesh;Material material;double time;readonly Dictionary<int,GameObject> cards=new Dictionary<int,GameObject>();public int VisibleCount=>cards.Count;
+  public void Initialize(PixelGame owner){game=owner;mesh=new Mesh();mesh.vertices=new[]{new Vector3(-.9f,-.45f,0),new Vector3(-.9f,.45f,0),new Vector3(.9f,-.45f,0),new Vector3(.9f,.45f,0)};mesh.uv=new[]{Vector2.zero,Vector2.up,Vector2.right,Vector2.one};mesh.triangles=new[]{0,1,2,2,1,3};mesh.RecalculateBounds();material=new Material(Shader.Find("Fixcel25D/SpellCard"));material.mainTexture=Content.Texture("openworld-art/v39/spell-bolt.png");material.SetFloat("_Frames",4);}
+  public void Present(double dt){time+=dt;var shots=game.OffensiveSpells.Projectiles.Shots;foreach(int id in new List<int>(cards.Keys))if(!shots.Exists(a=>a.id==id)){RuntimeObjects.Release(cards[id]);cards.Remove(id);}foreach(var a in shots){if(a.kind!="bolt")continue;if(!cards.TryGetValue(a.id,out var card)){card=new GameObject("Source Tia Lửa Lam "+a.id);card.transform.SetParent(transform,false);card.AddComponent<MeshFilter>().sharedMesh=mesh;card.AddComponent<MeshRenderer>().sharedMaterial=material;cards[a.id]=card;}card.SetActive(!game.Indoors);card.transform.position=WorldCoordinates.ToUnity(new Vector3((float)a.x,(float)a.y,(float)a.z));var direction=game.World.Camera.transform.InverseTransformDirection(WorldCoordinates.ToUnity(new Vector3((float)a.vx,(float)a.vy,(float)a.vz)));float angle=Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg;card.transform.rotation=game.World.Camera.transform.rotation*Quaternion.Euler(0,0,angle);}material.SetFloat("_Frame",(int)Math.Floor(time*14)%4);}
+  void OnDestroy(){RuntimeObjects.Release(mesh);RuntimeObjects.Release(material);}
+ }
+}

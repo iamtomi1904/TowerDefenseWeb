@@ -1,0 +1,3 @@
+import {CROP_ART} from './crop-art.ts';
+import {PUBLIC_BUILDING_ART} from './public-building-art.ts';
+export const FARM_BUILDING_ART:Record<string,{icon:string;world:string;width:number;height:number;foot:number;glow?:boolean}>={village_moon_fountain:{icon:'/openworld-art/farm-buildings/village_moon_fountain.png',world:'/openworld-art/farm-buildings/village_moon_fountain.png',width:384,height:384,foot:.94,glow:true},...CROP_ART,...PUBLIC_BUILDING_ART,animal_cage:{icon:'/openworld-art/farm-buildings/animal_cage.png',world:'/openworld-art/farm-buildings/animal_cage.png',width:256,height:256,foot:.94},construction_frame:{icon:'/openworld-art/farm-buildings/construction_frame.png',world:'/openworld-art/farm-buildings/construction_frame.png',width:256,height:256,foot:.94}};

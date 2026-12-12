@@ -1,0 +1,41 @@
+{
+  "name": "house_hut_r1",
+  "passed": true,
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    99,
+    878.9306899706294
+  ],
+  "corner": [
+    542.6497276326703,
+    1100.3082513026548
+  ],
+  "right": [
+    1154,
+    792.9987729433503
+  ],
+  "leftSlope": 0.4989917665751842,
+  "rightSlope": -0.5026733318843729,
+  "contourSamples": 729,
+  "maxContourResidualPixels": 0.8997273826657874,
+  "worldFitErrors": [
+    0.08683106776183497,
+    0.06392120949499151
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 9.737004081288163,
+  "sha256": "77ae1c8c077153255d06d8109e06c15aacee6fd008050630a3bfba7b81b91ca7",
+  "resampling": "none",
+  "sourceFootprint": [
+    4.76,
+    6.8
+  ],
+  "gableFace": "right",
+  "front": true,
+  "mirrorX": true,
+  "mirrorOf": "house_hut",
+  "endpointSearchMarginPixels": 12
+}

@@ -1,0 +1,4 @@
+using System;using UnityEngine;using Fixcel25D.WorldGeneration;
+namespace Fixcel25D.Editor {public static class TerrainForageCheck {
+ public static void Run(){RuntimeSmoke.Run();var env=new HabitatSample{soil="humus",canopy=.5,moisture=.6};var model=new SourceTerrainForaging();var found=model.Gather(42,-4.1,2,0,0,(x,z)=>2,env,1);if(found==null||found.drops.Length!=1||found.drops[0].id!="leaf_litter")throw new Exception("Native terrain gather");var state=new WorldSave{terrainForaging=model.Snapshot()};var resumed=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(state));var restored=new SourceTerrainForaging();restored.Restore(resumed.terrainForaging);if(restored.Source(-4.1,2,0,0,(x,z)=>2,env,1)!=null||restored.Source(-4.1,2,0,0,(x,z)=>2,env,2)==null)throw new Exception("Native terrain world save");Debug.Log("FIXCEL_NATIVE_TERRAIN_FORAGE_PASSED gather world-save daily-reset");PreviewBuild.Run();}
+}}

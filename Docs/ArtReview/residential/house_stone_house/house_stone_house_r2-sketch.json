@@ -1,0 +1,27 @@
+{
+  "view": 3,
+  "name": "house_stone_house_r2",
+  "family": "house_stone_house",
+  "width": 8.092,
+  "depth": 11.56,
+  "canvas": [
+    1280,
+    1280
+  ],
+  "left": [
+    110,
+    901.7647058823529
+  ],
+  "corner": [
+    546.4705882352941,
+    1120
+  ],
+  "right": [
+    1170,
+    808.2352941176471
+  ],
+  "front": false,
+  "gableFace": "right",
+  "mirrorX": true,
+  "mirrorOf": "house_stone_house_r3"
+}

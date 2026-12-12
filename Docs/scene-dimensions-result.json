@@ -1,0 +1,8 @@
+{
+    "seeds": 3,
+    "meshes": 66453,
+    "vertices": 1382502,
+    "maxWorldUnitError": 0.00006103515625,
+    "policy": "Source geometry, matrices, UVs and calibrated ground contacts retained; renderer performs only Z handedness conversion. Float tolerance 0.0005 world units.",
+    "limitation": "Checks imported geometry in captured hour-12/default states. Does not certify custom effects, animation, gameplay, light or all procedural plants."
+}

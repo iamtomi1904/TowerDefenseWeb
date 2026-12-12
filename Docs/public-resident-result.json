@@ -1,0 +1,21 @@
+{
+  "implemented": [
+    "Ten public NPC actors replace static realm NPC meshes",
+    "Source public farmer rancher processor and guard work destinations",
+    "Public residents retain home id through copies and snapshots",
+    "Schedules use public homes clinics dining and work sites",
+    "Public moving NPC labels and interaction endpoints follow current positions",
+    "Public mobile guards use same defense command"
+  ],
+  "sourceTargets": 132,
+  "nativeActors": 10,
+  "log": "unity-public-resident-final-build.log",
+  "buildBytes": 514874852,
+  "exitCode": 0,
+  "pending": [
+    "Full real-world routes through village gates and fields",
+    "Ambient guard population coordination and visual acceptance",
+    "Public recruitment transfers roster instead of duplicating",
+    "Market visitors and non-recruited named NPC full schedule"
+  ]
+}

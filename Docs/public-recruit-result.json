@@ -1,0 +1,22 @@
+{
+  "implemented": [
+    "Successful recruitment removes public worker from public roster",
+    "Retains original role health stamina poison state",
+    "Failure and repeat recruitment do not move public worker or charge extra",
+    "Existing-save initialization removes public roster ids already in player settlement"
+  ],
+  "sourceCases": 64,
+  "nativeChecks": [
+    "Recruit gate text wallet and roster match source",
+    "Public processor retains role and only ten live mapped actors remain",
+    "WorldSave has worker only in player roster"
+  ],
+  "log": "unity-public-recruit-build.log",
+  "buildBytes": 514875568,
+  "exitCode": 0,
+  "pending": [
+    "Full UI recruitment with real house bed allocation",
+    "Older duplicate save migration native regression",
+    "Real-world movement to assigned player home and work"
+  ]
+}

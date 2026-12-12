@@ -1,0 +1,28 @@
+{
+  "implemented": [
+    "65 source harvest profiles and 3835 tool entries",
+    "Per-target procedural impact at .22s and session .2s impact with .36s lock",
+    "Original tool power stamina wear deterministic rewards XP and balance",
+    "Exact JavaScript fixed decimal coordinate keys retained from generator doubles",
+    "Save harvest cycles and source regrowth day with distance greater than 30"
+  ],
+  "sourceChecks": {
+    "harvestCases": 160,
+    "fixedDecimalCases": 20
+  },
+  "nativeChecks": [
+    "Generated prop retains precise coordinates",
+    "Duplicate input does not duplicate impact",
+    "Equipped axe power stamina wear and ground loot",
+    "WorldSave cycle and coordinate roundtrip",
+    "No nearby regrowth and regrowth after moving beyond 30"
+  ],
+  "log": "unity-nature-harvest-final-build.log",
+  "buildBytes": 514013951,
+  "exitCode": 0,
+  "pending": [
+    "Full scene visual acceptance including windup shake and flash",
+    "Mutual action exclusion with all combat paths",
+    "Whole chapter and complete save acceptance"
+  ]
+}

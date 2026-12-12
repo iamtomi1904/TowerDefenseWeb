@@ -1,0 +1,1 @@
+REJECTED: generated via built-in imagegen. Foundation directions remain shallower than the required 2:1 ground axes. Not loaded by the game. Original art and web source unchanged.

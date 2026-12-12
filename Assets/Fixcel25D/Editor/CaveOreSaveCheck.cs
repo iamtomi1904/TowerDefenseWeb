@@ -1,0 +1,6 @@
+using System;using System.IO;using UnityEngine;
+namespace Fixcel25D.Editor {
+ public static class CaveOreSaveCheck {
+  public static void Run(){RuntimeSmoke.Run();var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();g.TestMode=false;g.PlaceMovement(420,-378);if(!g.EnterCrystalCave())throw new Exception("Cave entry");string id=g.CrystalCave.Ores.Nodes[0].id;g.CrystalCave.Ores.SetTaken(id,true);g.Save();var save=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(g.State));if(Array.IndexOf(save.crystalCave.takenOres,id)<0)throw new Exception("Ore state missing from save");g.StartWorld(-1,save,false);if(!g.InCave||g.CrystalCave.Ores.Visible(id))throw new Exception("Ore returned after reload");if(!g.LeaveCrystalCave()||!g.EnterCrystalCave()||g.CrystalCave.Ores.Visible(id))throw new Exception("Ore returned after revisit");g.CrystalCave.Ores.RestoreTaken(new[]{id,"unknown-node"});if(g.CrystalCave.Ores.Visible(id))throw new Exception("Unknown ID affected valid depletion");g.TestMode=true;File.WriteAllText("Docs/cave-ore-save-result.json","{\"fullWorldReload\":true,\"exitRevisit\":true,\"unknownIdsIgnored\":true,\"actualMiningCommand\":false}");Debug.Log("CAVE_ORE_SAVE_PASSED reload/revisit/unknown-ID");}
+ }
+}

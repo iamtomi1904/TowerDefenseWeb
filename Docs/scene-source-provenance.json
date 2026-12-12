@@ -1,0 +1,47 @@
+{
+  "source": "TowerDefenseWeb/src/openworld",
+  "policy": "Scene builders invoked directly during export, preserving geometry, matrices, UVs, instance colors and calibrated ground contacts. No world-scale substitutions.",
+  "states": "Default quest state, hour 12, seeds 20261125/42/701",
+  "modules": [
+    {
+      "file": "story-world.ts",
+      "sha256": "7e3f111f9351f2e18f1b67ebf33fe1e56830f1ae78e75204cb6fdf8b94e34773"
+    },
+    {
+      "file": "realm-world.ts",
+      "sha256": "8622b41eb19ffb586569bb3b39ecea9f5a852f9cd1bc9fbbe7c172f8d6b944eb"
+    },
+    {
+      "file": "landmark-25d.ts",
+      "sha256": "6766734c199dce2032e7e0521327be983dff2b1fa7a02ce7914593366ac8eb8e"
+    },
+    {
+      "file": "building-architecture.ts",
+      "sha256": "d639602adbe5bb955feea5c45828afd21e67e65af8d385f9083736ffc2386afc"
+    },
+    {
+      "file": "building-ground-projection.ts",
+      "sha256": "6a463265c042acc5c71bb93d6e54dea19e2cb25d49bbd34e9ebe86fa7009b89c"
+    },
+    {
+      "file": "building-ground-data.ts",
+      "sha256": "61dcd9d88bbff3b82dd0e54e38f259e41d0a9e3786ff968d60b54631da25f2fa"
+    },
+    {
+      "file": "village-house-art.ts",
+      "sha256": "d3fc9cd1832cf4a6234156c0a4e987b23af1ae6d190c7097e304c719dc05f916"
+    },
+    {
+      "file": "village-layout.ts",
+      "sha256": "ddfa12df2d0e2965d410bb38b8c9b98aafa7dccbe4c45ae46d390cdeede061c4"
+    },
+    {
+      "file": "silver-lake-view.ts",
+      "sha256": "bbceefd23993d669a2113ca0e8bb486d007c560f17e7a99158791598fdffc041"
+    },
+    {
+      "file": "moon-gate-garden.ts",
+      "sha256": "a409b11f3a635080cb9df4598c905969c2a999e07ca4827e4ca5636b67b174aa"
+    }
+  ]
+}

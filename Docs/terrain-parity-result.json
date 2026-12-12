@@ -1,0 +1,9 @@
+{
+    "seeds": 6,
+    "points": 3432,
+    "comparisons": 120120,
+    "failures": 0,
+    "maxHeightError": 5.995204332975845e-15,
+    "maxNumericError": 1.1937117960769683e-12,
+    "firstFailures": []
+}

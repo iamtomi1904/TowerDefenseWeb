@@ -1,0 +1,8 @@
+using System;using UnityEngine;
+namespace Fixcel25D {public sealed class NativeOldBridge:MonoBehaviour {
+ PixelGame game;GameObject root;readonly GameObject[] variants=new GameObject[2];readonly Mesh[] meshes=new Mesh[2];readonly Material[] materials=new Material[2];public bool RepairedVisible=>variants[1]&&variants[1].activeInHierarchy;
+ public static void ApplyMetadata(WebSceneReference data){var site=Array.Find(data.sites,s=>s.id=="L09");if(site!=null)foreach(var m in site.meshes)if(m.map.Contains("lm_bridge_broken")||m.map.Contains("lm_bridge_old"))m.runtimeOwned=true;}
+ public void Initialize(PixelGame owner){game=owner;root=new GameObject("Cầu Đá Cổ · original broken/repaired cards");root.transform.SetParent(transform,false);var scene=gameObject.AddComponent<ExactScene>();var data=Content.Json<WebSceneReference>("old-bridge-variants-"+game.State.seed+".json");scene.LoadReference(data,false);for(int i=0;i<2;i++){var source=data.sites[i].meshes[0];variants[i]=scene.CreateDynamicObject(source,root.transform);meshes[i]=variants[i].GetComponent<MeshFilter>().sharedMesh;materials[i]=variants[i].GetComponent<MeshRenderer>().sharedMaterial;materials[i].shader=Shader.Find("Fixcel25D/OldBridge");materials[i].SetFloat("_DeckHeight",(float)SourceOldBridge.Deck);}Present();}
+ public void Present(){root.SetActive(!game.OutsideUnavailable&&!game.World.InteriorActive&&WebMath.Hypot(game.Position.x-142,game.Position.z+19)<150);bool repaired=game.StoryProgress.SideDone.Contains("side:bridge");variants[0].SetActive(!repaired);variants[1].SetActive(repaired);}
+ void OnDestroy(){foreach(var mesh in meshes)RuntimeObjects.Release(mesh);foreach(var material in materials)RuntimeObjects.Release(material);}
+}}

@@ -1,0 +1,216 @@
+using System;using System.Collections.Generic;using UnityEngine;
+namespace Fixcel25D {
+ public sealed partial class SourceHouseOwnership {public bool ClaimStoryReward(string id)=>claims.Add(id);public bool HasJournalClaim(string id)=>claims.Contains(id);}
+ public partial class PixelGame {
+  public SourceLeyBalance LeyBalance{get;private set;}public SourceQuestProgress StoryProgress{get;private set;}string[] storyLines;int storyLine;string storyEvent,storyTitle;readonly HashSet<string> tutorialDone=new HashSet<string>();
+  public StoryQuestDefinition CurrentTutorial=>StoryProgress==null?null:Array.Find(StoryProgress.Definitions.tutorial,s=>!tutorialDone.Contains(s.id));
+  static QuestProgressSave MigrateLegacyQuestProgress(WorldSave state){
+   var completed=new HashSet<string>(state?.completedQuests??Array.Empty<string>());var events=new List<string>();
+   void Include(string quest,params string[] unlocks){if(!completed.Contains(quest))return;foreach(var value in unlocks)if(!events.Contains(value))events.Add(value);}
+   Include("main:01_ember","stele","ember");Include("main:02_village","elder");Include("main:03_roof","roof");Include("main:04_spirits","spirits");Include("main:05_circle","circle");Include("main:06_shards");Include("main:07_charter","charter");Include("main:08_rot","rot");Include("main:09_dream","dream");Include("main:10_heart","heart");Include("main:11_second_light","second_light");
+   var shards=completed.Contains("main:06_shards")?new[]{1,2,3}:Array.Empty<int>();return new QuestProgressSave{completed=new List<string>(completed).ToArray(),events=events.ToArray(),shards=shards,sideDone=state?.chapterUnlocks?.sideDone??Array.Empty<string>()};
+  }
+  void InitializeStoryProgress(){InitializeSettlement();NormalizeWhispers();LeyBalance=new SourceLeyBalance();LeyBalance.Restore(State.leyBalance);StoryProgress=new SourceQuestProgress(Content.Json<StoryProgressDefinitions>("story-progress.json"));StoryProgress.Restore(State.questProgress??MigrateLegacyQuestProgress(State));tutorialDone.Clear();foreach(var id in State.tutorialDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id))tutorialDone.Add(id);State.chapterUnlocks??=new ChapterUnlockState();foreach(var id in State.chapterUnlocks.sideDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.side,s=>s.id==id))StoryProgress.SideDone.Add(id);storyLines=null;SyncStoryUnlocks();CaptureStoryProgress();}
+  void CaptureStoryProgress(){if(StoryProgress==null||State==null)return;State.leyBalance=LeyBalance.Snapshot();State.questProgress=StoryProgress.Snapshot();State.completedQuests=State.questProgress.completed;State.tutorialDone=new List<string>(tutorialDone).ToArray();State.chapterUnlocks.sideDone=State.questProgress.sideDone;}
+  public void MarkTutorialProgress(string id){if(StoryProgress==null||!Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id)||!tutorialDone.Add(id))return;AdvanceStoryProgress();}
+  void UpdateStoryTutorial(){if(StoryProgress==null)return;if(WebMath.Hypot(Position.x-2.4,Position.z-2.4)>5)MarkTutorialProgress("move");if(Craft.Stations.Exists(s=>string.IsNullOrEmpty(s.room)&&s.kind=="workbench"&&!s.unavailable))MarkTutorialProgress("bench");if(Bag.GearCount>0)MarkTutorialProgress("tool");}
+  public void AcknowledgeTutorialStep(){if(CurrentTutorial==null)return;tutorialDone.Add(CurrentTutorial.id);AdvanceStoryProgress();Save();}
+  public string[] AdvanceStoryProgress(){if(StoryProgress==null)return Array.Empty<string>();bool owns=false;foreach(var door in houseDoors.doors)owns|=Housing.Owns(door.id);var all=new List<string>();for(int pass=0;pass<3;pass++){UpdateCharterCondition();var added=StoryProgress.Reconcile(CurrentTutorial==null,owns,RewardStoryMain);SyncStoryUnlocks();all.AddRange(added);if(added.Length==0)break;}InviteRescuedHunter();CaptureStoryProgress();return all.ToArray();}
+  void AddUnlock(ref string[] values,string id){var set=new List<string>(values??Array.Empty<string>());if(!set.Contains(id))set.Add(id);values=set.ToArray();}
+  void RewardStoryMain(string id){if(!Housing.ClaimStoryReward(id))return;var unlock=State.chapterUnlocks;if(id=="main:02_village"){Housing.Reputation=Math.Min(100,Housing.Reputation+5);foreach(var code in new[]{"L04","L06","L17"}){var site=Array.Find(World.Sites,s=>s.code==code);if(site!=null)AddUnlock(ref unlock.hints,site.id);}}if(id=="main:03_roof"){Housing.Wallet+=20;AddUnlock(ref unlock.blueprints,"fence");}if(id=="main:04_spirits"){GiveStoryResource("seal_light",3);GiveStoryResource("seal_grow",3);}if(id=="main:10_heart"&&!Array.Exists(Bag.Slots,s=>s?.item=="root_staff"&&Bag.IsGear(s))){var gear=Bag.CreateCraftedGear("root_staff");if(Bag.Add(gear.id,1,gear.durability,gear.uid)==1)Bag.Equip(gear.uid);else Loot.Model.SpawnGear(gear,Position.x,Position.y,Position.z,"outside");}if(id=="main:11_second_light")State.realmLevel=Math.Max(2,State.realmLevel);Say("Nhật ký cập nhật · "+id);}
+  void GiveStoryResource(string id,int amount){int n=Bag.Add(id,amount);if(n<amount)Loot.Model.Spawn(new[]{new Ingredient{id=id,count=amount-n}},Position.x,Position.y,Position.z,"outside");}
+  void SyncStoryUnlocks(){Shader.SetGlobalFloat("_FixcelEastGateOpen",StoryProgress.Completed.Contains("main:11_second_light")?1:0);var s=StoryProgress;var u=State.chapterUnlocks;bool HasRune(string id)=>Array.IndexOf(u.runes??Array.Empty<string>(),id)>=0;void Rune(string id)=>AddUnlock(ref u.runes,id);void Spell(string id)=>AddUnlock(ref u.spells,id);void Recipe(string id)=>AddUnlock(ref u.recipes,id);if(s.Completed.Contains("main:01_ember"))Rune("hoa");if(s.Completed.Contains("main:03_roof"))AddUnlock(ref u.blueprints,"fence");if(s.Completed.Contains("main:04_spirits")){u.magicTier=Math.Max(1,u.magicTier);Rune("mam");Spell("light");Spell("grow");AddUnlock(ref u.blueprints,"rune_bench");foreach(var id in new[]{"rune_bench","seal_light","seal_grow","rot_antidote"})Recipe(id);if(Array.IndexOf(u.solvedPuzzles??Array.Empty<string>(),"mural")>=0)Rune("re");}if(s.Completed.Contains("main:05_circle"))Rune("mon");if(s.Shards.Contains(1))Rune("thach");if(s.Shards.Contains(2))Rune("thuy");if(s.Shards.Contains(3))Rune("phong");if(HasRune("mam")&&HasRune("thach"))Spell("shield");if(HasRune("re")&&HasRune("thach"))Spell("bind");if(s.Completed.Contains("main:08_rot")||HasRune("hoa")&&HasRune("phong"))Spell("bolt");if(s.Completed.Contains("main:09_dream")||s.SideDone.Contains("side:whisper")){Rune("nhan");Spell("sight");}if(s.Completed.Contains("main:10_heart")){u.magicTier=Math.Max(2,u.magicTier);Recipe("root_staff");}if(s.Completed.Contains("main:11_second_light"))Spell("gate");if(s.SideDone.Contains("side:floating"))Rune("phong");if(s.SideDone.Contains("side:bridge"))Spell("root_bridge");if(s.SideDone.Contains("side:herbs"))Recipe("mana_potion");if(s.SideDone.Contains("side:moon_lotus"))Recipe("lotus_soup");if(s.SideDone.Contains("side:alpha_wolf"))Recipe("white_wolf_coat");if(s.SideDone.Contains("side:fireflies"))Recipe("furn_firefly_jar");SyncConsumableRank();SyncMagicUnlocks();}
+  bool AtStoryBeacon()=>Running&&!OutsideUnavailable&&State.health>0&&WebMath.Hypot(Position.x,Position.z)<7;
+  VillageEndpoint StoryElder(){if(!Running||OutsideUnavailable||State.health<=0)return null;var npc=NearbyVillageNpc();return npc?.town=="town:origin"&&npc.role=="elder"?npc:null;}
+  public bool TryOpenStoryInteraction(){if(OpenBeaverDam())return true;if(OpenResonanceStone())return true;if(OpenPetrifiedGarden())return true;if(OpenExplorationClue())return true;if(AtHunterCamp()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(AtWhisperWell()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(AtSummitSurvey()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(AtFallsPocket()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(AtOldBridge()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(AtMoonGate()){motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}motherDialogue=AtMotherReward()&&RootGuardianEncounter.Defeated;if(motherDialogue){storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}if(!AtSettlementPillar()&&!AtStoryBeacon()&&StoryElder()==null)return false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();return true;}
+  public bool BeginStoryDialogue(string key){if(key=="stele"||key=="ember"){if(!AtStoryBeacon())return false;}else if(key!="elder"||StoryElder()==null)return false;storyEvent=key;storyLine=0;storyTitle=key=="stele"?"Bia Ấn Văn":key=="ember"?"Tàn Lửa Cuối Cùng":"Già Lau";storyLines=key=="stele"?new[]{"Bảy đêm liền, bạn mơ thấy ngọn lửa xanh trắng.","Trên đá khắc một tam giác ôm lấy ngọn lửa: ấn Hỏa.","“Hạt giống cần người gieo.”"}:key=="ember"?new[]{"Một đốm lửa lam nằm yên trong lòng bàn tay.","Nó không đốt da. Từ xa, một tiếng chuông rất khẽ vang lên.","Khi trời tối, hãy nhìn những vệt sáng rời khỏi Đèn Hiệu."}:new[]{"Lửa còn thì người còn. Cậu đã thấy ánh lam rồi phải không?","Bến Lau vẫn giữ một bếp lửa qua mùa sương.","Phía đông có thung lũng bằng. Dựng lấy một mái nhà trước.","Rồi nghe tiếng chuông trong rừng; đừng vội đuổi theo bóng tối.","Ông kéo tay áo xuống. Trước khi bàn tay khuất đi, một ngọn lửa lam nhỏ lóe trên chiếc nhẫn đồng."};return true;}
+  public bool AdvanceStoryDialogue(){if(storyLines==null)return false;if(storyEvent=="elder"?StoryElder()==null:!AtStoryBeacon()){storyLines=null;return false;}if(++storyLine<storyLines.Length)return true;if(storyEvent==null){storyLines=null;return true;}StoryProgress.Mark(storyEvent);if(storyEvent=="elder")Housing.ClaimStoryReward("clue:f9");storyLines=null;AdvanceStoryProgress();Save();Panel=false;
+   if(storyEvent=="ember"&&CurrentTutorial!=null)Say("Đã ghi nhận Tàn Lửa · hoàn tất hướng dẫn để bắt đầu hành trình.");return true;}
+  void DrawStoryInteraction(){if(NearBorderGate()!=null){DrawBorderVision();return;}if(AtBeaverDam()){DrawBeaverDam();return;}if(!OutsideUnavailable&&WebMath.Hypot(Position.x-219,Position.z+311)<=4){DrawResonanceStone();return;}if(NearbyPetrified()>=0){DrawPetrifiedGarden();return;}if(NearbyMoonRelic()!=null||NearbyPointClue()!=null){DrawExplorationClue();return;}if(AtHunterCamp()){DrawHunterCamp();return;}if(AtWhisperWell()){DrawWhisperWell();return;}if(AtSummitSurvey()){DrawSummitSurvey();return;}if(AtFallsPocket()){DrawFallsPocket();return;}if(AtOldBridge()){DrawOldBridge();return;}if(AtMoonGate()){DrawMoonGate();return;}if(AtSettlementPillar()){DrawSettlementPillar();return;}if(motherDialogue){if(AtMotherReward())DrawMotherReward();else GUILayout.Label("Đến gặp Già Lau dưới gốc Cây Mẹ.");return;}if(storyLines!=null){GUILayout.Label(storyTitle,title);GUILayout.Label(storyLines[storyLine],label);if(GUILayout.Button(storyLine+1<storyLines.Length?"Tiếp":"Gấp lại"))AdvanceStoryDialogue();return;}if(AtStoryBeacon())DrawOriginBeacon();else if(StoryElder()!=null){DrawSettlementInvitation(StoryElder());if(GUILayout.Button("Hỏi chuyện Già Lau"))BeginStoryDialogue("elder");}else GUILayout.Label("Đến gần Đèn Hiệu hoặc Già Lau để tiếp tục.");}
+  float borderVisionUntil;
+  Site NearBorderGate(){
+   if(OutsideUnavailable||State.health<=0)return null;
+   foreach(var site in World.Sites)
+    if((site.code=="L16N"||site.code=="L16E"||site.code=="L16S"||site.code=="L16W")&&WebMath.Hypot(Position.x-site.x,Position.z-site.z)<9)return site;
+   return null;
+  }
+  bool OpenBorderVision(){
+   var site=NearBorderGate();
+   if(site==null)return false;
+   if(Array.IndexOf(State.chapterUnlocks.hints??Array.Empty<string>(),site.id)<0){
+    AddUnlock(ref State.chapterUnlocks.hints,site.id);
+    Save();
+   }
+   motherDialogue=false;storyLines=null;Panel=true;Tab="Truyện";EndFitting();
+   borderVisionUntil=Time.unscaledTime+2f;
+   return true;
+  }
+  void DrawBorderVision(){
+   var site=NearBorderGate();
+   var (view,region)=site.code switch {
+    "L16N"=>("north","núi tuyết"),"L16E"=>("east","biển"),
+    "L16S"=>("south","sa mạc"),_=>("west","đầm lầy")
+   };
+   bool open=site.code=="L16E"&&StoryProgress.Completed.Contains("main:11_second_light");
+   GUILayout.Label(site.name,title);
+   GUILayout.Label(open?"Rễ phong ấn đã rút. Lối sang vùng tiếp theo đã mở.":"Rễ đen quấn quanh cổng. Một lớp sương tím che khuất vùng phía sau.",label);
+   float height=Mathf.Clamp(Screen.height*.32f,80f,288f);
+   var area=GUILayoutUtility.GetRect(1f,10000f,height,height,GUILayout.ExpandWidth(true));
+   if(Time.unscaledTime<borderVisionUntil){
+    var vision=Content.Texture("openworld-art/v39/border-vision-"+view+".png");
+    if(vision)GUI.DrawTexture(area,vision,ScaleMode.ScaleToFit);
+   }
+   GUILayout.Label("Thoáng thấy "+region+" phía bên kia.",label);
+   if(GUILayout.Button("Chạm cổng lần nữa"))borderVisionUntil=Time.unscaledTime+2f;
+   if(GUILayout.Button("Rời cổng"))Panel=false;
+  }
+  static readonly string[] InscriptionTitles={"Đêm Tàn Lửa","Rễ dưới chân đèn","Lời người giữ đèn"};
+  static readonly string[] Inscriptions={
+   "Sau Đêm Tàn Lửa, chỉ còn ánh lam trên bệ đá này. Hội Giữ Đèn đã giữ cho ngọn lửa cuối cùng cháy tới bình minh.",
+   "Chậu đồng lạnh tay. Qua vết nứt trên đá, một rễ Cây Mẹ truyền Nguyên Khí lên bấc. Bên đèn chưa từng có một thanh củi.",
+   "Khi đêm xuống, hãy ở lại trong vòng ấn cho vết thương khép miệng. Khi lên đường, hãy nhìn về phía ngọn lửa nghiêng."
+  };
+  Vector2 inscriptionScroll;
+  void DrawOriginBeacon(){
+   inscriptionScroll=GUILayout.BeginScrollView(inscriptionScroll);
+   GUILayout.Label("Ngọn lửa không khói",title);
+   GUILayout.Label(State.hero=="phong"?"Không có trên bản đồ nào cả… vậy mình sẽ là người vẽ nó.":"Lửa này… gọi mình à?",label);
+   GUILayout.Label("Một bia đá đứng cạnh chậu đồng. Ngọn lửa lam vẫn cháy.",label);
+   if(GUILayout.Button((StoryProgress.Events.Contains("stele")?"✓ ":"")+"Đọc bia Ấn Văn"))BeginStoryDialogue("stele");
+   int unlocked=Math.Min(Inscriptions.Length,StoryProgress.Completed.Count);
+   GUILayout.Label($"Bia Ấn Văn · {1+unlocked}/4 trang đã mở",label);
+   for(int i=0;i<unlocked;i++){
+    if(!GUILayout.Button($"Trang {i+2} · {InscriptionTitles[i]}"))continue;
+    storyEvent=null;
+    storyTitle=InscriptionTitles[i];
+    storyLines=new[]{Inscriptions[i]};
+    storyLine=0;
+   }
+   if(unlocked<Inscriptions.Length)GUILayout.Label($"Trang {unlocked+2} mở sau nhiệm vụ chính kế tiếp.",label);
+   if(GUILayout.Button((StoryProgress.Events.Contains("ember")?"✓ ":"")+"Chạm Tàn Lửa"))BeginStoryDialogue("ember");
+   if(GUILayout.Button("Rời Đèn Hiệu"))Panel=false;
+   GUILayout.EndScrollView();
+  }
+  void DrawJournalWorld(){
+   bool lit=StoryProgress.Completed.Contains("main:11_second_light");
+   if(!lit&&!StoryProgress.SideDone.Contains("side:whisper")){
+    GUILayout.Label("Những vùng đất sau màn sương",title);
+    GUILayout.Label("Bảy tiếng vọng dưới Giếng Thì Thầm sẽ giúp bạn ghép lại bản đồ những vùng đất xa.",label);
+    GUILayout.Label($"Đã nghe {State.whispers?.Length??0}/7 tiếng vọng",label);
+    return;
+   }
+   var map=Content.Texture("openworld-art/chapter-ui/world-map-frame.png");
+   if(map){
+    float height=Mathf.Clamp(Screen.height*.48f,160f,540f);
+    var rect=GUILayoutUtility.GetRect(1f,10000f,height,height,GUILayout.ExpandWidth(true));
+    GUI.DrawTexture(rect,map,ScaleMode.ScaleToFit);
+   }
+   GUILayout.Label("Rừng Khởi Nguyên · Chương 1",title);
+   GUILayout.Label(lit?"Đèn Hiệu thứ hai đã thức. Rễ phong ấn Cổng Đông đã rút, hành trình tiếp theo chờ ở bên kia.":"Sương chưa tan trên những vùng đất xa. Bản phác thảo giữ lại những gì giếng đã kể.",label);
+  }
+  int journalPage;
+  Vector2? journalTarget;
+  static readonly string[] JournalPages={"Hành trình","Manh mối","Địa danh","Ấn Văn","Thế giới"};
+  readonly Vector2[] journalScroll=new Vector2[JournalPages.Length];
+  void ShowJournalPoint(double x,double z){
+   CenterMapAt(x,z);
+   journalTarget=new Vector2((float)x,(float)z);
+   mapPlaces=true;
+   Tab="Bản đồ";
+  }
+  void DrawJournalPlaces(){
+   GUILayout.Label($"{discoveredSites.Count} / {World.Sites.Length} địa điểm đã đặt chân tới",title);
+   foreach(var site in World.Sites){
+    if(!discoveredSites.Contains(site.id))continue;
+    GUILayout.Label($"{site.name} · ({site.x}, {site.z})",label);
+    GUILayout.BeginHorizontal();
+    if(GUILayout.Button("Xem trên bản đồ"))ShowJournalPoint(site.x,site.z);
+    var pin=Discovery.Pins.Find(p=>p.x==site.x&&p.z==site.z&&p.label==site.name);
+    if(pin!=null){
+     if(GUILayout.Button("Bỏ ghim"))RemoveExplorationPin(pin.id);
+    }else if(GUILayout.Button("Ghim địa danh")){
+     if(Discovery.AddPin(site.x,site.z,site.name)){
+      Say("Đã ghim "+site.name);
+      Save();
+     }else Say(Discovery.Pins.Count>=32?"Đã đủ 32 ghim. Hãy bỏ bớt ghim trên bản đồ.":"Cần khám phá đúng ô đất của địa danh này.");
+    }
+    GUILayout.EndHorizontal();
+   }
+  }
+  void DrawStoryJournal(){
+   journalPage=GUILayout.Toolbar(journalPage,JournalPages);
+   journalScroll[journalPage]=GUILayout.BeginScrollView(journalScroll[journalPage]);
+   if(journalPage==2)DrawJournalPlaces();
+   else if(journalPage==1)DrawKnownPointClues();
+   else if(journalPage==3)DrawRuneJournal();
+   else if(journalPage==4)DrawJournalWorld();
+   else DrawJournalQuests();
+   GUILayout.EndScrollView();
+  }
+  static readonly string[] JournalRuneNames={"ᛉ  Mầm","△  Hỏa","≋  Thủy","◇  Thạch","〰  Phong","Ѱ  Rễ","◈  Nhãn","∩  Môn"};
+  static readonly string[] JournalMoons={"Không trăng","Trăng khuyết","Bán nguyệt","Trăng tròn"};
+  void DrawRuneJournal(){
+   int phase=LunarRules.Phase(State.day);
+   GUILayout.Label($"{JournalMoons[phase]} · Ngày {State.day}",title);
+   GUILayout.Label($"Cân Bằng Mạch · {Math.Floor(LeyBalance.Value+.5)}/100",label);
+   GUILayout.Label($"Sức phép hôm nay +{Math.Round((LunarRules.Power(State.day)-1)*100)}% · Bán nguyệt +10% · Trăng tròn +25%",label);
+   bool ember=StoryProgress.Events.Contains("ember");
+   GUILayout.Label(ember?"Tàn Lửa · Cảm Mạch":"Một ngọn lửa đang chờ",title);
+   GUILayout.Label(ember?"Tàn Lửa vẫn ở bên bạn khi gục ngã. Ban đêm bạn thấy Linh Mạch nối Đèn Hiệu với rừng.":"Tìm đọc bia Ấn Văn bên Đèn Hiệu.",label);
+   if(State.meadowInsight)GUILayout.Label("Cảm ngộ Đồng Hoa · tốc độ học Ấn Văn +10%.",label);
+   for(int i=0;i<SourceMagicState.RuneIds.Length;i++)
+    if(Magic.Runes.Contains(SourceMagicState.RuneIds[i]))GUILayout.Label(JournalRuneNames[i],title);
+   GUILayout.Label("Kết hợp ấn, môi chất và vật dẫn. Cần hiểu công thức trước khi thi triển.",label);
+  }
+  void DrawJournalQuests(){
+   if(CurrentTutorial!=null){
+    GUILayout.Label(CurrentTutorial.title,title);
+    GUILayout.Label(CurrentTutorial.text,label);
+    if(GUILayout.Button("Đã hiểu · bước tiếp"))AcknowledgeTutorialStep();
+   }
+   GUILayout.Label("Hành trình chính",title);
+   var available=StoryProgress.Available();
+   foreach(var q in StoryProgress.Definitions.main){
+    bool done=StoryProgress.Completed.Contains(q.id);
+    if(!done&&!available.Contains(q))continue;
+    GUILayout.Label((done?"✓ ":"◇ ")+q.title);
+    GUILayout.Label(q.text,label);
+    if(done)continue;
+    var site=Array.Find(World.Sites,s=>s.code==q.target||s.id==q.target);
+    if(site!=null&&GUILayout.Button($"Xem trên bản đồ · {site.name} ({site.x}, {site.z})"))ShowJournalPoint(site.x,site.z);
+   }
+   if(available.Count==0&&StoryProgress.Completed.Contains("main:11_second_light"))
+    GUILayout.Label("Đã có một nơi để trở về. Trong giấc ngủ, tiếng chuông vẫn vọng từ phía bắc.",label);
+   GUILayout.Label("Những chuyện trong rừng",title);
+   foreach(var q in StoryProgress.Definitions.side){
+    bool done=StoryProgress.SideDone.Contains(q.id);
+    GUILayout.Label((done?"✓ ":"◇ ")+q.title);
+    GUILayout.Label(q.text,label);
+    switch(q.id){
+     case "side:hunter_lost" when State.hunterTrail:
+      GUILayout.Label("Trang cuối của Khải · “Nếu tìm chiếc cung này, hãy lần sang sườn đông Đồi Sói.”",label);
+      GUILayout.Label(done?"Khải đã được cứu.":"Cửa hang sói · (270, 300)",label);
+      break;
+     case "side:petrified":DrawKnownGardenMemories();break;
+     case "side:moongate":
+      var days=State.constellationDays??Array.Empty<int>();
+      for(int i=0;i<Math.Min(MoonConstellations.Length,days.Length);i++)
+       GUILayout.Label(MoonConstellations[i]+" · đêm "+days[i],label);
+      break;
+     case "side:tower_diary" when DiaryChestReady:
+      if(GUILayout.Button("Xem dấu rương Lam Ấn dưới Tháp Canh"))ShowJournalPoint(DiaryChestX,DiaryChestZ);
+      break;
+     case "side:tower_diary" when !done:
+      GUILayout.Label($"Đã ghép {State.journalPages?.Length??0}/4 trang",label);break;
+     case "side:fireflies" when !done:
+      GUILayout.Label($"Đã bắt {State.fireflies}/10 đom đóm",label);break;
+    }
+   }
+  }
+ }
+}
+
+
+
+
+

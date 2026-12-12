@@ -1,0 +1,25 @@
+{
+  "implemented": [
+    "Public ranch sprite renderer uses source wildlife atlas normal maps and original sizes",
+    "Source positions headings phase and turn by pen rotation",
+    "Young animal scale 0.6 until two days old",
+    "Animation frames use source movement phase and camera-facing directions",
+    "Public animals remain separate from attackable wildlife population"
+  ],
+  "sourceMotionCases": 192,
+  "nativeChecks": [
+    "Every public ranch animal has sprite",
+    "Position changes with source time",
+    "Young animal scale",
+    "Atlas and normal textures",
+    "Animal age serialized in WorldSave"
+  ],
+  "log": "unity-ranch-visual-build.log",
+  "buildBytes": 514870436,
+  "exitCode": 0,
+  "pending": [
+    "Visual scene acceptance and possible occlusion by barn artwork",
+    "Public farmers walking to fields",
+    "Player ranch capture taming breeding UI and commands"
+  ]
+}

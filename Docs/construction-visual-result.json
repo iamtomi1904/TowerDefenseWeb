@@ -1,0 +1,25 @@
+{
+  "implemented": [
+    "768 construction view variants exported from original source across phase rotation and delivered state",
+    "4956 original construction mesh parts",
+    "Native phase renderer with source paid-material and work progress strips",
+    "Runtime construction state initialization and WorldSave snapshots",
+    "Cancelled project geometry cleanup"
+  ],
+  "nativeChecks": [
+    "Three phase visuals created",
+    "Finite geometry and progress meshes",
+    "WorldSave retains phase work and delivered materials",
+    "Cancellation removes live view"
+  ],
+  "log": "unity-construction-visual-build.log",
+  "buildBytes": 521696146,
+  "exitCode": 0,
+  "pending": [
+    "Player footprint placement and preview controls",
+    "Material contribution work and pin UI",
+    "Builder project targets and completion instantiation",
+    "Actual house upgrade with retained interior",
+    "Rendered scene visual acceptance"
+  ]
+}

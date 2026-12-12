@@ -1,0 +1,5 @@
+using System;using UnityEngine;
+namespace Fixcel25D{public partial class PixelGame{
+ public double BuiltBridgeDeckHeight(Vector3 at)=>SourceBuiltBridges.DeckHeight(at.x,at.z,World.Terrain.GroundHeight,World.Terrain.Water,PlacementStations);
+ string BuiltBridgePlacementError(Vector3 at){double y=BuiltBridgeDeckHeight(at),distance=WebMath.Hypot(Math.Max(0,Math.Abs(at.x-Position.x)-1),Math.Max(0,Math.Abs(at.z-Position.z)-1));if(PlacementStations.FindAll(s=>string.IsNullOrEmpty(s.room)).Count>=256||WebMath.Hypot(at.x,at.z)<5||Math.Abs(Position.y-y)>1.5||distance<.6||distance>9)return "Đến gần bờ hoặc đoạn cầu có điểm tựa để xây cầu.";var footprint=new BuildingFootprint{width=2,depth=2};if(PlacementStations.Exists(s=>string.IsNullOrEmpty(s.room)&&SourceBuildingFootprints.Overlap(at.x,y,at.z,footprint,s.x,s.y,s.z,SourceBuildingFootprints.Get(s.kind,s.rotation))))return "Đoạn cầu chồng lên công trình khác.";return SourceBuiltBridges.Valid(at.x,y,at.z,World.Terrain.GroundHeight,World.Terrain.Water,(x,z,r)=>World.Blocked(new Vector3((float)x,0,(float)z),(float)r),PlacementStations)?null:"Cầu cần nối được tới bờ, nước không quá sâu và không có vật cản.";}
+}}

@@ -1,0 +1,3 @@
+import crypto from 'node:crypto';
+function geometry(g){const pos=g.attributes.position,uv=g.attributes.uv,col=g.attributes.color,nor=g.attributes.normal,v=[];for(let i=0;i<pos.count;i++)v.push(pos.getX(i),pos.getY(i),pos.getZ(i),uv?.getX(i)??0,uv?.getY(i)??0,col?.getX(i)??1,col?.getY(i)??1,col?.getZ(i)??1,nor?.getX(i)??0,nor?.getY(i)??0,nor?.getZ(i)??1);const ids=g.index?Array.from(g.index.array):Array.from({length:pos.count},(_,i)=>i),b=Buffer.alloc(8+v.length*4+ids.length*4);b.writeUInt32LE(pos.count);b.writeUInt32LE(ids.length,4);v.forEach((x,i)=>b.writeFloatLE(x,8+i*4));ids.forEach((x,i)=>b.writeUInt32LE(x,8+v.length*4+i*4));return 'ExactScene/geometry/'+crypto.createHash('sha256').update(b).digest('hex').slice(0,24)+'.bytes';}
+export {geometry};

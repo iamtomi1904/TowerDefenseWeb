@@ -1,0 +1,1638 @@
+{
+  "note": "Painted source contact slopes, without sprite distortion. Each edge compared with the fixed 30-degree camera projected terrain axis. Repeated art rows are separate placed buildings.",
+  "buildings": 34,
+  "views": [
+    {
+      "art": "village_trade_market",
+      "view": 0,
+      "width": 16,
+      "depth": 20,
+      "paintedEdgeDegrees": [
+        5.7105931374996315,
+        19.29004621918872
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.854458039578358
+    },
+    {
+      "art": "village_trade_market",
+      "view": 1,
+      "width": 16,
+      "depth": 20,
+      "paintedEdgeDegrees": [
+        4.2891533288190065,
+        4.2891533288190065
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 22.275897848258985
+    },
+    {
+      "art": "village_trade_market",
+      "view": 2,
+      "width": 16,
+      "depth": 20,
+      "paintedEdgeDegrees": [
+        19.29004621918872,
+        5.7105931374996315
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.854458039578358
+    },
+    {
+      "art": "village_trade_market",
+      "view": 3,
+      "width": 16,
+      "depth": 20,
+      "paintedEdgeDegrees": [
+        4.2891533288190065,
+        4.2891533288190065
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 22.275897848258985
+    },
+    {
+      "art": "village_council",
+      "view": 0,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        25.088139125926986,
+        25.62699913130872
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 1.4769120511510039
+    },
+    {
+      "art": "village_council",
+      "view": 1,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        24.922486281426803,
+        25.088139125926986
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 1.6425648956511871
+    },
+    {
+      "art": "village_council",
+      "view": 2,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        25.088139125926986,
+        25.796026494499948
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 1.4769120511510039
+    },
+    {
+      "art": "village_council",
+      "view": 3,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        25.967142708972204,
+        25.796026494499948
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 0.769024682578042
+    },
+    {
+      "art": "village_weapon_shop",
+      "view": 0,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        3.468229258917132,
+        16.990823291986167
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 23.096821918160856
+    },
+    {
+      "art": "village_weapon_shop",
+      "view": 1,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        3.094058058917097,
+        16.55707137563665
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 23.470993118160894
+    },
+    {
+      "art": "village_weapon_shop",
+      "view": 2,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        16.55707137563665,
+        3.094058058917097
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 23.470993118160894
+    },
+    {
+      "art": "village_weapon_shop",
+      "view": 3,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        16.55707137563665,
+        3.094058058917097
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 23.470993118160894
+    },
+    {
+      "art": "village_tool_shop",
+      "view": 0,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        7.125016348901784,
+        16.990823291986167
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 19.440034828176206
+    },
+    {
+      "art": "village_tool_shop",
+      "view": 1,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        4.6354634269026285,
+        15.524110996754255
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 21.92958775017536
+    },
+    {
+      "art": "village_tool_shop",
+      "view": 2,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        4.763641690726164
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 21.801409486351826
+    },
+    {
+      "art": "village_tool_shop",
+      "view": 3,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        16.55707137563665,
+        6.340191745909898
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.224859431168092
+    },
+    {
+      "art": "village_general_shop",
+      "view": 0,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        16.14433878028348
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "village_general_shop",
+      "view": 1,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        16.14433878028348
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "village_general_shop",
+      "view": 2,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        16.55707137563665,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "village_general_shop",
+      "view": 3,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        16.55707137563665,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "village_adventurer_guild",
+      "view": 0,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        4.184916125118404,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 22.380135051959584
+    },
+    {
+      "art": "village_adventurer_guild",
+      "view": 1,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        4.39870535499552,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 22.16634582208247
+    },
+    {
+      "art": "village_adventurer_guild",
+      "view": 2,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        14.036243467926475,
+        4.6354634269026285
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 21.92958775017536
+    },
+    {
+      "art": "village_adventurer_guild",
+      "view": 3,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        14.036243467926475,
+        4.39870535499552
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 22.16634582208247
+    },
+    {
+      "art": "village_church",
+      "view": 0,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        6.9112271190246695,
+        15.124007308310565
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 19.65382405805332
+    },
+    {
+      "art": "village_church",
+      "view": 1,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        10.713123022791029,
+        15.945395900922854
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.851928154286961
+    },
+    {
+      "art": "village_church",
+      "view": 2,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        15.945395900922854,
+        10.713123022791029
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.851928154286961
+    },
+    {
+      "art": "village_church",
+      "view": 3,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.519801751656974
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.045249425421016
+    },
+    {
+      "art": "village_seed_shop",
+      "view": 0,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        8.880659150520234,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.684392026557756
+    },
+    {
+      "art": "village_seed_shop",
+      "view": 1,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "village_seed_shop",
+      "view": 2,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        7.696051722016559
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "village_seed_shop",
+      "view": 3,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        7.495857639729849
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 19.06919353734814
+    },
+    {
+      "art": "village_central_store",
+      "view": 0,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        7.696051722016559,
+        18.43494882292201
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "village_central_store",
+      "view": 1,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        8.130102354155964,
+        18.434948822922
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.434948822922024
+    },
+    {
+      "art": "village_central_store",
+      "view": 2,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        11.97613244420335,
+        18.88608736970928
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 14.58891873287464
+    },
+    {
+      "art": "village_central_store",
+      "view": 3,
+      "width": 6,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        12.528807709151506
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 14.036243467926484
+    },
+    {
+      "art": "village_herbal_clinic",
+      "view": 0,
+      "width": 10,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        13.706961004079805,
+        15.945395900922854
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 12.858090172998185
+    },
+    {
+      "art": "village_herbal_clinic",
+      "view": 1,
+      "width": 10,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        12.680383491819814,
+        17.59242456218158
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.884667685258176
+    },
+    {
+      "art": "village_herbal_clinic",
+      "view": 2,
+      "width": 10,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        17.59242456218158,
+        12.680383491819814
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.884667685258176
+    },
+    {
+      "art": "village_herbal_clinic",
+      "view": 3,
+      "width": 10,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        16.313852426260556,
+        13.392497753751094
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.172553423326896
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_stone_house",
+      "view": 0,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 1,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 2,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 3,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_hut",
+      "view": 0,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        11.309932474020206,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.255118703057784
+    },
+    {
+      "art": "house_hut",
+      "view": 1,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        7.907162702958447,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.657888474119545
+    },
+    {
+      "art": "house_hut",
+      "view": 2,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        18.43494882292201,
+        7.696051722016559
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "house_hut",
+      "view": 3,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        10.437475351118174
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.127575825959816
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_stone_house",
+      "view": 0,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 1,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 2,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 3,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 0,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 1,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 2,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 3,
+      "width": 11.56,
+      "depth": 8.092,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_hut",
+      "view": 0,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        11.309932474020206,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.255118703057784
+    },
+    {
+      "art": "house_hut",
+      "view": 1,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        7.907162702958447,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.657888474119545
+    },
+    {
+      "art": "house_hut",
+      "view": 2,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        18.43494882292201,
+        7.696051722016559
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "house_hut",
+      "view": 3,
+      "width": 6.8,
+      "depth": 4.76,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        10.437475351118174
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.127575825959816
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 9.18,
+      "depth": 6.425999999999999,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_cabin",
+      "view": 0,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.743562836470732
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 1,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        14.3813945910906
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "house_cabin",
+      "view": 2,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "house_cabin",
+      "view": 3,
+      "width": 6.425999999999999,
+      "depth": 9.18,
+      "paintedEdgeDegrees": [
+        15.124007308310565,
+        5.856013585428945
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.709037591649043
+    },
+    {
+      "art": "house_stone_house",
+      "view": 0,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 1,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        9.21102654081666,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 2,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_stone_house",
+      "view": 3,
+      "width": 8.092,
+      "depth": 11.56,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        9.21102654081666
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.35402463626133
+    },
+    {
+      "art": "house_hut",
+      "view": 0,
+      "width": 4.76,
+      "depth": 6.8,
+      "paintedEdgeDegrees": [
+        11.309932474020206,
+        17.96913974015702
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.255118703057784
+    },
+    {
+      "art": "house_hut",
+      "view": 1,
+      "width": 4.76,
+      "depth": 6.8,
+      "paintedEdgeDegrees": [
+        7.907162702958447,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.657888474119545
+    },
+    {
+      "art": "house_hut",
+      "view": 2,
+      "width": 4.76,
+      "depth": 6.8,
+      "paintedEdgeDegrees": [
+        18.43494882292201,
+        7.696051722016559
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "house_hut",
+      "view": 3,
+      "width": 4.76,
+      "depth": 6.8,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        10.437475351118174
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.127575825959816
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 0,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        10.304846468766023,
+        20.72555886556053
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.260204708311967
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 1,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.003540851749495,
+        15.124007308310565
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.561510325328495
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 2,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.003540851749495,
+        15.124007308310565
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.561510325328495
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 3,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        20.72555886556053,
+        8.972626614896384
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.592424562181606
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 0,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        13.324531261890781,
+        20.224859431168067
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 1,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        20.224859431168067,
+        13.324531261890781
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 2,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        13.324531261890781,
+        20.224859431168067
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 3,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        20.224859431168067,
+        13.324531261890781
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 0,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 1,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 2,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 3,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "village_barracks",
+      "view": 0,
+      "width": 14,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        8.530765609948125,
+        17.10272896905237
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.034285567129864
+    },
+    {
+      "art": "village_barracks",
+      "view": 1,
+      "width": 14,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        8.530765609948125,
+        17.10272896905237
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.034285567129864
+    },
+    {
+      "art": "village_barracks",
+      "view": 2,
+      "width": 14,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        16.69924423399362,
+        8.7461622625552
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.818888914522788
+    },
+    {
+      "art": "village_barracks",
+      "view": 3,
+      "width": 14,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        16.69924423399362,
+        8.7461622625552
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.818888914522788
+    },
+    {
+      "art": "village_central_store",
+      "view": 0,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        7.696051722016559,
+        18.43494882292201
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.86899945506143
+    },
+    {
+      "art": "village_central_store",
+      "view": 1,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        8.130102354155964,
+        18.434948822922
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 18.434948822922024
+    },
+    {
+      "art": "village_central_store",
+      "view": 2,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.97613244420335,
+        18.88608736970928
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 14.58891873287464
+    },
+    {
+      "art": "village_central_store",
+      "view": 3,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        12.528807709151506
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 14.036243467926484
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 0,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        10.304846468766023,
+        20.72555886556053
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.260204708311967
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 1,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.003540851749495,
+        15.124007308310565
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.561510325328495
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 2,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.003540851749495,
+        15.124007308310565
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.561510325328495
+    },
+    {
+      "art": "farm_poultry_coop",
+      "view": 3,
+      "width": 8,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        20.72555886556053,
+        8.972626614896384
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 17.592424562181606
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 0,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        13.324531261890781,
+        20.224859431168067
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 1,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        20.224859431168067,
+        13.324531261890781
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 2,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        13.324531261890781,
+        20.224859431168067
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_small_hutch",
+      "view": 3,
+      "width": 8,
+      "depth": 8,
+      "paintedEdgeDegrees": [
+        20.224859431168067,
+        13.324531261890781
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.240519915187209
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 0,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 1,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        6.170175095029598,
+        17.52556837372287
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.39487608204839
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 2,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "farm_large_barn",
+      "view": 3,
+      "width": 12,
+      "depth": 12,
+      "paintedEdgeDegrees": [
+        17.96913974015702,
+        6.009005957494514
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 20.556045219583474
+    },
+    {
+      "art": "village_dining_house",
+      "view": 0,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        4.899092453787752,
+        15.018360631150665
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 21.665958723290238
+    },
+    {
+      "art": "village_dining_house",
+      "view": 1,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        10.00797980144133,
+        18.434948822922
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.55707137563666
+    },
+    {
+      "art": "village_dining_house",
+      "view": 2,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        18.853158764419092,
+        9.727578551401596
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 16.837472625676394
+    },
+    {
+      "art": "village_dining_house",
+      "view": 3,
+      "width": 12,
+      "depth": 10,
+      "paintedEdgeDegrees": [
+        15.018360631150665,
+        4.899092453787752
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 21.665958723290238
+    },
+    {
+      "art": "village_watchtower",
+      "view": 0,
+      "width": 6,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.309932474020199,
+        26.56505117707799
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.255118703057791
+    },
+    {
+      "art": "village_watchtower",
+      "view": 1,
+      "width": 6,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        11.309932474020199,
+        26.56505117707799
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 15.255118703057791
+    },
+    {
+      "art": "village_watchtower",
+      "view": 2,
+      "width": 6,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        23.74949449286676,
+        12.804266065286736
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.760785111791254
+    },
+    {
+      "art": "village_watchtower",
+      "view": 3,
+      "width": 6,
+      "depth": 6,
+      "paintedEdgeDegrees": [
+        23.74949449286676,
+        12.804266065286736
+      ],
+      "terrainEdgeDegrees": 26.56505117707799,
+      "maxDifferenceDegrees": 13.760785111791254
+    }
+  ]
+}

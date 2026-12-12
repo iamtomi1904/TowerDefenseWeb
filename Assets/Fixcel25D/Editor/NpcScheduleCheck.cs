@@ -1,0 +1,7 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class NpcScheduleCheck {
+ [Serializable]public sealed class Case {public string role;public double hour,elapsed;public int mode;public NpcSchedule expected;}
+ [Serializable]public sealed class Cases {public Case[] cases;}
+ public static void Run(){var cases=JsonUtility.FromJson<Cases>(System.IO.File.ReadAllText("Assets/Fixcel25D/Editor/Fixtures/npc-schedule.json")).cases;foreach(var c in cases){var actual=SourceNpcSchedule.At(c.hour,new NavPoint(3,-5),new NavPoint(13,7),c.role,c.elapsed,c.mode>0?new NavPoint(8,9):(NavPoint?)null,c.mode>=2,c.mode!=3,c.mode>0?new NavPoint(1,2):(NavPoint?)null);if(actual.key!=c.expected.key||actual.activity!=c.expected.activity||Math.Abs(actual.target.x-c.expected.target.x)>1e-9||Math.Abs(actual.target.z-c.expected.target.z)>1e-9)throw new Exception("NPC schedule mismatch "+c.role+" "+c.hour+" "+c.mode);}
+  var nav=new NavWorld{heightAt=(x,z)=>0,waterLevel=-1,blocked=(x,z,r)=>Math.Abs(x-3)<.7&&Math.Abs(z)<1.4};var motion=new ScheduledNpcMotion(0,0);var schedule=SourceNpcSchedule.At(10,new NavPoint(0,0),new NavPoint(6,0),"guard",0);for(int i=0;i<500;i++){motion.Tick(.05,schedule,new NavPoint(0,0),nav,(x,z)=>1);if(nav.blocked(motion.X,motion.Z,.3))throw new Exception("NPC crossed obstacle");}if(WebMath.Hypot(motion.X-6,motion.Z)>1.4)throw new Exception("NPC did not reach work around obstacle");Debug.Log("FIXCEL_NPC_SCHEDULE_PASSED cases="+cases.Length+" obstacle-route");HunterWorldCheck.Run();}
+}}

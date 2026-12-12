@@ -1,0 +1,437 @@
+using System;
+using UnityEngine;
+namespace Fixcel25D {
+ public partial class PixelGame {
+  int chosenSlot=-1,chosenSeed,chosenHero,selected=-1;Vector2 scroll;string search="";bool replaceConfirm,menuSaveCacheReady;readonly int[] seeds={20261125,42,701};readonly WorldSave[] menuSaveCache=new WorldSave[3];readonly bool[] menuSaveFiles=new bool[3];GUIStyle title,label;
+  static bool AdminTestModeAvailable{
+   get{
+#if UNITY_EDITOR || FIXCEL_ADMIN_TEST
+    return true;
+#else
+    return false;
+#endif
+   }
+  }
+  void OnGUI(){if(title==null){title=new GUIStyle(GUI.skin.label){fontSize=25,wordWrap=true};label=new GUIStyle(GUI.skin.label){wordWrap=true};}GUI.backgroundColor=new Color(.22f,.36f,.29f);GUI.contentColor=new Color(.95f,.92f,.78f);if(!Running||State==null||Bag==null||Catalog==null||World==null){DrawMenu();return;}if(InDream){DrawMemoryDream();return;}
+   float statusWidth=Mathf.Min(640,Screen.width*.52f),statusHeight=Screen.width<1000?132:105;GUILayout.BeginArea(new Rect(12,10,statusWidth,statusHeight),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN • UNITY 2,5D",title);GUILayout.Label("Ngày "+State.day+"  "+((int)State.hour).ToString("00")+":"+((int)((State.hour%1)*60)).ToString("00")+"    Máu "+(int)State.health+"   No "+(int)State.hunger+"   Nước "+(int)State.thirst+"   Thể lực "+(int)State.stamina);GUILayout.Label("WASD: đi • Shift: chạy • Space: nhảy • E/G: tương tác • R: nhặt • I: túi • C: chế tạo • M: bản đồ • F5: lưu");GUILayout.EndArea();
+   GUILayout.BeginArea(new Rect(12,Screen.height-78,Mathf.Min(1000,Screen.width-24),66),GUI.skin.box);DrawQuickSlots(false);GUILayout.Label((TestMode?"TEST 999 • không lưu · ":"")+(Catalog.Name(Held)??"Tay không")+" · "+DodgeStatus()+" · Q đổi tay · Z dùng phép");GUILayout.EndArea();
+   DrawWildlifeForagePrompt();DrawTerrainForagePrompt();DrawFireflyPrompt();DrawGardenSoilControl();DrawFarmingControls();DrawStationPlacementStatus();DrawMemoryDream();DrawRootLampStatus();DrawRotBossHud();DrawGuardianHud();DrawCrystalCaveHint();DrawLakePrompt();DrawAlphaWolfPrompt();if(Time.time<messageUntil){GUILayout.BeginArea(new Rect(12,120,650,65),GUI.skin.box);GUILayout.Label(Message,label);GUILayout.EndArea();}var near=OutsideUnavailable?null:World.Nearest(Position,6);if(near!=null){GUILayout.BeginArea(new Rect(Screen.width/2-180,Screen.height-115,360,30),GUI.skin.box);GUILayout.Label("E • "+(near.label??Catalog.Name(near.kind)));GUILayout.EndArea();}if(Indoors){GUILayout.BeginArea(new Rect(Screen.width/2-220,Screen.height-115,440,30),GUI.skin.box);GUILayout.Label(interiorDoor.label+(interiorDoor.profile=="cellar"?" · G gần cầu thang để trở lên":" · G ở vạch cửa để ra ngoài"));GUILayout.EndArea();}if(!Panel&&CurrentTutorial!=null){float tutorialWidth=Mathf.Min(343,Screen.width*.45f),tutorialY=Screen.width<1010?150:12;GUILayout.BeginArea(new Rect(Screen.width-tutorialWidth-12,tutorialY,tutorialWidth,160),GUI.skin.box);GUILayout.Label(CurrentTutorial.title);GUILayout.Label(CurrentTutorial.text,label);if(GUILayout.Button("Đã hiểu · bước tiếp"))AcknowledgeTutorialStep();GUILayout.EndArea();}DrawConsumableStatus();DrawFogWarning();DrawFishingControls();if(Panel){
+    if(Tab==WheelTab)DrawRuneWheel();else DrawPanel();
+   }
+   editingField=Panel&&GUI.GetNameOfFocusedControl()=="AdventureText";
+   FinishBagDrag();
+  }
+  void EnsureMenuSaveCache(){if(menuSaveCacheReady)return;for(int i=0;i<3;i++){menuSaveCache[i]=Saves.Load(i);menuSaveFiles[i]=Saves.HasFiles(i);}menuSaveCacheReady=true;}
+  void InvalidateMenuSaveCache(){menuSaveCacheReady=false;}
+  void DrawMenu(){EnsureMenuSaveCache();float w=Mathf.Min(760,Screen.width-40);GUILayout.BeginArea(new Rect((Screen.width-w)/2,35,w,Screen.height-70),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN",title);GUILayout.Label("Source C# Unity • camera 2,5D cố định • ảnh pixel gốc");GUILayout.Space(12);for(int i=0;i<3;i++){int n=i;var saved=menuSaveCache[i];bool occupied=menuSaveFiles[i];string status=saved!=null?saved.name+" / ngày "+saved.day:occupied?"Bản lưu không đọc được":"Trống";GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label("Thế giới "+(i+1)+" • "+status,GUILayout.Width(w*.53f));GUI.enabled=saved!=null;if(GUILayout.Button("Chơi tiếp"))StartWorld(n,saved);GUI.enabled=true;if(GUILayout.Button(saved!=null?"Tạo thế giới mới":occupied?"Ghi đè bản lưu":"Chơi mới")){chosenSlot=n;replaceConfirm=occupied;}GUILayout.EndHorizontal();}
+   if(chosenSlot>=0){GUILayout.Space(12);GUILayout.Label("Tạo ở ô "+(chosenSlot+1)+(replaceConfirm?" — cần xác nhận thay bản lưu hiện có":""));if(replaceConfirm&&menuSaveCache[chosenSlot]==null)GUILayout.Label("Không đọc được file chính, backup hoặc bản phục hồi. Tạo mới sẽ thay thế file của ô này.",label);chosenHero=GUILayout.Toolbar(chosenHero,new[]{"Lam Nhi","Phong Du"});chosenSeed=GUILayout.Toolbar(chosenSeed,new[]{"20261125","42","701"});GUILayout.Label("Ba seed đã xuất trực tiếp từ địa hình web. Chưa có tạo seed tùy ý bằng C#.",label);if(GUILayout.Button(replaceConfirm?"Xác nhận bỏ bản lưu và tạo mới":"Tạo thế giới",GUILayout.Height(38))){NewWorld(chosenSlot,seeds[chosenSeed],chosenHero==0?"lam":"phong");chosenSlot=-1;InvalidateMenuSaveCache();}if(GUILayout.Button("Hủy"))chosenSlot=-1;}
+   if(AdminTestModeAvailable){GUILayout.Space(15);if(GUILayout.Button("Admin • Mode test 999 (không lưu)",GUILayout.Height(38)))NewWorld(-1,seeds[chosenSeed],chosenHero==0?"lam":"phong",true);}GUILayout.Space(12);GUILayout.Label("Bản chuyển nền tảng: chưa đủ toàn bộ NPC, nội thất, chiến đấu và tiến trình web. Xem Docs/PORT-STATUS.md.",label);GUILayout.EndArea();}
+  void DrawPanel(){float w=Mathf.Min(1020,Screen.width-40),h=Screen.height-80;GUILayout.BeginArea(new Rect((Screen.width-w)/2,40,w,h),GUI.skin.box);GUILayout.BeginHorizontal();foreach(var t in new[]{"Túi","Nhân vật","Chế tạo","Nhiệm vụ","Bản đồ","Thử nhân vật","Ấn Văn","Công trường","Menu"})if(GUILayout.Button(t)){Tab=t;if(t=="Bản đồ")CenterExpeditionMap();scroll=Vector2.zero;if(t!="Thử nhân vật")EndFitting();}if(!OutsideUnavailable&&!string.IsNullOrEmpty(activeVillageService)&&GUILayout.Button("Bến Lau")){Tab="Bến Lau";scroll=Vector2.zero;EndFitting();}if(Indoors&&GUILayout.Button("Rương")){Tab="Rương";scroll=Vector2.zero;EndFitting();}if(Indoors&&GUILayout.Button("Nhà")){Tab="Nhà";scroll=Vector2.zero;EndFitting();}if(CanArrangeCurrentInterior&&GUILayout.Button("Sắp đồ")){Tab="Sắp đồ";scroll=Vector2.zero;EndFitting();}if(GUILayout.Button("Đóng")){Panel=false;EndFitting();}GUILayout.EndHorizontal();GUILayout.Space(10);if(TestMode&&Tab=="Menu"){GUILayout.Label("Chỉnh giờ chỉ áp dụng trong Test 999, không ghi vào bản lưu.");GUILayout.BeginHorizontal();if(GUILayout.Button("Sáng · 08:00"))SetTestHour(8);if(GUILayout.Button("Trưa · 12:00"))SetTestHour(12);if(GUILayout.Button("Hoàng hôn · 18:00"))SetTestHour(18);if(GUILayout.Button("Đêm · 23:00"))SetTestHour(23);GUILayout.EndHorizontal();GUILayout.Space(8);}
+   if(Tab=="Lãnh địa"){
+    DrawRealmPanel();
+   }else if(Tab=="Công trường")DrawConstructionManagement();else if(Tab=="Trò chuyện")DrawVillageDialogue();else if(Tab=="Cư dân")DrawSettlementNpc();else if(Tab=="Gương Hồ")DrawLakeMirror();else if(Tab=="Ấn Văn")DrawMagic();else if(Tab=="Túi")DrawInventory();else if(Tab=="Nhân vật")DrawCharacterSheet();else if(Tab=="Chế tạo")DrawCraft();else if(Tab=="Nhiệm vụ")DrawStoryJournal();else if(Tab=="Bản đồ")DrawExpeditionMap();else if(Tab=="Thử nhân vật")DrawFitting();else if(Tab=="Sắp đồ")DrawInteriorReview();else if(Tab=="Nhà")DrawHouseOwnership();else if(Tab=="Rương")DrawInteriorChest();else if(Tab=="Bến Lau")DrawVillageCommerce();else if(Tab=="Bàn Hội Đồng")DrawCouncilTable();else if(Tab=="Truyện")DrawStoryInteraction();else if(Tab=="Mộc Linh")DrawSpiritBells();else if(Tab=="Thiên Cầu")DrawTowerPuzzle();else if(Tab=="Vòng Ấn")DrawStoneCircle();else {if(GUILayout.Button("Lưu",GUILayout.Height(38)))Save();if(GUILayout.Button("Về màn hình bắt đầu",GUILayout.Height(38)))ReturnMenu();GUILayout.Label("Bản lưu riêng trong: "+Saves.Root,label);}GUILayout.EndArea();}
+  static string StoryItemName(string id)=>id switch {
+   "beacon_ember"=>"Tàn Lửa Cuối Cùng",
+   "seal_shard_1"=>"Mảnh Ấn Lam · Lửa",
+   "seal_shard_2"=>"Mảnh Ấn Lam · Sóng",
+   "seal_shard_3"=>"Mảnh Ấn Lam · Núi",
+   "origin_seed"=>"Hạt Khởi Nguyên",
+   "item_white_mask"=>"Mặt Nạ Trắng",
+   "rot_core_purified"=>"Lõi Mục tinh lọc",
+   "journal_page"=>"Trang nhật ký",
+   "village_charter"=>"Hiến Chương Làng",
+   "old_map"=>"Bản Đồ Cũ",
+   "bone_charm"=>"Bùa Xương",
+   "red_sand_pouch"=>"Túi Cát Đỏ",
+   "amber_figurine"=>"Tượng Thạch Nhân tí hon",
+   "memory_fragment"=>"Mảnh Ký Ức",
+   _=>"Vật phẩm truyện"
+  };
+  void DrawChapterPouch(){
+   GUILayout.Space(10);
+   GUILayout.Label("Vật phẩm truyện · giữ lại khi gục ngã",title);
+   int shown=0;
+   void Item(string id,int count=1){
+    if(count<1)return;
+    string folder=id=="old_map"?"origin-life":id=="amber_figurine"?"v39":"v40";
+    var icon=Content.Texture("openworld-art/"+folder+"/"+id+".png");
+    if(shown%2==0)GUILayout.BeginHorizontal();
+    GUILayout.BeginHorizontal(GUI.skin.box,GUILayout.ExpandWidth(true));
+    var rect=GUILayoutUtility.GetRect(42,42,GUILayout.Width(42),GUILayout.Height(42));
+    if(icon)GUI.DrawTexture(rect,icon,ScaleMode.ScaleToFit);
+    GUILayout.Label(StoryItemName(id)+(count>1?" ×"+count:""),label);
+    GUILayout.EndHorizontal();
+    if(++shown%2==0)GUILayout.EndHorizontal();
+   }
+   var completed=StoryProgress.Completed;
+   if(completed.Contains("main:01_ember"))Item("beacon_ember");
+   for(int n=1;n<=3;n++)if(StoryProgress.Shards.Contains(n))Item("seal_shard_"+n);
+   if(StoryProgress.Events.Contains("rot"))Item("item_white_mask");
+   if(Housing.HasJournalClaim("loot:rot_core_purified"))Item("rot_core_purified");
+   if(completed.Contains("main:05_circle"))Item("old_map");
+   if(completed.Contains("main:07_charter"))Item("village_charter");
+   if(completed.Contains("main:10_heart")&&State.originPlant==null)Item("origin_seed");
+   Item("journal_page",State.journalPages?.Length??0);
+   if(State.hunterTrail){Item("bone_charm");Item("red_sand_pouch");}
+   if(Housing.HasJournalClaim("loot:amber_figurine"))Item("amber_figurine");
+   Item("memory_fragment",State.petrified?.Length??0);
+   if(shown%2!=0)GUILayout.EndHorizontal();
+   if(shown==0)GUILayout.Label("Chưa có vật phẩm truyện.",label);
+  }
+  string dragUid;
+  int dragControl;
+  Vector2 dragStart;
+  bool draggingItem;
+  Rect bagViewport;
+  bool OverQuickDock()=>Input.mousePosition.y>=12&&Input.mousePosition.y<=78&&Input.mousePosition.x>=12&&Input.mousePosition.x<=12+Mathf.Min(1000,Screen.width-24);
+  void CancelBagDrag(){
+   if(dragControl!=0&&GUIUtility.hotControl==dragControl)GUIUtility.hotControl=0;
+   dragControl=0;dragUid=null;draggingItem=false;
+  }
+  void FinishBagDrag(){
+   if(dragUid==null)return;
+   var e=Event.current;
+   if(!Panel||Tab!="Túi"||e.rawType==EventType.MouseUp||GUIUtility.hotControl!=dragControl||Bag.Find(dragUid)==null){
+    CancelBagDrag();return;
+   }
+   if(draggingItem&&e.type==EventType.Repaint)
+    GUI.Box(new Rect(e.mousePosition.x+12,e.mousePosition.y+8,180,28),Catalog.Name(Bag.Find(dragUid).item));
+  }
+  void BindQuickSlot(int index,string uid){
+   if(Bag.Hotbar[index]==uid)return;
+   Bag.Bind(index,uid);Save();
+  }
+  void DrawQuickSlots(bool inBag){
+   var e=Event.current;
+   GUILayout.BeginHorizontal();
+   for(int i=0;i<9;i++){
+    var item=Bag.Find(Bag.Hotbar[i]);
+    var rect=GUILayoutUtility.GetRect(1f,120f,35f,35f,GUILayout.ExpandWidth(true));
+    bool hover=rect.Contains(e.mousePosition)&&(inBag||!Panel);
+    string text=(i+1)+" "+(item==null?"—":Catalog.Name(item.item)+(item.count>1?" ×"+item.count:""));
+    if(hover&&draggingItem&&e.rawType==EventType.MouseUp&&e.button==0){
+     BindQuickSlot(i,dragUid);CancelBagDrag();e.Use();
+    }
+    if(hover&&((e.type==EventType.MouseDown&&e.button==1)||(e.type==EventType.KeyDown&&e.keyCode==KeyCode.Delete))){
+     BindQuickSlot(i,null);e.Use();
+    }
+    if(Panel&&!inBag)GUI.Box(rect,text);
+    else if(GUI.Button(rect,text))ActivateHotbar(i);
+   }
+   GUILayout.EndHorizontal();
+  }
+  void DrawBagSlot(int index,int capacity){
+   var item=Bag.Slots[index];
+   var e=Event.current;
+   var rect=GUILayoutUtility.GetRect(1f,260f,38f,38f,GUILayout.ExpandWidth(true));
+   int control=GUIUtility.GetControlID(FocusType.Passive,rect);
+   bool hover=rect.Contains(e.mousePosition)&&bagViewport.Contains(GUIUtility.GUIToScreenPoint(e.mousePosition));
+   if(e.type==EventType.Repaint){
+    string text=item==null?"—":(Bag.Equipped(item.uid)?"✓ ":"")+Catalog.Name(item.item)+" ×"+item.count;
+    GUI.skin.button.Draw(rect,new GUIContent(text),hover,hover&&draggingItem,index==selected,false);
+   }
+   if(e.type==EventType.MouseDown&&e.button==0&&hover&&GUIUtility.hotControl==0){
+    selected=item==null?-1:index;
+    if(item!=null){
+     dragUid=item.uid;dragControl=control;GUIUtility.hotControl=control;
+     dragStart=GUIUtility.GUIToScreenPoint(e.mousePosition);
+    }
+    e.Use();
+   }
+   if(control==dragControl&&e.type==EventType.MouseDrag){
+    draggingItem|=(GUIUtility.GUIToScreenPoint(e.mousePosition)-dragStart).sqrMagnitude>=25;
+    e.Use();
+   }
+   if(hover&&draggingItem&&e.rawType==EventType.MouseUp&&e.button==0){
+    int from=Array.FindIndex(Bag.Slots,s=>s!=null&&s.uid==dragUid);
+    if(from>=0&&from!=index&&index<capacity){
+     Bag.Move(from,index);
+     selected=Bag.Slots[from]?.uid==dragUid?from:index;
+     Save();
+    }
+    CancelBagDrag();e.Use();
+   }
+  }
+  static readonly string[] SheetSlotNames={"Nón","Áo","Quần / Váy","Giày","Vũ khí","Công cụ","Tay phụ","Túi đeo","Nhẫn","Dây chuyền","Bùa"};
+  Vector2 sheetScroll;
+  void SpendCharacterPoint(string id,string name,int level,string benefit){
+   GUILayout.BeginHorizontal();
+   GUILayout.Label($"{name} · {level}/10",GUILayout.Width(160));
+   GUILayout.Label(benefit,label);
+   bool enabled=GUI.enabled;
+   GUI.enabled=enabled&&level<10&&Bag.Progress.skillPoints>0;
+   if(GUILayout.Button("+1",GUILayout.Width(52))&&Bag.LearnSkill(id)){
+    Say($"Đã tăng {name} lên {level+1}.");
+    Save();
+   }
+   GUI.enabled=enabled;
+   GUILayout.EndHorizontal();
+  }
+  void ToggleWornItem(InventorySlot item){
+   bool before=Bag.Equipped(item.uid);
+   string result=Bag.Equip(item.uid);
+   if(before==Bag.Equipped(item.uid)){Say(result);return;}
+   string slot=Catalog.Rules.Gear(item.item).slot;
+   if(slot=="weapon"||slot=="tool"){
+    if(!before)Held=item.item;
+    else if(Held==item.item)Held=null;
+   }
+   State.health=Mathf.Min(State.health,(float)Bag.Stats.maxHp);
+   Say((before?"Đã tháo ":"Đã trang bị ")+result);
+   Save();
+  }
+  static string StatChange(double before,double after){
+   double delta=after-before;
+   return Math.Abs(delta)<.0001?"":$" ({delta:+0.##;-0.##})";
+  }
+  void DrawSheetStats(CharacterStats stats,CharacterStats next){
+   string Value(double value,double preview)=>$"{value:0.##}"+StatChange(value,preview);
+   GUILayout.Label($"Máu tối đa {Value(stats.maxHp,next.maxHp)}   ·   Công {Value(stats.attack,next.attack)}   ·   Giáp {Value(stats.defense,next.defense)}",label);
+   GUILayout.Label($"Tốc độ {Value(stats.moveFactor*100,next.moveFactor*100)}%   ·   Giữ ấm {Value(stats.warmth,next.warmth)}   ·   Sức chứa {Value(stats.bagSlots,next.bagSlots)}",label);
+  }
+  void DrawCharacterSheet(){
+   var progress=Bag.Progress;
+   var stats=Bag.Stats;
+   sheetScroll=GUILayout.BeginScrollView(sheetScroll);
+   GUILayout.BeginHorizontal();
+   var portrait=GUILayoutUtility.GetRect(160,160,GUILayout.Width(160),GUILayout.Height(160));
+   GUI.Box(portrait,GUIContent.none);
+   Hero.DrawPortrait(portrait);
+   GUILayout.BeginVertical();
+   GUILayout.Label((State.hero=="phong"?"Phong Du":"Lam Nhi")+" · Cấp "+progress.level,title);
+   string xp=progress.level>=50?"Đã đạt cấp tối đa":$"{progress.xp} / {65*(progress.level+1)} XP";
+   GUILayout.Label($"{xp}   ·   Còn {progress.skillPoints} điểm kỹ năng",label);
+   DrawSheetStats(stats,stats);
+   if(GUILayout.Button("Thử trang phục và hành động")){
+    Tab="Thử nhân vật";
+    scroll=Vector2.zero;
+   }
+   GUILayout.EndVertical();
+   GUILayout.EndHorizontal();
+   GUILayout.Label("Hiệu ứng đang có",title);
+   GUILayout.Label(State.hunger>=60&&State.thirst>=60
+    ?"Đủ no và đủ nước · có thể hồi máu sau 5 giây yên chiến."
+    :"Cần ít nhất 60 điểm no và 60 điểm nước để hồi máu tự nhiên.",label);
+   if(State.bodyTemperature<35)GUILayout.Label("Lạnh · tiêu thể lực trước khi mất máu.",label);
+   if(State.bodyTemperature>39.5f)GUILayout.Label("Nóng · tăng khát.",label);
+   if(stats.setBonus)GUILayout.Label("Bộ trang phục 3 món · +2 giáp, +0,15 độ ấm.",label);
+   if(StoryProgress.Completed.Contains("main:01_ember")){
+    if(HealthyVillageMana())GUILayout.Label("Làng có Linh Mạch khỏe · hồi Nguyên Khí nhanh hơn 20%.",label);
+    if(NearManaLey())GUILayout.Label("Gần Linh Mạch · tốc độ hồi Nguyên Khí gấp đôi.",label);
+    if(LunarRules.Phase(State.day)==3)GUILayout.Label("Trăng tròn · hồi Nguyên Khí nhanh hơn 25%.",label);
+   }
+   DrawTimedEffects();
+   GUILayout.Space(8);
+   SpendCharacterPoint("mining","Khai thác",progress.skills.mining,"+5% sản lượng nguyên liệu");
+   SpendCharacterPoint("combat","Chiến đấu",progress.skills.combat,"+3% công");
+   SpendCharacterPoint("survival","Sinh tồn",progress.skills.survival,"+2 máu tối đa và +5% giữ ấm");
+   GUILayout.Space(10);
+   GUILayout.Label("Trang bị",title);
+   for(int i=0;i<EquipmentRules.SlotOrder.Length;i++){
+    string slot=EquipmentRules.SlotOrder[i];
+    var worn=Bag.WornAt(slot);
+    int unlock=EquipmentRules.UnlockLevel(slot);
+    GUILayout.BeginHorizontal(GUI.skin.box);
+    GUILayout.Label(SheetSlotNames[i],GUILayout.Width(125));
+    if(worn==null)GUILayout.Label(progress.level<unlock?"Mở ở cấp "+unlock:"Trống");
+    else{
+     var gear=Catalog.Rules.Gear(worn.item);
+     GUILayout.Label($"{Catalog.Name(worn.item)} · Bền {worn.durability:0.#}/{gear.durability}"+(worn.durability<=0?" · Đã hư":""),label);
+     if(GUILayout.Button("Xem trong túi",GUILayout.Width(115))){
+      selected=Array.IndexOf(Bag.Slots,worn);Tab="Túi";scroll=new Vector2(0,selected/4*40);
+     }
+     bool enabled=GUI.enabled;
+     GUI.enabled=enabled&&worn.durability>0;
+     if(GUILayout.Button("Tháo",GUILayout.Width(72)))ToggleWornItem(worn);
+     GUI.enabled=enabled;
+    }
+    GUILayout.EndHorizontal();
+   }
+   GUILayout.EndScrollView();
+  }
+  void DrawGearComparison(InventorySlot item){
+   if(!Bag.IsGear(item))return;
+   var gear=Catalog.Rules.Gear(item.item);
+   if(gear==null)return;
+   int level=EquipmentRules.UnlockLevel(gear.slot);
+   GUILayout.Label($"Độ bền {item.durability:0.#}/{gear.durability} · Công {gear.attack} · Giáp {gear.defense}",label);
+   if(item.durability<=0){GUILayout.Label("Đã hư · cần sửa chữa.",label);return;}
+   if(Bag.Progress.level<level){GUILayout.Label("Mở ô trang bị ở cấp "+level,label);return;}
+   var next=Bag.PreviewStats(item.uid);
+   GUILayout.Label(Bag.Equipped(item.uid)?"Thay đổi khi tháo":"Thay đổi khi mặc",label);
+   DrawSheetStats(Bag.Stats,next);
+   if(next.bagSlots<Bag.Used)GUILayout.Label("Gửi bớt đồ để đổi túi đeo.",label);
+  }
+  void DrawInventory(){
+   if(GUILayout.Button("Uống nước nguồn · nước thô"))DrinkRawWater();
+   GUILayout.Label("Kéo đồ vào ô 1–9 để gán. Chuột phải hoặc Delete trên ô để bỏ gán.",label);
+   DrawQuickSlots(true);
+   int capacity=Bag.UsableCapacity,display=Bag.DisplaySlots;
+   GUILayout.Label($"Túi {Bag.Used}/{capacity} · kéo để đổi ô hoặc gộp chồng");
+   scroll=GUILayout.BeginScrollView(scroll);
+   for(int row=0;row<display;row+=4){
+    GUILayout.BeginHorizontal();
+    for(int i=row;i<row+4&&i<display&&i<Bag.Slots.Length;i++)DrawBagSlot(i,capacity);
+    for(int i=display;i<row+4;i++)GUILayoutUtility.GetRect(1f,260f,38f,38f,GUILayout.ExpandWidth(true));
+    GUILayout.EndHorizontal();
+   }
+   DrawChapterPouch();GUILayout.EndScrollView();
+   if(Event.current.type==EventType.Repaint){
+    var viewport=GUILayoutUtility.GetLastRect();
+    bagViewport=new Rect(GUIUtility.GUIToScreenPoint(viewport.position),viewport.size);
+   }
+   if(selected<0||Bag.Slots[selected]==null)return;var item=Bag.Slots[selected];var d=Catalog.Item(item.item);GUILayout.Label(d.name+" • "+d.description,label);DrawGearComparison(item);GUILayout.Label("Cấp "+Bag.Progress.level+" • XP "+Bag.Progress.xp+" • Điểm kỹ năng "+Bag.Progress.skillPoints);GUILayout.BeginHorizontal();if(Bag.IsGear(item)&&!string.IsNullOrEmpty(d.slot)&&GUILayout.Button(Bag.Equipped(item.uid)?"Tháo":"Trang bị"))ToggleWornItem(item);if(GUILayout.Button("Cầm"))Held=item.item;if(Farm?.Definition(item.item)!=null&&GUILayout.Button("Gieo hạt"))SelectFarmSeed(item.item);if((item.item=="compost"||item.item=="rich_compost")&&GUILayout.Button("Bón phân"))UseConsumableItem(item.item);if(GUILayout.Button("Ăn / uống"))UseConsumableItem(item.item);if(item.item=="glass_bottle"&&GUILayout.Button("Nạp nước sạch vào bình"))RefillCarriedWater();if(!string.IsNullOrEmpty(d.stationId)&&GUILayout.Button("Chọn vị trí đặt trạm"))BeginStationPlacement(item.uid);if(GUILayout.Button("Vứt 1"))Say(Loot.Discard(item.uid,1,Position,CurrentLootSpace));if(GUILayout.Button("Vứt chồng"))Say(Loot.Discard(item.uid,item.count,Position,CurrentLootSpace));GUILayout.EndHorizontal();GUILayout.BeginHorizontal();for(int n=0;n<9;n++){int k=n;if(GUILayout.Button("Gán "+(n+1)))BindQuickSlot(k,item.uid);}GUILayout.EndHorizontal();}
+  StationFuelDefinitions craftFuel;
+  Vector2 queueScroll;
+  bool readyRecipesOnly;
+  string CraftMaterials(Ingredient[] cost){
+   if(cost==null||cost.Length==0)return "Không cần nguyên liệu";
+   var text=new System.Text.StringBuilder();
+   foreach(var part in cost){
+    if(text.Length>0)text.Append(" · ");
+    int stock=part.id=="stone_arrow"?Bag.ResourceCount(part.id):Bag.Count(part.id);
+    int water=0;
+    if(part.id=="stream_water"||part.id=="spring_water"||part.id=="rain_water")
+     foreach(var vat in Craft.NearbyWaterVats(Position))
+      if((vat.waterType??"stream_water")==part.id)water+=vat.water;
+    text.Append(Catalog.Name(part.id)).Append(" ").Append(stock+water).Append("/").Append(part.count);
+    if(water>0)text.Append(" (bể ").Append(water).Append(")");
+   }
+   return text.ToString();
+  }
+  CraftJob DrawCraftJobs(){
+   if(Craft.Jobs.Count==0)return null;
+   CraftJob cancel=null;
+   GUILayout.Label($"Đang chế tạo · {Craft.Jobs.Count}/32");
+   queueScroll=GUILayout.BeginScrollView(queueScroll,GUILayout.Height(Mathf.Min(130,36*Craft.Jobs.Count+12)));
+   var occupied=new System.Collections.Generic.HashSet<string>();
+   foreach(var job in Craft.Jobs.ToArray()){
+    var station=Craft.Stations.Find(s=>s.uid==job.station);
+    string status=!string.IsNullOrEmpty(job.station)&&station==null?"Thiếu trạm":
+     !occupied.Add(job.station??"construction")?"Đang xếp hàng":
+     station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0?"Hết nhiên liệu":"Đang làm";
+    GUILayout.BeginHorizontal();
+    GUILayout.Label($"{Catalog.Name(job.recipe)} · {status} · {job.remaining:0.0}s",label);
+    if(GUILayout.Button("Hủy",GUILayout.Width(80)))cancel=job;
+    GUILayout.EndHorizontal();
+   }
+   GUILayout.EndScrollView();
+   return cancel;
+  }
+  void DrawCraft(){
+   SyncInteriorCraftStations();
+   craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
+   if(GUILayout.Button("Lấy nước vào bể gần đây"))FillNearbyWaterVat();
+   GUILayout.BeginHorizontal();
+   foreach(var fuel in craftFuel.fuels)if(GUILayout.Button("Tiếp "+fuel.label))LoadNearbyStationFuel(fuel.id);
+   GUILayout.EndHorizontal();
+   if(GUILayout.Button("Sửa trang bị tại trạm gần đây"))RepairEquipmentAtStation();
+   GUILayout.BeginHorizontal();
+   GUI.SetNextControlName("AdventureText");
+   search=GUILayout.TextField(search);
+   readyRecipesOnly=GUILayout.Toggle(readyRecipesOnly,"Có thể chế tạo",GUILayout.Width(150));
+   GUILayout.EndHorizontal();
+   var cancel=DrawCraftJobs();
+   string requested=null;
+   scroll=GUILayout.BeginScrollView(scroll);
+   if(!readyRecipesOnly&&string.IsNullOrWhiteSpace(search))DrawBlueprintCrafting();
+   int visible=0;
+   foreach(var recipe in Catalog.Data.recipes){
+    string name=recipe.name??Catalog.Name(recipe.id);
+    string stationName=Catalog.StationName(recipe.station)??"";
+    if(search.Length>0&&name.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0&&stationName.IndexOf(search,StringComparison.OrdinalIgnoreCase)<0)continue;
+    string blocked=Craft.PrepareRecipe(recipe.id,Position,out _,out var station,out var cost);
+    if(readyRecipesOnly&&blocked!=null)continue;
+    visible++;
+    GUILayout.BeginVertical(GUI.skin.box);
+    GUILayout.BeginHorizontal();
+    GUILayout.Label($"{name} ×{Math.Max(1,recipe.count)} · {stationName} · {recipe.seconds:0.#}s",label);
+    bool enabled=GUI.enabled;
+    GUI.enabled=enabled&&blocked==null;
+    if(GUILayout.Button("Chế tạo",GUILayout.Width(108)))requested=recipe.id;
+    GUI.enabled=enabled;
+    GUILayout.EndHorizontal();
+    GUILayout.Label(CraftMaterials(cost),label);
+    if(blocked!=null)GUILayout.Label(blocked,label);
+    else if(station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0)
+     GUILayout.Label("Có thể xếp hàng. Tiếp nhiên liệu để trạm hoạt động.",label);
+    GUILayout.EndVertical();
+   }
+   if(visible==0)GUILayout.Label("Không có công thức phù hợp.",label);
+   GUILayout.EndScrollView();
+   int before=Craft.Jobs.Count;
+   if(cancel!=null)Say(Craft.Cancel(cancel));
+   else if(requested!=null)Say(Craft.Queue(requested,Position));
+   if(Craft.Jobs.Count!=before)Save();
+  }
+  int fittingDirection;
+  HeldWeaponMaps fittingMaps;
+  static readonly string[] FittingActions={"Đứng","Nhảy","Rơi","Tiếp đất","Đi bộ","Chạy","Đánh","Trúng đòn","Thu thập","Dùng phép","Chặt cây","Đào quặng","Hái","Bơi","Giương cung","Câu cá","Quăng câu","Gieo hạt","Tưới","Xới đất","Cho ăn","Xây"};
+  void RestoreFittingOutfit(){
+   Hero.Clothes.Clear();
+   Hero.Clothes["body"]="basic_shirt";Hero.Clothes["legs"]="basic_trousers";Hero.Clothes["feet"]="basic_boots";
+   foreach(var equipped in Bag.EquippedItems){
+    var entry=Array.Find(Hero.AppearanceData.wearables,w=>w.id==equipped.item);
+    if(entry!=null)Hero.Clothes[entry.slot]=entry.id;
+   }
+   Hero.PreviewWeapon=Hero.Weapon;
+  }
+  void EndFitting(){
+   if(!Hero||!Hero.Preview)return;
+   Hero.Preview=false;Hero.Direction=fittingDirection;Hero.PreviewWeapon=null;
+   Hero.Clothes.Clear();Hero.Clothes["body"]="basic_shirt";Hero.Clothes["legs"]="basic_trousers";Hero.Clothes["feet"]="basic_boots";
+  }
+  void DrawFitting(){
+   if(!Hero.Preview){
+    fittingDirection=Hero.Direction;
+    Hero.Preview=true;Hero.PreviewAction="walk";RestoreFittingOutfit();
+   }
+   var data=Hero.AppearanceData;
+   fittingMaps??=Content.Json<HeldWeaponMaps>("held-weapon-maps.json");
+   GUILayout.Label("Thử trang phục và hành động · không thay đổi túi đồ",label);
+   GUILayout.BeginHorizontal();
+   float size=Mathf.Clamp(Mathf.Min(Screen.width*.34f,Screen.height-330),128,320);
+   GUILayout.BeginVertical(GUILayout.Width(size));
+   var area=GUILayoutUtility.GetRect(size,size,GUILayout.Width(size),GUILayout.Height(size));
+   GUI.Box(area,GUIContent.none);
+   Hero.DrawPortrait(area);
+   GUILayout.BeginHorizontal();
+   if(GUILayout.Button("↶ Quay trái"))Hero.Direction=(Hero.Direction+3)%4;
+   if(GUILayout.Button("Quay phải ↷"))Hero.Direction=(Hero.Direction+1)%4;
+   GUILayout.EndHorizontal();
+   if(GUILayout.Button("Mặc lại đồ đang dùng"))RestoreFittingOutfit();
+   if(GUILayout.Button("Bỏ mũ"))Hero.Clothes.Remove("head");
+   if(GUILayout.Button("Tay không"))Hero.PreviewWeapon=null;
+   GUILayout.EndVertical();
+   scroll=GUILayout.BeginScrollView(scroll);
+   GUILayout.Label("Hành động",title);
+   for(int i=0;i<data.actions.Length;i+=3){
+    GUILayout.BeginHorizontal();
+    for(int j=i;j<Math.Min(i+3,data.actions.Length);j++){
+     string action=data.actions[j];
+     if(GUILayout.Button((Hero.PreviewAction==action?"✓ ":"")+(j<FittingActions.Length?FittingActions[j]:action)))Hero.PreviewAction=action;
+    }
+    GUILayout.EndHorizontal();
+   }
+   GUILayout.Label("Dụng cụ và vũ khí",title);
+   foreach(var entry in fittingMaps.entries){
+    string id=entry.id;
+    var rule=Catalog.Rules.Gear(id);
+    if(rule==null||(rule.slot!="tool"&&rule.slot!="weapon")||id=="stone_arrow")continue;
+    if(GUILayout.Button((Hero.PreviewWeapon==id?"✓ ":"")+Catalog.Name(id))){
+     Hero.PreviewWeapon=id;
+     Hero.PreviewAction=id.Contains("bow")?"bow":id.Contains("fishing_rod")?"fish_cast":id.Contains("pick")?"mine":id.Contains("axe")?"chop":id.Contains("staff")?"cast":id.Contains("sickle")?"pick":id.Contains("shovel")?"gather":"attack";
+    }
+   }
+   GUILayout.Label("Trang phục",title);
+   foreach(var item in data.wearables){
+    bool active=Hero.Clothes.TryGetValue(item.slot,out var worn)&&worn==item.id;
+    if(GUILayout.Button((active?"✓ ":"")+Catalog.Name(item.id)))Hero.Clothes[item.slot]=item.id;
+   }
+   GUILayout.EndScrollView();GUILayout.EndHorizontal();
+  }
+ }
+}
+
+
+

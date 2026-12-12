@@ -1,0 +1,10 @@
+using System;using UnityEngine;
+namespace Fixcel25D {
+ [Serializable]public sealed class WolfCaveDetails {public CavePoint door,entry;public CavePoint[] points;public CaveAnimal[] animals;public string tier;public int size;}
+ public sealed class NativeWolfCaveView:MonoBehaviour {
+ public WolfCaveDetails Details{get;private set;}public ExactScene Exact{get;private set;}public SourceCaveLayout Layout{get;private set;}public SourceCaveFloor Floor{get;private set;}public NativeCaveOreView Ores{get;private set;}GameObject hunter;Mesh hunterMesh;Material hunterMaterial;
+ public void Initialize(int seed){string prefix="wolf-cave-"+seed;Details=Content.Json<WolfCaveDetails>(prefix+"-details.json");uint caveSeed=SourceCaveLayout.Seed(seed,270,300);Layout=SourceCaveLayout.Generate(caveSeed);Floor=new SourceCaveFloor(caveSeed,Layout);if(Layout.size!=Details.size||WebMath.Hypot(Layout.entry.x-Details.entry.x,Layout.entry.z-Details.entry.z)>.00001)throw new InvalidOperationException("Wolf cave differs from original layout");var reference=Content.Json<WebSceneReference>(prefix+"-scene.json");var ores=Content.Json<CaveOreVisualData>(prefix+"-ores.json");foreach(var ore in ores.entries)reference.sites[0].meshes[ore.index].runtimeOwned=true;foreach(var site in reference.sites)foreach(var mesh in site.meshes){if(mesh.name=="cave-border-wall")mesh.focusMode=2;if(mesh.name=="wolf-dynamic-hunter")mesh.runtimeOwned=true;}Exact=gameObject.AddComponent<ExactScene>();Exact.LoadReference(reference,false);Ores=gameObject.AddComponent<NativeCaveOreView>();Ores.Initialize(seed,Exact,ores);foreach(var site in reference.sites)foreach(var source in site.meshes)if(source.name=="wolf-dynamic-hunter"){hunter=Exact.CreateDynamicObject(source,transform);hunterMesh=hunter.GetComponent<MeshFilter>().sharedMesh;hunterMaterial=hunter.GetComponent<MeshRenderer>().sharedMaterial;}Exact.Stream(new Vector3((float)Layout.entry.x,0,(float)Layout.entry.z));}
+ public void Present(bool rescued){if(hunter)hunter.SetActive(!rescued);}
+ void OnDestroy(){RuntimeObjects.Release(hunterMesh);RuntimeObjects.Release(hunterMaterial);}
+ }
+}

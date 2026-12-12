@@ -1,0 +1,5 @@
+using System.IO;using UnityEngine;
+namespace Fixcel25D.Editor {public static class MeadowSwarmReview {
+ static void Render(Camera camera,string path){var rt=new RenderTexture(960,720,24);camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;var image=new Texture2D(960,720,TextureFormat.RGB24,false);image.ReadPixels(new Rect(0,0,960,720),0,0);image.Apply();File.WriteAllBytes(path,image.EncodeToPNG());RenderTexture.active=null;camera.targetTexture=null;Object.DestroyImmediate(image);rt.Release();Object.DestroyImmediate(rt);}
+ public static void Run(){MeadowInsightCheck.Run();var game=Object.FindAnyObjectByType<PixelGame>();game.TeleportTo(116,84);var camera=game.World.Camera;camera.orthographicSize=8;game.World.Follow(game.Position);var swarm=game.World.GetComponent<NativeMeadowSwarm>();Directory.CreateDirectory("Docs/Previews/Meadow");foreach(float hour in new[]{20f,21f}){game.State.hour=hour;game.World.Sky.UpdateSky(hour);game.World.Exact.UpdateEffects(hour,0,game.State.day);swarm.Present(1);Render(camera,"Docs/Previews/Meadow/swarm-"+hour+".png");}Debug.Log("FIXCEL_MEADOW_SWARM_RENDER_COMPLETE");}
+}}
