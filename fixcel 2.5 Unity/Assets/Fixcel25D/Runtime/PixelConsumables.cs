@@ -23,7 +23,22 @@ namespace Fixcel25D {
   HouseDoor HomeRespawnDoor(){if(Housing==null||houseDoors?.doors==null)return null;var built=Array.Find(houseDoors.doors,d=>d.id=="home:1"&&Housing.Owns(d.id));if(built!=null)return built;foreach(var h in State.dynamicHomes??Array.Empty<HouseDoor>())if(h!=null&&Housing.Owns(h.id)){var found=Array.Find(houseDoors.doors,d=>d.id==h.id);if(found!=null)return found;}foreach(var h in houseDoors.doors)if(h!=null&&h.profile!="cellar"&&h.profile!="residents"&&Housing.Owns(h.id))return h;return null;}
   double HomeRespawnDistance(HouseDoor home)=>3.7*(home.tier>=4?2:home.tier==3?1.7:home.tier==2?1.35:1);
   string RespawnLabel(){var stone=Waystones?.Respawn;if(stone!=null)return "Hồi sinh tại Trụ Lam";var home=HomeRespawnDoor();return home!=null?"Hồi sinh tại nhà · "+home.label:"Hồi sinh tại Đèn Hiệu khởi đầu";}
-  public void RespawnAtBeacon(){if(State.health>0)return;if(Fishing.Cast!=null)CancelCurrentFishing();MossCombat?.Reset();if(InDream)MemoryDream.Leave(false);if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();State.health=(float)Bag.Stats.maxHp;State.poisonRemaining=0;dodgeRemaining=0;State.invulnerableRemaining=2;State.deathReason="";State.hunger=Mathf.Max(50,State.hunger);State.thirst=Mathf.Max(50,State.thirst);State.stamina=100;needsQuiet=5;var stone=Waystones?.Respawn;var home=stone==null?HomeRespawnDoor():null;if(stone!=null)PlaceMovement(stone.x,stone.z+3.4);else if(home!=null){int rotation=(home.rotation%4+4)%4;double fx=rotation==1?1:rotation==3?-1:0,fz=rotation==0?1:rotation==2?-1:0,distance=HomeRespawnDistance(home);PlaceMovement(home.centerX+fx*distance,home.centerZ+fz*distance);}else PlaceMovement(2.4,2.4);RestoreOutdoorPresentation();Panel=false;Save();}
+  void ResetHeroMotion(){
+   Movement.actionTime=Movement.hitTime=Movement.impactPause=Movement.speed=0;
+   Movement.isSprinting=Movement.usingTool=false;
+   dodgeRemaining=0;
+  }
+  public void RespawnAtBeacon(){if(State.health>0)return;if(Fishing.Cast!=null)CancelCurrentFishing();MossCombat?.Reset();
+   wildlifeSwing.Reset();
+   bowAction.Reset();
+   eelSwing=eelWait=0;
+   OffensiveSpells?.Projectiles.Clear();
+   if(boltView)boltView.Present(0);
+   if(arrowView)arrowView.Present();
+   spellBursts?.Clear();
+   castRunes?.Clear();
+   actionImpact?.Clear();
+   if(InDream)MemoryDream.Leave(false);if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();State.health=(float)Bag.Stats.maxHp;State.poisonRemaining=0;ResetHeroMotion();Movement.swimExhausted=false;State.invulnerableRemaining=2;State.deathReason="";State.hunger=Mathf.Max(50,State.hunger);State.thirst=Mathf.Max(50,State.thirst);State.stamina=100;needsQuiet=5;var stone=Waystones?.Respawn;var home=stone==null?HomeRespawnDoor():null;if(stone!=null)PlaceMovement(stone.x,stone.z+3.4);else if(home!=null){int rotation=(home.rotation%4+4)%4;double fx=rotation==1?1:rotation==3?-1:0,fz=rotation==0?1:rotation==2?-1:0,distance=HomeRespawnDistance(home);PlaceMovement(home.centerX+fx*distance,home.centerZ+fz*distance);}else PlaceMovement(2.4,2.4);RestoreOutdoorPresentation();Panel=false;Save();}
   void DrawConsumableStatus(){DrawRootCaveHint();DrawWaystoneTravel();DrawPurifyInteraction();if(State.health<=0){GUILayout.BeginArea(new Rect(Screen.width/2-220,Screen.height/2-75,440,150),GUI.skin.box);GUILayout.Label("Bạn đã gục ngã · "+State.deathReason,title);if(GUILayout.Button(RespawnLabel(),GUILayout.Height(42)))RespawnAtBeacon();GUILayout.EndArea();return;}float statusHeight=42+Consumables.Buffs.Count*21+(State.poisonRemaining>0?21:0)+(State.torchRemaining>0?21:0);GUILayout.BeginArea(new Rect(Screen.width-310,Screen.height-90-statusHeight,298,statusHeight),GUI.skin.box);GUILayout.Label("Nguyên khí "+State.mana.ToString("0")+"/"+MaxMana+" · Thân nhiệt "+State.bodyTemperature.ToString("0.0")+"°C");DrawTimedEffects();GUILayout.EndArea();}
  }
 }
