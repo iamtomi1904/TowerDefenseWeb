@@ -6,6 +6,47 @@ namespace Fixcel25D {
   public bool SelectInteriorFurnitureForReview(string id)=>TestMode&&SelectInteriorFurniture(id);
   public bool StepInteriorFurniture(int dx,int dz,int quarterTurns){if(!CanArrangeCurrentInterior||reviewHouse!=InteriorHouse)return false;var selected=Interior.Rules.Objects.Find(o=>o.id==reviewFurniture);if(selected==null)return false;bool moved=ArrangeInteriorFurniture(selected.id,dx,dz,quarterTurns,out var text);Say(text);return moved;}
   public bool StepInteriorFurnitureForReview(int dx,int dz,int quarterTurns)=>TestMode&&StepInteriorFurniture(dx,dz,quarterTurns);
+  string PackInteriorProblem(InteriorFurniture item){
+   if(!CanArrangeCurrentInterior||State.health<=0||InCave)return "Chỉ thu dọn nội thất thuộc sở hữu.";
+   if(item==null||WebMath.Hypot(item.x-Position.x,item.z-Position.z)>5)return "Đến trong vòng 5 bước để thu dọn.";
+   if(item.storage!=null&&System.Array.Exists(item.storage,stack=>stack!=null&&stack.count>0))
+    return "Rương còn đồ. Lấy hết đồ hoặc di chuyển cả rương.";
+   if(item.kind=="bed"&&interiorDoor.profile=="residents"&&Settlement.Residents.FindAll(r=>r.home==InteriorHouse).Count>=Interior.Rules.Objects.FindAll(o=>o.kind=="bed").Count)
+    return "Giường đang dành cho cư dân. Hãy bố trí chỗ ngủ khác trước.";
+   if(Craft.Jobs.Exists(j=>j.station==item.id))return "Trạm còn đơn chế tạo. Hãy chờ hoặc di chuyển.";
+   if(Craft.Stations.Exists(b=>b.room==InteriorHouse&&b.uid==item.id&&(b.fuel>0||b.water>0||b.canalWater>0)))
+    return "Trạm còn nước hoặc nhiên liệu. Dùng Di chuyển để giữ lại.";
+   string key="furn_"+item.kind;
+   if(!indoorKinds.Contains(item.kind)||Catalog.Item(key)?.stationId!=item.kind)return "Không thể đóng gói vật dụng này.";
+   return Bag.Room(key)<1?"Túi đầy. Hãy dọn chỗ trước khi thu đồ.":null;
+  }
+
+  public bool PackInteriorFurniture(string id){
+   var item=Indoors?Interior.Rules.Objects.Find(o=>o.id==id):null;
+   var problem=PackInteriorProblem(item);
+   if(problem!=null){Say(problem);return false;}
+   var objects=Interior.Rules.Objects;
+   int index=objects.IndexOf(item);
+   string key="furn_"+item.kind;
+   objects.RemoveAt(index);
+   try{
+    Interior.RefreshFurniture();
+    if(Bag.Add(key,1)!=1)throw new System.InvalidOperationException("Furniture inventory transfer failed");
+   }catch(System.Exception error){
+    objects.Insert(index,item);
+    Debug.LogException(error);
+    Interior.RefreshFurniture();
+    Say("Chưa thu được đồ. Vật dụng vẫn ở vị trí cũ.");
+    return false;
+   }
+   Craft.Stations.RemoveAll(b=>b.room==InteriorHouse&&b.uid==id);
+   reviewFurniture=null;
+   StoreInterior();
+   Say("Đã thu "+Catalog.Name(key)+" vào túi.");
+   Save();
+   return true;
+  }
+
   string pendingFurniture;
   int pendingRotation;
   static readonly System.Collections.Generic.HashSet<string> indoorKinds=new System.Collections.Generic.HashSet<string>{
@@ -102,6 +143,10 @@ namespace Fixcel25D {
    }
    if(!any)GUILayout.Label("Chưa có nội thất phù hợp trong túi.",label);
    GUILayout.Label("Đồ trong phòng");
-   foreach(var o in Interior.Rules.Objects){GUILayout.BeginHorizontal(GUI.skin.box);if(GUILayout.Button((o.id==reviewFurniture?"✓ ":"")+Catalog.Name("furn_"+o.kind),GUILayout.Width(230)))SelectInteriorFurniture(o.id);var f=Interior.Rules.Footprint(o.kind,o.rotation);GUILayout.Label("Ô "+o.x.ToString("0.#")+", "+o.z.ToString("0.#")+" • "+f.width+" × "+f.depth+" • "+(o.rotation*90)+"°");GUILayout.EndHorizontal();}GUILayout.EndScrollView();var selected=Interior.Rules.Objects.Find(o=>o.id==reviewFurniture);if(selected==null){GUILayout.Label("Chọn đồ cần sắp.");return;}GUILayout.Label("Đang chọn: "+Catalog.Name("furn_"+selected.kind));GUILayout.BeginHorizontal();if(GUILayout.Button("Ô X−"))StepInteriorFurniture(-1,0,0);if(GUILayout.Button("Ô X+"))StepInteriorFurniture(1,0,0);if(GUILayout.Button("Ô Z−"))StepInteriorFurniture(0,-1,0);if(GUILayout.Button("Ô Z+"))StepInteriorFurniture(0,1,0);bool enabled=GUI.enabled;GUI.enabled=enabled&&CanRotateInteriorFurniture(selected.kind);if(GUILayout.Button("Xoay 90°"))StepInteriorFurniture(0,0,1);GUI.enabled=enabled;GUILayout.EndHorizontal();}
+   foreach(var o in Interior.Rules.Objects){GUILayout.BeginHorizontal(GUI.skin.box);if(GUILayout.Button((o.id==reviewFurniture?"✓ ":"")+Catalog.Name("furn_"+o.kind),GUILayout.Width(230)))SelectInteriorFurniture(o.id);var f=Interior.Rules.Footprint(o.kind,o.rotation);GUILayout.Label("Ô "+o.x.ToString("0.#")+", "+o.z.ToString("0.#")+" • "+f.width+" × "+f.depth+" • "+(o.rotation*90)+"°");GUILayout.EndHorizontal();}GUILayout.EndScrollView();var selected=Interior.Rules.Objects.Find(o=>o.id==reviewFurniture);if(selected==null){GUILayout.Label("Chọn đồ cần sắp.");return;}GUILayout.Label("Đang chọn: "+Catalog.Name("furn_"+selected.kind));GUILayout.BeginHorizontal();if(GUILayout.Button("Ô X−"))StepInteriorFurniture(-1,0,0);if(GUILayout.Button("Ô X+"))StepInteriorFurniture(1,0,0);if(GUILayout.Button("Ô Z−"))StepInteriorFurniture(0,-1,0);if(GUILayout.Button("Ô Z+"))StepInteriorFurniture(0,1,0);bool enabled=GUI.enabled;GUI.enabled=enabled&&CanRotateInteriorFurniture(selected.kind);if(GUILayout.Button("Xoay 90°"))StepInteriorFurniture(0,0,1);GUI.enabled=enabled;GUILayout.EndHorizontal();
+   var reason=PackInteriorProblem(selected);
+   if(reason!=null)GUILayout.Label(reason,label);
+   else if(GUILayout.Button("Thu "+Catalog.Name("furn_"+selected.kind)+" vào túi"))PackInteriorFurniture(selected.id);
+  }
  }
 }
