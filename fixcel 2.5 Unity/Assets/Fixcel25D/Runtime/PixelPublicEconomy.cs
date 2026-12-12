@@ -5,7 +5,28 @@ namespace Fixcel25D {public partial class PixelGame {
  void InitializePublicEconomy(){var initial=State.publicEconomy??Content.Json<PublicEconomySave>("public-economy-"+State.seed+".json");PublicEconomy=new SourcePublicEconomy(Content.Json<FarmingDefinitions>("farming.json"),Content.Json<FoodShelves>("food-shelf.json"),Content.Json<RanchRules>("ranch-rules.json"),Content.Json<IndustryDefinitions>("town-industry.json"),initial);PublicEconomy.Work.Residents.RemoveAll(r=>Settlement.Residents.Exists(p=>p.id==r.id));var mapping=Content.Json<PublicFarmMeshIndices>("public-farm-visuals-"+State.seed+".json");var site=Array.Find(World.Exact.Reference.sites,s=>s.id=="L03");foreach(int index in mapping.indices)site.meshes[index].runtimeOwned=true;PublicFarmReplacedMeshCount=mapping.indices.Length;World.Exact.RebuildSite("L03");World.Exact.Stream(Position);var root=new GameObject("Ruộng công Bến Lau • live");root.transform.SetParent(World.transform,false);publicFarmView=root.AddComponent<NativeFarmView>();publicFarmView.Initialize(this,PublicEconomy.Work.Farm);publicFarmView.Present();InitializePrivateRanch();publicRanchView=root.AddComponent<NativeRanchView>();publicRanchView.Initialize(this);publicRanchView.Present(clock.Elapsed);}
  public SourceRanchProduction PrivateRanch{get;private set;}
  int ranchStationCount;
+ string namingPet,petDraft;
+ void DrawPetName(RanchAnimalState pet,RanchPenState pen){
+  if(pet.taming<100){GUILayout.Label("Thuần hóa đủ 100% để đặt tên.");return;}
+  if(namingPet!=pet.id){
+   if(GUILayout.Button("Đặt tên")){namingPet=pet.id;petDraft=pet.name??"";}
+   return;
+  }
+  GUILayout.BeginHorizontal();
+  GUI.SetNextControlName("AdventureText");
+  petDraft=GUILayout.TextField(petDraft,32);
+  if(GUILayout.Button("Lưu tên")){
+   string value=petDraft.Trim();
+   if(value.Length==0||value.Length>32||Array.Exists(value.ToCharArray(),char.IsControl))Say("Nhập tên vật nuôi từ 1 đến 32 ký tự.");
+   else if(NearPrivatePen(pen)&&pet.pen==pen.id){
+    pet.name=value;namingPet=null;GUI.FocusControl(null);Save();Say("Đã đặt tên "+value+".");
+   }
+  }
+  if(GUILayout.Button("Hủy")){namingPet=null;GUI.FocusControl(null);}
+  GUILayout.EndHorizontal();
+ }
  void InitializePrivateRanch(){
+  namingPet=petDraft=null;
   var rules=Content.Json<RanchRules>("ranch-rules.json");
   RestoreRanchCapture(rules,State.privateRanch);
   PrivateRanch=new SourceRanchProduction(rules,State.privateRanch??new RanchProductionSave{lastDay=State.day});
@@ -145,6 +166,7 @@ namespace Fixcel25D {public partial class PixelGame {
    foreach(var a in group){
     GUILayout.Label(a.name+" · Thuần hóa "+a.taming+"%"+(State.day-a.born<2?" · Con non":"")+" · No "+a.hunger+"% · Nước "+a.thirst+"% · Thân thiện "+a.friendship+"% · "+string.Join(", ",Array.ConvertAll(r.Rule(a).food,id=>Catalog.Name(id))));
     if(!near)continue;
+    DrawPetName(a,p);
     GUILayout.BeginHorizontal();
     string action=GUILayout.Button("Cho ăn")?"feed":null;
     if(GUILayout.Button("Cho uống"))action="water";
