@@ -134,7 +134,7 @@ namespace Fixcel25D {
    if(tool?.item!="stone_hammer"||tool.durability<=0)return "Cầm búa đá còn độ bền để sửa.";
    if(State.stamina<3)return "Chưa đủ thể lực.";
    if(!Bag.Pay(new[]{new Ingredient{id="wood",count=2},new Ingredient{id="stone",count=1}}))return "Cần 2 gỗ và 1 đá cho một lượt sửa.";
-   b.condition=Math.Min(100,health+25);State.stamina-=3;Bag.Wear(tool.uid,1);Save();
+   b.condition=Math.Min(100,health+25);State.stamina-=3;Bag.Wear(tool.uid,1);BeginPanelWork("build",b.x,b.z);Save();
    return "Đã sửa "+RepairName(b)+" · độ bền "+b.condition+"%.";
   }
   readonly List<(PlacedStation target,double distance)> repairRows=new();

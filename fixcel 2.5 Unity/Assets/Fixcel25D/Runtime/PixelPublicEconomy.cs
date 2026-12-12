@@ -153,7 +153,12 @@ namespace Fixcel25D {public partial class PixelGame {
      if(dest==p||dest.kind!=p.kind||!NearPrivatePen(dest))continue;
      if(GUILayout.Button("Chuyển tới "+Math.Round(dest.x)+", "+Math.Round(dest.z)))Say(MovePrivateAnimal(a,p,dest));
     }
-    if(action!=null){Say(r.CareFor(a,action,State.day,Bag));Save();}
+    if(action!=null){
+     double hunger=a.hunger,taming=a.taming;
+     Say(r.CareFor(a,action,State.day,Bag));
+     if(action=="feed"&&(a.hunger>hunger||a.taming>taming))BeginPanelWork("feed",p.x,p.z);
+     Save();
+    }
     GUILayout.EndHorizontal();
    }
    GUILayout.EndVertical();
