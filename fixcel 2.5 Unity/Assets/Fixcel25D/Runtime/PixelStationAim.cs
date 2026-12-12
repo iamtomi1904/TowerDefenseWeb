@@ -2,7 +2,9 @@ using System.Collections.Generic;using UnityEngine;
 namespace Fixcel25D{public partial class PixelGame{
  string stationAimUid;Vector3? stationLineFrom;int stationAimRotation;GameObject stationAimRoot;Material stationAimMaterial;readonly List<LineRenderer> stationAimLines=new List<LineRenderer>();StationPlacementPreview stationPreview;
  public bool StationAiming=>stationAimUid!=null||constructionAimKind!=null;
- public bool BeginStationPlacement(string uid){var item=Bag.Find(uid);if(OutsideUnavailable||State.health<=0||item==null||string.IsNullOrEmpty(Catalog.Item(item.item)?.stationId))return false;CancelStationPlacement();CancelRootBridgePlacement();stationAimUid=uid;stationAimRotation=0;Panel=false;Say("Chọn ô · R xoay · kéo chuột để đặt hàng · chuột phải / Esc hủy.");return true;}
+ public bool BeginStationPlacement(string uid){
+  if(Indoors)return BeginIndoorPlacement(uid);
+  var item=Bag.Find(uid);if(OutsideUnavailable||State.health<=0||item==null||string.IsNullOrEmpty(Catalog.Item(item.item)?.stationId))return false;CancelStationPlacement();CancelRootBridgePlacement();stationAimUid=uid;stationAimRotation=0;Panel=false;Say("Chọn ô · R xoay · kéo chuột để đặt hàng · chuột phải / Esc hủy.");return true;}
  public int StationPlacementRotation=>stationAimRotation;
  public void RotateStationPlacement(){if(StationAiming&&(movingStation==null||CanRotateStation(movingStation)))stationAimRotation=(stationAimRotation+1)%4;}
  public void CancelStationPlacement(){constructionAimKind=null;movingStation=null;stationAimUid=null;stationLineFrom=null;stationPreview=null;if(stationAimRoot)RuntimeObjects.Release(stationAimRoot);if(stationAimMaterial)RuntimeObjects.Release(stationAimMaterial);stationAimRoot=null;stationAimMaterial=null;stationAimLines.Clear();}
