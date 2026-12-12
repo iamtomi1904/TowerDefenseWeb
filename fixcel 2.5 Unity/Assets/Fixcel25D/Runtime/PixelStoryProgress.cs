@@ -10,7 +10,8 @@ namespace Fixcel25D {
    Include("main:01_ember","stele","ember");Include("main:02_village","elder");Include("main:03_roof","roof");Include("main:04_spirits","spirits");Include("main:05_circle","circle");Include("main:06_shards");Include("main:07_charter","charter");Include("main:08_rot","rot");Include("main:09_dream","dream");Include("main:10_heart","heart");Include("main:11_second_light","second_light");
    var shards=completed.Contains("main:06_shards")?new[]{1,2,3}:Array.Empty<int>();return new QuestProgressSave{completed=new List<string>(completed).ToArray(),events=events.ToArray(),shards=shards,sideDone=state?.chapterUnlocks?.sideDone??Array.Empty<string>()};
   }
-  void InitializeStoryProgress(){InitializeSettlement();NormalizeWhispers();LeyBalance=new SourceLeyBalance();LeyBalance.Restore(State.leyBalance);StoryProgress=new SourceQuestProgress(Content.Json<StoryProgressDefinitions>("story-progress.json"));StoryProgress.Restore(State.questProgress??MigrateLegacyQuestProgress(State));tutorialDone.Clear();foreach(var id in State.tutorialDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id))tutorialDone.Add(id);State.chapterUnlocks??=new ChapterUnlockState();foreach(var id in State.chapterUnlocks.sideDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.side,s=>s.id==id))StoryProgress.SideDone.Add(id);storyLines=null;SyncStoryUnlocks();CaptureStoryProgress();}
+  ResourceNode[] journalLotus;
+  void InitializeStoryProgress(){journalLotus=null;InitializeSettlement();NormalizeWhispers();LeyBalance=new SourceLeyBalance();LeyBalance.Restore(State.leyBalance);StoryProgress=new SourceQuestProgress(Content.Json<StoryProgressDefinitions>("story-progress.json"));StoryProgress.Restore(State.questProgress??MigrateLegacyQuestProgress(State));tutorialDone.Clear();foreach(var id in State.tutorialDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id))tutorialDone.Add(id);State.chapterUnlocks??=new ChapterUnlockState();foreach(var id in State.chapterUnlocks.sideDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.side,s=>s.id==id))StoryProgress.SideDone.Add(id);storyLines=null;SyncStoryUnlocks();CaptureStoryProgress();}
   void CaptureStoryProgress(){if(StoryProgress==null||State==null)return;State.leyBalance=LeyBalance.Snapshot();State.questProgress=StoryProgress.Snapshot();State.completedQuests=State.questProgress.completed;State.tutorialDone=new List<string>(tutorialDone).ToArray();State.chapterUnlocks.sideDone=State.questProgress.sideDone;}
   public void MarkTutorialProgress(string id){if(StoryProgress==null||!Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id)||!tutorialDone.Add(id))return;AdvanceStoryProgress();}
   void UpdateStoryTutorial(){if(StoryProgress==null)return;if(WebMath.Hypot(Position.x-2.4,Position.z-2.4)>5)MarkTutorialProgress("move");if(Craft.Stations.Exists(s=>string.IsNullOrEmpty(s.room)&&s.kind=="workbench"&&!s.unavailable))MarkTutorialProgress("bench");if(Bag.GearCount>0)MarkTutorialProgress("tool");}
@@ -300,6 +301,115 @@ namespace Fixcel25D {
    }
    return false;
   }
+  void DrawSideObjective(StoryQuestDefinition quest){
+   void Point(string text,double x,double z){
+    if(GUILayout.Button($"{text} · Bản đồ ({x:0}, {z:0})"))ShowJournalPoint(x,z);
+   }
+   void Count(string text,int have,int need){
+    GUILayout.Label((have>=need?"✓ ":"◇ ")+text+" · "+have+"/"+need,label);
+   }
+   int night=Math.Max(0,State.day-(State.hour<6?1:0));
+   var player=Indoors?interiorReturn:Position;
+   switch(quest.id){
+    case "side:herbs":
+    case "side:smith":
+    case "side:fisher":{
+     if(quest.id=="side:fisher"){
+      Count("Cá chép tự câu",State.carpCatches,5);
+      Count("Cá trê tự câu",State.catfishCatches,1);
+     }
+     foreach(var entry in SideDeliveryCost(quest.id))
+      Count(Catalog.Name(entry.id)+" trong túi",Bag.Count(entry.id),entry.count);
+     var npc=Array.Find(villageEndpoints.npcs,n=>VillageSideId(n)==quest.id);
+     if(npc==null)break;
+     Point(npc.name,npc.x,npc.z);
+     return;
+    }
+    case "side:hunter_lost":
+     if(!State.hunterTrail)break;
+     Point("Cửa hang sói",270,300);
+     return;
+    case "side:alpha_wolf":
+    case "side:moongate":{
+     bool gate=quest.id=="side:moongate";
+     var recorded=State.constellationDays??Array.Empty<int>();
+     if(gate)Count("Chòm sao đã ghi",recorded.Length,3);
+     if(LunarRules.FullMoon(State.day,State.hour)&&(!gate||Array.IndexOf(recorded,night)<0))
+      GUILayout.Label("Trăng tròn · còn thời gian đến 05:00.",label);
+     else{
+      int d=State.day;
+      while(LunarRules.Phase(d)!=3||gate&&Array.IndexOf(recorded,d)>=0)d++;
+      GUILayout.Label("Đêm trăng tròn tiếp theo · ngày "+d+" lúc 19:00",label);
+     }
+     if(!gate)break;
+     Point("Cổng Nguyệt",-200,-420);
+     return;
+    }
+    case "side:moon_lotus":{
+     GUILayout.Label(State.hour>=22||State.hour<2?"Sen đang trong giờ nở.":"Chờ từ 22:00 đến trước 02:00.",label);
+     journalLotus??=Array.FindAll(World.Data.resources,n=>n.item=="moon_lotus"&&n.space=="outside");
+     ResourceNode nearest=null;
+     double best=double.MaxValue;
+     foreach(var node in journalLotus){
+      resources.TryGetValue(node.id,out var state);
+      if(!SourceChapterResourceTime.Visible(node,state,State.day,State.hour))continue;
+      double distance=WebMath.Hypot(player.x-node.x,player.z-node.z);
+      if(distance<best){best=distance;nearest=node;}
+     }
+     if(nearest!=null){Point("Sen Trăng",nearest.x,nearest.z);return;}
+     break;
+    }
+    case "side:beaver_dam":
+     if(State.damChoice==null)Point("Đập Hải Ly",176,28);
+     else{
+      GUILayout.Label("Vào hang và khai thác một mỏ để hoàn thành.",label);
+      Point("Cửa hang đã lộ",176,SourceDamWater.Z(State.damChoice));
+     }
+     return;
+    case "side:tower_diary":{
+     if(worldSitesView!=null)foreach(var ruin in worldSitesView.Sites){
+      if(ruin.kind!="ruin"||Array.IndexOf(State.lootedSites??Array.Empty<string>(),ruin.id)>=0)continue;
+      Point("Tàn tích chưa tìm kiếm gần đây",ruin.x,ruin.z);
+      return;
+     }
+     if(TowerPuzzle.CacheOpened){GUILayout.Label("Tìm thêm tàn tích chưa mở trong rừng.",label);return;}
+     break;
+    }
+    case "side:fireflies":
+     GUILayout.Label(State.weather!="clear"?"Cần trời quang.":"Trời quang · bắt từ 19:00 đến trước 05:00.",label);
+     for(int i=0;i<12;i++)if(FireflyAvailable(i)){
+      var f=FireflyPoint(i);Point("Đom đóm đêm nay",f.x,f.y);return;
+     }
+     Point("Bãi đom đóm",116,80);
+     return;
+    case "side:bridge":
+     Count("Đá",Bag.Count("stone"),20);
+     Count("Ván",Bag.Count("plank"),10);
+     Point("Đầu Cầu Đá Cổ",SourceOldBridge.X,SourceOldBridge.Z+(player.z<SourceOldBridge.Z?-1:1)*SourceOldBridge.HalfLength);
+     return;
+    case "side:whisper":{
+     int heard=State.whispers?.Length??0;
+     Count("Lời thì thầm",heard,7);
+     GUILayout.Label(heard>=6&&!StoryProgress.Completed.Contains("main:09_dream")?"Hoàn thành Giấc Mơ Rễ để nghe lời cuối.":State.whisperDay==night?"Đêm này đã nghe. Hãy trở lại đêm khác.":"Lắng nghe từ 20:00 đến trước 04:00.",label);
+     break;
+    }
+    case "side:petrified":{
+     var memories=State.petrified??Array.Empty<int>();
+     Count("Ký ức đã nghe",memories.Length,5);
+     Count("Nhựa Lam",Bag.Count("lam_sap"),Math.Max(0,5-memories.Length));
+     for(int i=0;i<GardenMemories.memories.Length;i++)if(Array.IndexOf(memories,i)<0){
+      var m=GardenMemories.memories[i];Point("Người Hóa Mộc "+(i+1),m.x,m.z);return;
+     }
+     break;
+    }
+    case "side:floating":
+     Count("Bậc đá đã vượt",FloatingPuzzle.Step,7);
+     Point("Đá cộng hưởng",219,-311);
+     return;
+   }
+   var site=Array.Find(World.Sites,v=>v.code==quest.target||v.id==quest.target);
+   if(site!=null)Point(site.name,site.x,site.z);
+  }
   void DrawJournalQuests(){
    if(CurrentTutorial!=null){
     GUILayout.Label(CurrentTutorial.title,title);
@@ -325,6 +435,7 @@ namespace Fixcel25D {
     bool done=StoryProgress.SideDone.Contains(q.id);
     GUILayout.Label((done?"✓ ":"◇ ")+q.title);
     GUILayout.Label(q.text,label);
+    if(!done)DrawSideObjective(q);
     switch(q.id){
      case "side:hunter_lost" when State.hunterTrail:
       GUILayout.Label("Trang cuối của Khải · “Nếu tìm chiếc cung này, hãy lần sang sườn đông Đồi Sói.”",label);
