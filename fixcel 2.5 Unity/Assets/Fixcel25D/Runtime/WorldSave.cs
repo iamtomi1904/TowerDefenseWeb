@@ -23,6 +23,16 @@ namespace Fixcel25D {
   const int CurrentVersion=2;
   public static string Root=>Path.Combine(Application.persistentDataPath,"Fixcel25D","worlds");
   public static string FileName(int slot){if(slot<0||slot>2)throw new ArgumentOutOfRangeException(nameof(slot));return Path.Combine(Root,"world-"+(slot+1)+".json");}
+  // Compare the same four candidates shown by the menu immediately before committing.
+  public static string SlotStamp(int slot){
+   string path=FileName(slot);
+   var stamp=new StringBuilder();
+   foreach(string suffix in new[]{"",".bak",".tmp",".pending"}){
+    var info=new FileInfo(path+suffix);
+    if(info.Exists)stamp.Append(suffix).Append(':').Append(info.Length).Append(':').Append(info.LastWriteTimeUtc.Ticks).Append('|');
+   }
+   return stamp.ToString();
+  }
   public static bool HasFiles(int slot){
    var p=FileName(slot);
    return File.Exists(p)||File.Exists(p+".bak")||File.Exists(p+".tmp")||File.Exists(p+".pending");
@@ -74,7 +84,7 @@ namespace Fixcel25D {
    if(s.questProgress!=null){if(s.questProgress.version==0)s.questProgress.version=1;if(s.questProgress.version!=1)return false;s.questProgress.events??=Array.Empty<string>();s.questProgress.completed??=Array.Empty<string>();s.questProgress.sideDone??=Array.Empty<string>();s.questProgress.shards??=Array.Empty<int>();}
    return s.version==CurrentVersion;
   }
-  public static bool Write(int slot,WorldSave save){
+  public static bool Write(int slot,WorldSave save,string creationStamp=null){
    if(slot<0||slot>2||save==null)return false;
    string previous=save.savedAt;
    bool committed=false;
@@ -87,12 +97,26 @@ namespace Fixcel25D {
     string file=FileName(slot);
     bool recovering=save.recoverySlot==slot&&!string.IsNullOrEmpty(save.recoverySource);
     // Keep the only readable copy intact, even if the session came from a staging file.
-    string stage=file+(recovering&&save.recoverySource==".pending"?".tmp":".pending");
+    string stage=creationStamp!=null?file+".creating":file+(recovering&&save.recoverySource==".pending"?".tmp":".pending");
     using(var stream=new FileStream(stage,FileMode.Create,FileAccess.Write,FileShare.None)){
      stream.Write(bytes,0,bytes.Length);
      stream.Flush(true);
     }
-    if(File.Exists(file))File.Replace(stage,file,recovering?null:file+".bak");
+    if(creationStamp!=null){
+     if(SlotStamp(slot)!=creationStamp)return false;
+     // Never rotate the displaced world into the new world's recovery slot.
+     if(creationStamp.Length==0)File.Move(stage,file);
+     else if(File.Exists(file))File.Replace(stage,file,null);
+     else File.Move(stage,file);
+     committed=true;
+     try{
+      File.Copy(file,stage,true);
+      if(File.Exists(file+".bak"))File.Replace(stage,file+".bak",null);
+      else File.Move(stage,file+".bak");
+     }catch(IOException e){Debug.LogWarning("Initial backup: "+e.Message);}
+      catch(UnauthorizedAccessException e){Debug.LogWarning("Initial backup: "+e.Message);}
+    }
+    else if(File.Exists(file))File.Replace(stage,file,recovering?null:file+".bak");
     else File.Move(stage,file);
     committed=true;
     save.recoverySource=null;save.recoverySlot=-1;
