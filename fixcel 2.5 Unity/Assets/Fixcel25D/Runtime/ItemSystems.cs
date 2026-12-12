@@ -88,12 +88,16 @@ namespace Fixcel25D {
             if(!PayCraftCost(cost,p))return "Chưa đủ nguyên liệu.";
             Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,space=string.IsNullOrEmpty(ActiveRoom)?"outside":"room:"+ActiveRoom,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
         }
+        float CraftRate(PlacedStation station,CraftJob job){
+            if(station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room))return 1.5f;
+            return job.space=="outside"&&station?.kind=="campfire"&&Weather=="rain"?.5f:1;
+        }
         public void Tick(float dt){
             var budget=new Dictionary<string,float>();
             foreach(var job in Jobs.ToArray()){
                 var recipe=bag.Catalog.Recipe(job.recipe);if(recipe==null)continue;PlacedStation station=null;if(!string.IsNullOrEmpty(job.station)){station=Stations.Find(s=>s.uid==job.station);if(station==null)continue;}
                 string key=string.IsNullOrEmpty(job.station)?"construction":job.station;float available=budget.TryGetValue(key,out var left)?left:dt;
-                float rate=station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room)?1.5f:job.space=="outside"&&recipe.station=="campfire"&&Weather=="rain"?.5f:1;float elapsed=Mathf.Min(available,Mathf.Max(0,job.remaining)/rate);if(station!=null&&Heated(station.kind)){var consumed=SourceStationFuel.Consume(station.fuel,elapsed);elapsed=(float)consumed.elapsed;station.fuel=(float)consumed.remaining;}
+                float rate=CraftRate(station,job);float elapsed=Mathf.Min(available,Mathf.Max(0,job.remaining)/rate);if(station!=null&&Heated(station.kind)){var consumed=SourceStationFuel.Consume(station.fuel,elapsed);elapsed=(float)consumed.elapsed;station.fuel=(float)consumed.remaining;}
                 job.remaining-=elapsed*rate;budget[key]=available-elapsed;
                 var output=recipe.output??new[]{new Ingredient{id=job.recipe,count=recipe.count}};if(job.remaining<=.0001f&&(OutputLoot!=null||bag.CanReceive(output))){DeliverCraftOutput(job,output);Jobs.Remove(job);}
             }

@@ -295,6 +295,40 @@ namespace Fixcel25D {
    }
    if(selected<0||Bag.Slots[selected]==null)return;var item=Bag.Slots[selected];var d=Catalog.Item(item.item);GUILayout.Label(d.name+" • "+d.description,label);DrawGearComparison(item);GUILayout.Label("Cấp "+Bag.Progress.level+" • XP "+Bag.Progress.xp+" • Điểm kỹ năng "+Bag.Progress.skillPoints);GUILayout.BeginHorizontal();if(Bag.IsGear(item)&&!string.IsNullOrEmpty(d.slot)&&GUILayout.Button(Bag.Equipped(item.uid)?"Tháo":"Trang bị"))ToggleWornItem(item);if(GUILayout.Button("Cầm"))Held=item.item;if(Farm?.Definition(item.item)!=null&&GUILayout.Button("Gieo hạt"))SelectFarmSeed(item.item);if((item.item=="compost"||item.item=="rich_compost")&&GUILayout.Button("Bón phân"))UseConsumableItem(item.item);if(GUILayout.Button("Ăn / uống"))UseConsumableItem(item.item);if(item.item=="glass_bottle"&&GUILayout.Button("Nạp nước sạch vào bình"))RefillCarriedWater();if(!string.IsNullOrEmpty(d.stationId)&&GUILayout.Button(Indoors?"Đặt trong phòng":"Chọn vị trí đặt trạm"))BeginStationPlacement(item.uid);if(GUILayout.Button("Vứt 1"))Say(Loot.Discard(item.uid,1,Position,CurrentLootSpace));if(GUILayout.Button("Vứt chồng"))Say(Loot.Discard(item.uid,item.count,Position,CurrentLootSpace));GUILayout.EndHorizontal();GUILayout.BeginHorizontal();for(int n=0;n<9;n++){int k=n;if(GUILayout.Button("Gán "+(n+1)))BindQuickSlot(k,item.uid);}GUILayout.EndHorizontal();}
   StationFuelDefinitions craftFuel;
+  PlacedStation chosenFurnace;
+  void DrawNearbyFurnaces(){
+   if(InCave||InDream)return;
+   var pos=Position;
+   var nearest=Craft.FuelTarget(pos,craftFuel);
+   if(nearest==null){chosenFurnace=null;return;}
+   if(chosenFurnace!=null&&Craft.FuelTarget(pos,craftFuel,chosenFurnace.uid)!=chosenFurnace)chosenFurnace=null;
+   var target=chosenFurnace??nearest;
+   var required=Craft.BurnSecondsNeeded(target);
+   var missing=Math.Ceiling(Math.Max(0,required-target.fuel));
+   GUILayout.BeginHorizontal();
+   GUILayout.Label($"{Catalog.StationName(target.kind)} ({target.x:0.#}, {target.z:0.#}) · còn {Math.Ceiling(target.fuel)}s · đơn cần {Math.Ceiling(required)}s"+(missing>0?$" · thiếu {missing}s":""),label);
+   PlacedStation first=null,next=null;
+   bool after=false;
+   foreach(var s in Craft.Stations){
+    if(s.unavailable||(s.room??"")!=(Craft.ActiveRoom??"")||Array.IndexOf(craftFuel.heatStations,s.kind)<0||WebMath.Hypot(s.x-pos.x,s.z-pos.z)>=5)continue;
+    first??=s;
+    if(after){next=s;break;}
+    after=s==target;
+   }
+   next??=first;
+   if(next!=null&&next!=target&&GUILayout.Button("Đổi lò",GUILayout.Width(85)))chosenFurnace=next;
+   if(chosenFurnace!=null&&GUILayout.Button("Gần nhất",GUILayout.Width(90)))chosenFurnace=null;
+   GUILayout.EndHorizontal();
+   GUILayout.BeginHorizontal();
+   bool enabled=GUI.enabled;
+   foreach(var fuel in craftFuel.fuels){
+    int count=Bag.Count(fuel.id);
+    GUI.enabled=enabled&&count>0&&target.fuel<1800&&State.health>0;
+    if(GUILayout.Button($"{fuel.label} ×{count} (+{fuel.seconds}s)"))FuelStation(fuel.id,target.uid);
+   }
+   GUI.enabled=enabled;
+   GUILayout.EndHorizontal();
+  }
   Vector2 queueScroll;
   bool readyRecipesOnly;
   string CraftMaterials(Ingredient[] cost){
@@ -358,9 +392,7 @@ namespace Fixcel25D {
    SyncInteriorCraftStations();
    craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
    if(GUILayout.Button("Lấy nước vào bể gần đây"))FillNearbyWaterVat();
-   GUILayout.BeginHorizontal();
-   foreach(var fuel in craftFuel.fuels)if(GUILayout.Button("Tiếp "+fuel.label))LoadNearbyStationFuel(fuel.id);
-   GUILayout.EndHorizontal();
+   DrawNearbyFurnaces();
    if(GUILayout.Button("Sửa trang bị tại trạm gần đây"))RepairEquipmentAtStation();
    GUILayout.BeginHorizontal();
    GUI.SetNextControlName("AdventureText");
