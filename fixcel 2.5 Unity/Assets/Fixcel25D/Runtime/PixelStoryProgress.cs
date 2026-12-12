@@ -162,6 +162,17 @@ namespace Fixcel25D {
     if(Magic.Runes.Contains(SourceMagicState.RuneIds[i]))GUILayout.Label(JournalRuneNames[i],title);
    GUILayout.Label("Kết hợp ấn, môi chất và vật dẫn. Cần hiểu công thức trước khi thi triển.",label);
   }
+  void RestoreMissingStoryDrops(){
+   // SpawnQuest deduplicates by quest ID, preserving existing drop positions.
+   void Recover(string key,double x,double z){
+    if(!Loot.Model.Items.Exists(i=>i.quest==key))
+     Loot.Model.SpawnQuest(key,x,World.Height((float)x,(float)z),z,"outside");
+   }
+   if(TowerPuzzle.Solved&&TowerPuzzle.CacheOpened&&!StoryProgress.Shards.Contains(1))
+    Recover("seal_shard_1",TowerPuzzle.Definition.chest.x,TowerPuzzle.Definition.chest.z);
+   if(EelEncounter.Defeated&&!StoryProgress.Shards.Contains(2))Recover("seal_shard_2",-252,84);
+   if(RotEncounter.Defeated&&!StoryProgress.Events.Contains("rot"))Recover("item_white_mask",-458,474);
+  }
   // A quest can have several independent destinations, or move as the player progresses.
   bool DrawMainObjectives(string id){
    void Check(bool done,string text)=>GUILayout.Label((done?"✓ ":"◇ ")+text,label);
@@ -174,6 +185,30 @@ namespace Fixcel25D {
      Check(story.Events.Contains("stele"),"Đọc bia Ấn Văn");
      Check(story.Events.Contains("ember"),"Chạm Tàn Lửa");
      break;
+    case "main:02_village":{
+     var elder=Array.Find(villageEndpoints.npcs,n=>n.town=="town:origin"&&n.role=="elder");
+     if(elder==null)break;
+     Point("Gặp Già Lau · nhấn G để trò chuyện",elder.x,elder.z);
+     return true;
+    }
+    case "main:03_roof":{
+     Check(Housing.Reputation>=10,"Uy tín mua nhà · "+Housing.Reputation+"/10");
+     HouseDoor cheapest=null;
+     foreach(var h in houseDoors.doors){
+      if(h.profile=="residents"||h.profile=="cellar"||h.tier<1)continue;
+      if(cheapest==null||h.tier<cheapest.tier||h.tier==cheapest.tier&&
+       WebMath.Hypot(h.x-Position.x,h.z-Position.z)<WebMath.Hypot(cheapest.x-Position.x,cheapest.z-Position.z))cheapest=h;
+     }
+     if(cheapest!=null){
+      int price=cheapest.tier*180;
+      Check(Housing.Wallet>=price,"Tiền mua nhà · "+Housing.Wallet+"/"+price+" đồng");
+      Point("Vào "+cheapest.label+" · mở mục Nhà",cheapest.x,cheapest.z);
+     }
+     GUILayout.Label("Hoặc tự xây nhà, không cần uy tín mua nhà.",label);
+     foreach(var project in Construction.Projects)if(project.kind=="house")
+      Point("Móng nhà · giai đoạn "+(project.phase+1)+"/"+project.phases.Length,project.x,project.z);
+     return true;
+    }
     case "main:04_spirits":
      if(!story.Events.Contains("knock")){
       GUILayout.Label("Ở trong nhà hoặc gần nhà của bạn từ 20 giờ đến trước 4 giờ để nghe tiếng gõ.",label);
@@ -187,6 +222,13 @@ namespace Fixcel25D {
       return true;
      }
      GUILayout.Label("Đã theo đủ ba ma trơi · Giai điệu hoàn thành "+SpiritBells.Round+"/3",label);
+     break;
+    case "main:05_circle":
+     if(!RootMural.Solved){
+      GUILayout.Label("Giữ G bên từng nấm rễ trong 2 giây · "+Array.FindAll(RootMural.Lit,v=>v).Length+"/3",label);
+      Point("Cửa Hang Rễ Cổ",16,-6);
+     }else GUILayout.Label("Bích họa · Mầm → Rễ → Thạch → Thủy → Mầm → Phong → Môn",label);
+     GUILayout.Label("Đá đã đánh đúng · "+StoneCircle.Cursor+"/7",label);
      break;
     case "main:06_shards":
      GUILayout.Label("Đã nhặt "+story.Shards.Count+"/3 mảnh · Có thể tìm theo bất kỳ thứ tự nào.",label);
@@ -209,6 +251,25 @@ namespace Fixcel25D {
      Check(Craft.Stations.Exists(b=>b.kind=="rune_pillar"&&string.IsNullOrEmpty(b.room)),"Dựng Trụ Ấn ngoài trời");
      Check(Magic.Runes.Contains("mam")&&Magic.Runes.Count>=2,"Hiểu Ấn Mầm và một ấn khác");
      break;
+    case "main:08_rot":{
+     var mask=Loot.Model.Items.Find(i=>i.quest=="item_white_mask");
+     if(mask!=null){Point("Nhặt Mặt Nạ Trắng",mask.x,mask.z);return true;}
+     if(PurifyPillars.Solved){
+      GUILayout.Label(RotBossStatus,label);
+      Point("Vua Slime Mục",RotEncounter.Boss?.x??-458,RotEncounter.Boss?.z??474);
+      return true;
+     }
+     int need=Array.FindAll(PurifyPillars.Lit,v=>!v).Length;
+     GUILayout.Label("Đốt rễ đen bằng đuốc đang cháy hoặc Ánh Lam. Mỗi cột cần 1 Nhựa Lam.",label);
+     Check(Bag.Count("lam_sap")>=need,"Nhựa Lam trong túi · "+Bag.Count("lam_sap")+"/"+need);
+     if(Bag.Count("lam_sap")<need)Point("Tìm Nhựa Lam ở Hang Rễ Cổ",16,-6);
+     for(int i=0;i<3;i++){
+      string name="Cột "+(i+1);
+      if(PurifyPillars.Lit[i])Check(true,name+" đã sáng");
+      else Point(name+(PurifyPillars.Burned[i]?" · Dâng Nhựa Lam":" · Đốt rễ đen"),purifyPoints[i].x,purifyPoints[i].z);
+     }
+     return true;
+    }
     case "main:09_dream":
      if(SourceMemoryDream.FullMoon(State.day,State.hour))GUILayout.Label("Đang là đêm trăng tròn · đến bàn đá trước 5 giờ.",label);
      else{
