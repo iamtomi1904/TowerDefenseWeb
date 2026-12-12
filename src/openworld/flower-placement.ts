@@ -1,13 +1,14 @@
+import {inMoonGateGarden} from './moon-gate-garden-plan.ts';
 import {oldBridgeVegetation} from './chapter-crossings.ts';
 import {FLOWER_FIELDS,flowersPerTile,type FlowerFieldSpec,type FlowerNoise} from './flower-density.ts';
 import {originVillageClear} from './village-clearance.ts';
-import {fallsVegetation} from './chapter-waterworks.ts';
+import {inSilverLake,fallsVegetation} from './chapter-waterworks.ts';
 export interface FlowerTerrain{biomeAt?(x:number,z:number,y?:number):{id:string};seed:number;groundHeightAt?(x:number,z:number):number;heightAt(x:number,z:number):number;waterLevelAt(x:number,z:number):number;slopeAt(x:number,z:number):number}
 /** Floating lotus stays on the surface; reeds and submerged grass remain rooted in the bed. */
 export function flowerPlantY(art:string,field:FlowerTerrain,x:number,z:number){return art==='nature_moon_lotus'||art==='nature_moon_lotus_bud'?field.waterLevelAt(x,z)+.035:(field.groundHeightAt?.(x,z)??field.heightAt(x,z));}
 /** Shared by the renderer and data review: the strongest patch owns a point in each plant layer. */
 export function flowerPlacementAllowed(spec:FlowerFieldSpec,field:FlowerTerrain,noise:FlowerNoise,x:number,z:number){
- const own=flowersPerTile(spec,x,z,noise);if(FLOWER_FIELDS.some(s=>s!==spec&&(s.category??'flowers')===(spec.category??'flowers')&&Math.hypot(x-s.cx,z-s.cz)<s.edge&&flowersPerTile(s,x,z,noise)>own))return false;
+ if(inSilverLake(x,z,1.65)||inMoonGateGarden(x,z,1.2))return false;const own=flowersPerTile(spec,x,z,noise);if(FLOWER_FIELDS.some(s=>s!==spec&&(s.category??'flowers')===(spec.category??'flowers')&&Math.hypot(x-s.cx,z-s.cz)<s.edge&&flowersPerTile(s,x,z,noise)>own))return false;
  const y=field.groundHeightAt?.(x,z)??field.heightAt(x,z),water=field.waterLevelAt(x,z),code=spec.code.split(':')[0];
  if(oldBridgeVegetation(x,z)===0||originVillageClear(x,z,field.seed)||(fallsVegetation(x,z)===0&&!(code==='L11'&&spec.category==='aquatic'))||field.slopeAt(x,z)>.85)return false;
  if(field.biomeAt?.(x,z,y).id==='taiga'&&code!=='L16N')return false;

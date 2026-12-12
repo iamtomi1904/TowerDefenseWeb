@@ -8,7 +8,10 @@
       "furn_stone_bench",
       "cooked_meat",
       "furn_fence",
-      "furn_stone_path"
+      "furn_stone_path",
+      "furn_feed_trough",
+      "furn_irrigation_canal",
+      "furn_frost_canopy"
     ],
     [
       "plank",
@@ -70,7 +73,29 @@
       "furn_well",
       "furn_tanning_rack",
       "fishing_rod_good",
-      "compost"
+      "compost",
+      "furn_poultry_coop",
+      "furn_small_hutch",
+      "furn_large_barn",
+      "furn_compost_bin",
+      "furn_town_hall",
+      "furn_village_market",
+      "furn_central_warehouse",
+      "furn_dining_hall",
+      "furn_herbal_clinic",
+      "furn_villager_home",
+      "animal_cage",
+      "furn_pen_gate",
+      "furn_watchtower",
+      "furn_wood_bridge",
+      "furn_stone_bridge",
+      "furn_weapon_shop",
+      "furn_tool_shop",
+      "furn_general_shop",
+      "furn_seed_shop",
+      "furn_church",
+      "furn_barracks",
+      "furn_adventurer_guild"
     ],
     [
       "reed_mat",
@@ -143,7 +168,9 @@
       "tanned_leather",
       "lotus_soup",
       "white_wolf_coat",
-      "hunter_bow_good"
+      "hunter_bow_good",
+      "carrot_soup",
+      "fine_linen"
     ],
     [
       "plant_glue",
@@ -164,7 +191,11 @@
       "steel_pick",
       "steel_sword",
       "copper_ring",
-      "root_staff"
+      "root_staff",
+      "boiled_egg",
+      "warm_milk",
+      "deer_cheese",
+      "house_manor_house"
     ],
     [
       "furn_firefly_jar"
@@ -179,6 +210,9 @@
     "stone_bench",
     "fence",
     "stone_path",
+    "feed_trough",
+    "irrigation_canal",
+    "frost_canopy",
     "bed",
     "chest",
     "weaving_rack",
@@ -192,6 +226,27 @@
     "barrel",
     "well",
     "tanning_rack",
+    "poultry_coop",
+    "small_hutch",
+    "large_barn",
+    "compost_bin",
+    "town_hall",
+    "village_market",
+    "central_warehouse",
+    "dining_hall",
+    "herbal_clinic",
+    "villager_home",
+    "pen_gate",
+    "watchtower",
+    "wood_bridge",
+    "stone_bridge",
+    "weapon_shop",
+    "tool_shop",
+    "general_shop",
+    "seed_shop",
+    "church",
+    "barracks",
+    "adventurer_guild",
     "grinding_stone",
     "glass_furnace",
     "glass_bench",
@@ -202,6 +257,6 @@
     "boundary_stake",
     "firefly_jar"
   ],
-  "available": 321,
+  "available": 359,
   "lockedLater": []
 }

@@ -1,0 +1,105 @@
+{
+  "generator": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "items": [
+    {
+      "id": "guard",
+      "prompt": "Production fine pixel-art game SPRITESHEET, EXACT 8 columns by 4 rows, 32 full-body frames of the SAME character, equally spaced strict rectangular grid, sheet 2:1, truly transparent alpha background. Young ADULT medieval European village guard around 20-25, youthful friendly face, short clearly visible brown hair, NO helmet, NO hat or headgear. Simple everyday light brown leather torso armor over muted sage green long-sleeve tunic, plain trousers and sturdy brown boots, not bulky metal plate. Holds a long wooden SPEAR with small iron spearhead upright in right hand and small round wooden shield in left hand. SPEAR AND SHIELD ONLY, absolutely NO SWORD. Spear fully visible within every cell, enough margin above spearhead. Rows 1/2/3: eight different natural walking frames front three-quarter, right profile, back three-quarter respectively. Row 4: eight idle sentry looking-around and shifting-weight poses with upright spear. Identical face, armor, spear and shield in every frame. Natural aligned neck/head and proportional limbs, soft balanced anatomy. Fine small square pixel clusters at about 128px detail per character, detailed face/hair, crisp stair-step edges, restrained hard material shades, upper-left lighting. Reference image supplies approved fine pixel ART STYLE only. No buildings, text, grid lines, numbers, ground, cast shadows, blur, smooth vector or painterly illustration.",
+      "source": "docs/art-map-upgrade/sources/village-life/guard.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e7039cc4-6f5e-4f36-b2c3-d0d302cc28f1.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "man",
+      "prompt": "Create a PRODUCTION GAME SPRITESHEET, exactly EIGHT COLUMNS and FOUR ROWS, 32 evenly spaced cells in a strict regular rectangular grid. Each cell contains ONE full-body version of the SAME character: ordinary adult medieval European male villager, brown short hair, cream shirt, muted sage green vest, brown trousers and boots, no weapon or quest symbol. Row 1 eight walking frames facing front three-quarter. Row 2 eight walking frames facing right profile. Row 3 eight walking frames facing back three-quarter. Row 4 eight watching and clapping poses facing front three-quarter. Consistent identity, costume, scale and foot baseline in every cell. Each character centered in its cell, occupies 75% of cell height, generous transparent gutter, no clipping or overlap across cells. Character anatomy soft and balanced, detailed face/hair/hands, fine small square pixels at approximately 128px per character, not chunky 32/64px sprites. Crisp pixel art matching the reference's hard stepped edges and restrained material palette; reference is STYLE ONLY, do not draw buildings. Dimetric three-quarter top-front game view, light upper-left, no smooth painted/vector look, no ground shadows. Transparent alpha background everywhere outside characters. NO grid lines, labels, numbers or text. Sheet aspect ratio 2:1.",
+      "source": "docs/art-map-upgrade/sources/village-life/man.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e0c4b953-5145-4273-8265-1f166c35c23d.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "woman",
+      "prompt": "Create a PRODUCTION GAME SPRITESHEET, exactly EIGHT COLUMNS and FOUR ROWS, 32 evenly spaced cells in a strict regular rectangular grid. Each cell contains ONE full-body version of the SAME character: ordinary adult medieval European female villager, chestnut braided hair, cream blouse, muted terracotta skirt with sage apron, brown shoes, no weapon or quest symbol. Row 1 eight walking frames facing front three-quarter. Row 2 eight walking frames facing right profile. Row 3 eight walking frames facing back three-quarter. Row 4 eight watching and clapping poses facing front three-quarter. Consistent identity, costume, scale and foot baseline in every cell. Each character centered in its cell, occupies 75% of cell height, generous transparent gutter, no clipping or overlap across cells. Character anatomy soft and balanced, detailed face/hair/hands, fine small square pixels at approximately 128px per character, not chunky 32/64px sprites. Crisp pixel art matching the reference's hard stepped edges and restrained material palette; reference is STYLE ONLY, do not draw buildings. Dimetric three-quarter top-front game view, light upper-left, no smooth painted/vector look, no ground shadows. Transparent alpha background everywhere outside characters. NO grid lines, labels, numbers or text. Sheet aspect ratio 2:1.",
+      "source": "docs/art-map-upgrade/sources/village-life/woman.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e638e3a0-8d6a-49c7-a90b-6c4f41a25192.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "child",
+      "prompt": "Create a PRODUCTION GAME SPRITESHEET, exactly EIGHT COLUMNS and FOUR ROWS, 32 evenly spaced cells in a strict regular rectangular grid. Each cell contains ONE full-body version of the SAME character: cheerful young medieval village child, short wavy brown hair, simple mustard tunic with green sash, brown shorts and soft shoes, youthful small body and proportionately larger head, fully clothed. Row 1 eight running frames facing front three-quarter. Row 2 eight running frames facing right profile. Row 3 eight running frames facing back three-quarter. Row 4 eight hopscotch poses, one-leg hop, bent knees and balancing arms; same child. Consistent identity, costume, scale and foot baseline in every cell. Each character centered in its cell, occupies 75% of cell height, generous transparent gutter, no clipping or overlap across cells. Character anatomy soft and balanced, detailed face/hair/hands, fine small square pixels at approximately 128px per character, not chunky 32/64px sprites. Crisp pixel art matching the reference's hard stepped edges and restrained material palette; reference is STYLE ONLY, do not draw buildings. Dimetric three-quarter top-front game view, light upper-left, no smooth painted/vector look, no ground shadows. Transparent alpha background everywhere outside characters. NO grid lines, labels, numbers or text. Sheet aspect ratio 2:1.",
+      "source": "docs/art-map-upgrade/sources/village-life/child.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-5b1dd4a5-aa01-485d-acec-95d94149397d.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "bard",
+      "prompt": "Production fine pixel-art GAME SPRITESHEET, EXACT 8 columns x 4 rows =32 equally sized regular cells on TRANSPARENT alpha background, sheet aspect 2:1. The SAME character in every cell: a youthful ADULT male high elf bard around 20-25, ivory fair skin, long silver-white flowing hair, visible long pointed ears, teal eyes, handsome gentle face. Romantic wandering minstrel clothing: loose ivory poet shirt with open collar and wide cuffs, flowing deep teal short cloak swept over one shoulder, fitted sage waistcoat with delicate GOLD embroidery, leather belts, dark fitted trousers and brown riding boots. Elegant adventurous and free-spirited, not stiff formal clothing, no hat or beard. Carries a wooden lute. Rows 1 and 2: SIXTEEN sequential singing and lute-strumming poses with mouth singing, fingers fretting, free flowing cloak and body swaying. Row 3 eight seated resting poses with lute on lap. Row 4 eight walking poses carrying lute. Consistent identity, costume, anatomy, full-body scale and foot baseline. Character and all clothing fit entirely within every cell with generous empty gutters and no overlapping across cells. Approximately 128 native pixels of real fine detail per sprite, clear face and hair and gold embroidery, small square pixel clusters, hard stepped edges, compact shaded palette, light upper-left. Reference image is PIXEL CRAFTSMANSHIP STYLE ONLY, do not draw buildings. No musical notes painted into this sheet: they are a separate runtime effect. No labels, numbers, grid lines, background, ground shadows, glow haze, blur or smooth vector/painterly illustration.",
+      "source": "docs/art-map-upgrade/sources/village-life/bard.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-9803e9c0-1504-44c1-8175-b33c66ae68ef.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "lau",
+      "prompt": "Redraw the referenced named village NPC into a HIGHER DETAIL pixel-art GAME SPRITESHEET. Reference 1 is fine PIXEL STYLE only, reference 2 is the character IDENTITY to preserve. Già Lau, elderly male village elder, long white beard, brown cloth cap, weathered kind face, beige robe with brown belt and boots, tall simple wooden walking staff. Exactly 8 columns x4 rows, regular equal cells, full-body SAME person in every cell, transparent background, aspect2:1. Rows1/2/3: eight sequential natural walk frames respectively front three-quarter, right profile, back three-quarter. Row4: eight sequential work poses speaking gently and gesturing with staff. Keep face, clothing and identity consistent with character reference. Reconstruct real finer details of face, fingers, hair and clothing at approx128 native pixels PER character; do not upscale chunky old pixels. Crisp small square pixel clusters, hard stepped edges, restrained material shades, upper-left light. Natural aligned head/neck/limbs. Entire character including rod/staff stays inside each cell; at least10% empty transparent margin top/sides, consistent feet baseline. No ground, cast shadows, captions, text, grid lines, numbering, smooth painted/vector rendering or buildings.",
+      "source": "docs/art-map-upgrade/sources/village-life/lau.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e0c779fe-4a35-4ca0-8277-ec018b19daff.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "mo",
+      "prompt": "Redraw the referenced named village NPC into a HIGHER DETAIL pixel-art GAME SPRITESHEET. Reference 1 is fine PIXEL STYLE only, reference 2 is the character IDENTITY to preserve. Bà Mơ, adult female village herbalist, olive green hood with brown curls showing, cream blouse, brown apron over green skirt, leather belt with herb pouches, holds a small medicinal herb bundle. Exactly 8 columns x4 rows, regular equal cells, full-body SAME person in every cell, transparent background, aspect2:1. Rows1/2/3: eight sequential natural walk frames respectively front three-quarter, right profile, back three-quarter. Row4: eight sequential work poses mixing medicine with a small mortar and offering an herb bundle. Keep face, clothing and identity consistent with character reference. Reconstruct real finer details of face, fingers, hair and clothing at approx128 native pixels PER character; do not upscale chunky old pixels. Crisp small square pixel clusters, hard stepped edges, restrained material shades, upper-left light. Natural aligned head/neck/limbs. Entire character including rod/staff stays inside each cell; at least10% empty transparent margin top/sides, consistent feet baseline. No ground, cast shadows, captions, text, grid lines, numbering, smooth painted/vector rendering or buildings.",
+      "source": "docs/art-map-upgrade/sources/village-life/mo.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-43f3f929-fa3a-4e94-bc4d-9ad43aaf8b75.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "dong",
+      "prompt": "Redraw the referenced named village NPC into a HIGHER DETAIL pixel-art GAME SPRITESHEET. Reference 1 is fine PIXEL STYLE only, reference 2 is the character IDENTITY to preserve. Đồng, sturdy adult male blacksmith, short dark hair, short beard, brick-red rolled-sleeve shirt, brown leather apron, dark trousers and boots, small smith hammer at belt. Exactly 8 columns x4 rows, regular equal cells, full-body SAME person in every cell, transparent background, aspect2:1. Rows1/2/3: eight sequential natural walk frames respectively front three-quarter, right profile, back three-quarter. Row4: eight sequential work poses hammering rhythmically with a hand hammer. Keep face, clothing and identity consistent with character reference. Reconstruct real finer details of face, fingers, hair and clothing at approx128 native pixels PER character; do not upscale chunky old pixels. Crisp small square pixel clusters, hard stepped edges, restrained material shades, upper-left light. Natural aligned head/neck/limbs. Entire character including rod/staff stays inside each cell; at least10% empty transparent margin top/sides, consistent feet baseline. No ground, cast shadows, captions, text, grid lines, numbering, smooth painted/vector rendering or buildings.",
+      "source": "docs/art-map-upgrade/sources/village-life/dong.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-0cac7dbd-cf63-41d4-8440-e8c08a727dbc.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "chai",
+      "prompt": "Redraw the referenced named village NPC into a HIGHER DETAIL pixel-art GAME SPRITESHEET. Reference 1 is fine PIXEL STYLE only, reference 2 is the character IDENTITY to preserve. Lão Chài, elderly male fisherman, weathered kind face and white beard, worn broad straw fishing hat, simple brown and beige clothing with fishing satchel and boots, slim bamboo fishing rod. Exactly 8 columns x4 rows, regular equal cells, full-body SAME person in every cell, transparent background, aspect2:1. Rows1/2/3: eight sequential natural walk frames respectively front three-quarter, right profile, back three-quarter. Row4: eight sequential work poses checking a fishing line and holding his fishing rod. Keep face, clothing and identity consistent with character reference. Reconstruct real finer details of face, fingers, hair and clothing at approx128 native pixels PER character; do not upscale chunky old pixels. Crisp small square pixel clusters, hard stepped edges, restrained material shades, upper-left light. Natural aligned head/neck/limbs. Entire character including rod/staff stays inside each cell; at least10% empty transparent margin top/sides, consistent feet baseline. No ground, cast shadows, captions, text, grid lines, numbering, smooth painted/vector rendering or buildings.",
+      "source": "docs/art-map-upgrade/sources/village-life/chai.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7b84e62e-be65-41a6-b488-a95e9b0574fb.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "khai",
+      "prompt": "Redraw the referenced named village NPC into a HIGHER DETAIL pixel-art GAME SPRITESHEET. Reference 1 is fine PIXEL STYLE only, reference 2 is the character IDENTITY to preserve. Khải, young adult male forest hunter, tousled brown hair, grey fur collar over fitted brown leather tunic, leather bracers, brown trousers and boots, short hunting bow and quiver. Exactly 8 columns x4 rows, regular equal cells, full-body SAME person in every cell, transparent background, aspect2:1. Rows1/2/3: eight sequential natural walk frames respectively front three-quarter, right profile, back three-quarter. Row4: eight sequential work poses checking his bow and looking into the distance. Keep face, clothing and identity consistent with character reference. Reconstruct real finer details of face, fingers, hair and clothing at approx128 native pixels PER character; do not upscale chunky old pixels. Crisp small square pixel clusters, hard stepped edges, restrained material shades, upper-left light. Natural aligned head/neck/limbs. Entire character including rod/staff stays inside each cell; at least10% empty transparent margin top/sides, consistent feet baseline. No ground, cast shadows, captions, text, grid lines, numbering, smooth painted/vector rendering or buildings.",
+      "source": "docs/art-map-upgrade/sources/village-life/khai.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-2be90baa-4612-4ee8-a703-b5830295aee7.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    },
+    {
+      "id": "dancer",
+      "prompt": "Correct this spritesheet ONLY for clipping and padding. Keep exactly 8 columns x4 rows, same adult auburn-haired dancer, same ivory white dress and gold filigree, same sequence of 16 dance /8 rest /8 walk poses. Redraw ALL sprites smaller within their own cells so even fully raised hands and wide skirt are entirely visible. At least 12% empty transparent margin at TOP and SIDES of EVERY cell; feet at 88% of cell height. Reconstruct any previously cropped fingertips/arms. No body part touches any cell edge. Keep consistent small pixel-art scale and identity. Genuine transparent alpha background, no text or visible grid. Do not add scenery or change clothing.",
+      "source": "docs/art-map-upgrade/sources/village-life/dancer.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-158da2ab-81ab-4f63-8793-93bc6c50f2bf.png",
+      "columns": 8,
+      "rows": 4,
+      "cell": 128
+    }
+  ]
+}

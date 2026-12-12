@@ -1,3 +1,5 @@
+import {FARM_BUILDING_ART} from '../src/openworld/farm-building-art.ts';
+import {RANCH_ITEM_ART} from '../src/openworld/ranch-item-art.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -85,6 +87,10 @@ function classifyAsset(id, catalogEntry, codexArtIds) {
     const sub = CATALOG_KIND_LABEL[catalogEntry.kind] || catalogEntry.kind;
     return { group1: KIND_TO_GROUP1[catalogEntry.kind] || 'Khác / chưa phân loại', group2: sub };
   }
+  if (/^(lam|phong)-/.test(id))return {group1:'Sinh vật & nhân vật',group2:'Nhân vật'};
+  if(id.startsWith('farm_'))return {group1:'Công trình & nội thất',group2:'Hạ tầng nông trại'};
+  if(id.startsWith('village_'))return {group1:'Công trình & nội thất',group2:'Công trình làng'};
+  if(id.startsWith('crop_'))return {group1:'Thực vật & địa hình',group2:'Cây trồng'};
   if (id.startsWith('animal_')) return { group1: 'Sinh vật & nhân vật', group2: 'Động vật' };
   if (id.startsWith('monster_')) return { group1: 'Sinh vật & nhân vật', group2: 'Quái chương 1' };
   if (id.startsWith('boss_')) return { group1: 'Sinh vật & nhân vật', group2: 'Boss' };
@@ -149,6 +155,7 @@ async function main() {
   const catalog = JSON.parse(await fs.readFile('public/forest-catalog.json', 'utf8'));
   const codex = JSON.parse(await fs.readFile('public/chapter-codex.json', 'utf8'));
   const catalogById = new Map(catalog.entries.map((e) => [e.id, e]));
+  const catalogByArtId=new Map();for(const entry of catalog.entries){const id=path.posix.basename(entry.image??'','.png');const refs=catalogByArtId.get(id)??[];refs.push(entry);catalogByArtId.set(id,refs);}
   const codexArtIds = new Set([
     ...Object.keys(codex.art || {}),
     ...Object.values(codex.creatures || {}).map((c) => c.art),
@@ -173,7 +180,7 @@ async function main() {
 
   // Include the independent UI and meadow-life packs as well as numbered versions.
   const topDirs = (await fs.readdir(ART_ROOT, { withFileTypes: true }))
-    .filter((d) => d.isDirectory() && (/^v\d+$/.test(d.name)||['chapter-ui','origin-life'].includes(d.name)))
+    .filter((d) => d.isDirectory() && (/^v\d+$/.test(d.name)||['chapter-ui','origin-life','farm-buildings','public-buildings','ranch-products','crops','hero-motion','landmark-25d','materials','infrastructure'].includes(d.name)))
     .sort((a, b) => a.name.localeCompare(b.name,'en',{numeric:true}));
 
   const assets = new Map(); // id -> asset record
@@ -203,8 +210,9 @@ async function main() {
       const parts = rel.split('/');
       const file = parts[parts.length - 1];
       const base = file.slice(0, -4);
-      const isWorld = parts.includes('world');
-      const isActor = parts.includes('actors');
+      if(/-(?:water|metal)-mask$/.test(base))continue;
+      const isWorld = parts.includes('world')||['farm-buildings','public-buildings','crops','landmark-25d'].includes(ver);
+      const isActor = parts.includes('actors')||ver==='hero-motion';
       const isEquip = parts.includes('equipment');
       const isNormal = base.endsWith('-normal');
       const isGlow = base.endsWith('-glow');
@@ -225,6 +233,8 @@ async function main() {
         };
         assets.set(id, rec);
       }
+      if(ver==='hero-motion'&&!isNormal&&!isGlow){const extra=base.endsWith('-motion-extra');manifests.set(id,{frames:extra?64:16,columns:4,rows:extra?16:4,cell:128,pivot:[64,108],directions:['front','right','back','left'],actions:extra?['idle','jump','fall','land']:[base.replace(/^(lam|phong)-/,'')]});}
+      if(ver==='infrastructure')rec.role='icon';
       rec.versions.add(ver);
       rec.files++;
       const webPath = `/openworld-art/${ver}/${rel}`;
@@ -247,10 +257,13 @@ async function main() {
     const rec=assets.get(id),current=currentOrigin[id];
     if(rec&&current){rec.icon=current.icon;rec.iconFull=path.resolve('public'+current.icon);rec.world=current.world;}
   }
+  // Runtime art registries outrank historical filenames even when those sort later.
+  for(const [id,art]of Object.entries(FARM_BUILDING_ART)){const rec=assets.get(id);if(!rec)throw Error('Missing registered sprite '+id);rec.icon=art.icon;rec.iconFull=path.resolve('public'+art.icon);rec.world=art.world;rec.role='world';rec.normal=await fs.access('public'+art.world.replace('.png','-normal.png')).then(()=>true,()=>false);}
+  for(const [id,icon]of Object.entries({...RANCH_ITEM_ART,carrot_item:'/openworld-art/crops/carrot_item.png'})){const rec=assets.get(id);if(!rec)throw Error('Missing registered item '+id);rec.icon=icon;rec.iconFull=path.resolve('public'+icon);rec.world='';rec.role='icon';rec.normal=await fs.access('public'+icon.replace('.png','-normal.png')).then(()=>true,()=>false);}
   const rows = [];
   for (const rec of assets.values()) {
     const size = rec.iconFull ? await readPngSize(rec.iconFull) : '';
-    const cat = catalogById.get(rec.id);
+    const linked=catalogByArtId.get(rec.id)??[],base=rec.id.replace(/_r[123]$/,'');const cat=catalogById.get(rec.id)??linked[0]??catalogByArtId.get(base)?.[0];
     const inCodex = codexArtIds.has(rec.id);
     const { group1, group2 } = classifyAsset(rec.id, cat, codexArtIds);
     const man = manifests.get(rec.id);
@@ -276,6 +289,8 @@ async function main() {
     const has3Layers = Boolean(rec.icon && rec.world && rec.normal);
     let evalArt = 'Chỉ ảnh đơn';
     if (has3Layers) evalArt = 'Đủ icon+world+normal';
+    else if (rec.role==='icon'&&rec.normal) evalArt='Icon+normal (vật phẩm)';
+    else if (rec.sheet&&rec.normal&&!rec.world)evalArt='Spritesheet+normal';
     else if (rec.normal && !rec.world) evalArt = 'Có normal, thiếu world';
     else if (rec.world && !rec.normal) evalArt = 'Có world, thiếu normal';
     else if (rec.glow && !rec.world && !rec.normal) evalArt = 'Chỉ icon+glow';
@@ -288,6 +303,8 @@ async function main() {
 
     rows.push({
       id: rec.id,
+      catalogIds:linked.map(e=>e.id),
+      role:rec.role??(rec.sheet?'sheet':'sprite'),
       group1,
       group2,
       size,

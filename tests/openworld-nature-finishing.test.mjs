@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {ChapterResources,chapterResourceArt} from '../src/openworld/chapter-resources.ts';
+import {ChapterResources,chapterResourceArt,chapterResourceHeight} from '../src/openworld/chapter-resources.ts';
 import {chapterPouch} from '../src/openworld/chapter-items.ts';
 import {AdventureSession} from '../src/openworld/adventure-session.ts';
 import {CHAPTER_PORTRAITS} from '../src/openworld/portrait-art.ts';
@@ -23,4 +23,14 @@ test('seven NPC portraits have two distinct transparent native 128-square expres
 test('Mộc Linh has a larger elder and a four-frame hide ending in an unlit mushroom',async()=>{
  const base=await sharp('public/openworld-art/origin-life/actors/npc_moc_linh.png').metadata(),elder=await sharp('public/openworld-art/origin-life/actors/npc_moc_linh_elder.png').metadata();assert.equal(base.width,256);assert.equal(base.height,384);assert.equal(elder.height,384);
  const path='public/openworld-art/origin-life/actors/npc_moc_linh_hide',a=await sharp(path+'.png').ensureAlpha().raw().toBuffer({resolveWithObject:true}),glow=await sharp(path+'-glow.png').ensureAlpha().raw().toBuffer();assert.equal(a.info.width,256);assert.equal(a.info.height,64);let first=0,last=0;for(let y=0;y<64;y++)for(let x=0;x<64;x++){first+=glow[(y*256+x)*4+3];last+=glow[(y*256+192+x)*4+3];}assert.ok(first>0);assert.equal(last,0);
+});
+
+test('rooted resources stay on the bed while lotus follows elevated and changing local water',()=>{
+ let water=12;
+ const field={groundHeightAt:()=>8,waterLevelAt:()=>water,heightAt:()=>30,preset:{waterLevel:0}};
+ const node={item:'wood',x:3,z:4};
+ assert.equal(chapterResourceHeight(node,field),8,'bridge deck and global sea level cannot lift roots');
+ assert.equal(chapterResourceHeight({...node,item:'moon_lotus'},field),12.04);
+ water=10;assert.equal(chapterResourceHeight({...node,item:'moon_lotus'},field),10.04);
+ water=6;assert.equal(chapterResourceHeight({...node,item:'moon_lotus'},field),8,'dry lotus cannot sink beneath exposed ground');
 });

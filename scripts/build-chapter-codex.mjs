@@ -22,12 +22,12 @@ const guide={
  L04:['nature_lam_crystal_s','Giếng đá cũ và bờ ruộng phủ rêu đánh dấu nền làng. Trong vòng 12 bước quanh Lam Tinh ở giữa thung lũng, cây trồng lớn nhanh hơn 20%. Từ 05:00 đến 06:00, hạt sáng lam bay lên quanh Nút Mạch.'],
  L05:['nature_blue_bell','Ban ngày, bướm bay giữa hoa chuông, tầm xuân, bạc hà, bông và lanh. Đọc chữ khắc trên trụ gãy. Lúc 21:00, đứng giữa hình ấn do đom đóm kết thành để nhận Cảm ngộ Đồng Hoa.'],
  L06:['lm_council_table','Sau khi học chuông Mộc Linh, dùng đòn thường gõ bảy phiến đá theo bích họa ở Hang Rễ Cổ. Lúc bình minh, bóng trên sân chỉ phiến kế tiếp. Nửa đêm, ma trơi bay quanh những tảng đá đang lơ lửng.'],
- L07:['lm_armillary','Nhảy qua các bậc đá phía đông nam để lên đỉnh. Xoay Thiên Cầu, lần theo ánh sáng xuống rương. Thắp lửa hiệu để mở bản đồ quanh tháp.'],
+ L07:['/openworld-art/landmark-25d/watchtower-ruin.png?v=wide-stairs-1','Nhảy qua các bậc đá phía đông nam để lên đỉnh. Xoay Thiên Cầu, lần theo ánh sáng xuống rương. Thắp lửa hiệu để mở bản đồ quanh tháp.'],
  L08:['lm_lake_shrine','Nhìn mặt gương để tìm bốn đá bước dẫn tới Lươn Chúa. Sen Trăng nở từ 22:00 đến trước 02:00.'],
  L09:['lm_bridge_broken','Kiểm tra nhịp giữa bị sập để biết vật liệu sửa cầu qua sông Ngân Lam.'],
  L10:['/openworld-art/v39/prop_tent_torn.png','Xem dấu ấn bằng tro trên thân cây và đọc trang cuối của Khải. Nhật ký ghi lại đường đến hang sói.'],
  L11:['spirit_water_source','Cầu vồng hiện từ 06:00 đến trước 09:00. Từ 18:00 đến trước 18:30, nước chảy ngược và để lộ hốc đá phía bắc.'],
- L12:['/openworld-art/v39/summit-telescope.png','Đứng yên cạnh kính ngắm đồng trong năm giây để nghe giai điệu của ấn Phong.'],
+ L12:['/openworld-art/landmark-25d/summit-observatory.png?v=ancient-ruin-2','Đứng yên cạnh kính ngắm đồng trong năm giây để nghe giai điệu của ấn Phong.'],
  L12b:['lm_cave_crystal_entrance','Xoay bốn gương để dẫn tia sáng. Dùng Ánh Lam làm sạch chiếc gương bị Mục bám.'],
  L13:['nature_black_root','Sương tím rút thể lực và gây nhiễm độc nếu ở lâu. Ánh Lam mở khoảng trống quanh bạn và giúp la bàn chỉ đường trở lại. Thuốc kháng Mục bảo vệ bạn khi đi qua sương. Đất bùn làm bước chân chậm và lạnh hơn.'],
  L13b:['lm_sunken_shrine','Tìm ba cột thanh tẩy trong đền để đối mặt với Vua Slime Mục.'],
@@ -41,7 +41,8 @@ const guide={
  L18:['lm_whisper_well','Lắng nghe từ 20:00 đến trước 04:00. Dâng một Lam Tinh để xin manh mối về rương.'],
  L19:['lm_petrified_person_b','Trong vòng chín cây người, năm cây có hoa lam giữ ký ức. Tưới một Nhựa Lam vào mỗi gốc ấy.'],
  L20:['lm_floating_stone_m','Đánh đá cộng hưởng để hạ ba bậc trong mười giây. Lần lượt nhảy qua bảy bậc.'],
- L21:['lm_moon_gate','Trở lại trong ba đêm trăng tròn khác nhau, từ 19:00 đến trước 05:00, để ghi chòm sao.'],
+ L22:['/openworld-art/silver-lake/white-pear.png','Hồ thượng nguồn Thác Tơ Bạc. Cây lê trắng chỉ nở hoa trăng, cánh hoa phủ bờ và nổi trên nước. Sen trắng vươn trên lá, thủy sinh ánh bạc mọc ven hồ; đàn hươu Bạc sừng lớn mang hoa văn sáng giữa di tích cổ. Cỏ Ánh Trăng trắng bạc mọc quanh bờ. Ban đêm, đèn tàn tích, sen, thủy sinh và côn trùng ánh bạc sáng dưới những luồng trăng.'],
+ L21:['/openworld-art/silver-lake/moon-gate.png','Vòng đá trắng ngà trên bệ bảy bậc; tượng chim, linh thú sứt vỡ, tường và đèn phế tích. Ghi ba chòm sao ở ba đêm trăng tròn khác nhau để nhận Lông Vũ Vàng và học chế tác Lụa Nguyệt. Dùng Liềm Nguyệt cắt hoa/cỏ; Bình Nguyệt hứng nhựa và cánh sen; cuốc sắt khai thác đá ánh trăng. Cổng lên Thiên Đảo vẫn cần đủ sáu Hạt Nguyên ở Chương 7.'],
 };
 data.sites=HANDCRAFTED_SITES.map(site=>{
  const [art,hint]=guide[site.code];

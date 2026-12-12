@@ -146,6 +146,16 @@ export const CATALOG_RECIPES = {
     "station": "soaking_vat",
     "seconds": 30,
     "count": 2,
+    "alternatives": [
+      {
+        "flax_stem": 4,
+        "stream_water": 1
+      },
+      {
+        "flax_stem": 4,
+        "clean_water": 1
+      }
+    ],
     "id": "flax_fiber",
     "name": "Sợi lanh đã tước",
     "kind": "processed",
@@ -2215,6 +2225,653 @@ export const CATALOG_RECIPES = {
     "kind": "processed",
     "stack": 50
   },
+  "furn_poultry_coop": {
+    "station": "construction",
+    "cost": {
+      "wood": 12,
+      "fiber": 6,
+      "plank": 2
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_poultry_coop",
+    "name": "Chuồng gia cầm",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_small_hutch": {
+    "station": "construction",
+    "cost": {
+      "wood": 14,
+      "stone": 8,
+      "plank": 4
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_small_hutch",
+    "name": "Chuồng thú nhỏ",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_large_barn": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 8,
+      "cord": 4
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_large_barn",
+    "name": "Chuồng lớn",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_feed_trough": {
+    "station": "construction",
+    "cost": {
+      "wood": 4,
+      "stone": 2
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_feed_trough",
+    "name": "Máng ăn và nước",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_compost_bin": {
+    "station": "construction",
+    "cost": {
+      "wood": 6,
+      "cord": 2
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_compost_bin",
+    "name": "Thùng ủ phân",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_town_hall": {
+    "station": "construction",
+    "cost": {
+      "wood": 40,
+      "stone": 30,
+      "plank": 20,
+      "cord": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_town_hall",
+    "name": "Tòa thị chính",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_village_market": {
+    "station": "construction",
+    "cost": {
+      "wood": 40,
+      "stone": 20,
+      "plank": 24,
+      "fiber": 16
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_village_market",
+    "name": "Chợ giao thương",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_central_warehouse": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 20,
+      "plank": 12,
+      "cord": 6
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_central_warehouse",
+    "name": "Kho trung tâm",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_dining_hall": {
+    "station": "construction",
+    "cost": {
+      "wood": 28,
+      "stone": 10,
+      "plank": 16,
+      "fiber": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_dining_hall",
+    "name": "Nhà hàng Bến Lau",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_herbal_clinic": {
+    "station": "construction",
+    "cost": {
+      "wood": 20,
+      "stone": 12,
+      "plank": 8,
+      "fiber": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_herbal_clinic",
+    "name": "Bệnh viện thảo dược",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_villager_home": {
+    "station": "construction",
+    "cost": {
+      "wood": 20,
+      "stone": 10,
+      "fiber": 12,
+      "cord": 4
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_villager_home",
+    "name": "Nhà dân",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_irrigation_canal": {
+    "station": "construction",
+    "cost": {
+      "stone": 4,
+      "clay": 2
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_irrigation_canal",
+    "name": "Kênh tưới",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_frost_canopy": {
+    "station": "construction",
+    "cost": {
+      "wood": 6,
+      "fiber": 4
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_frost_canopy",
+    "name": "Mái che sương giá",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "animal_cage": {
+    "station": "workbench",
+    "cost": {
+      "wood": 4,
+      "plank": 2,
+      "cord": 2
+    },
+    "seconds": 12,
+    "count": 1,
+    "id": "animal_cage",
+    "name": "Lồng bắt thú nhỏ",
+    "kind": "processed",
+    "stack": 1
+  },
+  "furn_pen_gate": {
+    "station": "construction",
+    "cost": {
+      "wood": 2,
+      "cord": 1
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "furn_pen_gate",
+    "name": "Cổng chuồng",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_watchtower": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 8,
+      "cord": 6
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_watchtower",
+    "name": "Chòi canh làng",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "boiled_egg": {
+    "station": "clay_stove",
+    "cost": {
+      "poultry_egg": 1,
+      "clean_water": 1
+    },
+    "seconds": 15,
+    "count": 1,
+    "alternatives": [
+      {
+        "poultry_egg": 1,
+        "clean_water": 1
+      },
+      {
+        "quail_material_1": 2,
+        "clean_water": 1
+      }
+    ],
+    "id": "boiled_egg",
+    "name": "Trứng luộc",
+    "kind": "consumable",
+    "stack": 20
+  },
+  "warm_milk": {
+    "station": "clay_stove",
+    "cost": {
+      "deer_milk": 1
+    },
+    "seconds": 15,
+    "count": 1,
+    "id": "warm_milk",
+    "name": "Sữa hươu ấm",
+    "kind": "consumable",
+    "stack": 20
+  },
+  "carrot_soup": {
+    "station": "clay_stove",
+    "cost": {
+      "carrot": 2,
+      "clean_water": 1
+    },
+    "seconds": 20,
+    "count": 1,
+    "id": "carrot_soup",
+    "name": "Súp cà rốt",
+    "kind": "consumable",
+    "stack": 50
+  },
+  "deer_cheese": {
+    "station": "clay_stove",
+    "cost": {
+      "deer_milk": 2,
+      "refined_salt": 1
+    },
+    "seconds": 35,
+    "count": 1,
+    "id": "deer_cheese",
+    "name": "Phô mai sữa hươu",
+    "kind": "consumable",
+    "stack": 50
+  },
+  "fine_linen": {
+    "station": "weaving_rack",
+    "cost": {
+      "linen_yarn": 3,
+      "clean_water": 1
+    },
+    "seconds": 30,
+    "count": 1,
+    "id": "fine_linen",
+    "name": "Vải lanh thượng hạng",
+    "kind": "processed",
+    "stack": 50
+  },
+  "house_manor_house": {
+    "cost": {
+      "wood": 40,
+      "stone": 40,
+      "plank": 32,
+      "cord": 12,
+      "brick": 48,
+      "glass": 12,
+      "steel_ingot": 8
+    },
+    "station": "construction",
+    "seconds": 180,
+    "count": 1,
+    "id": "house_manor_house",
+    "name": "Nhà Lãnh địa",
+    "kind": "house",
+    "stack": 1
+  },
+  "furn_wood_bridge": {
+    "cost": {
+      "wood": 2,
+      "plank": 2,
+      "cord": 1
+    },
+    "station": "construction",
+    "seconds": 15,
+    "count": 1,
+    "id": "furn_wood_bridge",
+    "name": "Ô cầu gỗ",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_stone_bridge": {
+    "cost": {
+      "stone": 6,
+      "clay": 1,
+      "plank": 1
+    },
+    "station": "construction",
+    "seconds": 15,
+    "count": 1,
+    "id": "furn_stone_bridge",
+    "name": "Ô cầu đá",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_weapon_shop": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 16,
+      "plank": 12,
+      "cord": 4
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_weapon_shop",
+    "name": "Tiệm vũ khí",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_tool_shop": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "cord": 4
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_tool_shop",
+    "name": "Tiệm dụng cụ",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_general_shop": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "fiber": 8
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_general_shop",
+    "name": "Tiệm tạp hóa",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_seed_shop": {
+    "station": "construction",
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "fiber": 8
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_seed_shop",
+    "name": "Tiệm hạt giống",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_church": {
+    "station": "construction",
+    "cost": {
+      "wood": 32,
+      "stone": 48,
+      "plank": 24,
+      "cord": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_church",
+    "name": "Nhà thờ Mặt Trăng",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_barracks": {
+    "station": "construction",
+    "cost": {
+      "wood": 32,
+      "stone": 48,
+      "plank": 24,
+      "cord": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_barracks",
+    "name": "Đồn quân",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "furn_adventurer_guild": {
+    "station": "construction",
+    "cost": {
+      "wood": 40,
+      "stone": 24,
+      "plank": 24,
+      "cord": 12
+    },
+    "seconds": 45,
+    "count": 1,
+    "id": "furn_adventurer_guild",
+    "name": "Hội thám hiểm",
+    "kind": "furniture",
+    "stack": 1
+  },
+  "moon_vial": {
+    "cost": {
+      "glass_bottle": 1,
+      "quartz": 2,
+      "resin_glue": 1
+    },
+    "station": "glass_bench",
+    "seconds": 25,
+    "count": 1,
+    "id": "moon_vial",
+    "name": "Bình Nguyệt",
+    "kind": "processed",
+    "stack": 30
+  },
+  "moon_thread": {
+    "cost": {
+      "moon_grass_fiber": 3,
+      "moon_blossom": 1,
+      "linen_yarn": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 30,
+    "count": 2,
+    "id": "moon_thread",
+    "name": "Chỉ Nguyệt",
+    "kind": "processed",
+    "stack": 30
+  },
+  "pear_essence": {
+    "cost": {
+      "white_pear": 2,
+      "clean_water": 1
+    },
+    "station": "seed_press",
+    "seconds": 25,
+    "count": 1,
+    "id": "pear_essence",
+    "name": "Tinh chất Lê Trắng",
+    "kind": "processed",
+    "stack": 30
+  },
+  "moon_ink": {
+    "cost": {
+      "moon_relic_dust": 2,
+      "moon_blossom": 2,
+      "moon_willow_sap": 1
+    },
+    "station": "rune_bench",
+    "seconds": 35,
+    "count": 1,
+    "id": "moon_ink",
+    "name": "Mực Ấn Nguyệt",
+    "kind": "processed",
+    "stack": 30
+  },
+  "moon_silk": {
+    "cost": {
+      "moon_thread": 3,
+      "silver_lotus_petal": 1,
+      "moon_willow_sap": 1,
+      "pear_essence": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 50,
+    "count": 1,
+    "id": "moon_silk",
+    "name": "Lụa Nguyệt",
+    "kind": "processed",
+    "stack": 30
+  },
+  "moon_sickle": {
+    "cost": {
+      "ingot": 2,
+      "quartz": 3,
+      "wood": 2,
+      "linen_yarn": 1
+    },
+    "station": "forge",
+    "seconds": 25,
+    "count": 1,
+    "id": "moon_sickle",
+    "name": "Liềm Nguyệt",
+    "kind": "tool",
+    "stack": 1
+  },
+  "linen_blouse": {
+    "cost": {
+      "fine_linen": 2,
+      "linen_yarn": 2
+    },
+    "station": "weaving_rack",
+    "seconds": 25,
+    "count": 1,
+    "id": "linen_blouse",
+    "name": "Áo lanh tay phồng",
+    "kind": "armor",
+    "stack": 1
+  },
+  "linen_skirt": {
+    "cost": {
+      "fine_linen": 2,
+      "linen_yarn": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 25,
+    "count": 1,
+    "id": "linen_skirt",
+    "name": "Váy lanh xếp nếp",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_coat": {
+    "cost": {
+      "moon_silk": 3,
+      "moon_ink": 1,
+      "moon_thread": 2
+    },
+    "station": "weaving_rack",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_coat",
+    "name": "Áo Lụa Nguyệt",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_skirt": {
+    "cost": {
+      "moon_silk": 2,
+      "moon_thread": 2,
+      "moon_ink": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_skirt",
+    "name": "Váy Lụa Nguyệt",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_pants": {
+    "cost": {
+      "moon_silk": 2,
+      "moon_thread": 2,
+      "moon_ink": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_pants",
+    "name": "Quần Lụa Nguyệt",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_boots": {
+    "cost": {
+      "moon_silk": 1,
+      "tanned_leather": 2,
+      "moon_thread": 2
+    },
+    "station": "weaving_rack",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_boots",
+    "name": "Ủng Chỉ Nguyệt",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_circlet": {
+    "cost": {
+      "moon_thread": 2,
+      "moon_stone": 3,
+      "moon_ink": 1
+    },
+    "station": "rune_bench",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_circlet",
+    "name": "Trán Nguyệt Bạc",
+    "kind": "armor",
+    "stack": 1
+  },
+  "moonweave_charm": {
+    "cost": {
+      "moon_ink": 2,
+      "moon_stone": 2,
+      "moon_thread": 1
+    },
+    "station": "rune_bench",
+    "seconds": 45,
+    "count": 1,
+    "id": "moonweave_charm",
+    "name": "Bùa Ấn Nguyệt",
+    "kind": "armor",
+    "stack": 1
+  },
   "remelt_glass": {
     "name": "Nấu lại bình thủy tinh",
     "station": "glass_furnace",
@@ -2272,6 +2929,51 @@ export const CATALOG_RECIPES = {
     "seconds": 12,
     "count": 1,
     "id": "refine_black_sap",
+    "kind": "processed",
+    "stack": 1
+  },
+  "compost_from_manure": {
+    "name": "Ủ phân giàu đạm",
+    "station": "compost_bin",
+    "seconds": 60,
+    "cost": {
+      "manure": 2,
+      "leaf_litter": 2
+    },
+    "output": {
+      "rich_compost": 3
+    },
+    "id": "compost_from_manure",
+    "kind": "processed",
+    "stack": 1
+  },
+  "compost_leaf_litter": {
+    "name": "Ủ lá mục",
+    "station": "compost_bin",
+    "seconds": 45,
+    "cost": {
+      "leaf_litter": 3,
+      "food": 1
+    },
+    "output": {
+      "compost": 3
+    },
+    "id": "compost_leaf_litter",
+    "kind": "processed",
+    "stack": 1
+  },
+  "wool_bandage": {
+    "name": "Băng lông thỏ mềm",
+    "station": "workbench",
+    "cost": {
+      "rabbit_wool": 2,
+      "cord": 1
+    },
+    "output": {
+      "bandage": 1
+    },
+    "seconds": 12,
+    "id": "wool_bandage",
     "kind": "processed",
     "stack": 1
   }
@@ -2976,6 +3678,152 @@ export const CATALOG_GEAR = {
       "cord": 2
     },
     "station": "workbench"
+  },
+  "moon_sickle": {
+    "name": "Liềm Nguyệt",
+    "slot": "tool",
+    "attack": 3,
+    "defense": 0,
+    "durability": 180,
+    "icon": "moon_sickle",
+    "cost": {
+      "ingot": 2,
+      "quartz": 3,
+      "wood": 2,
+      "linen_yarn": 1
+    },
+    "station": "forge",
+    "stats": {}
+  },
+  "linen_blouse": {
+    "name": "Áo lanh tay phồng",
+    "slot": "body",
+    "attack": 0,
+    "defense": 3,
+    "durability": 110,
+    "icon": "linen_blouse",
+    "cost": {
+      "fine_linen": 2,
+      "linen_yarn": 2
+    },
+    "station": "weaving_rack",
+    "stats": {}
+  },
+  "linen_skirt": {
+    "name": "Váy lanh xếp nếp",
+    "slot": "legs",
+    "attack": 0,
+    "defense": 2,
+    "durability": 110,
+    "icon": "linen_skirt",
+    "cost": {
+      "fine_linen": 2,
+      "linen_yarn": 1
+    },
+    "station": "weaving_rack",
+    "stats": {}
+  },
+  "moonweave_coat": {
+    "name": "Áo Lụa Nguyệt",
+    "slot": "body",
+    "attack": 0,
+    "defense": 7,
+    "durability": 180,
+    "icon": "moonweave_coat",
+    "cost": {
+      "moon_silk": 3,
+      "moon_ink": 1,
+      "moon_thread": 2
+    },
+    "station": "weaving_rack",
+    "stats": {
+      "warmth": 0.65
+    }
+  },
+  "moonweave_skirt": {
+    "name": "Váy Lụa Nguyệt",
+    "slot": "legs",
+    "attack": 0,
+    "defense": 5,
+    "durability": 180,
+    "icon": "moonweave_skirt",
+    "cost": {
+      "moon_silk": 2,
+      "moon_thread": 2,
+      "moon_ink": 1
+    },
+    "station": "weaving_rack",
+    "stats": {
+      "warmth": 0.4
+    }
+  },
+  "moonweave_pants": {
+    "name": "Quần Lụa Nguyệt",
+    "slot": "legs",
+    "attack": 0,
+    "defense": 5,
+    "durability": 180,
+    "icon": "moonweave_pants",
+    "cost": {
+      "moon_silk": 2,
+      "moon_thread": 2,
+      "moon_ink": 1
+    },
+    "station": "weaving_rack",
+    "stats": {
+      "warmth": 0.4
+    }
+  },
+  "moonweave_boots": {
+    "name": "Ủng Chỉ Nguyệt",
+    "slot": "feet",
+    "attack": 0,
+    "defense": 3,
+    "durability": 180,
+    "icon": "moonweave_boots",
+    "cost": {
+      "moon_silk": 1,
+      "tanned_leather": 2,
+      "moon_thread": 2
+    },
+    "station": "weaving_rack",
+    "stats": {
+      "moveFactor": 0.04
+    }
+  },
+  "moonweave_circlet": {
+    "name": "Trán Nguyệt Bạc",
+    "slot": "head",
+    "attack": 0,
+    "defense": 3,
+    "durability": 180,
+    "icon": "moonweave_circlet",
+    "cost": {
+      "moon_thread": 2,
+      "moon_stone": 3,
+      "moon_ink": 1
+    },
+    "station": "rune_bench",
+    "stats": {
+      "maxHp": 6
+    }
+  },
+  "moonweave_charm": {
+    "name": "Bùa Ấn Nguyệt",
+    "slot": "charm",
+    "attack": 0,
+    "defense": 1,
+    "durability": 180,
+    "icon": "moonweave_charm",
+    "cost": {
+      "moon_ink": 2,
+      "moon_stone": 2,
+      "moon_thread": 1
+    },
+    "station": "rune_bench",
+    "stats": {
+      "maxHp": 10
+    }
   }
 } as const;
 export const CATALOG_PROCESSING = {
@@ -3116,7 +3964,17 @@ export const CATALOG_PROCESSING = {
       "flax_fiber": 2
     },
     "station": "soaking_vat",
-    "seconds": 30
+    "seconds": 30,
+    "alternatives": [
+      {
+        "flax_stem": 4,
+        "stream_water": 1
+      },
+      {
+        "flax_stem": 4,
+        "clean_water": 1
+      }
+    ]
   },
   "ramie_fiber": {
     "name": "Sợi gai đã tước",
@@ -3991,6 +4849,153 @@ export const CATALOG_PROCESSING = {
     "station": "soaking_vat",
     "seconds": 45
   },
+  "animal_cage": {
+    "name": "Lồng bắt thú nhỏ",
+    "cost": {
+      "wood": 4,
+      "plank": 2,
+      "cord": 2
+    },
+    "output": {
+      "animal_cage": 1
+    },
+    "station": "workbench",
+    "seconds": 12
+  },
+  "boiled_egg": {
+    "name": "Trứng luộc",
+    "cost": {
+      "poultry_egg": 1,
+      "clean_water": 1
+    },
+    "output": {
+      "boiled_egg": 1
+    },
+    "station": "clay_stove",
+    "seconds": 15,
+    "alternatives": [
+      {
+        "poultry_egg": 1,
+        "clean_water": 1
+      },
+      {
+        "quail_material_1": 2,
+        "clean_water": 1
+      }
+    ]
+  },
+  "warm_milk": {
+    "name": "Sữa hươu ấm",
+    "cost": {
+      "deer_milk": 1
+    },
+    "output": {
+      "warm_milk": 1
+    },
+    "station": "clay_stove",
+    "seconds": 15
+  },
+  "carrot_soup": {
+    "name": "Súp cà rốt",
+    "cost": {
+      "carrot": 2,
+      "clean_water": 1
+    },
+    "output": {
+      "carrot_soup": 1
+    },
+    "station": "clay_stove",
+    "seconds": 20
+  },
+  "deer_cheese": {
+    "name": "Phô mai sữa hươu",
+    "cost": {
+      "deer_milk": 2,
+      "refined_salt": 1
+    },
+    "output": {
+      "deer_cheese": 1
+    },
+    "station": "clay_stove",
+    "seconds": 35
+  },
+  "fine_linen": {
+    "name": "Vải lanh thượng hạng",
+    "cost": {
+      "linen_yarn": 3,
+      "clean_water": 1
+    },
+    "output": {
+      "fine_linen": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 30
+  },
+  "moon_vial": {
+    "name": "Bình Nguyệt",
+    "cost": {
+      "glass_bottle": 1,
+      "quartz": 2,
+      "resin_glue": 1
+    },
+    "output": {
+      "moon_vial": 1
+    },
+    "station": "glass_bench",
+    "seconds": 25
+  },
+  "moon_thread": {
+    "name": "Chỉ Nguyệt",
+    "cost": {
+      "moon_grass_fiber": 3,
+      "moon_blossom": 1,
+      "linen_yarn": 1
+    },
+    "output": {
+      "moon_thread": 2
+    },
+    "station": "weaving_rack",
+    "seconds": 30
+  },
+  "pear_essence": {
+    "name": "Tinh chất Lê Trắng",
+    "cost": {
+      "white_pear": 2,
+      "clean_water": 1
+    },
+    "output": {
+      "pear_essence": 1
+    },
+    "station": "seed_press",
+    "seconds": 25
+  },
+  "moon_ink": {
+    "name": "Mực Ấn Nguyệt",
+    "cost": {
+      "moon_relic_dust": 2,
+      "moon_blossom": 2,
+      "moon_willow_sap": 1
+    },
+    "output": {
+      "moon_ink": 1
+    },
+    "station": "rune_bench",
+    "seconds": 35
+  },
+  "moon_silk": {
+    "name": "Lụa Nguyệt",
+    "cost": {
+      "moon_thread": 3,
+      "silver_lotus_petal": 1,
+      "moon_willow_sap": 1,
+      "pear_essence": 1
+    },
+    "output": {
+      "moon_silk": 1
+    },
+    "station": "weaving_rack",
+    "seconds": 50
+  },
   "remelt_glass": {
     "name": "Nấu lại bình thủy tinh",
     "cost": {
@@ -4036,6 +5041,42 @@ export const CATALOG_PROCESSING = {
       "lam_sap": 1
     },
     "station": "rune_bench",
+    "seconds": 12
+  },
+  "compost_from_manure": {
+    "name": "Ủ phân giàu đạm",
+    "cost": {
+      "manure": 2,
+      "leaf_litter": 2
+    },
+    "output": {
+      "rich_compost": 3
+    },
+    "station": "compost_bin",
+    "seconds": 60
+  },
+  "compost_leaf_litter": {
+    "name": "Ủ lá mục",
+    "cost": {
+      "leaf_litter": 3,
+      "food": 1
+    },
+    "output": {
+      "compost": 3
+    },
+    "station": "compost_bin",
+    "seconds": 45
+  },
+  "wool_bandage": {
+    "name": "Băng lông thỏ mềm",
+    "cost": {
+      "rabbit_wool": 2,
+      "cord": 1
+    },
+    "output": {
+      "bandage": 1
+    },
+    "station": "workbench",
     "seconds": 12
   }
 } as const;
@@ -4286,7 +5327,34 @@ export const CATALOG_MATERIALS = {
   "honey": "Mật Ong Rừng",
   "beeswax": "Sáp Ong",
   "frog_legs": "Chân Ếch",
-  "compost": "Phân ủ"
+  "compost": "Phân ủ",
+  "manure": "Phân chuồng",
+  "deer_milk": "Sữa hươu",
+  "poultry_egg": "Trứng gia cầm",
+  "rabbit_wool": "Lông thỏ mềm",
+  "garden_soil": "Đất trồng",
+  "rich_compost": "Phân bón giàu đạm",
+  "animal_cage": "Lồng bắt thú nhỏ",
+  "boiled_egg": "Trứng luộc",
+  "warm_milk": "Sữa hươu ấm",
+  "carrot_seed": "Hạt cà rốt rừng",
+  "carrot": "Cà rốt rừng",
+  "mushroom_spawn": "Phôi nấm gỗ mục",
+  "carrot_soup": "Súp cà rốt",
+  "deer_cheese": "Phô mai sữa hươu",
+  "fine_linen": "Vải lanh thượng hạng",
+  "moon_stone": "Đá Ánh Trăng",
+  "moon_blossom": "Hoa Ánh Trăng",
+  "white_pear": "Lê Trắng",
+  "moon_grass_fiber": "Sợi Cỏ Nguyệt",
+  "moon_willow_sap": "Nhựa Liễu Nguyệt",
+  "silver_lotus_petal": "Cánh Sen Bạc",
+  "moon_relic_dust": "Bụi Ấn Nguyệt",
+  "moon_vial": "Bình Nguyệt",
+  "moon_thread": "Chỉ Nguyệt",
+  "pear_essence": "Tinh chất Lê Trắng",
+  "moon_ink": "Mực Ấn Nguyệt",
+  "moon_silk": "Lụa Nguyệt"
 } as const;
 export const CATALOG_FURNITURE = {
   "workbench": {
@@ -4626,6 +5694,304 @@ export const CATALOG_FURNITURE = {
       "glass_bottle": 1,
       "firefly": 10
     }
+  },
+  "poultry_coop": {
+    "name": "Chuồng gia cầm",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 12,
+    "stone": 0,
+    "cost": {
+      "wood": 12,
+      "fiber": 6,
+      "plank": 2
+    }
+  },
+  "small_hutch": {
+    "name": "Chuồng thú nhỏ",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 14,
+    "stone": 8,
+    "cost": {
+      "wood": 14,
+      "stone": 8,
+      "plank": 4
+    }
+  },
+  "large_barn": {
+    "name": "Chuồng lớn",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 12,
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 8,
+      "cord": 4
+    }
+  },
+  "feed_trough": {
+    "name": "Máng ăn và nước",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 4,
+    "stone": 2,
+    "cost": {
+      "wood": 4,
+      "stone": 2
+    }
+  },
+  "compost_bin": {
+    "name": "Thùng ủ phân",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 6,
+    "stone": 0,
+    "cost": {
+      "wood": 6,
+      "cord": 2
+    }
+  },
+  "town_hall": {
+    "name": "Tòa thị chính",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 40,
+    "stone": 30,
+    "cost": {
+      "wood": 40,
+      "stone": 30,
+      "plank": 20,
+      "cord": 12
+    }
+  },
+  "village_market": {
+    "name": "Chợ giao thương",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 40,
+    "stone": 20,
+    "cost": {
+      "wood": 40,
+      "stone": 20,
+      "plank": 24,
+      "fiber": 16
+    }
+  },
+  "central_warehouse": {
+    "name": "Kho trung tâm",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 20,
+    "cost": {
+      "wood": 24,
+      "stone": 20,
+      "plank": 12,
+      "cord": 6
+    }
+  },
+  "dining_hall": {
+    "name": "Nhà hàng Bến Lau",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 28,
+    "stone": 10,
+    "cost": {
+      "wood": 28,
+      "stone": 10,
+      "plank": 16,
+      "fiber": 12
+    }
+  },
+  "herbal_clinic": {
+    "name": "Bệnh viện thảo dược",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 20,
+    "stone": 12,
+    "cost": {
+      "wood": 20,
+      "stone": 12,
+      "plank": 8,
+      "fiber": 12
+    }
+  },
+  "villager_home": {
+    "name": "Nhà dân",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 20,
+    "stone": 10,
+    "cost": {
+      "wood": 20,
+      "stone": 10,
+      "fiber": 12,
+      "cord": 4
+    }
+  },
+  "irrigation_canal": {
+    "name": "Kênh tưới",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 0,
+    "stone": 4,
+    "cost": {
+      "stone": 4,
+      "clay": 2
+    }
+  },
+  "frost_canopy": {
+    "name": "Mái che sương giá",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 6,
+    "stone": 0,
+    "cost": {
+      "wood": 6,
+      "fiber": 4
+    }
+  },
+  "pen_gate": {
+    "name": "Cổng chuồng",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 2,
+    "stone": 0,
+    "cost": {
+      "wood": 2,
+      "cord": 1
+    }
+  },
+  "watchtower": {
+    "name": "Chòi canh làng",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 12,
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 8,
+      "cord": 6
+    }
+  },
+  "wood_bridge": {
+    "name": "Ô cầu gỗ",
+    "station": "construction",
+    "placement": "Ngoài nhà; nối từ bờ qua nước",
+    "wood": 2,
+    "stone": 0,
+    "cost": {
+      "wood": 2,
+      "plank": 2,
+      "cord": 1
+    }
+  },
+  "stone_bridge": {
+    "name": "Ô cầu đá",
+    "station": "construction",
+    "placement": "Ngoài nhà; nối từ bờ qua nước",
+    "wood": 0,
+    "stone": 6,
+    "cost": {
+      "stone": 6,
+      "clay": 1,
+      "plank": 1
+    }
+  },
+  "weapon_shop": {
+    "name": "Tiệm vũ khí",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 16,
+    "cost": {
+      "wood": 24,
+      "stone": 16,
+      "plank": 12,
+      "cord": 4
+    }
+  },
+  "tool_shop": {
+    "name": "Tiệm dụng cụ",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 12,
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "cord": 4
+    }
+  },
+  "general_shop": {
+    "name": "Tiệm tạp hóa",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 12,
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "fiber": 8
+    }
+  },
+  "seed_shop": {
+    "name": "Tiệm hạt giống",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 24,
+    "stone": 12,
+    "cost": {
+      "wood": 24,
+      "stone": 12,
+      "plank": 12,
+      "fiber": 8
+    }
+  },
+  "church": {
+    "name": "Nhà thờ Mặt Trăng",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 32,
+    "stone": 48,
+    "cost": {
+      "wood": 32,
+      "stone": 48,
+      "plank": 24,
+      "cord": 12
+    }
+  },
+  "barracks": {
+    "name": "Đồn quân",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 32,
+    "stone": 48,
+    "cost": {
+      "wood": 32,
+      "stone": 48,
+      "plank": 24,
+      "cord": 12
+    }
+  },
+  "adventurer_guild": {
+    "name": "Hội thám hiểm",
+    "station": "construction",
+    "placement": "Ngoài nhà",
+    "wood": 40,
+    "stone": 24,
+    "cost": {
+      "wood": 40,
+      "stone": 24,
+      "plank": 24,
+      "cord": 12
+    }
   }
 } as const;
 export const STATION_NAMES = {
@@ -4647,7 +6013,8 @@ export const STATION_NAMES = {
   "anvil": "Đe rèn",
   "windmill": "Cối xay gió",
   "rune_bench": "Bàn Khắc Ấn",
-  "tanning_rack": "Khung thuộc da"
+  "tanning_rack": "Khung thuộc da",
+  "compost_bin": "Thùng ủ phân"
 } as const;
 export const ITEM_METADATA = {
   "nature_pine": {
@@ -8716,7 +10083,7 @@ export const ITEM_METADATA = {
     "rarity": "Linh Mạch",
     "stack": 20,
     "sources": "",
-    "uses": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày.",
+    "uses": "Giảm 35% thời gian sinh trưởng và thêm 1 sản phẩm thu hoạch. Mỗi vụ chỉ bón một lần.",
     "tool": "",
     "power": 0
   },
@@ -9223,6 +10590,679 @@ export const ITEM_METADATA = {
     "stack": 50,
     "sources": "",
     "uses": "Mỗi lần bón tiêu hao một phần; không dùng khi cây đã chín.",
+    "tool": "",
+    "power": 0
+  },
+  "furn_poultry_coop": {
+    "name": "Chuồng gia cầm",
+    "description": "Chuồng gia cầm dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_small_hutch": {
+    "name": "Chuồng thú nhỏ",
+    "description": "Chuồng thú nhỏ dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_large_barn": {
+    "name": "Chuồng lớn",
+    "description": "Chuồng lớn dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_feed_trough": {
+    "name": "Máng ăn và nước",
+    "description": "Máng ăn và nước dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_compost_bin": {
+    "name": "Thùng ủ phân",
+    "description": "Thùng ủ phân dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "manure": {
+    "name": "Phân chuồng",
+    "description": "Phân chuồng thu được khi chăm sóc vật nuôi, không cần giết.",
+    "group": "Sản phẩm chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "Chăn nuôi và chế biến",
+    "tool": "",
+    "power": 0
+  },
+  "deer_milk": {
+    "name": "Sữa hươu",
+    "description": "Sữa hươu thu được khi chăm sóc vật nuôi, không cần giết.",
+    "group": "Sản phẩm chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "Chăn nuôi và chế biến",
+    "tool": "",
+    "power": 0
+  },
+  "poultry_egg": {
+    "name": "Trứng gia cầm",
+    "description": "Trứng gia cầm thu được khi chăm sóc vật nuôi, không cần giết.",
+    "group": "Sản phẩm chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "Chăn nuôi và chế biến",
+    "tool": "",
+    "power": 0
+  },
+  "rabbit_wool": {
+    "name": "Lông thỏ mềm",
+    "description": "Lông thỏ mềm thu được khi chăm sóc vật nuôi, không cần giết.",
+    "group": "Sản phẩm chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "Chăn nuôi và chế biến",
+    "tool": "",
+    "power": 0
+  },
+  "furn_town_hall": {
+    "name": "Tòa thị chính",
+    "description": "Quản lý cư dân và nghề nghiệp",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_village_market": {
+    "name": "Chợ giao thương",
+    "description": "Giao thương hàng trong kho làng",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_central_warehouse": {
+    "name": "Kho trung tâm",
+    "description": "Kho chung hạt, thức ăn và thành phẩm",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_dining_hall": {
+    "name": "Nhà hàng Bến Lau",
+    "description": "Bữa ăn và hạnh phúc cư dân",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_herbal_clinic": {
+    "name": "Bệnh viện thảo dược",
+    "description": "Chữa độc và hồi sức bằng thuốc trong kho",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_villager_home": {
+    "name": "Nhà dân",
+    "description": "Bốn giường dành cho cư dân",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "garden_soil": {
+    "name": "Đất trồng",
+    "description": "Đất thịt lấy bằng xẻng, dùng nâng luống gỗ.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "rich_compost": {
+    "name": "Phân bón giàu đạm",
+    "description": "Phân chuồng ủ với lá mục; giảm 35% thời gian lớn và thêm 1 sản lượng.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_irrigation_canal": {
+    "name": "Kênh tưới",
+    "description": "Kênh tưới dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_frost_canopy": {
+    "name": "Mái che sương giá",
+    "description": "Mái che sương giá dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "animal_cage": {
+    "name": "Lồng bắt thú nhỏ",
+    "description": "Bắt thú nhỏ ở gần, mang về chuồng phù hợp để thả. Lồng dùng lại được.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_pen_gate": {
+    "name": "Cổng chuồng",
+    "description": "Cổng chuồng dùng chung cho nông trại và làng Bến Lau.",
+    "group": "Nông trại & chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_watchtower": {
+    "name": "Chòi canh làng",
+    "description": "Một vệ binh trực chòi bảo vệ bán kính 24 bước vào ban đêm",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "boiled_egg": {
+    "name": "Trứng luộc",
+    "description": "Ăn hoặc phục vụ nhà ăn · hồi 30 no, 18 thể lực, 4 máu.",
+    "group": "Thức ăn chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 20,
+    "sources": "",
+    "uses": "Ăn hoặc phục vụ nhà ăn · hồi 30 no, 18 thể lực, 4 máu.",
+    "tool": "",
+    "power": 0
+  },
+  "warm_milk": {
+    "name": "Sữa hươu ấm",
+    "description": "Uống hoặc phục vụ nhà ăn · hồi 25 no, 25 thể lực, 6 máu.",
+    "group": "Thức ăn chăn nuôi",
+    "rarity": "Phổ biến",
+    "stack": 20,
+    "sources": "",
+    "uses": "Uống hoặc phục vụ nhà ăn · hồi 25 no, 25 thể lực, 6 máu.",
+    "tool": "",
+    "power": 0
+  },
+  "carrot_seed": {
+    "name": "Hạt cà rốt rừng",
+    "description": "Gieo cà rốt rừng trong1.5ngày; thu2–3củ và hạt giống.",
+    "group": "Hạt giống",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "Mua tại quầy hạt giống Bến Lau hoặc thu hoạch cà rốt.",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "carrot": {
+    "name": "Cà rốt rừng",
+    "description": "Ăn, nấu súp hoặc dùng làm mồi và thức ăn cho thỏ/lợn.",
+    "group": "Nông sản",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": [
+      "carrot_seed"
+    ],
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "mushroom_spawn": {
+    "name": "Phôi nấm gỗ mục",
+    "description": "Trồng cùng2gỗ trên luống trong bóng râm hoặc dưới mái che;2ngày ra nấm, giữ gỗ sau thu hoạch.",
+    "group": "Hạt giống",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "Mua tại quầy hạt giống Bến Lau.",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "carrot_soup": {
+    "name": "Súp cà rốt",
+    "description": "Súp rau dùng cà rốt và nước sạch; phục vụ nhà ăn.",
+    "group": "Thức ăn nông trại",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "deer_cheese": {
+    "name": "Phô mai sữa hươu",
+    "description": "Phô mai từ sữa hươu và muối; phục vụ nhà ăn hoặc bán thương nhân.",
+    "group": "Thành phẩm nông trại",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "fine_linen": {
+    "name": "Vải lanh thượng hạng",
+    "description": "Dệt từ chỉ lanh và nước sạch, sản phẩm giao thương của làng.",
+    "group": "Thành phẩm nông trại",
+    "rarity": "Phổ biến",
+    "stack": 50,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "house_manor_house": {
+    "name": "Nhà Lãnh địa",
+    "description": "Nhà tám giường, bốn phòng và hầm riêng; nâng cấp giữ nội thất.",
+    "group": "Nhà nâng cấp",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_wood_bridge": {
+    "name": "Ô cầu gỗ",
+    "description": "Ô cầu 2×2 nối tiếp từ bờ hoặc cầu liền kề; có mặt đi được trên nước.",
+    "group": "Hạ tầng làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_stone_bridge": {
+    "name": "Ô cầu đá",
+    "description": "Ô cầu 2×2 nối tiếp từ bờ hoặc cầu liền kề; có mặt đi được trên nước.",
+    "group": "Hạ tầng làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_weapon_shop": {
+    "name": "Tiệm vũ khí",
+    "description": "Tòa tiệm vũ khí và trang bị chiến đấu",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_tool_shop": {
+    "name": "Tiệm dụng cụ",
+    "description": "Tòa tiệm bán dụng cụ khai thác và làm vườn",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_general_shop": {
+    "name": "Tiệm tạp hóa",
+    "description": "Tòa tiệm bán hàng hóa sinh hoạt",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_seed_shop": {
+    "name": "Tiệm hạt giống",
+    "description": "Tòa tiệm bán cây và hạt giống",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_church": {
+    "name": "Nhà thờ Mặt Trăng",
+    "description": "Thánh đường Mặt Trăng và sân nghỉ trong làng",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_barracks": {
+    "name": "Đồn quân",
+    "description": "Đồn trú vệ binh và sân tập của Bến Lau",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "furn_adventurer_guild": {
+    "name": "Hội thám hiểm",
+    "description": "Hội quán thám hiểm với bảng nhận nhiệm vụ",
+    "group": "Công trình làng",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moon_stone": {
+    "name": "Đá Ánh Trăng",
+    "description": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "moon_blossom": {
+    "name": "Hoa Ánh Trăng",
+    "description": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "white_pear": {
+    "name": "Lê Trắng",
+    "description": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "moon_grass_fiber": {
+    "name": "Sợi Cỏ Nguyệt",
+    "description": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "moon_willow_sap": {
+    "name": "Nhựa Liễu Nguyệt",
+    "description": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "silver_lotus_petal": {
+    "name": "Cánh Sen Bạc",
+    "description": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "moon_relic_dust": {
+    "name": "Bụi Ấn Nguyệt",
+    "description": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+    "group": "Nguyên liệu Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng.",
+    "tool": "",
+    "power": 0
+  },
+  "moon_vial": {
+    "name": "Bình Nguyệt",
+    "description": "Bình hứng nhựa và tách cánh sen; giữ lại sau thu hoạch.",
+    "group": "Chế tác Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moon_thread": {
+    "name": "Chỉ Nguyệt",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "group": "Chế tác Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "pear_essence": {
+    "name": "Tinh chất Lê Trắng",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "group": "Chế tác Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moon_ink": {
+    "name": "Mực Ấn Nguyệt",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "group": "Chế tác Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moon_silk": {
+    "name": "Lụa Nguyệt",
+    "description": "Lụa quý, học sau khi ghi đủ ba chòm sao ở Cổng Nguyệt.",
+    "group": "Chế tác Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moon_sickle": {
+    "name": "Liềm Nguyệt",
+    "description": "Liềm nhỏ cắt hoa và cỏ nguyệt, chừa rễ.",
+    "group": "Trang phục và dụng cụ",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "linen_blouse": {
+    "name": "Áo lanh tay phồng",
+    "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+    "group": "Trang phục và dụng cụ",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "linen_skirt": {
+    "name": "Váy lanh xếp nếp",
+    "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+    "group": "Trang phục và dụng cụ",
+    "rarity": "Phổ biến",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_coat": {
+    "name": "Áo Lụa Nguyệt",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_skirt": {
+    "name": "Váy Lụa Nguyệt",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_pants": {
+    "name": "Quần Lụa Nguyệt",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_boots": {
+    "name": "Ủng Chỉ Nguyệt",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_circlet": {
+    "name": "Trán Nguyệt Bạc",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
+    "tool": "",
+    "power": 0
+  },
+  "moonweave_charm": {
+    "name": "Bùa Ấn Nguyệt",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "group": "Trang phục Ánh Trăng",
+    "rarity": "Quý hiếm",
+    "stack": 1,
+    "sources": "",
+    "uses": "",
     "tool": "",
     "power": 0
   }

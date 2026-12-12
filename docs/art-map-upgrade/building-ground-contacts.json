@@ -1,0 +1,1786 @@
+{
+  "version": 1,
+  "coordinateSystem": "Normalized [u,v], top-left origin, baked square public-building frame. Approximate visual calibration, requires runtime review before acceptance.",
+  "method": "Inspected all four views of each listed family on labeled native-image montages. These are wall/plinth contact estimates, deliberately distinct from .94 alpha-foot.",
+  "invariants": [
+    "Building illustrations remain flat and retain their native proportions; never fold roofs or walls.",
+    "Corner positions are approximate painted ground anchors and require scene review; they do not certify every wall endpoint.",
+    "Moon goddess art and masks are excluded from this redraw."
+  ],
+  "assets": {
+    "house_hut": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.15,
+            0.87
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.14,
+            0.89
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.14,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.89
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.87
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "house_cabin": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.84
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.84
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.9
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.9
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "house_stone_house": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.88
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.88
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "house_manor_house": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.88
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.88
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_resident_house": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.88
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.88
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_council": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.0875,
+            0.746875
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.915625,
+            0.740625
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.084375,
+            0.746875
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9125,
+            0.746875
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.0875,
+            0.746875
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9125,
+            0.740625
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.090625,
+            0.740625
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9125,
+            0.740625
+          ]
+        }
+      ],
+      "confidence": "visually-calibrated-baked-320px",
+      "notes": "Recalibrated 04/12/2026 after isometric atlas replacement exec-43529d86-7f56-4d8e-bd5c-197177df507f. Points follow main brick-plinth wall edges, ignoring door steps, pots and loose props. q0 door on left/front face; q1 door on right/front face; q2/q3 rear. Reviewed all four baked 320px views and alpha bottom profiles; runtime overlay still required.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_weapon_shop": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.17,
+            0.92
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.83
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.92
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.83
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.92
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.92
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_tool_shop": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.18,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.83
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.84
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.91
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.9
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_general_shop": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.83
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.83
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.9
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.9
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_seed_shop": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.18,
+            0.89
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.89
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.89
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_central_store": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.89
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.22,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.81
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.17,
+            0.87
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.81
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.86,
+            0.86
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Rear view r2 is closer to a front-on gable; wall/stair/props must remain distinct.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_trade_market": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9,
+            0.8
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9,
+            0.91
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.8
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9,
+            0.9
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9,
+            0.91
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_herbal_clinic": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.92,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.85
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.81
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.81
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.9,
+            0.85
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.92,
+            0.84
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Compound footprint: points describe main enclosing ground polygon, annex details may extend.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_dining_house": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.15,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.91,
+            0.83
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.16,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.92,
+            0.8
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.8
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.85,
+            0.88
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.85,
+            0.91
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_church": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.17,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.84
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.87
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.85,
+            0.84
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.15,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.87
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.85,
+            0.9
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_adventurer_guild": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.09,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.84
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.11,
+            0.91
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.84
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.91
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.84
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.91
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Compound footprint: points describe main enclosing ground polygon, annex details may extend.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_barracks": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.88
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.1,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.89,
+            0.88
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "village_watchtower": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.25,
+            0.89
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.72,
+            0.83
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.25,
+            0.89
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.72,
+            0.83
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.25,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.72,
+            0.89
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.25,
+            0.83
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.72,
+            0.89
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Open stilt tower: points describe ground support feet, not platform deck.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "farm_poultry_coop": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.17,
+            0.88
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.8
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.14,
+            0.87
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.84
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.14,
+            0.87
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.87,
+            0.84
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.8
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.88
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Compound footprint: points describe main enclosing ground polygon, annex details may extend.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "farm_small_hutch": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.12,
+            0.85
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.8
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.12,
+            0.8
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.85
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.12,
+            0.85
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.8
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.12,
+            0.8
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.85
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Compound footprint: points describe main enclosing ground polygon, annex details may extend.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    },
+    "farm_large_barn": {
+      "views": [
+        {
+          "rotation": 0,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 1,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.9
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.82
+          ]
+        },
+        {
+          "rotation": 2,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.9
+          ]
+        },
+        {
+          "rotation": 3,
+          "mode": "two-face",
+          "left": [
+            0.13,
+            0.82
+          ],
+          "corner": [
+            0.5,
+            0.94
+          ],
+          "right": [
+            0.88,
+            0.9
+          ]
+        }
+      ],
+      "confidence": "visual-estimate",
+      "notes": "Contact points describe main wall/plinth; ignore door steps, pots, loose props and roof overhang.",
+      "logicalToSource": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "directionEvidence": "Visible entrance: source0 south/left, source3 east/right; source1/2 rear. Correct old counterclockwise source atlas to logical clockwise rotation.",
+      "provenance": "New native dimetric atlas; approximate front-corner registration, not facade deformation"
+    }
+  },
+  "frameOrders": {
+    "house_hut": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "house_cabin": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "house_stone_house": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "house_manor_house": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_resident_house": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_church": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_barracks": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_adventurer_guild": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_herbal_clinic": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_dining_house": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_council": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_weapon_shop": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_tool_shop": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_general_shop": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_seed_shop": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_trade_market": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_central_store": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_watchtower": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_windmill": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "village_smithy": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "farm_poultry_coop": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "farm_small_hutch": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "farm_large_barn": [
+      0,
+      1,
+      3,
+      2
+    ]
+  }
+}

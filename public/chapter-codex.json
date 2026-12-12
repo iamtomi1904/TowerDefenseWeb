@@ -116,6 +116,42 @@
       "station": "rune_bench",
       "seconds": 12,
       "count": 1
+    },
+    "compost_from_manure": {
+      "name": "Ủ phân giàu đạm",
+      "station": "compost_bin",
+      "seconds": 60,
+      "cost": {
+        "manure": 2,
+        "leaf_litter": 2
+      },
+      "output": {
+        "rich_compost": 3
+      }
+    },
+    "compost_leaf_litter": {
+      "name": "Ủ lá mục",
+      "station": "compost_bin",
+      "seconds": 45,
+      "cost": {
+        "leaf_litter": 3,
+        "food": 1
+      },
+      "output": {
+        "compost": 3
+      }
+    },
+    "wool_bandage": {
+      "name": "Băng lông thỏ mềm",
+      "station": "workbench",
+      "cost": {
+        "rabbit_wool": 2,
+        "cord": 1
+      },
+      "output": {
+        "bandage": 1
+      },
+      "seconds": 12
     }
   },
   "chapterRecipes": [
@@ -302,7 +338,7 @@
         "seconds": 8,
         "count": 1
       },
-      "uses": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày."
+      "uses": "Giảm 35% thời gian sinh trưởng và thêm 1 sản phẩm thu hoạch. Mỗi vụ chỉ bón một lần."
     },
     {
       "id": "rune_stone_mam",
@@ -1200,7 +1236,68 @@
     "frog_legs": "Chân Ếch",
     "nature_lam_crystal_m": "Lam Tinh vừa",
     "nature_dead_tree_swamp": "Cây chết đầm",
-    "compost": "Phân ủ"
+    "compost": "Phân ủ",
+    "furn_poultry_coop": "Chuồng gia cầm",
+    "furn_small_hutch": "Chuồng thú nhỏ",
+    "furn_large_barn": "Chuồng lớn",
+    "furn_feed_trough": "Máng ăn và nước",
+    "furn_compost_bin": "Thùng ủ phân",
+    "manure": "Phân chuồng",
+    "deer_milk": "Sữa hươu",
+    "poultry_egg": "Trứng gia cầm",
+    "rabbit_wool": "Lông thỏ mềm",
+    "furn_town_hall": "Tòa thị chính",
+    "furn_village_market": "Chợ giao thương",
+    "furn_central_warehouse": "Kho trung tâm",
+    "furn_dining_hall": "Nhà hàng Bến Lau",
+    "furn_herbal_clinic": "Bệnh viện thảo dược",
+    "furn_villager_home": "Nhà dân",
+    "garden_soil": "Đất trồng",
+    "rich_compost": "Phân bón giàu đạm",
+    "furn_irrigation_canal": "Kênh tưới",
+    "furn_frost_canopy": "Mái che sương giá",
+    "animal_cage": "Lồng bắt thú nhỏ",
+    "furn_pen_gate": "Cổng chuồng",
+    "furn_watchtower": "Chòi canh làng",
+    "boiled_egg": "Trứng luộc",
+    "warm_milk": "Sữa hươu ấm",
+    "carrot_seed": "Hạt cà rốt rừng",
+    "carrot": "Cà rốt rừng",
+    "mushroom_spawn": "Phôi nấm gỗ mục",
+    "carrot_soup": "Súp cà rốt",
+    "deer_cheese": "Phô mai sữa hươu",
+    "fine_linen": "Vải lanh thượng hạng",
+    "house_manor_house": "Nhà Lãnh địa",
+    "furn_wood_bridge": "Ô cầu gỗ",
+    "furn_stone_bridge": "Ô cầu đá",
+    "furn_weapon_shop": "Tiệm vũ khí",
+    "furn_tool_shop": "Tiệm dụng cụ",
+    "furn_general_shop": "Tiệm tạp hóa",
+    "furn_seed_shop": "Tiệm hạt giống",
+    "furn_church": "Nhà thờ Mặt Trăng",
+    "furn_barracks": "Đồn quân",
+    "furn_adventurer_guild": "Hội thám hiểm",
+    "moon_stone": "Đá Ánh Trăng",
+    "moon_blossom": "Hoa Ánh Trăng",
+    "white_pear": "Lê Trắng",
+    "moon_grass_fiber": "Sợi Cỏ Nguyệt",
+    "moon_willow_sap": "Nhựa Liễu Nguyệt",
+    "silver_lotus_petal": "Cánh Sen Bạc",
+    "moon_relic_dust": "Bụi Ấn Nguyệt",
+    "moon_vial": "Bình Nguyệt",
+    "moon_thread": "Chỉ Nguyệt",
+    "pear_essence": "Tinh chất Lê Trắng",
+    "moon_ink": "Mực Ấn Nguyệt",
+    "moon_silk": "Lụa Nguyệt",
+    "moon_sickle": "Liềm Nguyệt",
+    "linen_blouse": "Áo lanh tay phồng",
+    "linen_skirt": "Váy lanh xếp nếp",
+    "moonweave_coat": "Áo Lụa Nguyệt",
+    "moonweave_skirt": "Váy Lụa Nguyệt",
+    "moonweave_pants": "Quần Lụa Nguyệt",
+    "moonweave_boots": "Ủng Chỉ Nguyệt",
+    "moonweave_circlet": "Trán Nguyệt Bạc",
+    "moonweave_charm": "Bùa Ấn Nguyệt"
   },
   "stations": {
     "construction": "Khu xây dựng",
@@ -1221,7 +1318,8 @@
     "anvil": "Đe rèn",
     "windmill": "Cối xay gió",
     "rune_bench": "Bàn Khắc Ấn",
-    "tanning_rack": "Khung thuộc da"
+    "tanning_rack": "Khung thuộc da",
+    "compost_bin": "Thùng ủ phân"
   },
   "main": [
     {
@@ -1475,7 +1573,7 @@
       "cooldown": 1,
       "duration": 0,
       "range": 6,
-      "description": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày."
+      "description": "Đẩy cây sang giai đoạn kế tiếp. Mỗi ô chỉ nhận một lần/ngày."
     },
     "shield": {
       "name": "Khiên Lá",
@@ -1853,7 +1951,7 @@
       "areaRadius": 12,
       "blend": 10,
       "mapIcon": 6,
-      "image": "/openworld-art/v40/lm_armillary.png",
+      "image": "/openworld-art/landmark-25d/watchtower-ruin.png?v=wide-stairs-1",
       "hint": "Nhảy qua các bậc đá phía đông nam để lên đỉnh. Xoay Thiên Cầu, lần theo ánh sáng xuống rương. Thắp lửa hiệu để mở bản đồ quanh tháp.",
       "sources": [
         {
@@ -2003,11 +2101,13 @@
       "x": 348,
       "z": -232,
       "flatRadius": 0,
-      "areaRadius": 18,
-      "kind": "waterfall",
+      "areaRadius": 64,
       "visualRadius": 18,
       "heroRadius": 44,
       "fadeRadius": 70,
+      "biome": "temperate",
+      "biomeRadius": 145,
+      "kind": "waterfall",
       "visualTier": "S",
       "palette": [
         "#BFE9FF",
@@ -2110,7 +2210,7 @@
       ],
       "id": "lm:l12",
       "mapIcon": 11,
-      "image": "/openworld-art/v39/summit-telescope.png",
+      "image": "/openworld-art/landmark-25d/summit-observatory.png?v=ancient-ruin-2",
       "hint": "Đứng yên cạnh kính ngắm đồng trong năm giây để nghe giai điệu của ấn Phong.",
       "sources": []
     },
@@ -2163,7 +2263,7 @@
       "id": "lm:l13",
       "blend": 10,
       "mapIcon": 13,
-      "image": "/openworld-art/v40/nature_black_root.png",
+      "image": "/openworld-art/origin-life/nature_black_root.png",
       "hint": "Sương tím rút thể lực và gây nhiễm độc nếu ở lâu. Ánh Lam mở khoảng trống quanh bạn và giúp la bàn chỉ đường trở lại. Thuốc kháng Mục bảo vệ bạn khi đi qua sương. Đất bùn làm bước chân chậm và lạnh hơn.",
       "sources": [
         {
@@ -2567,8 +2667,9 @@
       "name": "Cổng Nguyệt",
       "x": -200,
       "z": -420,
-      "flatRadius": 10,
-      "areaRadius": 18,
+      "flatRadius": 29,
+      "blend": 12,
+      "areaRadius": 42,
       "danger": 4,
       "kind": "moon",
       "visualRadius": 18,
@@ -2582,10 +2683,27 @@
         "#2A3350"
       ],
       "id": "lm:l21",
-      "blend": 10,
       "mapIcon": 25,
-      "image": "/openworld-art/v40/lm_moon_gate.png",
-      "hint": "Trở lại trong ba đêm trăng tròn khác nhau, từ 19:00 đến trước 05:00, để ghi chòm sao.",
+      "image": "/openworld-art/silver-lake/moon-gate.png",
+      "hint": "Vòng đá trắng ngà trên bệ bảy bậc; tượng chim, linh thú sứt vỡ, tường và đèn phế tích. Ghi ba chòm sao ở ba đêm trăng tròn khác nhau để nhận Lông Vũ Vàng và học chế tác Lụa Nguyệt. Dùng Liềm Nguyệt cắt hoa/cỏ; Bình Nguyệt hứng nhựa và cánh sen; cuốc sắt khai thác đá ánh trăng. Cổng lên Thiên Đảo vẫn cần đủ sáu Hạt Nguyên ở Chương 7.",
+      "sources": []
+    },
+    {
+      "code": "L22",
+      "name": "Hồ Bạc",
+      "x": 224,
+      "z": -236,
+      "flatRadius": 0,
+      "areaRadius": 46,
+      "visualRadius": 46,
+      "heroRadius": 46,
+      "fadeRadius": 90,
+      "kind": "lake",
+      "id": "lm:l22",
+      "blend": 10,
+      "mapIcon": 26,
+      "image": "/openworld-art/silver-lake/white-pear.png",
+      "hint": "Hồ thượng nguồn Thác Tơ Bạc. Cây lê trắng chỉ nở hoa trăng, cánh hoa phủ bờ và nổi trên nước. Sen trắng vươn trên lá, thủy sinh ánh bạc mọc ven hồ; đàn hươu Bạc sừng lớn mang hoa văn sáng giữa di tích cổ. Cỏ Ánh Trăng trắng bạc mọc quanh bờ. Ban đêm, đèn tàn tích, sen, thủy sinh và côn trùng ánh bạc sáng dưới những luồng trăng.",
       "sources": []
     }
   ],
@@ -3261,20 +3379,12 @@
       "name": "Cụm Nấm Mục"
     },
     "nature_black_root": {
-      "icon": "/openworld-art/v40/nature_black_root.png",
-      "world": "/openworld-art/v40/world/nature_black_root.png",
-      "width": 192,
-      "height": 192,
-      "foot": 0.8333333333333334,
-      "type": "world",
-      "source": "imagegen built-in",
-      "normal": "luminance-gradient bake; generated alpha preserved",
-      "iconBounds": [
-        35,
-        56,
-        278,
-        266
-      ],
+      "icon": "/openworld-art/origin-life/nature_black_root.png",
+      "world": "/openworld-art/origin-life/world/nature_black_root.png",
+      "foot": 0.8203125,
+      "width": 384,
+      "height": 384,
+      "glow": "/openworld-art/origin-life/world/nature_black_root-glow.png",
       "name": "Rễ Mục"
     },
     "nature_moon_lotus": {
@@ -3297,9 +3407,9 @@
     "nature_giant_root_dry": {
       "icon": "/openworld-art/origin-life/nature_giant_root_dry.png",
       "world": "/openworld-art/origin-life/world/nature_giant_root_dry.png",
-      "foot": 0.7604166666666666,
-      "width": 384,
-      "height": 192,
+      "foot": 0.7375,
+      "width": 640,
+      "height": 320,
       "name": "Rễ khô"
     },
     "spirit_water_source": {
@@ -3850,11 +3960,11 @@
       "height": 768
     },
     "lm_moon_gate": {
-      "icon": "/openworld-art/v40/lm_moon_gate.png",
-      "world": "/openworld-art/v40/world/lm_moon_gate.png",
-      "width": 192,
-      "height": 192,
-      "foot": 0.9375,
+      "icon": "/openworld-art/silver-lake/moon-gate.png?v=moon-sanctuary-2",
+      "world": "/openworld-art/silver-lake/moon-gate.png?v=moon-sanctuary-2",
+      "width": 512,
+      "height": 640,
+      "foot": 0.94,
       "type": "world",
       "source": "imagegen built-in",
       "normal": "luminance-gradient bake; generated alpha preserved",
@@ -3863,7 +3973,8 @@
         5,
         270,
         298
-      ]
+      ],
+      "glow": "/openworld-art/silver-lake/moon-gate-glow.png?v=moon-sanctuary-2"
     },
     "lm_border_gate": {
       "icon": "/openworld-art/v40/lm_border_gate.png",
@@ -4445,11 +4556,11 @@
       ]
     },
     "lm_moon_gate_dormant": {
-      "icon": "/openworld-art/v40/lm_moon_gate_dormant.png",
-      "world": "/openworld-art/v40/world/lm_moon_gate_dormant.png",
-      "width": 192,
-      "height": 192,
-      "foot": 0.9375,
+      "icon": "/openworld-art/silver-lake/moon-gate.png?v=moon-sanctuary-2",
+      "world": "/openworld-art/silver-lake/moon-gate.png?v=moon-sanctuary-2",
+      "width": 512,
+      "height": 640,
+      "foot": 0.94,
       "type": "world",
       "source": "imagegen built-in",
       "normal": "luminance-gradient bake; generated alpha preserved",
@@ -4458,7 +4569,8 @@
         5,
         268,
         298
-      ]
+      ],
+      "glow": "/openworld-art/silver-lake/moon-gate-glow.png?v=moon-sanctuary-2"
     },
     "spirit_deer": {
       "icon": "/openworld-art/v40/spirit_deer.png",
@@ -4660,9 +4772,9 @@
     "nature_dead_tree_swamp": {
       "icon": "/openworld-art/origin-life/nature_dead_tree_swamp.png",
       "world": "/openworld-art/origin-life/world/nature_dead_tree_swamp.png",
-      "foot": 0.984375,
-      "width": 192,
-      "height": 192,
+      "foot": 0.962890625,
+      "width": 512,
+      "height": 512,
       "name": "Cây chết đầm"
     },
     "nature_lily_pad": {
@@ -4676,9 +4788,9 @@
     "nature_snow_pine": {
       "icon": "/openworld-art/origin-life/nature_snow_pine.png",
       "world": "/openworld-art/origin-life/world/nature_snow_pine.png",
-      "foot": 0.953125,
-      "width": 192,
-      "height": 192,
+      "foot": 0.934375,
+      "width": 256,
+      "height": 320,
       "name": "Thông phủ tuyết"
     },
     "old_map": {
@@ -4801,23 +4913,24 @@
     "prop_cave_mouth_s": {
       "icon": "/openworld-art/origin-life/prop_cave_mouth_s.png",
       "world": "/openworld-art/origin-life/world/prop_cave_mouth_s.png",
-      "foot": 0.921875,
-      "width": 192,
-      "height": 192
+      "foot": 0.8463541666666666,
+      "width": 384,
+      "height": 384
     },
     "prop_cave_mouth_m": {
       "icon": "/openworld-art/origin-life/prop_cave_mouth_m.png",
       "world": "/openworld-art/origin-life/world/prop_cave_mouth_m.png",
-      "foot": 0.9270833333333334,
-      "width": 256,
-      "height": 192
+      "foot": 0.9453125,
+      "width": 512,
+      "height": 384
     },
     "prop_cave_mouth_l": {
       "icon": "/openworld-art/origin-life/prop_cave_mouth_l.png",
       "world": "/openworld-art/origin-life/world/prop_cave_mouth_l.png",
-      "foot": 0.92578125,
-      "width": 320,
-      "height": 256
+      "foot": 0.935546875,
+      "width": 640,
+      "height": 512,
+      "glow": "/openworld-art/origin-life/world/prop_cave_mouth_l-glow.png"
     },
     "lam_star": {
       "icon": "/openworld-art/origin-life/lam_star.png",
@@ -4999,7 +5112,7 @@
     "nature_maple": {
       "icon": "/openworld-art/origin-life/nature_maple.png",
       "world": "/openworld-art/origin-life/world/nature_maple.png",
-      "foot": 0.909375,
+      "foot": 0.8625,
       "width": 256,
       "height": 320,
       "name": "Phong đỏ"
@@ -5117,6 +5230,27 @@
       "height": 768,
       "name": "Tảng đá lớn"
     },
+    "nature_village_flower_rose": {
+      "icon": "/openworld-art/origin-life/nature_village_flower_rose.png",
+      "world": "/openworld-art/origin-life/world/nature_village_flower_rose.png",
+      "foot": 0.828125,
+      "width": 128,
+      "height": 128
+    },
+    "nature_village_flower_violet": {
+      "icon": "/openworld-art/origin-life/nature_village_flower_violet.png",
+      "world": "/openworld-art/origin-life/world/nature_village_flower_violet.png",
+      "foot": 0.8515625,
+      "width": 128,
+      "height": 128
+    },
+    "nature_village_flower_marigold": {
+      "icon": "/openworld-art/origin-life/nature_village_flower_marigold.png",
+      "world": "/openworld-art/origin-life/world/nature_village_flower_marigold.png",
+      "foot": 0.84375,
+      "width": 128,
+      "height": 128
+    },
     "portrait_npc_elder_lau": {
       "type": "portrait",
       "icon": "/openworld-art/origin-life/portraits/npc_elder_lau.png",
@@ -5191,37 +5325,37 @@
       },
       "C": {
         "tier": 2,
-        "width": 9.2,
+        "width": 9.18,
         "roof": "#ce714f",
         "label": "Nhà gỗ ngói đỏ"
       },
       "D": {
         "tier": 2,
-        "width": 9.2,
+        "width": 9.18,
         "roof": "#6c9ebb",
         "label": "Nhà gỗ ngói lam"
       },
       "E": {
         "tier": 2,
-        "width": 9.2,
+        "width": 9.18,
         "roof": "#79945b",
         "label": "Nhà gỗ ngói lục"
       },
       "F": {
         "tier": 3,
-        "width": 11.6,
+        "width": 11.56,
         "roof": "#c77352",
         "label": "Nhà đá ngói đỏ"
       },
       "G": {
         "tier": 3,
-        "width": 11.6,
+        "width": 11.56,
         "roof": "#8b849d",
         "label": "Nhà đá ngói phiến"
       },
       "H": {
         "tier": 3,
-        "width": 17,
+        "width": 14,
         "roof": "#d68851",
         "label": "Nhà hội quán"
       }
@@ -5232,90 +5366,282 @@
     },
     "districts": [
       {
+        "id": "grain_west",
+        "name": "Cánh đồng lúa phía Tây",
+        "x": -90,
+        "z": -22,
+        "radius": 8,
+        "kind": "farm"
+      },
+      {
+        "id": "carrot_south",
+        "name": "Ruộng rau củ phía Nam",
+        "x": -30,
+        "z": 90,
+        "radius": 8,
+        "kind": "farm"
+      },
+      {
+        "id": "mint_south",
+        "name": "Vườn dược liệu ngoài thành",
+        "x": -8,
+        "z": 68,
+        "radius": 8,
+        "kind": "farm"
+      },
+      {
+        "id": "cotton_south",
+        "name": "Ruộng bông ngoài thành",
+        "x": -8,
+        "z": 90,
+        "radius": 8,
+        "kind": "farm"
+      },
+      {
+        "id": "poultry_east",
+        "name": "Trại gia cầm phía Đông",
+        "x": 88,
+        "z": 60,
+        "radius": 7,
+        "kind": "pen"
+      },
+      {
+        "id": "small_south",
+        "name": "Trại thỏ sóc phía Nam",
+        "x": 70,
+        "z": 90,
+        "radius": 7,
+        "kind": "pen"
+      },
+      {
+        "id": "livestock_north",
+        "name": "Trại gia súc phía Bắc",
+        "x": 35,
+        "z": -72,
+        "radius": 8,
+        "kind": "pen"
+      },
+      {
+        "id": "moon_church",
+        "kind": "civic",
+        "name": "Nhà thờ Mặt Trăng",
+        "tiles": [
+          -9,
+          9,
+          -4,
+          14
+        ],
+        "rotation": 2,
+        "x": -12,
+        "z": 24,
+        "door": {
+          "x": -12,
+          "z": 17
+        },
+        "radius": 9
+      },
+      {
+        "id": "garrison",
+        "kind": "civic",
+        "name": "Đồn quân Bến Lau",
+        "tiles": [
+          21,
+          -27,
+          27,
+          -22
+        ],
+        "rotation": 0,
+        "x": 49,
+        "z": -48,
+        "door": {
+          "x": 49,
+          "z": -41
+        },
+        "radius": 9
+      },
+      {
+        "id": "explorers",
+        "kind": "civic",
+        "name": "Hội thám hiểm Bến Lau",
+        "tiles": [
+          3,
+          9,
+          8,
+          13
+        ],
+        "rotation": 2,
+        "x": 12,
+        "z": 23,
+        "door": {
+          "x": 12,
+          "z": 17
+        },
+        "radius": 9
+      },
+      {
         "id": "plaza",
-        "name": "Quảng trường · giếng chung",
+        "name": "Quảng trường trước tòa thị chính",
         "x": 0,
         "z": 0,
         "radius": 7,
-        "kind": "public"
+        "kind": "plaza"
       },
       {
         "id": "market",
-        "name": "Chợ Bến Lau · sáu dãy quầy",
-        "x": 0,
-        "z": 82,
-        "radius": 18,
+        "name": "Chợ Bến Lau",
+        "tiles": [
+          20,
+          18,
+          27,
+          27
+        ],
+        "rotation": 3,
+        "x": 48,
+        "z": 46,
+        "door": {
+          "x": 39,
+          "z": 46
+        },
+        "radius": 12,
         "kind": "trade"
       },
       {
         "id": "forge",
         "name": "Xưởng rèn · mộc",
-        "x": 6,
-        "z": -6,
+        "tiles": [
+          -12,
+          9,
+          -10,
+          10
+        ],
+        "rotation": 1,
+        "x": -21,
+        "z": 20,
+        "door": {
+          "x": -19,
+          "z": 20
+        },
         "radius": 5,
         "kind": "craft"
       },
       {
         "id": "grain",
         "name": "Ruộng lúa và kho chung",
-        "x": -52,
-        "z": -18,
+        "x": -68,
+        "z": -20,
         "radius": 8,
         "kind": "farm"
       },
       {
         "id": "flax",
         "name": "Vườn rau · sợi",
-        "x": -35,
-        "z": 43,
+        "x": -30,
+        "z": 68,
         "radius": 8,
         "kind": "farm"
       },
       {
         "id": "orchard",
         "name": "Vườn cây ăn quả",
-        "x": 18,
-        "z": 53,
+        "x": 22,
+        "z": 68,
         "radius": 8,
         "kind": "orchard"
       },
       {
         "id": "poultry",
         "name": "Chuồng gia cầm",
-        "x": 52,
-        "z": 18,
+        "x": 68,
+        "z": 60,
+        "radius": 7,
+        "kind": "pen"
+      },
+      {
+        "id": "small_animals",
+        "name": "Vườn thỏ và sóc đỏ",
+        "x": 48,
+        "z": 90,
         "radius": 7,
         "kind": "pen"
       },
       {
         "id": "livestock",
         "name": "Chuồng gia súc",
-        "x": 52,
-        "z": -18,
+        "x": 68,
+        "z": -60,
         "radius": 8,
         "kind": "pen"
       },
       {
+        "id": "livestock_trade",
+        "name": "Quầy con giống cạnh khu chăn nuôi",
+        "x": 68,
+        "z": -49,
+        "radius": 4,
+        "kind": "trade"
+      },
+      {
         "id": "yard",
-        "name": "Sân sinh hoạt cộng đồng",
-        "x": -18,
-        "z": -53,
-        "radius": 7,
+        "name": "Nhà hàng · sân sinh hoạt cộng đồng",
+        "tiles": [
+          8,
+          -14,
+          13,
+          -10
+        ],
+        "rotation": 0,
+        "x": 22,
+        "z": -23,
+        "door": {
+          "x": 22,
+          "z": -17
+        },
+        "radius": 8,
         "kind": "public"
       },
       {
         "id": "medicine",
-        "name": "Tiệm thuốc",
-        "x": -52,
-        "z": 20,
-        "radius": 7,
+        "name": "Bệnh viện thảo dược",
+        "tiles": [
+          -13,
+          -14,
+          -9,
+          -10
+        ],
+        "rotation": 0,
+        "x": -21,
+        "z": -23,
+        "door": {
+          "x": -21,
+          "z": -17
+        },
+        "radius": 8,
         "kind": "medicine"
+      },
+      {
+        "id": "mill",
+        "name": "Cối xay và kho lúa",
+        "x": -68,
+        "z": -5,
+        "radius": 9,
+        "kind": "craft"
       },
       {
         "id": "warehouse",
         "name": "Kho gửi đồ",
-        "x": -52,
-        "z": -29,
+        "tiles": [
+          -12,
+          -7,
+          -10,
+          -4
+        ],
+        "rotation": 1,
+        "x": -21,
+        "z": -10,
+        "door": {
+          "x": -17,
+          "z": -10
+        },
         "radius": 7,
         "kind": "warehouse"
       }
@@ -5324,8 +5650,8 @@
       {
         "service": "livestock",
         "name": "Trại giống Bến Lau",
-        "x": 50,
-        "z": 18,
+        "x": 68,
+        "z": -49,
         "offers": [
           {
             "id": "chicken",
@@ -5347,10 +5673,26 @@
       },
       {
         "service": "seeds",
-        "name": "Quầy cây và hạt giống",
-        "x": -10,
-        "z": 74,
+        "name": "Tiệm cây và hạt giống",
+        "x": -17,
+        "z": 10,
         "offers": [
+          {
+            "id": "carrot_seed",
+            "kind": "resource",
+            "amount": 5,
+            "price": 15,
+            "limit": 50,
+            "name": "Hạt cà rốt rừng"
+          },
+          {
+            "id": "mushroom_spawn",
+            "kind": "resource",
+            "amount": 2,
+            "price": 25,
+            "limit": 50,
+            "name": "Phôi nấm gỗ mục"
+          },
           {
             "id": "wheat_seed",
             "kind": "resource",
@@ -5398,14 +5740,30 @@
             "price": 35,
             "limit": 50,
             "name": "Hạt táo"
+          },
+          {
+            "id": "maple_seed",
+            "kind": "resource",
+            "amount": 1,
+            "price": 30,
+            "limit": 50,
+            "name": "Hạt phong"
+          },
+          {
+            "id": "rubber_seed",
+            "kind": "resource",
+            "amount": 1,
+            "price": 30,
+            "limit": 50,
+            "name": "Hạt cây mủ"
           }
         ]
       },
       {
         "service": "fertilizer",
         "name": "Quầy phân ủ",
-        "x": -10,
-        "z": 82,
+        "x": -66,
+        "z": 0,
         "offers": [
           {
             "id": "compost",
@@ -5414,14 +5772,22 @@
             "price": 12,
             "limit": 50,
             "name": "Phân ủ"
+          },
+          {
+            "id": "rich_compost",
+            "kind": "resource",
+            "amount": 3,
+            "price": 20,
+            "limit": 50,
+            "name": "Phân bón giàu đạm"
           }
         ]
       },
       {
         "service": "tools",
-        "name": "Quầy dụng cụ",
-        "x": -10,
-        "z": 90,
+        "name": "Tiệm dụng cụ",
+        "x": 17,
+        "z": 10,
         "offers": [
           {
             "id": "wood_axe",
@@ -5460,8 +5826,8 @@
       {
         "service": "goods",
         "name": "Tiệm tạp hóa",
-        "x": 10,
-        "z": 74,
+        "x": 22,
+        "z": 17,
         "offers": [
           {
             "id": "cooked_mushroom",
@@ -5499,9 +5865,9 @@
       },
       {
         "service": "weapons",
-        "name": "Quầy vũ khí",
-        "x": 10,
-        "z": 82,
+        "name": "Tiệm vũ khí",
+        "x": 17,
+        "z": -10,
         "offers": [
           {
             "id": "wood_sword",
@@ -5532,8 +5898,8 @@
       {
         "service": "materials",
         "name": "Quầy nguyên liệu",
-        "x": 10,
-        "z": 90,
+        "x": 39,
+        "z": 46,
         "offers": [
           {
             "id": "wood",
@@ -5579,9 +5945,9 @@
       },
       {
         "service": "medicine",
-        "name": "Tiệm thuốc Bến Lau",
-        "x": -50,
-        "z": 20,
+        "name": "Bệnh viện thảo dược",
+        "x": -21,
+        "z": -17,
         "offers": [
           {
             "id": "bandage",
@@ -5612,19 +5978,29 @@
       {
         "service": "warehouse",
         "name": "Kho gửi đồ Bến Lau",
-        "x": -52,
-        "z": -28,
+        "x": -17,
+        "z": -10,
         "offers": []
       },
       {
         "service": "bounty",
         "name": "Bảng nhiệm vụ thưởng",
-        "x": -5,
-        "z": 8,
+        "x": 0,
+        "z": -19,
         "offers": []
       }
     ],
     "bounties": [
+      {
+        "id": "farm_goods",
+        "name": "Đơn thành phẩm nông trại",
+        "cost": {
+          "deer_cheese": 2,
+          "fine_linen": 2
+        },
+        "coins": 140,
+        "rep": 5
+      },
       {
         "id": "timber",
         "name": "Sửa hàng rào làng",

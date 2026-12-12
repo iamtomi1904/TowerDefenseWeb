@@ -1,3 +1,12 @@
+import {LUNAR_ITEM_ART} from './lunar-item-art.ts';
+import {loadSilverLakeArt} from './silver-lake-art.ts';
+import {isPlayerBridge} from './player-bridge.ts';
+import {loadVillageLifeArt} from './village-life-art.ts';
+import {VILLAGE_FLOWER_SPECIES} from './village-flower-art.ts';
+import {orientedBuildingArt} from './public-building-art.ts';
+import {FARM_BUILDING_ART} from './farm-building-art.ts';
+import {PUBLIC_BUILDINGS,architectureFor} from './building-architecture.ts';
+import {FARM_BUILDINGS} from './farm-buildings.ts';
 import {V37_ITEMS} from './item-art.ts';
 import {CHAPTER_ART} from './chapter-art.ts';
 import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
@@ -82,6 +91,7 @@ export async function loadSpriteAssets(includeForest = false): Promise<void> {
   ]):undefined;
 
   await landscapeReady;
+  if(includeForest)await Promise.all(Object.keys(FARM_BUILDING_ART).map(async name=>{const directory=FARM_BUILDING_ART[name].world.slice(0,FARM_BUILDING_ART[name].world.lastIndexOf('/')+1);const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);const glowMap=FARM_BUILDING_ART[name].glow?await texture(name+'-glow',false,directory):undefined;props.set(name,{map,normalMap,glowMap});}));
   if(includeForest) await Promise.all([
     ...['stone_pick','iron_pick'].map(async key=>{
     const [map,normalMap]=await Promise.all([texture(key,false,'/openworld-art/v6/equipment/'),texture(key+'-normal',true,'/openworld-art/v6/equipment/')]);weapons.set(key,{map,normalMap});
@@ -110,8 +120,9 @@ export async function loadSpriteAssets(includeForest = false): Promise<void> {
     props.set(name === 'slime' ? 'blue_slime' : name === 'pillar' ? 'ruin_pillar' : name, {map, normalMap});
   }));
   if(includeForest){
+    await Promise.all([loadVillageLifeArt(),loadSilverLakeArt()]);
     await Promise.all(['npc_villager_a','npc_villager_b'].map(async id=>{const directory='/openworld-art/origin-life/actors/';const [map,normal]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory)]);registerActor(id,map,normal,9);}));
-    await Promise.all(['village_water_trough','village_pharmacy','village_bench','village_pavilion','village_market','village_chicken','village_pig','village_coop','village_granary','prop_market_stall','prop_barrel_crate_barrel','prop_barrel_crate_stack','prop_hay_bale','nature_snow_pine','nature_lily_pad'].map(async name=>{const directory='/openworld-art/origin-life/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);props.set(name,{map,normalMap});}));
+    await Promise.all([...VILLAGE_FLOWER_SPECIES,'village_water_trough','village_pharmacy','village_bench','village_pavilion','village_market','village_chicken','village_pig','village_coop','village_granary','prop_market_stall','prop_barrel_crate_barrel','prop_barrel_crate_stack','prop_hay_bale','nature_snow_pine','nature_lily_pad'].map(async name=>{const directory='/openworld-art/origin-life/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);props.set(name,{map,normalMap});}));
     await Promise.all(['s','m','l'].map(async size=>{const name='prop_cave_mouth_'+size,directory='/openworld-art/origin-life/world/';const [map,normalMap,glowMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory),size==='l'?texture(name+'-glow',false,directory):undefined]);props.set(name,{map,normalMap,glowMap});}));
     {const id='lm_cave_crystal_entrance',directory='/openworld-art/origin-life/world/';const [map,normalMap,glowMap]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory),texture(id+'-glow',false,directory)]);props.set(id,{map,normalMap,glowMap});}
     {const id='prop_windmill',directory='/openworld-art/origin-life/world/';const [map,normalMap]=await Promise.all([texture(id,false,directory),texture(id+'-normal',true,directory)]);props.set(id,{map,normalMap});}
@@ -138,13 +149,13 @@ export async function loadSpriteAssets(includeForest = false): Promise<void> {
       const [map,normal]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);
       animalPacks.set(id,{sheet:{map,normalMap:normal},frames:new Map()});
     }));
-    await Promise.all(['crop_wheat',...(Object.hasOwn(CHAPTER_ART,'nature_blue_bell')?['nature_blue_bell']:[]),...Object.keys(CATALOG_GEAR),...Object.keys(CATALOG_FURNITURE).map(id=>'furn_'+id),...Object.keys(ANIMALS),'torch'].map(async name=>{const directory=Object.hasOwn(ORIGIN_LIFE_ART,name)?'/openworld-art/origin-life/world/':Object.hasOwn(CHAPTER_ART,name)?'/openworld-art/v40/world/':V37_ITEMS.includes(name)?'/openworld-art/v37/world/':V35_ITEMS.includes(name)?'/openworld-art/v35/world/':name==='fishing_rod'?'/openworld-art/v14/world/':V13_ITEMS.includes(name)?'/openworld-art/v13/world/':V12_ITEMS.includes(name)?'/openworld-art/v12/world/':V10_ITEMS.includes(name)?'/openworld-art/v10/world/':REPAINTED_ITEMS.includes(name)?'/openworld-art/v8/world/':name.startsWith('furn_')?'/openworld-art/v9/world/':'/openworld-art/v6/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);if(Object.hasOwn(CATALOG_GEAR,name))weapons.set(name,{map,normalMap});else props.set(name,{map,normalMap});}));
-    await Promise.all(['house_hut','house_cabin','house_stone_house','cave_entrance'].map(async name=>{const [map,normalMap]=await Promise.all([texture(name,false,'/openworld-art/v8/world/'),texture(name+'-normal',true,'/openworld-art/v8/world/')]);props.set(name,{map,normalMap});}));
+    await Promise.all(['crop_wheat',...(Object.hasOwn(CHAPTER_ART,'nature_blue_bell')?['nature_blue_bell']:[]),...Object.keys(CATALOG_GEAR),...Object.keys(CATALOG_FURNITURE).filter(id=>!isPlayerBridge(id)&&!Object.hasOwn(FARM_BUILDINGS,id)&&!Object.hasOwn(PUBLIC_BUILDINGS,id)).map(id=>'furn_'+id),...Object.keys(ANIMALS),'torch'].map(async name=>{const directory=Object.hasOwn(LUNAR_ITEM_ART,name)?'/openworld-art/lunar-items/':Object.hasOwn(ORIGIN_LIFE_ART,name)?'/openworld-art/origin-life/world/':Object.hasOwn(CHAPTER_ART,name)?'/openworld-art/v40/world/':V37_ITEMS.includes(name)?'/openworld-art/v37/world/':V35_ITEMS.includes(name)?'/openworld-art/v35/world/':name==='fishing_rod'?'/openworld-art/v14/world/':V13_ITEMS.includes(name)?'/openworld-art/v13/world/':V12_ITEMS.includes(name)?'/openworld-art/v12/world/':V10_ITEMS.includes(name)?'/openworld-art/v10/world/':REPAINTED_ITEMS.includes(name)?'/openworld-art/v8/world/':name.startsWith('furn_')?'/openworld-art/v9/world/':'/openworld-art/v6/world/';const [map,normalMap]=await Promise.all([texture(name,false,directory),texture(name+'-normal',true,directory)]);if(Object.hasOwn(CATALOG_GEAR,name))weapons.set(name,{map,normalMap});else props.set(name,{map,normalMap});}));
+    await Promise.all(['house_hut','house_cabin','house_stone_house','cave_entrance'].filter(name=>!Object.hasOwn(FARM_BUILDING_ART,name)).map(async name=>{const [map,normalMap]=await Promise.all([texture(name,false,'/openworld-art/v8/world/'),texture(name+'-normal',true,'/openworld-art/v8/world/')]);props.set(name,{map,normalMap});}));
     for(const [legacy,nature] of [['pine_tree','nature_pine'],['oak_tree','nature_oak'],['boulder','nature_boulder'],['mushroom','nature_cap_mushroom'],['iron_ore','nature_iron'],['clay','nature_clay_bank'],['fiber_patch','nature_grass']])props.set(legacy,props.get(nature)!);
   }
 }
 export function redrawnPine(): SpriteFrame | null {return pine;}
-export function redrawnProp(key: string): SpriteFrame | null {return props.get(key) ?? null;}
+export function redrawnProp(key:string,rotation=0):SpriteFrame|null{const kind=key.replace(/^furn_/,''),base=architectureFor(kind)?.art??key;return props.get(orientedBuildingArt(base,rotation))??props.get(base)??props.get(key)??null;}
 export function weaponFrame(key: string): SpriteFrame | null {return weapons.get(key) ?? null;}
 export function armorFrame(direction: number): SpriteFrame | null {return armor[direction] ?? null;}
 export function sharedAvatarFrame(id:AvatarId,action:SpriteAction,direction:number,col:number):SpriteFrame|null{return Number.isInteger(direction)&&direction>=0&&direction<4&&Number.isInteger(col)&&col>=0&&col<4?storyHeroFrame(id,action,direction,col):null;}

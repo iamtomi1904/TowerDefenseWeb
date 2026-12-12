@@ -1,0 +1,18 @@
+{
+  "generator": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "items": [
+    {
+      "id": "watchtower-body",
+      "prompt": "Production 2.5D game sprite, ancient ruined circular Lam An watchtower body, fixed dimetric 3/4 top-front camera, fine small crisp pixel clusters matching style reference, upper-left light, restrained hard 3-tone grey-blue granite. Low thick cylindrical tower, upper half long collapsed, wide arched dark doorway in front, large fractured ashlar blocks with deeply eroded joints, broken buttresses, sparse aged ivy and pale lichen, weathered wind/star carvings nearly erased. Top is OPEN and mostly level with LOW broken stone parapet at the BACK ONLY, leaving front and sides open for separately rendered playable stair/deck pieces. Broad stable central mass, silhouette reads a ruined watchtower not a castle/house. Do NOT draw external stairs, floating platforms, armillary sphere, telescope, fire or surrounding walls: these are separate gameplay pieces. Base bottom centered, entire object in frame with margin, true transparent alpha background, no ground tile, no floor shadow, no text, no chunky voxel blocks, no smooth painting.",
+      "source": "docs/art-map-upgrade/sources/watchtower-body.png",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-8259cdd2-389f-48f3-83e3-52e28105d314.png"
+    },
+    {
+      "id": "watchtower-stone",
+      "prompt": "Seamless square top-down pixel art game texture of ancient grey-blue granite masonry for ruined watchtower stairs and its summit floor. Tight interlocking irregular rectangular stone slabs, thin dark weathered joints, fine stone grain, a few hairline cracks and sparse pale grey lichen. Quiet readable medium-small pixel clusters, hard restrained 3-tone shading, upper-left light matching style reference. Uniform surface, NO perspective, NO outer border, NO isolated object, NO text, NO symbols, NO large holes, NO green grass, NO transparency. Fully fills square and tiles seamlessly on all edges. Avoid checkerboard tile pattern.",
+      "source": "docs/art-map-upgrade/sources/watchtower-stone.png",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-65f86ec5-7266-41f5-8f24-af04dba150a9.png"
+    }
+  ]
+}

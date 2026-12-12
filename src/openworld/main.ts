@@ -1,3 +1,5 @@
+import {inspectWorkAt} from './work-inspection.ts';
+import {WorkInspectionView} from './work-inspection-view.ts';
 import {pickTerrainSurface} from './terrain-picking.ts';
 import {harvestAnimation} from './harvesting.ts';
 import {GamePointer,type GamePointerState} from './game-pointer.ts';
@@ -199,9 +201,10 @@ function updateSkyDome(topHex: string, bottomHex: string): void {
   col.needsUpdate = true;
 }
 
+const workTooltip=new WorkInspectionView(),pointerClient={x:0,y:0};
 const gamePointer=new GamePointer(renderer.domElement);scene.add(gamePointer.root);let pointerInWorld=false;
 renderer.domElement.addEventListener('pointerenter',e=>{pointerInWorld=e.pointerType!=='touch';});
-renderer.domElement.addEventListener('pointerleave',()=>{pointerInWorld=false;gamePointer.hide();});
+renderer.domElement.addEventListener('pointerleave',()=>{pointerInWorld=false;gamePointer.hide();workTooltip.show(null,0,0);});
 
 // Infinite water plane following player
 const waterGeo = new THREE.PlaneGeometry(240, 240, 4, 4);
@@ -424,10 +427,11 @@ const pointerNdc = new THREE.Vector2();
 const raycaster = new THREE.Raycaster();
 const hitPoint = new THREE.Vector3();
 let downPos={x:0,y:0},lineStart:THREE.Vector3|null=null,nextPointerSample=0;
-const draggingBuildLine=()=>!!adventure?.building&&['fence','stone_path'].includes(adventure.buildKind);
+const draggingBuildLine=()=>!!adventure?.building&&['fence','stone_path','irrigation_canal','wood_bridge','stone_bridge'].includes(adventure.buildKind);
 camCtrl.allowPrimaryDrag=()=>!draggingBuildLine();
 
 function setPointerCoordinates(e:PointerEvent){
+  pointerClient.x=e.clientX;pointerClient.y=e.clientY;
   pointerNdc.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);
 }
 
@@ -497,7 +501,7 @@ window.addEventListener('keydown', (e) => {
     if (code === 'KeyF' && !e.repeat) adventure.drinkAtWater();
     if (/^Digit[1-9]$/.test(code)) adventure.useSlot(Number(code.slice(-1)));
     if (code === 'KeyG') {adventure.interact(); effects.reset();}
-    if (code === 'KeyR' && !e.repeat) adventure.pickup();
+    if (code === 'KeyR' && !e.repeat) {if(adventure.building)adventure.rotateBuild();else adventure.pickup();}
   }
   if (code === 'Space' && !e.repeat) jumpQueued = true;
   if (code === 'KeyQ' && !e.repeat) {if(adventure)adventure.switchHand();else camCtrl.rotateStep(Math.PI * 0.25);}
@@ -730,27 +734,30 @@ function tick(now: number): void {
     player.updateSpriteShadow(spriteLightDirection, shadowOpacity);
 
     if(!pointerInWorld||adventure?.paused||adventureSession?.dead){
+      adventure?.updateBuildPreview(null);
       updateSpriteHover(null);
-      gamePointer.hide();
+      gamePointer.hide();workTooltip.show(null,0,0);
       nextPointerSample=0;
     }else if(now>=nextPointerSample){
       nextPointerSample=now+1000/30;
+      adventure?.updateBuildPreview(null);
       if(pickPointer(hitPoint)){
         const {gx, gz} = movementTerrain.worldToGrid(hitPoint.x, hitPoint.z);
         const ts = movementTerrain.preset.tileSize;
         const cx = (gx + 0.5) * ts;
         const cz = (gz + 0.5) * ts;
         const cy = movementTerrain.heightAt(cx, cz);
+        workTooltip.show(adventureSession&&!adventure?.building?inspectWorkAt(adventureSession,hitPoint):null,pointerClient.x,pointerClient.y);
         const hover=adventure?.pointerAt(hitPoint),natural=!indoors?chunkManager.hoverAt(hitPoint.x,hitPoint.z):null;
         updateSpriteHover(hover?.target??natural);
         let state:GamePointerState=hover?.state??(natural?'harvest':'move');
         const cursorPoint={x:cx,y:cy,z:cz};
-        if(adventure?.building)state=adventure.session.canBuild(cursorPoint,player.root.position,adventure.world,adventure.buildKind)?'build':'blocked';
+        if(adventure?.building||adventure?.arrangingInterior){if(indoors){cursorPoint.x=hitPoint.x;cursorPoint.z=hitPoint.z;}state=adventure.updateBuildPreview(cursorPoint)?'build':'blocked';}
         else if(hover?.target){cursorPoint.x=hover.target.x;cursorPoint.z=hover.target.z;cursorPoint.y=movementTerrain.heightAt(cursorPoint.x,cursorPoint.z);}
         else if(natural){cursorPoint.x=natural.x;cursorPoint.z=natural.z;cursorPoint.y=movementTerrain.heightAt(natural.x,natural.z);}
         if(!indoors&&cursorPoint.y<movementTerrain.waterLevelAt(cursorPoint.x,cursorPoint.z)){cursorPoint.y=movementTerrain.waterLevelAt(cursorPoint.x,cursorPoint.z);if(state==='move')state='water';}
         gamePointer.update(cursorPoint,state,true,now/1000,renderer.domElement.height*Math.abs(camCtrl.activeCamera.projectionMatrix.elements[5])*.5);
-      }else{updateSpriteHover(null);gamePointer.hide();}
+      }else{updateSpriteHover(null);gamePointer.hide();workTooltip.show(null,0,0);}
     }
 
     const p = player.root.position;

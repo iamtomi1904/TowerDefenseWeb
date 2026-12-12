@@ -4,6 +4,15 @@ import * as THREE from 'three';
 export const SPRITE_LIGHT_LAYER = 1;
 export const focusUniform = {value: new THREE.Vector4(-10000, -10000, 1, 1)};
 export const focusDepthUniform = {value: -10000};
+const villageFocus={value:Array.from({length:12},()=>new THREE.Vector3())},villageFocusCount={value:0};
+const buildingWindowHour={value:0};
+export const buildingWindowsLit=(hour:number)=>hour>=18&&hour<23;
+export function updateBuildingWindows(hour:number){buildingWindowHour.value=buildingWindowsLit(hour)?1:0;}
+/** Reveal a small area around nearby NPCs through foreground roofs/painted foliage. */
+export function updateVillageSpriteFocus(camera:THREE.Camera,points:readonly {x:number;y:number;z:number}[]){
+ camera.updateMatrixWorld();villageFocusCount.value=Math.min(12,points.length);
+ for(let i=0;i<villageFocusCount.value;i++){const p=points[i];villageFocus.value[i].set(p.x,p.y+1.1,p.z).applyMatrix4(camera.matrixWorldInverse);}
+}
 const hoverUniform={value:new THREE.Vector3(-10000,-10000,0)};
 export function updateSpriteHover(p:{x:number;z:number}|null){hoverUniform.value.set(p?.x??-10000,p?.z??-10000,p?1:0);}
 const focusCenter = new THREE.Vector3(), focusEdge = new THREE.Vector3(), focusUp = new THREE.Vector3(), focusRight = new THREE.Vector3();
@@ -87,6 +96,11 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
   material.userData.spriteNormalMap = normalMap;
   material.userData.surfaceClip=new THREE.Vector2();
   material.onBeforeCompile = shader => {
+    shader.uniforms.villageFocus=villageFocus;shader.uniforms.villageFocusCount=villageFocusCount;
+    shader.uniforms.spriteWindowHour=buildingWindowHour;shader.uniforms.spriteBuildingWindows={value:material.userData.buildingWindows?1:0};
+    shader.vertexShader='varying vec3 vVillageView;\n'+shader.vertexShader;
+    shader.fragmentShader='uniform vec3 villageFocus[12];uniform int villageFocusCount;varying vec3 vVillageView;uniform float spriteWindowHour;uniform float spriteBuildingWindows;\n'+shader.fragmentShader;
+    shader.vertexShader=shader.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vVillageView=mvPosition.xyz;');
     shader.uniforms.spriteFocus = focusUniform;shader.uniforms.spriteHover=hoverUniform;
     shader.uniforms.spriteFocusDepth = focusDepthUniform;
     shader.uniforms.spriteFocusDither={value:focusDither?1:0};
@@ -144,7 +158,11 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
         if(spriteHover.z>.5&&distance(vSpriteAnchorXZ,spriteHover.xy)<.08&&sampledDiffuseColor.a<.5){float pixel=1.0/64.0;float edge=max(max(texture2D(map,artUV+vec2(pixel,0.)).a,texture2D(map,artUV-vec2(pixel,0.)).a),max(texture2D(map,artUV+vec2(0.,pixel)).a,texture2D(map,artUV-vec2(0.,pixel)).a));if(edge>.5){spriteOutline=true;diffuseColor=vec4(1.0);}}
       #endif
     `);
-    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\nif(spriteOutline)totalEmissiveRadiance=vec3(1.0);');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+     #ifdef USE_MAP
+      if(spriteBuildingWindows>.5&&spriteWindowHour>.5&&vMapUv.y<.48){vec3 c=sampledDiffuseColor.rgb;float pane=step(.52,c.r)*step(.28,c.g)*step(c.b*2.4,c.g)*step(c.r*.45,c.g)*(1.0-step(.22,c.b));totalEmissiveRadiance+=vec3(1.0,.62,.18)*pane*2.3;}
+     #endif
+     if(spriteOutline)totalEmissiveRadiance=vec3(1.0);`);
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>', `
       #include <color_fragment>
       if(spriteSimple>0.5){vec3 palette=pow(max(diffuseColor.rgb,vec3(0.0)),vec3(1.0/2.2));diffuseColor.rgb=pow(floor(palette*24.0+0.5)/24.0,vec3(2.2));}
@@ -156,12 +174,13 @@ export function createLitSpriteMaterial(map: THREE.Texture, normalMap: THREE.Tex
     shader.fragmentShader = shader.fragmentShader.replace('#include <alphatest_fragment>', `
       #include <alphatest_fragment>
       vec2 focusDelta = (gl_FragCoord.xy - spriteFocus.xy) / spriteFocus.zw;
+      if(spriteFocusDither>.5){for(int i=0;i<12;i++){if(i>=villageFocusCount)break;vec2 delta=(vVillageView.xy-villageFocus[i].xy)/vec2(.85,1.25);if(vVillageView.z>villageFocus[i].z+.15&&dot(delta,delta)<1.0&&mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y),3.0)<2.0)discard;}}
       if (spriteFocusDither>.5 && vSpriteAnchorDepth < spriteFocusDepth && dot(focusDelta, focusDelta) < 1.0) {
         if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 3.0) < 2.0) discard;
       }
     `);
   };
-  material.customProgramCacheKey = () => 'pixel-sprite-native-grid-v8';
+  material.customProgramCacheKey = () => 'pixel-sprite-native-grid-v9';
   return material;
 }
 

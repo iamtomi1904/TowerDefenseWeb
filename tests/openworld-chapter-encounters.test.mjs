@@ -206,8 +206,8 @@ test('tower stairs have traversable jump segments from dry ground across five te
   for(const step of TOWER_STEPS){
    const y=field.heightAt(from.x,from.z);
    assert.ok(y>field.waterLevelAt(from.x,from.z));
-   assert.equal(canTraverse(field,from,step,y),false);
-   assert.equal(canTraverse(field,from,step,y+peak),true);
+   // A .35u tread may be walked with the .48u step allowance; higher approaches allow jumping.
+   assert.equal(canTraverse(field,from,step,y+peak),true,`blocked tower approach seed ${seed} to ${step.x},${step.z}`);
    from=step;
   }
  }

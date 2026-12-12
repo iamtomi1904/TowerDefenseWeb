@@ -1,0 +1,5 @@
+{
+  "tool": "built-in image_gen",
+  "source": "docs/art-map-upgrade/revisions/village_central_store-atlas-before-rear-fix.png",
+  "prompt": "Edit this exact four-view warehouse sprite atlas. Keep TOP LEFT, BOTTOM LEFT, and BOTTOM RIGHT sprites completely unchanged and keep the transparent 2x2 grid and overall dimensions. ONLY correct TOP RIGHT sprite: it must be the view looking at the warehouse's BACK GABLE and the side with the covered loading platform, after rotating the same building 90 degrees from top-left at the same fixed dimetric camera. The back gable must be a closed braced timber wall with a narrow high ventilation opening, NO DOUBLE FRONT DOORS, NO FRONT STEPS, NO FRONT SACKS. Keep the small covered platform on the visible side, same roof, chimney, timber, stone foundation, scale and pixel style. This fills the missing rear-right quarter view. Do not mirror a front view. No labels, preserve transparency."
+}

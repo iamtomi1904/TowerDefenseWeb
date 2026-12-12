@@ -1,3 +1,4 @@
+import {architectureFor} from './building-architecture.ts';
 import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
 /** Individually repainted natural resources, shared by the game and encyclopedia. */
 export const SIMPLE_NATURE_ART=[
@@ -56,4 +57,4 @@ export function natureArtDirectory(id:string):string{
   return (SIMPLE_NATURE_ART as readonly string[]).includes(id)?'/openworld-art/v7/world/':'/openworld-art/v6/world/';
 }
 
-export function furnitureExtent(kind:string):number{return ({lamp_post:3,windmill:5,fence:2,stone_path:2,anvil:2,barrel:1.8,well:3,workbench:2.8,campfire:2.1,bed:3.3,chest:2.3,weaving_rack:3.3,drying_rack:3.5,clay_stove:2.5,pottery_bench:2.6,kiln:3.3,forge:3.3,grinding_stone:1.7,soaking_vat:2.8,stone_bench:2.8,seed_press:3.3,wall_shelf:3.2} as Record<string,number>)[kind]??3;}
+export function furnitureExtent(kind:string):number{return architectureFor(kind)?.extent??({lamp_post:3,windmill:5,fence:2,stone_path:2,anvil:2,barrel:1.8,well:3,workbench:2.8,campfire:2.1,bed:3.3,chest:2.3,weaving_rack:3.3,drying_rack:3.5,clay_stove:2.5,pottery_bench:2.6,kiln:3.3,forge:3.3,grinding_stone:1.7,soaking_vat:2.8,stone_bench:2.8,seed_press:3.3,wall_shelf:3.2} as Record<string,number>)[kind]??3;}

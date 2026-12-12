@@ -1,0 +1,13 @@
+{
+  "generator": "built-in image_gen",
+  "source": "docs/art-map-upgrade/sources/summit-observatory-ruin.png",
+  "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-384496ab-fbfb-4b4c-9811-6fcdb7ed57bb.png",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "prompt": "Redesign this observatory as an ANCIENT RUIN left exposed on a mountain for a thousand years. It currently looks like a newly manufactured modern brass telescope; change that decisively. KEEP circular grey-blue granite dais, overall silhouette, fixed dimetric camera, same scale and bottom-ground pivot, small crisp pixel art and true transparent background. Telescope is a primitive ancient BRONZE SIGHTING RELIC, dark dull brown-black oxidized metal with extensive turquoise verdigris, hammered irregular metal, worn ancient wind rune carvings. Remove the modern adjustment wheel, crank, polished golden trim, precision mechanical fittings and shiny varnished tripod. Use three heavy uneven ancient supports (aged dark bronze and cracked stone sockets), with one cracked support braced by an old bronze band, not new woodworking. Tube dented, scratched, missing a small outer casing fragment, rim chipped; surviving cloudy pale crystal lens has only one very small glint, remains usable as a sighting instrument. Platform much more timeworn: broad fractures through radial slabs, broken missing front edge blocks, worn wind-spiral engravings, pale lichen in cracks, sparse mountain snow. Keep stable intact enough to interact, not a pile of rubble. The mood is mysterious archaeological sacred relic, no steampunk, no Victorian observatory, no modern hardware, no shiny gold. Restrained 3 tone hard shading, no blur, no backdrop, no text.",
+  "spec": "docs/reference-v4/spec.txt:2490-2498 and C25:3134-3135",
+  "world": "/openworld-art/landmark-25d/summit-observatory.png",
+  "width": 512,
+  "height": 512,
+  "foot": 0.94,
+  "previousSource": "docs/art-map-upgrade/sources/summit-observatory.png"
+}

@@ -1,0 +1,62 @@
+{
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "items": [
+    {
+      "id": "nature_village_flower_rose",
+      "source": "docs/art-map-upgrade/sources/village_flower_rose.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7db52c94-06d1-4879-9e9d-6f5ab7100472.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: a pink garden rose, vivid dusty pink petals #E0457B, one open layered flower head. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "nature_village_flower_violet",
+      "source": "docs/art-map-upgrade/sources/village_flower_violet.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-bc9dcfdf-03c3-4f3d-a9ed-bda4431f3d57.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: a violet garden crocus, purple petals #7A5CD6, one open cup-shaped flower head with tiny golden stamens. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "nature_village_flower_marigold",
+      "source": "docs/art-map-upgrade/sources/village_flower_marigold.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-3f2cbb66-0f5a-4b44-b7be-43e896c66f87.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: an orange garden marigold, warm orange petals #F2A93B, one open scalloped flower head. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
+    }
+  ]
+}

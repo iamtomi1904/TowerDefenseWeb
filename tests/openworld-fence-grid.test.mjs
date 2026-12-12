@@ -1,0 +1,8 @@
+import {buildLine,buildLineRotation} from '../src/openworld/base-dressing.ts';
+import test from 'node:test';import assert from 'node:assert/strict';import {originVillagePlan} from '../src/openworld/origin-village-design.ts';import {fenceGateHalf,fenceCellPanels} from '../src/openworld/fence-grid.ts';
+test('every home frontage reserves a grid gate and equal whole-cell fence panels',()=>{
+ for(const home of originVillagePlan(42).filter(p=>p.zone==='homes')){const half=home.yard/2,gate=fenceGateHalf(half);assert.ok([2,4].includes(gate*2));assert.equal((half-gate)%2,0);for(const side of [-1,1]){const f={p:{x:side*(half+gate)/2,y:0,z:0},rotation:0,length:half-gate},panels=fenceCellPanels(f);assert.equal(panels.length*2,f.length);assert.ok(panels.every(p=>p.width===2));const edges=panels.flatMap(p=>[p.x-1,p.x+1]);assert.ok(edges.every(x=>Math.abs(x)>=gate&&Math.abs(x)<=half));}}
+});
+test('rotated runs retain a two-unit pitch and never stretch a short leftover into a panel',()=>{const panels=fenceCellPanels({p:{x:10,y:2,z:10},rotation:Math.PI/2,length:8});assert.equal(panels.length,4);for(let i=1;i<4;i++)assert.equal(panels[i-1].z-panels[i].z,2);assert.equal(fenceCellPanels({p:{x:0,y:0,z:0},rotation:0,length:1}).length,0);});
+
+test('dragged fence panels align with the snapped axis in either direction, while single placement keeps R',()=>{for(const [a,b,rotation]of [[{x:1,z:1},{x:9,z:3},0],[{x:9,z:1},{x:1,z:1},0],[{x:1,z:1},{x:3,z:9},1],[{x:1,z:9},{x:1,z:1},1]]){const line=buildLine(a,b);assert.equal(buildLineRotation(line,3),rotation);for(let i=1;i<line.length;i++)assert.equal(Math.hypot(line[i].x-line[i-1].x,line[i].z-line[i-1].z),2);}assert.equal(buildLineRotation(buildLine({x:1,z:1},{x:1,z:1}),3),3);});

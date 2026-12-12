@@ -2775,6 +2775,18 @@ export const RAW_RESOURCES = {
   "ancient_wood": "Gỗ Cổ",
   "spirit_water": "Nước Thác Linh",
   "honey": "Mật Ong Rừng",
-  "beeswax": "Sáp Ong"
+  "beeswax": "Sáp Ong",
+  "garden_soil": "Đất trồng",
+  "rich_compost": "Phân bón giàu đạm",
+  "carrot_seed": "Hạt cà rốt rừng",
+  "carrot": "Cà rốt rừng",
+  "mushroom_spawn": "Phôi nấm gỗ mục",
+  "moon_stone": "Đá Ánh Trăng",
+  "moon_blossom": "Hoa Ánh Trăng",
+  "white_pear": "Lê Trắng",
+  "moon_grass_fiber": "Sợi Cỏ Nguyệt",
+  "moon_willow_sap": "Nhựa Liễu Nguyệt",
+  "silver_lotus_petal": "Cánh Sen Bạc",
+  "moon_relic_dust": "Bụi Ấn Nguyệt"
 } as const;
 export function forestResource(kind: string) {return Object.hasOwn(FOREST,kind) ? FOREST[kind as NatureKind] : undefined;}

@@ -1,0 +1,62 @@
+{
+  "generator": "Native modular pixel renderer; no identity sprite replacement",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "sources": [
+    "src/openworld/hero-poses.ts",
+    "src/openworld/hero-doll.ts",
+    "src/openworld/paperdoll.ts"
+  ],
+  "brief": "Keep the young Lam/Phong identity, fixed 2.5D directions, 128px canvas and [64,108] ground pivot. Natural shortened arms and backward-bending profile elbows, continuous torso/limbs, shaped soft garments, tapered trousers and visible boots, swaying pleated skirts, low crown hats that leave the face visible. Same procedural wardrobe across all actions, preserving lunar embroidery glow.",
+  "previews": {
+    "wardrobe": "docs/validation-hero-body/wardrobe.png",
+    "motion": "docs/validation-hero-body/motion.gif"
+  },
+  "rows": [
+    {
+      "hero": "lam",
+      "outfit": "basic"
+    },
+    {
+      "hero": "lam",
+      "outfit": "linen"
+    },
+    {
+      "hero": "lam",
+      "outfit": "moonweave"
+    },
+    {
+      "hero": "lam",
+      "outfit": "padded"
+    },
+    {
+      "hero": "phong",
+      "outfit": "basic"
+    },
+    {
+      "hero": "phong",
+      "outfit": "linen"
+    },
+    {
+      "hero": "phong",
+      "outfit": "moonweave"
+    },
+    {
+      "hero": "phong",
+      "outfit": "padded"
+    }
+  ],
+  "columns": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "motionColumns": [
+    "walk",
+    "run",
+    "chop",
+    "mine",
+    "swim",
+    "bow"
+  ]
+}

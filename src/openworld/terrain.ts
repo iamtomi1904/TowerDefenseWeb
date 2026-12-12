@@ -1,6 +1,7 @@
+import {originVillageGroundWeight,villageEastApproachHeight} from './village-ground.ts';
 import {FallsRiverLinks} from './falls-river-links.ts';
 import {chapterGroundSample} from './chapter-ground.ts';
-import {chapterTributary,fallsBedLevel,fallsHeadWater,fallsTerrainLevel,fallsChannel,inSilverLake,SILVER_FALLS}from './chapter-waterworks.ts';
+import {fallsBankStair,chapterTributary,fallsBedLevel,fallsHeadWater,fallsTerrainLevel,fallsChannel,inSilverLake,SILVER_FALLS}from './chapter-waterworks.ts';
 import {RoadNetwork} from './roads.ts';
 import {storyFoundations,storyVegetation,storySiteConflict,nearbyStorySites,type StoryFoundation} from './handcrafted-sites.ts';
 import {profiledHeight} from './height-profile.ts';
@@ -40,10 +41,10 @@ export class TerrainField {
   private eligibilityCache=new LruMap<string,boolean>(1024);private naturalCache=new LruMap<string,number>(40000);
   private rampCache=new LruMap<string,StairCell|null>(40000);
   private stairCache = new LruMap<string,StairCell|null>(40000);
-  readonly foundations: readonly StoryFoundation[];private foundationCells=new Map<string,StoryFoundation[]>();
+  readonly foundations: readonly StoryFoundation[];private foundationCells=new Map<string,StoryFoundation[]>();private preservedFoundationSet:ReadonlySet<StoryFoundation>;
 
   constructor(preset: TerrainPreset, seed: number, foundations: readonly StoryFoundation[] = []) {
-    this.foundations=foundations;
+    this.foundations=foundations;this.preservedFoundationSet=new Set(foundations);
     this.preset = preset;
     this.seed = seed;this.towns=new TownField(seed,site=>this.townEligible(site),preset.generationVersion!==2,preset.preservedTowns??[]);this.climate=new BiomeField(seed);this.hydrology=new Hydrology(seed);if(preset.chapterOne)this.fallsLinks=new FallsRiverLinks(this.hydrology);
     this.noise = new Noise2D(seed);
@@ -120,7 +121,8 @@ export class TerrainField {
     const eligible=h>this.preset.waterLevel+.8&&water.distance>water.width+14&&(site.id==='town:origin'||Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return Math.abs(this.naturalHeight(site.x+Math.cos(a)*site.radius,site.z+Math.sin(a)*site.radius)-h);}).every(d=>d<=2.6));this.eligibilityCache.set(key,eligible);return eligible;
   }
   private rawHeight(x:number,z:number):number{
-    const base=this.naturalHeight(x,z);if(!this.preset.forestLandscape||this.preset.generationVersion===2&&Math.hypot(x,z)<45)return base;
+    const base=this.naturalHeight(x,z);
+    if(this.preset.chapterOne){const weight=originVillageGroundWeight(x,z);if(weight>0){const step=this.preset.stepHeight,level=Math.round(Math.max(this.naturalHeight(-80,0),this.preset.waterLevel+1.6)/step)*step;let height=villageEastApproachHeight(x,z,level,step)??THREE.MathUtils.lerp(base,level,weight);for(const site of this.nearbyFoundations(x,z))if(this.preservedFoundationSet.has(site)){const distance=Math.hypot(x-site.x,z-site.z),blend=site.blend??5;if(distance<site.radius+blend)height=THREE.MathUtils.lerp(site.y,height,smoothstep(site.radius,site.radius+blend,distance));}return height;}}if(!this.preset.forestLandscape||this.preset.generationVersion===2&&Math.hypot(x,z)<45)return base;
     const site=this.towns.near(x,z);if(!site||!this.townEligible(site)||this.nearbyFoundations(x,z).some(f=>Math.hypot(f.x-x,f.z-z)<f.radius+5))return base;
     const y=site.y??this.naturalHeight(site.x,site.z),d=Math.hypot(x-site.x,z-site.z);const flattened=THREE.MathUtils.lerp(y,base,smoothstep(site.radius,site.radius+10,d));return this.preset.generationVersion===2?THREE.MathUtils.lerp(base,flattened,smoothstep(45,60,Math.hypot(x,z))):flattened;
   }
@@ -263,6 +265,7 @@ export class TerrainField {
 
   /** Soil ramps join a broad one-level rise; constructed stairs remain confined to the plaza. */
   naturalRampAtGrid(gx:number,gz:number):StairCell|null {
+    if(this.preset.chapterOne){const bank=fallsBankStair(gx,gz,this.preset.tileSize,this.preset.waterLevel,this.preset.stepHeight);if(bank)return bank;}
     if(!this.preset.forestLandscape||this.preset.generationVersion!==2)return null;const key=gx+','+gz;if(this.rampCache.has(key))return this.rampCache.get(key)!;
     const ts=this.preset.tileSize,x=(gx+.5)*ts,z=(gz+.5)*ts,lvl=this.levelAtGrid(gx,gz),sh=this.preset.stepHeight;
     if(Math.hypot(x,z)<60||lvl*sh<=this.preset.waterLevel+.1||this.preset.chapterOne&&fallsBedLevel(x,z,this.preset.waterLevel,sh)!==undefined||this.towns.near(x,z)||this.nearbyFoundations(x,z).some(f=>Math.hypot(x-f.x,z-f.z)<f.radius+6)){this.rampCache.set(key,null);return null;}

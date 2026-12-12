@@ -1,3 +1,7 @@
+import {MOON_GATE_ART,MOON_GATE_DECOR_ART} from './moon-gate-art.ts';
+import {WATCHTOWER_ART} from './watchtower-art.ts';
+import {SUMMIT_OBSERVATORY_ART} from './summit-observatory-art.ts';
+import {FARM_BUILDING_ART} from './farm-building-art.ts';
 import * as THREE from 'three';
 import {redrawnProp} from './sprite-assets.ts';
 import {CHAPTER_ART} from './chapter-art.ts';
@@ -11,20 +15,20 @@ const facing=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lo
 const textures=new Map<string,THREE.Texture>();
 export function landmarkSprite(id:string,size:number){
  if(id==='tower-signal-pyre')id='hunter-cold-hearth';
- const art=id==='observatory-dais-25d'?{world:'/openworld-art/landmark-25d/observatory-dais.png',width:384,height:224,foot:.5}:id==='mushroom-lamp-25d'?{world:'/openworld-art/landmark-25d/mushroom-lamp.png',width:192,height:288,foot:.86,glow:'/openworld-art/landmark-25d/mushroom-lamp-glow.png'}:id==='seed-bell-25d'?{world:'/openworld-art/landmark-25d/seed-bell.png',width:192,height:288,foot:.04}:(ORIGIN_LIFE_ART as Record<string,any>)[id]??(CHAPTER_ART as Record<string,any>)[id];
+ const art=MOON_GATE_DECOR_ART[id]??(id==='moon-gate-sanctuary'?MOON_GATE_ART:id==='watchtower-ruin-25d'?WATCHTOWER_ART:id==='summit-observatory'?SUMMIT_OBSERVATORY_ART:id==='observatory-dais-25d'?{world:'/openworld-art/landmark-25d/observatory-dais.png',width:384,height:224,foot:.5}:id==='mushroom-lamp-25d'?{world:'/openworld-art/landmark-25d/mushroom-lamp.png',width:192,height:288,foot:.86,glow:'/openworld-art/landmark-25d/mushroom-lamp-glow.png'}:id==='seed-bell-25d'?{world:'/openworld-art/landmark-25d/seed-bell.png',width:192,height:288,foot:.04}:FARM_BUILDING_ART[id]??(ORIGIN_LIFE_ART as Record<string,any>)[id]??(CHAPTER_ART as Record<string,any>)[id]);
  // Extracted lantern frames omit dimensions; inherit their original atlas frame size.
  const source={world:art?.world??'/openworld-art/v39/'+id+'.png',width:art?.width??192,height:art?.height??192,foot:art?.foot??.9};
  if(!Number.isFinite(size)||size<=0)throw new Error('Invalid landmark size: '+id);
  const load=(url:string,data=false)=>{const cached=textures.get(url);if(cached)return cached;const t=new THREE.TextureLoader().load(url);t.colorSpace=data?THREE.NoColorSpace:THREE.SRGBColorSpace;t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;textures.set(url,t);return t;};
  const frame=!art?redrawnProp(id):null;const map=frame?.map??load(source.world);const material=art||frame?createLitSpriteMaterial(map,frame?.normalMap??load(art.world.replace('.png','-normal.png'),true)):new THREE.MeshStandardMaterial({map,transparent:true,alphaTest:.3,roughness:1,side:THREE.DoubleSide});
  material.userData.spritePixelGrid=new THREE.Vector2(source.width,source.height);
- const glow=art?.glow??(Object.hasOwn(CHAPTER_ART,id)?source.world.replace('.png','-glow.png'):undefined);
+ const glow=(art as {glow?:string}|undefined)?.glow??(!Object.hasOwn(ORIGIN_LIFE_ART,id)&&Object.hasOwn(CHAPTER_ART,id)?source.world.replace('.png','-glow.png'):undefined);
  if(glow){material.emissive.set('#ffffff');material.emissiveMap=load(glow);material.emissiveIntensity=.25;}
  const height=size*source.height/source.width,geometry=new THREE.PlaneGeometry(size,height);geometry.translate(0,height*(source.foot-.5),0);
- geometry.userData.landmark25d=true;
+ geometry.userData.landmark25d=true;geometry.userData.landmarkArt=id;
  const mesh=new THREE.Mesh(geometry,material);mesh.name='2.5D · '+id;mesh.quaternion.copy(facing);mesh.layers.set(SPRITE_LIGHT_LAYER);mesh.userData={card:true,ownedMaterial:true,landmark25d:true,landmarkArt:id};return mesh;
 }
-export function stoneLandmarkModel(kind:string,size:number,..._rest:unknown[]){return landmarkSprite(({menhir:'lm_menhir_a','fallen-menhir':'lm_menhir_c',seeder:'lm_seeder_statue',table:'lm_council_table',bowl:'garden-stone-bowl',mirror:'lm_lake_shrine',moon:'lm_moon_gate',gate:'lm_border_gate',tower:'lm_watchtower_ruin',wall:'ruined-wall-low','wall-arch':'ruined-wall-arch',arch:'ruined-wall-arch',beacon:'beacon-altar',cave:'prop_cave_mouth_l',well:'lm_whisper_well','old-well':'lm_whisper_well',temple:'lm_sunken_shrine'} as Record<string,string>)[kind],size);}
+export function stoneLandmarkModel(kind:string,size:number,..._rest:unknown[]){return landmarkSprite(({menhir:'lm_menhir_a','fallen-menhir':'lm_menhir_c',seeder:'lm_seeder_statue',table:'lm_council_table',bowl:'garden-stone-bowl',mirror:'lm_lake_shrine',moon:'lm_moon_gate',gate:'lm_border_gate',tower:'watchtower-ruin-25d',wall:'ruined-wall-low','wall-arch':'ruined-wall-arch',arch:'ruined-wall-arch',beacon:'beacon-altar',cave:'prop_cave_mouth_l',well:'lm_whisper_well','old-well':'lm_whisper_well',temple:'lm_sunken_shrine'} as Record<string,string>)[kind],size);}
 export function ancientTreeModel(size:number,hollow:boolean,awake=false){return landmarkSprite(hollow?'lm_spirit_hollow':awake?'lm_mother_tree_awake':'lm_mother_tree_sleep',size);}
 export function detailedCouncilMenhirModel(size:number,fallen=false){const mesh=landmarkSprite(fallen?'lm_menhir_c':'lm_menhir_a',size);mesh.userData.runePosition=[0,size*(fallen?.2:.48),.025];mesh.userData.runeRotationX=0;return mesh;}
 export function detailedCouncilTableModel(size=7.2){return landmarkSprite('lm_council_table',size);}
@@ -125,3 +129,5 @@ export function borderGateModel(size:number,sealed:boolean,colour:string){
  const cache=material.customProgramCacheKey.bind(material);material.customProgramCacheKey=()=>cache()+'-border-seal-'+sealed;
  mesh.userData.borderSealed=sealed;return mesh;
 }
+
+export function summitObservatoryModel(size=12){return landmarkSprite('summit-observatory',size);}

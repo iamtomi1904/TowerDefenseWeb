@@ -1,0 +1,217 @@
+{
+  "scope": "Current source reproduction of protected legacy residences; default new-world layout is not affected",
+  "status": "needs migration layout decision",
+  "cases": [
+    {
+      "protectedHome": {
+        "id": "saved",
+        "x": 10,
+        "z": 12,
+        "width": 10
+      },
+      "moved": [
+        {
+          "id": "yard:03",
+          "kind": "tool_shop",
+          "before": {
+            "x": 21,
+            "z": 10
+          },
+          "after": {
+            "x": 25,
+            "z": 10
+          },
+          "width": 6,
+          "depth": 8,
+          "blockedRoadTiles": []
+        },
+        {
+          "id": "yard:04",
+          "kind": "general_shop",
+          "before": {
+            "x": 22,
+            "z": 21
+          },
+          "after": {
+            "x": 24,
+            "z": 21
+          },
+          "width": 8,
+          "depth": 6,
+          "blockedRoadTiles": []
+        },
+        {
+          "id": "yard:05",
+          "kind": "adventurer_guild",
+          "before": {
+            "x": 12,
+            "z": 23
+          },
+          "after": {
+            "x": 12,
+            "z": 31
+          },
+          "width": 12,
+          "depth": 10,
+          "blockedRoadTiles": []
+        }
+      ]
+    },
+    {
+      "protectedHome": {
+        "id": "saved",
+        "x": 0,
+        "z": -25,
+        "width": 12
+      },
+      "moved": [
+        {
+          "id": "yard:01",
+          "kind": "town_hall",
+          "before": {
+            "x": 0,
+            "z": -25
+          },
+          "after": {
+            "x": 18,
+            "z": -33
+          },
+          "width": 12,
+          "depth": 10,
+          "blockedRoadTiles": [
+            {
+              "x": 6,
+              "z": -19
+            },
+            {
+              "x": 7,
+              "z": -19
+            },
+            {
+              "x": 8,
+              "z": -19
+            },
+            {
+              "x": 9,
+              "z": -19
+            },
+            {
+              "x": 10,
+              "z": -19
+            },
+            {
+              "x": 11,
+              "z": -19
+            },
+            {
+              "x": 6,
+              "z": -18
+            },
+            {
+              "x": 6,
+              "z": -17
+            },
+            {
+              "x": 6,
+              "z": -16
+            },
+            {
+              "x": 6,
+              "z": -15
+            },
+            {
+              "x": 7,
+              "z": -18
+            },
+            {
+              "x": 7,
+              "z": -17
+            },
+            {
+              "x": 7,
+              "z": -16
+            },
+            {
+              "x": 7,
+              "z": -15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "protectedHome": {
+        "id": "saved",
+        "x": 47,
+        "z": -16,
+        "width": 12
+      },
+      "moved": [
+        {
+          "id": "yard:16",
+          "kind": "home",
+          "before": {
+            "x": 47,
+            "z": -16
+          },
+          "after": {
+            "x": 35,
+            "z": -28
+          },
+          "width": 6.425999999999999,
+          "depth": 9.18,
+          "blockedRoadTiles": [
+            {
+              "x": 18,
+              "z": -17
+            },
+            {
+              "x": 18,
+              "z": -16
+            },
+            {
+              "x": 18,
+              "z": -15
+            },
+            {
+              "x": 18,
+              "z": -14
+            },
+            {
+              "x": 18,
+              "z": -13
+            },
+            {
+              "x": 18,
+              "z": -12
+            },
+            {
+              "x": 19,
+              "z": -17
+            },
+            {
+              "x": 19,
+              "z": -16
+            },
+            {
+              "x": 19,
+              "z": -15
+            },
+            {
+              "x": 19,
+              "z": -14
+            },
+            {
+              "x": 19,
+              "z": -13
+            },
+            {
+              "x": 19,
+              "z": -12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

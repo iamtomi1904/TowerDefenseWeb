@@ -1,0 +1,434 @@
+[
+  {
+    "id": "moon_stone",
+    "name": "Đá Ánh Trăng",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+    "image": "/openworld-art/silver-lake/moon-stone.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "moon_blossom",
+    "name": "Hoa Ánh Trăng",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+    "image": "/openworld-art/silver-lake/moonflower.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "white_pear",
+    "name": "Lê Trắng",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+    "image": "/openworld-art/lunar-items/white_pear.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "moon_grass_fiber",
+    "name": "Sợi Cỏ Nguyệt",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+    "image": "/openworld-art/silver-lake/moon-grass.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "moon_willow_sap",
+    "name": "Nhựa Liễu Nguyệt",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+    "image": "/openworld-art/lunar-items/moon_willow_sap.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "silver_lotus_petal",
+    "name": "Cánh Sen Bạc",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+    "image": "/openworld-art/silver-lake/silver-lotus.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "moon_relic_dust",
+    "name": "Bụi Ấn Nguyệt",
+    "kind": "raw",
+    "group": "Nguyên liệu Ánh Trăng",
+    "description": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+    "image": "/openworld-art/silver-lake/moon-lamp.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "finding": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+    "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+  },
+  {
+    "id": "moon_vial",
+    "name": "Bình Nguyệt",
+    "kind": "processed",
+    "group": "Chế tác Ánh Trăng",
+    "description": "Bình hứng nhựa và tách cánh sen; giữ lại sau thu hoạch.",
+    "image": "/openworld-art/lunar-items/moon_vial.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "recipe": {
+      "cost": {
+        "glass_bottle": 1,
+        "quartz": 2,
+        "resin_glue": 1
+      },
+      "station": "glass_bench",
+      "seconds": 25,
+      "count": 1
+    }
+  },
+  {
+    "id": "moon_thread",
+    "name": "Chỉ Nguyệt",
+    "kind": "processed",
+    "group": "Chế tác Ánh Trăng",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "image": "/openworld-art/lunar-items/moon_thread.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "recipe": {
+      "cost": {
+        "moon_grass_fiber": 3,
+        "moon_blossom": 1,
+        "linen_yarn": 1
+      },
+      "station": "weaving_rack",
+      "seconds": 30,
+      "count": 2
+    }
+  },
+  {
+    "id": "pear_essence",
+    "name": "Tinh chất Lê Trắng",
+    "kind": "processed",
+    "group": "Chế tác Ánh Trăng",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "image": "/openworld-art/lunar-items/pear_essence.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "recipe": {
+      "cost": {
+        "white_pear": 2,
+        "clean_water": 1
+      },
+      "station": "seed_press",
+      "seconds": 25,
+      "count": 1
+    }
+  },
+  {
+    "id": "moon_ink",
+    "name": "Mực Ấn Nguyệt",
+    "kind": "processed",
+    "group": "Chế tác Ánh Trăng",
+    "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+    "image": "/openworld-art/lunar-items/moon_ink.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "recipe": {
+      "cost": {
+        "moon_relic_dust": 2,
+        "moon_blossom": 2,
+        "moon_willow_sap": 1
+      },
+      "station": "rune_bench",
+      "seconds": 35,
+      "count": 1
+    }
+  },
+  {
+    "id": "moon_silk",
+    "name": "Lụa Nguyệt",
+    "kind": "processed",
+    "group": "Chế tác Ánh Trăng",
+    "description": "Lụa quý, học sau khi ghi đủ ba chòm sao ở Cổng Nguyệt.",
+    "image": "/openworld-art/lunar-items/moon_silk.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "stack": 30,
+    "recipe": {
+      "cost": {
+        "moon_thread": 3,
+        "silver_lotus_petal": 1,
+        "moon_willow_sap": 1,
+        "pear_essence": 1
+      },
+      "station": "weaving_rack",
+      "seconds": 50,
+      "count": 1
+    }
+  },
+  {
+    "id": "moon_sickle",
+    "name": "Liềm Nguyệt",
+    "kind": "tool",
+    "group": "Trang phục và dụng cụ",
+    "description": "Liềm nhỏ cắt hoa và cỏ nguyệt, chừa rễ.",
+    "image": "/openworld-art/lunar-items/moon_sickle.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "tool",
+    "defense": 0,
+    "attack": 3,
+    "durability": 180,
+    "stats": {},
+    "recipe": {
+      "cost": {
+        "ingot": 2,
+        "quartz": 3,
+        "wood": 2,
+        "linen_yarn": 1
+      },
+      "station": "forge",
+      "seconds": 25,
+      "count": 1
+    }
+  },
+  {
+    "id": "linen_blouse",
+    "name": "Áo lanh tay phồng",
+    "kind": "armor",
+    "group": "Trang phục và dụng cụ",
+    "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+    "image": "/openworld-art/lunar-items/linen_blouse.png",
+    "status": "runtime",
+    "rarity": "Phổ biến",
+    "slot": "coat",
+    "defense": 3,
+    "attack": 0,
+    "durability": 110,
+    "stats": {},
+    "recipe": {
+      "cost": {
+        "fine_linen": 2,
+        "linen_yarn": 2
+      },
+      "station": "weaving_rack",
+      "seconds": 25,
+      "count": 1
+    }
+  },
+  {
+    "id": "linen_skirt",
+    "name": "Váy lanh xếp nếp",
+    "kind": "armor",
+    "group": "Trang phục và dụng cụ",
+    "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+    "image": "/openworld-art/lunar-items/linen_skirt.png",
+    "status": "runtime",
+    "rarity": "Phổ biến",
+    "slot": "pants",
+    "defense": 2,
+    "attack": 0,
+    "durability": 110,
+    "stats": {},
+    "recipe": {
+      "cost": {
+        "fine_linen": 2,
+        "linen_yarn": 1
+      },
+      "station": "weaving_rack",
+      "seconds": 25,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_coat",
+    "name": "Áo Lụa Nguyệt",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_coat.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "coat",
+    "defense": 7,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "warmth": 0.65
+    },
+    "recipe": {
+      "cost": {
+        "moon_silk": 3,
+        "moon_ink": 1,
+        "moon_thread": 2
+      },
+      "station": "weaving_rack",
+      "seconds": 45,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_skirt",
+    "name": "Váy Lụa Nguyệt",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_skirt.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "pants",
+    "defense": 5,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "warmth": 0.4
+    },
+    "recipe": {
+      "cost": {
+        "moon_silk": 2,
+        "moon_thread": 2,
+        "moon_ink": 1
+      },
+      "station": "weaving_rack",
+      "seconds": 45,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_pants",
+    "name": "Quần Lụa Nguyệt",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_pants.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "pants",
+    "defense": 5,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "warmth": 0.4
+    },
+    "recipe": {
+      "cost": {
+        "moon_silk": 2,
+        "moon_thread": 2,
+        "moon_ink": 1
+      },
+      "station": "weaving_rack",
+      "seconds": 45,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_boots",
+    "name": "Ủng Chỉ Nguyệt",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_boots.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "boots",
+    "defense": 3,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "moveFactor": 0.04
+    },
+    "recipe": {
+      "cost": {
+        "moon_silk": 1,
+        "tanned_leather": 2,
+        "moon_thread": 2
+      },
+      "station": "weaving_rack",
+      "seconds": 45,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_circlet",
+    "name": "Trán Nguyệt Bạc",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_circlet.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "hat",
+    "defense": 3,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "maxHp": 6
+    },
+    "recipe": {
+      "cost": {
+        "moon_thread": 2,
+        "moon_stone": 3,
+        "moon_ink": 1
+      },
+      "station": "rune_bench",
+      "seconds": 45,
+      "count": 1
+    }
+  },
+  {
+    "id": "moonweave_charm",
+    "name": "Bùa Ấn Nguyệt",
+    "kind": "armor",
+    "group": "Trang phục Ánh Trăng",
+    "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+    "image": "/openworld-art/lunar-items/moonweave_charm.png",
+    "status": "runtime",
+    "rarity": "Quý hiếm",
+    "slot": "charm",
+    "defense": 1,
+    "attack": 0,
+    "durability": 180,
+    "stats": {
+      "maxHp": 10
+    },
+    "recipe": {
+      "cost": {
+        "moon_ink": 2,
+        "moon_stone": 2,
+        "moon_thread": 1
+      },
+      "station": "rune_bench",
+      "seconds": 45,
+      "count": 1
+    }
+  }
+]

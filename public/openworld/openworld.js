@@ -1,8 +1,110 @@
-import { $ as e, Ai as t, Bi as n, Bt as r, Cn as i, Dr as a, Dt as o, Fi as s, G as c, Gr as l, Ii as u, J as d, Ji as f, K as p, Ki as m, Kr as h, Kt as g, Lt as _, Nt as v, Or as y, Pi as ee, Q as te, R as b, Si as x, Sn as S, Sr as ne, T as re, Ti as ie, Tt as ae, Ui as oe, Ut as se, Xi as ce, Y as le, Yt as ue, _n as de, _t as fe, a as pe, an as C, b as me, bn as w, br as T, cn as he, d as ge, di as _e, dt as ve, f as ye, fi as be, fn as E, g as xe, h as Se, hn as Ce, hr as we, i as Te, in as D, it as Ee, jr as De, jt as Oe, ki as ke, kr as Ae, l as je, ln as Me, lt as Ne, m as Pe, n as Fe, nt as Ie, p as Le, pi as Re, pt as ze, q as Be, qt as Ve, rn as He, rt as Ue, s as We, st as Ge, tn as O, u as Ke, ur as qe, v as Je, vn as Ye, wi as Xe, wn as Ze, xn as Qe, y as $e, z as et, zt as tt } from "./difficulty-CSVbBzxm.js";
-import { n as nt, t as rt } from "./cave-sites-BgVkP3q6.js";
-import { $ as it, $t as at, A as ot, At as st, B as ct, Bt as lt, C as ut, Ct as dt, D as ft, Dt as pt, E as mt, Et as ht, F as gt, Ft as _t, G as vt, Gt as yt, H as bt, Ht as xt, I as St, It as Ct, J as wt, Jt as Tt, K as Et, Kt as Dt, L as Ot, Lt as kt, M as At, Mt as jt, N as Mt, Nt, O as Pt, Ot as Ft, P as It, Pt as k, Q as Lt, Qt as Rt, R as zt, Rt as Bt, S as Vt, St as Ht, T as Ut, Tt as Wt, U as Gt, Ut as Kt, V as qt, Vt as Jt, W as Yt, Wt as Xt, X as Zt, Xt as Qt, Yt as $t, Z as A, Zt as en, _ as tn, _n as nn, _t as rn, a as an, an as on, at as sn, b as cn, bt as ln, c as un, cn as dn, ct as fn, d as pn, dn as mn, dt as hn, en as gn, et as _n, f as vn, fn as yn, ft as bn, g as xn, gn as Sn, gt as Cn, h as wn, ht as Tn, i as En, in as Dn, it as On, j as kn, jt as An, k as jn, kt as Mn, l as Nn, ln as Pn, lt as Fn, m as In, mn as Ln, mt as Rn, n as zn, nn as Bn, nt as Vn, o as Hn, on as Un, p as Wn, pn as Gn, pt as Kn, q as qn, qt as Jn, r as Yn, rn as Xn, rt as Zn, s as Qn, sn as $n, st as er, t as tr, tn as j, tt as nr, u as rr, un as M, ut as ir, v as ar, vn as or, vt as sr, w as cr, wt as lr, x as ur, xt as dr, y as fr, yn as pr, yt as mr, z as hr, zt as gr } from "./chunks-BIA6arYr.js";
+import { $i as e, $t as t, Bt as n, Cn as r, Dn as i, Dr as a, Dt as o, En as s, Fi as c, Fr as l, G as u, Hi as d, Ht as f, It as p, J as m, Ji as h, Kt as g, Li as _, Lr as v, Nr as y, On as b, Pa as ee, Pr as x, Pt as te, Qr as S, R as C, Ri as ne, T as re, Ta as w, Tn as T, Tr as E, Ui as ie, Ut as ae, X as oe, Xt as se, Y as ce, Yi as le, Zr as ue, Zt as D, a as de, an as O, at as fe, b as pe, bi as me, br as he, cn as k, d as ge, dt as _e, et as ve, f as ye, fn as be, g as xe, gn as A, h as Se, hr as Ce, ht as we, i as Te, ia as Ee, it as De, kn as Oe, kt as ke, l as Ae, ln as j, lt as je, m as Me, n as Ne, oa as Pe, ot as Fe, p as Ie, pn as Le, pt as Re, q as ze, qi as Be, s as Ve, sn as He, tt as Ue, u as We, v as Ge, xi as Ke, xn as qe, y as Je, yi as Ye, yn as Xe, yt as Ze, z as Qe } from "./difficulty-C3jAZbZr.js";
+import { n as $e, t as et } from "./cave-sites-B0k-_qbz.js";
+import { $ as tt, $n as nt, $t as rt, A as it, An as M, At as at, B as ot, Bt as st, C as ct, Cn as lt, Ct as ut, D as dt, Dn as ft, Dt as pt, E as mt, En as ht, Et as gt, F as _t, Fn as vt, Ft as yt, G as bt, Gn as xt, Gt as St, H as Ct, Hn as wt, Ht as Tt, I as Et, In as Dt, It as Ot, J as kt, Jn as At, Jt as jt, K as Mt, Kn as Nt, Kt as Pt, L as Ft, Ln as It, Lt, M as Rt, Mn as zt, Mt as Bt, N as Vt, Nn as Ht, Nt as Ut, O as Wt, On as Gt, Ot as Kt, P as qt, Pn as Jt, Pt as Yt, Q as Xt, Qn as Zt, Qt, R as $t, Rn as en, Rt as tn, S as nn, Sn as rn, St as an, T as on, Tn as sn, Tt as cn, U as ln, Ut as un, V as dn, Vn as fn, Vt as pn, W as mn, Wn as hn, Wt as gn, X as _n, Xn as N, Xt as vn, Y as yn, Yn as bn, Yt as xn, Z as Sn, Zn as Cn, Zt as wn, _ as Tn, _n as En, _t as Dn, a as On, an as kn, ar as An, at as jn, b as Mn, bn as Nn, bt as Pn, c as Fn, cn as In, d as Ln, dr as Rn, dt as zn, er as Bn, et as Vn, f as Hn, fr as Un, ft as Wn, g as Gn, gn as Kn, gt as qn, h as Jn, hn as Yn, ht as Xn, i as Zn, in as Qn, ir as $n, it as er, j as tr, jn as nr, jt as rr, k as ir, kn as ar, kt as or, l as sr, ln as cr, lr, lt as ur, m as dr, mn as fr, mr as pr, mt as mr, n as hr, nn as gr, nr as _r, o as vr, on as yr, or as br, ot as xr, p as Sr, pn as Cr, pr as wr, pt as Tr, q as Er, qn as Dr, qt as Or, r as kr, rn as Ar, rr as jr, rt as Mr, s as Nr, sn as Pr, sr as Fr, st as Ir, t as Lr, tn as Rr, tr as zr, tt as Br, u as Vr, ur as Hr, ut as Ur, v as Wr, vn as Gr, vt as Kr, w as qr, wn as Jr, wt as Yr, x as Xr, xn as P, xt as Zr, y as Qr, yn as $r, yt as ei, z as ti, zn as ni, zt as ri } from "./chunks-9nCZywDf.js";
+// src/openworld/work-inspection.ts
+var ii = (e) => Object.entries(e).filter(([, e]) => e > 0).map(([e, t]) => t + " " + N[e]).join(", ");
+function ai(e, t = !1) {
+	let n = e.seed ? Fr[e.seed] : null, r = [(e.pendingTill ? "Chờ nông dân xới" : n ? [
+		"Hạt giống",
+		"Mầm non",
+		"Thân lá",
+		"Sẵn sàng thu hoạch"
+	][Hr(e.growth)] : "Luống trống") + (n ? " · " + Math.round(e.growth * 100) + "%" : ""), "Độ ẩm " + Math.round(e.water * 100) + "% · " + (e.fertilized ? e.fertilizer === "rich" ? "Phân giàu đạm" : "Đã bón phân" : "Chưa bón phân")];
+	return e.pendingTill && e.preferredSeed && r.push("Dự kiến gieo " + Fr[e.preferredSeed].name + " · lấy giống từ kho"), e.seed && e.growth < 1 && r.push(e.frozen ? "Đang đóng băng, cần mái che" : e.shadeBlocked ? "Nấm thiếu bóng cây hoặc mái che" : e.water <= 0 ? "Đất khô · cây đang dừng lớn" : "Còn khoảng " + Math.ceil(Un(e) / 50) + " giờ đủ điều kiện"), r.push(t ? "Ruộng công cộng Bến Lau" : e.owner === "village" ? "Ruộng giao cho làng" : "Luống sân nhà"), {
+		id: (t ? "public:" : "farm:") + e.id,
+		title: n?.name ?? "Ô ruộng",
+		lines: r,
+		progress: e.seed ? Math.round(e.growth * 100) / 100 : void 0,
+		point: e
+	};
+}
+function oi(e, t) {
+	if (e.dead || e.indoors || e.caveActive) return null;
+	for (let n of e.construction.projects.values()) if (Math.abs(n.y - t.y) < 1 && vt(t, {
+		...n,
+		...Jt(n.kind, n.rotation)
+	}) < .4) {
+		let t = e.construction.needed(n), r = Object.values(n.phases[n.phase] ?? {}).reduce((e, t) => e + (t ?? 0), 0), i = Object.values(t).reduce((e, t) => e + (t ?? 0), 0), a = Nt(n.kind);
+		return {
+			id: n.id,
+			title: n.kind === "house" ? "Nhà mới" : a ? "Nâng nhà cấp " + a : nt[n.kind]?.name ?? "Công trình",
+			lines: [
+				(wt[n.phase] ?? "Thi công") + " · đợt " + (n.phase + 1) + "/" + n.phases.length,
+				"Vật liệu " + (r - i) + "/" + r,
+				i ? "Còn thiếu: " + ii(t) : "Đủ vật liệu · xây " + n.work.toFixed(1) + "/3 giây",
+				"T · mở Sổ làng"
+			],
+			progress: r ? (r - i) / r : 1,
+			point: n
+		};
+	}
+	for (let [n, r] of [[e.husbandry, !1], [e.villageAgriculture.husbandry, !0]]) for (let i of n.pens.values()) {
+		let a = (r ? e.communityStructures : e.structures).find((e) => e.id === i.id)?.rotation ?? 0;
+		if (Math.abs(i.y - t.y) < 1 && vt(t, {
+			...i,
+			...Jt(i.kind, a)
+		}) < .3) {
+			let e = n.residents(i.id), t = (t) => e.length ? Math.round(e.reduce((e, n) => e + n[t], 0) / e.length) : 0, a = ii(i.products), o = [e.length + "/" + An[i.kind].capacity + " vật nuôi · " + (i.gateClosed ? "Cổng đóng" : "Cổng mở"), "Máng: " + i.food + " thức ăn · " + i.water + " nước"];
+			return e.length && o.push("Trung bình: No " + t("hunger") + " · Nước " + t("thirst") + " · Thân thiện " + t("friendship")), o.push(a ? "Chờ thu: " + a : "Chưa có sản phẩm chờ thu"), i.manure && o.push(i.manure + " phân chuồng"), r && o.push("Chuồng công cộng Bến Lau"), {
+				id: (r ? "public:" : "pen:") + i.id,
+				title: An[i.kind].name,
+				lines: o,
+				point: i
+			};
+		}
+	}
+	for (let [n, r] of [[e.farm, !1], [e.villageAgriculture.farm, !0]]) {
+		let e = n.at(t.x, t.z);
+		if (e && Math.abs(e.y - t.y) < 1) return ai(e, r);
+	}
+	return null;
+}
+// src/openworld/work-inspection-view.ts
+var si = class {
+	root = document.createElement("aside");
+	signature = "";
+	viewport = "";
+	width = 280;
+	height = 180;
+	constructor() {
+		this.root.id = "world-work-tooltip", this.root.setAttribute("role", "tooltip"), this.root.hidden = !0, document.body.append(this.root);
+	}
+	show(e, t, n) {
+		if (!e) {
+			this.root.hidden = !0;
+			return;
+		}
+		let r = innerWidth + ":" + innerHeight;
+		this.viewport !== r && (this.viewport = r, this.signature = "");
+		let i = JSON.stringify([
+			e.id,
+			e.title,
+			e.lines,
+			e.progress
+		]);
+		if (this.root.hidden = !1, i !== this.signature) {
+			this.signature = i, this.root.replaceChildren();
+			let t = document.createElement("strong");
+			t.textContent = e.title, this.root.append(t);
+			for (let t of e.lines) {
+				let e = document.createElement("p");
+				e.textContent = t, this.root.append(e);
+			}
+			if (e.progress !== void 0) {
+				let t = document.createElement("progress");
+				t.max = 1, t.value = Math.max(0, Math.min(1, e.progress)), t.setAttribute("aria-label", e.title + " · tiến độ"), this.root.append(t);
+			}
+			this.width = this.root.offsetWidth, this.height = this.root.offsetHeight;
+		}
+		let a = Math.max(8, Math.min(t + 18, innerWidth - this.width - 8)), o = n + this.height + 22 < innerHeight ? n + 18 : Math.max(8, n - this.height - 12);
+		this.root.style.left = a + "px", this.root.style.top = o + "px";
+	}
+	dispose() {
+		this.root.remove();
+	}
+};
 // src/openworld/terrain-picking.ts
-function _r(e, t, n, r, i = 180) {
+function ci(e, t, n, r, i = 180) {
 	let { x: a, y: o, z: s } = e.origin, { x: c, y: l, z: u } = e.direction, d = t.preset.tileSize, f = 1e-5, p = (e) => {
 		let r = a + c * e, i = s + u * e, o = t.heightAt(r, i);
 		return n ? Math.max(o, t.waterLevelAt(r, i)) : o;
@@ -18,21 +120,21 @@ function _r(e, t, n, r, i = 180) {
 		let e = (p(0) - o) / l;
 		return e >= 0 && e <= i && m(e);
 	}
-	let _ = Math.abs(c) > f ? d / Math.abs(c) : Infinity, v = Math.abs(u) > f ? d / Math.abs(u) : Infinity, y = Math.floor((a + c * f) / d), ee = Math.floor((s + u * f) / d), te = Number.isFinite(_) ? ((y + +(c > 0)) * d - a) / c : Infinity, b = Number.isFinite(v) ? ((ee + +(u > 0)) * d - s) / u : Infinity, x = 0;
-	for (let e = 0; e < 512 && x < i; e++) {
-		let e = Math.min(te, b, i);
-		if (e > x + f * 2) {
-			let t = x + f, n = e - f, r = (t + n) * .5;
+	let _ = Math.abs(c) > f ? d / Math.abs(c) : Infinity, v = Math.abs(u) > f ? d / Math.abs(u) : Infinity, y = Math.floor((a + c * f) / d), b = Math.floor((s + u * f) / d), ee = Number.isFinite(_) ? ((y + +(c > 0)) * d - a) / c : Infinity, x = Number.isFinite(v) ? ((b + +(u > 0)) * d - s) / u : Infinity, te = 0;
+	for (let e = 0; e < 512 && te < i; e++) {
+		let e = Math.min(ee, x, i);
+		if (e > te + f * 2) {
+			let t = te + f, n = e - f, r = (t + n) * .5;
 			if (h(t) <= 0) return m(t);
 			if (h(r) <= 0) return g(t, r);
 			if (h(n) <= 0) return g(r, n);
 		}
-		x = e, te <= e + f && (te += _), b <= e + f && (b += v);
+		te = e, ee <= e + f && (ee += _), x <= e + f && (x += v);
 	}
 	return !1;
 }
 // src/openworld/game-pointer.ts
-var vr = {
+var li = {
 	move: "#edcc85",
 	pickup: "#ffd969",
 	harvest: "#8de0ae",
@@ -41,10 +143,10 @@ var vr = {
 	build: "#9ae4a2",
 	blocked: "#ec857e",
 	water: "#a0dce9"
-}, yr = class {
+}, ui = class {
 	element;
-	root = new _();
-	material = new C({
+	root = new n();
+	material = new j({
 		transparent: !0,
 		depthWrite: !1,
 		polygonOffset: !0,
@@ -52,7 +154,7 @@ var vr = {
 		side: 2,
 		alphaTest: .1
 	});
-	mesh = new D(new w(1.15, 1.15), this.material);
+	mesh = new k(new T(1.15, 1.15), this.material);
 	state = "hidden";
 	maps = /* @__PURE__ */ new Map();
 	native = /* @__PURE__ */ new Map();
@@ -61,7 +163,7 @@ var vr = {
 		this.element = e, this.mesh.rotation.x = -Math.PI / 2, this.mesh.renderOrder = 4, this.root.add(this.mesh), this.root.visible = !1, this.root.name = "game-pointer";
 	}
 	textures(e) {
-		let t = vr[e], n = document.createElement("canvas");
+		let t = li[e], n = document.createElement("canvas");
 		n.width = n.height = 32;
 		let r = n.getContext("2d"), i = [
 			[
@@ -94,8 +196,8 @@ var vr = {
 		r.fillStyle = t;
 		for (let [e, t, n, a] of i) r.fillRect(e + (n < 0 ? -8 : 0), t, 9, 1), r.fillRect(e, t + (a < 0 ? -8 : 0), 1, 9);
 		e === "attack" || e === "blocked" ? (r.fillRect(12, 12, 2, 2), r.fillRect(14, 14, 2, 2), r.fillRect(16, 16, 2, 2), r.fillRect(18, 18, 2, 2), r.fillRect(18, 12, 2, 2), r.fillRect(16, 14, 2, 2), r.fillRect(14, 16, 2, 2), r.fillRect(12, 18, 2, 2)) : (r.fillRect(15, 14, 2, 4), r.fillRect(14, 15, 4, 2));
-		let a = new Ge(n);
-		a.magFilter = a.minFilter = E, a.generateMipmaps = !1, a.colorSpace = T, this.maps.set(e, a);
+		let a = new je(n);
+		a.magFilter = a.minFilter = A, a.generateMipmaps = !1, a.colorSpace = E, this.maps.set(e, a);
 		let o = document.createElement("canvas");
 		o.width = o.height = 32;
 		let s = o.getContext("2d");
@@ -142,7 +244,7 @@ var vr = {
 		for (let e of this.maps.values()) e.dispose();
 		this.root.removeFromParent(), this.element.style.cursor = "";
 	}
-}, N = new class {
+}, F = new class {
 	state = "idle";
 	label = "";
 	metadata = {};
@@ -196,11 +298,11 @@ var vr = {
 	}
 }();
 // src/openworld/map-review.ts
-function br(e) {
+function di(e) {
 	return e.get("preview") === "1" && e.get("debug") === "1" && e.get("review") === "map";
 }
-function xr(e) {
-	let t = Xe.some((t) => t.code === e.get("site")) ? e.get("site") : "L05", n = e.get("view"), r = Number(e.get("hour") ?? 12);
+function fi(e) {
+	let t = _.some((t) => t.code === e.get("site")) ? e.get("site") : "L05", n = e.get("view"), r = Number(e.get("hour") ?? 12);
 	return {
 		site: t,
 		view: [
@@ -214,8 +316,8 @@ function xr(e) {
 		zoom: e.get("zoom") === "far" ? "far" : "default"
 	};
 }
-function Sr(e) {
-	let t = ke(e.site), n = t.heroRadius ?? t.areaRadius, [r, i] = {
+function pi(e) {
+	let t = d(e.site), n = t.heroRadius ?? t.areaRadius, [r, i] = {
 		center: [0, 5],
 		north: [0, -n],
 		east: [n, 0],
@@ -227,7 +329,7 @@ function Sr(e) {
 		z: t.z + i
 	};
 }
-var Cr = class {
+var mi = class {
 	context;
 	root = document.createElement("details");
 	output = document.createElement("output");
@@ -246,8 +348,8 @@ var Cr = class {
 	moon = document.createElement("select");
 	zoom = document.createElement("select");
 	constructor(e, t) {
-		if (this.context = t, !br(e)) throw Error("Map review requires an isolated preview");
-		this.pose = xr(e), this.root.id = "map-visual-review", this.root.open = !0, this.root.style.cssText = "position:fixed;z-index:40;left:12px;top:90px;width:min(300px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:10px;background:#152a24ee;color:#f4efd9;border:2px solid #839c6f;font:13px system-ui", this.root.addEventListener("keydown", (e) => e.stopPropagation());
+		if (this.context = t, !di(e)) throw Error("Map review requires an isolated preview");
+		this.pose = fi(e), this.root.id = "map-visual-review", this.root.open = !0, this.root.style.cssText = "position:fixed;z-index:40;left:12px;top:90px;width:min(300px,calc(100vw - 24px));max-height:70vh;overflow:auto;padding:10px;background:#152a24ee;color:#f4efd9;border:2px solid #839c6f;font:13px system-ui", this.root.addEventListener("keydown", (e) => e.stopPropagation());
 		let n = document.createElement("summary");
 		n.textContent = "Nghiệm thu bản đồ · phiên riêng", this.root.append(n);
 		let r = document.createElement("p");
@@ -261,7 +363,7 @@ var Cr = class {
 			}
 			e.value = r, i.append(e), this.root.append(i);
 		};
-		i(this.site, "Địa danh", Xe.map((e) => [e.code, e.code + " · " + e.name]), this.pose.site), i(this.view, "Điểm nhìn", [
+		i(this.site, "Địa danh", _.map((e) => [e.code, e.code + " · " + e.name]), this.pose.site), i(this.view, "Điểm nhìn", [
 			["center", "Lõi"],
 			["north", "Rìa Bắc"],
 			["east", "Rìa Đông"],
@@ -287,7 +389,7 @@ var Cr = class {
 			review: this.metadata(),
 			shaderErrors: this.shaderErrors,
 			captures: this.captures,
-			current: N.snapshot(),
+			current: F.snapshot(),
 			acceptance: "Raw evidence only; no visual or N9 pass inferred."
 		}, null, 2)], { type: "application/json" }), "json")), a("Mở bản đồ M", () => document.getElementById("map-toggle")?.click()), this.output.style.cssText = "display:block;margin-top:8px;white-space:pre-wrap", this.root.append(this.output), document.body.append(this.root), this.apply();
 	}
@@ -301,7 +403,7 @@ var Cr = class {
 		};
 	}
 	apply() {
-		this.pose = this.read(), this.pendingImage = this.pendingMeasure = !1, N.cancel(), this.context.apply(this.pose), this.context.pinClock(this.pose), this.active = !0, this.output.textContent = "Đang tải " + this.pose.site + "…";
+		this.pose = this.read(), this.pendingImage = this.pendingMeasure = !1, F.cancel(), this.context.apply(this.pose), this.context.pinClock(this.pose), this.active = !0, this.output.textContent = "Đang tải " + this.pose.site + "…";
 	}
 	metadata() {
 		return {
@@ -317,13 +419,13 @@ var Cr = class {
 		this.active && this.context.pinClock(this.pose);
 	}
 	afterRender() {
-		if (N.state === "complete") {
-			let e = Number(N.metadata.mapReviewCaptureId);
-			e && !this.archived.has(e) && (this.archived.add(e), this.captures.push(N.snapshot()));
+		if (F.state === "complete") {
+			let e = Number(F.metadata.mapReviewCaptureId);
+			e && !this.archived.has(e) && (this.archived.add(e), this.captures.push(F.snapshot()));
 		}
-		let e = this.root.querySelector("summary"), t = N.state === "warming" || N.state === "recording" ? N.status : N.state === "complete" ? "Đã đo xong · mở để xuất báo cáo" : "Nghiệm thu bản đồ · phiên riêng";
+		let e = this.root.querySelector("summary"), t = F.state === "warming" || F.state === "recording" ? F.status : F.state === "complete" ? "Đã đo xong · mở để xuất báo cáo" : "Nghiệm thu bản đồ · phiên riêng";
 		if (e.textContent !== t && (e.textContent = t), this.active && this.context.ready()) {
-			if (this.pendingMeasure && (this.pendingMeasure = !1, N.start(this.pose.site + " · " + this.pose.hour + ":00 · " + this.pose.zoom, {
+			if (this.pendingMeasure && (this.pendingMeasure = !1, F.start(this.pose.site + " · " + this.pose.hour + ":00 · " + this.pose.zoom, {
 				...this.metadata(),
 				mapReviewCaptureId: ++this.captureId
 			})), this.pendingImage) {
@@ -344,7 +446,7 @@ var Cr = class {
 	}
 };
 // src/openworld/scene-color.ts
-function wr(e, t, n, r = [], i = !1) {
+function hi(e, t, n, r = [], i = !1) {
 	if (!Number.isInteger(t) || !Number.isInteger(n) || t <= 0 || n <= 0 || e.length !== t * n * 4) throw Error("Invalid scene pixels");
 	let a = 0, o = 0, s = 0, c = 0;
 	for (let l = 0; l < n; l++) for (let u = 0; u < t; u++) {
@@ -364,7 +466,7 @@ function wr(e, t, n, r = [], i = !1) {
 	};
 }
 // src/openworld/scene-color-review.ts
-var Tr = class {
+var gi = class {
 	renderer;
 	context;
 	ready;
@@ -405,7 +507,7 @@ var Tr = class {
 		}
 		let a = new Uint8Array(n * r * 4), o = this.renderer.getContext();
 		o.readPixels(0, 0, n, r, o.RGBA, o.UNSIGNED_BYTE, a);
-		let s = wr(a, n, r, i, !0), c = {
+		let s = hi(a, n, r, i, !0), c = {
 			...s,
 			width: n,
 			height: r,
@@ -416,7 +518,7 @@ var Tr = class {
 	}
 };
 // src/openworld/cave-registry.ts
-function Er(e, t) {
+function _i(e, t) {
 	let n = [];
 	try {
 		let r = "forest-cave:" + t + ":";
@@ -440,7 +542,7 @@ function Er(e, t) {
 	return n;
 }
 // src/openworld/streaming.ts
-function Dr(e, t, n = .42, r = !1) {
+function vi(e, t, n = .42, r = !1) {
 	let i = r ? 3 : 4, a = 1.15 * Math.max(1 / Math.sin(n), t), o = Math.min(r ? 16 : 20, i * 28 / a), s = Math.min(e, o), c = Math.min(i, Math.max(2, Math.ceil(s * a / 28) + 1)), l = 60 + c * 21;
 	return {
 		zoom: s,
@@ -452,7 +554,7 @@ function Dr(e, t, n = .42, r = !1) {
 	};
 }
 // src/openworld/gamepad.ts
-var Or = class {
+var yi = class {
 	previous = /* @__PURE__ */ new Set();
 	sample(e) {
 		if (!e) return this.previous.clear(), {
@@ -481,7 +583,7 @@ var Or = class {
 			look: Math.abs(e.axes[2] ?? 0) > .25 ? e.axes[2] : 0
 		};
 	}
-}, kr = class {
+}, bi = class {
 	baseline;
 	conflict = !1;
 	error = !1;
@@ -511,7 +613,7 @@ var Or = class {
 			return this.error = !0, "error";
 		}
 	}
-}, Ar = [
+}, xi = [
 	{
 		h: 0,
 		top: "#070d1c",
@@ -567,10 +669,10 @@ var Or = class {
 		hemiI: .38
 	}
 ];
-function jr(e) {
-	let t = (e % 24 + 24) % 24, n = Ar.findIndex((e) => e.h > t);
-	n < 0 && (n = Ar.length);
-	let r = Ar[n - 1] ?? Ar[0], i = Ar[n % Ar.length], a = (t - r.h) / ((n === Ar.length ? 24 : i.h) - r.h), o = (e) => new ve(r[e]).lerp(new ve(i[e]), a);
+function Si(e) {
+	let t = (e % 24 + 24) % 24, n = xi.findIndex((e) => e.h > t);
+	n < 0 && (n = xi.length);
+	let r = xi[n - 1] ?? xi[0], i = xi[n % xi.length], a = (t - r.h) / ((n === xi.length ? 24 : i.h) - r.h), o = (e) => new Re(r[e]).lerp(new Re(i[e]), a);
 	return {
 		top: o("top"),
 		bottom: o("bottom"),
@@ -581,15 +683,15 @@ function jr(e) {
 	};
 }
 // src/openworld/ambient-life.ts
-var Mr = class {
-	root = new _();
+var Ci = class {
+	root = new n();
 	time = 0;
 	positions = /* @__PURE__ */ new Float32Array(144);
 	motes;
 	lights = [];
 	constructor() {
-		let e = new Ee();
-		e.setAttribute("position", new Ue(this.positions, 3)), this.motes = new S(e, new i({
+		let e = new Fe();
+		e.setAttribute("position", new fe(this.positions, 3)), this.motes = new i(e, new b({
 			color: "#f2e5a4",
 			size: .09,
 			transparent: !0,
@@ -597,7 +699,7 @@ var Mr = class {
 			depthWrite: !1
 		})), this.motes.layers.set(1), this.motes.frustumCulled = !1, this.root.add(this.motes);
 		for (let e = 0; e < 4; e++) {
-			let e = new Qe("#ffb15c", 0, 14, 2);
+			let e = new s("#ffb15c", 0, 14, 2);
 			e.layers.enable(1), this.lights.push(e), this.root.add(e);
 		}
 	}
@@ -630,14 +732,14 @@ var Mr = class {
 		this.motes.geometry.dispose(), this.motes.material.dispose(), this.root.removeFromParent();
 	}
 };
-function Nr() {
-	let e = m(291107), t = [];
+function wi() {
+	let e = ee(291107), t = [];
 	for (let n = 0; n < 400; n++) {
 		let n = e() * Math.PI * 2, r = .15 + e() * .85, i = 245 * Math.sqrt(1 - r * r);
 		t.push(Math.cos(n) * i, r * 245, Math.sin(n) * i);
 	}
-	let n = new Ee();
-	return n.setAttribute("position", new Oe(t, 3)), new S(n, new i({
+	let n = new Fe();
+	return n.setAttribute("position", new te(t, 3)), new i(n, new b({
 		color: "#e5edff",
 		size: 1.5,
 		sizeAttenuation: !1,
@@ -647,7 +749,7 @@ function Nr() {
 		fog: !1
 	}));
 }
-function Pr() {
+function Ti() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 16;
 	let t = e.getContext("2d");
@@ -655,8 +757,8 @@ function Pr() {
 		let r = Math.hypot(n - 7.5, e - 7.5);
 		r > 7 || (t.fillStyle = r > 6 ? "#c9cda7" : (n === 5 || n === 6) && (e === 5 || e === 6) || (n === 10 || n === 11) && (e === 9 || e === 10) ? "#d3d4af" : "#f0edc4", t.fillRect(n, e, 1, 1));
 	}
-	let n = new Ge(e);
-	return n.magFilter = n.minFilter = E, n.colorSpace = T, new D(new w(9, 9), new C({
+	let n = new je(e);
+	return n.magFilter = n.minFilter = A, n.colorSpace = E, new k(new T(9, 9), new j({
 		map: n,
 		transparent: !0,
 		alphaTest: .5,
@@ -665,7 +767,7 @@ function Pr() {
 	}));
 }
 // src/openworld/camera.ts
-var Fr = class {
+var Ei = class {
 	mode = "isometric";
 	fixedAngle = !0;
 	yaw = Math.PI * .25;
@@ -681,11 +783,11 @@ var Fr = class {
 	lastX = 0;
 	lastY = 0;
 	previousFocus = null;
-	lead = new h();
-	targetPos = new h();
-	desiredCamPos = new h();
-	impact = new Qt();
-	shakeOffset = new h();
+	lead = new S();
+	targetPos = new S();
+	desiredCamPos = new S();
+	impact = new Kn();
+	shakeOffset = new S();
 	shakenCamera = null;
 	reflectionTime = 0;
 	reflectionBlend = 0;
@@ -694,7 +796,7 @@ var Fr = class {
 	}
 	constructor(e) {
 		let t = window.innerWidth / window.innerHeight;
-		this.isoCamera = new de(-this.isoZoom * t, this.isoZoom * t, this.isoZoom, -this.isoZoom, .1, 300), this.perspCamera = new Ye(56, t, .2, 420), e.addEventListener("pointerdown", (e) => {
+		this.isoCamera = new qe(-this.isoZoom * t, this.isoZoom * t, this.isoZoom, -this.isoZoom, .1, 300), this.perspCamera = new r(56, t, .2, 420), e.addEventListener("pointerdown", (e) => {
 			this.fixedAngle || (e.button === 2 || e.button === 0 && this.allowPrimaryDrag()) && (this.isDragging = !0, this.lastX = e.clientX, this.lastY = e.clientY);
 		}), window.addEventListener("pointerup", () => {
 			this.isDragging = !1;
@@ -726,9 +828,9 @@ var Fr = class {
 	}
 	update(e, t, n) {
 		this.yaw = O.damp(this.yaw, this.yawTarget, 12, t), this.shakenCamera && this.shakenCamera.position.sub(this.shakeOffset);
-		let r = this.previousFocus ? e.clone().sub(this.previousFocus) : new h();
+		let r = this.previousFocus ? e.clone().sub(this.previousFocus) : new S();
 		r.length() > 5 ? r.set(0, 0, 0) : r.multiplyScalar(.18 / Math.max(.001, t)).clampLength(0, 1.6), r.y = 0, this.lead.lerp(r, Math.min(1, t * 5)), this.previousFocus = e.clone();
-		let i = new h(e.x, e.y + 1.2, e.z).add(this.lead);
+		let i = new S(e.x, e.y + 1.2, e.z).add(this.lead);
 		this.targetPos.lerp(i, Math.min(1, t * 11)), this.reflectionTime = Math.max(0, this.reflectionTime - t), this.reflectionBlend = O.damp(this.reflectionBlend, +(this.reflectionTime > 0), 7, t);
 		let a = this.fixedAngle ? this.pitch : O.lerp(this.pitch, Math.max(this.pitch, 1.05), this.reflectionBlend), o = this.mode === "isometric" ? 60 : this.perspDistance, s = Math.cos(a) * o, c = Math.sin(a) * o, l = this.targetPos.x - Math.sin(this.yaw) * s, u = this.targetPos.z - Math.cos(this.yaw) * s, d = this.targetPos.y + c;
 		if (this.mode === "third-person") {
@@ -741,15 +843,15 @@ var Fr = class {
 		let p = this.impact.advance(t);
 		this.shakeOffset.set(p.x * M.shake, p.y * M.shake, 0).applyQuaternion(f.quaternion), f.position.add(this.shakeOffset), f.updateMatrixWorld(), this.shakenCamera = f;
 	}
-}, Ir = class {
+}, Di = class {
 	root;
 	snow = !1;
 	positions = /* @__PURE__ */ new Float32Array(2520);
-	rng = m(4831);
+	rng = ee(4831);
 	constructor() {
 		for (let e = 0; e < this.positions.length; e += 6) this.positions[e] = (this.rng() - .5) * 60, this.positions[e + 1] = this.rng() * 24 - 4, this.positions[e + 2] = (this.rng() - .5) * 60, this.endPoint(e);
-		let e = new Ee();
-		e.setAttribute("position", new Ue(this.positions, 3)), this.root = new ue(e, new Ve({
+		let e = new Fe();
+		e.setAttribute("position", new fe(this.positions, 3)), this.root = new t(e, new D({
 			color: "#a1c4dc",
 			transparent: !0,
 			opacity: .32,
@@ -766,11 +868,11 @@ var Fr = class {
 			this.root.geometry.attributes.position.needsUpdate = !0;
 		}
 	}
-}, Lr = "openworld-progress-v1", Rr = 2, zr = class e {
+}, Oi = "openworld-progress-v1", ki = 2, Ai = class e {
 	storage;
 	data = {
 		version: 1,
-		generator: Rr,
+		generator: ki,
 		active: "",
 		worlds: {}
 	};
@@ -778,10 +880,10 @@ var Fr = class {
 	constructor(t) {
 		this.storage = t;
 		try {
-			let n = t.getItem(Lr);
+			let n = t.getItem(Oi);
 			if (!n) return;
 			let r = JSON.parse(n);
-			if (r.version !== 1 || r.generator !== Rr || !r.worlds || typeof r.worlds != "object") return;
+			if (r.version !== 1 || r.generator !== ki || !r.worlds || typeof r.worlds != "object") return;
 			for (let t of Object.values(r.worlds)) e.valid(t) && (this.data.worlds[this.key(t.presetId, t.seed)] = t);
 			typeof r.active == "string" && Object.hasOwn(this.data.worlds, r.active) && (this.data.active = r.active);
 		} catch {
@@ -811,25 +913,25 @@ var Fr = class {
 			position: [...t.position]
 		}, this.data.active = n;
 		try {
-			return this.storage.setItem(Lr, JSON.stringify(this.data)), this.error = null, !0;
+			return this.storage.setItem(Oi, JSON.stringify(this.data)), this.error = null, !0;
 		} catch {
 			return this.error = "Không ghi được bản lưu; tiến trình hiện tại vẫn giữ trong phiên này", !1;
 		}
 	}
-}, Br = class {
-	root = new _();
+}, ji = class {
+	root = new n();
 	particles = [];
 	slashes = [];
-	rng = m(93471);
-	mesh = new se(new w(1, 1), new C({
+	rng = ee(93471);
+	mesh = new g(new T(1, 1), new j({
 		transparent: !0,
 		opacity: .9,
 		depthWrite: !1,
 		side: 2,
 		forceSinglePass: !0
 	}), 512);
-	dummy = new Ce();
-	lastStep = new h();
+	dummy = new Xe();
+	lastStep = new S();
 	stepReady = !1;
 	wasGrounded = !0;
 	sparkleTime = 0;
@@ -843,7 +945,7 @@ var Fr = class {
 			let r = Math.hypot(n - 14, e - 19);
 			r < 14 && r > 10 && n > e * .36 && e < 25 && (t.fillStyle = r > 12.5 ? "#f9b64c" : "#fff7d1", t.fillRect(n, e, 1, 1));
 		}
-		this.slashTexture = new Ge(e), this.slashTexture.magFilter = this.slashTexture.minFilter = E, this.slashTexture.colorSpace = T;
+		this.slashTexture = new je(e), this.slashTexture.magFilter = this.slashTexture.minFilter = A, this.slashTexture.colorSpace = E;
 	}
 	reset() {
 		this.particles.length = 0, this.mesh.count = 0, this.stepReady = !1, this.wasGrounded = !0;
@@ -852,17 +954,17 @@ var Fr = class {
 	}
 	emit(e, t, n, r, i, a, o, s, c, l = 5) {
 		this.particles.length >= 512 || this.particles.push({
-			position: new h(e, t, n),
-			velocity: new h(a, o, s),
-			color: new ve(r),
+			position: new S(e, t, n),
+			velocity: new S(a, o, s),
+			color: new Re(r),
 			life: c,
 			total: c,
 			size: i,
 			gravity: l
 		});
 	}
-	swing(e, t, n, r = new h(1, 0, 0)) {
-		let i = new D(new w(2.3, 2.3), new C({
+	swing(e, t, n, r = new S(1, 0, 0)) {
+		let i = new k(new T(2.3, 2.3), new j({
 			map: this.slashTexture,
 			transparent: !0,
 			depthWrite: !1,
@@ -945,7 +1047,114 @@ var Fr = class {
 			}
 		}
 	}
-}, Vr = [
+};
+// src/openworld/village-safe-position.ts
+function Mi(e, t, n, r, i, a) {
+	if (!t(e.x, e.z)) return null;
+	let o = [];
+	for (let t = -32; t <= 32; t++) for (let a = -32; a <= 32; a++) {
+		let s = Math.hypot(t, a);
+		if (s < .5 || s > 32) continue;
+		let c = e.x + t, l = e.z + a, u = n(c, l);
+		u <= r(c, l) + .3 || Math.abs(u - e.y) > 1.5 || i(c, l) || o.push({
+			x: c,
+			y: u,
+			z: l
+		});
+	}
+	return o.sort((t, n) => Number(a(n)) - Number(a(t)) || Math.hypot(t.x - e.x, t.z - e.z) - Math.hypot(n.x - e.x, n.z - e.z)), o[0] ?? null;
+}
+// src/openworld/town-overview.ts
+var Ni = {
+	overview: "Tổng quan",
+	people: "Cư dân",
+	build: "Xây dựng",
+	farm: "Trồng trọt",
+	ranch: "Chăn nuôi",
+	stock: "Kho & xưởng",
+	market: "Giao thương"
+};
+function Pi(e) {
+	let t = e.townStatus, n = [], r = e.realm, i = e.repairTargets.filter((e) => xn(e.point) < 70).length;
+	i && n.push({
+		id: "repairs",
+		tab: "build",
+		text: i + " công trình cần sửa · cầm búa và mang gỗ/đá"
+	});
+	let a = r.residents.filter((e) => !e.home).length;
+	(a || t.residents > t.capacity) && n.push({
+		id: "housing",
+		tab: "people",
+		text: Math.max(a, t.residents - t.capacity) + " cư dân cần giường"
+	}), t.residents && t.foodDays < 2 && n.push({
+		id: "food",
+		tab: "stock",
+		text: "Kho chỉ còn " + t.foodDays + " ngày thức ăn"
+	});
+	let o = Object.entries(r.stock).filter(([t, n]) => {
+		let i = r.foodStorage.remainingDays(t, e.foodPreservation);
+		return n > 0 && i !== null && i < 1;
+	}).length;
+	o && n.push({
+		id: "freshness",
+		tab: "stock",
+		text: o + " loại thực phẩm có lô sắp hết hạn"
+	});
+	let s = [...e.farm.plots.values()].filter((e) => e.owner === "village" && e.seed && e.growth < 1 && e.water < .15).length;
+	s && n.push({
+		id: "water",
+		tab: "farm",
+		text: s + " luống giao làng khô, đang ngừng lớn"
+	});
+	let c = [...e.husbandry.animals.values()].filter((e) => e.thirst < 60 || e.hunger < 60).length;
+	c && n.push({
+		id: "animals",
+		tab: "ranch",
+		text: c + " vật nuôi thiếu ăn hoặc nước"
+	});
+	let l = e.structures.filter((e) => e.kind === "watchtower").length - e.staffedTowers.length;
+	return l && n.push({
+		id: "guards",
+		tab: "people",
+		text: l + " chòi canh chưa có vệ binh"
+	}), e.townIndustry.jobs.some((t) => gn.has(Bn[t.recipe].station) && !(e.townIndustry.fuel[Bn[t.recipe].station] > 0)) && ![
+		"wood",
+		"charcoal",
+		"coal",
+		"peat"
+	].some((e) => (r.stock[e] ?? 0) > 0) && n.push({
+		id: "fuel",
+		tab: "stock",
+		text: "Bếp đang chờ nhiên liệu"
+	}), {
+		status: t,
+		alerts: n,
+		projects: e.construction.projects.size,
+		plots: e.farm.plots.size,
+		animals: e.husbandry.animals.size
+	};
+}
+// src/openworld/town-hud.ts
+var Fi = class {
+	session;
+	root = document.createElement("section");
+	main = document.createElement("button");
+	warning = document.createElement("button");
+	timer = 0;
+	target = "overview";
+	constructor(e, t) {
+		this.session = e, this.root.className = "town-hud", this.root.hidden = !0, this.root.setAttribute("aria-label", "Tình hình lãnh địa"), this.main.onclick = () => t("overview"), this.warning.onclick = () => t(this.target), this.root.append(this.main, this.warning), document.body.append(this.root);
+	}
+	update(e, t) {
+		if (this.root.hidden = !t || !this.session.realm.level, this.root.hidden || (this.timer -= e, this.timer > 0)) return;
+		this.timer = 1;
+		let { status: n, alerts: r } = Pi(this.session);
+		this.main.textContent = (this.session.realm.name || "Lãnh địa") + " · Dân " + n.residents + "/" + n.capacity + " · Lương " + n.foodDays + " ngày · Vui " + n.happiness + "% · An " + n.safety + "%", this.main.setAttribute("aria-label", "Mở sổ làng. " + this.main.textContent), this.warning.hidden = !r.length, r.length && (this.target = r[0].tab, this.warning.textContent = "! " + r[0].text + (r.length > 1 ? " · +" + (r.length - 1) + " cảnh báo" : ""));
+	}
+	dispose() {
+		this.root.remove();
+	}
+}, Ii = [
 	{
 		x: -12,
 		z: -8,
@@ -965,10 +1174,10 @@ var Fr = class {
 		text: "Một hạt giống còn nằm trong lòng rễ. Có người vẫn đang chờ người gieo trở lại."
 	}
 ];
-function Hr(e, t) {
-	return Math.abs(e) < 3 && t > -26 && t < 17 || Math.abs(t + 8) < 3 && Math.abs(e) < 18 || Vr.some((n) => Math.abs(e - n.x) < 5 && Math.abs(t - n.z) < 5);
+function Li(e, t) {
+	return Math.abs(e) < 3 && t > -26 && t < 17 || Math.abs(t + 8) < 3 && Math.abs(e) < 18 || Ii.some((n) => Math.abs(e - n.x) < 5 && Math.abs(t - n.z) < 5);
 }
-function Ur() {
+function Ri() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 64;
 	let t = e.getContext("2d");
@@ -1061,9 +1270,9 @@ function Ur() {
 	}
 	return "url(" + e.toDataURL() + ")";
 }
-var Wr = class {
+var zi = class {
 	game;
-	root = new _();
+	root = new n();
 	terrain;
 	cards = [];
 	textures = [];
@@ -1072,40 +1281,40 @@ var Wr = class {
 	hud = document.createElement("div");
 	veil = document.createElement("div");
 	constructor(e, t) {
-		this.game = t, this.terrain = new $e({
+		this.game = t, this.terrain = new Je({
 			...e.preset,
 			forestLandscape: !1,
 			chapterOne: !1,
 			waterLevel: -100
-		}, e.seed), this.terrain.heightAt = (e, t) => Hr(e, t) ? 0 : 20;
-		let n = new Ie(1.97, .4, 1.97), r = new he({ color: "#b68c62" }), i = [];
-		for (let e = -18; e <= 18; e += 2) for (let t = -26; t <= 16; t += 2) Hr(e, t) && i.push({
+		}, e.seed), this.terrain.heightAt = (e, t) => Li(e, t) ? 0 : 20;
+		let n = new De(1.97, .4, 1.97), r = new be({ color: "#b68c62" }), i = [];
+		for (let e = -18; e <= 18; e += 2) for (let t = -26; t <= 16; t += 2) Li(e, t) && i.push({
 			x: e,
 			z: t
 		});
-		let a = new se(n, r, i.length), o = new He();
+		let a = new g(n, r, i.length), o = new He();
 		i.forEach((e, t) => a.setMatrixAt(t, o.makeTranslation(e.x, -.2, e.z))), this.root.add(a), this.geometries.push(n), this.materials.push(r);
-		for (let e of Vr) {
-			let t = Jn[e.art];
+		for (let e of Ii) {
+			let t = Qn[e.art];
 			if (!t) continue;
 			let n = (e, t = !1) => {
-				let n = new De().load(e);
-				return n.colorSpace = t ? "" : T, n.magFilter = n.minFilter = E, n.generateMipmaps = !1, this.textures.push(n), n;
-			}, r = new w(5, 5);
+				let n = new v().load(e);
+				return n.colorSpace = t ? "" : E, n.magFilter = n.minFilter = A, n.generateMipmaps = !1, this.textures.push(n), n;
+			}, r = new T(5, 5);
 			r.translate(0, 5 * (t.foot - .5), 0);
-			let i = et(n(t.world), n(t.world.replace(".png", "-normal.png"), !0));
+			let i = Qe(n(t.world), n(t.world.replace(".png", "-normal.png"), !0));
 			i.color.set("#e3bc85");
-			let a = new D(r, i);
+			let a = new k(r, i);
 			a.layers.set(1), a.position.set(e.x, 0, e.z), this.root.add(a), this.cards.push(a), this.geometries.push(r), this.materials.push(i);
 		}
-		let s = new Qe("#ffdb99", 12, 70, 1);
-		s.position.set(0, 8, -5), s.layers.enable(1), this.root.add(s), this.hud.className = "chapter-memory-hud", this.hud.hidden = !0, this.veil.className = "chapter-memory-veil", this.veil.hidden = !0, this.veil.setAttribute("aria-hidden", "true"), this.veil.style.borderImageSource = Ur(), document.body.append(this.hud, this.veil);
+		let c = new s("#ffdb99", 12, 70, 1);
+		c.position.set(0, 8, -5), c.layers.enable(1), this.root.add(c), this.hud.className = "chapter-memory-hud", this.hud.hidden = !0, this.veil.className = "chapter-memory-veil", this.veil.hidden = !0, this.veil.setAttribute("aria-hidden", "true"), this.veil.style.borderImageSource = Ri(), document.body.append(this.hud, this.veil);
 	}
 	interact(e) {
 		let t = this.game;
 		if (!t.story.dream.active) return !1;
-		let n = Vr.findIndex((t) => Math.hypot(t.x - e.x, t.z - e.z) < 4);
-		return n >= 0 ? (t.story.dream.visited.includes(n) || t.story.dream.visited.push(n), t.chapter.notices.push(Vr[n].text), t.story.dream.visited.length === 3 && t.chapter.leaveDream(!0)) : Math.hypot(e.x, e.z - 12) < 4 ? t.chapter.leaveDream(!1) : t.chapter.notices.push("Gần một dấu tích, bấm G để nhớ lại. Lối về ở phía nam."), !0;
+		let n = Ii.findIndex((t) => Math.hypot(t.x - e.x, t.z - e.z) < 4);
+		return n >= 0 ? (t.story.dream.visited.includes(n) || t.story.dream.visited.push(n), t.chapter.notices.push(Ii[n].text), t.story.dream.visited.length === 3 && t.chapter.leaveDream(!0)) : Math.hypot(e.x, e.z - 12) < 4 ? t.chapter.leaveDream(!1) : t.chapter.notices.push("Gần một dấu tích, bấm G để nhớ lại. Lối về ở phía nam."), !0;
 	}
 	update(e) {
 		let t = this.game.story.dream;
@@ -1119,7 +1328,7 @@ var Wr = class {
 	}
 };
 // src/openworld/chapter-test-panel.ts
-function Gr(e, t, n) {
+function Bi(e, t, n) {
 	let r = new URLSearchParams(location.search);
 	if (r.get("preview") !== "1" || r.get("debug") !== "1" || r.get("test") !== "1") return () => {};
 	let i = document.createElement("details");
@@ -1152,7 +1361,7 @@ function Gr(e, t, n) {
 	}
 	let s = document.createElement("button");
 	s.textContent = "Bắt đầu cảnh thử", s.onclick = () => {
-		for (let t of ht) e.tutorial.mark(t.id);
+		for (let t of Kt) e.tutorial.mark(t.id);
 		for (let t of [
 			"stele",
 			"ember",
@@ -1166,7 +1375,7 @@ function Gr(e, t, n) {
 		}, e.debugInventory = !0, e.progressStory(), e.story.mark("knock"), e.chapter.puzzles.guide = 3, e.survival.elapsed += (20 - e.survival.hour + 24) % 24 / 24 * 1200, e.survival.weather = "clear";
 		let n = o.value;
 		if (n !== "bells") {
-			for (let t of mr) for (let n of t) e.chapter.puzzles.bell(n);
+			for (let t of ei) for (let n of t) e.chapter.puzzles.bell(n);
 			e.chapter.progressStory();
 		}
 		if ([
@@ -1174,7 +1383,7 @@ function Gr(e, t, n) {
 			"memory",
 			"seed"
 		].includes(n)) {
-			for (let t of dr) e.chapter.puzzles.menhir(t);
+			for (let t of Zr) e.chapter.puzzles.menhir(t);
 			for (let t of [
 				1,
 				2,
@@ -1212,7 +1421,7 @@ function Gr(e, t, n) {
 			"glass_bottle"
 		]) e.activeHomestead.add(e.supplies, t, 50);
 		e.survival.gear.some((e) => e.id === "iron_pick") || e.survival.grantCrafted("iron_pick"), n === "wolf_cave" && (e.chapter.hunterTrail = !0, e.survival.gear.some((e) => e.id === "steel_sword") || e.survival.grantCrafted("steel_sword")), e.hp = e.survival.maxHp, e.magic.mana = e.magic.maxMana, e.survival.stamina = 100;
-		let r = ee(e.worldGeneration);
+		let r = Be(e.worldGeneration);
 		t({
 			bells: {
 				x: 40,
@@ -1321,7 +1530,7 @@ function Gr(e, t, n) {
 	}), document.body.append(i), () => i.remove();
 }
 // src/openworld/chapter-magic-view.ts
-var Kr = {
+var Vi = {
 	"light-orb": [
 		6,
 		1.1,
@@ -1387,50 +1596,50 @@ var Kr = {
 		2.5,
 		4.2
 	]
-}, qr = class {
-	root = new _();
+}, Hi = class {
+	root = new n();
 	materials = /* @__PURE__ */ new Map();
 	bursts = [];
 	castMaterials = /* @__PURE__ */ new Map();
-	castGeometry = new w(3.2, 3.2);
+	castGeometry = new T(3.2, 3.2);
 	castCircles = [];
 	runeTextures = /* @__PURE__ */ new Map();
 	castRunes = [];
 	orb = this.card("light-orb");
 	shield = this.card("leaf-shield");
-	lamp = new Qe("#92e7e1", 9, 14, 1.5);
-	bridge = new _();
-	branchGeometry = new fe(.15, .22, 1, 5);
-	branchMaterial = new he({ color: "#918069" });
+	lamp = new s("#92e7e1", 9, 14, 1.5);
+	bridge = new n();
+	branchGeometry = new Ze(.15, .22, 1, 5);
+	branchMaterial = new be({ color: "#918069" });
 	bridgeKey = "";
 	time = 0;
 	orbSpawn = 1;
-	cameraRight = new h();
+	cameraRight = new S();
 	constructor() {
 		this.lamp.layers.enable(1), this.orb.visible = this.shield.visible = this.lamp.visible = !1, this.root.add(this.lamp, this.bridge);
 	}
 	card(e) {
 		let t = this.materials.get(e);
 		if (!t) {
-			let n = new De().load("/openworld-art/v39/spell-" + e + ".png");
-			n.colorSpace = T, n.magFilter = n.minFilter = E, n.generateMipmaps = !1, t = new C({
+			let n = new v().load("/openworld-art/v39/spell-" + e + ".png");
+			n.colorSpace = E, n.magFilter = n.minFilter = A, n.generateMipmaps = !1, t = new j({
 				map: n,
 				transparent: !0,
 				depthWrite: !1
 			}), this.materials.set(e, t);
 		}
-		let [, n, r] = Kr[e], i = new D(new w(n, r), t);
+		let [, n, r] = Vi[e], i = new k(new T(n, r), t);
 		return this.root.add(i), i;
 	}
 	frame(e, t, n) {
 		if (e.userData.frame === n) return;
-		let r = e.geometry.attributes.uv, i = Kr[t][0];
+		let r = e.geometry.attributes.uv, i = Vi[t][0];
 		for (let e = 0; e < 4; e++) r.setX(e, (n + e % 2) / i);
 		r.needsUpdate = !0, e.userData.frame = n;
 	}
 	burst(e, t, n, r, i = !1) {
 		let a = this.card(e);
-		e === "root-eruption" && a.geometry.translate(0, (59.5 / 64 - .5) * Kr[e][2], 0), a.position.set(t.x, t.y + n, t.z), this.bursts.push({
+		e === "root-eruption" && a.geometry.translate(0, (59.5 / 64 - .5) * Vi[e][2], 0), a.position.set(t.x, t.y + n, t.z), this.bursts.push({
 			id: e,
 			mesh: a,
 			elapsed: 0,
@@ -1445,25 +1654,25 @@ var Kr = {
 			t.width = 128, t.height = 64;
 			let r = t.getContext("2d");
 			if (!r) return;
-			r.translate(64, 32), r.scale(1, .5), r.textAlign = "center", r.textBaseline = "middle", r.strokeStyle = k[e].color;
+			r.translate(64, 32), r.scale(1, .5), r.textAlign = "center", r.textBaseline = "middle", r.strokeStyle = Ot[e].color;
 			for (let [e, t] of [
 				[55, 2],
 				[39, 2],
 				[34, 1]
 			]) r.lineWidth = t, r.beginPath(), r.arc(0, 0, e, 0, 2 * Math.PI), r.stroke();
-			r.fillStyle = "#e8ffff", r.font = "bold 12px sans-serif", Object.values(k).forEach(({ glyph: e }, t) => {
+			r.fillStyle = "#e8ffff", r.font = "bold 12px sans-serif", Object.values(Ot).forEach(({ glyph: e }, t) => {
 				let n = t * Math.PI / 4;
 				r.fillText(e, 47 * Math.cos(n), 47 * Math.sin(n));
-			}), r.font = "bold 28px sans-serif", r.fillStyle = k[e].color, r.fillText(k[e].glyph, 0, 0);
-			let i = new Ge(t);
-			i.colorSpace = T, i.minFilter = i.magFilter = E, i.generateMipmaps = !1, n = new C({
+			}), r.font = "bold 28px sans-serif", r.fillStyle = Ot[e].color, r.fillText(Ot[e].glyph, 0, 0);
+			let i = new je(t);
+			i.colorSpace = E, i.minFilter = i.magFilter = A, i.generateMipmaps = !1, n = new j({
 				map: i,
 				transparent: !0,
 				depthWrite: !1,
 				blending: 2
 			}), this.castMaterials.set(e, n);
 		}
-		let r = new D(this.castGeometry, n.clone());
+		let r = new k(this.castGeometry, n.clone());
 		r.rotation.x = -Math.PI / 2, r.position.set(t.x, t.y + .085, t.z), this.root.add(r), this.castCircles.push({
 			mesh: r,
 			elapsed: 0
@@ -1477,16 +1686,16 @@ var Kr = {
 				e.width = e.height = 48;
 				let t = e.getContext("2d");
 				if (!t) return;
-				t.font = "bold 32px sans-serif", t.textAlign = "center", t.textBaseline = "middle", t.strokeStyle = "#173232", t.lineWidth = 4, t.strokeText(k[r].glyph, 24, 24), t.fillStyle = k[r].color, t.fillText(k[r].glyph, 24, 24), a = new Ge(e), a.colorSpace = T, a.minFilter = a.magFilter = E, a.generateMipmaps = !1, this.runeTextures.set(r, a);
+				t.font = "bold 32px sans-serif", t.textAlign = "center", t.textBaseline = "middle", t.strokeStyle = "#173232", t.lineWidth = 4, t.strokeText(Ot[r].glyph, 24, 24), t.fillStyle = Ot[r].color, t.fillText(Ot[r].glyph, 24, 24), a = new je(e), a.colorSpace = E, a.minFilter = a.magFilter = A, a.generateMipmaps = !1, this.runeTextures.set(r, a);
 			}
-			let o = new y(new Ae({
+			let o = new x(new l({
 				map: a,
 				transparent: !0,
 				depthWrite: !1
 			}));
 			o.scale.setScalar(.85), this.root.add(o), this.castRunes.push({
 				sprite: o,
-				origin: new h(t.x, t.y, t.z),
+				origin: new S(t.x, t.y, t.z),
 				side: i - (e.length - 1) / 2,
 				elapsed: 0,
 				light: n
@@ -1506,7 +1715,7 @@ var Kr = {
 		let a = O.smoothstep(this.orbSpawn, .25, 1);
 		this.orb.visible = this.lamp.visible = e.magic.hasBuff("light"), this.orb.scale.setScalar(.08 + .92 * a), this.lamp.intensity = 9 * a, this.orb.position.set(t.x + .65, t.y + 1.9 + Math.sin(this.time * 3) * .12, t.z), this.lamp.position.copy(this.orb.position), this.shield.visible && !e.magic.hasBuff("shield") && this.burst("shield-break", t, .85, .35), this.shield.visible = e.magic.hasBuff("shield"), this.shield.position.set(t.x, t.y + .85, t.z), n.getWorldQuaternion(this.orb.quaternion), n.getWorldQuaternion(this.shield.quaternion), this.frame(this.orb, "light-orb", this.orbSpawn < 1 ? Math.floor(this.orbSpawn * 6) : Math.floor(this.time * 8) % 6), this.frame(this.shield, "leaf-shield", Math.floor(this.time * 10) % 8);
 		for (let e of i) {
-			let n = _t[e.id].runes;
+			let n = Lt[e.id].runes;
 			this.showCastRunes(n, e.from, e.id === "light"), this.castCircle(n[0], e.from), e.id === "gate" ? this.arrival(t) : (e.id === "grow" && this.burst("grow-burst", e.target, 1, .8), e.id === "bind" && this.burst("root-bind", e.target, 1.15, 2), e.id === "sight" && (this.burst("reveal-pulse", e.from, .25, .9), this.burst("eye-glyph", e.from, 2.3, .8)));
 		}
 		for (let e = this.castCircles.length - 1; e >= 0; e--) {
@@ -1552,7 +1761,7 @@ var Kr = {
 				t.mesh.removeFromParent(), t.mesh.geometry.dispose(), this.bursts.splice(e, 1);
 				continue;
 			}
-			let i = Kr[t.id][0], a = Math.floor(t.elapsed / t.duration * i);
+			let i = Vi[t.id][0], a = Math.floor(t.elapsed / t.duration * i);
 			this.frame(t.mesh, t.id, t.reverse ? i - 1 - a : a), n.getWorldQuaternion(t.mesh.quaternion);
 		}
 		let o = e.chapter.bridge, s = o ? [
@@ -1564,7 +1773,7 @@ var Kr = {
 		if (s !== this.bridgeKey && (this.bridgeKey = s, this.bridge.clear(), o)) {
 			let e = o.to.x - o.from.x, t = o.to.z - o.from.z;
 			for (let n = 0; n < 12; n++) {
-				let r = new D(this.branchGeometry, this.branchMaterial);
+				let r = new k(this.branchGeometry, this.branchMaterial);
 				r.position.set(o.from.x + e * n / 11, Math.max(o.from.y, o.to.y) + .05, o.from.z + t * n / 11), r.rotation.z = Math.PI / 2, r.rotation.y = Math.atan2(e, t) + Math.PI / 2, r.scale.y = 2.2, this.bridge.add(r);
 			}
 		}
@@ -1583,13 +1792,13 @@ var Kr = {
 		for (let e of this.materials.values()) e.map?.dispose(), e.dispose();
 		this.branchGeometry.dispose(), this.branchMaterial.dispose(), this.root.removeFromParent();
 	}
-}, Jr = Le, Yr = class {
+}, Ui = Ie, Wi = class {
 	g;
 	cave;
 	toast;
 	save;
 	crystal;
-	root = new _();
+	root = new n();
 	key = "";
 	points = [];
 	cards = [];
@@ -1624,7 +1833,7 @@ var Kr = {
 	colliders(e) {
 		let t = this.cave.chapterRoom;
 		if (!this.cave.active || this.kind !== "crystal" || !t) return [];
-		let { door: n } = Ke(t), r = Pe(n, e);
+		let { door: n } = We(t), r = Me(n, e);
 		return ge(t, this.g.chapter.puzzles.solved.has("crystal") || r);
 	}
 	beamTravel = 0;
@@ -1645,8 +1854,8 @@ var Kr = {
 		r.needsUpdate = !0;
 	}
 	stateAtlas(e, t, n, r) {
-		let i = new De().load("/openworld-art/v39/" + t + ".png");
-		i.colorSpace = T, i.minFilter = i.magFilter = E, i.generateMipmaps = !1, i.repeat.set(1 / n, 1 / r), this.textures.push(i), e.material.map = i;
+		let i = new v().load("/openworld-art/v39/" + t + ".png");
+		i.colorSpace = E, i.minFilter = i.magFilter = A, i.generateMipmaps = !1, i.repeat.set(1 / n, 1 / r), this.textures.push(i), e.material.map = i;
 	}
 	dirtyMirrorPoint() {
 		let { x: e, z: t } = this.mirrorPoints[2];
@@ -1657,39 +1866,39 @@ var Kr = {
 		};
 	}
 	get kind() {
-		let e = this.cave.door, t = s(this.g.chapter.damChoice, this.g.worldGeneration);
-		return t && e.x === t.x && e.z === t.z ? "beaver" : e.x === 16 && e.z === -8 ? "roots" : e.x === 420 && e.z === -380 ? "crystal" : e.x === We.x && e.z === We.z ? "wolf" : null;
+		let e = this.cave.door, t = h(this.g.chapter.damChoice, this.g.worldGeneration);
+		return t && e.x === t.x && e.z === t.z ? "beaver" : e.x === 16 && e.z === -8 ? "roots" : e.x === 420 && e.z === -380 ? "crystal" : e.x === Ve.x && e.z === Ve.z ? "wolf" : null;
 	}
 	clear() {
 		this.g.chapter.crystalVaultDoor = null, this.g.chapter.crystalDrop = null;
 		for (let e of this.vaultWalls) e.geometry.dispose(), e.material.dispose();
 		this.vaultWalls = [], this.rootTrail?.geometry.dispose(), this.rootTrail?.material.dispose(), this.rootTrail = null, this.rootPulse = 0, this.releaseMotes(), this.beamPath = [];
-		for (let e of this.cards) e.geometry.dispose(), mt(e.material);
+		for (let e of this.cards) e.geometry.dispose(), ir(e.material);
 		this.cards = [], this.textures.forEach((e) => e.dispose()), this.textures = [], this.root.clear(), this.beam?.geometry.dispose(), (this.beam?.material)?.dispose(), this.beam = null, this.beamSignature = "", this.mirrorPoints = [], this.doorMesh = void 0, this.resources = [], this.held = -1, this.progress = 0;
 	}
 	card(e, t, n) {
-		let r = Dt[e] ?? Jn[e], i = r ? null : Kt(e);
+		let r = Ar[e] ?? Qn[e], i = r ? null : rt(e);
 		if (!r && !i) return;
 		let a = (e, t = !1) => {
-			let n = new De().load(e);
-			return n.colorSpace = t ? "" : T, n.minFilter = n.magFilter = E, n.generateMipmaps = !1, this.textures.push(n), n;
-		}, o = new w(n, n);
+			let n = new v().load(e);
+			return n.colorSpace = t ? "" : E, n.minFilter = n.magFilter = A, n.generateMipmaps = !1, this.textures.push(n), n;
+		}, o = new T(n, n);
 		o.translate(0, n * ((r?.foot ?? 1) - .5), 0);
-		let s = new D(o, et(i?.map ?? a(r.world), i?.normalMap ?? a(r.world.replace(".png", "-normal.png"), !0)));
-		return r && (s.material.userData.spritePixelGrid = new l(r.width ?? 192, r.height ?? 192)), s.layers.set(1), s.position.set(t.x, this.cave.terrain.heightAt(t.x, t.z), t.z), this.cards.push(s), this.root.add(s), s;
+		let s = new k(o, Qe(i?.map ?? a(r.world), i?.normalMap ?? a(r.world.replace(".png", "-normal.png"), !0)));
+		return r && (s.material.userData.spritePixelGrid = new ue(r.width ?? 192, r.height ?? 192)), s.layers.set(1), s.position.set(t.x, this.cave.terrain.heightAt(t.x, t.z), t.z), this.cards.push(s), this.root.add(s), s;
 	}
 	resourceMesh(e, t) {
-		let n = !this.g.chapter.resources.available(e, this.g.survival.day, this.g.survival.hour), r = e.kind + (n ? "_depleted" : ""), i = jn(e.kind, r, t);
+		let n = !this.g.chapter.resources.available(e, this.g.survival.day, this.g.survival.hour), r = e.kind + (n ? "_depleted" : ""), i = Rt(e.kind, r, t);
 		if (!i) return this.card(e.kind, e, t);
-		let a = new D(i.geometry, i.material);
-		return a.position.set(e.x, this.cave.terrain.heightAt(e.x, e.z), e.z), a.castShadow = a.receiveShadow = !0, a.userData = {
+		let a = new k(i.geometry, i.material);
+		return a.layers.set(1), a.position.set(e.x, this.cave.terrain.heightAt(e.x, e.z), e.z), a.castShadow = a.receiveShadow = !0, a.userData = {
 			volumeResource: !0,
 			resourceArt: r
 		}, this.cards.push(a), this.root.add(a), a;
 	}
 	sync() {
 		if (this.key !== this.cave.spaceId) {
-			if (this.clear(), this.key = this.cave.spaceId, this.points = Jr(this.cave.layout), this.kind === "beaver") {
+			if (this.clear(), this.key = this.cave.spaceId, this.points = Ui(this.cave.layout), this.kind === "beaver") {
 				let e = this.points[0];
 				if (e) {
 					let t = {
@@ -1721,37 +1930,37 @@ var Kr = {
 				}
 				let e = this.points[2];
 				if (e) {
-					let t = this.card("lm_mural_eight", e, 5);
-					if (t) {
-						t.userData.rootMural = !0, t.userData.wallAttached = !0;
-						let n = xe(this.cave.layout, e);
-						if (n) {
-							let r = Math.atan2(n.normalX, n.normalZ), i = this.cave.terrain.heightAt(e.x, e.z);
-							t.geometry.dispose(), t.geometry = new w(5, 5), t.position.set(n.x + n.normalX * .08, i + 2.15, n.z + n.normalZ * .08), t.rotation.y = r;
-							let a = new D(new Ie(4.5, 3.2, .3), new Me({
+					let n = this.card("lm_mural_eight", e, 5);
+					if (n) {
+						n.userData.rootMural = !0, n.userData.wallAttached = !0;
+						let t = xe(this.cave.layout, e);
+						if (t) {
+							let r = Math.atan2(t.normalX, t.normalZ), i = this.cave.terrain.heightAt(e.x, e.z);
+							n.geometry.dispose(), n.geometry = new T(5, 5), n.position.set(t.x + t.normalX * .08, i + 2.15, t.z + t.normalZ * .08), n.rotation.y = r;
+							let a = new k(new De(4.5, 3.2, .3), new Le({
 								color: "#5a4e44",
 								roughness: 1
 							}));
-							a.position.set(n.x - n.normalX * .09, i + 1.75, n.z - n.normalZ * .09), a.rotation.y = r, a.layers.set(1), a.receiveShadow = !0, a.userData.wallAttached = !0, this.cards.push(a), this.root.add(a);
+							a.position.set(t.x - t.normalX * .09, i + 1.75, t.z - t.normalZ * .09), a.rotation.y = r, a.layers.set(1), a.receiveShadow = !0, a.userData.wallAttached = !0, this.cards.push(a), this.root.add(a);
 						}
-						let r = t.material, i = r.onBeforeCompile;
+						let r = n.material, i = r.onBeforeCompile;
 						r.emissiveMap = r.map, r.emissive.set("#c8ffe8"), r.emissiveIntensity = .6, r.onBeforeCompile = (e, t) => {
 							i.call(r, e, t), e.fragmentShader = e.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance*=smoothstep(.40,.72,min(sampledDiffuseColor.r,min(sampledDiffuseColor.g,sampledDiffuseColor.b)));");
 						}, r.customProgramCacheKey = () => "root-mural-chalk-v1";
 					}
-					let n = Se(this.cave.layout, e), r = [];
-					for (let e = 1; e < n.length; e++) {
-						let t = n[e - 1], i = n[e];
+					let r = Se(this.cave.layout, e), i = [];
+					for (let e = 1; e < r.length; e++) {
+						let t = r[e - 1], n = r[e];
 						for (let e of [.12, .8]) {
-							let n = t.x + (i.x - t.x) * e, a = t.z + (i.z - t.z) * e;
-							r.push(new h(n, this.cave.terrain.heightAt(n, a) + .07, a));
+							let r = t.x + (n.x - t.x) * e, a = t.z + (n.z - t.z) * e;
+							i.push(new S(r, this.cave.terrain.heightAt(r, a) + .07, a));
 						}
 						if (e % 5 == 2) {
-							let e = this.card("lam_sap_root", i, 2.8);
+							let e = this.card("lam_sap_root", n, 2.8);
 							e && (e.position.y += 1.35, e.userData.rootGlow = !0);
 						}
 					}
-					this.rootTrail = new ue(new Ee().setFromPoints(r), new Ve({
+					this.rootTrail = new t(new Fe().setFromPoints(i), new D({
 						color: "#85e5da",
 						transparent: !0,
 						depthWrite: !1
@@ -1759,25 +1968,25 @@ var Kr = {
 				}
 			} else if (this.kind === "crystal" && this.cave.chapterRoom) {
 				let e = this.cave.chapterRoom;
-				this.points = [ye(e, 0, 2)], this.mirrorPoints = ln.map((t) => ye(e, t.x, t.z));
+				this.points = [ye(e, 0, 2)], this.mirrorPoints = Pn.map((t) => ye(e, t.x, t.z));
 				for (let [e, t] of this.mirrorPoints.entries()) {
-					let n = e === 2 && !this.g.chapter.puzzles.crystalClean, r = Ut(2.1, n);
+					let n = e === 2 && !this.g.chapter.puzzles.crystalClean, r = Wt(2.1, n);
 					r.position.set(t.x, this.cave.terrain.heightAt(t.x, t.z), t.z), r.userData = {
 						mirror: e,
 						volumeMirror: !0,
 						dirty: n
 					}, this.cards.push(r), this.root.add(r);
 				}
-				let t = Ke(e), n = t.door, r = ot(2.9);
+				let t = We(e), n = t.door, r = Vt(2.9);
 				r.position.set(n.x, this.cave.terrain.heightAt(n.x, n.z), n.z), this.cards.push(r), this.root.add(r);
 				for (let e of t.walls) {
-					let t = gt(e.width, e.depth);
+					let t = Ft(e.width, e.depth);
 					t.position.set(e.x, this.cave.terrain.heightAt(e.x, e.z), e.z), this.root.add(t), this.vaultWalls.push(t);
 				}
 				this.doorMesh = r, this.g.chapter.crystalVaultDoor = n, this.doorTime = +!!this.g.chapter.puzzles.solved.has("crystal"), this.g.chapter.crystalDrop = {
 					...t.drop,
 					y: this.cave.terrain.heightAt(t.drop.x, t.drop.z)
-				}, this.g.chapter.placeCrystalFigurine(this.g.chapter.crystalDrop), this.resources = je(this.cave.layout, e);
+				}, this.g.chapter.placeCrystalFigurine(this.g.chapter.crystalDrop), this.resources = Ae(this.cave.layout, e);
 				for (let e of this.resources) {
 					let t = this.resourceMesh(e, e.size);
 					t && (t.userData.resource = e);
@@ -1839,8 +2048,8 @@ var Kr = {
 				if (e.userData.volumeResource && t.kind.startsWith("nature_lam_crystal_")) {
 					let r = t.kind + (n ? "" : "_depleted");
 					if (e.userData.resourceArt !== r) {
-						let n = jn(t.kind, r, t.size);
-						e.geometry.dispose(), mt(e.material), e.geometry = n.geometry, e.material = n.material, e.userData.resourceArt = r;
+						let n = Rt(t.kind, r, t.size);
+						e.geometry.dispose(), ir(e.material), e.geometry = n.geometry, e.material = n.material, e.userData.resourceArt = r;
 					}
 					e.visible = !0;
 				} else e.visible = n;
@@ -1854,8 +2063,8 @@ var Kr = {
 					if (r !== void 0 && n.userData.volumeMirror) {
 						let i = r === 2 && !e.crystalClean;
 						if (n.userData.dirty !== i) {
-							let e = Ut(2.1, i);
-							n.geometry.dispose(), mt(n.material), n.geometry = e.geometry, n.material = e.material, n.userData.dirty = i;
+							let e = Wt(2.1, i);
+							n.geometry.dispose(), ir(n.material), n.geometry = e.geometry, n.material = e.material, n.userData.dirty = i;
 						}
 						n.material.map.offset.set(e.mirrors[r] / 4, i ? 0 : .5), t.getWorldQuaternion(n.quaternion);
 					}
@@ -1863,11 +2072,11 @@ var Kr = {
 				this.beamSignature = r, this.beam?.geometry.dispose(), (this.beam?.material)?.dispose(), this.beam?.removeFromParent();
 				let n = e.crystalBeam().points.map((e) => {
 					let t = ye(this.cave.chapterRoom, e.x, e.z);
-					return new h(t.x, this.cave.terrain.heightAt(t.x, t.z) + 1.2, t.z);
+					return new S(t.x, this.cave.terrain.heightAt(t.x, t.z) + 1.2, t.z);
 				});
-				if (this.beam = new g(new Ee().setFromPoints(n), new Ve({ color: "#adfff3" })), this.root.add(this.beam), this.releaseMotes(), this.beamPath = n, this.beamTravel = 0, n.length > 1) {
-					let e = new Ee();
-					e.setAttribute("position", new Ue(new Float32Array(3 * Math.ceil((n.length - 1) / 1.5)), 3)), this.beamMotes = new S(e, new i({
+				if (this.beam = new se(new Fe().setFromPoints(n), new D({ color: "#adfff3" })), this.root.add(this.beam), this.releaseMotes(), this.beamPath = n, this.beamTravel = 0, n.length > 1) {
+					let e = new Fe();
+					e.setAttribute("position", new fe(new Float32Array(3 * Math.ceil((n.length - 1) / 1.5)), 3)), this.beamMotes = new i(e, new b({
 						color: "#e8ffff",
 						size: .15,
 						depthWrite: !1
@@ -1895,7 +2104,7 @@ var Kr = {
 	}
 };
 // src/openworld/chapter-encounter-view.ts
-function Xr(e, t = !1) {
+function Gi(e, t = !1) {
 	let n = document.createElement("canvas");
 	n.width = n.height = 48;
 	let r = n.getContext("2d");
@@ -1944,10 +2153,10 @@ function Xr(e, t = !1) {
 		}
 		l && r.fillRect(i, n, 1, 1);
 	}
-	let i = new Ge(n);
-	return i.magFilter = E, i;
+	let i = new je(n);
+	return i.magFilter = A, i;
 }
-var Zr = class {
+var Ki = class {
 	mudTrail = (() => {
 		let e = document.createElement("canvas");
 		e.width = e.height = 16;
@@ -1960,9 +2169,9 @@ var Zr = class {
 			[9, 3],
 			[6, 10]
 		]) t.fillRect(e, n, 3, 1);
-		let n = new Ge(e);
-		n.magFilter = n.minFilter = E;
-		let r = new se(new w(1.65, 1.65), new C({
+		let n = new je(e);
+		n.magFilter = n.minFilter = A;
+		let r = new g(new T(1.65, 1.65), new j({
 			map: n,
 			transparent: !0,
 			depthWrite: !1,
@@ -1973,8 +2182,8 @@ var Zr = class {
 		return r.count = 0, r.frustumCulled = !1, r;
 	})();
 	mudMatrix = new He();
-	mudScale = new h();
-	mudColor = new ve();
+	mudScale = new S();
+	mudColor = new Re();
 	updateMud(e) {
 		this.mudTrail.count = Math.min(96, e.length);
 		for (let t = 0; t < this.mudTrail.count; t++) {
@@ -1984,8 +2193,8 @@ var Zr = class {
 		this.mudTrail.instanceMatrix.needsUpdate = !0, this.mudTrail.instanceColor && (this.mudTrail.instanceColor.needsUpdate = !0);
 	}
 	mudWave = (() => {
-		let e = new De().load("/openworld-art/v39/spell-mud-wave.png");
-		e.colorSpace = T, e.magFilter = e.minFilter = E, e.generateMipmaps = !1;
+		let e = new v().load("/openworld-art/v39/spell-mud-wave.png");
+		e.colorSpace = E, e.magFilter = e.minFilter = A, e.generateMipmaps = !1;
 		let t = [e, ...Array.from({ length: 7 }, () => e.clone())];
 		return t.forEach((e, t) => {
 			e.repeat.x = 1 / 8, e.offset.x = t / 8;
@@ -2000,66 +2209,66 @@ var Zr = class {
 		"tail",
 		"sweep",
 		"slam"
-	].map((e) => [e, Xr(e)]));
-	rootCrack = Xr("roots", !0);
-	root = new _();
+	].map((e) => [e, Gi(e)]));
+	rootCrack = Gi("roots", !0);
+	root = new n();
 	actors = /* @__PURE__ */ new Map();
 	auras = /* @__PURE__ */ new Map();
 	warnings = [];
 	time = 0;
-	glob = new a(.25, 8, 6);
-	circle = new we(.84, 1, 32);
-	square = new w(1, 1);
-	materials = [new C({
+	glob = new y(.25, 8, 6);
+	circle = new he(.84, 1, 32);
+	square = new T(1, 1);
+	materials = [new j({
 		color: "#ed9874",
 		transparent: !0,
 		opacity: .55,
 		depthWrite: !1,
 		side: 2
-	}), new C({
+	}), new j({
 		color: "#d0eb9f",
 		transparent: !0,
 		opacity: .55,
 		depthWrite: !1,
 		side: 2
 	})];
-	eelSplash = new D(this.circle, new C({
+	eelSplash = new k(this.circle, new j({
 		color: "#c8f6f5",
 		transparent: !0,
 		depthWrite: !1
 	}));
-	sapDrop = new w(.09, .19);
-	sapGlow = new C({
+	sapDrop = new T(.09, .19);
+	sapGlow = new j({
 		color: "#82f4df",
 		transparent: !0,
 		opacity: .82,
 		depthWrite: !1,
 		blending: 2
 	});
-	guardianTears(e, t, n) {
-		let r = e.getObjectByName("guardian-sap");
-		if (!r && t) {
-			r = new _(), r.name = "guardian-sap";
+	guardianTears(e, t, r) {
+		let i = e.getObjectByName("guardian-sap");
+		if (!i && t) {
+			i = new n(), i.name = "guardian-sap";
 			for (let e = 0; e < 6; e++) {
-				let e = new D(this.sapDrop, this.sapGlow);
-				e.layers.set(1), r.add(e);
+				let e = new k(this.sapDrop, this.sapGlow);
+				e.layers.set(1), i.add(e);
 			}
-			e.add(r);
+			e.add(i);
 		}
-		if (!r || (r.visible = t && n !== 2, !r.visible)) return;
-		let i = Cn.roots.size;
-		r.children.forEach((e, t) => {
-			let r = (this.time * 1.25 + t % 3 / 3) % 1, a = n === 1 ? 82 : t < 3 ? 54 : 64;
-			e.visible = n !== 1 || t < 3, e.position.set((a / 128 - .5) * i, (.89 - 30 / 128) * i - r * .95, .025), e.scale.setScalar(.45 + .65 * Math.sin(Math.PI * r));
+		if (!i || (i.visible = t && r !== 2, !i.visible)) return;
+		let a = qn.roots.size;
+		i.children.forEach((e, t) => {
+			let n = (this.time * 1.25 + t % 3 / 3) % 1, i = r === 1 ? 82 : t < 3 ? 54 : 64;
+			e.visible = r !== 1 || t < 3, e.position.set((i / 128 - .5) * a, (.89 - 30 / 128) * a - n * .95, .025), e.scale.setScalar(.45 + .65 * Math.sin(Math.PI * n));
 		});
 	}
-	rotFlood = new D(new we(rn.inner, rn.outer, 64, 5).rotateX(-Math.PI / 2), new C({
+	rotFlood = new k(new he(Dn.inner, Dn.outer, 64, 5).rotateX(-Math.PI / 2), new j({
 		color: "#38203f",
 		transparent: !0,
 		depthWrite: !1,
 		side: 2
 	}));
-	shield = new D(new a(3.5, 12, 8), new C({
+	shield = new k(new y(3.5, 12, 8), new j({
 		color: "#a5e58a",
 		wireframe: !0,
 		transparent: !0,
@@ -2068,7 +2277,7 @@ var Zr = class {
 	}));
 	hud = document.createElement("div");
 	constructor() {
-		this.root.name = "chapter-encounters", this.shield.visible = this.eelSplash.visible = !1, this.eelSplash.rotation.x = -Math.PI / 2, this.rotFlood.position.set(rn.x, 0, rn.z), this.rotFlood.visible = !1, this.root.add(this.rotFlood, this.shield, this.eelSplash, this.mudTrail), this.hud.className = "chapter-boss-hud", this.hud.hidden = !0, this.hud.innerHTML = "<strong></strong><meter min=\"0\" value=\"1\" max=\"1\" aria-label=\"Máu boss\"></meter><small></small>", document.body.append(this.hud);
+		this.root.name = "chapter-encounters", this.shield.visible = this.eelSplash.visible = !1, this.eelSplash.rotation.x = -Math.PI / 2, this.rotFlood.position.set(Dn.x, 0, Dn.z), this.rotFlood.visible = !1, this.root.add(this.rotFlood, this.shield, this.eelSplash, this.mudTrail), this.hud.className = "chapter-boss-hud", this.hud.hidden = !0, this.hud.innerHTML = "<strong></strong><meter min=\"0\" value=\"1\" max=\"1\" aria-label=\"Máu boss\"></meter><small></small>", document.body.append(this.hud);
 	}
 	update(e, t, n, r, i, a, o, s = []) {
 		if (this.root.visible = i, this.hud.hidden = !0, !i) return;
@@ -2076,7 +2285,7 @@ var Zr = class {
 		let c = e.rotFloodActive;
 		if (c && !this.rotFlood.visible) {
 			let e = this.rotFlood.geometry.attributes.position;
-			for (let t = 0; t < e.count; t++) e.setY(t, a.heightAt(rn.x + e.getX(t), rn.z + e.getZ(t)) + .045);
+			for (let t = 0; t < e.count; t++) e.setY(t, a.heightAt(Dn.x + e.getX(t), Dn.z + e.getZ(t)) + .045);
 			e.needsUpdate = !0, this.rotFlood.geometry.computeBoundingSphere();
 		}
 		this.rotFlood.visible = c, c && (this.rotFlood.material.opacity = .58 + .07 * Math.sin(this.time * 4));
@@ -2087,36 +2296,36 @@ var Zr = class {
 			this.eelSplash.position.set(l.x, a.waterLevel + .045, l.z), this.eelSplash.scale.setScalar(.75 + e * .33), this.eelSplash.material.opacity = .85 - e * .13;
 		}
 		for (let [r, i] of e.bosses) {
-			let s = r === "roots" && i.hp <= 0 && e.defeated.has(r), l = e.guardianReturnProgress, d = Cn[r], f = Math.atan2(t.x - i.x, t.z - i.z) - Math.atan2(n.position.x - i.x, n.position.z - i.z), p = Math.cos(f) > .55 ? 0 : Math.cos(f) < -.55 ? 2 : 1, m = Jt(d.art, i.state === "windup" || i.phase >= 2 || r === "eel" && u ? "act" : "walk", p, i.state === "idle" || i.state === "dead" ? 0 : Math.floor(this.time * (i.state === "windup" || i.phase >= 2 ? 6 : 4)) % 4, i.hp > 0 ? i.phase : 1);
-			if (!m) continue;
-			let h = this.actors.get(r);
-			if (!h) {
-				let e = new w(d.size, d.size);
-				e.translate(0, d.size * .39, 0), h = new D(e, et(m.map, m.normalMap)), h.layers.set(1), this.actors.set(r, h), this.root.add(h);
+			let s = r === "roots" && i.hp <= 0 && e.defeated.has(r), l = e.guardianReturnProgress, f = qn[r], p = Math.atan2(t.x - i.x, t.z - i.z) - Math.atan2(n.position.x - i.x, n.position.z - i.z), m = Math.cos(p) > .55 ? 0 : Math.cos(p) < -.55 ? 2 : 1, h = wn(f.art, i.state === "windup" || i.phase >= 2 || r === "eel" && u ? "act" : "walk", m, i.state === "idle" || i.state === "dead" ? 0 : Math.floor(this.time * (i.state === "windup" || i.phase >= 2 ? 6 : 4)) % 4, i.hp > 0 ? i.phase : 1);
+			if (!h) continue;
+			let g = this.actors.get(r);
+			if (!g) {
+				let e = new T(f.size, f.size);
+				e.translate(0, f.size * .39, 0), g = new k(e, Qe(h.map, h.normalMap)), g.layers.set(1), this.actors.set(r, g), this.root.add(g);
 			}
-			let g = Math.hypot(i.x - t.x, i.z - t.z) < 45;
-			h.visible = (i.hp > 0 && i.state !== "dive" || s && l < .94) && g;
-			let _ = i.hp > 0 ? r === "rot" ? 1 - (i.phase - 1) * .09 : 1 + (i.phase - 1) * .045 : .65;
-			if (h.scale.set(p === 1 && Math.sin(f) < 0 ? -_ : _, _, 1), h.position.set(i.x, i.y, i.z), s) {
-				let e = ke("L15"), t = O.smoothstep(l, 0, .4), n = O.smoothstep(l, .32, .94);
-				h.scale.y *= 1 - .62 * t, h.scale.multiplyScalar(1 - .92 * n), h.position.x = O.lerp(i.x, e.x, n), h.position.z = O.lerp(i.z, e.z + 1.4, n), h.position.y = a.heightAt(h.position.x, h.position.z);
+			let _ = Math.hypot(i.x - t.x, i.z - t.z) < 45;
+			g.visible = (i.hp > 0 && i.state !== "dive" || s && l < .94) && _;
+			let v = i.hp > 0 ? r === "rot" ? 1 - (i.phase - 1) * .09 : 1 + (i.phase - 1) * .045 : .65;
+			if (g.scale.set(m === 1 && Math.sin(p) < 0 ? -v : v, v, 1), g.position.set(i.x, i.y, i.z), s) {
+				let e = d("L15"), t = O.smoothstep(l, 0, .4), n = O.smoothstep(l, .32, .94);
+				g.scale.y *= 1 - .62 * t, g.scale.multiplyScalar(1 - .92 * n), g.position.x = O.lerp(i.x, e.x, n), g.position.z = O.lerp(i.z, e.z + 1.4, n), g.position.y = a.heightAt(g.position.x, g.position.z);
 			}
-			n.getWorldQuaternion(h.quaternion), h.material.map = m.map, h.material.normalMap = m.normalMap, h.material.userData.spriteNormalMap = m.normalMap, h.material.color.set(i.flash ? "#fff6dc" : i.enraged ? "#ffb487" : i.phase >= 2 ? "#fff0c2" : i.bound ? "#bfd9ad" : "#ffffff");
-			let v = h.visible && i.hp > 0 && (i.phase >= 2 || i.enraged), y = this.auras.get(r);
-			if (v && !y && (y = new D(new we(d.size * .62, d.size * .7, 20), new C({
+			n.getWorldQuaternion(g.quaternion), g.material.map = h.map, g.material.normalMap = h.normalMap, g.material.userData.spriteNormalMap = h.normalMap, g.material.color.set(i.flash ? "#fff6dc" : i.enraged ? "#ffb487" : i.phase >= 2 ? "#fff0c2" : i.bound ? "#bfd9ad" : "#ffffff");
+			let y = g.visible && i.hp > 0 && (i.phase >= 2 || i.enraged), b = this.auras.get(r);
+			if (y && !b && (b = new k(new he(f.size * .62, f.size * .7, 20), new j({
 				color: "#efb66d",
 				transparent: !0,
 				opacity: .45,
 				depthWrite: !1,
 				side: 2
-			})), y.rotation.x = -Math.PI / 2, this.auras.set(r, y), this.root.add(y)), y && (y.visible = v, y.position.set(i.x, i.y + .05, i.z), y.scale.setScalar(1 + Math.sin(this.time * 5 + i.phase) * .08), y.rotation.z = this.time * .35, y.material.color.set(i.enraged ? "#ff805e" : i.phase >= 3 ? "#d6a4f2" : "#efb66d"), y.material.opacity = .28 + Math.sin(this.time * 7) * .08), r === "roots" && (this.guardianTears(h, h.visible && i.hp > 0 && i.phase === 2, p), this.shield.visible = h.visible && e.shielded(r), this.shield.position.set(i.x, i.y + 2, i.z), this.shield.rotation.y = this.time * .3), h.visible && i.hp > 0) {
-				this.hud.hidden = !1, this.hud.querySelector("strong").textContent = d.name;
+			})), b.rotation.x = -Math.PI / 2, this.auras.set(r, b), this.root.add(b)), b && (b.visible = y, b.position.set(i.x, i.y + .05, i.z), b.scale.setScalar(1 + Math.sin(this.time * 5 + i.phase) * .08), b.rotation.z = this.time * .35, b.material.color.set(i.enraged ? "#ff805e" : i.phase >= 3 ? "#d6a4f2" : "#efb66d"), b.material.opacity = .28 + Math.sin(this.time * 7) * .08), r === "roots" && (this.guardianTears(g, g.visible && i.hp > 0 && i.phase === 2, m), this.shield.visible = g.visible && e.shielded(r), this.shield.position.set(i.x, i.y + 2, i.z), this.shield.rotation.y = this.time * .3), g.visible && i.hp > 0) {
+				this.hud.hidden = !1, this.hud.querySelector("strong").textContent = f.name;
 				let t = this.hud.querySelector("meter");
-				t.max = d.hp, t.value = i.hp, this.hud.querySelector("small").textContent = Math.ceil(i.hp) + " / " + d.hp + (e.shielded(r) ? " · Khiên Lá · " + (o?.lit ?? 0) + "/3 Đèn Rễ" + (o?.remaining == null ? " · Mang Ánh Lam đến cạnh đèn" : " · Đèn " + (o.index + 1) + ": " + o.remaining.toFixed(1) + " giây") : " · Pha " + i.phase + (r === "rot" && c ? " · Nhựa dâng ở rìa sàn" : "") + (i.enraged ? " · Cuồng nộ" : "") + (i.state === "windup" ? " · Né vùng báo đòn!" : ""));
+				t.max = f.hp, t.value = i.hp, this.hud.querySelector("small").textContent = Math.ceil(i.hp) + " / " + f.hp + (e.shielded(r) ? " · Khiên Lá · " + (o?.lit ?? 0) + "/3 Đèn Rễ" + (o?.remaining == null ? " · Mang Ánh Lam đến cạnh đèn" : " · Đèn " + (o.index + 1) + ": " + o.remaining.toFixed(1) + " giây") : " · Pha " + i.phase + (r === "rot" && c ? " · Nhựa dâng ở rìa sàn" : "") + (i.enraged ? " · Cuồng nộ" : "") + (i.state === "windup" ? " · Né vùng báo đòn!" : ""));
 			}
 		}
 		for (this.hud.dataset.shielded = String(this.actors.get("roots")?.visible && e.shielded("roots") || !1); this.warnings.length < e.telegraphs.length;) {
-			let e = new D(this.square, this.materials[0].clone());
+			let e = new k(this.square, this.materials[0].clone());
 			this.root.add(e), this.warnings.push(e);
 		}
 		for (let [t, n] of this.warnings.entries()) {
@@ -2130,7 +2339,7 @@ var Zr = class {
 			if (n.rotation.set(-Math.PI / 2, 0, d), r.length !== void 0) n.position.x += Math.sin(d) * r.length / 2, n.position.z += Math.cos(d) * r.length / 2, n.scale.set(r.radius * 2, r.length, 1);
 			else if (r.kind === "glob") n.rotation.set(0, 0, 0), n.scale.setScalar(1), n.position.set(O.lerp(r.fromX, r.x, s), o + .5 + Math.sin(s * Math.PI) * 4, O.lerp(r.fromZ, r.z, s));
 			else {
-				let e = r.kind === "wave" ? sr(r) * 64 / [
+				let e = r.kind === "wave" ? Kr(r) * 64 / [
 					20,
 					21,
 					21,
@@ -2153,7 +2362,7 @@ var Zr = class {
 		for (let e of this.auras.values()) e.geometry.dispose(), e.material.dispose();
 		this.glob.dispose(), this.circle.dispose(), this.square.dispose(), this.materials.forEach((e) => e.dispose()), this.root.removeFromParent();
 	}
-}, Qr = {
+}, qi = {
 	npc_elder_lau: {
 		normal: "/openworld-art/origin-life/portraits/npc_elder_lau.png",
 		emotion: "/openworld-art/origin-life/portraits/npc_elder_lau-emotion.png"
@@ -2184,7 +2393,7 @@ var Zr = class {
 	}
 };
 // src/openworld/dialogue-portrait.ts
-function $r(e, t = !1, n = !1) {
+function Ji(e, t = !1, n = !1) {
 	let r = [
 		["Già Lau", "npc_elder_lau"],
 		["Bà Mơ", "npc_herbalist_mo"],
@@ -2196,10 +2405,10 @@ function $r(e, t = !1, n = !1) {
 	].find(([t]) => t === "Đồng" ? e.startsWith(t) : e.includes(t));
 	if (!r) return null;
 	let i = r[1] === "npc_elder_lau" && t ? "npc_elder_lau_keeper" : r[1], a = document.createElement("img");
-	return a.className = "dialogue-portrait", a.src = Qr[i]?.[n ? "emotion" : "normal"] ?? Dt[i]?.icon ?? "/openworld-art/v40/" + i + ".png", a.alt = r[0], a.width = 136, a.height = 136, a;
+	return a.className = "dialogue-portrait", a.src = qi[i]?.[n ? "emotion" : "normal"] ?? Ar[i]?.icon ?? "/openworld-art/v40/" + i + ".png", a.alt = r[0], a.width = 136, a.height = 136, a;
 }
 // src/openworld/chapter-interface.ts
-var ei = class {
+var Yi = class {
 	g;
 	c;
 	dialog = document.createElement("dialog");
@@ -2259,7 +2468,7 @@ var ei = class {
 	}
 	begin(e) {
 		this.clearTimers(), this.dialog.replaceChildren();
-		let t = $r(e, this.g.story.completed.has("main:10_heart") || this.g.chapter.encounters.defeated.has("roots"), e.includes("Khải") && !this.g.story.sideDone.has("side:hunter_lost"));
+		let t = Ji(e, this.g.story.completed.has("main:10_heart") || this.g.chapter.encounters.defeated.has("roots"), e.includes("Khải") && !this.g.story.sideDone.has("side:hunter_lost"));
 		t && this.dialog.append(t), this.el("small", "RỪNG KHỞI NGUYÊN"), this.el("h2", e), this.open || (this.c.pause(!0), this.dialog.showModal()), this.status = this.el("p", ""), this.status.setAttribute("role", "status");
 	}
 	result(e) {
@@ -2268,14 +2477,21 @@ var ei = class {
 	end() {
 		this.button("Trở về · Esc", () => this.close());
 	}
-	interact(e, t) {
+	interact(t, n) {
 		if (this.open || !this.c.canOpen() || !this.c.outside()) return !1;
-		let r = Kn(e);
-		if (r && bn(this.g, r.id, e, this.c.groundAt(r.x, r.z))) {
-			let e = Fn.find((e) => e.id === r.id);
+		let r = Yr(t);
+		if (r) {
+			let e = ut[r.kind];
+			this.begin(e.name);
+			let t = this.el("img", "");
+			return t.src = "/openworld-art/silver-lake/" + r.kind + ".png", t.className = "clue-object", t.alt = e.name, this.el("p", e.text), this.end(), !0;
+		}
+		let i = Xn(t);
+		if (i && mr(this.g, i.id, t, this.c.groundAt(i.x, i.z))) {
+			let e = zn.find((e) => e.id === i.id);
 			this.begin(e.title);
 			let t = this.el("img", "");
-			if (t.className = "clue-object", t.src = yt(e.art), t.alt = e.title, this.el("p", e.text), this.el("small", "Đã ghi dấu vết trong nhật ký."), r.id === "F4") {
+			if (t.className = "clue-object", t.src = gr(e.art), t.alt = e.title, this.el("p", e.text), this.el("small", "Đã ghi dấu vết trong nhật ký."), i.id === "F4") {
 				let e = this.el("figure", "");
 				e.className = "clue-memory-flash";
 				let t = this.el("img", "", e);
@@ -2285,58 +2501,58 @@ var ei = class {
 			}
 			return this.c.save(), this.end(), !0;
 		}
-		let i = this.g.chapter.nearbyMenhir(e);
-		if (i >= 0) {
-			let e = k[Ht[i]], t = this.g.survival.hour;
+		let a = this.g.chapter.nearbyMenhir(t);
+		if (a >= 0) {
+			let e = Ot[an[a]], t = this.g.survival.hour;
 			return this.begin("Phiến đá · Ấn " + e.name), this.el("p", t >= 6 && t < 18 ? "Mặt đá ấm dưới lòng bàn tay. Một tiếng ù trầm vọng lên từ chân đá." : "Nét khắc trên mặt đá hiện thành dấu " + e.glyph + "."), t >= 6 && t < 18 && this.c.stoneHum(), this.el("p", "Dùng đòn thường để gõ đá. Khi trời hửng sáng, nhìn theo bóng trên sân."), this.g.chapter.puzzles.solved.has("circle") || this.button("Bắt đầu lại vòng gõ", () => {
 				this.g.chapter.puzzles.reset("circle"), this.status.textContent = "Vòng gõ đã trở về phiến đầu tiên.", this.c.save();
 			}), this.end(), !0;
 		}
-		let a = this.g.chapter.catchFirefly(e);
-		if (a) return this.c.toast(a), this.c.save(), !0;
-		let o = (t, n) => {
-			let r = ke(t);
-			return Math.hypot(e.x - r.x, e.z - r.z) < n;
+		let o = this.g.chapter.catchFirefly(t);
+		if (o) return this.c.toast(o), this.c.save(), !0;
+		let s = (e, n) => {
+			let r = d(e);
+			return Math.hypot(t.x - r.x, t.z - r.z) < n;
 		};
-		if (this.g.structures.some((t) => String(t.kind) === "rune_pillar" && Math.hypot(t.x - e.x, t.z - e.z) < 5)) return this.begin("Trụ Ấn Làng"), this.el("p", "Cân Bằng Mạch: " + Math.round(this.g.story.leyBalance) + "/100. Dâng Lam Tinh để trả lại điều đã lấy."), this.button("Dâng 1 Vụn Lam Tinh · +2 Cân Bằng", () => {
+		if (this.g.structures.some((e) => String(e.kind) === "rune_pillar" && Math.hypot(e.x - t.x, e.z - t.z) < 5)) return this.begin("Trụ Ấn Làng"), this.el("p", "Cân Bằng Mạch: " + Math.round(this.g.story.leyBalance) + "/100. Dâng Lam Tinh để trả lại điều đã lấy."), this.button("Dâng 1 Vụn Lam Tinh · +2 Cân Bằng", () => {
 			let e = this.g.story.offerCrystal(this.g.survival.day, () => this.g.activeHomestead.pay(this.g.supplies, { lam_crystal_shard: 1 }));
 			this.status.textContent = e ? "Mạch sáng thêm. Hôm nay đã dâng " + this.g.story.offerings + "/3 lần." : "Cần Vụn Lam Tinh hoặc đã dâng đủ ba lần hôm nay.", this.c.save();
 		}), this.button(this.g.story.plant ? "Hạt đã được gieo" : "Gieo Hạt Khởi Nguyên", () => {
 			this.status.textContent = this.c.plant(), this.c.save();
 		}), this.end(), !0;
-		if (o("L05", 3)) return this.begin("Trụ Lam gãy"), this.el("p", "Rêu phủ nửa dòng chữ. Dưới cánh hoa còn thấy mấy nét của cái tên “AI VÂN”."), this.el("p", "Lúc chín giờ tối, nhìn khoảng cỏ cách trụ bốn bước về phía nam. Khi đom đóm kết thành ấn, hãy bước vào giữa quầng sáng."), this.end(), !0;
-		if (o("L15", 10) && this.g.chapter.encounters.defeated.has("roots")) {
+		if (s("L05", 3)) return this.begin("Trụ Lam gãy"), this.el("p", "Rêu phủ nửa dòng chữ. Dưới cánh hoa còn thấy mấy nét của cái tên “AI VÂN”."), this.el("p", "Lúc chín giờ tối, nhìn khoảng cỏ cách trụ bốn bước về phía nam. Khi đom đóm kết thành ấn, hãy bước vào giữa quầng sáng."), this.end(), !0;
+		if (s("L15", 10) && this.g.chapter.encounters.defeated.has("roots")) {
 			this.begin("Già Lau · Người Giữ Đèn"), this.el("p", "Già Lau nâng bàn tay; trên nhẫn đồng, một ngọn lửa lam vẫn cháy.");
 			let e = this.el("img", "");
-			return e.src = yt("elder_ring"), e.alt = "Nhẫn Giữ Đèn trên tay Già Lau", e.width = 64, e.height = 64, this.el("p", "“Ta đã giữ đèn qua rất nhiều mùa. Giờ rừng cần một người gieo hạt.”"), this.button(this.g.story.completed.has("main:10_heart") ? "✓ Đã nhận Hạt và Gậy Rễ" : "Nhận Hạt Khởi Nguyên và Gậy Rễ", () => {
+			return e.src = gr("elder_ring"), e.alt = "Nhẫn Giữ Đèn trên tay Già Lau", e.width = 64, e.height = 64, this.el("p", "“Ta đã giữ đèn qua rất nhiều mùa. Giờ rừng cần một người gieo hạt.”"), this.button(this.g.story.completed.has("main:10_heart") ? "✓ Đã nhận Hạt và Gậy Rễ" : "Nhận Hạt Khởi Nguyên và Gậy Rễ", () => {
 				this.status.textContent = this.g.chapter.claimMotherReward(this.c.point()), this.c.save();
 			}), this.end(), !0;
 		}
-		if (o("L19", 3.5)) {
+		if (s("L19", 3.5)) {
 			this.begin("Chén đá · Đêm Tàn Lửa");
 			let e = this.g.story.petrified;
 			if (e.size < 5) this.el("p", "Chén đá cạn. Tưới Nhựa Lam cho những người hóa mộc để nghe chuyện đã xảy ra ở đây."), this.status.textContent = "Đã ghi " + e.size + "/5 ký ức.";
 			else {
 				this.el("p", "Năm ký ức kể lại cách Người Gieo Hạt hóa thành một vòng rễ để chặn Mục Khí.");
-				for (let e = 0; e < sn.length; e++) this.dialog.append(fn(e));
+				for (let e = 0; e < Ir.length; e++) this.dialog.append(Ur(e));
 			}
 			return this.end(), !0;
 		}
-		let s = er.findIndex((t) => Math.hypot(t.x - e.x, t.z - e.z) < 3);
-		if (s >= 0) {
-			if (this.begin("Vườn Người Hóa Mộc"), this.g.story.petrified.has(s)) this.dialog.append(fn(s));
+		let c = ur.findIndex((e) => Math.hypot(e.x - t.x, e.z - t.z) < 3);
+		if (c >= 0) {
+			if (this.begin("Vườn Người Hóa Mộc"), this.g.story.petrified.has(c)) this.dialog.append(Ur(c));
 			else {
 				let e = this.el("p", "Giữa những đường vân gỗ là một gương mặt nhắm mắt."), t = this.button("Tưới 1 Nhựa Lam", () => {
-					let n = this.g.chapter.waterPetrified(s, this.c.point());
-					this.g.story.petrified.has(s) ? (e.replaceWith(fn(s)), t.remove(), this.status.textContent = "Đã ghi " + this.g.story.petrified.size + "/5 ký ức vào nhật ký.", this.c.save()) : this.status.textContent = n;
+					let n = this.g.chapter.waterPetrified(c, this.c.point());
+					this.g.story.petrified.has(c) ? (e.replaceWith(Ur(c)), t.remove(), this.status.textContent = "Đã ghi " + this.g.story.petrified.size + "/5 ký ức vào nhật ký.", this.c.save()) : this.status.textContent = n;
 				});
 			}
 			return this.end(), !0;
 		}
-		if (ce(e.x, e.z)) return this.begin("Cầu Đá Cổ"), this.el("p", "Thú đá còn giữ hai đầu cầu. Cần 20 đá và 10 ván để gia cố lối qua."), this.button(this.g.story.sideDone.has("side:bridge") ? "✓ Cầu đã được gia cố" : "Sửa cầu · 20 đá + 10 ván", () => {
+		if (w(t.x, t.z)) return this.begin("Cầu Đá Cổ"), this.el("p", "Thú đá còn giữ hai đầu cầu. Cần 20 đá và 10 ván để gia cố lối qua."), this.button(this.g.story.sideDone.has("side:bridge") ? "✓ Cầu đã được gia cố" : "Sửa cầu · 20 đá + 10 ván", () => {
 			this.status.textContent = this.g.chapter.repairOldBridge(this.c.point()), this.c.save();
 		}), this.end(), !0;
-		if (Math.hypot(e.x - ee(this.g.worldGeneration).x, e.z - ee(this.g.worldGeneration).z) < 7) {
+		if (Math.hypot(t.x - Be(this.g.worldGeneration).x, t.z - Be(this.g.worldGeneration).z) < 7) {
 			this.begin("Đập Hải Ly"), this.el("p", "Cành bị gặm chồng lên nhau giữ nước suối. Giữ đập cho hạ lưu rút, hoặc khơi một khe để thượng lưu thoát nước.");
 			for (let [e, t] of [["keep", "Giữ đập · để dòng tự đổi"], ["break", "Khơi khe qua đập"]]) {
 				let n = this.button(t, () => {
@@ -2346,18 +2562,18 @@ var ei = class {
 			}
 			return this.g.chapter.damChoice && this.el("p", "Đã chọn " + (this.g.chapter.damChoice === "keep" ? "giữ đập" : "khơi đập") + ". Tìm hang vừa lộ ra; Lam Tinh lớn cần cuốc sắt."), this.end(), !0;
 		}
-		if (o("L11", 8) && !this.g.chapter.fallsChest) {
+		if (s("L11", 8) && !this.g.chapter.fallsChest) {
 			this.begin("Thác Tơ Bạc");
-			let t = n(e.x, e.z);
-			return oe(this.g.survival.hour) && t ? this.button("Mở rương và đánh thức Trụ Lam", () => {
+			let n = e(t.x, t.z);
+			return Ee(this.g.survival.hour) && n ? this.button("Mở rương và đánh thức Trụ Lam", () => {
 				this.status.textContent = this.g.chapter.openFallsChest(this.c.point()), this.c.save();
-			}) : this.el("p", oe(this.g.survival.hour) ? "Những giọt nước bay ngược lên. Có ánh lam trong hốc đá phía bắc màn nước." : "Một khe đá thấp thoáng sau dòng thác. Hãy trở lại từ 18:00 đến trước 18:30."), this.end(), !0;
+			}) : this.el("p", Ee(this.g.survival.hour) ? "Những giọt nước bay ngược lên. Có ánh lam trong hốc đá phía bắc màn nước." : "Một khe đá thấp thoáng sau dòng thác. Hãy trở lại từ 18:00 đến trước 18:30."), this.end(), !0;
 		}
-		if (o("L12", 5)) return this.begin("Đài quan sát Vọng Phong"), this.el("p", this.g.magic.runes.has("phong") ? "Bạn nhận ra tiếng ấn Phong trong gió núi." : "Gió thổi qua miệng ống kính thành từng nốt. Khép nhật ký và đứng yên cạnh đài năm giây để nghe hết giai điệu."), this.button("Nhìn qua kính ngắm", () => {
+		if (s("L12", 5)) return this.begin("Đài quan sát Vọng Phong"), this.el("p", this.g.magic.runes.has("phong") ? "Bạn nhận ra tiếng ấn Phong trong gió núi." : "Gió thổi qua miệng ống kính thành từng nốt. Khép nhật ký và đứng yên cạnh đài năm giây để nghe hết giai điệu."), this.button("Nhìn qua kính ngắm", () => {
 			let e = this.c.point();
 			this.status.textContent = this.g.chapter.surveySummit(e, this.c.groundAt(e.x, e.z)), this.c.save();
 		}), this.end(), !0;
-		if (o("L10", 7)) {
+		if (s("L10", 7)) {
 			this.begin("Trại Thợ Săn Bỏ Hoang"), this.el("p", this.g.chapter.hunterTrail ? "Tro đã nguội. Bạn đã cất di vật của Khải vào túi truyện." : "Tro đã nguội. Dưới mép lều rách còn một cuốn sổ, một chiếc bùa xương và túi cát đỏ.");
 			let e = this.el("details", "");
 			this.el("summary", "Xem dấu trên thân cây", e), this.el("p", "Ba vết vuốt cắt qua vỏ cây. Phía trên là dấu ấn Hư vẽ bằng tro. Dấu chân sói rời khỏi trại về phía nam.", e);
@@ -2366,24 +2582,25 @@ var ei = class {
 			});
 			return this.g.chapter.hunterTrail && (t.disabled = !0, t.textContent = "Đã ghi vào nhật ký", this.status.textContent = this.g.story.sideDone.has("side:hunter_lost") ? "Khải đã rời hang an toàn." : "Mở bản đồ (M) và chọn Dấu vết Khải để xem cửa hang sói."), this.end(), !0;
 		}
-		if (o("L21", 7)) {
+		if (s("L21", 7)) {
 			this.begin("Cổng Nguyệt");
-			let e = this.g.story.constellationDays, { day: t, hour: n } = this.g.survival, r = Ct(t, n);
-			if (this.el("p", r ? "Ánh trăng xuyên qua vòng đá. Giữa những ngôi sao thấp thoáng bóng Thiên Đảo." : "Các nét khắc nằm im. Hãy trở lại trong đêm trăng tròn, từ 19 giờ đến trước 5 giờ."), r) {
-				let r = [...e].indexOf(gr(t, n)), i = ut(r >= 0 ? r : Math.min(e.size, 2));
+			let e = this.g.story.constellationDays, { day: t, hour: n } = this.g.survival, r = tn(t, n);
+			if (this.el("p", r ? "Ánh trăng xuyên qua vòng đá. Giữa những ngôi sao thấp thoáng bóng Thiên Đảo." : "Hoa văn bạc vẫn sáng dịu, nhưng bên trong vòng đá chỉ là không khí. Hãy trở lại trong đêm trăng tròn, từ 19 giờ đến trước 5 giờ."), r) {
+				let r = [...e].indexOf(pn(t, n)), i = mt(r >= 0 ? r : Math.min(e.size, 2));
 				i.setAttribute("role", "img"), i.setAttribute("aria-label", "Chòm sao hiện giữa Cổng Nguyệt"), i.style.display = "block", i.style.margin = "0 auto", i.style.maxWidth = "100%", this.dialog.append(i);
 			}
+			this.el("p", "Người Gieo Hạt từng dùng cổng này để lên Thiên Đảo. Chỉ đi qua được khi có đủ sáu Hạt Nguyên ở Chương 7."), this.el("p", "Thu hái: Liềm Nguyệt cắt hoa và cỏ ban đêm; rung nhẹ Lê Trắng. Bình Nguyệt dùng hứng nhựa liễu và tách cánh sen lúc 22:00–02:00 đêm trăng tròn. Cuốc sắt khai thác Đá Ánh Trăng."), this.el("small", "Ghi đủ ba chòm sao để học dệt Lụa Nguyệt và chế tác trang phục quý.");
 			let i = this.el("ol", ""), a = () => {
-				i.replaceChildren(), [...e].slice(0, 3).forEach((e, t) => this.el("li", jt[t] + " · đêm " + e, i));
+				i.replaceChildren(), [...e].slice(0, 3).forEach((e, t) => this.el("li", Yt[t] + " · đêm " + e, i));
 			};
 			a();
 			let o = this.button("Ghi chòm sao · " + e.size + "/3", () => {
 				this.status.textContent = this.g.chapter.observeMoon(this.c.point()), a(), o.textContent = "Đã ghi · " + e.size + "/3", o.disabled = !0, this.c.save();
 			});
-			return o.disabled = !r || e.has(gr(t, n)) || e.size >= 3, e.size >= 3 ? this.status.textContent = "Đã ghi đủ ba chòm sao và nhận Lông Vũ Vàng." : r && e.has(gr(t, n)) && (this.status.textContent = "Bạn đã ghi chòm sao đêm nay."), this.end(), !0;
+			return o.disabled = !r || e.has(pn(t, n)) || e.size >= 3, e.size >= 3 ? this.status.textContent = "Đã ghi đủ ba chòm sao và nhận Lông Vũ Vàng." : r && e.has(pn(t, n)) && (this.status.textContent = "Bạn đã ghi chòm sao đêm nay."), this.end(), !0;
 		}
-		if (o("L17", 7)) return this.bells(), !0;
-		if (o("L06", 5)) {
+		if (s("L17", 7)) return this.bells(), !0;
+		if (s("L06", 5)) {
 			this.g.story.completed.has("main:11_second_light") && (this.g.realm.quests.add("clue:f10"), this.c.save()), this.begin("Bàn Hội Đồng");
 			let e = this.g.story;
 			return this.el("p", this.g.chapter.puzzles.solved.has("circle") ? "Ba hốc đá đang đợi ba Mảnh Ấn." : "Bảy phiến đá bao quanh bàn. Bích họa trong Hang Rễ ghi một vòng sinh trưởng."), this.el("p", "Mảnh đã tìm: " + [
@@ -2395,18 +2612,18 @@ var ei = class {
 				this.c.toast(e), this.g.story.dream.active ? this.close() : this.status.textContent = e, this.c.save();
 			}), this.el("p", this.g.chapter.puzzles.solved.has("mural") ? "Bích họa: Mầm → Rễ → Thạch → Thủy → Mầm → Phong → Môn." : "Dấu vết thứ tự nằm trên bích họa trong Hang Rễ Cổ."), this.end(), !0;
 		}
-		if (Math.hypot(e.x - Rn.x, e.z - Rn.z) < 3 && this.g.chapter.puzzles.solved.has("armillary") && !this.g.realm.quests.has("tower:cache")) return this.begin("Rương Mảnh Ấn"), this.button("Mở rương", () => {
+		if (Math.hypot(t.x - fr.x, t.z - fr.z) < 3 && this.g.chapter.puzzles.solved.has("armillary") && !this.g.realm.quests.has("tower:cache")) return this.begin("Rương Mảnh Ấn"), this.button("Mở rương", () => {
 			this.status.textContent = this.g.chapter.openTowerCache(this.c.point()), this.c.save();
 		}), this.end(), !0;
-		if (Math.hypot(e.x - Tn.x, e.z - Tn.z) < 3.2 && this.g.story.journalPages.size >= 4 && !this.g.chapter.treasureClaimed) return this.begin("Rương Lam Ấn"), this.el("p", "Bốn trang ghép thành dấu rương dưới Tháp Canh."), this.button("Mở rương", () => {
-			this.status.textContent = this.g.chapter.claimDiaryChest(this.c.point(), this.c.groundAt(Tn.x, Tn.z)), this.c.save();
+		if (Math.hypot(t.x - Yn.x, t.z - Yn.z) < 3.2 && this.g.story.journalPages.size >= 4 && !this.g.chapter.treasureClaimed) return this.begin("Rương Lam Ấn"), this.el("p", "Bốn trang ghép thành dấu rương dưới Tháp Canh."), this.button("Mở rương", () => {
+			this.status.textContent = this.g.chapter.claimDiaryChest(this.c.point(), this.c.groundAt(Yn.x, Yn.z)), this.c.save();
 		}), this.end(), !0;
-		if (this.g.chapter.atTowerSummit(e, this.c.groundAt(e.x, e.z)) && (this.g.survival.hour >= 19 || this.g.survival.hour < 5)) return this.begin("Hồn Lính Gác"), this.el("p", this.g.story.ghostSeen ? this.g.chapter.puzzles.solved.has("armillary") ? "“Tìm rương ở nơi ánh sáng chạm đất.”" : "“Ta vẫn canh… phía tây nam còn sương.”" : "Một bóng lính xanh nhạt hiện trên đỉnh tháp, mũi giáo hướng về Đầm Lầy Sương Mục."), this.button(this.g.story.ghostSeen ? "✓ Đã ghi lời canh gác" : "Ghi lời canh gác", () => {
+		if (this.g.chapter.atTowerSummit(t, this.c.groundAt(t.x, t.z)) && (this.g.survival.hour >= 19 || this.g.survival.hour < 5)) return this.begin("Hồn Lính Gác"), this.el("p", this.g.story.ghostSeen ? this.g.chapter.puzzles.solved.has("armillary") ? "“Tìm rương ở nơi ánh sáng chạm đất.”" : "“Ta vẫn canh… phía tây nam còn sương.”" : "Một bóng lính xanh nhạt hiện trên đỉnh tháp, mũi giáo hướng về Đầm Lầy Sương Mục."), this.button(this.g.story.ghostSeen ? "✓ Đã ghi lời canh gác" : "Ghi lời canh gác", () => {
 			this.g.story.ghostSeen = !0, this.status.textContent = "Lời canh gác đã được ghi vào nhật ký: “Đầm lầy chưa ngủ.”", this.c.save();
 		}), this.button("Xem Thiên Cầu và lửa hiệu", () => this.armillary()), this.end(), !0;
-		if (this.g.chapter.atTowerSummit(e, this.c.groundAt(e.x, e.z))) return this.armillary(), !0;
-		if (o("L07", 8)) return this.c.toast("Tìm bậc đá phía đông nam. Bấm Space để nhảy lên từng bậc."), !0;
-		let c = [
+		if (this.g.chapter.atTowerSummit(t, this.c.groundAt(t.x, t.z))) return this.armillary(), !0;
+		if (s("L07", 8)) return this.c.toast("Tìm bậc đá phía đông nam. Bấm Space để nhảy lên từng bậc."), !0;
+		let l = [
 			[
 				"L16N",
 				"north",
@@ -2427,9 +2644,9 @@ var ei = class {
 				"west",
 				"đầm lầy"
 			]
-		].find(([e]) => o(e, 9));
-		if (c) {
-			let [e, t, n] = c, r = ke(e), i = e === "L16E" && this.g.story.completed.has("main:11_second_light");
+		].find(([e]) => s(e, 9));
+		if (l) {
+			let [e, t, n] = l, r = d(e), i = e === "L16E" && this.g.story.completed.has("main:11_second_light");
 			this.begin(r.name), this.el("p", i ? "Rễ phong ấn đã rút. Lối sang vùng tiếp theo đã mở." : "Rễ đen quấn quanh cổng. Một lớp sương tím che khuất vùng phía sau.");
 			let a = this.el("img", "");
 			a.src = "/openworld-art/v39/border-vision-" + t + ".png", a.alt = "Ảo ảnh " + n, a.width = 512, a.height = 288, a.style.maxWidth = "100%", a.style.height = "auto", a.style.imageRendering = "pixelated", this.g.story.hints.add(r.id);
@@ -2440,39 +2657,39 @@ var ei = class {
 			};
 			return o(), this.button("Chạm cổng lần nữa", o), this.end(), !0;
 		}
-		if (o("L08", 7)) return this.begin("Gương Hồ"), this.el("p", "Nhìn gương vào ban đêm hoặc dùng Mắt Mạch để thấy bốn phiến trong 60 giây. Nhảy theo thứ tự từ đảo về phía tây. Đêm trăng tròn, vệt sáng trên nước chỉ đúng đường."), this.button("Nhìn mặt gương", () => {
+		if (s("L08", 7)) return this.begin("Gương Hồ"), this.el("p", "Nhìn gương vào ban đêm hoặc dùng Mắt Mạch để thấy bốn phiến trong 60 giây. Nhảy theo thứ tự từ đảo về phía tây. Đêm trăng tròn, vệt sáng trên nước chỉ đúng đường."), this.button("Nhìn mặt gương", () => {
 			let e = this.c.point(), t = this.g.chapter.lookLakeMirror(e, this.c.groundAt(e.x, e.z));
 			this.result(t), t.accepted && (this.c.inspectReflection(), this.close(), this.c.toast(t.message));
 		}), this.end(), !0;
-		let l = Vn.findIndex((t) => Math.hypot(t.x - e.x, t.z - e.z) < 4);
-		if (l >= 0) {
-			let e = Vn[l], t = (t) => this.g.chapter.interactPurifyPillar(l, this.c.point(), this.c.groundAt(e.x, e.z), t);
-			this.begin("Cột Thanh Tẩy " + (l + 1));
+		let u = er.findIndex((e) => Math.hypot(e.x - t.x, e.z - t.z) < 4);
+		if (u >= 0) {
+			let e = er[u], t = (t) => this.g.chapter.interactPurifyPillar(u, this.c.point(), this.c.groundAt(e.x, e.z), t);
+			this.begin("Cột Thanh Tẩy " + (u + 1));
 			let n = this.button("Đốt rễ đen", () => {
 				let e = t("burn");
 				e.accepted && (n.disabled = !0), this.result(e);
 			});
-			n.disabled = this.g.chapter.puzzles.purifyBurned[l];
+			n.disabled = this.g.chapter.puzzles.purifyBurned[u];
 			let r = this.button("Dâng 1 Nhựa Lam", () => {
 				let e = t("offer");
 				e.accepted && (r.disabled = !0), this.result(e);
 			});
-			return r.disabled = this.g.chapter.puzzles.purifyLit[l], this.end(), !0;
+			return r.disabled = this.g.chapter.puzzles.purifyLit[u], this.end(), !0;
 		}
-		if (o("L18", 5)) return this.begin("Giếng Thì Thầm"), this.el("p", "Áp tai xuống thành giếng từ 20:00 đến 04:00 để nghe tiếng vọng từ Linh Mạch."), this.button("Lắng nghe", () => {
+		if (s("L18", 5)) return this.begin("Giếng Thì Thầm"), this.el("p", "Áp tai xuống thành giếng từ 20:00 đến 04:00 để nghe tiếng vọng từ Linh Mạch."), this.button("Lắng nghe", () => {
 			let e = this.g.chapter.hearWell(this.c.point());
-			e.voice >= 0 ? (this.c.wellSound(), this.status.textContent = Wt[e.voice] + " · " + this.g.story.whispers.size + "/7") : this.status.textContent = e.message, this.c.save();
+			e.voice >= 0 ? (this.c.wellSound(), this.status.textContent = pt[e.voice] + " · " + this.g.story.whispers.size + "/7") : this.status.textContent = e.message, this.c.save();
 		}), this.button("Thả 1 Lam Tinh · Xin lời tiên tri", () => {
 			this.status.textContent = this.c.prophecy(), this.c.save();
 		}), this.end(), !0;
-		if (t?.town === "town:origin" && t.name.startsWith("Lão Chài")) return this.begin(t.name), this.el("p", "Nước lặng thì lươn to. Câu cho ta năm cá chép và một cá trê."), this.el("p", "Đã câu: " + this.g.chapter.catches.carp + "/5 cá chép · " + this.g.chapter.catches.catfish + "/1 cá trê."), this.button("Giao cá · nhận cần câu tốt", () => {
+		if (n?.town === "town:origin" && n.name.startsWith("Lão Chài")) return this.begin(n.name), this.el("p", "Nước lặng thì lươn to. Câu cho ta năm cá chép và một cá trê."), this.el("p", "Đã câu: " + this.g.chapter.catches.carp + "/5 cá chép · " + this.g.chapter.catches.catfish + "/1 cá trê."), this.button("Giao cá · nhận cần câu tốt", () => {
 			this.status.textContent = this.g.chapter.deliverFish(this.c.point()), this.c.save();
 		}), this.button("Trao đổi và định cư", () => {
-			this.close(), this.c.trade(t);
+			this.close(), this.c.trade(n);
 		}), this.end(), !0;
-		if (t?.town === "town:origin" && (t.name?.startsWith("Bà Mơ") || t.role === "smith")) {
-			this.begin(t.name ?? "Đồng");
-			let e = t.name?.startsWith("Bà Mơ"), n = e ? {
+		if (n?.town === "town:origin" && (n.name?.startsWith("Bà Mơ") || n.role === "smith")) {
+			this.begin(n.name ?? "Đồng");
+			let e = n.name?.startsWith("Bà Mơ"), t = e ? {
 				blue_bell: 5,
 				mint_leaf: 3
 			} : {
@@ -2480,11 +2697,11 @@ var ei = class {
 				charcoal: 5
 			}, r = e ? "side:herbs" : "side:smith";
 			return this.el("p", e ? "Bà cần 5 Hoa Chuông Lam và 3 lá bạc hà. Bà sẽ dạy con pha thuốc hồi Nguyên khí." : "Mang 10 quặng sắt và 5 than củi. Ta sẽ giúp con mở lò và chăm lại công cụ."), this.button(this.g.story.sideDone.has(r) ? "✓ Đã trao nguyên liệu" : "Trao nguyên liệu", () => {
-				this.g.story.sideDone.has(r) ? this.status.textContent = "Đã nhận phần thưởng." : this.g.activeHomestead.pay(this.g.supplies, n) ? (this.g.chapter.finishSide(r), this.status.textContent = "Đã hoàn tất. Kiến thức được ghi vào nhật ký.", this.c.save()) : this.status.textContent = "Chưa đủ nguyên liệu trong túi.";
+				this.g.story.sideDone.has(r) ? this.status.textContent = "Đã nhận phần thưởng." : this.g.activeHomestead.pay(this.g.supplies, t) ? (this.g.chapter.finishSide(r), this.status.textContent = "Đã hoàn tất. Kiến thức được ghi vào nhật ký.", this.c.save()) : this.status.textContent = "Chưa đủ nguyên liệu trong túi.";
 			}), !e && this.g.story.sideDone.has("side:smith") && this.button("Sửa trang bị · 1 đồng / 10 độ bền", () => {
 				this.status.textContent = this.g.chapter.smithRepair(this.c.point()), this.c.save();
 			}), this.button("Trao đổi và định cư", () => {
-				this.close(), this.c.trade(t);
+				this.close(), this.c.trade(n);
 			}), this.end(), !0;
 		}
 		return !1;
@@ -2521,7 +2738,7 @@ var ei = class {
 			"#ddd2f5"
 		], i = [], a = () => {
 			this.clearTimers(), this.playing = !0;
-			let t = this.generation, n = e.bellFailures >= 3 ? 950 : 650, r = mr[e.bellRound];
+			let t = this.generation, n = e.bellFailures >= 3 ? 950 : 650, r = ei[e.bellRound];
 			this.status.textContent = "Lắng nghe · lượt " + (e.bellRound + 1) + "/3";
 			for (let [e, a] of r.entries()) this.timers.push(window.setTimeout(() => {
 				t === this.generation && this.open && (i[a].classList.add("ringing"), this.c.bell(a), this.timers.push(window.setTimeout(() => i[a].classList.remove("ringing"), n * .65)));
@@ -2585,7 +2802,7 @@ var ei = class {
 			n.replaceChildren();
 			let e = t.crystalBeam().points;
 			for (let i = 0; i < 5; i++) for (let a = 0; a < 5; a++) {
-				let o = ln.findIndex((e) => e.x === a && e.z === i), s = this.button(o >= 0 ? o === 2 && !t.crystalClean ? "Mục" : String(o + 1) + " " + [
+				let o = Pn.findIndex((e) => e.x === a && e.z === i), s = this.button(o >= 0 ? o === 2 && !t.crystalClean ? "Mục" : String(o + 1) + " " + [
 					"↱",
 					"↳",
 					"↲",
@@ -2612,8 +2829,8 @@ var ei = class {
 		this.begin("Vòng Ấn Văn"), this.wheel = !0, this.wheelPair = [], this.wheelButtons = [], this.wheelIndex = 0, this.dialog.classList.add("rune-wheel-dialog"), this.el("p", "Chọn hai ấn, rồi thả Z / LB để thi triển. Chạm Z dùng lại phép gần nhất.");
 		let e = this.el("div", "");
 		e.className = "rune-wheel", e.setAttribute("role", "group"), e.setAttribute("aria-label", "Tám ấn nguyên tố");
-		for (let [t, n] of Object.keys(k).entries()) {
-			let r = k[n], i = this.g.magic.runes.has(n), a = this.button("", () => this.pickRune(t), e), o = this.el("span", "", a);
+		for (let [t, n] of Object.keys(Ot).entries()) {
+			let r = Ot[n], i = this.g.magic.runes.has(n), a = this.button("", () => this.pickRune(t), e), o = this.el("span", "", a);
 			a.className = "rune-wheel-rune", a.disabled = !i, a.setAttribute("aria-label", "Ấn " + r.name + (i ? "" : " · chưa học")), a.setAttribute("aria-pressed", "false"), a.addEventListener("focus", () => {
 				this.wheelIndex = t, this.wheelButtons.forEach((e, n) => e.classList.toggle("pad-target", n === t));
 			}), a.style.left = 50 + 40 * Math.sin(t * Math.PI / 4) + "%", a.style.top = 50 - 40 * Math.cos(t * Math.PI / 4) + "%", o.className = "rune-glyph", o.style.backgroundImage = "url('/openworld-art/chapter-ui/rune-icons" + (i ? "" : "-locked") + ".png')", o.style.backgroundPosition = -32 * t + "px 0", this.el("small", r.name, a), this.wheelButtons.push(a);
@@ -2626,7 +2843,7 @@ var ei = class {
 		let n = this.el("div", "", t);
 		n.className = "chapter-spells";
 		for (let e of this.g.magic.known) {
-			let t = _t[e], r = this.button("", () => {
+			let t = Lt[e], r = this.button("", () => {
 				this.close(), this.c.cast(e);
 			}, n), i = document.createElement("span");
 			i.className = "chapter-spell-icon", i.setAttribute("aria-hidden", "true"), i.style.backgroundPosition = -32 * [
@@ -2642,24 +2859,24 @@ var ei = class {
 		this.updateWheel(), this.end();
 	}
 	pickRune(e) {
-		let t = Object.keys(k)[e];
+		let t = Object.keys(Ot)[e];
 		t && this.g.magic.runes.has(t) && (this.wheelPair.length === 2 && (this.wheelPair = []), this.wheelPair.push(t), this.updateWheel());
 	}
 	updateWheel() {
 		let e = this.wheelPair;
-		if (this.wheelButtons.forEach((t, n) => t.setAttribute("aria-pressed", String(e.includes(Object.keys(k)[n])))), !this.wheelPreview) return;
-		if (this.wheelPreview.replaceChildren(), this.el("strong", e.map((e) => k[e].name).join(" + ") || "Chọn ấn thứ nhất", this.wheelPreview), e.length < 2) {
+		if (this.wheelButtons.forEach((t, n) => t.setAttribute("aria-pressed", String(e.includes(Object.keys(Ot)[n])))), !this.wheelPreview) return;
+		if (this.wheelPreview.replaceChildren(), this.el("strong", e.map((e) => Ot[e].name).join(" + ") || "Chọn ấn thứ nhất", this.wheelPreview), e.length < 2) {
 			this.el("small", e.length ? "Chọn ấn thứ hai" : "Chuột · phím mũi tên · cần trái + A", this.wheelPreview);
 			return;
 		}
 		let t = this.pairSpell();
 		if (t) {
 			let e = this.el("img", "", this.wheelPreview);
-			e.src = yt("seal_" + t), e.alt = _t[t].name, this.el("small", _t[t].name + " · " + _t[t].cost + " khí", this.wheelPreview);
+			e.src = gr("seal_" + t), e.alt = Lt[t].name, this.el("small", Lt[t].name + " · " + Lt[t].cost + " khí", this.wheelPreview);
 		} else this.el("small", "Chưa có công thức · thử ghép mất 4 khí và hai đá ấn", this.wheelPreview);
 	}
 	pairSpell() {
-		return Object.keys(_t).find((e) => [..._t[e].runes].sort().join(":") === [...this.wheelPair].sort().join(":"));
+		return Object.keys(Lt).find((e) => [...Lt[e].runes].sort().join(":") === [...this.wheelPair].sort().join(":"));
 	}
 	releaseWheel() {
 		if (!this.wheel || !this.open) return !1;
@@ -2687,7 +2904,7 @@ var ei = class {
 	}
 };
 // src/openworld/water-view.ts
-function ti(e, t = {
+function Xi(e, t = {
 	x: 0,
 	z: 0
 }, n = 192) {
@@ -2718,7 +2935,7 @@ function ti(e, t = {
 	return null;
 }
 // src/openworld/chapter-buff-hud.ts
-var ni = class {
+var Zi = class {
 	root = document.createElement("div");
 	slots = /* @__PURE__ */ new Map();
 	temperature = null;
@@ -2737,11 +2954,11 @@ var ni = class {
 				continue;
 			}
 			n.element.classList.add("expiring", "expired"), n.time.textContent = "Hết", n.element.style.setProperty("--buff-remaining", "0%");
-			let r = An[t]?.name ?? _t[t]?.name ?? "Hiệu ứng";
+			let r = Ut[t]?.name ?? Lt[t]?.name ?? "Hiệu ứng";
 			n.element.title = r + " · đã hết hiệu lực", n.element.setAttribute("aria-label", n.element.title);
 		}
 		for (let [t, n] of e.magic.buffs) {
-			let e = this.slots.get(t), r = Object.hasOwn(An, t), i = r ? An[t] : _t[t];
+			let e = this.slots.get(t), r = Object.hasOwn(Ut, t), i = r ? Ut[t] : Lt[t];
 			if (!e) {
 				let n = document.createElement("span"), i = document.createElement("img"), a = document.createElement("b");
 				n.className = "chapter-buff";
@@ -2751,7 +2968,7 @@ var ni = class {
 					rot_antidote: 2,
 					honey: 4
 				}[t];
-				i.src = yt(r ? t : "seal_" + t), i.alt = "", n.append(o === void 0 ? i : this.pixelIcon(o), a), this.root.append(n), e = {
+				i.src = gr(r ? t : "seal_" + t), i.alt = "", n.append(o === void 0 ? i : this.pixelIcon(o), a), this.root.append(n), e = {
 					element: n,
 					time: a
 				}, this.slots.set(t, e);
@@ -2775,7 +2992,7 @@ var ni = class {
 	dispose() {
 		this.root.remove(), this.slots.clear();
 	}
-}, ri = class {
+}, Qi = class {
 	game;
 	context;
 	dialog = document.createElement("dialog");
@@ -2788,7 +3005,7 @@ var ni = class {
 	signature = "";
 	page = "journey";
 	moon = document.createElement("span");
-	buffs = new ni();
+	buffs = new Zi();
 	constructor(e, t) {
 		this.game = e, this.context = t, this.dialog.className = "story-dialog", this.dialog.tabIndex = -1, this.dialog.setAttribute("aria-label", "Nhật ký người mang Tàn Lửa"), this.dialog.addEventListener("close", () => {
 			t.pause(this.dialog.open), t.save(), this.dialog.open || this.button.focus();
@@ -2820,15 +3037,15 @@ var ni = class {
 		return r.type = "button", r.onclick = t, r;
 	}
 	renderClues() {
-		let e = this.game, t = ir(e);
+		let e = this.game, t = Wn(e);
 		this.element("p", t.length + "/10 dấu vết đã được ghi lại."), t.length || this.element("p", "Quan sát di vật, đọc bích họa và trò chuyện với những người còn nhớ chuyện cũ.");
 		for (let n of t) {
 			let t = this.element("article", "");
 			t.className = "journal-clue";
 			let r = this.element("img", "", t);
-			if (r.src = yt(n.art), r.alt = "", this.element("h3", n.title, t), this.element("p", n.text, t), n.id === "F7") for (let n of [...e.story.whispers].sort((e, t) => e - t)) this.element("p", Wt[n], t);
+			if (r.src = gr(n.art), r.alt = "", this.element("h3", n.title, t), this.element("p", n.text, t), n.id === "F7") for (let n of [...e.story.whispers].sort((e, t) => e - t)) this.element("p", pt[n], t);
 			this.action("Ghim nơi đã tìm thấy", () => {
-				let t = hn(n.id);
+				let t = Tr(n.id);
 				this.context.toast(e.exploration.addPin(t.x, t.z, n.title) ? "Đã ghim dấu vết." : "Cần đặt chân tới ô đất này hoặc dọn bớt ghim."), this.context.save();
 			}, t);
 		}
@@ -2846,7 +3063,7 @@ var ni = class {
 		this.journal = !1;
 		let r = 0, i = () => {
 			this.dialog.replaceChildren(), this.element("small", "RỪNG KHỞI NGUYÊN");
-			let a = $r(e, this.game.story.completed.has("main:10_heart"));
+			let a = Ji(e, this.game.story.completed.has("main:10_heart"));
 			a && this.dialog.append(a), this.element("h2", e), this.element("p", t[r]).className = "story-dialogue-line";
 			let o = () => {
 				r + 1 < t.length ? (r++, i()) : (n?.(), this.game.progressStory(), this.context.save(), this.close());
@@ -2915,8 +3132,8 @@ var ni = class {
 	update() {
 		let e = this.game;
 		this.mana.hidden = !e.story.hasEmber, this.mana.querySelector("b").textContent = Math.floor(e.magic.mana) + " / " + e.magic.maxMana, this.mana.querySelector("meter").max = e.magic.maxMana, this.mana.querySelector("meter").value = e.magic.mana, !this.banner.hidden && performance.now() > this.bannerUntil && (this.banner.hidden = !0);
-		let t = kt(e.survival.day);
-		this.moon.style.backgroundPosition = -24 * t + "px 0", this.moon.title = this.moon.ariaLabel = Nt[t] + " · chu kỳ 8 ngày", this.buffs.update(e);
+		let t = ri(e.survival.day);
+		this.moon.style.backgroundPosition = -24 * t + "px 0", this.moon.title = this.moon.ariaLabel = yt[t] + " · chu kỳ 8 ngày", this.buffs.update(e);
 		let n = [
 			e.story.events.size,
 			e.story.completed.size,
@@ -2925,7 +3142,7 @@ var ni = class {
 			e.magic.runes.size,
 			e.story.sideDone.size,
 			e.story.shards.size,
-			ir(e).length
+			Wn(e).length
 		].join(":");
 		n !== this.signature && (this.signature = n, this.open && this.journal && this.render());
 	}
@@ -2944,32 +3161,32 @@ var ni = class {
 		}, t).setAttribute("aria-pressed", String(this.page === e));
 		if (this.page === "journey") {
 			e.story.migrated && (this.element("p", "Rừng đã thay đổi. Hành trang và mái nhà cũ vẫn ở đây.").className = "story-note"), e.tutorial.current && (this.element("p", "Trước khi lên đường: " + e.tutorial.current.title + ". Các dấu vết bạn đã tìm thấy vẫn được ghi nhớ.").className = "story-note");
-			for (let t of dt) {
+			for (let t of cn) {
 				let n = e.story.completed.has(t.id);
 				if (!n && !e.story.available.includes(t)) continue;
 				let r = this.element("article", "");
 				if (this.element("h3", (n ? "✓ " : "◇ ") + t.title, r), this.element("p", t.text, r), !n) {
-					let e = ke(t.target);
+					let e = d(t.target);
 					this.element("small", "Hướng ghi trong nhật ký: " + e.name + " (" + e.x + ", " + e.z + ")", r);
 				}
 			}
 			this.element("h3", "Những chuyện trong rừng");
-			for (let t of lr) {
+			for (let t of gt) {
 				let n = this.element("article", "");
 				if (this.element("h3", (e.story.sideDone.has(t.id) ? "✓ " : "◇ ") + t.title, n), this.element("p", t.text, n), t.id === "side:hunter_lost" && e.chapter.hunterTrail && (this.element("p", "Trang cuối của Khải: “Nếu tìm chiếc cung này, hãy lần sang sườn đông Đồi Sói.”", n), this.element("small", e.story.sideDone.has(t.id) ? "Khải đã được cứu." : "Cửa hang sói · (270, 300)", n)), t.id === "side:petrified" && e.story.petrified.size) {
 					let t = this.element("details", "", n);
-					this.element("summary", "Ký ức Đêm Tàn Lửa · " + e.story.petrified.size + "/5", t), sn.forEach((n, r) => {
-						e.story.petrified.has(r) && t.append(fn(r));
+					this.element("summary", "Ký ức Đêm Tàn Lửa · " + e.story.petrified.size + "/5", t), Ir.forEach((n, r) => {
+						e.story.petrified.has(r) && t.append(Ur(r));
 					});
 				}
-				t.id === "side:moongate" && Array.from(e.story.constellationDays).slice(0, 3).forEach((e, t) => this.element("p", jt[t] + " · đêm " + e, n));
+				t.id === "side:moongate" && Array.from(e.story.constellationDays).slice(0, 3).forEach((e, t) => this.element("p", Yt[t] + " · đêm " + e, n));
 			}
 			e.story.current || this.element("p", "Đã có một nơi để trở về. Trong giấc ngủ, tiếng chuông vẫn vọng từ phía bắc.");
 		} else if (this.page === "clues") this.renderClues();
 		else if (this.page === "world") this.renderWorldMap();
 		else if (this.page === "places") {
-			this.element("p", e.story.discovered.size + " / " + Xe.length + " địa điểm đã đặt chân tới.");
-			for (let t of Xe) if (e.story.discovered.has(t.id)) {
+			this.element("p", e.story.discovered.size + " / " + _.length + " địa điểm đã đặt chân tới.");
+			for (let t of _) if (e.story.discovered.has(t.id)) {
 				let n = this.element("article", "");
 				this.element("h3", t.name, n), this.element("small", t.x + ", " + t.z, n);
 				let r = this.element("a", "Tra trong bách khoa", n);
@@ -2978,9 +3195,9 @@ var ni = class {
 				}, n);
 			}
 		} else {
-			this.element("p", Nt[kt(e.survival.day)] + " · Ngày " + e.survival.day), this.element("h3", e.story.hasEmber ? "✧ Tàn Lửa · Cảm Mạch" : "Một ngọn lửa đang chờ"), this.element("p", e.story.hasEmber ? "Vật phẩm cốt truyện · giữ lại khi gục ngã. Ban đêm nhìn thấy Linh Mạch nối Đèn Hiệu với rừng." : "Tìm đọc bia Ấn Văn bên Đèn Hiệu."), e.chapter.meadowInsight && this.element("p", "Cảm ngộ Đồng Hoa · tốc độ học Ấn Văn +10%.");
-			for (let t of e.magic.runes) if (Object.hasOwn(k, t)) {
-				let e = k[t];
+			this.element("p", yt[ri(e.survival.day)] + " · Ngày " + e.survival.day), this.element("h3", e.story.hasEmber ? "✧ Tàn Lửa · Cảm Mạch" : "Một ngọn lửa đang chờ"), this.element("p", e.story.hasEmber ? "Vật phẩm cốt truyện · giữ lại khi gục ngã. Ban đêm nhìn thấy Linh Mạch nối Đèn Hiệu với rừng." : "Tìm đọc bia Ấn Văn bên Đèn Hiệu."), e.chapter.meadowInsight && this.element("p", "Cảm ngộ Đồng Hoa · tốc độ học Ấn Văn +10%.");
+			for (let t of e.magic.runes) if (Object.hasOwn(Ot, t)) {
+				let e = Ot[t];
 				this.element("h3", e.glyph + " · Ấn " + e.name);
 			}
 			this.element("p", "Cân Bằng Mạch · " + Math.round(e.story.leyBalance) + "/100. Trăng ngày 5–6: phép +10%; ngày 7–8: phép +25%."), this.element("small", "Ấn Văn: rune + môi chất + vật dẫn. Cần hiểu công thức trước khi thi triển.");
@@ -2990,15 +3207,15 @@ var ni = class {
 	dispose() {
 		this.dialog.remove(), this.button.remove(), this.mana.remove(), this.banner.remove(), this.moon.remove(), this.buffs.dispose();
 	}
-}, ii = class {
-	root = new _();
+}, $i = class {
+	root = new n();
 	field;
 	sites = [];
 	views = /* @__PURE__ */ new Map();
 	region = "";
 	elapsed = 0;
 	constructor(e) {
-		this.field = new pe(e);
+		this.field = new de(e);
 	}
 	nearby(e) {
 		return this.sites.find((t) => Math.hypot(t.x - e.x, t.z - e.z) < 4);
@@ -3006,51 +3223,51 @@ var ni = class {
 	clearAt(e, t) {
 		return this.sites.some((n) => Math.hypot(n.x - e, n.z - t) < 5);
 	}
-	update(e, t, n, r = 0) {
+	update(e, t, r, i = 0) {
 		if (this.root.visible = t, !t) return;
-		this.elapsed += r;
-		let i = Math.floor(e.x / 48) + ":" + Math.floor(e.z / 48) + ":" + n.size;
-		if (this.region !== i) {
-			this.region = i;
+		this.elapsed += i;
+		let a = Math.floor(e.x / 48) + ":" + Math.floor(e.z / 48) + ":" + r.size;
+		if (this.region !== a) {
+			this.region = a;
 			let t = new Map(this.field.around(e.x, e.z).map((e) => [e.id, e]));
-			for (let r of n.values()) Math.abs(r.x - e.x) < 512 && Math.abs(r.z - e.z) < 512 && t.set(r.id, r);
+			for (let n of r.values()) Math.abs(n.x - e.x) < 512 && Math.abs(n.z - e.z) < 512 && t.set(n.id, n);
 			this.sites = [...t.values()];
-			let r = new Set(this.sites.map((e) => e.id));
-			for (let [e, t] of this.views) r.has(e) || (this.release(t), this.views.delete(e));
+			let i = new Set(this.sites.map((e) => e.id));
+			for (let [e, t] of this.views) i.has(e) || (this.release(t), this.views.delete(e));
 			for (let e of this.sites) if (!this.views.has(e.id)) {
-				let t = new _();
+				let t = new n();
 				if (t.position.set(e.x, e.y, e.z), e.kind === "waystone") {
-					t.add(Mt(), At());
-					let e = new D(new we(1.91, 2, 32), new C({
+					t.add(Et(), _t());
+					let e = new k(new he(1.91, 2, 32), new j({
 						color: "#9ff3ec",
 						transparent: !0,
 						opacity: .7,
 						depthWrite: !1
 					}));
 					e.rotation.x = -Math.PI / 2, e.position.y = .08, e.name = "activation-ring", t.add(e);
-				} else t.add(Pt("valley-old-well", 4.2));
+				} else t.add(tr("valley-old-well", 4.2));
 				this.root.add(t), this.views.set(e.id, t);
 			}
 		}
 		for (let [e, t] of this.views) {
-			let r = t.getObjectByName("waystone-crystal");
-			if (r) {
-				let i = n.has(e);
-				r.userData.waystoneActive.value = +!!i, r.material.emissive.set(i ? "#9ff3ec" : "#8aa4a8"), r.material.emissiveIntensity = i ? 1 : .2, r.quaternion.copy(ft()), r.material.map && (r.material.map.offset.x = (i ? Math.floor(this.elapsed * 8) % 8 : 0) / 8), r.position.y = i ? 1.95 + Math.sin(this.elapsed * 2) * .075 : 1.9, t.getObjectByName("activation-ring").visible = i;
+			let n = t.getObjectByName("waystone-crystal");
+			if (n) {
+				let i = r.has(e);
+				n.userData.waystoneActive.value = +!!i, n.material.emissive.set(i ? "#9ff3ec" : "#8aa4a8"), n.material.emissiveIntensity = i ? 1 : .2, n.quaternion.copy(it()), n.material.map && (n.material.map.offset.x = (i ? Math.floor(this.elapsed * 8) % 8 : 0) / 8), n.position.y = i ? 1.95 + Math.sin(this.elapsed * 2) * .075 : 1.9, t.getObjectByName("activation-ring").visible = i;
 			}
 		}
 	}
 	release(e) {
 		e.traverse((e) => {
-			e instanceof y && e.material.dispose(), e instanceof D && (e.geometry.dispose(), mt(e.material));
+			e instanceof x && e.material.dispose(), e instanceof k && (e.geometry.dispose(), ir(e.material));
 		}), e.removeFromParent();
 	}
 	dispose() {
 		for (let e of this.views.values()) this.release(e);
 		this.root.removeFromParent();
 	}
-}, ai = class {
-	root = new _();
+}, ea = class {
+	root = new n();
 	views = /* @__PURE__ */ new Map();
 	update(e, t) {
 		this.root.visible = t;
@@ -3058,7 +3275,7 @@ var ni = class {
 		for (let [e, t] of this.views) n.has(e) || (t.geometry.dispose(), t.material.dispose(), t.removeFromParent(), this.views.delete(e));
 		for (let t of e) {
 			let e = this.views.get(t.id);
-			e || (e = new D(t.kind === "blast" ? new we(3.25, 3.5, 40) : new r(.24, 0), new C({
+			e || (e = new k(t.kind === "blast" ? new he(3.25, 3.5, 40) : new ae(.24, 0), new j({
 				color: t.kind === "blast" ? "#ff9b3f" : "#d49bff",
 				transparent: !0,
 				opacity: .85,
@@ -3071,13 +3288,13 @@ var ni = class {
 		for (let e of this.views.values()) e.geometry.dispose(), e.material.dispose();
 		this.views.clear(), this.root.removeFromParent();
 	}
-}, oi = class {
-	root = new _();
+}, ta = class {
+	root = new n();
 	bobber;
 	line;
 	time = 0;
 	constructor() {
-		this.bobber = new D(new Ie(.14, .24, .14), new C({ color: "#f4b35b" })), this.line = new g(new Ee().setFromPoints([new h(), new h()]), new Ve({
+		this.bobber = new k(new De(.14, .24, .14), new j({ color: "#f4b35b" })), this.line = new se(new Fe().setFromPoints([new S(), new S()]), new D({
 			color: "#e1d7a9",
 			transparent: !0,
 			opacity: .8
@@ -3093,11 +3310,61 @@ var ni = class {
 		this.bobber.geometry.dispose(), this.bobber.material.dispose(), this.line.geometry.dispose(), this.line.material.dispose(), this.root.removeFromParent();
 	}
 };
+// src/openworld/stock-ledger-view.ts
+function na(e, t = "Kho lãnh địa") {
+	let n = document.createElement("details"), r = document.createElement("summary");
+	r.textContent = "Sổ thu–chi · " + t, n.append(r);
+	let i = document.createElement("p");
+	i.textContent = "Nhập / xuất thực tế trong 7 ngày gần nhất. Xuất gồm sử dụng, chuyển đi và thực phẩm hết hạn; số dư ban đầu không tính là sản lượng.", n.append(i);
+	let a = document.createElement("select");
+	a.setAttribute("aria-label", "Ngày xem sổ " + t);
+	for (let t = e.day; t >= Math.max(1, e.day - 6); t--) a.add(new Option("Ngày " + t + (t === e.day ? " · hôm nay" : ""), String(t)));
+	let o = document.createElement("div");
+	o.className = "stock-ledger-report", o.setAttribute("aria-live", "polite"), n.append(a, o);
+	let s = () => {
+		o.replaceChildren();
+		let n = Number(a.value), r = e.snapshot().days.find((e) => e.day === n)?.items ?? {}, i = Object.entries(r).filter(([, e]) => e.received || e.spent).sort(([e], [t]) => N[e].localeCompare(N[t], "vi"));
+		if (!i.length) {
+			let e = document.createElement("p");
+			e.textContent = "Chưa ghi nhận hàng nhập hoặc xuất trong ngày này.", o.append(e);
+			return;
+		}
+		let s = document.createElement("table"), c = document.createElement("caption");
+		c.textContent = t + " · ngày " + n, s.append(c);
+		let l = document.createElement("thead"), u = document.createElement("tr");
+		for (let e of [
+			"Vật phẩm",
+			"Nhập",
+			"Xuất",
+			"Chênh lệch"
+		]) {
+			let t = document.createElement("th");
+			t.scope = "col", t.textContent = e, u.append(t);
+		}
+		l.append(u), s.append(l);
+		let d = document.createElement("tbody");
+		for (let [e, t] of i) {
+			let n = document.createElement("tr"), r = document.createElement("th");
+			r.scope = "row", r.textContent = N[e], n.append(r);
+			for (let e of [
+				t.received,
+				t.spent,
+				t.received - t.spent
+			]) {
+				let t = document.createElement("td");
+				t.textContent = String(e), n.append(t);
+			}
+			d.append(n);
+		}
+		s.append(d), o.append(s);
+	};
+	return a.onchange = s, s(), n;
+}
 // src/openworld/town-trade.ts
-function si(e, t, n) {
+function ra(e, t, n) {
 	let r = 0;
 	for (let t of e) r = Math.imul(r, 31) + t.charCodeAt(0);
-	let i = m(x(20261125, Math.round(t), Math.round(n), r)), a = [
+	let i = ee(c(20261125, Math.round(t), Math.round(n), r)), a = [
 		["wood", 1],
 		["stone", 1],
 		["fiber", 1],
@@ -3120,28 +3387,39 @@ function si(e, t, n) {
 	}));
 }
 // src/openworld/realm-panel.ts
-var ci = [
+var ia = [
 	"Tiền đồn",
 	"Thôn",
 	"Làng",
 	"Thị trấn",
 	"Thành"
-], li = class {
+], aa = class {
 	session;
 	save;
 	close;
 	toast;
 	nearby;
+	constructionWorld;
+	workAnimation;
+	startWork;
+	activeTab = "overview";
+	panes = /* @__PURE__ */ new Map();
+	buildTimer = null;
+	stopBuild() {
+		this.buildTimer !== null && clearInterval(this.buildTimer), this.buildTimer = null;
+	}
 	dialog = document.createElement("dialog");
 	npc = null;
-	constructor(e, t, n, r, i = () => []) {
-		this.session = e, this.save = t, this.close = n, this.toast = r, this.nearby = i, this.dialog.className = "realm-dialog", this.dialog.setAttribute("aria-label", "Cư dân và lãnh địa"), document.body.appendChild(this.dialog), this.dialog.addEventListener("close", n);
+	constructor(e, t, n, r, i = () => [], a, o, s) {
+		this.session = e, this.save = t, this.close = n, this.toast = r, this.nearby = i, this.constructionWorld = a, this.workAnimation = o, this.startWork = s, this.dialog.className = "realm-dialog", this.dialog.setAttribute("aria-label", "Cư dân và lãnh địa"), document.body.appendChild(this.dialog), this.dialog.addEventListener("close", () => {
+			this.stopBuild(), n();
+		});
 	}
 	get open() {
 		return this.dialog.open;
 	}
-	show(e) {
-		this.npc = e, this.render(), this.dialog.showModal();
+	show(e, t) {
+		this.npc = e, t && (this.activeTab = t), this.render(), this.dialog.showModal(), this.dialog.querySelector("[role=\"tab\"][aria-selected=\"true\"]")?.focus();
 	}
 	hide() {
 		this.dialog.close();
@@ -3155,51 +3433,47 @@ var ci = [
 	}
 	pay = (e) => this.session.activeHomestead.pay(this.session.supplies, e);
 	beds() {
-		return [this.session.homestead, ...this.session.realm.owned.map((e) => e.home)].reduce((e, t) => e + t.interior.objects.filter((e) => e.kind === "bed").length, 0);
+		return this.session.townBeds;
 	}
 	service(e) {
 		let t = this.session, n = t.realm, r = document.createElement("section");
 		r.className = "realm-shop", this.dialog.append(r);
 		let i = document.createElement("p");
-		i.textContent = e === "livestock" ? `Trại đang nuôi ${n.livestock.chicken} gà và ${n.livestock.pig} lợn thuộc về bạn. Tối đa 24 con; bản lưu giữ quyền sở hữu.` : e === "fertilizer" ? "Phân ủ là vật phẩm trong túi. Dùng khi đứng trên ô trồng để tăng 15% sinh trưởng. Có thể tự ủ tại bể ngâm." : "Hàng có hạn mức mỗi ngày. Giá ghi cho toàn bộ số lượng; trang bị mua mới có đầy đủ độ bền.", r.append(i);
-		for (let n of vn[e] ?? []) {
+		i.textContent = e === "livestock" ? `Trại đang nuôi ${n.livestock.chicken} gà và ${n.livestock.pig} lợn thuộc về bạn. Tối đa 24 con; bản lưu giữ quyền sở hữu.` : e === "fertilizer" ? "Phân ủ là vật phẩm trong túi. Dùng trên luống để rút ngắn thời gian sinh trưởng. Mỗi vụ bón một lần; có thể tự ủ tại bể ủ." : "Hàng có hạn mức mỗi ngày. Giá ghi cho toàn bộ số lượng; trang bị mua mới có đầy đủ độ bền.", r.append(i);
+		for (let n of Hn[e] ?? []) {
 			let i = document.createElement("article");
 			i.className = "realm-shop-row";
 			let a = document.createElement("img");
-			a.alt = "", a.width = a.height = 48, a.src = yt(n.kind === "livestock" ? n.id === "chicken" ? "village_chicken" : "village_pig" : n.id);
+			a.alt = "", a.width = a.height = 48, a.src = gr(n.kind === "livestock" ? n.id === "chicken" ? "village_chicken" : "village_pig" : n.id);
 			let o = document.createElement("strong");
-			o.textContent = In(n) + " ×" + n.amount, i.append(a, o), this.button(i, "Mua · " + n.price + " đồng", () => Wn(t, e, n.id)), r.append(i);
+			o.textContent = dr(n) + " ×" + n.amount, i.append(a, o), this.button(i, "Mua · " + n.price + " đồng", () => Sr(t, e, n.id)), r.append(i);
 		}
-		if (e === "medicine" && this.button(r, "Khám và chữa trị · 20 đồng", () => t.dead ? "Cần hồi sinh trước." : t.hp >= t.survival.maxHp && t.poisonRemaining <= 0 ? "Bạn đang khỏe mạnh." : n.wallet < 20 ? "Cần 20 đồng." : (n.wallet -= 20, t.hp = t.survival.maxHp, t.poisonRemaining = 0, "Đã chữa lành và giải độc.")), e === "bounty") for (let e of pn) {
+		if (e === "medicine" && this.button(r, "Khám và chữa trị · 20 đồng", () => t.dead ? "Cần hồi sinh trước." : t.hp >= t.survival.maxHp && t.poisonRemaining <= 0 ? "Bạn đang khỏe mạnh." : n.wallet < 20 ? "Cần 20 đồng." : (n.wallet -= 20, t.hp = t.survival.maxHp, t.poisonRemaining = 0, "Đã chữa lành và giải độc.")), e === "bounty") for (let e of Ln) {
 			let i = document.createElement("article"), a = n.quests.has("village:bounty:" + t.survival.day + ":" + e.id), o = document.createElement("p");
-			o.textContent = e.name + " · " + Object.entries(e.cost).map(([e, t]) => t + " " + A[e]).join(", ") + " → " + e.coins + " đồng · " + e.rep + " uy tín", i.append(o);
-			let s = this.button(i, a ? "Đã nhận thưởng hôm nay" : "Giao vật phẩm · nhận thưởng", () => wn(t, e.id));
+			o.textContent = e.name + " · " + Object.entries(e.cost).map(([e, t]) => t + " " + N[e]).join(", ") + " → " + e.coins + " đồng · " + e.rep + " uy tín", i.append(o);
+			let s = this.button(i, a ? "Đã nhận thưởng hôm nay" : "Giao vật phẩm · nhận thưởng", () => Jn(t, e.id));
 			s.disabled = a, r.append(i);
 		}
 		if (e === "warehouse") {
 			i.textContent = "Kho gửi riêng của bạn tại Bến Lau. Dùng được trước khi lập lãnh địa; vật phẩm được giữ trong bản lưu.";
-			let e = document.createElement("select");
-			e.setAttribute("aria-label", "Chọn vật phẩm gửi kho");
-			for (let [r, i] of Object.entries(A)) {
-				let a = t.activeHomestead.stock(t.supplies)[r], o = n.stock[r] ?? 0;
-				(a || o) && e.add(new Option(i + " · túi " + a + " · kho " + o, r));
+			let e = document.createElement("p"), a = t.villageAgriculture;
+			e.textContent = "Kho công cộng Bến Lau (tài sản làng): " + Object.entries(a.realm.stock).filter(([, e]) => e > 0).slice(0, 16).map(([e, t]) => (N[e] ?? e) + " " + t).join(" · ") + " · " + a.farm.plots.size + " luống, " + a.husbandry.animals.size + " vật nuôi.", e.textContent += " · " + a.realm.residents.filter((e) => e.role === "guard").length + " vệ binh · " + t.publicStaffedTowers.length + " chòi có người trực.", r.append(e, na(a.realm.stockLedger, "Kho công cộng Bến Lau"));
+			let o = document.createElement("select");
+			o.setAttribute("aria-label", "Vật tư tiếp tế Bến Lau");
+			for (let e of Tt) o.add(new Option(N[e] + " · túi " + t.activeHomestead.stock(t.supplies)[e], e));
+			r.append(o), this.button(r, "Tiếp tế 5 cho làng", () => t.donateVillageStock(o.value, 5));
+			let s = document.createElement("select");
+			s.setAttribute("aria-label", "Chọn vật phẩm gửi kho");
+			for (let [e, r] of Object.entries(N)) {
+				let i = t.activeHomestead.stock(t.supplies)[e], a = n.stock[e] ?? 0;
+				(i || a) && s.add(new Option(r + " · túi " + i + " · kho " + a, e));
 			}
-			r.append(e);
-			for (let i of [!0, !1]) this.button(r, i ? "Gửi tối đa 10" : "Rút tối đa 10", () => {
-				let r = e.value;
-				if (!Object.hasOwn(A, r)) return "Chọn một vật phẩm.";
-				let a = i ? Math.min(10, t.activeHomestead.stock(t.supplies)[r]) : Math.min(10, n.stock[r] ?? 0, t.inventoryRoom(r));
-				if (!a) return i ? "Túi không có hàng." : "Kho trống hoặc túi đầy.";
-				if (i) {
-					if (!this.pay({ [r]: a })) return "Không đủ vật phẩm.";
-					n.stock[r] = (n.stock[r] ?? 0) + a;
-				} else n.stock[r] -= a, t.activeHomestead.add(t.supplies, r, a);
-				return "Đã chuyển " + a + " " + A[r] + ".";
-			});
+			r.append(s);
+			for (let e of [!0, !1]) this.button(r, e ? "Gửi tối đa 10" : "Rút tối đa 10", () => t.transferTownStock(s.value, 10, e));
 			for (let [e, i] of [[!1, t.survival.gear], [!0, n.gearStorage]]) {
 				let a = document.createElement("select");
 				a.setAttribute("aria-label", e ? "Trang bị trong kho" : "Trang bị trong túi");
-				for (let e of i) a.add(new Option(j[e.id].name + " · bền " + e.durability, e.uid));
+				for (let e of i) a.add(new Option(P[e.id].name + " · bền " + e.durability, e.uid));
 				r.append(a), this.button(r, e ? "Rút trang bị" : "Gửi trang bị", () => {
 					let r = i.find((e) => e.uid === a.value);
 					if (!r) return "Chọn trang bị.";
@@ -3212,38 +3486,298 @@ var ci = [
 						if (n.gearStorage.length >= 50) return "Kho đã đủ 50 trang bị.";
 						t.survival.gear.splice(t.survival.gear.indexOf(r), 1), n.gearStorage.push(r);
 					}
-					return "Đã chuyển " + j[r.id].name + ".";
+					return "Đã chuyển " + P[r.id].name + ".";
 				});
 			}
 		}
 	}
+	section(e) {
+		let t = document.createElement("section");
+		return t.id = "realm-pane-" + e, t.setAttribute("role", "tabpanel"), t.setAttribute("aria-labelledby", "realm-tab-" + e), t.hidden = e !== this.activeTab, this.panes.set(e, t), this.dialog.append(t), t;
+	}
+	selectTab(e, t = !1) {
+		this.buildTimer !== null && this.save(), this.stopBuild(), this.activeTab = e;
+		for (let [t, n] of this.panes) n.hidden = t !== e;
+		for (let n of this.dialog.querySelectorAll("[role=tab]")) {
+			let r = n.dataset.realmTab === e;
+			n.setAttribute("aria-selected", String(r)), n.tabIndex = r ? 0 : -1, r && t && n.focus();
+		}
+	}
+	tabs() {
+		let e = document.createElement("nav");
+		e.className = "realm-tabs", e.setAttribute("role", "tablist"), e.setAttribute("aria-label", "Quản lý lãnh địa");
+		let t = Object.keys(Ni);
+		for (let n of t) {
+			let r = document.createElement("button");
+			r.id = "realm-tab-" + n, r.textContent = Ni[n], r.dataset.realmTab = n, r.setAttribute("role", "tab"), r.setAttribute("aria-controls", "realm-pane-" + n), r.onclick = () => this.selectTab(n), r.onkeydown = (e) => {
+				let r = t.indexOf(n), i = e.key === "ArrowRight" ? t[(r + 1) % t.length] : e.key === "ArrowLeft" ? t[(r + t.length - 1) % t.length] : e.key === "Home" ? t[0] : e.key === "End" ? t.at(-1) : void 0;
+				i && (e.preventDefault(), this.selectTab(i, !0));
+			}, e.append(r);
+		}
+		this.dialog.append(e);
+	}
+	market(e = !1) {
+		let t = this.session, n = t.realm;
+		if (!t.nearbyMarket) {
+			if (e) {
+				let e = this.section("market");
+				e.textContent = "Đến gần chợ để giao dịch hàng kho. " + t.merchantVisit.notice;
+				for (let t of n.market.ledger) {
+					let n = document.createElement("p");
+					n.textContent = "Ngày " + t.day + " · " + (N[t.item] ?? t.item) + " ×" + Math.abs(t.amount) + " · " + (t.coins >= 0 ? "+" : "") + t.coins + " đồng", e.append(n);
+				}
+				n.market.ledger.length || e.append(document.createTextNode(" Chưa có giao dịch."));
+			}
+			return;
+		}
+		let r = e ? this.section("market") : document.createElement("section"), i = document.createElement("h3"), a = document.createElement("p");
+		i.textContent = "Chợ · bán hàng kho", a.textContent = t.merchantVisit.notice + " Thu mua tối đa 30 mỗi loại/ngày. Giữ hai bữa tối dự phòng; xu vào ngân khố (" + n.treasury + " đồng).", r.append(i, a);
+		let o = document.createElement("select");
+		o.setAttribute("aria-label", "Nông sản trong kho để bán");
+		for (let [e, r] of Object.entries(jt)) o.add(new Option(N[e] + " · kho " + (n.stock[e] ?? 0) + " · " + r + " đồng/món · còn mua " + n.market.remaining(t.survival.day, e), e));
+		r.append(o);
+		for (let e of [
+			1,
+			5,
+			10
+		]) this.button(r, "Bán " + e, () => t.sellFarmSurplus(o.value, e));
+		this.button(r, "Bản vẽ nhà gỗ · 200 xu kho", () => t.buyMarketBlueprint("cabin")), this.button(r, "Bản vẽ nhà đá · 450 xu kho", () => t.buyMarketBlueprint("stone_house")), this.button(r, "Bản vẽ Nhà Lãnh địa · 800 xu kho", () => t.buyMarketBlueprint("manor_house"));
+		let s = document.createElement("details"), c = document.createElement("summary");
+		c.textContent = "Sổ giao thương · " + n.market.ledger.length + " giao dịch gần nhất", s.append(c);
+		for (let e of n.market.ledger) {
+			let t = document.createElement("p");
+			t.textContent = "Ngày " + e.day + " · " + (e.item.startsWith("blueprint:") ? e.item.endsWith("cabin") ? "Bản vẽ nhà gỗ" : e.item.endsWith("manor_house") ? "Bản vẽ Nhà Lãnh địa" : "Bản vẽ nhà đá" : N[e.item] ?? e.item) + " ×" + Math.abs(e.amount) + " · " + (e.coins >= 0 ? "+" : "") + e.coins + " đồng", s.append(t);
+		}
+		if (r.append(s), !t.merchantVisit.open) for (let e of r.querySelectorAll("button,select")) e.disabled = !0;
+		this.dialog.append(r);
+	}
 	render() {
+		this.stopBuild();
 		let e = this.session, t = e.realm;
-		this.dialog.replaceChildren();
+		this.panes.clear(), this.dialog.replaceChildren();
 		let n = document.createElement("h2");
 		n.textContent = this.npc?.name ?? (t.name || "Lãnh địa của bạn"), this.dialog.appendChild(n);
 		let r = document.createElement("p");
-		if (r.textContent = `${t.wallet} đồng · Uy tín ${t.reputation}/100 · ${t.level ? ci[t.level - 1] : "Chưa lập lãnh địa"} · ${t.residents.length}/${this.beds() * 2} cư dân`, this.dialog.appendChild(r), this.npc?.service) {
-			this.service(this.npc.service), this.button(this.dialog, "Đóng · Esc", () => (this.hide(), ""));
+		if (r.textContent = `${t.wallet} đồng · Uy tín ${t.reputation}/100 · ${t.level ? ia[t.level - 1] : "Chưa lập lãnh địa"} · ${t.residents.length}/${this.beds()} cư dân`, this.dialog.appendChild(r), this.npc?.service) {
+			this.market(), this.service(this.npc.service), this.button(this.dialog, "Sổ làng và nông trại", () => (this.npc = null, "")), this.button(this.dialog, "Đóng · Esc", () => (this.hide(), ""));
 			return;
 		}
-		let i = document.createElement("section"), a = document.createElement("strong"), o = document.createElement("div"), s = document.createElement("span"), c = document.createElement("p");
-		i.className = "realm-ley", a.textContent = "Cân Bằng Mạch", o.className = "realm-ley-bar", o.setAttribute("role", "meter"), o.setAttribute("aria-label", "Cân Bằng Mạch"), o.setAttribute("aria-valuemin", "0"), o.setAttribute("aria-valuemax", "100"), o.setAttribute("aria-valuenow", String(Math.round(e.story.leyBalance))), o.style.setProperty("--ley-value", e.story.leyBalance + "%"), s.textContent = Math.round(e.story.leyBalance) + "/100 · " + (e.story.leyBalance > 70 ? "Rừng khỏe mạnh" : e.story.leyBalance < 30 ? "Mạch suy yếu" : "Đang ổn định"), c.textContent = e.structures.filter((e) => e.kind === "rune_pillar").length + " Trụ Ấn Làng · Dâng Vụn Lam Tinh tại trụ để bồi hoàn cho rừng. Người Chăm Mạch giúp giữ cân bằng mỗi ngày có đủ lương thực.", i.append(a, o, s, c), this.dialog.append(i);
-		let l = this.nearby();
-		if (l.length > 1) {
+		t.stockLedger.setDay(e.survival.day), e.villageAgriculture.realm.stockLedger.setDay(e.survival.day), this.tabs();
+		let i = this.section("overview"), a = this.section("stock"), o = this.section("people"), s = document.createElement("p");
+		s.textContent = "Bảo quản kho: " + (e.foodPreservation === .25 ? "Hầm Nhà Lãnh địa · lâu gấp4" : e.foodPreservation === .5 ? "Kho trung tâm · lâu gấp2" : "Thông thường") + ". Dùng lô cũ trước; tuổi hàng được lưu.", a.append(s, na(t.stockLedger));
+		let c = document.createElement("p");
+		c.textContent = "Gửi/rút vật phẩm tại kho trung tâm ngoài trời, trong 8 bước và cùng bậc đất. Kho gửi riêng tại Bến Lau dùng chung kho lãnh địa của bạn; kho công cộng của làng là tài sản riêng.", a.append(c);
+		let l = Object.entries(t.stock).map(([n, r]) => ({
+			id: n,
+			n: r,
+			days: t.foodStorage.remainingDays(n, e.foodPreservation)
+		})).filter((e) => e.n > 0 && e.days !== null && e.days <= 2).sort((e, t) => e.days - t.days).slice(0, 6);
+		if (l.length) {
+			let e = document.createElement("p");
+			e.textContent = "Nên dùng sớm: " + l.map((e) => N[e.id] + " còn " + e.days.toFixed(1) + " ngày (lô cũ nhất)").join(" · "), a.append(e);
+		}
+		this.market(!0);
+		let u = document.createElement("p"), d = e.townStatus;
+		u.textContent = "Lương thực " + d.foodDays + " ngày · Hạnh phúc " + d.happiness + "% · An toàn " + d.safety + "%", i.append(u);
+		let f = document.createElement("p");
+		f.textContent = "Chòi canh có người trực: " + e.staffedTowers.length + "/" + e.structures.filter((e) => e.kind === "watchtower").length + " · mỗi chòi cần một vệ binh, bảo vệ 24 bước ban đêm. Đường lát tăng 20% tốc độ trên đất.", i.append(f);
+		let p = document.createElement("p"), m = t.meals;
+		p.textContent = m.lastDay ? "Bữa tối ngày " + m.lastDay + ": " + m.fed + "/" + m.needed + " phần · " + m.variety + " món · " + (m.servedInHall ? "tại nhà ăn" : "ăn tại nhà") + (e.townWorkEfficiency > 1 ? " · nông trại làm việc nhanh hơn 20%" : "") : "Bữa tối lúc 18:00 · gửi đồ ăn chín và trái cây vào kho.", i.append(p);
+		let h = Pi(e).alerts;
+		for (let e of h) this.button(i, "! " + e.text, () => (this.activeTab = e.tab, ""));
+		if (!h.length) {
+			let e = document.createElement("p");
+			e.textContent = "Chưa có cảnh báo vận hành.", i.append(e);
+		}
+		let g = document.createElement("section"), _ = document.createElement("h3");
+		_.textContent = "Xưởng và kho làng", g.append(_);
+		for (let t of un) {
+			let n = document.createElement("label"), r = document.createElement("input");
+			r.type = "checkbox", r.checked = e.townIndustry.enabled.has(t), r.onchange = () => {
+				r.checked ? e.townIndustry.enabled.add(t) : e.townIndustry.enabled.delete(t), this.save();
+			}, n.append(r, document.createTextNode(Bn[t].name)), g.append(n);
+		}
+		let v = document.createElement("p");
+		v.textContent = "Thợ chế biến dùng nguyên liệu kho và trạm đã xây hoặc bếp trong nhà sở hữu. Bếp cần gỗ/than trong kho; thiếu nhiên liệu sẽ tạm dừng. Mỗi giếng cấp tối đa 12 nước sạch/ngày, ưu tiên kênh nối liền; cư dân đưa nước dư về kho.", g.append(v), a.append(g);
+		for (let t of e.townIndustry.jobs) {
+			let e = document.createElement("p");
+			e.textContent = Bn[t.recipe].name + " · còn " + Math.ceil(t.remaining) + " giây làm việc", g.append(e);
+		}
+		for (let t of [...e.structures, ...e.communityStructures].filter((t) => t.kind === "herbal_clinic" && Math.hypot(t.x - e.position[0], t.z - e.position[1]) < 7)) this.button(i, e.communityStructures.includes(t) ? "Trạm xá Bến Lau · dùng thuốc kho công cộng" : "Trạm xá riêng · dùng thuốc kho lãnh địa", () => e.useClinic(t.id, {
+			x: e.position[0],
+			y: t.y,
+			z: e.position[1]
+		}));
+		let y = this.section("ranch"), b = document.createElement("h3");
+		b.textContent = "Chuồng trại", y.append(b);
+		for (let t of e.husbandry.pens.values()) {
+			if (Math.hypot(t.x - e.position[0], t.z - e.position[1]) > 10) continue;
+			let n = document.createElement("div"), r = document.createElement("p");
+			r.textContent = tt[t.kind].name + " · Máng: " + t.food + " thức ăn / " + t.water + " nước · " + t.manure + " phân chuồng", n.append(r), y.append(n);
+			let i = Object.entries(t.foodStocks ?? {}).filter(([, e]) => e > 0);
+			if (i.length) {
+				let e = document.createElement("p");
+				e.textContent = "Khẩu phần: " + i.map(([e, t]) => (N[e] ?? e) + " " + t).join(" · "), n.append(e);
+			}
+			this.button(n, "Nạp máng · tối đa 3 ngày", () => e.fillPen(t.id)), this.button(n, "Rút thức ăn/nước còn lại", () => e.drainPenTrough(t.id)), this.button(n, "Thu sản phẩm", () => e.collectPen(t.id)), this.button(n, "Dọn phân", () => e.collectPen(t.id, !0)), this.button(n, t.gateClosed ? "Mở cổng" : "Đóng cổng", () => e.togglePenGate(t.id));
+			for (let r of e.husbandry.residents(t.id)) {
+				let i = document.createElement("p");
+				i.textContent = r.name + " · " + (e.survival.day - r.born < 2 ? "Con non" : "Trưởng thành") + " · No " + Math.round(r.hunger) + " · Nước " + Math.round(r.thirst) + " · Thân thiện " + Math.round(r.friendship) + " · Thuần " + Math.round(r.taming) + "%", n.append(i), this.button(i, "Cho ăn", () => {
+					let n = e.feedRanchAnimal(r.id);
+					return n.startsWith("Đã cho ăn") && this.workAnimation?.("feed", t), n;
+				}), this.button(i, "Cho uống", () => e.waterRanchAnimal(r.id)), this.button(i, "Nhân giống", () => e.breedRanchAnimal(r.id));
+				let a = [...e.husbandry.pens.values()].filter((n) => n.id !== t.id && n.kind === Pt[r.species].pen && Math.hypot(n.x - e.position[0], n.z - e.position[1]) < 10);
+				if (a.length) {
+					let t = document.createElement("select");
+					t.setAttribute("aria-label", "Chuồng đích cho " + r.name);
+					for (let n of a) t.add(new Option(tt[n.kind].name + " (" + Math.round(n.x) + "," + Math.round(n.z) + ") · " + e.husbandry.residents(n.id).length + "/" + br(n.kind).capacity, n.id));
+					i.append(t), this.button(i, "Chuyển chuồng", () => e.moveRanchAnimal(r.id, t.value));
+				}
+				let o = document.createElement("input");
+				o.value = r.name, o.maxLength = 32, o.setAttribute("aria-label", "Tên vật nuôi"), i.append(o), this.button(i, "Đặt tên", () => {
+					if (r.taming < 100) return "Thuần hóa trước khi đặt tên.";
+					let e = o.value.trim();
+					return e ? (r.name = e, "Đã đặt tên " + e + ".") : "Nhập tên vật nuôi.";
+				});
+			}
+		}
+		this.button(y, e.husbandry.lureEnabled ? "Cất mồi nhử" : "Bật nhử thú", () => e.toggleRanchLure());
+		let ee = document.createElement("p");
+		if (ee.textContent = "Bật nhử rồi chọn thức ăn ưa thích trong ô nhanh. Dẫn thú qua cổng mở vào đúng chuồng; hoặc dùng lồng để mang thú nhỏ.", y.append(ee), t.livestock.chicken || t.livestock.pig) {
+			let e = document.createElement("p");
+			e.textContent = "Con giống chờ chuồng từ bản lưu cũ: " + t.livestock.chicken + " gà, " + t.livestock.pig + " lợn. Sẽ chuyển khi có chỗ.", y.append(e);
+		}
+		for (let t of e.husbandry.carried) {
+			let n = document.createElement("p");
+			n.textContent = "Lồng: " + Pt[t.species].name, y.append(n);
+			for (let r of e.husbandry.pens.values()) r.kind === Pt[t.species].pen && Math.hypot(r.x - e.position[0], r.z - e.position[1]) <= 10 && this.button(n, "Thả vào " + tt[r.kind].name, () => e.releaseCage(t.id, r.id));
+		}
+		for (let t of e.wildlife.animals.values()) Object.hasOwn(Pt, t.species) && Math.hypot(t.x - e.position[0], t.z - e.position[1]) < 4.5 && (this.button(y, "Nhận " + Pt[t.species].name + " vào chuồng", () => e.captureRanchAnimal(t.id)), Or(t.species) && this.button(y, "Bắt bằng lồng · " + Pt[t.species].name, () => e.catchInCage(t.id)));
+		this.dialog.append(y);
+		let x = this.section("build"), te = document.createElement("h3");
+		if (te.textContent = "Công trình đang xây", x.append(te), this.startWork) {
+			let t = document.createElement("select");
+			t.setAttribute("aria-label", "Công trình đặt móng");
+			for (let [e, n] of Object.entries(tt)) ["bed", "chest"].includes(e) || t.add(new Option(n.name, e));
+			x.append(t);
+			let n = document.createElement("button");
+			n.type = "button", n.textContent = "Đặt móng công trình", n.disabled = e.dead || e.indoors || e.caveActive, n.onclick = () => {
+				this.hide(), this.startWork?.("build", t.value);
+			}, x.append(n);
+			let r = document.createElement("p");
+			r.textContent = e.indoors || e.caveActive ? "Ra ngoài trời để đặt móng." : "Chọn loại công trình rồi bấm ô đất trống. R xoay, B hủy; móng không lấy vật liệu ngay. Công trình khóa vẫn cần học bản vẽ tương ứng.", x.append(r);
+		}
+		for (let t of e.construction.projects.values()) {
+			let n = document.createElement("div"), r = document.createElement("p");
+			r.textContent = (Nt(t.kind) ? "Nâng nhà cấp " + Nt(t.kind) : tt[t.kind].name) + " · " + (t.phases.length === 1 ? "Hoàn thiện" : wt[t.phase]) + " · " + Object.entries(t.phases[t.phase]).map(([e, n]) => (N[e] ?? e) + " " + (t.delivered[e] ?? 0) + "/" + n).join(", "), n.append(r), x.append(n), this.button(n, "Góp vật liệu", () => e.contributeConstruction(t.id, {
+				x: e.position[0],
+				y: t.y,
+				z: e.position[1]
+			}));
+			let i = this.button(n, "Góp từ kho trung tâm", () => e.contributeConstruction(t.id, {
+				x: e.position[0],
+				y: t.y,
+				z: e.position[1]
+			}, "town"));
+			i.disabled = !e.constructionWarehouse(t), this.button(n, t.pinned ? "Bỏ ghim" : "Ghim ưu tiên", () => (t.pinned = !t.pinned, t.pinned ? "Đã ghim công trình." : "Đã bỏ ghim."));
+			let a = document.createElement("button");
+			a.textContent = "Giữ 3 giây để xây", n.append(a), a.onpointerdown = (n) => {
+				if (n.button !== 0) return;
+				this.stopBuild(), a.setPointerCapture(n.pointerId);
+				let r = t.phase;
+				this.buildTimer = setInterval(() => {
+					let n = t.work, i = t.phase, o = e.workConstruction(t.id, {
+						x: e.position[0],
+						y: t.y,
+						z: e.position[1]
+					}, .1, this.constructionWorld?.());
+					(t.work > n || t.phase !== i) && this.workAnimation?.("build", t), a.textContent = "Đang xây " + Math.round(t.work / 3 * 100) + "%", (o || t.phase !== r) && (this.stopBuild(), o && this.toast(o), this.save(), this.render());
+				}, 100);
+			}, a.onpointerup = a.onpointercancel = () => {
+				this.stopBuild(), this.save(), a.textContent = "Giữ 3 giây để xây";
+			}, this.button(n, "Dỡ móng · hoàn 50% vật liệu", () => e.demolishConstruction(t.id, {
+				x: e.position[0],
+				y: t.y,
+				z: e.position[1]
+			}));
+		}
+		for (let t of e.repairTargets.filter((e) => xn(e.point) < 100).sort((t, n) => Math.hypot(t.point.x - e.position[0], t.point.z - e.position[1]) - Math.hypot(n.point.x - e.position[0], n.point.z - e.position[1]))) {
+			let n = document.createElement("p"), r = Math.round(Math.hypot(t.point.x - e.position[0], t.point.z - e.position[1]));
+			n.textContent = t.label + " · Độ bền " + Math.round(xn(t.point)) + "% · " + r + " bước · (" + Math.round(t.point.x) + ", " + Math.round(t.point.z) + ")", r < 24 ? this.button(n, "Sửa +25% · búa, 2 gỗ, 1 đá", () => {
+				let n = e.repairStructure(t.id, {
+					x: e.position[0],
+					y: t.point.y,
+					z: e.position[1]
+				});
+				return n.startsWith("Đã sửa") && this.workAnimation?.("build", t.point), n;
+			}) : n.append(document.createTextNode(" · Đến gần để sửa")), x.append(n);
+		}
+		if (!e.construction.projects.size) {
+			let e = document.createElement("p");
+			e.textContent = "Chọn bản vẽ để đặt móng, sau đó góp vật liệu từng giai đoạn.", x.append(e);
+		}
+		this.dialog.append(x);
+		let S = this.section("farm"), C = document.createElement("h3");
+		if (C.textContent = "Sổ ruộng", S.append(C), this.startWork) {
+			let t = document.createElement("button");
+			t.type = "button", t.textContent = "Ra làm vườn · V", t.disabled = e.dead || e.indoors || e.caveActive, t.onclick = () => {
+				this.hide(), this.startWork?.("farm");
+			}, S.append(t);
+		}
+		let ne = [...e.farm.plots.values()], re = ne.filter((e) => e.owner === "village"), w = document.createElement("p");
+		w.textContent = re.length + " luống giao làng · " + re.filter((e) => e.growth >= 1 && !e.withered).length + " chín · " + re.filter((e) => e.water < .5).length + " cần tưới", S.append(w);
+		let T = document.createElement("div"), E = document.createElement("select");
+		E.setAttribute("aria-label", "Giống cho ruộng nông dân");
+		for (let [e, t] of Object.entries(Fr)) !lr(e).tree && e !== "blue_bell" && E.add(new Option(t.name, e));
+		T.append(E), this.button(T, "Giao ô đang đứng cho nông dân xới", () => {
+			let t = this.constructionWorld?.();
+			return t ? e.orderVillagePlot({
+				x: e.position[0],
+				y: t.heightAt(...e.position),
+				z: e.position[1]
+			}, t, E.value) : "Chưa có địa hình để đánh dấu ruộng.";
+		});
+		let ie = document.createElement("p");
+		ie.textContent = "Chọn đất trống quanh kho trung tâm. Mỗi giờ08–17, nông dân làm một lượt xới/bón/gieo/tưới/thu. Giống, vật tư và nước lấy từ kho; chưa có ruộng thì không có sản lượng.", T.append(ie), S.append(T);
+		for (let n of ne.filter((t) => Math.hypot(t.x - e.position[0], t.z - e.position[1]) <= 4.5)) {
+			let r = document.createElement("p"), i = n.seed ? Fr[n.seed] : null;
+			r.textContent = (n.pendingTill ? "Chờ nông dân xới · " + (n.preferredSeed ? Fr[n.preferredSeed].name : "Chưa chọn giống") : i?.name ?? "Luống trống") + " · " + (n.withered ? "Đã héo" : Math.round(n.growth * 100) + "%") + " · Ẩm " + Math.round(n.water * 100) + "% · " + (n.owner === "village" ? t.name || "Làng" : "Sân nhà") + (n.fertilized ? " · " + (n.fertilizer === "rich" ? "Phân giàu đạm" : "Phân ủ") : "") + (n.raised ? " · Luống gỗ" : "") + (n.covered ? " · Có mái che" : "") + (n.frozen ? " · Đang đóng băng" : "") + (n.shadeBlocked ? " · Nấm thiếu bóng râm" : "") + (n.seed ? " · " + (n.established && n.growth < 1 ? "Đang hồi quả/nhựa" : [
+				"Hạt mới gieo",
+				"Mầm non",
+				"Thân lá",
+				"Đã chín"
+			][Hr(n.growth)]) : "") + (i && !n.withered && n.growth < 1 ? " · Còn khoảng " + Math.ceil(Un(n) / 50) + " giờ khi đủ ẩm" : ""), S.append(r), !n.raised && n.owner !== "village" && this.button(r, "Nâng luống gỗ · 4 gỗ + 2 đất trồng", () => e.upgradeFarmPlot(n.id)), this.button(r, n.pendingTill ? "Hủy dấu ruộng" : n.owner === "village" ? "Nhận lại luống" : "Giao cho làng", () => e.assignFarmPlot(n.id, n.owner !== "village"));
+		}
+		for (let t of e.structures.filter((t) => t.kind === "irrigation_canal" && Math.hypot(t.x - e.position[0], t.z - e.position[1]) < 5)) {
+			let n = document.createElement("p");
+			n.textContent = "Kênh tưới · " + (t.storage?.clean_water ?? 0) + "/8 nước sạch · Giếng cấp qua kênh liền nhau trên cùng bậc đất", S.append(n), this.button(n, "Nạp nước vào kênh", () => e.fillIrrigation(t.id, {
+				x: e.position[0],
+				y: t.y,
+				z: e.position[1]
+			})), this.button(n, "Rút nước về túi", () => e.drainIrrigation(t.id, {
+				x: e.position[0],
+				y: t.y,
+				z: e.position[1]
+			}));
+		}
+		this.dialog.append(S);
+		let ae = document.createElement("section"), oe = document.createElement("strong"), se = document.createElement("div"), ce = document.createElement("span"), le = document.createElement("p");
+		ae.className = "realm-ley", oe.textContent = "Cân Bằng Mạch", se.className = "realm-ley-bar", se.setAttribute("role", "meter"), se.setAttribute("aria-label", "Cân Bằng Mạch"), se.setAttribute("aria-valuemin", "0"), se.setAttribute("aria-valuemax", "100"), se.setAttribute("aria-valuenow", String(Math.round(e.story.leyBalance))), se.style.setProperty("--ley-value", e.story.leyBalance + "%"), ce.textContent = Math.round(e.story.leyBalance) + "/100 · " + (e.story.leyBalance > 70 ? "Rừng khỏe mạnh" : e.story.leyBalance < 30 ? "Mạch suy yếu" : "Đang ổn định"), le.textContent = e.structures.filter((e) => e.kind === "rune_pillar").length + " Trụ Ấn Làng · Dâng Vụn Lam Tinh tại trụ để bồi hoàn cho rừng. Người Chăm Mạch giúp giữ cân bằng mỗi ngày có đủ lương thực.", ae.append(oe, se, ce, le), i.append(ae);
+		let ue = this.nearby();
+		if (ue.length > 1) {
 			let e = document.createElement("nav");
 			e.setAttribute("aria-label", "Chọn cư dân gần đây");
-			for (let t of l) {
+			for (let t of ue) {
 				let n = document.createElement("button");
 				n.textContent = "Gặp " + t.name, n.setAttribute("aria-pressed", String(t.id === this.npc?.id)), n.onclick = () => {
 					this.npc = t, this.render();
 				}, e.append(n);
 			}
-			this.dialog.append(e);
+			i.append(e);
 		}
 		if (this.npc) {
 			let n = document.createElement("p");
-			if (n.textContent = this.npc.role === "merchant" ? "Tôi mua nguyên liệu rừng và bán vật liệu cơ bản. Mỗi mặt hàng có hạn mức trong ngày." : this.npc.role === "smith" ? "Hãy mang 5 ván gỗ và 2 nấm chín, tôi trả 40 đồng và 10 uy tín. Đơn hàng có mỗi ngày." : "Bạn có thể mua nhà khi đủ 10 uy tín, hoặc lập lãnh địa riêng và mời cư dân đến sinh sống.", this.dialog.appendChild(n), this.npc.role === "smith" && this.button(this.dialog, "Giao đơn hàng · 5 ván + 2 nấm chín", () => {
+			if (n.textContent = this.npc.role === "farmer" || this.npc.role === "rancher" ? "Tôi chăm ruộng và vật nuôi của Bến Lau, đưa sản phẩm về kho công cộng. Nếu chuyển về lãnh địa của bạn, làng sẽ còn ít người làm việc hơn." : this.npc.role === "merchant" ? "Tôi mua nguyên liệu rừng và bán vật liệu cơ bản. Mỗi mặt hàng có hạn mức trong ngày." : this.npc.role === "smith" ? "Hãy mang 5 ván gỗ và 2 nấm chín, tôi trả 40 đồng và 10 uy tín. Đơn hàng có mỗi ngày." : "Bạn có thể mua nhà khi đủ 10 uy tín, hoặc lập lãnh địa riêng và mời cư dân đến sinh sống.", i.appendChild(n), this.npc.role === "smith" && this.button(i, "Giao đơn hàng · 5 ván + 2 nấm chín", () => {
 				let n = this.npc.id + ":quest:" + e.survival.day;
 				return t.quests.has(n) ? "Đơn hôm nay đã hoàn thành." : this.pay({
 					plank: 5,
@@ -3251,10 +3785,10 @@ var ci = [
 				}) ? (t.quests.add(n), t.wallet += 40, t.reputation = Math.min(100, t.reputation + 10), "Đã nhận 40 đồng và 10 uy tín.") : "Chưa đủ hàng.";
 			}), this.npc.role === "merchant") {
 				let n = document.createElement("div");
-				n.className = "realm-trades", this.dialog.appendChild(n);
-				for (let r of si(this.npc.town, this.npc.x, this.npc.z)) {
+				n.className = "realm-trades", i.appendChild(n);
+				for (let r of ra(this.npc.town, this.npc.x, this.npc.z)) {
 					let i = r.id, a = document.createElement("div");
-					a.textContent = A[i] + (r.special ? " · " + r.special : ""), n.appendChild(a);
+					a.textContent = N[i] + (r.special ? " · " + r.special : ""), n.appendChild(a);
 					for (let n of [!1, !0]) this.button(a, `${n ? "Mua" : "Bán"} 5 · ${n ? r.buy : r.sell} đồng`, () => {
 						let a = this.npc.town + ":" + e.survival.day + ":" + i + ":" + n;
 						if ((t.trades[a] ?? 0) >= 50) return "Hạn mức hôm nay đã hết.";
@@ -3271,81 +3805,78 @@ var ci = [
 					});
 				}
 			}
-			this.button(this.dialog, "Mời định cư · 50 đồng", () => t.recruit(this.npc.id, this.npc.name, this.beds()));
+			this.button(i, "Mời định cư · 50 đồng", () => e.recruitResident(this.npc.id, this.npc.name));
 		}
-		t.active && !t.active.owned && this.button(this.dialog, `Mua căn nhà này · ${t.active.home.tier * 180} đồng`, () => t.buyHouse(t.current));
-		let u = document.createElement("input");
-		if (u.maxLength = 32, u.placeholder = "Tên lãnh địa", u.value = t.name, u.setAttribute("aria-label", "Tên lãnh địa"), this.dialog.appendChild(u), this.button(this.dialog, "Thành lập · 40 gỗ / 30 đá / 10 ván / 6 dây", () => t.establish(u.value, !!e.house || t.owned.length > 0, this.pay)), t.level) {
-			this.button(this.dialog, "Nâng cấp lãnh địa", () => e.upgradeRealm(this.pay));
+		t.active && !t.active.owned && t.active.purpose !== "residents" && this.button(i, `Mua căn nhà này · ${t.active.home.tier * 180} đồng`, () => t.buyHouse(t.current));
+		let D = document.createElement("input");
+		if (D.maxLength = 32, D.placeholder = "Tên lãnh địa", D.value = t.name, D.setAttribute("aria-label", "Tên lãnh địa"), i.appendChild(D), this.button(i, "Thành lập · 40 gỗ / 30 đá / 10 ván / 6 dây", () => t.establish(D.value, !!e.house || t.owned.length > 0, this.pay)), t.level) {
+			this.button(i, "Nâng cấp lãnh địa", () => e.upgradeRealm(this.pay));
 			let n = document.createElement("p");
-			n.textContent = `Ngân khố: ${t.treasury} đồng · Mỗi người nộp 3 đồng/ngày khi có lương thực.`, this.dialog.appendChild(n), this.button(this.dialog, "Nộp 100 đồng", () => t.transferMoney(100, !0)), this.button(this.dialog, "Rút 100 đồng", () => t.transferMoney(100, !1));
+			n.textContent = `Ngân khố: ${t.treasury} đồng · Mỗi người nộp 3 đồng/ngày khi có lương thực.`, a.appendChild(n), this.button(a, "Nộp 100 đồng", () => t.transferMoney(100, !0)), this.button(a, "Rút 100 đồng", () => t.transferMoney(100, !1));
 			let r = document.createElement("p");
-			r.textContent = "Mỗi 2 cư dân dùng 1 thức ăn/ngày từ kho lãnh địa. Gửi nấm chín hoặc quả mọng trước khi nghỉ. Tiều phu: gỗ/cành; thợ mỏ: đá/sét; nông dân: quả/nấm; thợ: ván/dây; vệ binh: uy tín.", this.dialog.appendChild(r);
-			for (let e of t.residents) {
-				let n = document.createElement("label");
-				n.textContent = e.name + " ";
-				let r = document.createElement("select");
-				for (let [e, t] of Object.entries(Et)) {
+			r.textContent = "Mỗi 2 cư dân dùng 1 phần ăn lúc 18:00 từ kho. Nhà ăn và món chín đa dạng tăng hạnh phúc; thiếu bữa tối sẽ ngừng sản xuất hôm sau. Tiều phu: gỗ/cành; thợ mỏ: đá/sét; nông dân: ruộng được giao; chăn nuôi: chuồng/máng; thợ xây: mang vật liệu; thợ chế biến: công thức đã chọn; vệ binh: uy tín.", o.appendChild(r);
+			for (let n of t.residents) {
+				let r = document.createElement("label");
+				r.textContent = n.name + " · Sức khỏe " + Math.round(n.health ?? 100) + "% · Thể lực " + Math.round(n.stamina ?? 100) + "%" + (n.poisoned ? " · Nhiễm độc" : "") + " ";
+				let i = document.createElement("select");
+				for (let [e, t] of Object.entries(St)) {
 					let n = document.createElement("option");
-					n.value = e, n.textContent = t, r.appendChild(n);
+					n.value = e, n.textContent = t, i.appendChild(n);
 				}
-				r.value = e.role, r.onchange = () => {
-					t.assign(e.id, r.value), this.save();
-				}, n.appendChild(r), this.dialog.appendChild(n);
+				i.value = n.role, i.onchange = () => {
+					t.assign(n.id, i.value), this.save();
+				}, r.appendChild(i);
+				let a = document.createElement("select");
+				a.setAttribute("aria-label", "Nhà ở của " + n.name), a.add(new Option("Chưa có giường", ""));
+				for (let n of e.townHomes) a.add(new Option(n.label + " · " + t.residents.filter((e) => e.home === n.id).length + "/" + n.beds + " giường", n.id));
+				a.value = n.home ?? "", a.onchange = () => this.action(() => e.assignResidentHome(n.id, a.value)), r.append(a), o.appendChild(r);
 			}
-			let i = document.createElement("select");
-			i.setAttribute("aria-label", "Vật phẩm kho lãnh địa");
-			for (let [e, n] of Object.entries(A)) {
+			let s = document.createElement("select");
+			s.setAttribute("aria-label", "Vật phẩm kho lãnh địa");
+			for (let [e, n] of Object.entries(N)) {
 				let r = document.createElement("option");
-				r.value = e, r.textContent = `${n} · kho ${t.stock[e] ?? 0}`, i.appendChild(r);
+				r.value = e, r.textContent = `${n} · kho ${t.stock[e] ?? 0}`, s.appendChild(r);
 			}
-			this.dialog.appendChild(i);
-			for (let n of [!0, !1]) this.button(this.dialog, n ? "Gửi 10 vào kho" : "Lấy tối đa 10", () => {
-				let r = i.value;
-				if (n) {
-					if (!this.pay({ [r]: 10 })) return "Cần 10 vật phẩm trong túi.";
-					t.stock[r] = (t.stock[r] ?? 0) + 10;
-				} else {
-					let n = Math.min(10, t.stock[r] ?? 0, e.inventoryRoom(r));
-					if (!n) return "Kho trống hoặc túi đầy.";
-					t.stock[r] = (t.stock[r] ?? 0) - n, e.activeHomestead.add(e.supplies, r, n);
-				}
-				return "Đã chuyển " + A[r] + ".";
-			});
+			a.appendChild(s);
+			for (let t of [!0, !1]) this.button(a, t ? "Gửi tối đa 10 vào kho" : "Lấy tối đa 10", () => e.transferTownStock(s.value, 10, t));
 			for (let e of t.log) {
 				let t = document.createElement("p");
-				t.textContent = e, this.dialog.appendChild(t);
+				t.textContent = e, i.appendChild(t);
 			}
 		}
-		this.button(this.dialog, "Đóng · Esc", () => (this.hide(), ""));
+		if (!t.residents.length) {
+			let e = document.createElement("p");
+			e.textContent = "Chưa có cư dân. Xây nhà có giường, thành lập lãnh địa rồi mời người định cư.", o.append(e);
+		}
+		this.selectTab(this.activeTab), this.button(this.dialog, "Đóng · Esc", () => (this.hide(), ""));
 	}
 	dispose() {
-		this.dialog.remove();
+		this.stopBuild(), this.dialog.remove();
 	}
-}, ui = class {
-	root = new _();
+}, oa = class {
+	root = new n();
 	views = /* @__PURE__ */ new Map();
-	direction = new h();
-	axis = new h(1, 0, 0);
-	rotation = new Ze();
+	direction = new S();
+	axis = new S(1, 0, 0);
+	rotation = new Oe();
 	texture = null;
 	time = 0;
-	shaftGeometry = new fe(.025, .025, .7, 4);
-	tipGeometry = new ze(.08, .2, 3);
-	shaftMaterial = new C({ color: "#b88d5b" });
-	tipMaterial = new C({ color: "#d9e1e3" });
+	shaftGeometry = new Ze(.025, .025, .7, 4);
+	tipGeometry = new we(.08, .2, 3);
+	shaftMaterial = new j({ color: "#b88d5b" });
+	tipMaterial = new j({ color: "#d9e1e3" });
 	create(e) {
 		if (e.kind === "bolt") {
-			this.texture || (this.texture = new De().load("/openworld-art/v39/spell-bolt.png"), this.texture.colorSpace = T, this.texture.magFilter = this.texture.minFilter = E, this.texture.generateMipmaps = !1, this.texture.repeat.x = .25);
-			let e = new y(new Ae({
+			this.texture || (this.texture = new v().load("/openworld-art/v39/spell-bolt.png"), this.texture.colorSpace = E, this.texture.magFilter = this.texture.minFilter = A, this.texture.generateMipmaps = !1, this.texture.repeat.x = .25);
+			let e = new x(new l({
 				map: this.texture,
 				transparent: !0,
 				depthWrite: !1
 			}));
 			return e.scale.set(1.8, .9, 1), e;
 		}
-		let t = new _(), n = new D(this.shaftGeometry, this.shaftMaterial), r = new D(this.tipGeometry, this.tipMaterial);
-		return n.rotation.z = r.rotation.z = -Math.PI / 2, r.position.x = .43, t.add(n, r), t;
+		let t = new n(), r = new k(this.shaftGeometry, this.shaftMaterial), i = new k(this.tipGeometry, this.tipMaterial);
+		return r.rotation.z = i.rotation.z = -Math.PI / 2, i.position.x = .43, t.add(r, i), t;
 	}
 	update(e, t, n) {
 		if (this.time += n, !e.length && !this.views.size) return;
@@ -3354,18 +3885,18 @@ var ci = [
 		t.getWorldQuaternion(this.rotation).invert();
 		for (let t of e) {
 			let e = this.views.get(t.id);
-			e || (e = this.create(t), this.root.add(e), this.views.set(t.id, e)), e.position.set(t.x, t.y, t.z), this.direction.set(t.vx, t.vy, t.vz).normalize(), e instanceof y ? (this.direction.applyQuaternion(this.rotation), e.material.rotation = Math.atan2(this.direction.y, this.direction.x)) : e.quaternion.setFromUnitVectors(this.axis, this.direction);
+			e || (e = this.create(t), this.root.add(e), this.views.set(t.id, e)), e.position.set(t.x, t.y, t.z), this.direction.set(t.vx, t.vy, t.vz).normalize(), e instanceof x ? (this.direction.applyQuaternion(this.rotation), e.material.rotation = Math.atan2(this.direction.y, this.direction.x)) : e.quaternion.setFromUnitVectors(this.axis, this.direction);
 		}
 		this.texture && (this.texture.offset.x = Math.floor(this.time * 14) % 4 / 4);
 	}
 	release(e) {
-		e instanceof y && e.material.dispose(), e.removeFromParent();
+		e instanceof x && e.material.dispose(), e.removeFromParent();
 	}
 	dispose() {
 		for (let e of this.views.values()) this.release(e);
 		this.views.clear(), this.shaftGeometry.dispose(), this.tipGeometry.dispose(), this.shaftMaterial.dispose(), this.tipMaterial.dispose(), this.texture?.dispose(), this.root.removeFromParent();
 	}
-}, di = class {
+}, sa = class {
 	enabled = !1;
 	ctx = null;
 	wind = null;
@@ -3581,6 +4112,37 @@ var ci = [
 			e.buffer = t, e.connect(this.master), e.onended = () => e.disconnect(), e.start();
 		} else this.tone(e === "hurt" ? 160 : e === "harvest" ? 290 : e === "craft" ? 520 : e === "build" ? 220 : e === "ui" ? 430 : 340, .045, .1);
 	}
+	streetBeat = -1;
+	streetPerformance(e, t, n) {
+		if (!this.enabled || !this.ctx || n || t > 28 || this.music <= 0) return;
+		let r = e % 30, i = Math.floor(e / .375);
+		if (r >= 24 || i === this.streetBeat) return;
+		this.streetBeat = i;
+		let a = [
+			293.66,
+			329.63,
+			392,
+			440,
+			392,
+			329.63,
+			293.66,
+			246.94,
+			261.63,
+			293.66,
+			329.63,
+			392,
+			329.63,
+			293.66,
+			261.63,
+			246.94
+		], o = (1 - t / 28) * this.music;
+		if (this.tone(a[i % a.length], o * .18, .3), i % 2 == 0) {
+			let e = this.ctx, t = e.createOscillator(), n = e.createGain();
+			t.type = "sine", t.frequency.value = a[i % a.length], n.gain.setValueAtTime(1e-4, e.currentTime), n.gain.exponentialRampToValueAtTime(Math.max(2e-4, o * .065), e.currentTime + .06), n.gain.exponentialRampToValueAtTime(1e-4, e.currentTime + .55), t.connect(n).connect(this.master), t.start(), t.stop(e.currentTime + .55), t.onended = () => {
+				t.disconnect(), n.disconnect();
+			};
+		}
+	}
 	tone(e, t, n) {
 		if (!this.ctx) return;
 		let r = this.ctx, i = r.createOscillator(), a = r.createGain();
@@ -3593,26 +4155,26 @@ var ci = [
 		for (let e of this.fadingTracks) e.onended = null, e.disconnect();
 		this.fadingTracks.clear(), this.track = null, this.trackGain = null, this.ambience.clear(), this.airFilter = this.fallsFilter = null, this.fallsGain = null, this.wind = this.rain = this.master = null, this.samples.clear(), this.ctx?.close(), this.ctx = null;
 	}
-}, fi = class {
+}, ca = class {
 	game;
 	field;
-	root = new _();
-	geometry = new w(.85, .85);
-	texture = new De().load("/openworld-art/origin-life/creature_bee.png");
+	root = new n();
+	geometry = new T(.85, .85);
+	texture = new v().load("/openworld-art/origin-life/creature_bee.png");
 	material;
 	mesh;
 	matrix = new He();
-	position = new h();
-	scale = new h();
-	rotation = new Ze();
+	position = new S();
+	scale = new S();
+	rotation = new Oe();
 	time = 0;
 	constructor(e, t) {
-		this.game = e, this.field = t, this.texture.colorSpace = T, this.texture.minFilter = this.texture.magFilter = E, this.texture.generateMipmaps = !1, this.texture.repeat.x = .25, this.material = new C({
+		this.game = e, this.field = t, this.texture.colorSpace = E, this.texture.minFilter = this.texture.magFilter = A, this.texture.generateMipmaps = !1, this.texture.repeat.x = .25, this.material = new j({
 			map: this.texture,
 			transparent: !0,
 			alphaTest: .2,
 			depthWrite: !1
-		}), this.mesh = new se(this.geometry, this.material, 24), this.mesh.count = 0, this.mesh.frustumCulled = !1, this.root.add(this.mesh);
+		}), this.mesh = new g(this.geometry, this.material, 24), this.mesh.count = 0, this.mesh.frustumCulled = !1, this.root.add(this.mesh);
 	}
 	update(e, t, n) {
 		this.time += e;
@@ -3636,29 +4198,29 @@ var ci = [
 	dispose() {
 		this.geometry.dispose(), this.material.dispose(), this.texture.dispose(), this.mesh.dispose(), this.root.removeFromParent();
 	}
-}, pi = class {
+}, la = class {
 	field;
 	session;
-	root = new _();
+	root = new n();
 	region = "";
 	sites = [];
 	views = /* @__PURE__ */ new Map();
 	constructor(e, t) {
-		this.field = e, this.session = t, this.sites = nt(e.seed, t.position[0], t.position[1], e);
+		this.field = e, this.session = t, this.sites = $e(e.seed, t.position[0], t.position[1], e);
 	}
 	build(e) {
-		let t = new _();
+		let t = new n();
 		t.position.set(e.x, e.y, e.z);
-		let n = (n, r, i) => {
+		let r = (n, r, i) => {
 			n && (n.position.set(r, this.field.heightAt(e.x + r, e.z + i) - e.y, i), t.add(n));
 		};
-		return n(cr("furn_chest", 1.65), 0, 0), e.kind === "ruin" ? (n(kn("arch", 4.8), -3, -2), n(kn("wall", 4.8), 3, -3), n(kn("menhir", 3.2), -2, 3)) : (n(cr("prop_tent_torn", 7.5), -2.1, -3.5), n(cr("furn_campfire", 2.35), -3, 1.1), n(cr("furn_drying_rack", 3), 2.3, -2.7)), t;
+		return r(dt("furn_chest", 1.65), 0, 0), e.kind === "ruin" ? (r(qt("arch", 4.8), -3, -2), r(qt("wall", 4.8), 3, -3), r(qt("menhir", 3.2), -2, 3)) : (r(dt("prop_tent_torn", 7.5), -2.1, -3.5), r(dt("furn_campfire", 2.35), -3, 1.1), r(dt("furn_drying_rack", 3), 2.3, -2.7)), t;
 	}
 	sync(e, t) {
 		if (this.root.visible = !t, t) return;
 		let n = Math.floor(e.x / 160) + ":" + Math.floor(e.z / 160);
 		if (n !== this.region) {
-			this.region = n, this.sites = nt(this.field.seed, e.x, e.z, this.field);
+			this.region = n, this.sites = $e(this.field.seed, e.x, e.z, this.field);
 			let t = new Set(this.sites.map((e) => e.id));
 			for (let [e, n] of this.views) t.has(e) || (this.release(n), this.views.delete(e));
 		}
@@ -3676,7 +4238,7 @@ var ci = [
 			let n = this.session.lootedSites.has(e);
 			if (t.userData.looted !== n) {
 				t.userData.looted = n;
-				for (let e of t.children) e instanceof D && e.material instanceof Me && e.material.color.set(n ? "#8a8c75" : "#ffffff");
+				for (let e of t.children) e instanceof k && e.material instanceof Le && e.material.color.set(n ? "#8a8c75" : "#ffffff");
 			}
 		}
 	}
@@ -3688,7 +4250,7 @@ var ci = [
 	}
 	interact(e) {
 		let t = this.nearby(e);
-		return t ? this.session.lootedSites.has(t.id) ? "Nơi này đã được tìm kiếm." : (this.session.lootedSites.add(t.id), t.kind === "ruin" && this.session.story.journalPages.size < 4 && (this.session.story.journalPages.add(t.id), this.session.story.journalPages.size === 4 && this.session.chapter.finishSide("side:tower_diary"), this.session.chapter.notices.push("Tìm thấy trang nhật ký " + this.session.story.journalPages.size + "/4.")), this.session.loot.spawn(nr(this.field.seed, t.id, [
+		return t ? this.session.lootedSites.has(t.id) ? "Nơi này đã được tìm kiếm." : (this.session.lootedSites.add(t.id), t.kind === "ruin" && this.session.story.journalPages.size < 4 && (this.session.story.journalPages.add(t.id), this.session.story.journalPages.size === 4 && this.session.chapter.finishSide("side:tower_diary"), this.session.chapter.notices.push("Tìm thấy trang nhật ký " + this.session.story.journalPages.size + "/4.")), this.session.loot.spawn(wr(this.field.seed, t.id, [
 			{
 				id: "stone",
 				min: 3,
@@ -3714,19 +4276,19 @@ var ci = [
 	}
 	release(e) {
 		e.traverse((e) => {
-			e instanceof D && (e.geometry.dispose(), e.material.dispose());
+			e instanceof k && (e.geometry.dispose(), e.material.dispose());
 		}), e.removeFromParent();
 	}
 	dispose() {
 		for (let e of this.views.values()) this.release(e);
 		this.root.removeFromParent();
 	}
-}, mi = class {
+}, ua = class {
 	get preview() {
 		return typeof location < "u" && new URLSearchParams(location.search).get("preview") === "1";
 	}
-	root = new _();
-	portal = new _();
+	root = new n();
+	portal = new n();
 	current;
 	chapterDoors = [];
 	setChapterDoor(e) {
@@ -3740,9 +4302,9 @@ var ci = [
 	field;
 	constructor(e) {
 		if (this.field = e, !this.preview) try {
-			this.preserved = Er(localStorage, e.seed);
+			this.preserved = _i(localStorage, e.seed);
 		} catch {}
-		this.current = new an(e), this.root.add(this.current.root), this.indexKey = "forest-active-cave:" + e.seed, this.sync({
+		this.current = new On(e), this.root.add(this.current.root), this.indexKey = "forest-active-cave:" + e.seed, this.sync({
 			x: 0,
 			z: 0
 		});
@@ -3750,7 +4312,7 @@ var ci = [
 	doorsAround(e) {
 		let t = /* @__PURE__ */ new Map();
 		for (let n of [
-			...rt(this.field.seed, e.x, e.z, this.field),
+			...et(this.field.seed, e.x, e.z, this.field),
 			...this.chapterDoors,
 			...this.preserved.filter((t) => Math.abs(t.x - e.x) < 320 && Math.abs(t.z - e.z) < 320)
 		]) t.set(n.x + ":" + n.z, n);
@@ -3791,13 +4353,13 @@ var ci = [
 		let t = Math.floor(e.x / 160) + "," + Math.floor(e.z / 160);
 		if (t === this.region) return;
 		this.region = t;
-		let n = this.doorsAround(e), r = new Set(n.map((e) => e.x + ":" + e.z));
-		for (let [e, t] of this.markers) r.has(e) || (this.release(t), this.markers.delete(e));
-		for (let e of n) {
+		let r = this.doorsAround(e), i = new Set(r.map((e) => e.x + ":" + e.z));
+		for (let [e, t] of this.markers) i.has(e) || (this.release(t), this.markers.delete(e));
+		for (let e of r) {
 			let t = e.x + ":" + e.z;
 			if (this.markers.has(t)) continue;
-			let n = new _();
-			n.add(Hn(this.field.seed, e)), n.position.set(e.x, this.field.heightAt(e.x, e.z), e.z), this.portal.add(n), this.markers.set(t, n);
+			let r = new n();
+			r.add(vr(this.field.seed, e)), r.position.set(e.x, this.field.heightAt(e.x, e.z), e.z), this.portal.add(r), this.markers.set(t, r);
 		}
 	}
 	nearest(e) {
@@ -3823,7 +4385,7 @@ var ci = [
 		this.sync(e.root.position);
 		let n = this.nearest(e.root.position);
 		if (!n) return !1;
-		(n.position.x !== this.current.door.x || n.position.z !== this.current.door.z) && (this.current.dispose(), this.current = new an(t, {
+		(n.position.x !== this.current.door.x || n.position.z !== this.current.door.z) && (this.current.dispose(), this.current = new On(t, {
 			x: n.position.x,
 			z: n.position.z
 		}), this.root.add(this.current.root), this.current.restore(e));
@@ -3846,7 +4408,7 @@ var ci = [
 		if (typeof location > "u" || new URLSearchParams(location.search).get("preview") !== "1") {
 			try {
 				let e = JSON.parse(localStorage.getItem(this.indexKey) ?? "null");
-				e && [e.x, e.z].every((e) => Number.isFinite(e) && Math.abs(e) < 1e6) && (this.current.dispose(), this.current = new an(this.field, e), this.root.add(this.current.root));
+				e && [e.x, e.z].every((e) => Number.isFinite(e) && Math.abs(e) < 1e6) && (this.current.dispose(), this.current = new On(this.field, e), this.root.add(this.current.root));
 			} catch {}
 			this.current.restore(e);
 		}
@@ -3862,7 +4424,7 @@ var ci = [
 	}
 	release(e) {
 		e.traverse((e) => {
-			e instanceof D && (e.geometry.dispose(), e.material.dispose());
+			e instanceof k && (e.geometry.dispose(), e.material.dispose());
 		}), e.removeFromParent();
 	}
 	dispose() {
@@ -3870,7 +4432,7 @@ var ci = [
 		for (let e of this.markers.values()) this.release(e);
 		this.root.removeFromParent(), this.portal.removeFromParent();
 	}
-}, hi = class {
+}, da = class {
 	remaining = 0;
 	get active() {
 		return this.remaining > 0;
@@ -3887,7 +4449,7 @@ var ci = [
 		let n = Math.min(e, this.remaining);
 		return this.remaining = Math.max(0, this.remaining - n), e - n;
 	}
-}, gi = class {
+}, fa = class {
 	elapsed = 0;
 	x;
 	y;
@@ -3912,9 +4474,36 @@ var ci = [
 		};
 	}
 };
+// src/openworld/village-map-buildings.ts
+function pa(e, t) {
+	return [...t].flatMap((t) => {
+		let n = It(t.kind), r = Gn(t.kind) ?? {
+			central_warehouse: "goods",
+			forge: "tools",
+			windmill: "town",
+			well: "well",
+			watchtower: "barracks"
+		}[t.kind];
+		if (!n || !r || !t.id.startsWith("public:") || Math.hypot(t.x + 80, t.z) > 125) return [];
+		let i = Math.abs(Math.round(t.rotation ?? 0) % 2), a = i ? n.depth : n.width, o = i ? n.width : n.depth;
+		return [
+			[0, 0],
+			[-a / 2, -o / 2],
+			[a / 2, -o / 2],
+			[-a / 2, o / 2],
+			[a / 2, o / 2]
+		].every(([n, r]) => e(t.x + n, t.z + r)) ? [{
+			...t,
+			name: n.name,
+			symbol: r,
+			width: a,
+			depth: o
+		}] : [];
+	}).sort((e, t) => Number(t.kind === "town_hall") - Number(e.kind === "town_hall") || e.kind.localeCompare(t.kind) || e.id.localeCompare(t.id));
+}
 // src/openworld/map-cartography.ts
-function _i(e) {
-	return f.filter((t) => [
+function ma(e) {
+	return Pe.filter((t) => [
 		[0, 0],
 		[-t.radius, -t.radius],
 		[-t.radius, t.radius],
@@ -3922,25 +4511,48 @@ function _i(e) {
 		[t.radius, t.radius]
 	].every(([n, r]) => e(t.x - 80 + n, t.z + r)));
 }
-function vi(e, t, n, r, i, a) {
-	if (!(r < 1.3)) {
-		e.save(), e.font = "10px system-ui", e.textAlign = "center";
-		for (let a of _i(i)) {
-			let i = (a.x - 80 - t) * r, o = (a.z - n) * r, s = a.radius * r;
-			i + s < 0 || i - s > 512 || o + s < 0 || o - s > 512 || (e.fillStyle = a.kind === "farm" ? "#9b8b4c80" : a.kind === "pen" ? "#c5a97780" : a.kind === "trade" ? "#c5825170" : "#a8b99f55", e.fillRect(i - s, o - s, s * 2, s * 2), e.strokeStyle = "#e0c58c", e.lineWidth = 1, e.strokeRect(i - s, o - s, s * 2, s * 2), xi(e, i, o, a.kind === "farm" ? "farm" : a.kind === "pen" ? "pen" : "town", "#f1dba0"), r >= 2 && (e.fillStyle = "#152822", e.fillRect(i - 53, o + s + 1, 106, 13), e.fillStyle = "#e5dfc2", e.fillText(a.name.split(" · ")[0], i, o + s + 11)));
-		}
-		for (let o of a) {
-			if (!o.id.startsWith("town:origin:") || !i(o.x, o.z)) continue;
-			let a = Math.round((o.x - t) * r), s = Math.round((o.z - n) * r);
-			a < 0 || s < 0 || a > 512 || s > 512 || (e.fillStyle = "#ad6d4e", e.fillRect(a - 3, s - 2, 6, 5), e.fillStyle = "#efd7a8", e.fillRect(a - 2, s + 2, 4, 3));
-		}
-		e.restore();
+function ha(e, t, n, r, i, a, o = []) {
+	if (r < 1.3) return;
+	e.save(), e.font = "10px system-ui", e.textAlign = "center";
+	let s = [...o], c = pa(i, s), l = new Set(s.map((e) => e.kind)), u = {
+		market: "village_market",
+		medicine: "herbal_clinic",
+		warehouse: "central_warehouse",
+		forge: "forge",
+		mill: "windmill",
+		yard: "dining_hall",
+		moon_church: "church",
+		explorers: "adventurer_guild",
+		garrison: "barracks"
+	}, d = [], f = (t, n, i) => {
+		if (r < 2) return;
+		let a = Math.min(150, Math.ceil(e.measureText(t).width) + 8);
+		n - a / 2 < 0 || n + a / 2 > 512 || i < 0 || i + 13 > 512 || d.some((e) => Math.abs(e.x - n) < (e.width + a) / 2 + 3 && Math.abs(e.y - i) < 16) || (d.push({
+			x: n,
+			y: i,
+			width: a
+		}), e.fillStyle = "#152822", e.fillRect(n - a / 2, i, a, 13), e.fillStyle = "#e5dfc2", e.fillText(t, n, i + 10));
+	};
+	for (let a of ma(i)) {
+		if (l.has(u[a.id])) continue;
+		let i = (a.x - 80 - t) * r, o = (a.z - n) * r, s = a.radius * r;
+		i + s < 0 || i - s > 512 || o + s < 0 || o - s > 512 || (e.fillStyle = a.kind === "farm" ? "#9b8b4c80" : a.kind === "pen" ? "#c5a97780" : a.kind === "trade" ? "#c5825170" : "#a8b99f55", e.fillRect(i - s, o - s, s * 2, s * 2), e.strokeStyle = "#e0c58c", e.lineWidth = 1, e.strokeRect(i - s, o - s, s * 2, s * 2), va(e, i, o, a.kind === "farm" ? "farm" : a.kind === "pen" ? "pen" : "town", "#f1dba0"), f(a.name.split(" · ")[0], i, o + s + 1));
 	}
+	for (let i of c) {
+		let a = (i.x - t) * r, o = (i.z - n) * r;
+		a < 0 || o < 0 || a > 512 || o > 512 || (e.fillStyle = i.kind === "town_hall" ? "#ddc16d55" : "#a9bc9660", e.fillRect(a - i.width * r / 2, o - i.depth * r / 2, i.width * r, i.depth * r), va(e, a, o, i.symbol, i.kind === "town_hall" ? "#ffe0a0" : "#d9e4b7"), f(i.name, a, o + 11));
+	}
+	for (let o of a) {
+		if (!o.id.startsWith("town:origin:") || !i(o.x, o.z)) continue;
+		let a = Math.round((o.x - t) * r), s = Math.round((o.z - n) * r);
+		a < 0 || s < 0 || a > 512 || s > 512 || (e.fillStyle = "#ad6d4e", e.fillRect(a - 3, s - 2, 6, 5), e.fillStyle = "#efd7a8", e.fillRect(a - 2, s + 2, 4, 3));
+	}
+	e.restore();
 }
-function yi(e, t, n = []) {
-	return Xe.filter((r) => e.has(r.id) || t.has(r.id) || n.includes(r.code));
+function ga(e, t, n = []) {
+	return _.filter((r) => e.has(r.id) || t.has(r.id) || n.includes(r.code));
 }
-function bi(e, t, n, r, i) {
+function _a(e, t, n, r, i) {
 	let a = Math.max(64, Math.min(1536, n));
 	return {
 		span: a,
@@ -3950,7 +4562,7 @@ function bi(e, t, n, r, i) {
 		}
 	};
 }
-function xi(e, t, n, r, i) {
+function va(e, t, n, r, i) {
 	e.save(), e.translate(Math.round(t), Math.round(n)), e.fillStyle = "#172b27", e.fillRect(-8, -9, 16, 18), e.fillStyle = i;
 	let a = (t, n, r = 2, i = 2) => e.fillRect(t, n, r, i);
 	if (r === "farm") for (let e = 0; e < 3; e++) {
@@ -3962,6 +4574,38 @@ function xi(e, t, n, r, i) {
 		a(-5, -1, 10, 6);
 		for (let e = 0; e < 4; e++) a(-e - 1, -5 + e, (e + 1) * 2, 1);
 		e.fillStyle = "#172b27", a(-1, 1, 2, 4);
+	} else if (r === "hospital") a(-2, -6, 4, 13), a(-6, -2, 12, 4);
+	else if (r === "church") for (let e = -6; e <= 6; e++) for (let t = -6; t <= 6; t++) t * t + e * e <= 36 && (t - 3) * (t - 3) + (e + 2) * (e + 2) > 27 && a(t, e, 1, 1);
+	else if (r === "barracks") {
+		a(-5, -6, 10, 8);
+		for (let e = 2; e <= 6; e++) a(e - 7, e, 14 - e * 2, 1);
+		e.fillStyle = "#172b27", a(-1, -4, 2, 8), a(-3, -1, 6, 2);
+	} else if (r === "mayor") {
+		a(-6, -1, 12, 7), a(-4, -4, 8, 2), a(-1, -7, 2, 4), a(1, -7, 4, 2), e.fillStyle = "#172b27";
+		for (let e of [
+			-4,
+			0,
+			4
+		]) a(e, 1, 1, 3);
+	} else if (r === "market") {
+		a(-6, -1, 12, 2), a(-5, 1, 10, 5), a(-4, -4, 2, 3), a(2, -4, 2, 3), a(-2, -6, 4, 2), e.fillStyle = "#172b27";
+		for (let e of [
+			-3,
+			0,
+			3
+		]) a(e, 2, 1, 3);
+	} else if (r === "weapons") {
+		for (let e = 0; e < 9; e++) a(-4 + e, 4 - e, 2, 2);
+		a(-5, 1, 6, 2), a(-4, 3, 2, 4);
+	} else if (r === "tools") {
+		for (let e = 0; e < 10; e++) a(-5 + e, 5 - e, 2, 2);
+		a(-6, -5, 11, 2), a(4, -4, 2, 3);
+	} else if (r === "goods") a(-5, -4, 10, 10), e.fillStyle = "#172b27", a(-5, -1, 10, 1), a(-1, -2, 3, 4);
+	else if (r === "seeds") a(-1, -1, 2, 8), a(-5, -4, 4, 4), a(1, -6, 5, 4), a(-5, 6, 10, 1);
+	else if (r === "restaurant") a(-3, -4, 7, 9), e.fillStyle = "#172b27", a(-1, -2, 3, 5), e.fillStyle = i, a(-6, -5, 1, 12), a(5, -5, 2, 12), a(-7, -5, 4, 3);
+	else if (r === "guild") {
+		a(-1, -7, 2, 14), a(-7, -1, 14, 2);
+		for (let e = 0; e < 4; e++) a(-4 + e, 3 - e, 2, 2), a(e, -e - 2, 2, 2);
 	} else if (r === "cave") a(-5, -3, 10, 8), a(-3, -5, 6, 2), e.fillStyle = "#172b27", a(-2, -1, 4, 6);
 	else if (r === "waystone" || r === "landmark") for (let e = 0; e < 5; e++) {
 		let t = 4 - Math.abs(e - 2);
@@ -3974,7 +4618,7 @@ function xi(e, t, n, r, i) {
 	else r === "lead" || r === "!" ? (a(-1, -6, 3, 7), a(-1, 4, 3, 2)) : (a(-1, -6, 2, 12), a(-6, -1, 12, 2), a(-4, -4, 2, 2), a(2, 2, 2, 2), a(2, -4, 2, 2), a(-4, 2, 2, 2));
 	e.restore();
 }
-function Si(e, t) {
+function ya(e, t) {
 	e.save(), e.fillStyle = "#172b27", e.fillRect(10, 9, 33, 50), e.fillStyle = "#efddb0", e.font = "bold 12px sans-serif", e.textAlign = "center", e.fillText("B", 26, 22);
 	for (let t = 0; t < 5; t++) e.fillRect(26 - t, 26 + t, 1 + t * 2, 2);
 	e.fillRect(25, 32, 2, 18), e.fillStyle = "#8baf9c", e.fillRect(21, 45, 10, 2);
@@ -3982,7 +4626,7 @@ function Si(e, t) {
 	e.fillStyle = "#172b27", e.fillRect(12, 480, r + 20, 23), e.strokeStyle = "#efddb0", e.lineWidth = 2, e.beginPath(), e.moveTo(20, 486), e.lineTo(20, 492), e.lineTo(20 + r, 492), e.lineTo(20 + r, 486), e.stroke(), e.fillStyle = "#efddb0", e.textAlign = "left", e.font = "11px sans-serif", e.fillText(String(n), 23, 488), e.restore();
 }
 // src/openworld/map-raster.ts
-function Ci(e, t, n, r) {
+function ba(e, t, n, r) {
 	let i = /* @__PURE__ */ new Uint8ClampedArray(16384);
 	for (let a = 0; a < 4096; a++) {
 		if (!(e[a >> 3] & 1 << (a & 7))) continue;
@@ -4001,7 +4645,7 @@ function Ci(e, t, n, r) {
 					Math.round(177 - 46 * t)
 				];
 			} else {
-				let t = r.biomeAt(e, i, s), n = Re(r, e, i, s, c), a = {
+				let t = r.biomeAt(e, i, s), n = Ke(r, e, i, s, c), a = {
 					coast: [
 						191,
 						180,
@@ -4032,7 +4676,7 @@ function Ci(e, t, n, r) {
 						151,
 						144
 					]
-				}[t.id], l = be[n.family], u = l ? a.map((e, t) => e + (l[t] * (n.tint?.[t] ?? 1) - e) * n.blend) : a, d = r.roadHeightAt(e + 8, i), f = r.roadHeightAt(e, i + 8), p = (d - s + f - s) / 16, m = Math.max(s - d, s - f) >= r.preset.stepHeight * .9 ? .82 : 1, h = (.88 + Math.min(1, Math.max(0, s / 12)) * .22) * (1 - Math.max(-.16, Math.min(.2, p * .35))) * m * (1 - r.vegetationAt(e, i) * .09);
+				}[t.id], l = me[n.family], u = l ? a.map((e, t) => e + (l[t] * (n.tint?.[t] ?? 1) - e) * n.blend) : a, d = r.roadHeightAt(e + 8, i), f = r.roadHeightAt(e, i + 8), p = (d - s + f - s) / 16, m = Math.max(s - d, s - f) >= r.preset.stepHeight * .9 ? .82 : 1, h = (.88 + Math.min(1, Math.max(0, s / 12)) * .22) * (1 - Math.max(-.16, Math.min(.2, p * .35))) * m * (1 - r.vegetationAt(e, i) * .09);
 				o = u.map((e) => Math.max(0, Math.min(255, Math.round(e * h))));
 			}
 		}
@@ -4041,7 +4685,7 @@ function Ci(e, t, n, r) {
 	return i;
 }
 // src/openworld/expedition-map.ts
-var wi = class {
+var xa = class {
 	session;
 	field;
 	dialog = document.createElement("dialog");
@@ -4072,6 +4716,20 @@ var wi = class {
 		x: 0,
 		z: 0
 	};
+	villageBuildings = [];
+	rememberVillageBuildings() {
+		let e = this.session.communityStructures.filter((e) => e.id.startsWith("public:") && Math.hypot(e.x + 80, e.z) < 125);
+		e.some((e) => e.kind === "town_hall") && (e.length !== this.villageBuildings.length || e.some((e, t) => {
+			let n = this.villageBuildings[t];
+			return !n || e.id !== n.id || e.x !== n.x || e.z !== n.z || e.rotation !== n.rotation;
+		})) && (this.villageBuildings = e.map(({ id: e, kind: t, x: n, z: r, rotation: i }) => ({
+			id: e,
+			kind: t,
+			x: n,
+			z: r,
+			rotation: i
+		})));
+	}
 	hunterLead = document.createElement("button");
 	summitSights = document.createElement("select");
 	landmarkIcons = new Image();
@@ -4098,7 +4756,7 @@ var wi = class {
 		}, this.moonIcons.src = "/openworld-art/chapter-ui/moon-phases.png", typeof Worker < "u") try {
 			this.worker = new Worker(new URL(
 				/* @vite-ignore */
-				"/openworld/assets/map-worker-BVSKJwU8.js",
+				"/openworld/assets/map-worker-Ca7dLASt.js",
 				"" + import.meta.url
 			), { type: "module" }), this.worker.onmessage = (e) => {
 				let t = e.data, n = this.tiles.get(t.key);
@@ -4133,7 +4791,7 @@ var wi = class {
 			}, s.append(n);
 		}
 		this.knownPlaces.setAttribute("aria-label", "Tìm địa danh đã biết"), this.knownPlaces.className = "map-known-places", this.knownPlaces.onchange = () => {
-			let e = Xe.find((e) => e.id === this.knownPlaces.value);
+			let e = _.find((e) => e.id === this.knownPlaces.value);
 			e && (this.center = {
 				x: e.x,
 				z: e.z
@@ -4143,13 +4801,13 @@ var wi = class {
 		c.textContent = "Về người chơi", c.onclick = () => {
 			this.center = { ...this.position }, this.draw();
 		}, s.append(c), this.hunterLead.type = "button", this.hunterLead.textContent = "Dấu vết Khải", this.hunterLead.hidden = !0, this.hunterLead.onclick = () => {
-			this.center = { ...We }, this.span = 192, this.draw();
+			this.center = { ...Ve }, this.span = 192, this.draw();
 		}, s.append(this.hunterLead), this.summitSights.hidden = !0, this.summitSights.setAttribute("aria-label", "Địa danh nhìn thấy từ Vọng Phong"), this.summitSights.add(new Option("Từ đỉnh Vọng Phong", ""));
-		for (let e of On) this.summitSights.add(new Option(ke(e).name, e));
+		for (let e of xr) this.summitSights.add(new Option(d(e).name, e));
 		this.summitSights.onchange = () => {
 			let e = this.summitSights.value;
 			if (!e) return;
-			let { x: t, z: n } = ke(e);
+			let { x: t, z: n } = d(e);
 			this.center = {
 				x: t,
 				z: n
@@ -4176,19 +4834,19 @@ var wi = class {
 				z: u.cz - r / t.height * this.span
 			}, this.draw());
 		});
-		let d = (e) => {
+		let f = (e) => {
 			let t = this.canvas.getBoundingClientRect(), n = this.center.x + (e.clientX - t.left) / t.width * this.span - this.span / 2, r = this.center.z + (e.clientY - t.top) / t.height * this.span - this.span / 2;
 			this.session.exploration.addPin(Math.round(n), Math.round(r)), this.draw();
 		};
 		this.canvas.addEventListener("pointerup", (e) => {
-			u && !u.moved && this.pinMode && d(e), u = null;
+			u && !u.moved && this.pinMode && f(e), u = null;
 		}), this.canvas.addEventListener("pointercancel", () => {
 			u = null;
 		}), this.canvas.addEventListener("contextmenu", (e) => {
-			e.preventDefault(), d(e);
+			e.preventDefault(), f(e);
 		}), this.canvas.addEventListener("wheel", (e) => {
 			e.preventDefault();
-			let t = this.canvas.getBoundingClientRect(), n = bi(this.center, this.span, this.span * (e.deltaY > 0 ? 1.25 : .8), (e.clientX - t.left) / t.width, (e.clientY - t.top) / t.height);
+			let t = this.canvas.getBoundingClientRect(), n = _a(this.center, this.span, this.span * (e.deltaY > 0 ? 1.25 : .8), (e.clientX - t.left) / t.width, (e.clientY - t.top) / t.height);
 			this.span = n.span, this.center = n.center, this.draw();
 		}, { passive: !1 }), this.canvas.tabIndex = 0, this.canvas.addEventListener("keydown", (e) => {
 			let t = this.span * .2;
@@ -4201,14 +4859,14 @@ var wi = class {
 				"+",
 				"=",
 				"-"
-			].includes(e.key)) this.span = bi(this.center, this.span, this.span * (e.key === "-" ? 1.25 : .8), .5, .5).span;
+			].includes(e.key)) this.span = _a(this.center, this.span, this.span * (e.key === "-" ? 1.25 : .8), .5, .5).span;
 			else return;
 			e.preventDefault(), this.draw();
 		}), this.canvas.width = this.canvas.height = 512, this.canvas.setAttribute("role", "img"), this.canvas.setAttribute("aria-label", "Bản đồ hướng Bắc ở trên; vùng chưa khám phá được che tối");
-		let f = document.createElement("p");
-		f.textContent = "Bắc ↑ · Xanh lục: rừng · Vàng nâu: đường/đất khô · Xám: núi/di tích · Tím: đầm · Trắng: thông tuyết · Nước tối dần theo độ sâu · Biểu tượng riêng cho 21 địa danh";
 		let p = document.createElement("p");
-		p.textContent = "Kéo hoặc phím mũi tên để di chuyển · Cuộn để phóng/thu tại con trỏ · Home về người chơi · Chuột phải hoặc nút Ghim để đánh dấu vùng đã biết. Bấm ghim bên dưới để xóa. Thế giới tạm dừng khi xem.", this.dialog.append(i, s, this.canvas, this.caption, this.pinList, f, p), document.body.append(this.dialog), this.dialog.addEventListener("cancel", (e) => {
+		p.textContent = "Bắc ↑ · Xanh lục: rừng · Vàng nâu: đường/đất khô · Xám: núi/di tích · Tím: đầm · Trắng: thông tuyết · Nước tối dần theo độ sâu · Biểu tượng riêng cho địa danh và công trình làng: thị chính, chợ, thuốc, vũ khí, dụng cụ, hạt giống, nhà thờ và Hội thám hiểm";
+		let m = document.createElement("p");
+		m.textContent = "Kéo hoặc phím mũi tên để di chuyển · Cuộn để phóng/thu tại con trỏ · Home về người chơi · Chuột phải hoặc nút Ghim để đánh dấu vùng đã biết. Bấm ghim bên dưới để xóa. Thế giới tạm dừng khi xem.", this.dialog.append(i, s, this.canvas, this.caption, this.pinList, p, m), document.body.append(this.dialog), this.dialog.addEventListener("cancel", (e) => {
 			e.preventDefault(), e.stopPropagation(), this.close();
 		}), this.dialog.addEventListener("close", r);
 	}
@@ -4239,7 +4897,7 @@ var wi = class {
 		cancelAnimationFrame(this.revealFrame), this.reveal = null, this.dialog.close();
 	}
 	warm(e) {
-		this.refreshTerrain();
+		this.rememberVillageBuildings(), this.refreshTerrain();
 		for (let t = Math.floor((e.z - 96) / 512); t <= Math.floor((e.z + 96) / 512); t++) for (let n = Math.floor((e.x - 96) / 512); n <= Math.floor((e.x + 96) / 512); n++) this.tile(n, t);
 	}
 	tile(e, t) {
@@ -4251,7 +4909,7 @@ var wi = class {
 			canvas: document.createElement("canvas"),
 			revision: n.revision
 		}, i.canvas.width = i.canvas.height = 64, this.tiles.size >= 64 && this.tiles.delete(this.tiles.keys().next().value), this.tiles.set(r, i)), i.revision = n.revision;
-		let a = Ci(n.bits, e, t);
+		let a = ba(n.bits, e, t);
 		if (i.canvas.getContext("2d").putImageData(new ImageData(a, 64, 64), 0, 0), this.worker) this.worker.postMessage({
 			key: r,
 			revision: n.revision,
@@ -4268,22 +4926,23 @@ var wi = class {
 		else {
 			let a = n.revision;
 			setTimeout(() => {
-				this.tiles.get(r) === i && i.revision === a && (i.canvas.getContext("2d").putImageData(new ImageData(Ci(n.bits, e, t, this.field), 64, 64), 0, 0), this.open && this.draw());
+				this.tiles.get(r) === i && i.revision === a && (i.canvas.getContext("2d").putImageData(new ImageData(ba(n.bits, e, t, this.field), 64, 64), 0, 0), this.open && this.draw());
 			}, 0);
 		}
 		return i.canvas;
 	}
 	draw() {
+		this.rememberVillageBuildings();
 		let e = performance.now(), t = this.canvas.getContext("2d"), n = this.center.x - this.span / 2, r = this.center.z - this.span / 2, i = 512 / this.span;
 		t.imageSmoothingEnabled = !1, t.fillStyle = "#111f20", t.fillRect(0, 0, 512, 512);
 		for (let e = Math.floor(r / 512); e <= Math.floor((r + this.span) / 512); e++) for (let a = Math.floor(n / 512); a <= Math.floor((n + this.span) / 512); a++) {
 			let o = this.tile(a, e);
 			o && t.drawImage(o, (a * 512 - n) * i, (e * 512 - r) * i, 512 * i, 512 * i);
 		}
-		if (this.showPlaces && vi(t, n, r, i, (e, t) => this.session.exploration.seen(e, t), this.session.realm.houses.values()), this.showLey && this.session.story.hasEmber) {
+		if (this.showPlaces && ha(t, n, r, i, (e, t) => this.session.exploration.seen(e, t), this.session.realm.houses.values(), this.villageBuildings), this.showLey && this.session.story.hasEmber) {
 			t.strokeStyle = "#9ff3ec99", t.lineWidth = 1.5, t.beginPath();
-			for (let e = 1; e < ie.length; e++) {
-				let a = ke(ie[e - 1]), o = ke(ie[e]), s = Math.ceil(Math.hypot(o.x - a.x, o.z - a.z) / 8);
+			for (let e = 1; e < ne.length; e++) {
+				let a = d(ne[e - 1]), o = d(ne[e]), s = Math.ceil(Math.hypot(o.x - a.x, o.z - a.z) / 8);
 				for (let e = 0; e < s; e++) {
 					let c = e / s, l = (e + 1) / s, u = a.x + (o.x - a.x) * c, d = a.z + (o.z - a.z) * c, f = a.x + (o.x - a.x) * l, p = a.z + (o.z - a.z) * l;
 					this.session.exploration.seen(u, d) && this.session.exploration.seen(f, p) && (t.moveTo((u - n) * i, (d - r) * i), t.lineTo((f - n) * i, (p - r) * i));
@@ -4294,7 +4953,7 @@ var wi = class {
 		let a = (e, a, o, s, c = !1) => {
 			if (!c && !this.session.exploration.seen(e, a)) return;
 			let l = (e - n) * i, u = (a - r) * i;
-			l < 8 || u < 8 || l > 504 || u > 504 || xi(t, l, u, o, s);
+			l < 8 || u < 8 || l > 504 || u > 504 || va(t, l, u, o, s);
 		}, o = (e, o = !1) => {
 			if (!o && !this.session.exploration.seen(e.x, e.z)) return;
 			let s = Math.round((e.x - n) * i), c = Math.round((e.z - r) * i);
@@ -4302,23 +4961,23 @@ var wi = class {
 			let l = Number(e.code.slice(1, 3)) - 1;
 			this.landmarkIcons.complete && this.landmarkIcons.naturalWidth > 0 ? (t.save(), this.session.story.discovered.has(e.id) || (t.filter = "grayscale(1)"), t.drawImage(this.landmarkIcons, l * 16, 0, 16, 16, s - 12, c - 12, 24, 24), t.restore()) : a(e.x, e.z, "landmark", "#eacb78", o);
 		};
-		for (let e of this.session.exploration.poi.values()) e.kind === "landmark" && Xe.some((t) => t.id === e.id) || a(e.x, e.z, e.kind, e.kind === "cave" ? "#c6adee" : "#eacb78");
-		for (let e of Xe) this.showPlaces && (this.session.story.discovered.has(e.id) || this.session.story.hints.has(e.id)) && o(e, this.session.story.hints.has(e.id));
+		for (let e of this.session.exploration.poi.values()) e.kind === "landmark" && _.some((t) => t.id === e.id) || a(e.x, e.z, e.kind, e.kind === "cave" ? "#c6adee" : "#eacb78");
+		for (let e of _) this.showPlaces && (this.session.story.discovered.has(e.id) || this.session.story.hints.has(e.id)) && o(e, this.session.story.hints.has(e.id));
 		for (let e of this.session.exploration.pins) a(e.x, e.z, "pin", "#fff1b0");
 		for (let e of this.session.realm.houses.values()) e.owned && a(e.x, e.z, "home", "#f3c66b");
-		if (this.hunterLead.hidden = !this.trackingHunter, this.trackingHunter && a(We.x, We.z, "!", "#ffcc87", !0), this.summitSights.hidden = !this.session.chapter.summitSurveyed, this.session.chapter.summitSurveyed) for (let e of this.showPlaces ? On : []) o(ke(e), !0);
-		if (this.showPlaces && o(ke("L01")), this.session.house && a(this.session.house.x, this.session.house.z, "home", "#f3c66b"), a(this.position.x, this.position.z, "player", "#ff8571"), this.reveal) {
+		if (this.hunterLead.hidden = !this.trackingHunter, this.trackingHunter && a(Ve.x, Ve.z, "!", "#ffcc87", !0), this.summitSights.hidden = !this.session.chapter.summitSurveyed, this.session.chapter.summitSurveyed) for (let e of this.showPlaces ? xr : []) o(d(e), !0);
+		if (this.showPlaces && o(d("L01")), this.session.house && a(this.session.house.x, this.session.house.z, "home", "#f3c66b"), a(this.position.x, this.position.z, "player", "#ff8571"), this.reveal) {
 			let e = (performance.now() - this.reveal.start) / 1e3;
 			e >= 1 ? this.reveal = null : (t.strokeStyle = "rgba(127,212,255," + (1 - e) + ")", t.lineWidth = 2, t.beginPath(), t.arc((this.reveal.x - n) * i, (this.reveal.z - r) * i, Math.max(1, e * 60 * i), 0, Math.PI * 2), t.stroke());
 		}
-		Si(t, this.span);
-		let s = yi(this.session.story.discovered, this.session.story.hints, this.session.chapter.summitSurveyed ? On : []), c = s.map((e) => e.id).join("|");
+		ya(t, this.span);
+		let s = ga(this.session.story.discovered, this.session.story.hints, this.session.chapter.summitSurveyed ? xr : []), c = s.map((e) => e.id).join("|");
 		if (c !== this.knownSignature || !this.knownPlaces.options.length) {
 			this.knownSignature = c, this.knownPlaces.replaceChildren(new Option("Tìm địa danh đã biết", ""));
 			for (let e of s) this.knownPlaces.add(new Option(e.code + " · " + e.name, e.id));
 		}
-		let l = kt(this.session.survival.day);
-		this.moonIcons.complete && this.moonIcons.naturalWidth > 0 && (t.fillStyle = "#15211f", t.fillRect(472, 4, 36, 36), t.drawImage(this.moonIcons, l * 24, 0, 24, 24, 478, 10, 24, 24)), this.caption.textContent = Nt[l] + " · " + Math.round(this.position.x) + ", " + Math.round(this.position.z) + " · Khung " + Math.round(this.span) + " × " + Math.round(this.span) + " · " + this.session.exploration.cells.size + " ô đã khám phá", this.caption.dataset.renderMs = (performance.now() - e).toFixed(2), new URLSearchParams(location.search).get("debug") === "1" && (this.caption.textContent += " · Vẽ " + this.caption.dataset.renderMs + " ms");
+		let l = ri(this.session.survival.day);
+		this.moonIcons.complete && this.moonIcons.naturalWidth > 0 && (t.fillStyle = "#15211f", t.fillRect(472, 4, 36, 36), t.drawImage(this.moonIcons, l * 24, 0, 24, 24, 478, 10, 24, 24)), this.caption.textContent = yt[l] + " · " + Math.round(this.position.x) + ", " + Math.round(this.position.z) + " · Khung " + Math.round(this.span) + " × " + Math.round(this.span) + " · " + this.session.exploration.cells.size + " ô đã khám phá", this.caption.dataset.renderMs = (performance.now() - e).toFixed(2), new URLSearchParams(location.search).get("debug") === "1" && (this.caption.textContent += " · Vẽ " + this.caption.dataset.renderMs + " ms");
 		let u = JSON.stringify(this.session.exploration.pins);
 		if (u !== this.pinSignature) {
 			this.pinSignature = u, this.pinList.replaceChildren();
@@ -4333,14 +4992,14 @@ var wi = class {
 	dispose() {
 		cancelAnimationFrame(this.revealFrame), this.landmarkIcons.onload = this.moonIcons.onload = null, this.worker?.terminate(), this.worker = null, this.tiles.clear(), this.dialog.remove(), this.button.remove();
 	}
-}, Ti = {
+}, Sa = {
 	maxHp: "Máu tối đa",
 	attack: "Công",
 	defense: "Giáp",
 	moveFactor: "Tốc độ",
 	warmth: "Độ ấm",
 	bagSlots: "Sức chứa"
-}, Ei = (e, t) => e === "moveFactor" ? Math.round(t * 100) + "%" : e === "warmth" ? (Math.round(t * 10 + 2 ** -52) / 10).toFixed(1) : Math.round(t) + (e === "bagSlots" ? " ô" : ""), Di = class {
+}, Ca = (e, t) => e === "moveFactor" ? Math.round(t * 100) + "%" : e === "warmth" ? (Math.round(t * 10 + 2 ** -52) / 10).toFixed(1) : Math.round(t) + (e === "bagSlots" ? " ô" : ""), wa = class {
 	session;
 	equip;
 	changed;
@@ -4363,7 +5022,7 @@ var wi = class {
 		i.className = "paperdoll";
 		let a = document.createElement("div"), o = document.createElement("div"), s = document.createElement("div");
 		s.className = "accessory-slots", this.figure.width = this.figure.height = 320, this.figure.setAttribute("role", "img"), this.figure.setAttribute("aria-label", "Nhân vật đang mặc trang bị hiện tại");
-		for (let e of Dn) {
+		for (let e of Jr) {
 			let t = document.createElement("button");
 			t.type = "button", t.className = "sheet-equip-slot", t.dataset.slot = e, t.onclick = () => {
 				let t = this.session.survival.equipment[e];
@@ -4396,17 +5055,17 @@ var wi = class {
 	preview(e) {
 		this.comparison = e;
 		let t = this.session.survival.gear.find((t) => t.uid === e);
-		this.tooltip.hidden = !t, t && (this.tooltip.textContent = j[t.id].name + " · " + Xn[Bn(t.id)] + " · Bền " + t.durability + "/" + j[t.id].durability + (t.durability <= 0 ? " · ĐÃ HƯ" : "")), this.stats();
+		this.tooltip.hidden = !t, t && (this.tooltip.textContent = P[t.id].name + " · " + lt[rn(t.id)] + " · Bền " + t.durability + "/" + P[t.id].durability + (t.durability <= 0 ? " · ĐÃ HƯ" : "")), this.stats();
 	}
 	update() {
 		let e = this.session.survival;
 		for (let [t, n] of this.slots) {
-			let r = e.equipment[t], i = on(t);
+			let r = e.equipment[t], i = sn(t);
 			n.replaceChildren();
 			let a = document.createElement("small");
-			if (a.textContent = Xn[t] + (e.progress.level < i ? " · " + i : ""), n.append(a), n.classList.toggle("empty", !r), n.classList.toggle("broken", !!r && r.durability <= 0), r) {
+			if (a.textContent = lt[t] + (e.progress.level < i ? " · " + i : ""), n.append(a), n.classList.toggle("empty", !r), n.classList.toggle("broken", !!r && r.durability <= 0), r) {
 				let e = document.createElement("img");
-				e.src = yt(r.id === "bark_vest" ? "bark_coat" : r.id), e.alt = j[r.id].name, n.append(e), n.title = e.alt + " · Bấm để tháo";
+				e.src = gr(r.id === "bark_vest" ? "bark_coat" : r.id), e.alt = P[r.id].name, n.append(e), n.title = e.alt + " · Bấm để tháo";
 			} else {
 				let r = document.createElement("span");
 				r.className = "empty-slot-symbol", r.textContent = {
@@ -4421,15 +5080,15 @@ var wi = class {
 					ring: "○",
 					neck: "⌾",
 					charm: "✧"
-				}[t], n.append(r), n.title = Xn[t] + (e.progress.level < i ? " · Mở cấp " + i : " · Chưa trang bị");
+				}[t], n.append(r), n.title = lt[t] + (e.progress.level < i ? " · Mở cấp " + i : " · Chưa trang bị");
 			}
-			n.setAttribute("aria-label", Xn[t] + ": " + (r ? j[r.id].name : "trống") + (e.progress.level < i ? " · Khóa cấp " + i : ""));
+			n.setAttribute("aria-label", lt[t] + ": " + (r ? P[r.id].name : "trống") + (e.progress.level < i ? " · Khóa cấp " + i : ""));
 		}
 		this.progress.replaceChildren();
 		let t = e.progress, n = document.createElement("h3");
 		n.textContent = "Cấp " + t.level;
 		let r = document.createElement("progress");
-		r.max = Un(t.level), r.value = t.xp, r.setAttribute("aria-label", "Kinh nghiệm");
+		r.max = ht(t.level), r.value = t.xp, r.setAttribute("aria-label", "Kinh nghiệm");
 		let i = document.createElement("p");
 		i.textContent = t.xp + " / " + r.max + " XP · " + t.skillPoints + " điểm kỹ năng", this.progress.append(n, r, i);
 		let a = document.createElement("div");
@@ -4452,18 +5111,18 @@ var wi = class {
 			attack: e.attack
 		}, n = this.comparison ? e.preview(this.comparison) : null;
 		this.statTable.replaceChildren();
-		for (let [e, r] of Object.entries(Ti)) {
+		for (let [e, r] of Object.entries(Sa)) {
 			let i = e, a = n?.find((e) => e.key === i), o = document.createElement("tr");
 			for (let e of [
 				r,
-				Ei(i, t[i]),
-				a ? Ei(i, a.after) : "—"
+				Ca(i, t[i]),
+				a ? Ca(i, a.after) : "—"
 			]) {
 				let t = document.createElement("td");
 				t.textContent = e, o.append(t);
 			}
 			let s = document.createElement("td");
-			s.className = a && a.delta ? "stat-delta " + (a.delta > 0 ? "positive" : "negative") : "", s.textContent = a?.delta ? (a.delta > 0 ? "+" : "−") + Ei(i, Math.abs(a.delta)) : "—", o.append(s), this.statTable.append(o);
+			s.className = a && a.delta ? "stat-delta " + (a.delta > 0 ? "positive" : "negative") : "", s.textContent = a?.delta ? (a.delta > 0 ? "+" : "−") + Ca(i, Math.abs(a.delta)) : "—", o.append(s), this.statTable.append(o);
 		}
 		let r = document.createElement("tr");
 		r.innerHTML = "<td>Thân nhiệt</td><td>" + e.bodyTemperature.toFixed(1) + "°C</td><td>—</td><td>—</td>", this.statTable.append(r), this.effects.replaceChildren();
@@ -4485,21 +5144,21 @@ var wi = class {
 	paint() {
 		let e = this.figure.getContext("2d");
 		e.clearRect(0, 0, 320, 320), e.imageSmoothingEnabled = !1;
-		let t = Object.fromEntries(this.session.survival.armorItems.map((e) => [Bn(e.id), e.id])), n = Tt(this.session.avatar, t, this.direction, 0, "walk");
+		let t = Object.fromEntries(this.session.survival.armorItems.map((e) => [rn(e.id), e.id])), n = cr(this.session.avatar, t, this.direction, 0, "walk");
 		e.drawImage(n.map.image, 0, 0, 320, 320);
 	}
-}, Oi = (e) => {
+}, Ta = (e) => {
 	let t = document.createElement("img");
 	return t.src = e, t.alt = "", t.draggable = !1, t;
 };
-function ki(e) {
+function Ea(e) {
 	let t = {
 		water: "glass_bottle",
 		bark_vest: "bark_coat"
 	}[e] ?? e;
-	return yt(t);
+	return gr(t);
 }
-var Ai = class {
+var Da = class {
 	session;
 	actions;
 	signature = "";
@@ -4520,7 +5179,7 @@ var Ai = class {
 		let n = document.createElement("div");
 		n.className = "equipment-dock", n.setAttribute("aria-label", "Các ô trang bị"), this.root.querySelector(".bag-layout").before(n), this.grid = this.root.querySelector("#item-grid"), this.recipes = this.root.querySelector("#recipe-grid");
 		let r = document.createElement("button");
-		r.dataset.tab = "character", r.textContent = "Nhân vật", this.root.querySelector(".bag-tabs").prepend(r), this.sheet = new Di(e, (e) => t.use("gear:" + e), () => {
+		r.dataset.tab = "character", r.textContent = "Nhân vật", this.root.querySelector(".bag-tabs").prepend(r), this.sheet = new wa(e, (e) => t.use("gear:" + e), () => {
 			t.save(), this.signature = "", this.render();
 		}), this.root.querySelector(".bag-layout").before(this.sheet.root), this.root.querySelector("#character-stats").hidden = !0;
 		let i = document.createElement("div");
@@ -4572,7 +5231,7 @@ var Ai = class {
 			"coal"
 		]) {
 			let n = document.createElement("button");
-			n.textContent = "Tiếp 1 " + A[e] + " vào lò", n.onclick = () => t.fuel(e), this.root.querySelector(".bag-actions").appendChild(n);
+			n.textContent = "Tiếp 1 " + N[e] + " vào lò", n.onclick = () => t.fuel(e), this.root.querySelector(".bag-actions").appendChild(n);
 		}
 		let d = document.createElement("button");
 		d.textContent = "Ngủ đến bình minh · gần giường", d.onclick = t.sleep, this.root.querySelector(".bag-actions").appendChild(d), this.root.querySelector("#home-interact").addEventListener("click", t.interact), this.root.querySelector("#home-upgrade").addEventListener("click", t.upgrade), this.root.querySelector("#chest-deposit").addEventListener("click", () => t.chest(!0)), this.root.querySelector("#chest-withdraw").addEventListener("click", () => t.chest(!1)), this.root.querySelector("#consume-item").addEventListener("click", () => {
@@ -4586,17 +5245,17 @@ var Ai = class {
 		}), this.render();
 	}
 	valid(e) {
-		return Object.hasOwn(A, e) || this.session.survival.gear.some((t) => `gear:${t.uid}` === e);
+		return Object.hasOwn(N, e) || this.session.survival.gear.some((t) => `gear:${t.uid}` === e);
 	}
 	describe(e) {
 		let t = this.session.survival.gear.find((t) => `gear:${t.uid}` === e);
 		if (t) {
-			let e = j[t.id];
+			let e = P[t.id];
 			return {
 				id: t.id,
 				name: e.name,
 				count: 1,
-				note: `${Bn(t.id) === "tool" ? "Công cụ khai thác · không cộng công chiến đấu" : "Công " + e.attack} · Giáp ${e.defense} · Độ bền ${t.durability}/${e.durability}${t.durability <= 0 ? " · ĐÃ HƯ" : ""}` + (t.id.startsWith("fishing_rod") ? " · Dùng mồi ấu trùng gỗ hoặc hạt cỏ. Đứng ở bờ, bấm gần cá, chờ phao chìm rồi R để kéo. WASD để di chuyển." : ""),
+				note: `${rn(t.id) === "tool" ? "Công cụ khai thác · không cộng công chiến đấu" : "Công " + e.attack} · Giáp ${e.defense} · Độ bền ${t.durability}/${e.durability}${t.durability <= 0 ? " · ĐÃ HƯ" : ""}` + (t.id.startsWith("fishing_rod") ? " · Dùng mồi ấu trùng gỗ hoặc hạt cỏ. Đứng ở bờ, bấm gần cá, chờ phao chìm rồi R để kéo. WASD để di chuyển." : ""),
 				broken: t.durability <= 0
 			};
 		}
@@ -4607,13 +5266,13 @@ var Ai = class {
 			note: "Uống để hồi nước. Lấy đầy tại nhà hoặc đèn hiệu.",
 			broken: !1
 		};
-		let n = nn[e];
+		let n = _r[e];
 		return {
 			id: e,
-			name: A[e] ?? "Ô trống",
+			name: N[e] ?? "Ô trống",
 			count: this.session.activeHomestead.stock(this.session.supplies)[e] ?? 0,
 			note: [
-				Yt(e),
+				Br(e),
 				n?.description,
 				n?.sources ? "Nguồn: " + n.sources : "",
 				n?.uses ? "Dùng để: " + n.uses : "",
@@ -4627,7 +5286,7 @@ var Ai = class {
 			...n,
 			count: t ?? n.count
 		}, i = document.createElement("button");
-		i.type = "button", i.className = `item-slot${r.broken ? " broken" : ""}`, i.title = `${r.name}\n${r.note}`, i.classList.toggle("rare", (nn[r.id]?.rarity ?? "").includes("Hiếm")), i.classList.toggle("equipped", this.session.survival.isEquipped(e.slice(5))), i.setAttribute("aria-label", `${r.name}, ${r.count}, ${r.note}`), i.draggable = !0, i.appendChild(Oi(ki(r.id)));
+		i.type = "button", i.className = `item-slot${r.broken ? " broken" : ""}`, i.title = `${r.name}\n${r.note}`, i.classList.toggle("rare", (_r[r.id]?.rarity ?? "").includes("Hiếm")), i.classList.toggle("equipped", this.session.survival.isEquipped(e.slice(5))), i.setAttribute("aria-label", `${r.name}, ${r.count}, ${r.note}`), i.draggable = !0, i.appendChild(Ta(Ea(r.id)));
 		let a = document.createElement("span");
 		a.className = "stack-count", a.textContent = String(r.count), i.appendChild(a);
 		let o = this.session.survival.gear.find((t) => `gear:${t.uid}` === e);
@@ -4639,14 +5298,15 @@ var Ai = class {
 		}
 		if (o) {
 			let e = document.createElement("meter");
-			e.className = "item-durability", e.min = 0, e.max = j[o.id].durability, e.value = o.durability, e.title = r.note, i.appendChild(e);
+			e.className = "item-durability", e.min = 0, e.max = P[o.id].durability, e.value = o.durability, e.title = r.note, i.appendChild(e);
 		}
 		let s = document.createElement("small");
 		return s.textContent = r.name, i.appendChild(s), i.addEventListener("dragstart", (t) => {
 			t.dataTransfer?.setData("text/plain", e), t.dataTransfer && (t.dataTransfer.effectAllowed = "copy");
 		}), i.addEventListener("click", () => {
-			this.selectedRef = e, this.root.querySelector("#consume-item").disabled = !e.startsWith("furn_") && !_n(e) && !Gt(e) && ![
+			this.selectedRef = e, this.root.querySelector("#consume-item").disabled = !e.startsWith("furn_") && !Rn(e) && !Vn(e) && ![
 				"compost",
+				"rich_compost",
 				"bandage",
 				"antidote",
 				"torch",
@@ -4658,7 +5318,7 @@ var Ai = class {
 				"rot_mushroom",
 				"lotus_soup",
 				"honey",
-				...Object.keys(A).filter((e) => e.startsWith("seal_"))
+				...Object.keys(N).filter((e) => e.startsWith("seal_"))
 			].includes(e) || r.count <= 0, this.root.querySelector("#discard-item").disabled = !1, document.getElementById("item-name").textContent = r.name, document.getElementById("item-description").textContent = r.note, e.startsWith("gear:") && (this.actions.use(e), this.signature = "", this.render());
 		}), i;
 	}
@@ -4668,22 +5328,22 @@ var Ai = class {
 			if (this.tab === "craft" && this.onlyAvailable) return;
 			r = "Chưa học công thức · " + r;
 		}
-		t === "plan_rune_bench" && (r = "Mộc Linh trao sau Tiếng Chuông; không tự chế bản vẽ."), this.tab === "craft" && (n = this.session.recipeCost(t, Object.hasOwn(j, t) ? "gear" : "process", this.actions.craftStock()));
-		let c = Sn[t]?.requires ?? [], l = s && c.every((e) => this.actions.station(e)) && (!a || this.actions.station(a)) && Object.entries(n).every(([e, t]) => (this.actions.craftStock()[e] ?? 0) >= t);
+		t === "plan_rune_bench" && (r = "Mộc Linh trao sau Tiếng Chuông; không tự chế bản vẽ."), this.tab === "craft" && (n = this.session.recipeCost(t, Object.hasOwn(P, t) ? "gear" : "process", this.actions.craftStock()));
+		let c = zr[t]?.requires ?? [], l = s && c.every((e) => this.actions.station(e)) && (!a || this.actions.station(a)) && Object.entries(n).every(([e, t]) => (this.actions.craftStock()[e] ?? 0) >= t);
 		if (this.tab === "craft" && this.onlyAvailable && !l) return;
-		let u = Sn[t];
+		let u = zr[t];
 		if (this.tab === "craft" && this.craftFilter !== "all" && u?.kind !== this.craftFilter) return;
 		let d = document.createElement("button");
-		d.type = "button", d.className = "recipe-card", d.classList.toggle("recipe-locked", !l), d.appendChild(Oi(ki(t)));
+		d.type = "button", d.className = "recipe-card", d.classList.toggle("recipe-locked", !l), d.appendChild(Ta(Ea(t)));
 		let f = document.createElement("strong");
 		f.textContent = e, d.appendChild(f);
 		let p = document.createElement("span");
-		p.textContent = Lt(n), d.appendChild(p);
+		p.textContent = Cn(n), d.appendChild(p);
 		let m = document.createElement("small");
-		m.textContent = r + (c.length ? " + " + c.map((e) => or[e] ?? e).join(", ") : "") + " · " + (Sn[t]?.seconds ?? 15) + " giây", d.appendChild(m), d.addEventListener("click", () => this.showRecipe(e, t, n, r, i, a, o)), this.recipes.appendChild(d);
+		m.textContent = r + (c.length ? " + " + c.map((e) => jr[e] ?? e).join(", ") : "") + " · " + (zr[t]?.seconds ?? 15) + " giây", d.appendChild(m), d.addEventListener("click", () => this.showRecipe(e, t, n, r, i, a, o)), this.recipes.appendChild(d);
 	}
 	showRecipe(e, t, n, r, i, a, o = 1) {
-		this.tab === "craft" && (n = this.session.recipeCost(t, Object.hasOwn(j, t) ? "gear" : "process")), this.preview.replaceChildren();
+		this.tab === "craft" && (n = this.session.recipeCost(t, Object.hasOwn(P, t) ? "gear" : "process")), this.preview.replaceChildren();
 		let s = document.createElement("h3");
 		s.textContent = e;
 		let c = document.createElement("p");
@@ -4694,20 +5354,20 @@ var Ai = class {
 		for (let [e, t] of Object.entries(n)) {
 			if (t <= 0) continue;
 			let n = document.createElement("div");
-			n.className = "craft-input", n.appendChild(Oi(ki(e)));
+			n.className = "craft-input", n.appendChild(Ta(Ea(e)));
 			let r = document.createElement("span");
-			r.textContent = (e === "stream_water" ? "Nước tại bể / nguyên liệu" : A[e]) + ": " + u[e] + "/" + t, u[e] < t && (d = !1, n.classList.add("missing")), n.appendChild(r), l.appendChild(n);
+			r.textContent = (e === "stream_water" ? "Nước tại bể / nguyên liệu" : N[e]) + ": " + u[e] + "/" + t, u[e] < t && (d = !1, n.classList.add("missing")), n.appendChild(r), l.appendChild(n);
 		}
 		let f = document.createElement("span");
 		f.className = "craft-arrow", f.textContent = "→", l.appendChild(f);
 		let p = document.createElement("div");
-		p.className = "craft-output", p.appendChild(Oi(ki(t)));
+		p.className = "craft-output", p.appendChild(Ta(Ea(t)));
 		let m = document.createElement("strong");
-		m.textContent = o + " × " + (A[t] ?? e), p.appendChild(m), l.appendChild(p);
+		m.textContent = o + " × " + (N[t] ?? e), p.appendChild(m), l.appendChild(p);
 		let h = document.createElement("button");
 		h.type = "button", h.className = "craft-confirm";
-		let g = (!a || this.actions.station(a)) && (Sn[t]?.requires ?? []).every((e) => this.actions.station(e));
-		h.disabled = !d || !g || r === "Đã học", l.classList.toggle("ready", d && g), h.textContent = g ? d ? this.tab === "build" ? "Chọn vị trí xây" : "Ghép / chế tạo" : "Chưa đủ nguyên liệu" : "Đến gần đúng trạm", h.addEventListener("click", () => {
+		let g = (!a || this.actions.station(a)) && (zr[t]?.requires ?? []).every((e) => this.actions.station(e)), _ = this.tab === "build" && !this.session.indoors;
+		h.disabled = !_ && !d || !g || r === "Đã học", l.classList.toggle("ready", d && g), h.textContent = g ? _ ? "Đặt móng · góp vật liệu sau" : d ? this.tab === "build" ? "Chọn vị trí xây" : "Ghép / chế tạo" : "Chưa đủ nguyên liệu" : "Đến gần đúng trạm", h.addEventListener("click", () => {
 			i(), this.signature = "", this.render(), this.showRecipe(e, t, n, r, i, a, o);
 		}), this.preview.append(l, h);
 	}
@@ -4719,7 +5379,7 @@ var Ai = class {
 			let a = document.createElement("kbd");
 			if (a.textContent = String(n + 1), r.appendChild(a), r.setAttribute("aria-pressed", String(this.active === n)), i && this.valid(i)) {
 				let e = this.describe(i);
-				r.appendChild(Oi(ki(e.id))), r.title = `${n + 1} · ${e.name}\n${e.note}`, r.setAttribute("aria-label", `${n + 1} · ${e.name}`);
+				r.appendChild(Ta(Ea(e.id))), r.title = `${n + 1} · ${e.name}\n${e.note}`, r.setAttribute("aria-label", `${n + 1} · ${e.name}`);
 				let t = document.createElement("span");
 				t.className = "stack-count", t.textContent = String(e.count), r.appendChild(t), r.classList.toggle("broken", e.broken);
 			} else r.title = `Ô ${n + 1} · Kéo vật phẩm vào`, r.setAttribute("aria-label", `Ô nhanh ${n + 1} trống`), r.classList.remove("broken");
@@ -4763,8 +5423,9 @@ var Ai = class {
 			craft: "Chế tạo",
 			plans: "Bản vẽ",
 			build: "Xây dựng"
-		}[this.tab], this.root.querySelector("#consume-item").disabled = !this.selectedRef || !this.selectedRef.startsWith("furn_") && !_n(this.selectedRef) && !Gt(this.selectedRef) && ![
+		}[this.tab], this.root.querySelector("#consume-item").disabled = !this.selectedRef || !this.selectedRef.startsWith("furn_") && !Rn(this.selectedRef) && !Vn(this.selectedRef) && ![
 			"compost",
+			"rich_compost",
 			"bandage",
 			"antidote",
 			"torch",
@@ -4776,7 +5437,7 @@ var Ai = class {
 			"rot_mushroom",
 			"lotus_soup",
 			"honey",
-			...Object.keys(A).filter((e) => e.startsWith("seal_"))
+			...Object.keys(N).filter((e) => e.startsWith("seal_"))
 		].includes(this.selectedRef) || (t[this.selectedRef] ?? 0) <= 0, this.root.querySelectorAll("[data-tab]").forEach((e) => e.setAttribute("aria-pressed", String(e.dataset.tab === this.tab)));
 		let i = this.tab === "character", a = this.tab === "bag" || i;
 		this.root.classList.toggle("character-tab", i), this.sheet.root.hidden = !i, this.root.querySelector(".bag-layout").toggleAttribute("hidden", this.tab !== "bag"), this.recipes.hidden = a, this.preview.hidden = a;
@@ -4790,8 +5451,8 @@ var Ai = class {
 			["legs", "Quần"],
 			["feet", "Giày"]
 		]) {
-			let r = e.survival.armorItems.find((e) => j[e.id].slot === t), i = document.createElement("button");
-			i.type = "button", i.className = "equipment-slot", i.textContent = n, r ? (i.appendChild(Oi(ki(r.id))), i.title = j[r.id].name, i.addEventListener("click", () => {
+			let r = e.survival.armorItems.find((e) => P[e.id].slot === t), i = document.createElement("button");
+			i.type = "button", i.className = "equipment-slot", i.textContent = n, r ? (i.appendChild(Ta(Ea(r.id))), i.title = P[r.id].name, i.addEventListener("click", () => {
 				this.actions.use("gear:" + r.uid), this.signature = "", this.render();
 			})) : i.setAttribute("aria-label", n + " chưa trang bị"), c.appendChild(i);
 		}
@@ -4799,27 +5460,27 @@ var Ai = class {
 		for (let t of e.survival.gear) this.grid.appendChild(this.slot(`gear:${t.uid}`));
 		for (let [n, r] of Object.entries(t)) if (r > 0) {
 			if (e.debugInventory) this.grid.appendChild(this.slot(n));
-			else for (let e = r; e > 0; e -= vt(n)) this.grid.appendChild(this.slot(n, Math.min(e, vt(n))));
+			else for (let e = r; e > 0; e -= Mr(n)) this.grid.appendChild(this.slot(n, Math.min(e, Mr(n))));
 		}
 		let l = this.root.querySelector(".chapter-pouch");
 		l || (l = document.createElement("section"), l.className = "chapter-pouch", this.root.querySelector(".bag-layout").after(l)), l.hidden = this.tab !== "bag", l.replaceChildren();
 		let u = document.createElement("h3");
 		u.textContent = "Vật phẩm truyện · giữ lại khi gục ngã", l.append(u);
-		for (let t of Ft(e)) {
+		for (let t of at(e)) {
 			let e = document.createElement("span");
-			e.className = "chapter-pouch-item", e.append(Oi(yt(t.id)), document.createTextNode(t.name + (t.count > 1 ? " ×" + t.count : ""))), l.append(e);
+			e.className = "chapter-pouch-item", e.append(Ta(gr(t.id)), document.createTextNode(t.name + (t.count > 1 ? " ×" + t.count : ""))), l.append(e);
 		}
 		for (this.root.querySelector("#bag-capacity").textContent = e.debugInventory ? "Chế độ thử · túi không giới hạn" : e.inventorySlotsUsed() + " / " + e.survival.bagCapacity + " ô · vật phẩm xếp chồng theo loại"; this.grid.children.length < Math.ceil(Math.max(32, this.grid.children.length) / 8) * 8;) {
 			let e = document.createElement("span");
 			e.className = "item-slot empty-slot", e.setAttribute("aria-hidden", "true"), this.grid.appendChild(e);
 		}
-		if (this.recipes.replaceChildren(), this.root.querySelector(".recipe-filters").toggleAttribute("hidden", this.tab !== "craft"), this.root.querySelector("#craft-queue").textContent = e.craftJobs.length ? "Đang chế: " + e.craftJobs.map((t) => (Sn[t.id]?.name ?? t.id) + " · " + Math.ceil(t.remaining) + "s" + (e.craftBlocked(t) ? " · Hết nhiên liệu" : e.craftRate(t) < 1 ? " · Mưa: nấu chậm 50%" : "")).join(" | ") : "Chưa có món đang chế", this.tab === "craft") {
-			for (let [e, t] of Object.entries(j)) {
+		if (this.recipes.replaceChildren(), this.root.querySelector(".recipe-filters").toggleAttribute("hidden", this.tab !== "craft"), this.root.querySelector("#craft-queue").textContent = e.craftJobs.length ? "Đang chế: " + e.craftJobs.map((t) => (zr[t.id]?.name ?? t.id) + " · " + Math.ceil(t.remaining) + "s" + (e.craftBlocked(t) ? " · Hết nhiên liệu" : e.craftRate(t) < 1 ? " · Mưa: nấu chậm 50%" : "")).join(" | ") : "Chưa có món đang chế", this.tab === "craft") {
+			for (let [e, t] of Object.entries(P)) {
 				if (e === "bark_vest") continue;
 				let n = t.station === !0 ? "workbench" : String(t.station);
-				this.recipe(t.name, e, t.cost, "Cần " + (or[n] ?? n), () => this.actions.craft(e, "gear"), n, Sn[e]?.count ?? 1);
+				this.recipe(t.name, e, t.cost, "Cần " + (jr[n] ?? n), () => this.actions.craft(e, "gear"), n, zr[e]?.count ?? 1);
 			}
-			for (let [t, n] of Object.entries(Zt)) this.recipe(n.name, t, e.recipeCost(t, "process", this.actions.craftStock()), `Cần ${or[n.station]}`, () => this.actions.craft(t, "process"), n.station, Object.values(n.output)[0]);
+			for (let [t, n] of Object.entries(bn)) this.recipe(n.name, t, e.recipeCost(t, "process", this.actions.craftStock()), `Cần ${jr[n.station]}`, () => this.actions.craft(t, "process"), n.station, Object.values(n.output)[0]);
 			if (!this.recipes.children.length) {
 				let e = document.createElement("p");
 				if (e.className = "craft-empty", e.textContent = this.actions.station("workbench") ? "Chưa đủ vật liệu cho công thức. Bỏ lọc “Chế được bây giờ” để xem nguyên liệu cần tìm." : "Chưa có trạm chế tạo gần bạn. Bắt đầu bằng bàn thao tác: 6 gỗ + 2 đá; đặt tại đất trống. Đến gần bàn rồi quay lại đây.", this.recipes.append(e), !this.actions.station("workbench")) {
@@ -4827,13 +5488,13 @@ var Ai = class {
 					e.textContent = "Xây bàn thao tác đầu tiên", e.onclick = () => this.actions.build("workbench"), this.recipes.append(e);
 				}
 			}
-		} else if (this.tab === "plans") for (let [t, n] of Object.entries(qn)) this.recipe(n.name, "plan_" + t, n.cost, e.activeHomestead.blueprints.has(t) ? "Đã học" : `Cần ${{
+		} else if (this.tab === "plans") for (let [t, n] of Object.entries(Dr)) this.recipe(n.name, "plan_" + t, n.cost, e.activeHomestead.blueprints.has(t) ? "Đã học" : `Cần ${{
 			workbench: "bàn thao tác",
 			campfire: "lửa trại",
 			forge: "lò rèn"
 		}[n.station]}`, () => this.actions.craft(t, "blueprint"), n.station);
-		else if (this.tab === "build") for (let [e, n] of Object.entries(bt)) this.recipe(n.name, e === "house" ? "house_hut" : "furn_" + e, e !== "house" && (t["furn_" + e] ?? 0) > 0 ? { ["furn_" + e]: 1 } : n.cost, e === "house" ? "Cần bản vẽ chòi lá" : ["bed", "chest"].includes(e) ? "Đặt trong nhà" : "Có thể đặt trong/ngoài nhà", () => this.actions.build(e));
-		document.getElementById("room-details").textContent = e.house ? `${wt[e.activeHomestead.tier].name} · Cấp ${e.activeHomestead.tier} · Nội thất ${e.activeHomestead.layout.width} × ${e.activeHomestead.layout.depth}` : "Chưa có nhà. Bắt đầu bằng bàn thao tác, lửa trại và bản vẽ chòi lá.";
+		else if (this.tab === "build") for (let [e, n] of Object.entries(tt)) this.recipe(n.name, e === "house" ? "house_hut" : "furn_" + e, e !== "house" && (t["furn_" + e] ?? 0) > 0 ? { ["furn_" + e]: 1 } : n.cost, e === "house" ? "Cần bản vẽ chòi lá" : ["bed", "chest"].includes(e) ? "Đặt trong nhà" : "Có thể đặt trong/ngoài nhà", () => this.actions.build(e));
+		document.getElementById("room-details").textContent = e.house || e.realm.active ? `${e.activeHomestead.layout.name} · Cấp ${e.activeHomestead.tier} · Nội thất ${e.activeHomestead.layout.width} × ${e.activeHomestead.layout.depth}${e.activeHomestead.tier === 4 ? " · Bấm tương tác gần bậc thang để đổi tầng." : ""}` : "Chưa có nhà. Bắt đầu bằng bàn thao tác, lửa trại và bản vẽ chòi lá.";
 	}
 	setActive(e) {
 		this.active = e - 1, this.signature = "";
@@ -4852,13 +5513,13 @@ var Ai = class {
 		];
 		this.tab = t[(t.indexOf(this.tab) + e + t.length) % t.length], this.signature = "", this.render(), this.root.querySelector("[data-tab=\"" + this.tab + "\"]")?.focus();
 	}
-}, ji = class {
-	root = new _();
+}, Oa = class {
+	root = new n();
 	views = /* @__PURE__ */ new Map();
 	textures = /* @__PURE__ */ new Map();
-	iconGeometry = new w(.95, .95);
-	ringGeometry = new we(.27, .32, 20);
-	ringMaterial = new C({
+	iconGeometry = new T(.95, .95);
+	ringGeometry = new he(.27, .32, 20);
+	ringMaterial = new j({
 		color: "#ecd58b",
 		transparent: !0,
 		opacity: .65,
@@ -4871,7 +5532,7 @@ var Ai = class {
 		if (e.length && (!this.rings || this.rings.instanceMatrix.count < e.length)) {
 			this.rings?.removeFromParent(), this.rings?.dispose();
 			let t = O.ceilPowerOfTwo(Math.max(8, e.length));
-			this.rings = new se(this.ringGeometry, this.ringMaterial, t), this.rings.count = 0, this.rings.instanceMatrix.setUsage(o), this.rings.frustumCulled = !1, this.root.add(this.rings);
+			this.rings = new g(this.ringGeometry, this.ringMaterial, t), this.rings.count = 0, this.rings.instanceMatrix.setUsage(ke), this.rings.frustumCulled = !1, this.root.add(this.rings);
 		}
 		if (!this.rings) return;
 		let t = this.rings.count, n = this.rings.instanceMatrix, r = !1;
@@ -4883,16 +5544,16 @@ var Ai = class {
 		r && (n.needsUpdate = !0);
 	}
 	iconMaterials = /* @__PURE__ */ new Map();
-	cameraRotation = new Ze();
-	pickupTarget = new h();
-	loader = new De();
+	cameraRotation = new Oe();
+	pickupTarget = new S();
+	loader = new v();
 	elapsed = 0;
 	collected = [];
 	space = "outside";
 	collect(e) {
 		let t = this.views.get(e);
 		if (!t) return;
-		let n = new D(this.iconGeometry, t.sprite.material);
+		let n = new k(this.iconGeometry, t.sprite.material);
 		n.layers.set(1), n.position.copy(t.root.position).add(t.sprite.position), this.collected.push({
 			mesh: n,
 			start: n.position.clone(),
@@ -4904,56 +5565,56 @@ var Ai = class {
 	}
 	releaseMask(e) {
 		e?.traverse((e) => {
-			e instanceof D && (e.geometry.dispose(), e.material.dispose());
+			e instanceof k && (e.geometry.dispose(), e.material.dispose());
 		});
 	}
-	update(e, t, n, r, i) {
-		if (n.getWorldQuaternion(this.cameraRotation), this.pickupTarget.set(i.x, (i.y ?? 0) + .8, i.z), this.elapsed += r, this.space !== t) {
+	update(e, t, r, i, a) {
+		if (r.getWorldQuaternion(this.cameraRotation), this.pickupTarget.set(a.x, (a.y ?? 0) + .8, a.z), this.elapsed += i, this.space !== t) {
 			for (let e of this.collected) e.mesh.removeFromParent();
 			this.collected = [], this.space = t;
 		}
 		for (let e of [...this.collected]) {
-			e.elapsed += r;
+			e.elapsed += i;
 			let t = Math.min(1, e.elapsed / .24), n = t * t * (3 - 2 * t);
 			e.mesh.position.copy(e.start).lerp(this.pickupTarget, n), e.mesh.position.y += Math.sin(t * Math.PI) * .5, e.mesh.scale.setScalar(1 - t * .8), e.mesh.quaternion.copy(this.cameraRotation), t >= 1 && (e.mesh.removeFromParent(), this.collected.splice(this.collected.indexOf(e), 1));
 		}
-		let a = e.filter((e) => e.space === t && Math.hypot(e.x - i.x, e.z - i.z) < 60);
-		this.syncRings(a);
-		let o = new Set(a.map((e) => e.id));
-		for (let [e, t] of this.views) o.has(e) || (this.releaseMask(t.mask), this.root.remove(t.root), this.views.delete(e));
-		for (let e of a) {
-			let n = this.views.get(e.id);
-			if (!n) {
-				let t = e.quest ?? (e.gear ? e.gear.id : e.resource), r = e.quest === "item_white_mask" ? "/openworld-art/v39/mask-heartbeat.png" : ki(t), i = this.textures.get(r);
-				i || (i = this.loader.load(r), i.colorSpace = T, i.magFilter = E, e.quest === "item_white_mask" && (i.repeat.x = 1 / 8, i.minFilter = E, i.generateMipmaps = !1), this.textures.set(r, i));
-				let a = new _();
-				a.userData.born = this.elapsed;
-				let o = this.iconMaterials.get(r);
-				o || (o = new C({
-					map: i,
+		let o = e.filter((e) => e.space === t && Math.hypot(e.x - a.x, e.z - a.z) < 60);
+		this.syncRings(o);
+		let s = new Set(o.map((e) => e.id));
+		for (let [e, t] of this.views) s.has(e) || (this.releaseMask(t.mask), this.root.remove(t.root), this.views.delete(e));
+		for (let e of o) {
+			let r = this.views.get(e.id);
+			if (!r) {
+				let t = e.quest ?? (e.gear ? e.gear.id : e.resource), i = e.quest === "item_white_mask" ? "/openworld-art/v39/mask-heartbeat.png" : Ea(t), a = this.textures.get(i);
+				a || (a = this.loader.load(i), a.colorSpace = E, a.magFilter = A, e.quest === "item_white_mask" && (a.repeat.x = 1 / 8, a.minFilter = A, a.generateMipmaps = !1), this.textures.set(i, a));
+				let o = new n();
+				o.userData.born = this.elapsed;
+				let s = this.iconMaterials.get(i);
+				s || (s = new j({
+					map: a,
 					transparent: !0,
 					alphaTest: .25,
 					depthWrite: !1,
 					side: 2
-				}), this.iconMaterials.set(r, o));
-				let s = new D(this.iconGeometry, o);
-				s.layers.set(1), a.add(s);
-				let c = e.quest === "item_white_mask" ? St() : void 0;
-				c && (a.add(c), s.visible = !1), this.root.add(a), n = {
-					root: a,
-					sprite: s,
-					mask: c
-				}, this.views.set(e.id, n);
+				}), this.iconMaterials.set(i, s));
+				let c = new k(this.iconGeometry, s);
+				c.layers.set(1), o.add(c);
+				let l = e.quest === "item_white_mask" ? $t() : void 0;
+				l && (o.add(l), c.visible = !1), this.root.add(o), r = {
+					root: o,
+					sprite: c,
+					mask: l
+				}, this.views.set(e.id, r);
 			}
 			if (e.quest === "item_white_mask") {
-				let e = n.sprite.material.map;
+				let e = r.sprite.material.map;
 				e.offset.x = Math.floor(this.elapsed / 1.2 * 8) % 8 / 8;
 			}
-			n.root.visible = e.space === t, n.root.position.set(e.x, e.y, e.z);
-			let r = Number(e.id.slice(5)) * 1.31, i = this.elapsed - n.root.userData.born;
-			if (n.sprite.position.y = .35 + (i < .45 ? Math.sin(i / .45 * Math.PI) * .7 : Math.sin(this.elapsed * 2.5 + r) * .06), e.floatRemaining && (n.sprite.position.y = .35 + 1.8 * Math.sin(Math.PI * e.floatRemaining / 2)), n.sprite.quaternion.copy(this.cameraRotation), n.mask) {
-				n.mask.position.y = Math.max(.03, n.sprite.position.y - .3), n.mask.userData.whiteMaskTime.value = this.elapsed;
-				for (let e of n.mask.children) {
+			r.root.visible = e.space === t, r.root.position.set(e.x, e.y, e.z);
+			let i = Number(e.id.slice(5)) * 1.31, a = this.elapsed - r.root.userData.born;
+			if (r.sprite.position.y = .35 + (a < .45 ? Math.sin(a / .45 * Math.PI) * .7 : Math.sin(this.elapsed * 2.5 + i) * .06), e.floatRemaining && (r.sprite.position.y = .35 + 1.8 * Math.sin(Math.PI * e.floatRemaining / 2)), r.sprite.quaternion.copy(this.cameraRotation), r.mask) {
+				r.mask.position.y = Math.max(.03, r.sprite.position.y - .3), r.mask.userData.whiteMaskTime.value = this.elapsed;
+				for (let e of r.mask.children) {
 					let t = e.userData.whiteMaskMote;
 					if (t === void 0) continue;
 					let n = (this.elapsed * .45 + t / 3) % 1, r = t * Math.PI * 2 / 3 + n;
@@ -4970,17 +5631,18 @@ var Ai = class {
 		for (let e of this.views.values()) this.releaseMask(e.mask);
 		this.views.clear(), this.collected = [], this.root.clear();
 	}
-}, P = (e) => document.getElementById(e), F = (e, t) => {
-	let n = P(e);
+}, I = (e) => document.getElementById(e), L = (e, t) => {
+	let n = I(e);
 	n && n.textContent !== t && (n.textContent = t);
-}, Mi = class {
+}, ka = class {
 	session;
 	field;
 	context;
-	root = new _();
+	root = new n();
 	paused = !0;
 	saveConflict = !1;
-	impactClock = new hi();
+	villageSpawnChecked = !1;
+	impactClock = new da();
 	pushOffsets = /* @__PURE__ */ new Map();
 	simulationDelta(e) {
 		return this.impactClock.step(e, this.paused || this.saveConflict);
@@ -4988,23 +5650,26 @@ var Ai = class {
 	arranging = !1;
 	selectedFurniture = null;
 	furnitureSpace = "";
+	constructionView = new mn();
 	building = !1;
 	buildKind = "house";
+	buildRotation = 0;
 	panelOpen = !1;
 	gearSignature = "";
-	lamps = new ar();
+	lamps = new Qr();
 	fenceSignature = "";
 	structureViews = /* @__PURE__ */ new Map();
 	stationArtTime = 0;
 	interior;
 	realmWorld;
 	realmPanel;
-	projectileView = new ui();
+	projectileView = new oa();
 	sites;
 	cave;
-	wildlifeView = new Qn();
-	caveFaunaView = new Qn();
-	caveHazards = new ai();
+	ranchView = new Nr();
+	wildlifeView = new Nr();
+	caveFaunaView = new Nr();
+	caveHazards = new ea();
 	batSwing = null;
 	caveNoise = 0;
 	lastCavePoint = null;
@@ -5021,17 +5686,19 @@ var Ai = class {
 	memory;
 	memoryShown = !1;
 	removeChapterTest = () => {};
-	magicView = new qr();
+	magicView = new Hi();
 	chapterCave;
-	encounterView = new Zr();
+	encounterView = new Ki();
 	storyUI;
 	storyWorld;
 	chapterUI;
 	spellHeld = 0;
 	spellTimer;
 	spellTarget = null;
-	groundView = new ji();
+	groundView = new Oa();
+	townHud;
 	houseTier = 0;
+	houseRenderKey = "";
 	torchSprite = null;
 	get indoors() {
 		return this.session.indoors || this.cave.active;
@@ -5059,7 +5726,7 @@ var Ai = class {
 		return this.storyWorld.reviewStats;
 	}
 	reviewMapAt(e) {
-		return br(new URLSearchParams(location.search)) ? (this.cave.active && this.cave.forceExit(this.context.player(), this.field), this.session.realm.leave(), this.session.homestead.leave(), this.session.story.dream.active && (this.session.chapter.leaveDream(!1), this.session.chapter.relocate = null), this.session.caveActive = !1, this.context.player().placeAt(e.x, e.z, this.field), this.session.position = [e.x, e.z], this.session.hp = this.session.survival.maxHp, this.destination = null, this.deathShown = !1, this.started = !0, this.paused = !1, P("adventure-menu").hidden = !0, !0) : !1;
+		return di(new URLSearchParams(location.search)) ? (this.cave.active && this.cave.forceExit(this.context.player(), this.field), this.session.realm.leave(), this.session.homestead.leave(), this.session.story.dream.active && (this.session.chapter.leaveDream(!1), this.session.chapter.relocate = null), this.session.caveActive = !1, this.context.player().placeAt(e.x, e.z, this.field), this.session.position = [e.x, e.z], this.session.hp = this.session.survival.maxHp, this.destination = null, this.deathShown = !1, this.started = !0, this.paused = !1, I("adventure-menu").hidden = !0, !0) : !1;
 	}
 	pauseForSaveConflict() {
 		this.saveConflict = !0, this.storyUI.close(), this.panelOpen && this.toggleInventory(), this.realmPanel.open && this.realmPanel.hide(), this.map.open && this.map.close();
@@ -5068,31 +5735,31 @@ var Ai = class {
 			t && (t.disabled = !0);
 		}
 		if (this.paused && document.getElementById("reload-adventure-save")) return;
-		this.paused = !0, this.destination = null, this.building = !1, P("adventure-menu").hidden = !1, F("menu-title", "Hành trình đã mở ở tab khác"), F("menu-description", "Phiên này đã dừng để giữ an toàn bản lưu mới. Đồ và công trình của phiên này được giữ trong bản phục hồi riêng.");
+		this.paused = !0, this.destination = null, this.building = !1, I("adventure-menu").hidden = !1, L("menu-title", "Hành trình đã mở ở tab khác"), L("menu-description", "Phiên này đã dừng để giữ an toàn bản lưu mới. Đồ và công trình của phiên này được giữ trong bản phục hồi riêng.");
 		let e = document.getElementById("reload-adventure-save");
 		e || (e = document.createElement("button"), e.id = "reload-adventure-save", e.textContent = "Tải hành trình mới nhất", e.onclick = () => location.reload(), document.querySelector("#adventure-menu .menu-card").appendChild(e));
 	}
-	fishingView = new oi();
-	farmView = new xn();
+	fishingView = new ta();
+	farmView = new Tn();
 	farming = !1;
 	planting;
 	route = [];
 	routeKey = "";
 	jumpWait = 0;
-	playerNavigation = new tn();
+	playerNavigation = new Wr();
 	destination = null;
 	travelTime = 0;
 	summitBeat = -1;
 	compassTime = 0;
-	compassBearing = new h();
-	compassCamera = new Ze();
+	compassBearing = new S();
+	compassCamera = new Oe();
 	compass = document.createElement("div");
 	compassNeedle = document.createElement("img");
 	compassText = document.createElement("span");
 	rotWhisperDelay = 0;
 	gardenAudible = !1;
 	wellAudible = !1;
-	audio = new di();
+	audio = new sa();
 	waterWarning = 0;
 	caveSwing = null;
 	nodeViews = /* @__PURE__ */ new Map();
@@ -5102,99 +5769,113 @@ var Ai = class {
 	buttons = new AbortController();
 	world;
 	spawnCamera = null;
-	spawnProjection = new h();
+	spawnProjection = new S();
 	reflectionRequested = !1;
-	constructor(e, t, n) {
-		this.session = e, this.field = t, this.context = n;
-		let r = { checked: M.sound }, i = mn(() => {
-			r.checked = M.sound, this.audio.setVolume(M.volume), this.audio.music = M.music, this.started && this.audio.setEnabled(M.sound).catch(() => {});
+	constructor(e, t, r) {
+		this.session = e, this.field = t, this.context = r;
+		let i = { checked: M.sound }, a = nr(() => {
+			i.checked = M.sound, this.audio.setVolume(M.volume), this.audio.music = M.music, this.started && this.audio.setEnabled(M.sound).catch(() => {});
 		});
-		document.querySelector("#adventure-menu .menu-card").append(i), this.audio.setVolume(M.volume), this.audio.music = M.music, this.root.add(this.lamps.root), this.landmarks = new ii(t), this.root.add(this.landmarks.root), this.beesView = new fi(e, t), this.root.add(this.beesView.root), this.storyWorld = new Vt(t, e), this.root.add(this.storyWorld.root, this.encounterView.root, this.magicView.root), this.sites = new pi(t, e), this.root.add(this.sites.root, this.farmView.root, this.fishingView.root), this.cave = new mi(t), this.root.add(this.wildlifeView.root, this.projectileView.root, this.caveFaunaView.root, this.caveHazards.root), this.memory = new Wr(t, e), this.root.add(this.memory.root), this.interior = new Nn(t.preset, e.homestead), this.interior.sync(), this.realmWorld = new un(t, e, () => n.colliders()), this.root.add(this.realmWorld.root), this.realmPanel = new li(e, n.save, () => {
+		document.querySelector("#adventure-menu .menu-card").append(a), this.audio.setVolume(M.volume), this.audio.music = M.music, this.root.add(this.lamps.root), this.landmarks = new $i(t), this.root.add(this.landmarks.root), this.beesView = new ca(e, t), this.root.add(this.beesView.root), this.storyWorld = new on(t, e), this.root.add(this.storyWorld.root, this.encounterView.root, this.magicView.root), this.sites = new la(t, e), this.root.add(this.sites.root, this.farmView.root, this.fishingView.root, this.constructionView.root), this.cave = new ua(t), this.root.add(this.ranchView.root, this.wildlifeView.root, this.projectileView.root, this.caveFaunaView.root, this.caveHazards.root), this.memory = new zi(t, e), this.root.add(this.memory.root), this.interior = new sr(t.preset, e.homestead), this.interior.sync(), this.realmWorld = new Fn(t, e, () => r.colliders()), this.root.add(this.realmWorld.root), this.realmPanel = new aa(e, r.save, () => {
 			this.paused = !1;
-		}, n.toast, () => {
-			let e = n.player().root.position;
+		}, r.toast, () => {
+			let e = r.player().root.position;
 			return this.realmWorld.npcs.filter((t) => Math.hypot(t.x - e.x, t.z - e.z) < 8);
+		}, () => ({
+			...this.world,
+			heightAt: (e, n) => t.heightAt(e, n),
+			blocked: (e, t, n) => r.nearbyColliders(e, t, n).some((r) => Math.hypot(e - r.x, t - r.z) < n + r.radius)
+		}), (e, t) => {
+			let n = r.player();
+			n.isActing || n.beginAction(new S(t.x, t.y, t.z), e);
+		}, (e, t) => this.startRealmWork(e, t)), this.townHud = new Fi(e, (t) => {
+			!this.started || this.paused || e.dead || (this.paused = !0, this.destination = null, this.building = !1, this.realmPanel.show(null, t));
 		});
-		let a = document.createElement("button");
-		a.id = "realm-toggle", a.textContent = "♜ Lãnh địa · T", a.onclick = () => this.toggleRealm(), document.body.appendChild(a), window.addEventListener("keydown", (e) => {
-			e.code !== "KeyT" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || (this.landmarks.nearby(n.player().root.position)?.kind === "waystone" && !this.paused ? (this.travelHeld = !0, e.preventDefault()) : this.toggleRealm());
+		let o = document.createElement("button");
+		o.id = "realm-toggle", o.textContent = "♜ Lãnh địa · T", o.onclick = () => this.toggleRealm(), document.body.appendChild(o), window.addEventListener("keydown", (e) => {
+			e.code !== "KeyT" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || (this.landmarks.nearby(r.player().root.position)?.kind === "waystone" && !this.paused ? (this.travelHeld = !0, e.preventDefault()) : this.toggleRealm());
 		}, { signal: this.buttons.signal });
-		let o = /* @__PURE__ */ new Map(), s = (n, r) => {
-			let i = Math.floor(n / 128) + ":" + Math.floor(r / 128), a = o.get(i);
-			return a || (a = t.towns.around(n, r).filter((e) => t.townEligible(e)), o.size >= 256 && o.delete(o.keys().next().value), o.set(i, a)), !a.some((e) => Math.hypot(n - e.x, r - e.z) < e.radius + 3) && ![...e.realm.houses.values()].some((e) => Math.hypot(n - e.x, r - e.z) < 5 * wt[e.home.tier].scale) && !e.structures.some((e) => Math.hypot(n - e.x, r - e.z) < 2.5);
+		let s = /* @__PURE__ */ new Map(), c = (n, r) => {
+			let i = Math.floor(n / 128) + ":" + Math.floor(r / 128), a = s.get(i);
+			return a || (a = t.towns.around(n, r).filter((e) => t.townEligible(e)), s.size >= 256 && s.delete(s.keys().next().value), s.set(i, a)), !a.some((e) => Math.hypot(n - e.x, r - e.z) < e.radius + 3) && ![...e.realm.houses.values()].some((e) => Math.hypot(n - e.x, r - e.z) < 5 * At[e.home.tier].scale) && !e.structures.some((e) => Math.hypot(n - e.x, r - e.z) < 2.5);
 		};
-		t.waterLevelModifier = (t, n, r) => u(t, n, r, e.chapter.damChoice, e.worldGeneration);
-		let c = (e, n) => t.groundHeightAt(e, n);
-		t.platformHeightAt = (n, r, i) => this.realmWorld.dockHeight(n, r, i) ?? e.chapter.platformAt(n, r, i, t.preset.waterLevel, c), this.world = {
-			spawnAllowed: s,
+		t.waterLevelModifier = (t, n, r) => le(t, n, r, e.chapter.damChoice, e.worldGeneration);
+		let l = (e, n) => t.groundHeightAt(e, n);
+		t.platformHeightAt = (n, r, i) => e.bridgeHeightAt(n, r, i) ?? this.realmWorld.dockHeight(n, r, i) ?? e.chapter.platformAt(n, r, i, t.preset.waterLevel, l), this.world = {
+			spawnAllowed: c,
 			visibleAt: (e, n) => !this.spawnCamera || (this.spawnProjection.set(e, t.heightAt(e, n) + 1, n).project(this.spawnCamera), Math.abs(this.spawnProjection.x) < 1.15 && Math.abs(this.spawnProjection.y) < 1.15 && Math.abs(this.spawnProjection.z) < 1),
 			heightAt: (e, t) => this.movementTerrain.heightAt(e, t),
 			waterLevel: t.preset.waterLevel,
+			waterLevelAt: (e, n) => t.waterLevelAt(e, n),
 			watercourseAt: (e, n) => t.watercourseAt(e, n),
 			biomeAt: (e, n) => t.biomeAt(e, n),
 			habitatAt: (e, n) => t.habitatAt(e, n),
-			blocked: (e, t, r) => [...this.indoors ? [] : n.nearbyColliders(e, t, r), ...this.getColliders()].some((n) => Math.hypot(e - n.x, t - n.z) < r + n.radius)
+			blocked: (e, t, n) => [...this.indoors ? [] : r.nearbyColliders(e, t, n), ...this.getColliders()].some((r) => Math.hypot(e - r.x, t - r.z) < n + r.radius)
 		}, e.initialize({
 			...this.world,
-			spawnAllowed: s,
+			spawnAllowed: c,
 			heightAt: (e, n) => t.heightAt(e, n)
-		}), this.inventory = new Ai(e, {
-			arrange: () => g.click(),
-			fuel: (t) => this.transact(() => e.loadFuel(n.player().root.position, t)),
-			sleep: () => this.transact(() => e.sleep(n.player().root.position)),
-			craftStock: () => e.craftStock(n.player().root.position),
-			fillWater: () => this.transact(() => e.fillWaterStation(n.player().root.position, this.world)),
-			craft: (t, r) => this.transact(() => {
-				let i = n.player().root.position;
+		}), this.inventory = new Da(e, {
+			arrange: () => y.click(),
+			fuel: (t) => this.transact(() => e.loadFuel(r.player().root.position, t)),
+			sleep: () => this.transact(() => e.sleep(r.player().root.position)),
+			craftStock: () => e.craftStock(r.player().root.position),
+			fillWater: () => this.transact(() => e.fillWaterStation(r.player().root.position, this.world)),
+			craft: (t, n) => this.transact(() => {
+				let i = r.player().root.position;
 				if (t === "flask") return e.craftFlask(i);
 				let a = e.nearStations(i);
-				return r === "gear" ? e.startCraft(t, "gear", i) : r === "process" ? e.startCraft(t, "process", i) : e.activeHomestead.makeBlueprint(t, e.supplies, a);
+				return n === "gear" ? e.startCraft(t, "gear", i) : n === "process" ? e.startCraft(t, "process", i) : e.activeHomestead.makeBlueprint(t, e.supplies, a);
 			}),
 			build: (e) => {
 				this.panelOpen && this.toggleInventory(), this.buildKind = e, this.building = !1, this.toggleBuild();
 			},
 			use: (e) => this.useItem(e),
 			quick: (e) => this.useSlot(e),
-			save: () => n.save(),
+			save: () => r.save(),
 			interact: () => this.interact(),
-			station: (t) => e.nearStation(t, n.player().root.position),
-			discard: (t, r) => {
-				this.transact(() => e.discard(t, r, n.player().root.position));
+			station: (t) => e.nearStation(t, r.player().root.position),
+			discard: (t, n) => {
+				this.transact(() => e.discard(t, n, r.player().root.position));
 			},
 			upgrade: () => this.transact(() => {
-				let t = n.player().root.position;
-				if (e.realm.active ? !e.realm.active.owned : !e.house || !e.indoors && Math.hypot(t.x - e.house.x, t.z - e.house.z) > 6) return "Vào đúng căn nhà thuộc sở hữu để nâng cấp.";
-				let r = e.activeHomestead.upgrade(e.supplies);
-				return this.interior.sync(), r;
+				let n = r.player().root.position;
+				if (e.realm.active ? !e.realm.active.owned : !e.house || !e.indoors && Math.hypot(n.x - e.house.x, n.z - e.house.z) > 6) return "Vào đúng căn nhà thuộc sở hữu để nâng cấp.";
+				let i = e.startHouseUpgrade(n, {
+					...this.world,
+					heightAt: (e, n) => t.heightAt(e, n),
+					blocked: (e, t, n) => r.nearbyColliders(e, t, n).some((r) => Math.hypot(e - r.x, t - r.z) < n + r.radius)
+				});
+				return this.interior.sync(), i;
 			}),
 			chest: (t) => this.transact(() => {
-				let r = n.player().root.position;
+				let n = r.player().root.position;
 				if (e.realm.active && !e.realm.active.owned) return "Rương thuộc về cư dân. Mua căn nhà để sử dụng.";
-				let i = (e.indoors ? e.activeHomestead.interior.objects : e.structures).find((e) => ["chest", "barrel"].includes(e.kind) && Math.hypot(e.x - r.x, e.z - r.z) < 4);
+				let i = (e.indoors ? e.activeHomestead.interior.objects : e.structures).find((e) => ["chest", "barrel"].includes(e.kind) && Math.hypot(e.x - n.x, e.z - n.z) < 4);
 				return i ? e.transferChest(i.id, t) : "Đứng gần rương trong nhà.";
 			})
-		}), this.map = new wi(e, t, () => this.toggleMap(), () => {
-			this.paused = !1, n.save();
-		}), this.storyUI = new ri(e, {
+		}), this.map = new xa(e, t, () => this.toggleMap(), () => {
+			this.paused = !1, r.save();
+		}), this.storyUI = new Qi(e, {
 			canOpen: () => this.started && !this.paused && !e.dead,
 			pause: (e) => {
 				this.saveConflict || (this.paused = e), this.destination = null, this.building = !1;
 			},
-			save: n.save,
-			toast: n.toast
-		}), this.chapterUI = new ei(e, {
+			save: r.save,
+			toast: r.toast
+		}), this.chapterUI = new Yi(e, {
 			trade: (e) => {
 				this.paused = !0, this.realmPanel.show(e);
 			},
-			point: () => n.player().root.position,
+			point: () => r.player().root.position,
 			groundAt: (e, n) => t.groundHeightAt(e, n),
 			outside: () => !this.indoors,
 			canOpen: () => this.started && !this.paused && !e.dead,
 			pause: (e) => {
 				this.saveConflict || (this.paused = e), this.destination = null, this.building = !1;
 			},
-			save: n.save,
-			toast: n.toast,
+			save: r.save,
+			toast: r.toast,
 			bell: (e) => {
 				this.audio.bell(e), this.storyWorld.ringHollowBell(e);
 			},
@@ -5204,9 +5885,9 @@ var Ai = class {
 				this.reflectionRequested = !0;
 			},
 			prophecy: () => {
-				let t = n.player().root.position;
+				let t = r.player().root.position;
 				if (!e.chapter.atWhisperWell(t)) return "Đến gần Giếng Thì Thầm để xin lời tiên tri.";
-				let r = e.exploration, i = nt(this.field.seed, t.x, t.z, this.field).filter((t) => !e.lootedSites.has(t.id)).map((e) => ({
+				let n = e.exploration, i = $e(this.field.seed, t.x, t.z, this.field).filter((t) => !e.lootedSites.has(t.id)).map((e) => ({
 					x: e.x,
 					z: e.z,
 					label: "Rương chưa mở"
@@ -5227,62 +5908,81 @@ var Ai = class {
 						"Ấn Môn · Vòng Đá"
 					]
 				].filter(([, t]) => !e.magic.runes.has(t)).map(([e, , t]) => ({
-					...ke(e),
+					...d(e),
 					label: t
-				})), o = [...i, ...a].filter((e) => !r.pins.some((t) => t.x === e.x && t.z === e.z)).sort((e, n) => Math.hypot(e.x - t.x, e.z - t.z) - Math.hypot(n.x - t.x, n.z - t.z))[0];
-				return o ? r.pins.length >= 32 ? "Bản đồ đã đầy ghim." : e.activeHomestead.pay(e.supplies, { lam_crystal: 1 }) ? (r.reveal(o.x, o.z, 8), r.addPin(o.x, o.z, "Lời tiên tri · " + o.label), this.audio.impact("whisper"), "Đã ghim " + o.label + " lên bản đồ.") : "Cần 1 Lam Tinh." : "Giếng không tìm thấy dấu vết mới để ghim.";
+				})), o = [...i, ...a].filter((e) => !n.pins.some((t) => t.x === e.x && t.z === e.z)).sort((e, n) => Math.hypot(e.x - t.x, e.z - t.z) - Math.hypot(n.x - t.x, n.z - t.z))[0];
+				return o ? n.pins.length >= 32 ? "Bản đồ đã đầy ghim." : e.activeHomestead.pay(e.supplies, { lam_crystal: 1 }) ? (n.reveal(o.x, o.z, 8), n.addPin(o.x, o.z, "Lời tiên tri · " + o.label), this.audio.impact("whisper"), "Đã ghim " + o.label + " lên bản đồ.") : "Cần 1 Lam Tinh." : "Giếng không tìm thấy dấu vết mới để ghim.";
 			},
-			plant: () => e.chapter.plantOrigin(n.player().root.position, this.world),
+			plant: () => e.chapter.plantOrigin(r.player().root.position, this.world),
 			cast: (e, t) => this.castSpell(e, t)
-		}), this.chapterCave = new Yr(e, this.cave, n.toast, n.save, (e) => this.chapterUI.crystal(e)), this.root.add(this.chapterCave.root), this.removeChapterTest = this.adminMode ? Gr(e, (t) => {
-			this.cave.active && this.cave.forceExit(n.player(), this.field), e.realm.leave(), e.homestead.leave(), e.story.dream.active && (e.chapter.leaveDream(!1), e.chapter.relocate = null), e.caveActive = !1, n.player().placeAt(t.x, t.z, this.field), this.destination = null, this.paused = !1;
+		}), this.chapterCave = new Wi(e, this.cave, r.toast, r.save, (e) => this.chapterUI.crystal(e)), this.root.add(this.chapterCave.root), this.removeChapterTest = this.adminMode ? Bi(e, (t) => {
+			this.cave.active && this.cave.forceExit(r.player(), this.field), e.realm.leave(), e.homestead.leave(), e.story.dream.active && (e.chapter.leaveDream(!1), e.chapter.relocate = null), e.caveActive = !1, r.player().placeAt(t.x, t.z, this.field), this.destination = null, this.paused = !1;
 		}, (e) => {
 			if (!this.cave.active) return !1;
-			let t = Le(this.cave.layout), r = e === "entry" ? this.cave.layout.entry : e === "room" && this.cave.chapterRoom ? ye(this.cave.chapterRoom, 0, 2) : e === "sap" ? t[3] : e === "ore" ? je(this.cave.layout, this.cave.chapterRoom)[0] : t[0];
-			return r ? (n.player().placeAt(r.x + (e === "room" ? -.7 : e === "entry" ? 0 : 1), r.z, this.cave.terrain), this.destination = null, !0) : !1;
+			let t = Ie(this.cave.layout), n = e === "entry" ? this.cave.layout.entry : e === "room" && this.cave.chapterRoom ? ye(this.cave.chapterRoom, 0, 2) : e === "sap" ? t[3] : e === "ore" ? Ae(this.cave.layout, this.cave.chapterRoom)[0] : t[0];
+			return n ? (r.player().placeAt(n.x + (e === "room" ? -.7 : e === "entry" ? 0 : 1), n.z, this.cave.terrain), this.destination = null, !0) : !1;
 		}) : () => {};
-		let l = document.createElement("button");
-		l.id = "chapter-spells-toggle", l.textContent = "✧ Ấn Văn · Z", l.onclick = () => this.chapterUI.spells(), document.body.append(l), e.exploration.reveal(e.position[0], e.position[1]), this.root.name = "adventure-gameplay";
-		let d = Kt("torch");
-		if (d) {
-			let e = new w(.85, .85);
-			e.translate(0, .3, 0), this.torchSprite = new D(e, et(d.map, d.normalMap)), this.torchSprite.layers.set(1), this.root.add(this.torchSprite);
+		let u = document.createElement("button");
+		u.id = "chapter-spells-toggle", u.textContent = "✧ Ấn Văn · Z", u.onclick = () => this.chapterUI.spells(), document.body.append(u), e.exploration.reveal(e.position[0], e.position[1]), this.root.name = "adventure-gameplay";
+		let f = rt("torch");
+		if (f) {
+			let e = new T(.85, .85);
+			e.translate(0, .3, 0), this.torchSprite = new k(e, Qe(f.map, f.normalMap)), this.torchSprite.layers.set(1), this.root.add(this.torchSprite);
 		}
 		this.root.add(this.groundView.root);
-		let f = document.createElement("div");
-		f.className = "farm-controls";
-		let p = document.createElement("button");
-		p.id = "farm-toggle", p.textContent = "V · Làm vườn", p.onclick = () => {
-			this.paused || this.indoors || (this.farming = !this.farming, this.planting = void 0, this.building = !1, p.setAttribute("aria-pressed", String(this.farming)), n.toast(this.farming ? "Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo." : "Đã rời chế độ làm vườn."));
-		};
+		let p = document.createElement("div");
+		p.className = "farm-controls";
 		let m = document.createElement("button");
-		m.id = "water-farm", m.textContent = "Tưới luống", m.onclick = () => {
-			this.paused || this.transact(() => e.waterFarm(n.player().root.position));
-		}, f.append(p, m), document.body.appendChild(f), window.addEventListener("keydown", (e) => {
-			e.code !== "KeyV" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || p.click();
-		}, { signal: this.buttons.signal });
-		let h = document.createElement("div");
-		h.className = "arrange-controls";
+		m.id = "farm-toggle", m.textContent = "V · Làm vườn", m.onclick = () => {
+			this.paused || this.indoors || (this.farming = !this.farming, this.planting = void 0, this.building = !1, m.setAttribute("aria-pressed", String(this.farming)), r.toast(this.farming ? "Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo." : "Đã rời chế độ làm vườn."));
+		};
+		let h = document.createElement("button");
+		h.id = "water-farm", h.textContent = "Tưới luống", h.onclick = () => {
+			this.paused || this.transact(() => {
+				let t = r.player(), n = e.waterFarm(t.root.position);
+				return n.startsWith("Đã tưới") && t.beginAction(t.root.position.clone(), "water"), n;
+			});
+		};
 		let g = document.createElement("button");
-		g.id = "arrange-toggle", g.textContent = "J · Sắp xếp";
-		let v = document.createElement("button");
-		v.id = "pack-furniture", v.textContent = "Thu vào túi", v.hidden = !0;
-		let y = document.createElement("span");
-		y.hidden = !0, g.onclick = () => {
-			this.panelOpen && this.toggleInventory(), !(!this.started || this.paused || this.cave.active) && (this.arranging = !this.arranging, this.selectedFurniture = null, this.building = !1, this.destination = null, g.setAttribute("aria-pressed", String(this.arranging)), n.toast(this.arranging ? "Bấm đồ đã đặt để chọn; bấm ô trống để di chuyển, hoặc Thu vào túi. WASD để tới gần, J để kết thúc." : "Đã kết thúc sắp xếp."));
-		}, v.onclick = () => {
-			this.selectedFurniture && (n.toast(e.packFurniture(this.selectedFurniture, n.player().root.position)), this.selectedFurniture = null, n.save());
-		}, h.append(g, v, y), document.body.appendChild(h), window.addEventListener("keydown", (e) => {
-			e.code !== "KeyJ" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || g.click();
+		g.textContent = "Lấy đất trồng", g.onclick = () => {
+			this.paused || this.transact(() => e.gatherGardenSoil(r.player().root.position, this.world));
+		};
+		let _ = document.createElement("button");
+		_.id = "ranch-lure-toggle", _.textContent = "Nhử thú", _.setAttribute("aria-pressed", String(e.husbandry.lureEnabled)), _.onclick = () => {
+			this.paused || this.indoors || (r.toast(e.toggleRanchLure()), _.setAttribute("aria-pressed", String(e.husbandry.lureEnabled)), r.save());
+		}, p.append(m, h, g, _), document.body.appendChild(p), window.addEventListener("keydown", (e) => {
+			e.code !== "KeyV" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || m.click();
 		}, { signal: this.buttons.signal });
-		let ee = document.createElement("div");
-		ee.className = "fishing-controls", ee.hidden = !0;
-		let te = document.createElement("button");
-		te.id = "reel-fishing", te.onclick = () => this.reelFishing();
+		let v = document.createElement("div");
+		v.className = "arrange-controls";
+		let y = document.createElement("button");
+		y.id = "arrange-toggle", y.textContent = "J · Sắp xếp";
 		let b = document.createElement("button");
-		b.textContent = "Thu dây", b.onclick = () => this.transact(() => e.cancelFishing()), ee.append(te, b), document.body.appendChild(ee);
+		b.id = "pack-furniture", b.textContent = "Thu vào túi", b.hidden = !0;
+		let ee = document.createElement("span");
+		ee.hidden = !0, y.onclick = () => {
+			this.panelOpen && this.toggleInventory(), !(!this.started || this.paused || this.cave.active) && (this.arranging = !this.arranging, this.selectedFurniture = null, this.building = !1, this.destination = null, y.setAttribute("aria-pressed", String(this.arranging)), r.toast(this.arranging ? "Bấm đồ đã đặt để chọn; bấm ô trống để di chuyển, hoặc Thu vào túi. WASD để tới gần, J để kết thúc." : "Đã kết thúc sắp xếp."));
+		}, b.onclick = () => {
+			this.selectedFurniture && (r.toast(e.packFurniture(this.selectedFurniture, r.player().root.position)), this.selectedFurniture = null, r.save());
+		};
 		let x = document.createElement("button");
-		x.id = "pickup-item", x.hidden = !0, x.type = "button", x.addEventListener("click", () => this.pickup(), { signal: this.buttons.signal }), document.body.appendChild(x), this.homeMarker = new D(new we(4.7, 4.85, 48), new C({
+		x.id = "rotate-furniture", x.textContent = "Xoay 90°", x.hidden = !0, x.onclick = () => {
+			this.selectedFurniture && (r.toast(e.rotateFurniture(this.selectedFurniture, r.player().root.position, {
+				...this.world,
+				heightAt: (e, n) => t.heightAt(e, n),
+				blocked: (e, t, n) => r.nearbyColliders(e, t, n).some((r) => Math.hypot(e - r.x, t - r.z) < n + r.radius)
+			})), r.save());
+		}, v.append(y, x, b, ee), document.body.appendChild(v), window.addEventListener("keydown", (e) => {
+			e.code !== "KeyJ" || e.repeat || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || y.click();
+		}, { signal: this.buttons.signal });
+		let te = document.createElement("div");
+		te.className = "fishing-controls", te.hidden = !0;
+		let C = document.createElement("button");
+		C.id = "reel-fishing", C.onclick = () => this.reelFishing();
+		let ne = document.createElement("button");
+		ne.textContent = "Thu dây", ne.onclick = () => this.transact(() => e.cancelFishing()), te.append(C, ne), document.body.appendChild(te);
+		let re = document.createElement("button");
+		re.id = "pickup-item", re.hidden = !0, re.type = "button", re.addEventListener("click", () => this.pickup(), { signal: this.buttons.signal }), document.body.appendChild(re), this.homeMarker = new k(new he(4.7, 4.85, 48), new j({
 			color: "#f6d07a",
 			transparent: !0,
 			opacity: .5,
@@ -5290,9 +5990,9 @@ var Ai = class {
 			side: 2
 		})), this.homeMarker.rotation.x = -Math.PI / 2, this.homeMarker.position.y = t.heightAt(0, 0) + .04, this.root.add(this.homeMarker);
 		for (let t of e.nodes) {
-			let e = new _();
+			let e = new n();
 			e.position.set(t.x, t.y, t.z);
-			let n = {
+			let r = {
 				pine_tree: "nature_pine",
 				oak_tree: "nature_oak",
 				boulder: "nature_boulder",
@@ -5300,7 +6000,7 @@ var Ai = class {
 				fiber_patch: "nature_grass",
 				clay: "nature_clay_bank",
 				iron_ore: "nature_iron"
-			}[t.kind] ?? t.kind, r = zn(n, {
+			}[t.kind] ?? t.kind, i = hr(r, {
 				kind: t.kind,
 				density: 0,
 				minHeight: -99,
@@ -5310,25 +6010,25 @@ var Ai = class {
 				scaleRange: [1, 1],
 				colliderRadius: .65
 			});
-			for (let t of r.parts) {
+			for (let t of i.parts) {
 				if (t.groundShadow) {
 					t.material.dispose();
 					continue;
 				}
-				let n = new D(t.geometry, t.material);
+				let n = new k(t.geometry, t.material);
 				n.userData.billboard = !!t.billboard, t.billboard && n.layers.set(1), e.add(n);
 			}
 			e.visible = !t.removed, this.root.add(e), this.nodeViews.set(t.id, e);
 		}
-		let S = (e, t) => P(e)?.addEventListener("click", t, { signal: this.buttons.signal });
-		S("play-adventure", () => {
+		let w = (e, t) => I(e)?.addEventListener("click", t, { signal: this.buttons.signal });
+		w("play-adventure", () => {
 			if (e.dead) {
-				let [r, i] = e.respawn();
-				n.player().placeAt(r, i, t), n.save();
+				let [n, i] = e.respawn();
+				r.player().placeAt(n, i, t), r.save();
 			}
-			this.deathShown = !1, this.started = !0, this.paused = !1, P("adventure-menu").hidden = !0, this.audio.setEnabled(r.checked).catch(() => {}), n.save();
+			this.deathShown = !1, this.started = !0, this.paused = !1, I("adventure-menu").hidden = !0, this.audio.setEnabled(i.checked).catch(() => {}), r.save();
 		});
-		let ne = () => {
+		let E = () => {
 			if (this.saveConflict || !this.adminMode || e.dead) return;
 			if (new URLSearchParams(location.search).get("test") !== "1") {
 				let e = new URL(location.href);
@@ -5336,28 +6036,28 @@ var Ai = class {
 				return;
 			}
 			let t = e.grantTestResources(999);
-			document.querySelector(".test-travel")?.removeAttribute("hidden"), this.renderHud(n.player().root.position), this.panelOpen && this.inventory.render(), this.isTestMode = !0, n.toast(t), this.started = !0, this.paused = !1, P("adventure-menu").hidden = !0;
+			document.querySelector(".test-travel")?.removeAttribute("hidden"), this.renderHud(r.player().root.position), this.panelOpen && this.inventory.render(), this.isTestMode = !0, r.toast(t), this.started = !0, this.paused = !1, I("adventure-menu").hidden = !0;
 		};
-		document.getElementById("play-test-mode")?.addEventListener("click", ne, { signal: this.buttons.signal }), document.getElementById("grant-test-resources")?.addEventListener("click", () => {
+		document.getElementById("play-test-mode")?.addEventListener("click", E, { signal: this.buttons.signal }), document.getElementById("grant-test-resources")?.addEventListener("click", () => {
 			this.adminMode && this.isTestMode && this.transact(() => e.grantTestResources(999));
 		}, { signal: this.buttons.signal });
-		let re = [
+		let ie = [
 			"clear",
 			"cloudy",
 			"rain",
 			"fog",
 			"snow"
-		], ie = {
+		], ae = {
 			clear: "Trời quang",
 			cloudy: "Nhiều mây",
 			rain: "Trời mưa",
 			fog: "Sương mù",
 			snow: "Tuyết rơi"
-		}, ae = () => {
+		}, oe = () => {
 			if (!this.adminMode || !this.isTestMode) return;
-			let t = re.indexOf(e.survival.weather), r = re[(t + 1) % re.length];
-			e.survival.setWeather(r, 600), this.renderHud(n.player().root.position), n.save(), n.toast(`Thời tiết: ${ie[r]}`);
-		}, oe = [
+			let t = ie.indexOf(e.survival.weather), n = ie[(t + 1) % ie.length];
+			e.survival.setWeather(n, 600), this.renderHud(r.player().root.position), r.save(), r.toast(`Thời tiết: ${ae[n]}`);
+		}, se = [
 			{
 				hour: 8,
 				label: "Sáng (08:00)"
@@ -5374,48 +6074,48 @@ var Ai = class {
 				hour: 23,
 				label: "Ban đêm (23:00)"
 			}
-		], se = 0;
-		document.getElementById("adventure-weather-btn")?.addEventListener("click", ae, { signal: this.buttons.signal }), document.getElementById("adventure-time-btn")?.addEventListener("click", () => {
+		], ce = 0;
+		document.getElementById("adventure-weather-btn")?.addEventListener("click", oe, { signal: this.buttons.signal }), document.getElementById("adventure-time-btn")?.addEventListener("click", () => {
 			if (!this.adminMode || !this.isTestMode) return;
-			se = (se + 1) % oe.length;
-			let t = oe[se];
-			e.survival.setTimeOfDay(t.hour), this.renderHud(n.player().root.position), n.save(), n.toast(`Thời gian: ${t.label}`);
+			ce = (ce + 1) % se.length;
+			let t = se[ce];
+			e.survival.setTimeOfDay(t.hour), this.renderHud(r.player().root.position), r.save(), r.toast(`Thời gian: ${t.label}`);
 		}, { signal: this.buttons.signal }), window.addEventListener("keydown", (e) => {
-			e.code === "KeyN" && !e.repeat && this.started && !this.paused && ae();
-		}, { signal: this.buttons.signal }), S("pause-adventure", () => this.togglePause()), S("craft-axe", () => this.craft()), S("build-house", () => this.toggleBuild()), S("heal-player", () => this.heal()), S("drink-water", () => this.transact(() => e.survival.drink())), S("inventory-toggle", () => this.toggleInventory()), S("close-inventory", () => this.toggleInventory()), S("refill-water", () => this.transact(() => e.refill(n.player().root.position))), S("repair-gear", () => this.transact(() => (() => {
-			let t = e.activeHomestead.stock(e.supplies), r = e.survival.repairAtStation(t, e.nearStations(n.player().root.position));
-			return e.activeHomestead.assign(e.supplies, t), r;
-		})())), S("cook-food", () => this.transact(() => e.startCraft("cooked_mushroom", "process", n.player().root.position))), S("enter-house", () => this.interact()), S("save-adventure", () => {
-			n.save(), n.toast("Đã yêu cầu lưu hành trình. Xem trạng thái lưu bên dưới.");
+			e.code === "KeyN" && !e.repeat && this.started && !this.paused && oe();
+		}, { signal: this.buttons.signal }), w("pause-adventure", () => this.togglePause()), w("craft-axe", () => this.craft()), w("build-house", () => this.toggleBuild()), w("heal-player", () => this.heal()), w("drink-water", () => this.transact(() => e.survival.drink())), w("inventory-toggle", () => this.toggleInventory()), w("close-inventory", () => this.toggleInventory()), w("refill-water", () => this.transact(() => e.refill(r.player().root.position))), w("repair-gear", () => this.transact(() => (() => {
+			let t = e.activeHomestead.stock(e.supplies), n = e.survival.repairAtStation(t, e.nearStations(r.player().root.position));
+			return e.activeHomestead.assign(e.supplies, t), n;
+		})())), w("cook-food", () => this.transact(() => e.startCraft("cooked_mushroom", "process", r.player().root.position))), w("enter-house", () => this.interact()), w("save-adventure", () => {
+			r.save(), r.toast("Đã yêu cầu lưu hành trình. Xem trạng thái lưu bên dưới.");
 		});
-		let ce = document.createElement("div");
-		ce.className = "test-travel", ce.hidden = !this.debug || !e.debugInventory;
+		let ue = document.createElement("div");
+		ue.className = "test-travel", ue.hidden = !this.debug || !e.debugInventory;
 		for (let [e, t] of [
 			["town", "Làng / NPC"],
 			["water", "Bờ sông"],
 			["cave", "Cửa hang"]
 		]) {
 			let n = document.createElement("button");
-			n.textContent = "Xem thử: " + t, n.onclick = () => this.testTravel(e), ce.appendChild(n);
+			n.textContent = "Xem thử: " + t, n.onclick = () => this.testTravel(e), ue.appendChild(n);
 		}
-		document.querySelector("#adventure-menu .menu-card").appendChild(ce);
+		document.querySelector("#adventure-menu .menu-card").appendChild(ue);
 		for (let e of [
 			"play-test-mode",
 			"grant-test-resources",
 			"adventure-weather-btn",
 			"adventure-time-btn"
 		]) {
-			let t = P(e);
+			let t = I(e);
 			t && (t.hidden = !this.adminMode || e === "grant-test-resources" && new URLSearchParams(location.search).get("test") !== "1");
 		}
-		let le = document.createElement("p");
-		le.className = "seed-info", le.textContent = "Seed thế giới: " + t.seed + " · Địa hình v" + e.worldGeneration;
-		let ue = document.createElement("button");
-		ue.textContent = "Sao chép seed", ue.onclick = () => {
-			navigator.clipboard.writeText(String(t.seed)).then(() => n.toast("Đã sao chép seed.")).catch(() => n.toast("Seed: " + t.seed));
-		}, le.append(ue), document.querySelector("#adventure-menu .menu-card").append(le);
+		let D = document.createElement("p");
+		D.className = "seed-info", D.textContent = "Seed thế giới: " + t.seed + " · Địa hình v" + e.worldGeneration;
 		let de = document.createElement("button");
-		if (de.id = "download-feedback", de.textContent = "Tải báo cáo lỗi", de.onclick = () => {
+		de.textContent = "Sao chép seed", de.onclick = () => {
+			navigator.clipboard.writeText(String(t.seed)).then(() => r.toast("Đã sao chép seed.")).catch(() => r.toast("Seed: " + t.seed));
+		}, D.append(de), document.querySelector("#adventure-menu .menu-card").append(D);
+		let O = document.createElement("button");
+		if (O.id = "download-feedback", O.textContent = "Tải báo cáo lỗi", O.onclick = () => {
 			let n = {
 				version: 39,
 				storyVersion: 1,
@@ -5430,23 +6130,23 @@ var Ai = class {
 				settings: M,
 				performance: document.getElementById("performance-readout")?.textContent,
 				performanceTrip: document.getElementById("performance-trip")?.textContent,
-				performanceCapture: N.snapshot()
+				performanceCapture: F.snapshot()
 			}, r = URL.createObjectURL(new Blob([JSON.stringify(n, null, 2)], { type: "application/json" })), i = document.createElement("a");
 			i.href = r, i.download = "rung-khoi-nguyen-bao-cao.json", i.click(), setTimeout(() => URL.revokeObjectURL(r), 1e3);
-		}, document.querySelector("#adventure-menu .menu-card").append(de), this.debug) {
+		}, document.querySelector("#adventure-menu .menu-card").append(O), this.debug) {
 			let e = document.createElement("a");
 			e.href = "/mapdev.html", e.textContent = "Kiểm tra bản đồ toàn vùng", e.target = "_blank", document.querySelector(".menu-links").append(e);
 		}
 		if (e.worldGeneration === 1 && !new URLSearchParams(location.search).has("test") && !new URLSearchParams(location.search).has("preview")) {
-			let r = document.createElement("button");
-			r.id = "upgrade-terrain", r.textContent = "Nâng cấp địa hình · giữ đồ và công trình", r.title = "Lưu một bản sao, giữ túi đồ và công trình, đưa bạn về trại rồi nạp địa hình mới.", r.onclick = () => {
+			let n = document.createElement("button");
+			n.id = "upgrade-terrain", n.textContent = "Nâng cấp địa hình · giữ đồ và công trình", n.title = "Lưu một bản sao, giữ túi đồ và công trình, đưa bạn về trại rồi nạp địa hình mới.", n.onclick = () => {
 				if (!this.saveConflict) try {
-					let r = n.slotKey, i = localStorage.getItem(r);
-					i && localStorage.setItem(r + ":before-terrain-v2", i), this.cave.active && this.cave.forceExit(n.player(), t), e.realm.leave(), e.homestead.leave(), e.worldGeneration = 2, e.pendingTerrainMigration = !0, e.position = [2.4, 2.4], n.player().placeAt(2.4, 2.4, t), this.started = !0, n.save(), JSON.parse(localStorage.getItem(r) ?? "{}").worldGeneration === 2 ? location.reload() : (e.worldGeneration = 1, n.toast("Chưa lưu được nâng cấp. Bản lưu cũ vẫn còn."));
+					let n = r.slotKey, i = localStorage.getItem(n);
+					i && localStorage.setItem(n + ":before-terrain-v2", i), this.cave.active && this.cave.forceExit(r.player(), t), e.realm.leave(), e.homestead.leave(), e.worldGeneration = 2, e.pendingTerrainMigration = !0, e.position = [2.4, 2.4], r.player().placeAt(2.4, 2.4, t), this.started = !0, r.save(), JSON.parse(localStorage.getItem(n) ?? "{}").worldGeneration === 2 ? location.reload() : (e.worldGeneration = 1, r.toast("Chưa lưu được nâng cấp. Bản lưu cũ vẫn còn."));
 				} catch {
-					n.toast("Không đủ bộ nhớ để giữ bản sao. Chưa thay địa hình.");
+					r.toast("Không đủ bộ nhớ để giữ bản sao. Chưa thay địa hình.");
 				}
-			}, document.querySelector("#adventure-menu .menu-card").append(r);
+			}, document.querySelector("#adventure-menu .menu-card").append(n);
 		}
 		let fe = document.createElement("div");
 		fe.id = "pickup-feed", fe.setAttribute("role", "status"), fe.setAttribute("aria-live", "polite"), fe.hidden = !0, document.body.append(fe), this.compass.className = "ember-compass", this.compass.hidden = !0, this.compassNeedle.src = "/openworld-art/v39/ember-compass-needle.png", this.compassNeedle.alt = "", this.compass.append(this.compassNeedle, this.compassText), document.querySelector(".quest-panel").append(this.compass);
@@ -5454,27 +6154,27 @@ var Ai = class {
 		pe.id = "rot-hint", pe.setAttribute("role", "status"), pe.hidden = !0, document.querySelector(".vital").append(pe);
 		let me = document.createElement("div");
 		me.id = "health-hint", me.setAttribute("role", "status"), me.hidden = !0, document.querySelector(".vital").append(me);
-		let T = document.createElement("button");
-		T.id = "tutorial-next", T.textContent = "Đã hiểu · bước tiếp", T.onclick = () => {
+		let ge = document.createElement("button");
+		ge.id = "tutorial-next", ge.textContent = "Đã hiểu · bước tiếp", ge.onclick = () => {
 			let t = e.tutorial.current;
-			t && (e.tutorial.mark(t.id), e.progressStory(), n.save(), this.renderHud(n.player().root.position));
-		}, document.querySelector(".quest-panel").append(T), window.addEventListener("keydown", (t) => {
-			t.code === "Enter" && e.dead && !t.repeat && !(t.target instanceof HTMLInputElement) && !(t.target instanceof HTMLSelectElement) && (t.preventDefault(), P("play-adventure").click());
+			t && (e.tutorial.mark(t.id), e.progressStory(), r.save(), this.renderHud(r.player().root.position));
+		}, document.querySelector(".quest-panel").append(ge), window.addEventListener("keydown", (t) => {
+			t.code === "Enter" && e.dead && !t.repeat && !(t.target instanceof HTMLInputElement) && !(t.target instanceof HTMLSelectElement) && (t.preventDefault(), I("play-adventure").click());
 		}, { signal: this.buttons.signal }), window.addEventListener("keyup", (e) => {
 			e.code === "KeyT" && (this.travelHeld = !1, this.travelProgress = 0);
 		}, { signal: this.buttons.signal }), window.addEventListener("blur", () => {
 			this.travelHeld = !1, this.travelProgress = 0, this.spellHeld = 0, this.spellPadHeld = !1, window.clearTimeout(this.spellTimer);
 		}, { signal: this.buttons.signal });
-		let he = document.createElement("div");
-		he.id = "waystone-travel", he.hidden = !0;
-		let ge = document.createElement("select");
-		ge.id = "waystone-destination", ge.setAttribute("aria-label", "Trụ dịch chuyển đích");
-		let _e = document.createElement("button");
-		_e.id = "waystone-hold", _e.textContent = "Giữ để dịch chuyển · 3s", _e.onpointerdown = (e) => {
-			this.travelHeld = !0, _e.setPointerCapture(e.pointerId);
-		}, _e.onpointerup = _e.onpointercancel = () => {
+		let _e = document.createElement("div");
+		_e.id = "waystone-travel", _e.hidden = !0;
+		let ve = document.createElement("select");
+		ve.id = "waystone-destination", ve.setAttribute("aria-label", "Trụ dịch chuyển đích");
+		let be = document.createElement("button");
+		be.id = "waystone-hold", be.textContent = "Giữ để dịch chuyển · 3s", be.onpointerdown = (e) => {
+			this.travelHeld = !0, be.setPointerCapture(e.pointerId);
+		}, be.onpointerup = be.onpointercancel = () => {
 			this.travelHeld = !1, this.travelProgress = 0;
-		}, he.append(ge, _e), document.body.append(he), this.adminMode && new URLSearchParams(window.location.search).get("test") === "1" && ne(), e.dead || F("play-adventure", "Đang vào khu rừng…"), this.renderHud(n.player().root.position);
+		}, _e.append(ve, be), document.body.append(_e), this.adminMode && new URLSearchParams(window.location.search).get("test") === "1" && E(), e.dead || L("play-adventure", "Đang vào khu rừng…"), this.renderHud(r.player().root.position);
 	}
 	testTravel(e) {
 		if (this.saveConflict || !this.adminMode || !this.session.debugInventory) return;
@@ -5486,7 +6186,7 @@ var Ai = class {
 		} : {
 			x: -80,
 			z: 0
-		} : e === "water" ? ti(this.world) ?? {
+		} : e === "water" ? Xi(this.world) ?? {
 			x: 32,
 			z: 0
 		} : {
@@ -5503,7 +6203,7 @@ var Ai = class {
 				break;
 			}
 		}
-		t.placeAt(i.x, i.z, this.field), this.session.position = [i.x, i.z], this.destination = null, this.building = !1, this.started = !0, this.paused = !1, P("adventure-menu").hidden = !0, this.isTestMode = !0;
+		t.placeAt(i.x, i.z, this.field), this.session.position = [i.x, i.z], this.destination = null, this.building = !1, this.started = !0, this.paused = !1, I("adventure-menu").hidden = !0, this.isTestMode = !0;
 	}
 	gamepadAction(e) {
 		if (this.paused) return;
@@ -5514,7 +6214,7 @@ var Ai = class {
 			...this.cave.fauna.animals.values(),
 			...this.cave.nodes.filter((e) => !e.taken)
 		].filter((e) => Math.hypot(e.x - t.x, e.z - t.z) < 4).sort((e, n) => Math.hypot(e.x - t.x, e.z - t.z) - Math.hypot(n.x - t.x, n.z - t.z))[0];
-		n && this.click(new h(n.x, n.y, n.z), e);
+		n && this.click(new S(n.x, n.y, n.z), e);
 	}
 	toggleMap() {
 		this.map.open ? this.map.close() : !this.started || this.paused || this.session.dead || (this.indoors ? this.context.toast("Ra ngoài để xem bản đồ khu rừng.") : (this.paused = !0, this.building = !1, this.destination = null, this.map.show(this.context.player().root.position), this.context.save()));
@@ -5551,13 +6251,13 @@ var Ai = class {
 	}
 	castSpell(e, t) {
 		if (this.paused || this.session.dead) return;
-		let n = this.context.player(), r = n.root.position, i = this.spellTarget && Math.hypot(this.spellTarget.x - r.x, this.spellTarget.z - r.z) <= _t[e].range ? this.spellTarget : {
+		let n = this.context.player(), r = n.root.position, i = this.spellTarget && Math.hypot(this.spellTarget.x - r.x, this.spellTarget.z - r.z) <= Lt[e].range ? this.spellTarget : {
 			x: r.x,
 			y: r.y,
 			z: r.z - 3
 		}, a = this.session.magic.rank >= 2 && this.session.survival.selected === 1 && String(this.session.survival.weaponItem?.id) === "root_staff", o = this.session.chapter.spellEvents.length, s = this.session.chapter.cast(e, r, i, t ?? (a ? "staff" : "seal"));
-		if (this.context.toast(s), this.session.chapter.spellEvents.length > o && n.beginAction(new h(i.x, i.y, i.z), "cast"), this.cave.active && this.session.chapter.spellEvents.length > o && (e === "bolt" || e === "bind")) {
-			let t = [...this.cave.fauna.animals.values()].find((t) => Math.hypot(t.x - i.x, t.z - i.z) < 2.2 && Math.hypot(t.x - r.x, t.z - r.z) <= _t[e].range);
+		if (this.context.toast(s), this.session.chapter.spellEvents.length > o && n.beginAction(new S(i.x, i.y, i.z), "cast"), this.cave.active && this.session.chapter.spellEvents.length > o && (e === "bolt" || e === "bind")) {
+			let t = [...this.cave.fauna.animals.values()].find((t) => Math.hypot(t.x - i.x, t.z - i.z) < 2.2 && Math.hypot(t.x - r.x, t.z - r.z) <= Lt[e].range);
 			if (t) {
 				if (e === "bind") this.cave.fauna.bind(t.id, 2);
 				else {
@@ -5569,7 +6269,7 @@ var Ai = class {
 							z: t.z
 						}
 					});
-					let e = this.cave.fauna.hit(t.id, Math.round(18 * Bt(this.session.survival.day)));
+					let e = this.cave.fauna.hit(t.id, Math.round(18 * st(this.session.survival.day)));
 					e?.dead && (this.session.loot.spawn(e.drops, {
 						...t,
 						y: this.cave.terrain.heightAt(t.x, t.z)
@@ -5577,7 +6277,7 @@ var Ai = class {
 						...t,
 						type: e?.dead ? "kill" : "hit",
 						kind: t.species,
-						text: "Tia Lửa Lam · " + Math.round(18 * Bt(this.session.survival.day)) + " sát thương"
+						text: "Tia Lửa Lam · " + Math.round(18 * st(this.session.survival.day)) + " sát thương"
 					});
 				}
 				this.cave.save(n);
@@ -5586,7 +6286,7 @@ var Ai = class {
 		this.context.save();
 	}
 	togglePause() {
-		this.saveConflict || (this.chapterUI.open ? this.chapterUI.close() : this.storyUI.open ? this.storyUI.close() : this.realmPanel.open ? this.realmPanel.hide() : this.map.open ? this.map.close() : this.panelOpen ? this.toggleInventory() : this.started && !this.session.dead && (this.paused = !this.paused, this.destination = null, P("adventure-menu").hidden = !this.paused, F("menu-title", "Nghỉ chân bên hành trình"), F("menu-description", "Thế giới đang tạm dừng. Tiến trình được lưu riêng cho chế độ phiêu lưu trên trình duyệt này."), F("play-adventure", "Tiếp tục phiêu lưu"), this.paused && this.context.save()));
+		this.saveConflict || (this.chapterUI.open ? this.chapterUI.close() : this.storyUI.open ? this.storyUI.close() : this.realmPanel.open ? this.realmPanel.hide() : this.map.open ? this.map.close() : this.panelOpen ? this.toggleInventory() : this.started && !this.session.dead && (this.paused = !this.paused, this.destination = null, I("adventure-menu").hidden = !this.paused, L("menu-title", "Nghỉ chân bên hành trình"), L("menu-description", "Thế giới đang tạm dừng. Tiến trình được lưu riêng cho chế độ phiêu lưu trên trình duyệt này."), L("play-adventure", "Tiếp tục phiêu lưu"), this.paused && this.context.save()));
 	}
 	craft() {
 		this.paused || (this.context.toast(this.session.craftAxe()), this.context.save());
@@ -5599,9 +6299,9 @@ var Ai = class {
 	}
 	toggleInventory() {
 		if (this.started && !this.session.dead && (!this.paused || this.panelOpen)) {
-			this.audio.impact("ui"), this.panelOpen = !this.panelOpen, this.panelOpen && this.session.tutorial.mark("bag"), this.paused = this.panelOpen, this.destination = null, P("survival-panel").hidden = !this.panelOpen;
+			this.audio.impact("ui"), this.panelOpen = !this.panelOpen, this.panelOpen && this.session.tutorial.mark("bag"), this.paused = this.panelOpen, this.destination = null, I("survival-panel").hidden = !this.panelOpen;
 			for (let e of document.querySelectorAll(".game-header, .game-footer, .quest-panel, #viewport")) e.inert = this.panelOpen;
-			this.panelOpen ? (this.building = !1, this.context.save(), P("close-inventory").focus()) : P("inventory-toggle").focus();
+			this.panelOpen ? (this.building = !1, this.context.save(), I("close-inventory").focus()) : I("inventory-toggle").focus();
 		}
 	}
 	inventoryPad(e) {
@@ -5613,17 +6313,23 @@ var Ai = class {
 		e.selectHand(e.activeHand === "weapon" ? "tool" : "weapon"), this.context.toast(e.activeHand === "tool" ? "Đang cầm công cụ · Q đổi vũ khí" : "Đang cầm vũ khí · Q đổi công cụ"), this.context.save();
 	}
 	placeLine(e, t) {
-		if (!this.building || this.paused || !["fence", "stone_path"].includes(this.buildKind)) return !1;
-		let n = 0;
-		for (let r of ur(e, t)) {
-			let e = {
-				...r,
-				y: this.movementTerrain.heightAt(r.x, r.z)
-			}, t = this.session.structures.length;
-			if (this.session.build(e, this.context.player().root.position, this.world, this.buildKind), this.session.structures.length === t) break;
-			n++;
+		if (!this.building || this.paused || ![
+			"fence",
+			"stone_path",
+			"irrigation_canal",
+			"wood_bridge",
+			"stone_bridge"
+		].includes(this.buildKind)) return !1;
+		let n = ct(e, t), r = this.buildKind === "fence" ? qr(n, this.buildRotation) : this.buildRotation, i = 0;
+		for (let e of n) {
+			let t = {
+				...e,
+				y: this.movementTerrain.heightAt(e.x, e.z)
+			}, n = this.session.structures.length + this.session.construction.projects.size;
+			if (this.session.build(t, this.context.player().root.position, this.world, this.buildKind, r), this.session.structures.length + this.session.construction.projects.size === n) break;
+			i++;
 		}
-		return this.context.toast(n ? "Đã đặt " + n + " ô " + bt[this.buildKind].name : "Vị trí bị chặn, chưa học bản vẽ hoặc chưa đủ nguyên liệu."), this.context.save(), !0;
+		return this.context.toast(i ? "Đã đặt " + i + " ô " + tt[this.buildKind].name : "Vị trí bị chặn, chưa học bản vẽ hoặc chưa đủ nguyên liệu."), this.context.save(), !0;
 	}
 	useSlot(e) {
 		if (this.paused || this.session.dead) return;
@@ -5632,12 +6338,19 @@ var Ai = class {
 		t ? this.useItem(t, !1) : (this.session.survival.selected = 5, this.context.toast("Ô trống. Kéo vật phẩm từ túi vào ô này.")), this.context.save();
 	}
 	useItem(e, t = !0) {
-		if (e.startsWith("furn_") && Object.hasOwn(bt, e.slice(5))) {
+		if (e.startsWith("furn_") && Object.hasOwn(tt, e.slice(5))) {
 			this.panelOpen && this.toggleInventory(), this.buildKind = e.slice(5), this.building = !1, this.toggleBuild();
 			return;
 		}
 		let n = this.session.survival;
-		if (_n(e)) this.planting = e, this.farming = !0, document.getElementById("farm-toggle")?.setAttribute("aria-pressed", "true"), this.building = !1, this.panelOpen && this.toggleInventory(), this.context.toast("Đã chọn hạt · bấm luống trống để gieo, V để dừng.");
+		if (this.session.husbandry.lureEnabled) {
+			let t = this.session.setRanchBait(e);
+			if (t !== null) {
+				this.planting = void 0, this.farming = !1, this.building = !1, this.panelOpen && this.toggleInventory(), this.context.toast(t), this.context.save();
+				return;
+			}
+		}
+		if (Rn(e)) this.planting = e, this.farming = !0, document.getElementById("farm-toggle")?.setAttribute("aria-pressed", "true"), this.building = !1, this.panelOpen && this.toggleInventory(), this.context.toast("Đã chọn hạt · bấm luống trống để gieo, V để dừng.");
 		else if (this.planting = void 0, e.startsWith("seal_")) this.panelOpen && this.toggleInventory(), this.castSpell(e.slice(5));
 		else {
 			if (e.startsWith("gear:")) {
@@ -5647,7 +6360,7 @@ var Ai = class {
 					return;
 				}
 				t ? this.context.toast(this.session.equipGear(r.uid)) : (n.isEquipped(r.uid) || this.session.equipGear(r.uid), n.tool === r.uid ? n.selectHand("tool") : n.weapon === r.uid && n.selectHand("weapon"));
-			} else Gt(e) || [
+			} else Vn(e) || [
 				"food",
 				"oyster",
 				"chestnut",
@@ -5662,6 +6375,13 @@ var Ai = class {
 		this.realmPanel.open ? this.realmPanel.hide() : !this.started || this.paused || this.session.dead || (this.paused = !0, this.destination = null, this.building = !1, this.realmPanel.show(this.realmWorld.nearbyNpc(this.context.player().root.position)));
 	}
 	interact() {
+		if (!this.paused && this.indoors) {
+			let e = this.context.player(), t = this.session.realm.active?.purpose === "cellar", n = this.session.useCellarStairs(e.root.position);
+			if (n) {
+				this.realmWorld.syncRoom(), this.interior.sync(), e.placeAt(n.x, n.z, this.movementTerrain), this.destination = null, this.building = !1, this.context.toast(t ? "Đã lên tầng chính." : "Đã xuống hầm bảo quản · đến bậc thang rồi bấm tương tác để lên."), this.context.save();
+				return;
+			}
+		}
 		if (!this.paused && this.memory.interact(this.context.player().root.position)) {
 			this.context.save();
 			return;
@@ -5718,9 +6438,11 @@ var Ai = class {
 					this.context.toast("Đến cửa có vạch sáng để ra ngoài.");
 					return;
 				}
-				e.activeHomestead.leave(), t.placeAt(e.house.x, e.house.z + 3.7 * wt[e.activeHomestead.tier].scale, this.field);
+				e.activeHomestead.leave();
+				let n = hn(e.house.rotation), r = 3.7 * At[e.homestead.tier].scale;
+				t.placeAt(e.house.x + n.x * r, e.house.z + n.z * r, this.field);
 			} else {
-				if (Math.hypot(t.root.position.x - e.house.x, t.root.position.z - (e.house.z + 2.5 * wt[e.activeHomestead.tier].scale)) > 4) {
+				if (Math.hypot(t.root.position.x - e.mainDoor.x, t.root.position.z - e.mainDoor.z) > 4) {
 					this.context.toast("Đến gần cửa nhà để vào.");
 					return;
 				}
@@ -5731,14 +6453,44 @@ var Ai = class {
 			this.destination = null, this.building = !1, this.impactClock.reset(), this.pushOffsets.clear(), this.interior.sync(), this.context.save();
 		}
 	}
+	buildPlacementStatus = "";
+	get arrangingInterior() {
+		return this.arranging && this.indoors && !!this.selectedFurniture;
+	}
+	updateBuildPreview(e) {
+		if (e && this.arrangingInterior && !this.paused) {
+			let t = this.session.interiorMovePreview(this.selectedFurniture, e, this.context.player().root.position);
+			if (t) return Object.assign(e, t.point), this.constructionView.showPreview(t.kind, t.point, t.rotation, t.valid, !0), t.valid;
+		}
+		if (!e || !this.building || this.paused) return this.buildPlacementStatus = "", this.constructionView.showPreview(this.buildKind, null, this.buildRotation, !1), !1;
+		let t = {
+			x: Math.floor(e.x / 2) * 2 + 1,
+			y: e.y,
+			z: Math.floor(e.z / 2) * 2 + 1
+		};
+		this.indoors && Object.assign(t, $n(this.buildKind, e.x, e.z, this.buildRotation)), t.y = this.movementTerrain.heightAt(t.x, t.z), In(this.buildKind) && (t.y = yr(t, this.world, [...this.session.structures, ...this.session.construction.projects.values()]).y);
+		let n = this.session.canBuild(t, this.context.player().root.position, this.world, this.buildKind, void 0, this.buildRotation);
+		return this.buildPlacementStatus = n ? "Vị trí hợp lệ" : this.session.buildPlacementHint(t, this.context.player().root.position, this.world, this.buildKind, this.buildRotation), Object.assign(e, t), this.constructionView.showPreview(this.buildKind, t, this.buildRotation, n, this.indoors), n;
+	}
+	rotateBuild() {
+		this.building && !this.paused && (this.buildRotation = xt(this.buildRotation + 1), this.context.toast("Hướng cửa: " + [
+			"Nam",
+			"Đông",
+			"Bắc",
+			"Tây"
+		][this.buildRotation]));
+	}
+	startRealmWork(e, t) {
+		!this.started || this.saveConflict || this.session.dead || this.indoors || this.cave.active || (this.paused = !1, this.destination = null, this.arranging = !1, this.selectedFurniture = null, this.planting = void 0, this.building = !1, e === "build" ? (t && (this.buildKind = t), this.toggleBuild()) : (this.farming = !0, this.context.toast("Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo.")), document.getElementById("farm-toggle")?.setAttribute("aria-pressed", String(this.farming)));
+	}
 	toggleBuild() {
 		if (this.arranging = !1, this.selectedFurniture = null, this.farming = !1, this.planting = void 0, this.cave.active) {
 			this.context.toast("Không dựng công trình trong hang.");
 			return;
 		}
 		if (this.paused) return;
-		let e = bt[this.buildKind];
-		!(this.session.activeHomestead.stock(this.session.supplies)["furn_" + this.buildKind] ?? 0) && !this.session.activeHomestead.canPay(this.session.supplies, e.cost) ? this.context.toast("Chưa đủ nguyên liệu. Xem công thức trong túi.") : (this.building = !this.building, this.destination = null, this.context.toast(this.building ? "Bấm ô đất trống để đặt. Hàng rào/đường: kéo thành hàng. B để hủy." : "Đã hủy đặt nhà."));
+		let e = tt[this.buildKind];
+		this.indoors && !(this.session.activeHomestead.stock(this.session.supplies)["furn_" + this.buildKind] ?? 0) && !this.session.activeHomestead.canPay(this.session.supplies, e.cost) ? this.context.toast("Chưa đủ nguyên liệu. Xem công thức trong túi.") : (this.building = !this.building, this.destination = null, this.context.toast(this.building ? "Bấm ô đất trống để đặt. Hàng rào/đường/kênh: kéo thành hàng. B để hủy." : "Đã hủy đặt nhà."));
 	}
 	heal(e = !0) {
 		this.paused || (this.context.toast(this.session.heal(this.context.player().root.position, e && !this.cave.active)), this.context.save());
@@ -5756,7 +6508,7 @@ var Ai = class {
 	reelFishing() {
 		if (this.paused || this.session.dead) return;
 		let e = this.context.player(), t = this.session.fishing.cast;
-		this.transact(() => this.session.reelFishing(e.root.position, this.world)), t && e.beginAction(new h(t.point.x, t.point.y, t.point.z), "fish");
+		this.transact(() => this.session.reelFishing(e.root.position, this.world)), t && e.beginAction(new S(t.point.x, t.point.y, t.point.z), "fish");
 	}
 	pickup() {
 		if (this.paused || this.session.dead) return;
@@ -5773,7 +6525,7 @@ var Ai = class {
 			}
 			let r = this.ripePlot(t);
 			if (r) {
-				this.transact(() => this.session.farmAction(r, t, this.world)), e.beginAction(new h(r.x, r.y, r.z), "pick");
+				this.transact(() => this.session.farmAction(r, t, this.world)), e.beginAction(new S(r.x, r.y, r.z), "pick");
 				return;
 			}
 			if (this.session.terrainForaging.source(t, this.world, this.session.survival.day)) {
@@ -5798,20 +6550,49 @@ var Ai = class {
 			z: e.z,
 			radius: e.kind === "boulder" ? .8 : .65
 		}));
-		this.session.house && e.push({
-			x: this.session.house.x,
-			z: this.session.house.z,
-			radius: 2.15 * wt[this.session.activeHomestead.tier].scale
-		});
-		for (let t of this.session.structures) if (t.kind !== "stone_path" && (e.push({
-			x: t.x,
-			z: t.z,
-			radius: t.kind === "workbench" ? .9 : t.kind === "fence" ? .32 : .6
-		}), t.kind === "fence")) for (let [n, r] of [[2, 0], [0, 2]]) this.session.structures.some((e) => e.kind === "fence" && e.x === t.x + n && e.z === t.z + r) && e.push({
-			x: t.x + n / 2,
-			z: t.z + r / 2,
-			radius: .4
-		});
+		if (this.session.house) {
+			let t = ni(this.session.homestead.tier);
+			e.push(...kt({
+				...this.session.house,
+				width: t,
+				depth: t * .7
+			}));
+		}
+		for (let t of this.session.structures) if (!Er(t).length && !(t.kind === "stone_path" || In(t.kind))) {
+			if (t.kind === "pen_gate") {
+				let n = (t.rotation ?? 0) * Math.PI / 2;
+				for (let r of [-1, 1]) e.push({
+					x: t.x + Math.cos(n) * r,
+					z: t.z - Math.sin(n) * r,
+					radius: .2
+				});
+				t.gateOpen || e.push({
+					x: t.x,
+					z: t.z,
+					radius: .6
+				});
+			} else if (t.kind === "frost_canopy") for (let n of [-2.5, 2.5]) for (let r of [-2.5, 2.5]) e.push({
+				x: t.x + n,
+				z: t.z + r,
+				radius: .18
+			});
+			else if (t.kind === "fence") {
+				let n = (t.rotation ?? 0) * Math.PI / 2;
+				for (let r of [
+					-.7,
+					0,
+					.7
+				]) e.push({
+					x: t.x + Math.cos(n) * r,
+					z: t.z - Math.sin(n) * r,
+					radius: .32
+				});
+			} else e.push({
+				x: t.x,
+				z: t.z,
+				radius: t.kind === "workbench" ? .9 : .6
+			});
+		}
 		return [
 			...e,
 			...this.storyWorld.colliders(),
@@ -5870,15 +6651,15 @@ var Ai = class {
 			if (this.paused || this.session.dead || this.caveSwing || this.batSwing) return !0;
 			let t = this.context.player(), r = this.session.loot.items.find((t) => t.space === this.session.itemSpace && Math.hypot(t.x - e.x, t.z - e.z) < 1);
 			if (r && Math.hypot(r.x - t.root.position.x, r.z - t.root.position.z) < 2.8) return this.context.toast(this.collectItem(r.id)), this.context.save(), !0;
-			if (this.chapterCave.hit(e, t.root.position)) return t.beginAction(new h(e.x, e.y, e.z), "mine"), this.destination = null, !0;
+			if (this.chapterCave.hit(e, t.root.position)) return t.beginAction(new S(e.x, e.y, e.z), "mine"), this.destination = null, !0;
 			let i = [...this.cave.fauna.animals.values()].find((n) => Math.hypot(n.x - e.x, n.z - e.z) < 1.6 && Math.hypot(n.x - t.root.position.x, n.z - t.root.position.z) < 3.6);
 			if (i && this.session.survival.stamina >= 4) return this.session.survival.stamina -= 4, this.batSwing = {
 				id: i.id,
 				remaining: .2,
 				weapon: this.session.survival.selected === 1 ? this.session.survival.weaponItem?.uid : void 0
-			}, t.beginAction(new h(i.x, i.y, i.z)), this.destination = null, !0;
+			}, t.beginAction(new S(i.x, i.y, i.z)), this.destination = null, !0;
 			let a = this.cave.nodes.find((t) => !t.taken && Math.hypot(t.x - e.x, t.z - e.z) < 1.7);
-			return a && Math.hypot(a.x - t.root.position.x, a.z - t.root.position.z) < 3.6 ? (t.beginAction(new h(a.x, a.y, a.z), Gn(a.kind)), this.caveSwing = {
+			return a && Math.hypot(a.x - t.root.position.x, a.z - t.root.position.z) < 3.6 ? (t.beginAction(new S(a.x, a.y, a.z), Ht(a.kind)), this.caveSwing = {
 				id: a.id,
 				remaining: .16
 			}, this.caveNoise = 1.4, this.destination = null) : n || (this.destination = { ...e }, this.travelTime = 0), !0;
@@ -5887,13 +6668,13 @@ var Ai = class {
 		let r = this.context.player();
 		if (this.spellTarget = { ...e }, this.arranging) {
 			this.furnitureSpace !== this.session.itemSpace && (this.furnitureSpace = this.session.itemSpace, this.selectedFurniture = null);
-			let t = this.session.furnitureNear(r.root.position).find((t) => Math.hypot(t.x - e.x, t.z - e.z) < 1.8);
-			if (t) this.selectedFurniture = t.id, this.context.toast("Đã chọn " + bt[t.kind].name + " · bấm ô mới để di chuyển hoặc Thu vào túi.");
+			let t = this.session.furnitureNear(r.root.position).filter((t) => Math.hypot(t.x - e.x, t.z - e.z) < 1.8).sort((t, n) => Math.hypot(t.x - e.x, t.z - e.z) - Math.hypot(n.x - e.x, n.z - e.z))[0];
+			if (t) this.selectedFurniture = t.id, this.context.toast("Đã chọn " + tt[t.kind].name + " · bấm ô mới để di chuyển hoặc Thu vào túi.");
 			else if (this.selectedFurniture) {
 				let t = {
-					x: Math.floor(e.x / 2) * 2 + 1,
+					x: this.indoors ? e.x : Math.floor(e.x / 2) * 2 + 1,
 					y: this.movementTerrain.heightAt(e.x, e.z),
-					z: Math.floor(e.z / 2) * 2 + 1
+					z: this.indoors ? e.z : Math.floor(e.z / 2) * 2 + 1
 				};
 				this.context.toast(this.session.moveFurniture(this.selectedFurniture, t, r.root.position, this.world)), this.context.save();
 			} else this.context.toast("Bấm chọn một món nội thất hoặc trạm đã đặt trong tầm 8 bước.");
@@ -5905,9 +6686,17 @@ var Ai = class {
 				y: 0,
 				z: Math.floor(e.z / 2) * 2 + 1
 			};
-			t.y = this.movementTerrain.heightAt(t.x, t.z);
-			let n = this.session.structures.length, i = this.session.activeHomestead.interior.objects.length;
-			return this.context.toast(this.session.build(t, r.root.position, this.world, this.buildKind)), (this.buildKind === "house" && this.session.house || this.session.structures.length > n || this.session.activeHomestead.interior.objects.length > i) && (this.building = !1, this.interior.sync(), this.context.save()), !0;
+			this.indoors && Object.assign(t, $n(this.buildKind, e.x, e.z, this.buildRotation)), t.y = this.movementTerrain.heightAt(t.x, t.z);
+			let n = this.session.construction.projects.size, i = this.session.structures.length, a = this.session.activeHomestead.interior.objects.length;
+			return this.context.toast(this.session.build(t, r.root.position, this.world, this.buildKind, this.buildRotation)), (this.session.construction.projects.size > n || this.buildKind === "house" && this.session.house || this.session.structures.length > i || this.session.activeHomestead.interior.objects.length > a) && (this.building = !1, this.interior.sync(), this.context.save()), !0;
+		}
+		if (!this.indoors) {
+			let t = [...this.session.construction.projects.values()].find((t) => Math.hypot(t.x - e.x, t.z - e.z) < 2.5);
+			if (t) return Math.hypot(t.x - r.root.position.x, t.z - r.root.position.z) > 5 ? (this.destination = {
+				x: t.x,
+				y: t.y,
+				z: t.z + 3
+			}, this.travelTime = 0) : (this.paused = !0, this.destination = null, this.realmPanel.show(null)), !0;
 		}
 		if (!this.indoors) {
 			let t = this.realmWorld.nearbyNpc(e);
@@ -5920,8 +6709,8 @@ var Ai = class {
 		if (!this.indoors && (this.farming || this.session.farm.at(e.x, e.z))) {
 			if (Math.hypot(e.x - r.root.position.x, e.z - r.root.position.z) > 4.5) n || (this.destination = { ...e }, this.travelTime = 0);
 			else {
-				let t = (this.session.farm.at(e.x, e.z)?.growth ?? 0) >= 1;
-				this.context.toast(this.session.farmAction(e, r.root.position, this.world, this.planting)), r.beginAction(new h(e.x, e.y, e.z), t ? "pick" : "gather"), this.context.save(), this.destination = null;
+				let t = (this.session.farm.at(e.x, e.z)?.growth ?? 0) >= 1, n = this.session.farmAction(e, r.root.position, this.world, this.planting);
+				this.context.toast(n), (n.startsWith("Đã thu hoạch") || n.startsWith("Đã gieo") || n.startsWith("Đã xới") || n.startsWith("Đã dọn")) && r.beginAction(new S(e.x, e.y, e.z), t ? "pick" : n.startsWith("Đã gieo") ? "sow" : n.startsWith("Đã xới") ? "till" : "gather"), this.context.save(), this.destination = null;
 			}
 			return !0;
 		}
@@ -5932,18 +6721,18 @@ var Ai = class {
 		let a = this.session.chapter.encounters.target(e);
 		if (a && this.session.survival.selected === 1 && ["wood_bow", "hunter_bow_good"].includes(this.session.survival.weaponItem?.id ?? "")) {
 			let t = this.session.tryShoot(e, r.root.position);
-			if (t) return t.text && this.context.toast(t.text), t.target && (r.beginAction(new h(t.target.x, t.target.y, t.target.z)), this.destination = null, this.context.save()), !0;
+			if (t) return t.text && this.context.toast(t.text), t.target && (r.beginAction(new S(t.target.x, t.target.y, t.target.z)), this.destination = null, this.context.save()), !0;
 		}
-		if (a) return Math.hypot(a.x - r.root.position.x, a.z - r.root.position.z) > 4 ? n || (this.destination = { ...e }, this.travelTime = 0) : (this.context.toast(this.session.chapter.strikeBoss(a.kind, r.root.position)), r.beginAction(new h(a.x, a.y, a.z)), this.destination = null), !0;
-		if (!this.session.caveActive && !this.session.story.dream.active && Math.hypot(e.x - Zn.x, e.z - Zn.z) < 1.4) return Math.hypot(r.root.position.x - Zn.x, r.root.position.z - Zn.z) > 4 ? n || (this.destination = { ...e }, this.travelTime = 0) : (r.beginAction(new h(e.x, e.y, e.z)), this.destination = null, this.session.chapter.puzzles.resonanceLeft = 10, this.context.toast("Đá cộng hưởng ngân vang. Ba bậc đá hạ xuống trong 10 giây."), this.context.save()), !0;
+		if (a) return Math.hypot(a.x - r.root.position.x, a.z - r.root.position.z) > 4 ? n || (this.destination = { ...e }, this.travelTime = 0) : (this.context.toast(this.session.chapter.strikeBoss(a.kind, r.root.position)), r.beginAction(new S(a.x, a.y, a.z)), this.destination = null), !0;
+		if (!this.session.caveActive && !this.session.story.dream.active && Math.hypot(e.x - jn.x, e.z - jn.z) < 1.4) return Math.hypot(r.root.position.x - jn.x, r.root.position.z - jn.z) > 4 ? n || (this.destination = { ...e }, this.travelTime = 0) : (r.beginAction(new S(e.x, e.y, e.z)), this.destination = null, this.session.chapter.puzzles.resonanceLeft = 10, this.context.toast("Đá cộng hưởng ngân vang. Ba bậc đá hạ xuống trong 10 giây."), this.context.save()), !0;
 		let o = this.session.chapter.puzzles.circleCursor, s = this.session.chapter.hitMenhir(e, r.root.position);
-		if (s !== null) return this.session.chapter.puzzles.circleCursor > o && this.audio.stoneNote(o), this.context.toast(s), r.beginAction(new h(e.x, e.y, e.z)), this.destination = null, this.context.save(), !0;
-		let c = this.session.chapter.resourceAt(e);
-		if (c) return Math.hypot(c.x - r.root.position.x, c.z - r.root.position.z) > 3.8 ? n || (this.destination = { ...e }, this.travelTime = 0) : (this.context.toast(this.session.chapter.harvest(c, r.root.position, this.world)), r.beginAction(new h(c.x, this.world.heightAt(c.x, c.z), c.z), c.tool === "axe" ? "chop" : c.tool === "pick" ? "mine" : c.tool === "hand" ? "pick" : "gather"), this.destination = null, this.context.save()), !0;
+		if (s !== null) return this.session.chapter.puzzles.circleCursor > o && this.audio.stoneNote(o), this.context.toast(s), r.beginAction(new S(e.x, e.y, e.z)), this.destination = null, this.context.save(), !0;
+		let c = this.session.chapter.resourceAt(e, this.world);
+		if (c) return Math.hypot(c.x - r.root.position.x, c.z - r.root.position.z) > 3.8 ? n || (this.destination = { ...e }, this.travelTime = 0) : (this.context.toast(this.session.chapter.harvest(c, r.root.position, this.world)), r.beginAction(new S(c.x, this.world.heightAt(c.x, c.z), c.z), c.tool === "axe" ? "chop" : c.tool === "pick" ? "mine" : c.tool === "hand" ? "pick" : "gather"), this.destination = null, this.context.save()), !0;
 		let l = this.session.fishing.cast, u = this.session.tryFishing(e, r.root.position, this.world);
-		if (u !== null) return this.context.toast(u), this.destination = null, this.session.fishing.cast ? r.beginAction(new h(this.session.fishing.cast.point.x, this.session.fishing.cast.point.y, this.session.fishing.cast.point.z), l ? "fish" : "fish_cast") : l && r.beginAction(new h(l.point.x, l.point.y, l.point.z), "fish"), this.context.save(), !0;
+		if (u !== null) return this.context.toast(u), this.destination = null, this.session.fishing.cast ? r.beginAction(new S(this.session.fishing.cast.point.x, this.session.fishing.cast.point.y, this.session.fishing.cast.point.z), l ? "fish" : "fish_cast") : l && r.beginAction(new S(l.point.x, l.point.y, l.point.z), "fish"), this.context.save(), !0;
 		let d = this.session.tryShoot(e, r.root.position);
-		if (d) return d.text && this.context.toast(d.text), d.target && (r.beginAction(new h(d.target.x, d.target.y, d.target.z)), this.destination = null, this.context.save()), !0;
+		if (d) return d.text && this.context.toast(d.text), d.target && (r.beginAction(new S(d.target.x, d.target.y, d.target.z)), this.destination = null, this.context.save()), !0;
 		let f = this.session.beginWildlifeAction(e, r.root.position), p = f ? null : this.session.beginAction(e, r.root.position), m = f ?? p ?? this.context.harvest(e);
 		if (!m) {
 			if (!n && Math.hypot(e.x - r.root.position.x, e.z - r.root.position.z) > 2.7) {
@@ -5953,8 +6742,8 @@ var Ai = class {
 			return !0;
 		}
 		this.destination = null;
-		let g = new h(m.x, m.y, m.z);
-		return r.beginAction(g, f || p && "hp" in p ? "attack" : "kind" in m && typeof m.kind == "string" ? Gn(m.kind) : "gather"), t.swing(g.x, g.y, g.z, g.clone().sub(r.root.position).setY(0)), !0;
+		let h = new S(m.x, m.y, m.z);
+		return r.beginAction(h, f || p && "hp" in p ? "attack" : "kind" in m && typeof m.kind == "string" ? Ht(m.kind) : "gather"), t.swing(h.x, h.y, h.z, h.clone().sub(r.root.position).setY(0)), !0;
 	}
 	steer(e, t, n, r) {
 		if (this.jumpWait = Math.max(0, this.jumpWait - n), e.lengthSq() > .001 && !this.paused && (this.destination = null), !this.destination || this.paused) return this.routeKey = "", this.playerNavigation.clear(), !1;
@@ -5966,7 +6755,7 @@ var Ai = class {
 			this.playerNavigation.request("player", o, i, a, {
 				heightAt: (t, n) => e.heightAt(t, n),
 				waterLevel: e.preset.waterLevel,
-				blocked: Ot(t)
+				blocked: ti(t)
 			}, 2.15, 4096);
 		}
 		if (this.playerNavigation.size) {
@@ -5982,163 +6771,182 @@ var Ai = class {
 		return d > .35 && d <= 1.05 && Math.hypot(c, l) < 1.6 && this.jumpWait <= 0 && (this.jumpWait = .9, !0);
 	}
 	createMob() {
-		let e = new _(), t = new w(1.9, 1.9);
+		let e = new n(), t = new T(1.9, 1.9);
 		t.translate(0, .95, 0);
-		let n = new D(t, et(En("blue_slime"), Yn("blue_slime"), 2));
-		n.layers.set(1), e.add(n);
-		let r = new D(new Ne(.6, 14), new C({
+		let r = new k(t, Qe(Zn("blue_slime"), kr("blue_slime"), 2));
+		r.layers.set(1), e.add(r);
+		let i = new k(new _e(.6, 14), new j({
 			color: "#183c32",
 			transparent: !0,
 			opacity: .3,
 			depthWrite: !1
 		}));
-		r.rotation.x = -Math.PI / 2, r.position.y = .03, e.add(r);
-		let i = new _();
-		i.position.y = 1.7, i.layers.set(1);
-		let a = new D(new w(1.45, .15), new C({
+		i.rotation.x = -Math.PI / 2, i.position.y = .03, e.add(i);
+		let a = new n();
+		a.position.y = 1.7, a.layers.set(1);
+		let o = new k(new T(1.45, .15), new j({
 			color: "#182f36",
 			depthTest: !1
 		}));
-		a.layers.set(1), i.add(a);
-		let o = new D(new w(1.35, .08), new C({
+		o.layers.set(1), a.add(o);
+		let s = new k(new T(1.35, .08), new j({
 			color: "#9ce178",
 			depthTest: !1
 		}));
-		o.position.z = .01, o.layers.set(1), i.add(o), e.add(i);
-		let s = new D(new we(1.3, 1.42, 28), new C({
+		s.position.z = .01, s.layers.set(1), a.add(s), e.add(a);
+		let c = new k(new he(1.3, 1.42, 28), new j({
 			color: "#ff8058",
 			transparent: !0,
 			opacity: .8,
 			depthWrite: !1,
 			side: 2
 		}));
-		return s.rotation.x = -Math.PI / 2, s.position.y = .06, e.add(s), this.root.add(e), {
+		return c.rotation.x = -Math.PI / 2, c.position.y = .06, e.add(c), this.root.add(e), {
 			root: e,
-			sprite: n,
-			bar: i,
-			fill: o,
-			ring: s
+			sprite: r,
+			bar: a,
+			fill: s,
+			ring: c
 		};
 	}
 	createHouse(e) {
-		let t = new _();
+		let t = new n();
 		t.position.set(e.x, e.y, e.z);
-		let n = this.session.activeHomestead.tier;
-		return t.add(It("house_" + wt[n].blueprint, 7)), this.root.add(t), t;
+		let r = this.session.homestead.tier, i = Dt(r), a = At[r].scale, o = new k(new T(i.width / a, i.depth / a), new Le({
+			color: "#a79b74",
+			roughness: 1
+		}));
+		o.rotation.x = -Math.PI / 2, o.rotation.z = -(this.session.house?.rotation ?? 0) * Math.PI / 2, o.position.y = .015, o.receiveShadow = !0, o.name = "private-courtyard", t.add(o);
+		let s = tr(fn("house_" + At[r].blueprint, this.session.house?.rotation), ni(1));
+		Ct(s, "house_" + At[r].blueprint, ni(1), this.session.house?.rotation ?? 0, {
+			width: ni(1),
+			depth: ni(1) * .7
+		}), s.name = "painted-house", t.add(s);
+		let c = hn(this.session.house?.rotation), l = new k(new De(1.3, .12, .7), new Le({ color: "#c2b18b" })), u = en(r) / a;
+		return l.position.set(c.x * u, .07, c.z * u), l.rotation.y = (this.session.house?.rotation ?? 0) * Math.PI / 2, t.add(l), this.root.add(t), t;
 	}
 	disposeGroup(e) {
 		e.traverse((e) => {
-			if (e instanceof D) {
+			if (e instanceof k) {
 				e.geometry.dispose();
 				for (let t of Array.isArray(e.material) ? e.material : [e.material]) t.userData.shared || t.dispose();
 			}
 		});
 	}
-	update(e, n, r, i, a, o = e) {
-		this.spawnCamera = r;
+	update(e, t, r, i, a, o = e) {
+		this.paused && this.realmPanel.open && !this.session.dead && t.advanceWorkAnimation(o), this.spawnCamera = r, (this.paused || !this.building && !this.arrangingInterior) && this.updateBuildPreview(null);
 		let c = this.session.survival.progress.level;
 		if (this.cave.active && !this.paused) {
-			let t = n.root.position, r = this.lastCavePoint ? Math.hypot(t.x - this.lastCavePoint.x, t.z - this.lastCavePoint.z) > .005 : !1;
+			let n = t.root.position, r = this.lastCavePoint ? Math.hypot(n.x - this.lastCavePoint.x, n.z - this.lastCavePoint.z) > .005 : !1;
 			if (this.lastCavePoint = {
-				x: t.x,
-				y: t.y,
-				z: t.z
-			}, this.caveNoise = Math.max(0, this.caveNoise - e), this.cave.fauna.update(e, t, this.caveNoise > 0 ? 1.4 : r ? n.isSprinting ? 1 : .35 : 0, this.session.torchRemaining > 0, (e, n) => {
-				this.session.hurtInCave(e, t, n);
+				x: n.x,
+				y: n.y,
+				z: n.z
+			}, this.caveNoise = Math.max(0, this.caveNoise - e), this.cave.fauna.update(e, n, this.caveNoise > 0 ? 1.4 : r ? t.isSprinting ? 1 : .35 : 0, this.session.torchRemaining > 0, (e, t) => {
+				this.session.hurtInCave(e, n, t);
 			}), this.batSwing && (this.batSwing.remaining -= e, this.batSwing.remaining <= 0)) {
 				let e = this.cave.fauna.animals.get(this.batSwing.id), r = this.session.survival.selected === 1 ? this.session.survival.weaponItem?.uid : void 0;
-				if (e && r === this.batSwing.weapon && Math.hypot(e.x - t.x, e.z - t.z) < 4) {
-					let t = this.cave.fauna.hit(e.id, this.session.survival.attack);
-					this.session.survival.wearWeapon(0), this.caveNoise = 1.4, t?.dead ? (this.session.survival.gainXp(Math.round(18 * Fe(this.cave.door.x, this.cave.door.z).hp)), this.session.loot.spawn(t.drops, {
+				if (e && r === this.batSwing.weapon && Math.hypot(e.x - n.x, e.z - n.z) < 4) {
+					let n = this.cave.fauna.hit(e.id, this.session.survival.attack);
+					this.session.survival.wearWeapon(0), this.caveNoise = 1.4, n?.dead ? (this.session.survival.gainXp(Math.round(18 * Ne(this.cave.door.x, this.cave.door.z).hp)), this.session.loot.spawn(n.drops, {
 						...e,
 						y: this.cave.terrain.heightAt(e.x, e.z)
-					}, this.cave.spaceId), this.context.toast(Ln[e.species].name + " đã hạ · vật liệu rơi · đến gần hoặc R để nhặt.")) : this.context.toast("Đã đánh trúng " + Ln[e.species].name.toLowerCase() + "."), this.cave.save(n), this.context.save();
+					}, this.cave.spaceId), this.context.toast(Zt[e.species].name + " đã hạ · vật liệu rơi · đến gần hoặc R để nhặt.")) : this.context.toast("Đã đánh trúng " + Zt[e.species].name.toLowerCase() + "."), this.cave.save(t), this.context.save();
 				}
 				this.batSwing = null;
 			}
 		} else this.lastCavePoint = null, this.batSwing = null;
-		if (this.chapterCave.update(n.root.position, r, this.paused ? 0 : e), this.caveFaunaView.update(this.cave.fauna.animals, r, this.cave.active), this.caveHazards.update(this.cave.fauna.hazards, this.cave.active), this.caveSwing && !this.paused && (this.caveSwing.remaining -= e, this.caveSwing.remaining <= 0)) {
+		if (this.chapterCave.update(t.root.position, r, this.paused ? 0 : e), this.caveFaunaView.update(this.cave.fauna.animals, r, this.cave.active), this.caveHazards.update(this.cave.fauna.hazards, this.cave.active), this.caveSwing && !this.paused && (this.caveSwing.remaining -= e, this.caveSwing.remaining <= 0)) {
 			let e = this.cave.nodes.find((e) => e.id === this.caveSwing.id);
-			if (this.cave.active && e && !e.taken && Math.hypot(e.x - n.root.position.x, e.z - n.root.position.z) < 4) {
-				let t = this.session.harvestHit(e.id, e.kind, e);
-				i.impact(e.x, e.y, e.z, e.kind), this.context.toast(t.text), t.completed && this.cave.take(e.id), this.cave.save(n), this.context.save();
+			if (this.cave.active && e && !e.taken && Math.hypot(e.x - t.root.position.x, e.z - t.root.position.z) < 4) {
+				let n = this.session.harvestHit(e.id, e.kind, e);
+				i.impact(e.x, e.y, e.z, e.kind), this.context.toast(n.text), n.completed && this.cave.take(e.id), this.cave.save(t), this.context.save();
 			}
 			this.caveSwing = null;
 		}
-		this.paused || (this.waterWarning = Math.max(0, this.waterWarning - e), n.blockedByDeepWater && this.waterWarning === 0 && (this.context.toast("Nước sâu. Tìm chỗ cạn hoặc đi vòng theo bờ."), this.waterWarning = 4)), this.session.dead && this.cave.active && this.cave.forceExit(n, this.field), this.torchSprite && (this.torchSprite.visible = this.session.torchRemaining > 0 && !n.isSwimming, this.torchSprite.position.copy(n.root.position).add(new h(.65, .65, 0)), r.getWorldQuaternion(this.torchSprite.quaternion));
+		this.paused || (this.waterWarning = Math.max(0, this.waterWarning - e), t.blockedByDeepWater && this.waterWarning === 0 && (this.context.toast("Nước sâu. Tìm chỗ cạn hoặc đi vòng theo bờ."), this.waterWarning = 4)), this.session.dead && this.cave.active && this.cave.forceExit(t, this.field), this.torchSprite && (this.torchSprite.visible = this.session.torchRemaining > 0 && !t.isSwimming, this.torchSprite.position.copy(t.root.position).add(new S(.65, .65, 0)), r.getWorldQuaternion(this.torchSprite.quaternion));
 		let l = this.session.chapter.relocate;
-		l && (this.session.chapter.relocate = null, this.cave.active && this.cave.forceExit(n, this.field), this.session.realm.leave(), this.session.homestead.leave(), this.session.caveActive = !1, n.placeAt(l.x, l.z, this.field), this.session.position = [l.x, l.z], this.destination = null, this.context.save()), this.landmarks.update(n.root.position, !this.indoors, this.session.waystones.activated, this.paused ? 0 : e);
-		let u = P("waystone-travel"), d = this.indoors ? null : this.landmarks.nearby(n.root.position), f = P("waystone-destination"), p = [...this.session.waystones.activated.values()].filter((e) => e.id !== d?.id), m = p.map((e) => e.id).join("|");
-		if (f.dataset.choices !== m) {
-			let e = f.value;
-			f.replaceChildren();
-			for (let e of p) {
+		l && (this.session.chapter.relocate = null, this.cave.active && this.cave.forceExit(t, this.field), this.session.realm.leave(), this.session.homestead.leave(), this.session.caveActive = !1, t.placeAt(l.x, l.z, this.field), this.session.position = [l.x, l.z], this.destination = null, this.context.save()), this.landmarks.update(t.root.position, !this.indoors, this.session.waystones.activated, this.paused ? 0 : e);
+		let u = I("waystone-travel"), f = this.indoors ? null : this.landmarks.nearby(t.root.position), p = I("waystone-destination"), m = [...this.session.waystones.activated.values()].filter((e) => e.id !== f?.id), g = m.map((e) => e.id).join("|");
+		if (p.dataset.choices !== g) {
+			let e = p.value;
+			p.replaceChildren();
+			for (let e of m) {
 				let t = document.createElement("option");
-				t.value = e.id, t.textContent = Math.round(e.x) + ", " + Math.round(e.z), f.append(t);
+				t.value = e.id, t.textContent = Math.round(e.x) + ", " + Math.round(e.z), p.append(t);
 			}
-			p.some((t) => t.id === e) && (f.value = e), f.dataset.choices = m;
+			m.some((t) => t.id === e) && (p.value = e), p.dataset.choices = g;
 		}
-		if (u.hidden = this.paused || d?.kind !== "waystone" || !this.session.waystones.activated.has(d.id) || !p.length, !u.hidden && this.travelHeld && this.session.waystones.cooldown <= 0) {
-			let t = n.root.position;
+		if (u.hidden = this.paused || f?.kind !== "waystone" || !this.session.waystones.activated.has(f.id) || !m.length, !u.hidden && this.travelHeld && this.session.waystones.cooldown <= 0) {
+			let n = t.root.position;
 			if (this.travelProgress === 0 && (this.travelPosition = {
-				x: t.x,
-				z: t.z
-			}, this.travelOrigin = d.id), this.travelOrigin !== d.id || Math.hypot(t.x - this.travelPosition.x, t.z - this.travelPosition.z) > .3 || this.session.acting) this.travelHeld = !1, this.travelProgress = 0;
+				x: n.x,
+				z: n.z
+			}, this.travelOrigin = f.id), this.travelOrigin !== f.id || Math.hypot(n.x - this.travelPosition.x, n.z - this.travelPosition.z) > .3 || this.session.acting) this.travelHeld = !1, this.travelProgress = 0;
 			else if (this.travelProgress += e, this.travelProgress >= 3) {
-				let e = this.session.waystones.travel(d, f.value);
-				e && (this.magicView.departure(t), n.placeAt(e.x, e.z + 3.4, this.field), this.magicView.arrival(n.root.position), this.session.position = [e.x, e.z + 3.4], this.destination = null, this.context.toast("Đã dịch chuyển · hồi chiêu 180 giây."), this.context.save()), this.travelHeld = !1, this.travelProgress = 0;
+				let e = this.session.waystones.travel(f, p.value);
+				e && (this.magicView.departure(n), t.placeAt(e.x, e.z + 3.4, this.field), this.magicView.arrival(t.root.position), this.session.position = [e.x, e.z + 3.4], this.destination = null, this.context.toast("Đã dịch chuyển · hồi chiêu 180 giây."), this.context.save()), this.travelHeld = !1, this.travelProgress = 0;
 			}
 		} else this.travelProgress = 0;
-		if (F("waystone-hold", this.session.waystones.cooldown > 0 ? "Hồi chiêu " + Math.ceil(this.session.waystones.cooldown) + "s" : this.travelProgress > 0 ? "Dịch chuyển " + Math.floor(this.travelProgress / 3 * 100) + "%" : "Giữ T hoặc giữ nút · 3 giây"), this.cave.setChapterDoor(s(this.session.chapter.damChoice, this.session.worldGeneration)), this.realmWorld.sync(n.root.position, r, e), this.session.story.dream.active && !this.memoryShown) {
+		if (L("waystone-hold", this.session.waystones.cooldown > 0 ? "Hồi chiêu " + Math.ceil(this.session.waystones.cooldown) + "s" : this.travelProgress > 0 ? "Dịch chuyển " + Math.floor(this.travelProgress / 3 * 100) + "%" : "Giữ T hoặc giữ nút · 3 giây"), this.cave.setChapterDoor(h(this.session.chapter.damChoice, this.session.worldGeneration)), this.realmWorld.sync(t.root.position, r, e), !this.villageSpawnChecked && this.started && !this.paused && !this.indoors && !this.cave.active && !this.session.story.dream.active && this.realmWorld.streetAccess.total > 0 && Math.hypot(t.root.position.x + 80, t.root.position.z) < 105) {
+			this.villageSpawnChecked = !0;
+			let e = t.root.position, n = this.realmWorld.colliders(), r = Mi({
+				x: e.x,
+				y: this.field.heightAt(e.x, e.z),
+				z: e.z
+			}, (e, t) => n.some((n) => Math.hypot(e - n.x, t - n.z) < n.radius + .35), (e, t) => this.field.heightAt(e, t), (e, t) => this.field.waterLevelAt(e, t), (e, t) => this.world.blocked(e, t, .4), (e) => this.session.communityRoads.contains(e));
+			r && (t.placeAt(r.x, r.z, this.field), this.session.position = [r.x, r.z], this.destination = null, this.context.toast("Đã đưa bạn ra lối đi an toàn sau khi cập nhật quy hoạch Bến Lau."), this.context.save());
+		}
+		if (this.session.story.dream.active && !this.memoryShown) {
 			let e = this.session.story.dream;
-			n.placeAt(e.local[0], e.local[1], this.memory.terrain), this.destination = null;
+			t.placeAt(e.local[0], e.local[1], this.memory.terrain), this.destination = null;
 		}
 		this.memoryShown = this.session.story.dream.active, this.memory.update(r), this.reflectionRequested &&= (a.inspectReflection(), !1);
 		for (let e of this.session.chapter.spellEvents) this.audio.spell(e.id);
-		this.session.chapter.effects.some((e) => e.id === "puzzle-success" || e.id === "purify") && this.audio.puzzle(), this.magicView.update(this.session, n.root.position, r, this.paused && !this.chapterUI.open ? 0 : o), this.encounterView.update(this.session.chapter.encounters, n.root.position, r, this.paused ? 0 : e, !this.indoors, this.world, this.session.chapter.rootLampStatus, this.session.chapter.mudTrails.patches);
-		let g = this.session.story.nextWhisper(), v = this.session.survival.hour, y = !this.indoors && !this.session.dead && (v >= 20 || v < 4) && Math.hypot(n.root.position.x + 150, n.root.position.z + 60) < 5;
+		this.session.chapter.effects.some((e) => e.id === "puzzle-success" || e.id === "purify") && this.audio.puzzle(), this.magicView.update(this.session, t.root.position, r, this.paused && !this.chapterUI.open ? 0 : o), this.encounterView.update(this.session.chapter.encounters, t.root.position, r, this.paused ? 0 : e, !this.indoors, this.world, this.session.chapter.rootLampStatus, this.session.chapter.mudTrails.patches);
+		let _ = this.session.story.nextWhisper(), v = this.session.survival.hour, y = !this.indoors && !this.session.dead && (v >= 20 || v < 4) && Math.hypot(t.root.position.x + 150, t.root.position.z + 60) < 5;
 		if (!this.paused) {
-			y && !this.wellAudible && g >= 0 && this.session.story.whisperDay !== gr(this.session.survival.day, v) && (this.audio.impact("whisper"), this.context.toast(Wt[g])), this.wellAudible = y;
-			let t = !this.indoors && !this.session.dead && (v >= 19 || v < 5) && Math.hypot(n.root.position.x + 284, n.root.position.z - 168) < 12;
-			t && !this.gardenAudible && this.audio.impact("whisper"), this.gardenAudible = t;
-			let r = n.root.position, i = this.session.story.plant, a = this.session.itemSpace === "outside" && !this.session.dead && (this.session.story.completed.has("main:10_heart") && Math.hypot(r.x, r.z + 566) < 30 || !!i?.awake && Math.hypot(r.x - i.x, r.z - i.z) < 30);
+			y && !this.wellAudible && _ >= 0 && this.session.story.whisperDay !== pn(this.session.survival.day, v) && (this.audio.impact("whisper"), this.context.toast(pt[_])), this.wellAudible = y;
+			let n = !this.indoors && !this.session.dead && (v >= 19 || v < 5) && Math.hypot(t.root.position.x + 284, t.root.position.z - 168) < 12;
+			n && !this.gardenAudible && this.audio.impact("whisper"), this.gardenAudible = n;
+			let r = t.root.position, i = this.session.story.plant, a = this.session.itemSpace === "outside" && !this.session.dead && (this.session.story.completed.has("main:10_heart") && Math.hypot(r.x, r.z + 566) < 30 || !!i?.awake && Math.hypot(r.x - i.x, r.z - i.z) < 30);
 			a && !this.motherAudible && this.audio.omen("mother"), this.motherAudible = a;
-			let o = this.session.itemSpace === "outside" && !this.session.dead && Ct(this.session.survival.day, v) && Math.hypot(r.x + 200, r.z + 415) < 30;
-			o && !this.moonAudible && this.audio.omen("moon"), this.moonAudible = o, this.session.itemSpace === "outside" && !this.session.dead && this.session.chapter.fogAt(n.root.position.x, n.root.position.z) ? (this.rotWhisperDelay -= e, this.rotWhisperDelay <= 0 && (this.audio.impact("rot-whisper"), this.rotWhisperDelay = 24)) : this.rotWhisperDelay = 0;
+			let o = this.session.itemSpace === "outside" && !this.session.dead && tn(this.session.survival.day, v) && Math.hypot(r.x + 200, r.z + 415) < 30;
+			o && !this.moonAudible && this.audio.omen("moon"), this.moonAudible = o, this.session.itemSpace === "outside" && !this.session.dead && this.session.chapter.fogAt(t.root.position.x, t.root.position.z) ? (this.rotWhisperDelay -= e, this.rotWhisperDelay <= 0 && (this.audio.impact("rot-whisper"), this.rotWhisperDelay = 24)) : this.rotWhisperDelay = 0;
 			let s = this.session.chapter.summitSeconds, c = s > 0 ? Math.floor(s) : -1;
 			c >= 0 && c !== this.summitBeat && this.audio.windNote(c), this.summitBeat = c;
 		}
-		let ee = this.session.story.current;
-		if (this.compass.hidden = !this.session.story.hasEmber || !ee || this.session.itemSpace !== "outside" || this.session.dead, !this.compass.hidden && ee) {
-			let t = ke(ee.target), i = n.root.position;
-			r.getWorldQuaternion(this.compassCamera).invert(), this.compassBearing.set(t.x - i.x, 0, t.z - i.z).applyQuaternion(this.compassCamera);
+		let b = this.session.story.current;
+		if (this.compass.hidden = !this.session.story.hasEmber || !b || this.session.itemSpace !== "outside" || this.session.dead, !this.compass.hidden && b) {
+			let n = d(b.target), i = t.root.position;
+			r.getWorldQuaternion(this.compassCamera).invert(), this.compassBearing.set(n.x - i.x, 0, n.z - i.z).applyQuaternion(this.compassCamera);
 			let a = this.session.chapter.fogAt(i.x, i.z) && !this.session.magic.hasBuff("light");
 			this.paused || (this.compassTime += e);
 			let o = a ? this.compassTime * 4 + Math.sin(this.compassTime * 3) * 2 : Math.atan2(this.compassBearing.x, this.compassBearing.y);
 			this.compassNeedle.style.transform = "rotate(" + o + "rad)";
-			let s = a ? "Tàn Lửa mất phương hướng" : t.name;
+			let s = a ? "Tàn Lửa mất phương hướng" : n.name;
 			this.compassText.textContent !== s && (this.compassText.textContent = s);
 		}
-		this.beesView.update(this.paused ? 0 : e, n.root.position, r), this.storyWorld.update(n.root.position, this.paused ? 0 : e, !this.indoors, this.session.story.hasEmber, this.session.survival.hour, r, n.speed), this.storyUI.update(), document.getElementById("chapter-spells-toggle").hidden = !this.session.story.hasEmber;
-		let te = this.session.chapter.notices.splice(0);
-		if (te.length && this.context.toast(te.join(" · ")), this.session.caveActive = this.cave.active, this.session.caveSpace = this.cave.spaceId, this.cave.sync(n.root.position), this.cave.faceCamera(r), this.root.visible = !0, this.cave.root.visible = this.cave.active, this.cave.portal.visible = !this.indoors, !this.paused && (this.session.survival.clockRate = M.dayRate, this.session.update(e, n.root.position, this.world, n.isSprinting, n.isSwimming), !this.indoors)) {
+		this.townHud.update(e, this.started && !this.paused && !this.session.dead && !this.cave.active && !this.session.story.dream.active), this.beesView.update(this.paused ? 0 : e, t.root.position, r), this.storyWorld.update(t.root.position, this.paused ? 0 : e, !this.indoors, this.session.story.hasEmber, this.session.survival.hour, r, t.speed), this.storyUI.update(), document.getElementById("chapter-spells-toggle").hidden = !this.session.story.hasEmber;
+		let ee = this.session.chapter.notices.splice(0);
+		if (ee.length && this.context.toast(ee.join(" · ")), this.session.caveActive = this.cave.active, this.session.caveSpace = this.cave.spaceId, this.cave.sync(t.root.position), this.cave.faceCamera(r), this.root.visible = !0, this.cave.root.visible = this.cave.active, this.cave.portal.visible = !this.indoors, !this.paused && (this.session.survival.clockRate = M.dayRate, this.session.update(e, t.root.position, this.world, t.isSprinting, t.isSwimming), !this.indoors)) {
 			let e = Math.floor(this.session.exploration.cells.size / 32);
-			this.session.exploration.reveal(n.root.position.x, n.root.position.z), this.session.survival.gainXp((Math.floor(this.session.exploration.cells.size / 32) - e) * 2);
+			this.session.exploration.reveal(t.root.position.x, t.root.position.z), this.session.survival.gainXp((Math.floor(this.session.exploration.cells.size / 32) - e) * 2);
 		}
-		n.usingTool = !!this.session.fishing.cast, this.session.fishing.cast && !this.paused && n.faceToward(this.session.fishing.cast.point), this.fishingView.update(this.session.fishing.cast, n.root.position, this.paused ? 0 : e, n.heldToolTip());
-		let b = document.querySelector(".fishing-controls");
-		if (b) {
-			b.hidden = this.paused || !this.session.fishing.cast;
-			let e = b.querySelector("#reel-fishing");
+		t.usingTool = !!this.session.fishing.cast, this.session.fishing.cast && !this.paused && t.faceToward(this.session.fishing.cast.point), this.fishingView.update(this.session.fishing.cast, t.root.position, this.paused ? 0 : e, t.heldToolTip());
+		let x = document.querySelector(".fishing-controls");
+		if (x) {
+			x.hidden = this.paused || !this.session.fishing.cast;
+			let e = x.querySelector("#reel-fishing");
 			e.disabled = this.session.fishing.cast?.phase !== "bite";
 			let t = e.disabled ? "Đợi phao chìm…" : "R · Cá cắn! Kéo cần";
 			e.textContent !== t && (e.textContent = t);
 		}
-		let x = this.session.takeFishingNotice();
-		if (x && this.context.toast(x), !this.paused && !this.indoors && (this.discoveryWait -= e, this.discoveryWait <= 0)) {
+		let te = this.session.takeFishingNotice();
+		if (te && this.context.toast(te), !this.paused && !this.indoors && (this.discoveryWait -= e, this.discoveryWait <= 0)) {
 			this.discoveryWait = .75;
-			let e = n.root.position, t = this.session.exploration, r = this.session.story.discover(e.x, e.z);
-			for (let e of r) t.discover({
+			let e = t.root.position, n = this.session.exploration, r = this.session.story.discover(e.x, e.z);
+			for (let e of r) n.discover({
 				id: e.id,
 				x: e.x,
 				z: e.z,
@@ -6146,233 +6954,267 @@ var Ai = class {
 				kind: "landmark"
 			}), this.storyUI.discovery(e.name);
 			r.length && this.context.save();
-			for (let n of this.field.towns.around(e.x, e.z)) Math.hypot(n.x - e.x, n.z - e.z) < 40 && this.field.townEligible(n) && t.discover({
-				...n,
+			for (let t of this.field.towns.around(e.x, e.z)) Math.hypot(t.x - e.x, t.z - e.z) < 40 && this.field.townEligible(t) && n.discover({
+				...t,
 				label: "Thị trấn",
 				kind: "town"
-			}) && t.reveal(n.x, n.z, 120);
-			for (let n of this.cave.doorsAround(e)) Math.hypot(n.x - e.x, n.z - e.z) < 40 && t.discover({
-				...n,
-				id: "cave:" + n.x + ":" + n.z,
-				label: n.x === 16 && n.z === -8 ? "Hang Rễ Cổ" : "Cửa hang",
+			}) && n.reveal(t.x, t.z, 120);
+			for (let t of this.cave.doorsAround(e)) Math.hypot(t.x - e.x, t.z - e.z) < 40 && n.discover({
+				...t,
+				id: "cave:" + t.x + ":" + t.z,
+				label: t.x === 16 && t.z === -8 ? "Hang Rễ Cổ" : "Cửa hang",
 				kind: "cave"
 			});
-			for (let n of this.landmarks.sites) Math.hypot(n.x - e.x, n.z - e.z) < 40 && t.discover({
-				...n,
-				label: n.kind === "waystone" ? "Trụ dịch chuyển" : "Giếng nước"
+			for (let t of this.landmarks.sites) Math.hypot(t.x - e.x, t.z - e.z) < 40 && n.discover({
+				...t,
+				label: t.kind === "waystone" ? "Trụ dịch chuyển" : "Giếng nước"
 			});
-			for (let n of nt(this.field.seed, e.x, e.z, this.field)) Math.hypot(n.x - e.x, n.z - e.z) < 40 && t.discover({
-				...n,
-				label: n.kind === "ruin" ? "Tàn tích" : "Trại cũ"
+			for (let t of $e(this.field.seed, e.x, e.z, this.field)) Math.hypot(t.x - e.x, t.z - e.z) < 40 && n.discover({
+				...t,
+				label: t.kind === "ruin" ? "Tàn tích" : "Trại cũ"
 			});
 		}
 		if (!this.paused && (this.stationEffectWait -= e, this.stationEffectWait <= 0)) {
 			this.stationEffectWait = .5;
-			for (let e of this.session.craftJobs) e.origin && e.space === this.session.itemSpace && !this.session.craftBlocked(e) && i.station(e.origin.x, e.origin.y, e.origin.z, it.has((e.kind === "gear" ? j[e.id] : Zt[e.id]).station));
+			for (let e of this.session.craftJobs) e.origin && e.space === this.session.itemSpace && !this.session.craftBlocked(e) && i.station(e.origin.x, e.origin.y, e.origin.z, gn.has((e.kind === "gear" ? P[e.id] : bn[e.id]).station));
 		}
-		let S = n.root.position, ne = t(S.x, S.z).filter((e) => Math.hypot(S.x - e.x, S.z - e.z) < e.areaRadius), re = ne.some((e) => [
+		let C = t.root.position, ne = ie(C.x, C.z).filter((e) => Math.hypot(C.x - e.x, C.z - e.z) < e.areaRadius), re = ne.some((e) => [
 			"circle",
 			"tower",
 			"temple",
 			"moon",
 			"well"
-		].includes(e.kind)), ie = this.field.biomeAt(S.x, S.z).id, ae = [...this.session.chapter.encounters.bosses.values()].find((e) => e.hp > 0 && Math.hypot(e.x - S.x, e.z - S.z) < 45), oe = ae ? ae.kind === "roots" ? "boss-roots" : "boss-rot" : ie === "wetland" ? "swamp" : re ? "ruins" : ne.some((e) => e.kind === "village") ? "ben-lau" : v >= 19 || v < 5 ? "forest-night" : "forest-day";
-		this.audio.update(e, n.speed, n.isWading || n.isSwimming, this.indoors, ["rain", "snow"].includes(this.session.survival.weather), this.paused, {
-			biome: ie,
+		].includes(e.kind)), w = this.field.biomeAt(C.x, C.z).id, E = [...this.session.chapter.encounters.bosses.values()].find((e) => e.hp > 0 && Math.hypot(e.x - C.x, e.z - C.z) < 45), ae = E ? E.kind === "roots" ? "boss-roots" : "boss-rot" : w === "wetland" ? "swamp" : re ? "ruins" : ne.some((e) => e.kind === "village") ? "ben-lau" : v >= 19 || v < 5 ? "forest-night" : "forest-day";
+		this.audio.update(e, t.speed, t.isWading || t.isSwimming, this.indoors, ["rain", "snow"].includes(this.session.survival.weather), this.paused, {
+			biome: w,
 			night: v >= 19 || v < 5,
 			ruin: re,
-			score: oe,
+			score: ae,
 			falls: {
-				distance: Math.hypot(S.x - 348, S.z + 232),
+				distance: Math.hypot(C.x - 348, C.z + 232),
 				reverse: v >= 18 && v < 18.5
 			},
-			floatingDistance: Math.hypot(S.x - 232, S.z + 314)
-		}), this.sites.sync(n.root.position, this.indoors), this.projectileView.root.visible = !this.indoors, this.projectileView.root.visible && this.projectileView.update(this.session.projectiles.arrows, r, this.paused ? 0 : e), this.wildlifeView.update(this.session.wildlife.animals, r, !this.indoors, Ct(this.session.survival.day, this.session.survival.hour)), this.farmView.update(this.session.farm.plots.values(), r, !this.indoors, e);
+			floatingDistance: Math.hypot(C.x - 232, C.z + 314)
+		}), this.audio.streetPerformance(this.realmWorld.streetPerformanceTime, Math.hypot(t.root.position.x + 89, t.root.position.z - 5), this.paused || this.indoors || this.cave.active), this.sites.sync(t.root.position, this.indoors), this.projectileView.root.visible = !this.indoors, this.projectileView.root.visible && this.projectileView.update(this.session.projectiles.arrows, r, this.paused ? 0 : e);
+		let oe = this.session.husbandry.visualAnimals(this.session.survival.elapsed, this.session.survival.day, (e, t) => this.field.heightAt(e, t));
+		for (let [e, t] of this.session.villageAgriculture.husbandry.visualAnimals(this.session.survival.elapsed, this.session.survival.day, (e, t) => this.field.heightAt(e, t))) oe.set("community:" + e, {
+			...t,
+			id: "community:" + e
+		});
+		this.ranchView.update(oe, r, !this.indoors && !this.cave.active), this.wildlifeView.update(this.session.wildlife.animals, r, !this.indoors, tn(this.session.survival.day, this.session.survival.hour), this.session.survival.hour), this.farmView.update(this.session.farm.plots.values(), r, !this.indoors, e);
 		let se = document.querySelector(".farm-controls");
 		if (se && (se.hidden = this.paused || this.indoors), !this.paused && !this.session.dead) {
-			let t = this.session.autoPickup(n.root.position);
-			for (let e of t) this.groundView.collect(e.id), this.pickupBatch.set(e.name, (this.pickupBatch.get(e.name) ?? 0) + e.amount);
-			if (t.length && !this.pickupWait && (this.pickupWait = .6, this.audio.impact("pickup")), this.pickupWait > 0 && (this.pickupWait -= e, this.pickupWait <= 0)) {
-				let e = P("pickup-feed");
+			let n = this.session.autoPickup(t.root.position);
+			for (let e of n) this.groundView.collect(e.id), this.pickupBatch.set(e.name, (this.pickupBatch.get(e.name) ?? 0) + e.amount);
+			if (n.length && !this.pickupWait && (this.pickupWait = .6, this.audio.impact("pickup")), this.pickupWait > 0 && (this.pickupWait -= e, this.pickupWait <= 0)) {
+				let e = I("pickup-feed");
 				e.textContent = [...this.pickupBatch].map(([e, t]) => "+" + t + " " + e).join(" · "), e.hidden = !1, this.pickupBatch.clear(), this.pickupShow = 2.4, this.context.save();
 			}
-			this.pickupShow = Math.max(0, this.pickupShow - e), this.pickupShow <= 0 && (P("pickup-feed").hidden = !0);
+			this.pickupShow = Math.max(0, this.pickupShow - e), this.pickupShow <= 0 && (I("pickup-feed").hidden = !0);
 		}
 		this.map.warm(this.indoors ? {
 			x: this.session.position[0],
 			z: this.session.position[1]
-		} : n.root.position), this.groundView.update(this.session.loot.items, this.session.itemSpace, r, this.paused ? 0 : e, n.root.position);
-		let ce = n.root.position, le = this.session.loot.nearest(ce, this.session.itemSpace), ue = P("pickup-item"), de = this.session.fishing.cast, fe = "bag", pe = "";
-		if (de) fe = "float", pe = de.phase === "bite" ? "R · Kéo cần" : "Đợi phao chìm";
-		else if (le) pe = "R · Nhặt " + (le.quest ? pt[le.quest] : le.gear ? j[le.gear.id].name : le.amount + " " + A[le.resource].toLowerCase());
+		} : t.root.position), this.groundView.update(this.session.loot.items, this.session.itemSpace, r, this.paused ? 0 : e, t.root.position);
+		let ce = t.root.position, le = this.session.loot.nearest(ce, this.session.itemSpace), D = I("pickup-item"), de = this.session.fishing.cast, O = "bag", fe = "";
+		if (de) O = "float", fe = de.phase === "bite" ? "R · Kéo cần" : "Đợi phao chìm";
+		else if (le) fe = "R · Nhặt " + (le.quest ? or[le.quest] : le.gear ? P[le.gear.id].name : le.amount + " " + N[le.resource].toLowerCase());
 		else if (!this.indoors) {
 			let e = this.session.wildlife.forageSource(ce, this.session.survival.day);
-			if (e) fe = "feather", pe = e.species === "animal_owl" ? "R · Nhặt lông rụng dưới cây" : "R · Kiểm tra tổ cút rừng";
-			else if (this.ripePlot(ce)) fe = "crop", pe = "R · Thu hoạch";
+			if (e) O = "feather", fe = e.species === "animal_owl" ? "R · Nhặt lông rụng dưới cây" : "R · Kiểm tra tổ cút rừng";
+			else if (this.ripePlot(ce)) O = "crop", fe = "R · Thu hoạch";
 			else {
 				let e = this.session.terrainForaging.source(ce, this.world, this.session.survival.day);
-				e && (fe = e.kind === "shore" ? "shell" : "leaf", pe = e.kind === "shore" ? "R · Nhặt trầm tích / vỏ ven bờ" : "R · Nhặt lá mục");
+				e && (O = e.kind === "shore" ? "shell" : "leaf", fe = e.kind === "shore" ? "R · Nhặt trầm tích / vỏ ven bờ" : "R · Nhặt lá mục");
 			}
 		}
-		ue.hidden = this.paused || this.session.dead || !pe, ue.disabled = !!de && de.phase !== "bite", ue.dataset.icon !== fe && (ue.dataset.icon = fe, ue.style.backgroundImage = "url(/art/rung-khoi-nguyen/pickup/" + fe + ".svg)", ue.style.backgroundRepeat = "no-repeat", ue.style.backgroundPosition = "8px center", ue.style.backgroundSize = "24px", ue.style.paddingLeft = "40px"), F("pickup-item", pe), n.equippedWeapon = this.session.survival.weaponVisual, n.movementFactor = this.session.survival.moveFactor * (this.session.chapter.mudRemaining > 0 ? .6 : this.session.chapter.marshFooting && !n.isSwimming ? .7 : 1), n.swimExhausted = this.session.survival.stamina <= 1;
+		D.hidden = this.paused || this.session.dead || !fe, D.disabled = !!de && de.phase !== "bite", D.dataset.icon !== O && (D.dataset.icon = O, D.style.backgroundImage = "url(/art/rung-khoi-nguyen/pickup/" + O + ".svg)", D.style.backgroundRepeat = "no-repeat", D.style.backgroundPosition = "8px center", D.style.backgroundSize = "24px", D.style.paddingLeft = "40px"), L("pickup-item", fe), t.equippedWeapon = this.session.survival.weaponVisual, t.movementFactor = this.session.survival.moveFactor * (t.grounded && !t.isSwimming ? this.session.roadMoveFactor(t.root.position) : 1) * (this.session.chapter.mudRemaining > 0 ? .6 : this.session.chapter.marshFooting && !t.isSwimming ? .7 : 1), t.swimExhausted = this.session.survival.stamina <= 1;
 		for (let e of this.session.drainEvents()) {
 			if (this.context.toast(e.text), this.audio.impact(e.type), (e.type === "hit" || e.type === "kill" || e.type === "hurt") && this.impactClock.trigger(e.combo === 3), e.pushed && e.targetId) {
 				let t = this.session.creatures.get(e.targetId);
-				t && this.pushOffsets.set(e.targetId, new gi(e.x - t.x, e.y - t.y, e.z - t.z));
+				t && this.pushOffsets.set(e.targetId, new fa(e.x - t.x, e.y - t.y, e.z - t.z));
 			}
-			e.type === "hurt" || e.type === "death" ? (n.playHitAnimation(), a.impact.trigger(.11)) : (i.impact(e.x, e.y, e.z, e.kind), a.impact.trigger(e.combo === 3 ? .13 : e.combo ? .035 : .075), e.type === "harvest" && n.pauseOnImpact(), e.combo === 3 && i.finisher(e.x, e.y, e.z)), e.type === "death" && this.showDeathMenu(), this.context.save();
+			e.type === "hurt" || e.type === "death" ? (t.playHitAnimation(), a.impact.trigger(.11)) : (i.impact(e.x, e.y, e.z, e.kind), a.impact.trigger(e.combo === 3 ? .13 : e.combo ? .035 : .075), e.type === "harvest" && t.pauseOnImpact(), e.combo === 3 && i.finisher(e.x, e.y, e.z)), e.type === "death" && this.showDeathMenu(), this.context.save();
 		}
 		for (let e of this.session.nodes) {
 			let t = this.nodeViews.get(e.id);
 			t.visible = !e.removed && !this.indoors;
 			for (let e of t.children) e.userData.billboard && r.getWorldQuaternion(e.quaternion);
 		}
-		for (let [e, t] of this.session.creatures) {
+		for (let [e, n] of this.session.creatures) {
 			let i = this.mobViews.get(e);
-			if (!i && t.hp > 0 && (i = this.createMob(), this.mobViews.set(e, i)), !i) continue;
-			i.root.visible = !this.indoors && t.hp > 0 && Math.hypot(t.x - n.root.position.x, t.z - n.root.position.z) < 45;
+			if (!i && n.hp > 0 && (i = this.createMob(), this.mobViews.set(e, i)), !i) continue;
+			i.root.visible = !this.indoors && n.hp > 0 && Math.hypot(n.x - t.root.position.x, n.z - t.root.position.z) < 45;
 			let a = this.pushOffsets.get(e), s = a?.step(this.paused ? 0 : o);
-			if (i.root.position.set(t.x + (s?.x ?? 0), t.y + (s?.y ?? 0), t.z + (s?.z ?? 0)), (a?.done || t.hp <= 0) && this.pushOffsets.delete(e), r.getWorldQuaternion(i.sprite.quaternion), r.getWorldQuaternion(i.bar.quaternion), t.variant) {
-				let e = Math.atan2(n.root.position.x - t.x, n.root.position.z - t.z) - Math.atan2(r.position.x - t.x, r.position.z - t.z), a = Math.cos(e) > .55 ? 0 : Math.cos(e) < -.55 ? 2 : 1, o = Jt(Mn[t.variant].art, t.state === "windup" ? "act" : "walk", a, Math.floor(this.session.survival.elapsed * 6) % 4);
-				o && (i.sprite.material.map = o.map, i.sprite.material.normalMap = o.normalMap, i.sprite.material.userData.spriteNormalMap = o.normalMap), i.sprite.scale.x = a === 1 && Math.sin(e) < 0 ? -1 : 1, st(t.variant, this.session.newMoonNight, this.session.chapter.fogAt(t.x, t.z), this.session.magic.hasBuff("light"), Math.hypot(t.x - n.root.position.x, t.z - n.root.position.z)) || (i.root.visible = !1);
+			if (i.root.position.set(n.x + (s?.x ?? 0), n.y + (s?.y ?? 0), n.z + (s?.z ?? 0)), (a?.done || n.hp <= 0) && this.pushOffsets.delete(e), r.getWorldQuaternion(i.sprite.quaternion), r.getWorldQuaternion(i.bar.quaternion), n.variant) {
+				let e = Math.atan2(t.root.position.x - n.x, t.root.position.z - n.z) - Math.atan2(r.position.x - n.x, r.position.z - n.z), a = Math.cos(e) > .55 ? 0 : Math.cos(e) < -.55 ? 2 : 1, o = wn(rr[n.variant].art, n.state === "windup" ? "act" : "walk", a, Math.floor(this.session.survival.elapsed * 6) % 4);
+				o && (i.sprite.material.map = o.map, i.sprite.material.normalMap = o.normalMap, i.sprite.material.userData.spriteNormalMap = o.normalMap), i.sprite.scale.x = a === 1 && Math.sin(e) < 0 ? -1 : 1, Bt(n.variant, this.session.newMoonNight, this.session.chapter.fogAt(n.x, n.z), this.session.magic.hasBuff("light"), Math.hypot(n.x - t.root.position.x, n.z - t.root.position.z)) || (i.root.visible = !1);
 			}
-			if (i.sprite.material.color.set(t.flash > 0 ? "#fff2b8" : t.state === "windup" ? "#ffb599" : "#ffffff"), i.sprite.scale.setScalar(t.flash > 0 ? 1.08 : 1), t.variant) {
-				let e = Math.atan2(n.root.position.x - t.x, n.root.position.z - t.z) - Math.atan2(r.position.x - t.x, r.position.z - t.z);
+			if (i.sprite.material.color.set(n.flash > 0 ? "#fff2b8" : n.state === "windup" ? "#ffb599" : "#ffffff"), i.sprite.scale.setScalar(n.flash > 0 ? 1.08 : 1), n.variant) {
+				let e = Math.atan2(t.root.position.x - n.x, t.root.position.z - n.z) - Math.atan2(r.position.x - n.x, r.position.z - n.z);
 				Math.abs(Math.cos(e)) <= .55 && Math.sin(e) < 0 && (i.sprite.scale.x *= -1);
 			}
-			i.fill.scale.x = t.hp / (t.maxHp ?? 30), i.fill.position.x = -(1 - t.hp / (t.maxHp ?? 30)) * .675, i.bar.visible = t.state !== "roam" || t.hp < (t.maxHp ?? 30), i.ring.visible = t.state === "windup", i.ring.visible && (i.ring.position.set(t.aimX - t.x, .06, t.aimZ - t.z), i.ring.scale.setScalar(.5 + (1 - Math.max(0, t.timer) / .6) * .5));
+			i.fill.scale.x = n.hp / (n.maxHp ?? 30), i.fill.position.x = -(1 - n.hp / (n.maxHp ?? 30)) * .675, i.bar.visible = n.state !== "roam" || n.hp < (n.maxHp ?? 30), i.ring.visible = n.state === "windup", i.ring.visible && (i.ring.position.set(n.aimX - n.x, .06, n.aimZ - n.z), i.ring.scale.setScalar(.5 + (1 - Math.max(0, n.timer) / .6) * .5));
 		}
 		for (let [e, t] of this.mobViews) this.session.creatures.has(e) || (this.root.remove(t.root), this.disposeGroup(t.root), this.mobViews.delete(e), this.pushOffsets.delete(e));
-		if (this.houseView && this.houseTier !== this.session.activeHomestead.tier && (this.root.remove(this.houseView), this.disposeGroup(this.houseView), this.houseView = null), this.session.house && !this.houseView && (this.houseView = this.createHouse(this.session.house), this.houseTier = this.session.activeHomestead.tier, this.houseView.scale.setScalar(wt[this.houseTier].scale)), this.houseView) {
+		let pe = this.session.house ? JSON.stringify([
+			this.session.house.x,
+			this.session.house.y,
+			this.session.house.z,
+			this.session.house.rotation ?? 0,
+			this.session.homestead.tier
+		]) : "";
+		if (this.houseView && this.houseRenderKey !== pe && (this.root.remove(this.houseView), this.disposeGroup(this.houseView), this.houseView = null), this.session.house && !this.houseView && (this.houseView = this.createHouse(this.session.house), this.houseRenderKey = pe, this.houseTier = this.session.homestead.tier, this.houseView.scale.setScalar(At[this.houseTier].scale)), this.houseView) {
 			this.houseView.visible = !this.indoors;
 			let e = this.houseView.getObjectByName("painted-house");
-			e && r.getWorldQuaternion(e.quaternion);
+			e instanceof k && !ln(e, r) && r.getWorldQuaternion(e.quaternion);
 		}
-		this.homeMarker.visible = !this.indoors, this.interior.sync();
-		let me = this.session.structures.filter((e) => e.kind === "fence").map((e) => e.id + ":" + e.x + ":" + e.z).join("|");
+		this.homeMarker.visible = !this.indoors, this.interior.sync(), this.constructionView.update(this.session.construction.projects.values(), r, !this.indoors && !this.cave.active);
+		let me = this.session.structures.filter((e) => e.kind === "fence" || e.kind === "pen_gate" || e.kind === "irrigation_canal").map((e) => e.id + ":" + e.x + ":" + e.y + ":" + e.z + ":" + e.rotation + ":" + e.gateOpen).join("|");
 		if (this.fenceSignature !== me) {
 			this.fenceSignature = me;
 			for (let [e, t] of this.structureViews) t.userData.fence && (this.disposeGroup(t), t.removeFromParent(), this.structureViews.delete(e));
 		}
+		for (let [e, t] of this.structureViews) {
+			let n = this.session.structures.find((t) => t.id === e);
+			n && t.userData.structureArtKey !== n.kind + ":" + xt(n.rotation) && (this.disposeGroup(t), t.removeFromParent(), this.structureViews.delete(e));
+		}
 		for (let e of this.session.structures) if (!this.structureViews.has(e.id)) {
-			let t = new _();
+			let t = new n();
 			t.position.set(e.x, e.y, e.z);
-			let n = (e, n, r, i, a, o, s) => {
-				let c = new D(new Ie(e, n, r), new Me({
+			let r = (e, n, r, i, a, o, s) => {
+				let c = new k(new De(e, n, r), new Le({
 					color: i,
 					roughness: 1
 				}));
 				c.position.set(a, o, s), c.castShadow = !0, t.add(c);
-			}, r = [
+			}, i = [
 				"glass_furnace",
 				"glass_bench",
 				"tanning_rack"
-			].includes(e.kind) ? null : Kt("furn_" + e.kind);
-			if (e.kind === "fence") t.userData.fence = !0, t.add(cn(this.session.structures, e));
-			else if (e.kind === "stone_path") t.add(fr([-.5, .5].flatMap((e) => [-.5, .5].map((t) => ({
+			].includes(e.kind) ? null : rt("furn_" + e.kind, e.rotation);
+			if (In(e.kind)) t.add(Pr(e.kind, e.rotation));
+			else if (e.kind === "pen_gate") t.userData.fence = !0, t.add(Xr(e.gateOpen, e.rotation));
+			else if (e.kind === "fence") t.userData.fence = !0, t.add(nn(this.session.structures, e));
+			else if (e.kind === "irrigation_canal") t.userData.fence = !0, t.add(ot(this.session.structures, e));
+			else if (e.kind === "stone_path") t.add(Mn([-.5, .5].flatMap((e) => [-.5, .5].map((t) => ({
 				x: e,
 				y: 0,
 				z: t
 			}))), this.field.seed ^ Math.floor(e.x * 31 + e.z)));
-			else if (r) {
-				let n = Xt(e.kind), i = new w(n, n);
-				i.translate(0, n / 2, 0);
-				let a = new D(i, et(r.map, r.normalMap));
-				a.layers.set(1), a.name = "painted-station", a.userData.stationId = e.id, t.add(a);
+			else if (i) {
+				let n = Rr(e.kind), r = It(e.kind), a = r ? kn[r.art] ?? Ar[r.art] : void 0, o = a ? n * a.height / a.width : n, s = new T(n, o);
+				s.translate(0, ((a?.foot ?? 1) - .5) * o, 0);
+				let c = new k(s, Qe(i.map, i.normalMap));
+				c.layers.set(1), c.name = "painted-station", c.userData.stationId = e.id, e.kind === "lamp_post" && i.glowMap && bt(c.material, i.glowMap), a && (c.material.userData.spritePixelGrid = new ue(a.width, a.height)), r && Ct(c, r.art, n, e.rotation ?? 0, {
+					width: r.width,
+					depth: r.depth
+				}), t.add(c);
 			} else if (e.kind === "glass_furnace") {
-				n(1.9, .75, 1.65, "#7d7771", 0, .42, 0), n(1.35, 1.65, 1.15, "#9b6b4e", 0, 1.42, -.05), n(.7, .22, .08, "#77d5d1", 0, 1.52, .58), n(.55, .85, .12, "#332b2d", 0, 1.05, .62);
-				let e = new Qe("#8fe8df", 4.5, 8);
+				r(1.9, .75, 1.65, "#7d7771", 0, .42, 0), r(1.35, 1.65, 1.15, "#9b6b4e", 0, 1.42, -.05), r(.7, .22, .08, "#77d5d1", 0, 1.52, .58), r(.55, .85, .12, "#332b2d", 0, 1.05, .62);
+				let e = new s("#8fe8df", 4.5, 8);
 				e.layers.enable(1), e.position.y = 1.5, t.add(e);
 			} else if (e.kind === "glass_bench") {
-				n(2.35, .22, 1.2, "#7b5538", 0, 1.05, 0);
-				for (let e of [-.9, .9]) for (let t of [-.4, .4]) n(.18, 1, .18, "#553b2d", e, .5, t);
-				n(.55, .15, .55, "#94e2df", .35, 1.28, 0), n(.18, .55, .18, "#b7d8cd", -.35, 1.42, 0);
+				r(2.35, .22, 1.2, "#7b5538", 0, 1.05, 0);
+				for (let e of [-.9, .9]) for (let t of [-.4, .4]) r(.18, 1, .18, "#553b2d", e, .5, t);
+				r(.55, .15, .55, "#94e2df", .35, 1.28, 0), r(.18, .55, .18, "#b7d8cd", -.35, 1.42, 0);
 			} else if (e.kind === "tanning_rack") {
-				for (let e of [-.85, .85]) n(.16, 1.9, .16, "#6c4932", e, 1, -.4), n(.16, 1.9, .16, "#6c4932", e, 1, .4);
-				n(1.9, .14, .14, "#8d5c39", 0, 1.86, -.4), n(1.9, .14, .14, "#8d5c39", 0, 1.86, .4), n(1.55, .06, .7, "#c99a66", 0, 1.05, 0);
+				for (let e of [-.85, .85]) r(.16, 1.9, .16, "#6c4932", e, 1, -.4), r(.16, 1.9, .16, "#6c4932", e, 1, .4);
+				r(1.9, .14, .14, "#8d5c39", 0, 1.86, -.4), r(1.9, .14, .14, "#8d5c39", 0, 1.86, .4), r(1.55, .06, .7, "#c99a66", 0, 1.05, 0);
 			} else if (e.kind === "workbench") {
-				n(2, .25, 1.15, "#c39558", 0, 1.2, 0);
-				for (let e of [-.75, .75]) for (let t of [-.4, .4]) n(.2, 1.1, .2, "#705030", e, .6, t);
-				n(.65, .12, .3, "#83979c", .3, 1.4, 0);
-			} else if (e.kind === "forge") n(1.8, .8, 1.3, "#727b76", 0, .4, 0), n(.7, .45, .8, "#edaa5b", 0, .6, .2), n(.5, 1.8, .5, "#626c65", .5, 1.5, -.3);
+				r(2, .25, 1.15, "#c39558", 0, 1.2, 0);
+				for (let e of [-.75, .75]) for (let t of [-.4, .4]) r(.2, 1.1, .2, "#705030", e, .6, t);
+				r(.65, .12, .3, "#83979c", .3, 1.4, 0);
+			} else if (e.kind === "forge") r(1.8, .8, 1.3, "#727b76", 0, .4, 0), r(.7, .45, .8, "#edaa5b", 0, .6, .2), r(.5, 1.8, .5, "#626c65", .5, 1.5, -.3);
 			else {
 				for (let e = 0; e < 8; e++) {
 					let t = e / 8 * Math.PI * 2;
-					n(.3, .25, .3, "#8b9290", Math.sin(t) * .65, .15, Math.cos(t) * .65);
+					r(.3, .25, .3, "#8b9290", Math.sin(t) * .65, .15, Math.cos(t) * .65);
 				}
-				n(.95, .2, .25, "#70462c", 0, .25, 0);
-				let e = new D(new ze(.35, 1.05, 5), new C({ color: "#ffc963" }));
+				r(.95, .2, .25, "#70462c", 0, .25, 0);
+				let e = new k(new we(.35, 1.05, 5), new j({ color: "#ffc963" }));
 				e.position.y = .8, t.add(e);
-				let r = new Qe("#ffb957", 4, 10);
-				r.layers.enable(1), r.position.y = 1.4, t.add(r);
+				let n = new s("#ffb957", 4, 10);
+				n.layers.enable(1), n.position.y = 1.4, t.add(n);
 			}
 			for (let n of t.children) n.userData.stationId = e.id;
-			this.root.add(t), this.structureViews.set(e.id, t);
+			t.userData.structureArtKey = e.kind + ":" + xt(e.rotation), this.root.add(t), this.structureViews.set(e.id, t);
 		}
 		for (let [e, t] of this.structureViews) {
 			let n = this.session.structures.find((t) => t.id === e);
-			n ? t.position.set(n.x, n.y, n.z) : (this.disposeGroup(t), t.removeFromParent(), this.structureViews.delete(e));
+			n ? (t.position.set(n.x, n.y, n.z), n.kind === "irrigation_canal" && dn(t, n.storage?.clean_water ?? 0, this.session.survival.elapsed)) : (this.disposeGroup(t), t.removeFromParent(), this.structureViews.delete(e));
 		}
 		for (let e of this.structureViews.values()) {
 			e.visible = !this.indoors;
 			let t = e.getObjectByName("painted-station");
-			t && r.getWorldQuaternion(t.quaternion);
+			t instanceof k && !ln(t, r) && r.getWorldQuaternion(t.quaternion);
 		}
 		this.session.house && this.homeMarker.position.set(this.session.house.x, this.session.house.y + .04, this.session.house.z);
-		let T = document.querySelector(".arrange-controls");
-		if (T) {
-			T.hidden = this.paused || this.cave.active || !!this.session.fishing.cast;
-			let e = T.querySelector("#pack-furniture"), t = T.querySelector("span");
-			e.hidden = !this.arranging || !this.selectedFurniture, t.hidden = !this.arranging;
-			let n = this.selectedFurniture ? "Chọn ô mới để di chuyển" : "Chọn đồ đã đặt";
-			t.textContent !== n && (t.textContent = n);
+		let he = document.querySelector(".arrange-controls");
+		if (he) {
+			he.hidden = this.paused || this.cave.active || !!this.session.fishing.cast;
+			let e = he.querySelector("#pack-furniture"), t = he.querySelector("span");
+			e.hidden = !this.arranging || !this.selectedFurniture;
+			let n = he.querySelector("#rotate-furniture");
+			n && (n.hidden = e.hidden), t.hidden = !this.arranging;
+			let r = this.session.structures.find((e) => e.id === this.selectedFurniture), i = r && !this.indoors ? xn(r) : 100;
+			e.textContent = i < 100 ? "Dỡ · thu hồi vật liệu" : "Thu vào túi";
+			let a = this.selectedFurniture ? "Chọn ô mới để di chuyển" + (i < 100 ? " · Độ bền " + Math.round(i) + "% · T → Xây dựng để sửa" : "") : "Chọn đồ đã đặt";
+			t.textContent !== a && (t.textContent = a);
 		}
-		if (this.lamps.update([...this.realmWorld.lamps, ...this.session.structures.filter((e) => ["lamp_post", "firefly_jar"].includes(e.kind)).map((e) => ({
-			...e,
-			id: e.id
-		}))], n.root.position, this.session.survival.hour, !this.indoors, 1 + +(this.session.torchRemaining > 0), this.session.torchRemaining > 0 ? n.root.position : void 0), this.debug) {
+		if (this.lamps.update([
+			...this.realmWorld.lamps,
+			...[...this.session.staffedTowers, ...this.session.publicStaffedTowers].map((e) => ({
+				...e,
+				id: e.id + ":watch-lamp"
+			})),
+			...this.session.structures.filter((e) => ["lamp_post", "firefly_jar"].includes(e.kind)).map((e) => ({
+				...e,
+				id: e.id
+			}))
+		], t.root.position, this.session.survival.hour, !this.indoors, 1 + +(this.session.torchRemaining > 0), this.session.torchRemaining > 0 ? t.root.position : void 0), this.debug) {
 			let e = document.getElementById("scene-diagnostics");
 			e || (e = document.createElement("output"), e.id = "scene-diagnostics", document.querySelector("#adventure-menu .menu-card").append(e));
 			let t = this.realmWorld.lamps.length + this.session.structures.filter((e) => e.kind === "lamp_post").length;
 			e.textContent = "Cột đèn: " + this.lamps.activeLights + " thật / " + t + " vệt sáng · Tổng đèn ngoài trời đang bật: " + (this.indoors ? 0 : this.lamps.activeLights + 1 + +(this.session.torchRemaining > 0)) + "/4 · Slime trong công trình: " + [...this.session.creatures.values()].filter((e) => e.hp > 0 && this.world.spawnAllowed?.(e.x, e.z) === !1).length;
 		}
 		this.stationArtTime += e;
-		let he = /* @__PURE__ */ new Map();
+		let ge = /* @__PURE__ */ new Map();
 		for (let e of this.session.craftJobs) if (e.stationId && e.space === this.session.itemSpace && !this.session.craftBlocked(e)) {
-			let t = (e.kind === "gear" ? j[e.id] : Zt[e.id]).station;
-			he.set(e.stationId, it.has(t));
+			let t = (e.kind === "gear" ? P[e.id] : bn[e.id]).station;
+			ge.set(e.stationId, gn.has(t));
 		}
 		for (let e of [
 			this.root,
 			this.interior.root,
 			this.realmWorld.roomRoot
 		]) e.traverse((e) => {
-			e instanceof D && e.userData.stationId && rr(e, he.has(e.userData.stationId), he.get(e.userData.stationId) ?? !1, this.stationArtTime, (() => {
+			e instanceof k && e.userData.stationId && e.material.userData.civicLamp ? Mt(e.material, this.session.survival.hour) : e instanceof k && e.userData.stationId && Vr(e, ge.has(e.userData.stationId), ge.get(e.userData.stationId) ?? !1, this.stationArtTime, (() => {
 				let t = this.session.craftJobs.find((t) => t.stationId === e.userData.stationId);
-				return t ? 1 - t.remaining / (Sn[t.id]?.seconds ?? 15) : 0;
+				return t ? 1 - t.remaining / (zr[t.id]?.seconds ?? 15) : 0;
 			})());
 		});
-		this.session.survival.progress.level > c && this.context.toast("Lên cấp " + this.session.survival.progress.level + " · +1 điểm kỹ năng · I để phân bổ"), this.renderHud(n.root.position);
+		this.session.survival.progress.level > c && this.context.toast("Lên cấp " + this.session.survival.progress.level + " · +1 điểm kỹ năng · I để phân bổ"), this.renderHud(t.root.position);
 	}
 	showDeathMenu() {
-		this.deathShown = !0, this.paused = !0, this.building = !1, this.destination = null, P("adventure-menu").hidden = !1, F("menu-title", "Hành trình vẫn còn phía trước"), F("menu-description", "Nguyên nhân: " + (this.session.deathReason || "Kiệt sức trong lần chơi trước") + ". Hồi sinh tại " + (this.session.waystones.respawn ? "trụ dịch chuyển đã chọn" : this.session.house ? "nhà đã xây" : "đèn hiệu khởi đầu") + ". Túi đồ và công trình được giữ nguyên."), F("play-adventure", "Hồi sinh và tiếp tục · Enter");
-		let e = P("play-test-mode");
+		this.deathShown = !0, this.paused = !0, this.building = !1, this.destination = null, I("adventure-menu").hidden = !1, L("menu-title", "Hành trình vẫn còn phía trước"), L("menu-description", "Nguyên nhân: " + (this.session.deathReason || "Kiệt sức trong lần chơi trước") + ". Hồi sinh tại " + (this.session.waystones.respawn ? "trụ dịch chuyển đã chọn" : this.session.homeRespawn ? "nhà thuộc sở hữu" : "đèn hiệu khởi đầu") + ". Túi đồ và công trình được giữ nguyên."), L("play-adventure", "Hồi sinh và tiếp tục · Enter");
+		let e = I("play-test-mode");
 		e && (e.hidden = !0), document.querySelector(".test-travel")?.setAttribute("hidden", "");
 	}
 	renderHud(e) {
-		let t = this.session, n = t.supplies, r = t.survival, i = P("rot-hint");
+		let t = this.session, n = t.supplies, r = t.survival, i = I("rot-hint");
 		if (i.hidden = t.dead || t.itemSpace !== "outside" || !t.chapter.fogAt(e.x, e.z), !i.hidden) {
 			let e = t.magic.buffs.get("light"), n = t.magic.buffs.get("rot_antidote");
-			F("rot-hint", e ? "Ánh Lam · xua sương · " + Math.ceil(e.remaining) + " giây" : n ? "Kháng Sương Mục · " + Math.ceil(n.remaining) + " giây" : t.poisonRemaining > 0 ? "Nhiễm độc · rời đầm hoặc dùng Thuốc giải Mục" : "Sương Mục · " + (t.survival.stamina > 0 ? "hao thể lực" : "mất máu") + " · nhiễm độc sau " + Math.ceil(t.chapter.fogPoisonIn) + " giây");
+			L("rot-hint", e ? "Ánh Lam · xua sương · " + Math.ceil(e.remaining) + " giây" : n ? "Kháng Sương Mục · " + Math.ceil(n.remaining) + " giây" : t.poisonRemaining > 0 ? "Nhiễm độc · rời đầm hoặc dùng Thuốc giải Mục" : "Sương Mục · " + (t.survival.stamina > 0 ? "hao thể lực" : "mất máu") + " · nhiễm độc sau " + Math.ceil(t.chapter.fogPoisonIn) + " giây");
 		}
-		let a = P("health-hint");
-		a.hidden = t.hp >= 30 || t.dead, F("health-hint", "Máu thấp · H: ăn nấm chín / nghỉ tại nhà. No và nước ≥60: tự hồi khi an toàn."), t.dead && !this.deathShown && this.showDeathMenu(), t.hp = Math.min(t.hp, r.maxHp), F("player-hp", `${Math.ceil(t.hp)} / ${r.maxHp}`), P("hp-fill").style.width = `${t.hp / r.maxHp * 100}%`;
+		let a = I("health-hint");
+		a.hidden = t.hp >= 30 || t.dead, L("health-hint", "Máu thấp · H: ăn nấm chín / nghỉ tại nhà. No và nước ≥60: tự hồi khi an toàn."), t.dead && !this.deathShown && this.showDeathMenu(), t.hp = Math.min(t.hp, r.maxHp), L("player-hp", `${Math.ceil(t.hp)} / ${r.maxHp}`), I("hp-fill").style.width = `${t.hp / r.maxHp * 100}%`;
 		for (let [e, t] of [
 			["hunger", r.hunger],
 			["thirst", r.thirst],
 			["stamina", r.stamina]
-		]) F(`${e}-value`, String(Math.ceil(t))), P(`${e}-meter`).value = t;
-		F("world-clock", `${r.clockText} · ${{
+		]) L(`${e}-value`, String(Math.ceil(t))), I(`${e}-meter`).value = t;
+		L("world-clock", `${r.clockText} · ${{
 			clear: "Trời quang",
 			cloudy: "Nhiều mây",
 			rain: "Mưa",
@@ -6394,70 +7236,75 @@ var Ai = class {
 		}
 		this.inventory.render();
 		let c = [...t.nearStations(e)], l = t.fuelStatus(e);
-		F("bag-context", `${this.indoors ? `Trong ${t.activeHomestead.layout.name}` : "Ngoài trời"} · ${c.length ? `Gần trạm: ${c.map((e) => or[e] ?? e).join(", ")}` : "Chưa ở gần trạm chế tạo"}${l ? " · Nhiên liệu: " + l : ""}`), F("character-stats", `Máu tối đa 100 · Công ${r.attack} · Giáp ${r.defense} · Thân nhiệt ${r.bodyTemperature.toFixed(1)}°C · Tốc độ ${Math.round(r.moveFactor * 100)}% · Nấm chín ${this.session.activeHomestead.stock(this.session.supplies).cooked_mushroom}${t.poisonRemaining > 0 ? " · Nhiễm độc " + Math.ceil(t.poisonRemaining) + "s" : ""}${t.torchRemaining > 0 ? " · Đuốc " + Math.ceil(t.torchRemaining) + "s" : ""}`);
+		L("bag-context", `${this.indoors ? `Trong ${t.activeHomestead.layout.name}` : "Ngoài trời"} · ${c.length ? `Gần trạm: ${c.map((e) => jr[e] ?? e).join(", ")}` : "Chưa ở gần trạm chế tạo"}${l ? " · Nhiên liệu: " + l : ""}`), L("character-stats", `Máu tối đa 100 · Công ${r.attack} · Giáp ${r.defense} · Thân nhiệt ${r.bodyTemperature.toFixed(1)}°C · Tốc độ ${Math.round(r.moveFactor * 100)}% · Nấm chín ${this.session.activeHomestead.stock(this.session.supplies).cooked_mushroom}${t.poisonRemaining > 0 ? " · Nhiễm độc " + Math.ceil(t.poisonRemaining) + "s" : ""}${t.torchRemaining > 0 ? " · Đuốc " + Math.ceil(t.torchRemaining) + "s" : ""}`);
 		let u = JSON.stringify(r.gear) + r.weapon + r.body;
 		if (u !== this.gearSignature) {
 			this.gearSignature = u;
-			let e = P("gear-list");
+			let e = I("gear-list");
 			e.replaceChildren();
 			for (let t of r.gear) {
-				let n = j[t.id], i = document.createElement("button");
+				let n = P[t.id], i = document.createElement("button");
 				i.type = "button", i.textContent = `${r.weapon === t.uid || r.body === t.uid ? "Đang mặc · " : ""}${n.name} · Công ${n.attack} / Giáp ${n.defense} · Bền ${t.durability}/${n.durability}`, i.addEventListener("click", () => this.transact(() => r.equip(t.uid))), e.appendChild(i);
 			}
 		}
-		F("inventory-wood", String(n.wood)), F("inventory-stone", String(n.stone)), F("inventory-gel", String(n.gel)), F("inventory-food", String(n.food));
+		L("inventory-wood", String(n.wood)), L("inventory-stone", String(n.stone)), L("inventory-gel", String(n.gel)), L("inventory-food", String(n.food));
 		let d = t.tutorial.current;
-		F("quest-text", d?.text ?? t.story.current?.text ?? "Đọc lại dấu vết và địa danh trong Nhật ký · K."), document.getElementById("tutorial-next").hidden = !d, this.tutorialStage !== (d?.id ?? t.story.current?.id ?? "") && (document.querySelector(".quest-panel").open = !0, this.tutorialStage = d?.id ?? t.story.current?.id ?? ""), F("quest-title", d?.title ?? t.story.current?.title ?? "Người mang Tàn Lửa"), F("tool-label", r.weaponItem?.id.startsWith("fishing_rod") && r.selected === 1 ? j[r.weaponItem.id].name + " · Bền " + r.weaponItem.durability + " · Bấm gần cá, đợi phao chìm rồi R" : r.weaponVisual && r.weaponItem ? `${j[r.weaponItem.id].name} · ${r.attack} sát thương · Bền ${r.weaponItem.durability}` : "Tay không · 4 sát thương"), F("craft-axe", t.axe ? "Đã có rìu tốt" : "C · Chế rìu (4 gỗ, 2 đá)"), F("build-house", this.building ? "B · Hủy đặt" : "B · Dựng chòi · cần bản vẽ"), F("build-hint", this.building ? `ĐẶT ${bt[this.buildKind].name.toUpperCase()} · Chọn vùng xanh · B để hủy` : "");
+		L("quest-text", d?.text ?? t.story.current?.text ?? "Đọc lại dấu vết và địa danh trong Nhật ký · K."), document.getElementById("tutorial-next").hidden = !d, this.tutorialStage !== (d?.id ?? t.story.current?.id ?? "") && (document.querySelector(".quest-panel").open = !0, this.tutorialStage = d?.id ?? t.story.current?.id ?? ""), L("quest-title", d?.title ?? t.story.current?.title ?? "Người mang Tàn Lửa"), L("tool-label", r.weaponItem?.id.startsWith("fishing_rod") && r.selected === 1 ? P[r.weaponItem.id].name + " · Bền " + r.weaponItem.durability + " · Bấm gần cá, đợi phao chìm rồi R" : r.weaponVisual && r.weaponItem ? `${P[r.weaponItem.id].name} · ${r.attack} sát thương · Bền ${r.weaponItem.durability}` : "Tay không · 4 sát thương"), L("craft-axe", t.axe ? "Đã có rìu tốt" : "C · Chế rìu (4 gỗ, 2 đá)"), L("build-house", this.building ? "B · Hủy đặt" : "B · Dựng chòi · cần bản vẽ"), L("build-hint", this.building ? `ĐẶT ${tt[this.buildKind].name.toUpperCase()} · Hướng ${[
+			"Nam",
+			"Đông",
+			"Bắc",
+			"Tây"
+		][this.buildRotation]} · R xoay · B hủy · ${this.buildPlacementStatus}` : "");
 		let f = t.house ?? {
 			x: 0,
 			z: 0
 		}, p = Math.round(Math.hypot(e.x - f.x, e.z - f.z));
-		F("location-label", this.indoors ? `${t.activeHomestead.layout.name} · Nội thất ${t.activeHomestead.layout.width} × ${t.activeHomestead.layout.depth} · G ở cửa để ra` : `${t.house ? "Nhà" : "Đèn hiệu"} cách ${p} bước · Đã hạ ${t.kills} slime`), F("enter-house", this.indoors ? "G · Ra ngoài" : "G · Vào nhà");
+		L("location-label", this.indoors ? `${t.activeHomestead.layout.name} · Nội thất ${t.activeHomestead.layout.width} × ${t.activeHomestead.layout.depth} · G ở cửa để ra` : `${t.house ? "Nhà" : "Đèn hiệu"} cách ${p} bước · Đã hạ ${t.kills} slime`), L("enter-house", this.indoors ? "G · Ra ngoài" : "G · Vào nhà");
 		let m = !this.indoors && this.landmarks.nearby(e);
-		m && F("enter-house", m.kind === "waystone" ? "G · Kích hoạt trụ / điểm hồi sinh" : "G · Uống nước giếng");
+		m && L("enter-house", m.kind === "waystone" ? "G · Kích hoạt trụ / điểm hồi sinh" : "G · Uống nước giếng");
 		let h = this.cave.active || !t.indoors && this.cave.near(e), g = !this.indoors && this.sites.nearby(e);
-		g && F("enter-house", "G · Tìm kiếm " + (g.kind === "ruin" ? "tàn tích" : "trại cũ")), h && F("enter-house", this.cave.active ? "G · Ra khỏi hang" : "G · Vào hang");
-		let _ = !this.indoors && this.realmWorld.nearDoor(e), v = this.realmWorld.nearbyNpc(e), y = P("realm-toggle");
-		y.textContent = v ? "T · " + v.name : "♜ Lãnh địa · T", _ && F("enter-house", "G · Vào nhà cư dân"), P("enter-house").hidden = this.paused || !m && !_ && !g && !h && !t.indoors && (!t.house || p > 6);
-		let ee = !this.indoors && this.realmWorld.npcs.some((t) => t.town === "town:origin" && t.role === "elder" && Math.hypot(t.x - e.x, t.z - e.z) < 7), te = !this.indoors && Math.hypot(e.x, e.z) < 7;
-		!this.paused && (ee || te) && (F("enter-house", te ? "G · Đèn Hiệu / Bia Ấn Văn" : "G · Hỏi chuyện Già Lau"), P("enter-house").hidden = !1);
-		let b = t.chapter.prompt(e, this.field.groundHeightAt(e.x, e.z));
-		!this.paused && b && (F("enter-house", b), P("enter-house").hidden = !1);
-		let x = this.realmWorld.nearbySign(e);
-		!this.paused && x && (F("enter-house", x === "board" ? "G · Bảng việc Bến Lau" : "G · Đọc bia làng"), P("enter-house").hidden = !1), this.cave.active && (F("location-label", (this.cave.door.x === 16 && this.cave.door.z === -8 ? "Hang Rễ Cổ" : this.cave.door.x === 420 && this.cave.door.z === -380 ? "Hang Tinh Thạch" : this.cave.door.x === 270 && this.cave.door.z === 300 ? "Hang Sói" : "Hang rừng") + " · G ở vạch sáng để ra"), F("quest-text", "Click hoặc WASD để đi; click quặng để khai thác, R để nhặt. Quay về vạch sáng để ra ngoài."));
+		g && L("enter-house", "G · Tìm kiếm " + (g.kind === "ruin" ? "tàn tích" : "trại cũ")), h && L("enter-house", this.cave.active ? "G · Ra khỏi hang" : "G · Vào hang");
+		let _ = !this.indoors && this.realmWorld.nearDoor(e), v = this.realmWorld.nearbyNpc(e), y = I("realm-toggle");
+		y.textContent = v ? "T · " + v.name : "♜ Lãnh địa · T", _ && L("enter-house", "G · Vào nhà cư dân"), I("enter-house").hidden = this.paused || !m && !_ && !g && !h && !t.indoors && (!t.house || p > 6);
+		let b = !this.indoors && this.realmWorld.npcs.some((t) => t.town === "town:origin" && t.role === "elder" && Math.hypot(t.x - e.x, t.z - e.z) < 7), ee = !this.indoors && Math.hypot(e.x, e.z) < 7;
+		!this.paused && (b || ee) && (L("enter-house", ee ? "G · Đèn Hiệu / Bia Ấn Văn" : "G · Hỏi chuyện Già Lau"), I("enter-house").hidden = !1);
+		let x = t.chapter.prompt(e, this.field.groundHeightAt(e.x, e.z));
+		!this.paused && x && (L("enter-house", x), I("enter-house").hidden = !1);
+		let te = this.realmWorld.nearbySign(e);
+		!this.paused && te && (L("enter-house", te === "board" ? "G · Bảng việc Bến Lau" : "G · Đọc bia làng"), I("enter-house").hidden = !1), this.cave.active && (L("location-label", (this.cave.door.x === 16 && this.cave.door.z === -8 ? "Hang Rễ Cổ" : this.cave.door.x === 420 && this.cave.door.z === -380 ? "Hang Tinh Thạch" : this.cave.door.x === 270 && this.cave.door.z === 300 ? "Hang Sói" : "Hang rừng") + " · G ở vạch sáng để ra"), L("quest-text", "Click hoặc WASD để đi; click quặng để khai thác, R để nhặt. Quay về vạch sáng để ra ngoài."));
 	}
 	dispose() {
-		this.compass.remove(), window.clearTimeout(this.spellTimer), this.memory.dispose(), this.removeChapterTest(), this.magicView.dispose(), this.chapterCave.dispose(), this.encounterView.dispose(), this.chapterUI.dispose(), document.getElementById("chapter-spells-toggle")?.remove(), this.storyUI.dispose(), this.field.platformHeightAt = void 0, this.field.waterLevelModifier = void 0, this.beesView.dispose(), this.storyWorld.dispose(), this.lamps.dispose(), this.landmarks.dispose(), P("waystone-travel")?.remove(), this.fishingView.dispose(), document.querySelector(".fishing-controls")?.remove(), P("pickup-feed")?.remove(), P("health-hint")?.remove(), P("rot-hint")?.remove(), P("tutorial-next")?.remove(), document.querySelector(".arrange-controls")?.remove(), this.farmView.dispose(), document.querySelector(".farm-controls")?.remove(), this.projectileView.dispose(), this.audio.dispose(), document.querySelector(".game-settings")?.remove(), document.querySelector(".seed-info")?.remove(), P("download-feedback")?.remove(), document.querySelector(".test-travel")?.remove(), this.sites.dispose(), this.wildlifeView.dispose(), this.caveFaunaView.dispose(), this.caveHazards.dispose(), this.cave.dispose(), this.map.dispose(), this.buttons.abort(), P("pickup-item")?.remove(), this.groundView.root.removeFromParent(), this.groundView.dispose(), this.realmWorld.dispose(), this.realmPanel.dispose(), document.getElementById("realm-toggle")?.remove(), this.interior.dispose(), this.disposeGroup(this.root), this.root.removeFromParent();
+		this.townHud.dispose(), this.constructionView.dispose(), this.compass.remove(), window.clearTimeout(this.spellTimer), this.memory.dispose(), this.removeChapterTest(), this.magicView.dispose(), this.chapterCave.dispose(), this.encounterView.dispose(), this.chapterUI.dispose(), document.getElementById("chapter-spells-toggle")?.remove(), this.storyUI.dispose(), this.field.platformHeightAt = void 0, this.field.waterLevelModifier = void 0, this.beesView.dispose(), this.storyWorld.dispose(), this.lamps.dispose(), this.landmarks.dispose(), I("waystone-travel")?.remove(), this.fishingView.dispose(), document.querySelector(".fishing-controls")?.remove(), I("pickup-feed")?.remove(), I("health-hint")?.remove(), I("rot-hint")?.remove(), I("tutorial-next")?.remove(), document.querySelector(".arrange-controls")?.remove(), this.farmView.dispose(), document.querySelector(".farm-controls")?.remove(), this.projectileView.dispose(), this.audio.dispose(), document.querySelector(".game-settings")?.remove(), document.querySelector(".seed-info")?.remove(), I("download-feedback")?.remove(), document.querySelector(".test-travel")?.remove(), this.sites.dispose(), this.ranchView.dispose(), this.wildlifeView.dispose(), this.caveFaunaView.dispose(), this.caveHazards.dispose(), this.cave.dispose(), this.map.dispose(), this.buttons.abort(), I("pickup-item")?.remove(), this.groundView.root.removeFromParent(), this.groundView.dispose(), this.realmWorld.dispose(), this.realmPanel.dispose(), document.getElementById("realm-toggle")?.remove(), this.interior.dispose(), this.disposeGroup(this.root), this.root.removeFromParent();
 	}
-}, I = (e) => document.getElementById(e), L = document.body.dataset.mode === "adventure", Ni = new URLSearchParams(location.search), Pi = Ni.get("preview") === "1", Fi = L ? await fetch("/api/auth/me", {
+}, R = (e) => document.getElementById(e), z = document.body.dataset.mode === "adventure", Aa = new URLSearchParams(location.search), ja = Aa.get("preview") === "1", Ma = z ? await fetch("/api/auth/me", {
 	credentials: "same-origin",
 	cache: "no-store"
-}).then(async (e) => e.ok ? (await e.json()).user : null).catch(() => null) : null, Ii = Fi?.id != null && Ni.get("saves") !== "local" ? String(Fi.id) : null, Li = ct.map((e) => Ii ? e + ":user:" + Ii : e), Ri = "the-world-adventure-active-slot" + (Ii ? ":user:" + Ii : ""), zi = Fi?.adventureAdmin === !0 && Ni.get("test") === "1", Bi = Pi || zi, Vi = (() => {
+}).then(async (e) => e.ok ? (await e.json()).user : null).catch(() => null) : null, Na = Ma?.id != null && Aa.get("saves") !== "local" ? String(Ma.id) : null, Pa = Sn.map((e) => Na ? e + ":user:" + Na : e), Fa = "the-world-adventure-active-slot" + (Na ? ":user:" + Na : ""), Ia = Ma?.adventureAdmin === !0 && Aa.get("test") === "1", La = ja || Ia, Ra = (() => {
 	try {
-		return Number(window.localStorage.getItem(Ri)) || 1;
+		return Number(window.localStorage.getItem(Fa)) || 1;
 	} catch {
 		return 1;
 	}
-})(), Hi = Math.min(3, Math.max(1, Math.trunc(Number(Ni.get("slot")) || Vi))), Ui = Li[Hi - 1];
-function Wi() {
-	if (L && !Bi) try {
-		let e = ct.some((e) => window.localStorage.getItem(e)), t = window.localStorage.getItem(zt);
-		!Ii && !e && t && window.localStorage.setItem(ct[0], t), window.localStorage.setItem(Ri, String(Hi));
+})(), za = Math.min(3, Math.max(1, Math.trunc(Number(Aa.get("slot")) || Ra))), Ba = Pa[za - 1];
+function Va() {
+	if (z && !La) try {
+		let e = Sn.some((e) => window.localStorage.getItem(e)), t = window.localStorage.getItem(yn);
+		!Na && !e && t && window.localStorage.setItem(Sn[0], t), window.localStorage.setItem(Fa, String(za));
 	} catch {}
 }
-Wi(), c(!0);
-var Gi = !1, Ki = null, R = null;
-if (L) try {
-	R = Bi ? new qt() : qt.restore(Ki = window.localStorage.getItem(Ui), () => {
-		Gi = !0;
+Va(), u(!0);
+var Ha = !1, Ua = null, B = null;
+if (z) try {
+	B = La ? new Xt() : Xt.restore(Ua = window.localStorage.getItem(Ba), () => {
+		Ha = !0;
 	});
 } catch {
-	R = new qt();
+	B = new Xt();
 }
-if (Pi && Ni.get("debug") === "1" && R) {
-	let e = Ni.get("scenario");
-	if (e === "death" && (R.hp = 0, R.deathReason = "Kiểm tra hồi sinh"), e === "character") {
-		let e = R.survival;
+if (ja && Aa.get("debug") === "1" && B) {
+	let e = Aa.get("scenario");
+	if (e === "death" && (B.hp = 0, B.deathReason = "Kiểm tra hồi sinh"), e === "character") {
+		let e = B.survival;
 		e.gainXp(2200);
 		for (let t of [
 			"rough_axe",
@@ -6476,10 +7323,10 @@ if (Pi && Ni.get("debug") === "1" && R) {
 			"bone_pendant",
 			"reed_charm"
 		]) e.grantCrafted(t);
-		e.equip(e.gear.find((e) => e.id === "bark_vest").uid), e.selectHand("weapon"), R.supplies.wood = 21, R.homestead.add(R.supplies, "wheat_seed", 6), R.homestead.add(R.supplies, "stone_arrow", 30), R.homestead.add(R.supplies, "wood_grub", 12);
+		e.equip(e.gear.find((e) => e.id === "bark_vest").uid), e.selectHand("weapon"), B.supplies.wood = 21, B.homestead.add(B.supplies, "wheat_seed", 6), B.homestead.add(B.supplies, "stone_arrow", 30), B.homestead.add(B.supplies, "wood_grub", 12);
 	}
 	if (e === "base") {
-		R.survival.setTimeOfDay(19);
+		B.survival.setTimeOfDay(19);
 		for (let [e, t] of [
 			"lamp_post",
 			"lamp_post",
@@ -6489,7 +7336,7 @@ if (Pi && Ni.get("debug") === "1" && R) {
 			"barrel",
 			"well",
 			"windmill"
-		].entries()) R.structures.push({
+		].entries()) B.structures.push({
 			id: "qa-base-" + e,
 			kind: t,
 			x: 8 + e % 4 * 3,
@@ -6497,10 +7344,10 @@ if (Pi && Ni.get("debug") === "1" && R) {
 			z: 8 + Math.floor(e / 4) * 5
 		});
 		for (let e = 0; e < 3; e++) {
-			let t = R.farm.prepare(-7 + e * 2, 0, 8);
+			let t = B.farm.prepare(-7 + e * 2, 0, 8);
 			t.seed = "wheat_seed", t.growth = e * .5;
 		}
-		R.stationFuel["qa-base-3"] = 180, R.craftJobs.push({
+		B.stationFuel["qa-base-3"] = 180, B.craftJobs.push({
 			id: "ingot",
 			kind: "process",
 			remaining: 10,
@@ -6513,103 +7360,106 @@ if (Pi && Ni.get("debug") === "1" && R) {
 			space: "outside"
 		});
 	}
-	e === "map100k" && R.exploration.restore(Array.from({ length: 1e5 }, (e, t) => t % 500 - 250 + "," + (Math.floor(t / 500) - 100)));
+	e === "map100k" && B.exploration.restore(Array.from({ length: 1e5 }, (e, t) => t % 500 - 250 + "," + (Math.floor(t / 500) - 100)));
 }
-var qi = (() => {
+var Wa = (() => {
 	try {
-		return L && !Bi ? new kr(window.localStorage, Ui, crypto.randomUUID(), Ki) : null;
+		return z && !La ? new bi(window.localStorage, Ba, crypto.randomUUID(), Ua) : null;
 	} catch {
 		return null;
 	}
-})(), z = null, Ji = I("viewport"), Yi = I("preset-select"), Xi = I("avatar-select"), Zi = "lam";
+})(), V = null, Ga = R("viewport"), Ka = R("preset-select"), qa = R("avatar-select"), Ja = "lam";
 try {
-	Zi = $t(window.localStorage.getItem("openworld-avatar-v2"));
+	Ja = Cr(window.localStorage.getItem("openworld-avatar-v2"));
 } catch {}
-R && (Zi = R.avatar), Xi.value = Zi;
-var Qi = I("seed-input"), $i = I("random-seed"), ea = I("respawn-btn"), ta = I("cam-toggle-btn"), na = I("weather-btn"), ra = I("normal-btn"), ia = I("sun-btn"), aa = I("save-btn"), oa = I("save-status"), sa = new zr({
+B && (Ja = B.avatar), qa.value = Ja;
+var Ya = R("seed-input"), Xa = R("random-seed"), Za = R("respawn-btn"), Qa = R("cam-toggle-btn"), $a = R("weather-btn"), eo = R("normal-btn"), to = R("sun-btn"), no = R("save-btn"), ro = R("save-status"), io = new Ai({
 	getItem: (e) => window.localStorage.getItem(e),
 	setItem: (e, t) => window.localStorage.setItem(e, t)
-}), ca = !0, la = 0;
-ra.addEventListener("click", () => {
-	ca = !ca, ra.textContent = ca ? "Ánh sáng: Normal map" : "Ánh sáng: Sprite phẳng", ra.setAttribute("aria-pressed", String(ca));
-}), ia.addEventListener("click", () => {
-	la += Math.PI / 4;
+}), ao = !0, oo = 0;
+eo.addEventListener("click", () => {
+	ao = !ao, eo.textContent = ao ? "Ánh sáng: Normal map" : "Ánh sáng: Sprite phẳng", eo.setAttribute("aria-pressed", String(ao));
+}), to.addEventListener("click", () => {
+	oo += Math.PI / 4;
 });
-var ua = I("telemetry"), da = I("preset-desc"), fa = I("resource-feed");
-for (let e of Object.values(Je)) {
+var so = R("telemetry"), co = R("preset-desc"), lo = R("resource-feed");
+for (let e of Object.values(Ge)) {
 	let t = document.createElement("option");
-	t.value = e.id, t.textContent = e.name, Yi.appendChild(t);
+	t.value = e.id, t.textContent = e.name, Ka.appendChild(t);
 }
-var B = new pr({
+var H = new pr({
 	antialias: !1,
 	powerPreference: "high-performance"
 });
-B.setPixelRatio(1);
-var pa = 1;
-function ma() {
-	let e = yn(window.innerWidth, window.innerHeight);
-	B.setSize(Math.max(1, Math.round(e.width * pa)), Math.max(1, Math.round(e.height * pa)), !1);
+H.setPixelRatio(1);
+var uo = 1;
+function fo() {
+	let e = zt(window.innerWidth, window.innerHeight);
+	H.setSize(Math.max(1, Math.round(e.width * uo)), Math.max(1, Math.round(e.height * uo)), !1);
 }
-ma(), B.domElement.style.width = "100%", B.domElement.style.height = "100%", B.domElement.style.imageRendering = "pixelated", B.shadowMap.enabled = !0, B.shadowMap.type = 1, B.shadowMap.autoUpdate = !1, B.shadowMap.needsUpdate = !0, B.info.autoReset = !1, B.toneMapping = 4, B.toneMappingExposure = 1.12, Ji.appendChild(B.domElement);
-var ha = new Pn();
-ha.enabled = !0;
-var V = new ne(), H = new Br();
-V.add(H.root);
-var U = new Fr(B.domElement);
-U.maxIsoZoom = 20, U.isoZoom = 11, U.resize(), U.isoCamera.layers.enable(1), U.perspCamera.layers.enable(1);
-var ga = new Ir();
-V.add(ga.root), ga.root.layers.set(1);
-var _a = 0, W = R ? 1 - O.smoothstep(R.survival.sunlight, -.15, .22) : 0, va = R && R.survival.weather !== "clear" ? 1 : 0, ya = +!!["rain", "snow"].includes(R?.survival.weather ?? ""), ba = new ve("#101921"), xa = new ve();
-function Sa() {
-	_a = (_a + 1) % 3, ga.root.visible = _a === 2, na.textContent = [
+fo(), H.domElement.style.width = "100%", H.domElement.style.height = "100%", H.domElement.style.imageRendering = "pixelated", H.shadowMap.enabled = !0, H.shadowMap.type = 1, H.shadowMap.autoUpdate = !1, H.shadowMap.needsUpdate = !0, H.info.autoReset = !1, H.toneMapping = 4, H.toneMappingExposure = 1.12, Ga.appendChild(H.domElement);
+var po = new ar();
+po.enabled = !0;
+var U = new a(), W = new ji();
+U.add(W.root);
+var G = new Ei(H.domElement);
+G.maxIsoZoom = 20, G.isoZoom = 11, G.resize(), G.isoCamera.layers.enable(1), G.perspCamera.layers.enable(1);
+var mo = new Di();
+U.add(mo.root), mo.root.layers.set(1);
+var ho = 0, go = B ? 1 - O.smoothstep(B.survival.sunlight, -.15, .22) : 0, _o = B && B.survival.weather !== "clear" ? 1 : 0, vo = +!!["rain", "snow"].includes(B?.survival.weather ?? ""), yo = new Re("#101921"), bo = new Re();
+function xo() {
+	ho = (ho + 1) % 3, mo.root.visible = ho === 2, $a.textContent = [
 		"Trời: Ban ngày",
 		"Trời: Ban đêm",
 		"Trời: Đêm mưa"
-	][_a], na.setAttribute("aria-label", na.textContent + ". Bấm để đổi thời tiết");
+	][ho], $a.setAttribute("aria-label", $a.textContent + ". Bấm để đổi thời tiết");
 }
-na.addEventListener("click", Sa);
-var Ca = new tt("#b7dcff", "#596e45", .85);
-Ca.layers.enable(1), V.add(Ca);
-var wa = new ae("#e3f0ff", .8);
-wa.layers.set(1), V.add(wa, wa.target);
-var G = new ae("#fff2d6", 2.1);
-G.castShadow = !0, G.shadow.mapSize.set(2048, 2048), G.shadow.camera.near = 5, G.shadow.camera.far = 220;
-var Ta = 55;
-G.shadow.camera.left = -55, G.shadow.camera.right = Ta, G.shadow.camera.top = Ta, G.shadow.camera.bottom = -55, G.shadow.bias = -5e-4, V.add(G), V.add(G.target);
-var Ea = new a(260, 24, 16), Da = new Float32Array(Ea.attributes.position.count * 3);
-Ea.setAttribute("color", new Ue(Da, 3));
-var Oa = new C({
+$a.addEventListener("click", xo);
+var So = new f("#b7dcff", "#596e45", .85);
+So.layers.enable(1), U.add(So);
+var Co = new o("#e3f0ff", .8);
+Co.layers.set(1), U.add(Co, Co.target);
+var K = new o("#fff2d6", 2.1);
+K.castShadow = !0, K.shadow.mapSize.set(2048, 2048), K.shadow.camera.near = 5, K.shadow.camera.far = 220;
+var wo = 55;
+K.shadow.camera.left = -55, K.shadow.camera.right = wo, K.shadow.camera.top = wo, K.shadow.camera.bottom = -55, K.shadow.bias = -5e-4, U.add(K), U.add(K.target);
+var To = new y(260, 24, 16), Eo = new Float32Array(To.attributes.position.count * 3);
+To.setAttribute("color", new fe(Eo, 3));
+var Do = new j({
 	vertexColors: !0,
 	side: 1,
 	fog: !1,
 	depthWrite: !1
-}), ka = new D(Ea, Oa);
-ka.renderOrder = -1e3, V.add(ka);
-var Aa = Nr();
-ka.add(Aa);
-var ja = Pr();
-ka.add(ja);
-var Ma = new Mr();
-V.add(Ma.root);
-function Na(e, t) {
-	let n = Ea.attributes.position, r = Ea.attributes.color, i = new ve(e), a = new ve(t), o = new ve();
+}), Oo = new k(To, Do);
+Oo.renderOrder = -1e3, U.add(Oo);
+var ko = wi();
+Oo.add(ko);
+var Ao = Ti();
+Oo.add(Ao);
+var jo = new Ci();
+U.add(jo.root);
+function Mo(e, t) {
+	let n = To.attributes.position, r = To.attributes.color, i = new Re(e), a = new Re(t), o = new Re();
 	for (let e = 0; e < n.count; e++) {
 		let t = O.clamp((n.getY(e) + 20) / 220, 0, 1);
 		o.copy(a).lerp(i, t), r.setXYZ(e, o.r, o.g, o.b);
 	}
 	r.needsUpdate = !0;
 }
-var Pa = new yr(B.domElement);
-V.add(Pa.root);
-var Fa = !1;
-B.domElement.addEventListener("pointerenter", (e) => {
-	Fa = e.pointerType !== "touch";
-}), B.domElement.addEventListener("pointerleave", () => {
-	Fa = !1, Pa.hide();
+var No = new si(), Po = {
+	x: 0,
+	y: 0
+}, Fo = new ui(H.domElement);
+U.add(Fo.root);
+var Io = !1;
+H.domElement.addEventListener("pointerenter", (e) => {
+	Io = e.pointerType !== "touch";
+}), H.domElement.addEventListener("pointerleave", () => {
+	Io = !1, Fo.hide(), No.show(null, 0, 0);
 });
-var Ia = new w(240, 240, 4, 4);
-Ia.rotateX(-Math.PI / 2);
-var La = new Me({
+var Lo = new T(240, 240, 4, 4);
+Lo.rotateX(-Math.PI / 2);
+var Ro = new Le({
 	color: "#2baee0",
 	map: re(),
 	transparent: !0,
@@ -6618,130 +7468,130 @@ var La = new Me({
 	roughness: .2,
 	metalness: .1
 });
-Rt(La);
-var Ra = new D(Ia, La);
-Ra.receiveShadow = !0, V.add(Ra);
-var K = Je["video-grove"], za = hr, q, J = null, Y = null, X = null, Ba = L, Va = !1;
-function Ha(e) {
+Gr(Ro);
+var zo = new k(Lo, Ro);
+zo.receiveShadow = !0, U.add(zo);
+var q = Ge["video-grove"], Bo = _n, Vo, J = null, Y = null, X = null, Ho = z, Uo = !1;
+function Wo(e) {
 	let t = document.createElement("div");
-	t.className = "toast", t.textContent = e, fa.appendChild(t), setTimeout(() => t.remove(), 1800);
+	t.className = "toast", t.textContent = e, lo.appendChild(t), setTimeout(() => t.remove(), 1800);
 }
-function Ua(e = !1) {
+function Go(e = !1) {
 	if (!X || !J) return;
-	if (Bi) {
-		oa.textContent = "Xem thử riêng · không ghi bản lưu";
+	if (La) {
+		ro.textContent = "Xem thử riêng · không ghi bản lưu";
 		return;
 	}
-	if (R) {
-		if (z?.isTestMode) {
-			oa.textContent = "Mode Test · không ghi bản lưu";
+	if (B) {
+		if (V?.isTestMode) {
+			ro.textContent = "Mode Test · không ghi bản lưu";
 			return;
 		}
-		if (!z?.hasStarted) return;
-		if (qi && !qi.isCurrent()) {
-			if (qi.write(JSON.stringify(R.snapshot())) === "error") {
-				oa.textContent = "Không thể ghi bộ nhớ trình duyệt · tiến trình đang giữ trong phiên này";
+		if (!V?.hasStarted) return;
+		if (Wa && !Wa.isCurrent()) {
+			if (Wa.write(JSON.stringify(B.snapshot())) === "error") {
+				ro.textContent = "Không thể ghi bộ nhớ trình duyệt · tiến trình đang giữ trong phiên này";
 				return;
 			}
-			z?.pauseForSaveConflict(), oa.textContent = "Tab khác đã cập nhật hành trình · phiên này giữ trong bản phục hồi";
+			V?.pauseForSaveConflict(), ro.textContent = "Tab khác đã cập nhật hành trình · phiên này giữ trong bản phục hồi";
 			return;
 		}
-		z?.cave.active ? z.cave.save(X) : R.story.dream.active ? R.story.dream.local = [X.root.position.x, X.root.position.z] : R.indoors ? R.activeHomestead.local = [X.root.position.x, X.root.position.z] : R.position = [X.root.position.x, X.root.position.z], R.avatar = Zi;
-		for (let e of J.removed) R.removed.add(e);
+		V?.cave.active ? V.cave.save(X) : B.story.dream.active ? B.story.dream.local = [X.root.position.x, X.root.position.z] : B.indoors ? B.activeHomestead.local = [X.root.position.x, X.root.position.z] : B.position = [X.root.position.x, X.root.position.z], B.avatar = Ja;
+		for (let e of J.removed) B.removed.add(e);
 		try {
-			let t = qi?.write(JSON.stringify(R.snapshot())) ?? "error";
+			let t = Wa?.write(JSON.stringify(B.snapshot())) ?? "error";
 			if (t === "error") throw Error("Storage unavailable");
 			if (t === "conflict") {
-				z?.pauseForSaveConflict();
+				V?.pauseForSaveConflict();
 				return;
 			}
-			oa.textContent = "Hành trình đã lưu trên trình duyệt", e && Ha("Đã lưu hành trình");
+			ro.textContent = "Hành trình đã lưu trên trình duyệt", e && Wo("Đã lưu hành trình");
 		} catch {
-			oa.textContent = "Chưa ghi được bản lưu; tiến trình đang giữ trong phiên chơi", (e || !Va) && Ha("Không ghi được bản lưu trên trình duyệt"), Va = !0;
+			ro.textContent = "Chưa ghi được bản lưu; tiến trình đang giữ trong phiên chơi", (e || !Uo) && Wo("Không ghi được bản lưu trên trình duyệt"), Uo = !0;
 		}
 		return;
 	}
-	let t = sa.save({
-		presetId: K.id,
-		seed: za,
+	let t = io.save({
+		presetId: q.id,
+		seed: Bo,
 		removed: [...J.removed],
 		position: [X.root.position.x, X.root.position.z],
 		savedAt: Date.now()
 	});
-	oa.textContent = t ? "Đã lưu trên trình duyệt" : "Chưa lưu được", e ? Ha(t ? "Đã lưu thế giới và vị trí" : sa.error) : !t && !Va && Ha(sa.error), Va = !t;
+	ro.textContent = t ? "Đã lưu trên trình duyệt" : "Chưa lưu được", e ? Wo(t ? "Đã lưu thế giới và vị trí" : io.error) : !t && !Uo && Wo(io.error), Uo = !t;
 }
-aa.addEventListener("click", () => Ua(!0)), window.setInterval(() => Ua(), 5e3), window.addEventListener("pagehide", () => Ua()), window.addEventListener("storage", (e) => {
-	e.key === Ui && qi && !qi.isCurrent() && (z?.hasStarted ? Ua() : location.reload());
+no.addEventListener("click", () => Go(!0)), window.setInterval(() => Go(), 5e3), window.addEventListener("pagehide", () => Go()), window.addEventListener("storage", (e) => {
+	e.key === Ba && Wa && !Wa.isCurrent() && (V?.hasStarted ? Go() : location.reload());
 }), document.addEventListener("visibilitychange", () => {
-	document.hidden && Ua();
+	document.hidden && Go();
 });
-function Wa(e, t) {
-	Ba = L, Ua(), z?.dispose(), z = null, H.reset(), U.impact.reset(), K = Je[e] ?? Je["meadow-isle"];
-	let n = K.id === "video-grove";
-	if (n && (K = {
-		...K,
+function Ko(e, t) {
+	Ho = z, Go(), V?.dispose(), V = null, W.reset(), G.impact.reset(), q = Ge[e] ?? Ge["meadow-isle"];
+	let n = q.id === "video-grove";
+	if (n && (q = {
+		...q,
 		terrain: {
-			...K.terrain,
+			...q.terrain,
 			forestLandscape: !0,
-			generationVersion: R?.worldGeneration ?? 2,
+			generationVersion: B?.worldGeneration ?? 2,
 			maxHeight: 16,
 			hasRiver: !0,
 			palette: {
-				...K.terrain.palette,
+				...q.terrain.palette,
 				grassLow: "#78c94e",
 				grassHigh: "#64b544",
 				cliffRock: "#805b47"
 			}
 		},
 		atmosphere: {
-			...K.atmosphere,
+			...q.atmosphere,
 			hemiSky: "#e3f1d5",
 			hemiGround: "#66834b",
 			hemiIntensity: 1.22
 		}
-	}), za = t, Yi.value = K.id, Qi.value = String(za), da.textContent = K.subtitle, J && (V.remove(J.root), J.dispose()), Y) {
-		V.remove(Y.group);
+	}), Bo = t, Ka.value = q.id, Ya.value = String(Bo), co.textContent = q.subtitle, J && (U.remove(J.root), J.dispose()), Y) {
+		U.remove(Y.group);
 		let e = /* @__PURE__ */ new Set(), t = /* @__PURE__ */ new Set();
 		Y.group.traverse((n) => {
-			if (n instanceof D && e.add(n.geometry), n instanceof D || n instanceof y) for (let e of Array.isArray(n.material) ? n.material : [n.material]) t.add(e);
+			if (n instanceof k && e.add(n.geometry), n instanceof k || n instanceof x) for (let e of Array.isArray(n.material) ? n.material : [n.material]) t.add(e);
 		});
 		for (let t of e) t.dispose();
 		for (let e of t) e.map?.dispose(), e.dispose();
 	}
-	X && (V.remove(X.root), X.dispose());
-	let r = K.atmosphere;
-	Na(r.skyTop, r.skyBottom), V.fog = new v(r.fogColor, r.fogNear, r.fogFar), V.background = new ve(r.fogColor), Ca.color.set(r.hemiSky), Ca.groundColor.set(r.hemiGround), Ca.intensity = r.hemiIntensity, G.color.set(r.sunColor), G.intensity = r.sunIntensity, La.color.set(n ? "#6ba9c0" : K.terrain.palette.waterSurface), Ra.position.y = K.terrain.waterLevel, R && (K.terrain.chapterOne = !0, K.terrain.preservedTowns = _e(za, R.realm.houses.values(), R.realm.townLayouts));
-	let i = R ? [
-		...R.house ? [{
-			...R.house,
+	X && (U.remove(X.root), X.dispose());
+	let r = q.atmosphere;
+	Mo(r.skyTop, r.skyBottom), U.fog = new p(r.fogColor, r.fogNear, r.fogFar), U.background = new Re(r.fogColor), So.color.set(r.hemiSky), So.groundColor.set(r.hemiGround), So.intensity = r.hemiIntensity, K.color.set(r.sunColor), K.intensity = r.sunIntensity, Ro.color.set(n ? "#6ba9c0" : q.terrain.palette.waterSurface), zo.position.y = q.terrain.waterLevel, B && (q.terrain.chapterOne = !0, q.terrain.preservedTowns = Ye(Bo, B.realm.houses.values(), B.realm.townLayouts));
+	let i = B ? [
+		...B.house ? [{
+			...B.house,
 			radius: 8
 		}] : [],
-		...R.realm.owned.map((e) => ({
+		...B.realm.owned.map((e) => ({
 			...e,
 			radius: 8
 		})),
-		...R.structures.map((e) => ({
+		...B.structures.map((e) => ({
 			...e,
 			radius: 3
 		})),
-		...Array.from(R.farm.plots.values(), (e) => ({
+		...Array.from(B.farm.plots.values(), (e) => ({
 			x: e.x,
 			y: e.y,
 			z: e.z,
 			radius: 1.6
 		})),
-		...Array.from(R.waystones.activated.values(), (e) => ({
+		...Array.from(B.waystones.activated.values(), (e) => ({
 			x: e.x,
 			y: e.y,
 			z: e.z,
 			radius: 4
 		}))
 	] : [];
-	if (R && !Pi) try {
-		let e = Er(localStorage, za), t = e.some((e) => e.y === void 0) ? new $e({
-			...K.terrain,
+	if (B && !ja) try {
+		let e = _i(localStorage, Bo), t = e.some((e) => e.y === void 0) ? new Je({
+			...q.terrain,
 			generationVersion: 1
-		}, za, i) : null;
+		}, Bo, i) : null;
 		for (let n of e) i.push({
 			x: n.x,
 			z: n.z,
@@ -6749,242 +7599,248 @@ function Wa(e, t) {
 			radius: 4
 		});
 	} catch {}
-	if (q = new $e(K.terrain, za, i), R?.pendingTerrainMigration) {
-		for (let e of R.loot.items) e.space === "outside" && (e.y = Math.max(q.heightAt(e.x, e.z), K.terrain.waterLevel - .4));
-		R.pendingTerrainMigration = !1;
+	if (Vo = new Je(q.terrain, Bo, i), B?.pendingTerrainMigration) {
+		for (let e of B.loot.items) e.space === "outside" && (e.y = Math.max(Vo.heightAt(e.x, e.z), q.terrain.waterLevel - .4));
+		B.pendingTerrainMigration = !1;
 	}
-	J = new tr(q, n ? en() : K.props, zn, n ? (e, t) => Math.hypot(e, t) < 14 || !!R?.farm.at(e, t) || !!R?.structures.some((n) => Math.hypot(e - n.x, t - n.z) < 3) || !!R?.house && Math.hypot(e - R.house.x, t - R.house.z) < 6 || !!z?.realmWorld.clearAt(e, t) || !!z?.landmarks.clearAt(e, t) || !!z?.sites.clearAt(e, t) || !!z?.cave.clearAt(e, t) || Math.hypot(e - 16, t + 8) < 5 || i.some((n) => Math.hypot(e - n.x, t - n.z) < n.radius) || !!R?.nodes.some((n) => !n.removed && Math.hypot(e - n.x, t - n.z) < 3) : void 0);
-	let a = L ? null : sa.get(K.id, za);
-	for (let e of R?.removed ?? a?.removed ?? []) J.removed.add(e);
-	V.add(J.root);
-	let [o, s] = R?.position ?? a?.position ?? [2.4, 2.4];
-	J.update(o, s), Y = me(q), L && (Y.group.traverse((e) => {
-		e instanceof D && (e.visible = !1);
-	}), Y.crystalLight.color.set("#9ff3ec")), Y.crystalLight.layers.enable(1), V.add(Y.group), X = new lt(K.character, Zi), X.placeAt(o, s, q), V.add(X.root), R && (z = new Mi(R, q, {
-		admin: Fi?.adventureAdmin === !0,
-		slotKey: Ui,
+	J = new Lr(Vo, n ? En() : q.props, hr, n ? (e, t) => Math.hypot(e, t) < 14 || !!B?.farm.at(e, t) || !!B?.structures.some((n) => Math.hypot(e - n.x, t - n.z) < 3) || !!B?.house && Math.hypot(e - B.house.x, t - B.house.z) < 6 || !!V?.realmWorld.clearAt(e, t) || !!V?.landmarks.clearAt(e, t) || !!V?.sites.clearAt(e, t) || !!V?.cave.clearAt(e, t) || Math.hypot(e - 16, t + 8) < 5 || i.some((n) => Math.hypot(e - n.x, t - n.z) < n.radius) || !!B?.nodes.some((n) => !n.removed && Math.hypot(e - n.x, t - n.z) < 3) : void 0);
+	let a = z ? null : io.get(q.id, Bo);
+	for (let e of B?.removed ?? a?.removed ?? []) J.removed.add(e);
+	U.add(J.root);
+	let [o, s] = B?.position ?? a?.position ?? [2.4, 2.4];
+	J.update(o, s), Y = pe(Vo), z && (Y.group.traverse((e) => {
+		e instanceof k && (e.visible = !1);
+	}), Y.crystalLight.color.set("#9ff3ec")), Y.crystalLight.layers.enable(1), U.add(Y.group), X = new vn(q.character, Ja), X.placeAt(o, s, Vo), U.add(X.root), B && (V = new ka(B, Vo, {
+		admin: Ma?.adventureAdmin === !0,
+		slotKey: Ba,
 		player: () => X,
 		colliders: () => J.getActiveColliders(),
 		nearbyColliders: (e, t, n) => J.getNearbyColliders(e, t, n),
-		save: () => Ua(),
-		toast: Ha,
+		save: () => Go(),
+		toast: Wo,
 		harvest: (e) => J.beginHarvestAt(e.x, e.z, X.root.position.x, X.root.position.z, X.root.position.y)
-	}), V.add(z.root), V.add(z.interior.root, z.realmWorld.roomRoot, z.cave.root, z.cave.portal), R.indoors || (z.cave.restore(X), R.caveActive = z.cave.active), R.story.dream.active ? X.placeAt(R.story.dream.local[0], R.story.dream.local[1], z.movementTerrain) : R.indoors && X.placeAt(R.activeHomestead.local[0], R.activeHomestead.local[1], z.movementTerrain)), oa.textContent = a ? "Đã khôi phục tiến trình của seed này" : "Tự động lưu mỗi 5 giây";
+	}), U.add(V.root), U.add(V.interior.root, V.realmWorld.roomRoot, V.cave.root, V.cave.portal), B.indoors || (V.cave.restore(X), B.caveActive = V.cave.active), B.story.dream.active ? X.placeAt(B.story.dream.local[0], B.story.dream.local[1], V.movementTerrain) : B.indoors && X.placeAt(B.activeHomestead.local[0], B.activeHomestead.local[1], V.movementTerrain)), ro.textContent = a ? "Đã khôi phục tiến trình của seed này" : "Tự động lưu mỗi 5 giây";
 }
-var Ga = sa.active;
-ua.textContent = "Đang tải cây và nhân vật mới...";
+var qo = io.active;
+so.textContent = "Đang tải cây và nhân vật mới...";
 try {
-	await xt(!0);
+	await Qt(!0);
 } catch (e) {
-	console.error("Sprite asset loading failed", e), Ha("Chưa tải được bộ asset mới; đang dùng hình dự phòng");
+	console.error("Sprite asset loading failed", e), Wo("Chưa tải được bộ asset mới; đang dùng hình dự phòng");
 }
-Wa(L ? "video-grove" : Ga && Je[Ga.presetId] ? Ga.presetId : K.id, L ? hr : Ga && Je[Ga.presetId] ? Ga.seed : za);
-var Ka = !1;
-function qa(e) {
+Ko(z ? "video-grove" : qo && Ge[qo.presetId] ? qo.presetId : q.id, z ? _n : qo && Ge[qo.presetId] ? qo.seed : Bo);
+var Jo = !1;
+function Yo(e) {
 	try {
-		return window.localStorage.getItem(Li[e - 1]);
+		return window.localStorage.getItem(Pa[e - 1]);
 	} catch {
 		return null;
 	}
 }
-function Ja(e) {
+function Xo(e) {
 	if (!e) return "Ô trống · sẵn sàng tạo thế giới";
 	try {
-		let t = JSON.parse(e), n = 8 + Math.max(0, Number(t.survival?.elapsed) || 0) * 24 / gn, r = 1 + Math.floor(n / 24), i = Math.floor(n % 24), a = Number.isFinite(t.savedAt) ? new Date(t.savedAt).toLocaleDateString("vi-VN") : "đã lưu";
+		let t = JSON.parse(e), n = 8 + Math.max(0, Number(t.survival?.elapsed) || 0) * 24 / Nn, r = 1 + Math.floor(n / 24), i = Math.floor(n % 24), a = Number.isFinite(t.savedAt) ? new Date(t.savedAt).toLocaleDateString("vi-VN") : "đã lưu";
 		return `Ngày ${r} · ${String(i).padStart(2, "0")}:00 · ${a}`;
 	} catch {
 		return "Bản lưu cần kiểm tra";
 	}
 }
-function Ya() {
-	if (!L) return;
+function Zo() {
+	if (!z) return;
 	let e = document.getElementById("save-slots");
 	if (!e) return;
 	e.replaceChildren();
-	let t = qa(Hi), n = I("play-adventure"), r = I("new-adventure"), i = I("delete-adventure-slot"), a = I("save-slot-message");
+	let t = Yo(za), n = R("play-adventure"), r = R("new-adventure"), i = R("delete-adventure-slot"), a = R("save-slot-message");
 	for (let t = 1; t <= 3; t++) {
-		let n = qa(t), r = document.createElement("button");
-		r.type = "button", r.className = "save-slot" + (t === Hi ? " active" : "") + (n ? "" : " empty"), r.innerHTML = `<strong>Ô lưu ${t}${t === Hi ? " · đang chọn" : ""}</strong><small>${Ja(n)}</small>`, r.disabled = t === Hi, r.onclick = () => {
+		let n = Yo(t), r = document.createElement("button");
+		r.type = "button", r.className = "save-slot" + (t === za ? " active" : "") + (n ? "" : " empty"), r.innerHTML = `<strong>Ô lưu ${t}${t === za ? " · đang chọn" : ""}</strong><small>${Xo(n)}</small>`, r.disabled = t === za, r.onclick = () => {
 			let e = new URL(location.href);
 			e.searchParams.set("slot", String(t)), location.assign(e.toString());
 		}, e.append(r);
 	}
 	let o = t !== null;
-	n.disabled = !o || Gi || Ba, n.textContent = o ? "Chơi tiếp" : "Chưa có bản lưu", r.disabled = o || Ba, i.hidden = !o, i.disabled = !o, a.textContent = Gi ? "Ô này có dữ liệu không đọc được. Bạn có thể chọn ô khác hoặc xóa bản lưu này." : o ? `Ô ${Hi} đã có thế giới. Muốn tạo thế giới mới, hãy xóa bản lưu ô này trước.` : `Ô ${Hi} đang trống. Chọn Chơi mới để tạo và lưu thế giới đầu tiên.`;
+	n.disabled = !o || Ha || Ho, n.textContent = o ? "Chơi tiếp" : "Chưa có bản lưu", r.disabled = o || Ho, i.hidden = !o, i.disabled = !o, a.textContent = Ha ? "Ô này có dữ liệu không đọc được. Bạn có thể chọn ô khác hoặc xóa bản lưu này." : o ? `Ô ${za} đã có thế giới. Muốn tạo thế giới mới, hãy xóa bản lưu ô này trước.` : `Ô ${za} đang trống. Chọn Chơi mới để tạo và lưu thế giới đầu tiên.`;
 }
-if (L && Bi) {
-	I("save-slot-panel").hidden = !0, I("new-adventure").hidden = !0;
+if (z && La) {
+	R("save-slot-panel").hidden = !0, R("new-adventure").hidden = !0;
 	let e = document.createElement("a");
 	e.href = "/adventure.html", e.textContent = "Trở về chọn thế giới", document.querySelector(".menu-links")?.append(e);
 }
-if (L && !Bi) {
-	if (I("save-slot-help").textContent = Ii ? "Ba ô lưu của " + Fi.displayName : "Ba ô lưu trên trình duyệt này", Fi?.id != null) {
+if (z && !La) {
+	if (R("save-slot-help").textContent = Na ? "Ba ô lưu của " + Ma.displayName : "Ba ô lưu trên trình duyệt này", Ma?.id != null) {
 		let e = document.createElement("a"), t = new URL(location.href);
-		Ii ? t.searchParams.set("saves", "local") : t.searchParams.delete("saves"), e.href = t.href, e.textContent = Ii ? "Mở bản lưu cũ trên máy" : "Mở bản lưu tài khoản", document.querySelector(".menu-links")?.append(e);
+		Na ? t.searchParams.set("saves", "local") : t.searchParams.delete("saves"), e.href = t.href, e.textContent = Na ? "Mở bản lưu cũ trên máy" : "Mở bản lưu tài khoản", document.querySelector(".menu-links")?.append(e);
 	}
-	Ya(), I("new-adventure").addEventListener("click", () => {
-		if (!qa(Hi) && R) try {
-			let e = qi?.write(JSON.stringify(R.snapshot()));
+	Zo(), R("new-adventure").addEventListener("click", () => {
+		if (!Yo(za) && B) try {
+			let e = Wa?.write(JSON.stringify(B.snapshot()));
 			if (e !== "saved") {
-				I("save-slot-message").textContent = e === "conflict" ? "Ô lưu đã thay đổi ở tab khác. Tải lại trang để tiếp tục." : "Không ghi được ô lưu.";
+				R("save-slot-message").textContent = e === "conflict" ? "Ô lưu đã thay đổi ở tab khác. Tải lại trang để tiếp tục." : "Không ghi được ô lưu.";
 				return;
 			}
-			Ka = !0, Ya();
-			let t = I("play-adventure");
+			Jo = !0, Zo();
+			let t = R("play-adventure");
 			t.disabled = !1, t.textContent = "Bắt đầu thế giới mới", t.click();
 		} catch {
-			I("save-slot-message").textContent = "Không tạo được bản lưu trong trình duyệt này.";
+			R("save-slot-message").textContent = "Không tạo được bản lưu trong trình duyệt này.";
 		}
-	}), I("delete-adventure-slot").addEventListener("click", () => {
-		if (qa(Hi) && window.confirm(`Xóa toàn bộ thế giới trong ô ${Hi}? Hành động này không thể hoàn tác.`)) try {
-			if (!qi?.isCurrent()) {
+	}), R("delete-adventure-slot").addEventListener("click", () => {
+		if (Yo(za) && window.confirm(`Xóa toàn bộ thế giới trong ô ${za}? Hành động này không thể hoàn tác.`)) try {
+			if (!Wa?.isCurrent()) {
 				location.reload();
 				return;
 			}
-			window.localStorage.removeItem(Ui), !Ii && Hi === 1 && window.localStorage.removeItem(zt), location.reload();
+			window.localStorage.removeItem(Ba), !Na && za === 1 && window.localStorage.removeItem(yn), location.reload();
 		} catch {
-			I("save-slot-message").textContent = "Không xóa được bản lưu.";
+			R("save-slot-message").textContent = "Không xóa được bản lưu.";
 		}
 	});
 }
-Xi.addEventListener("change", () => {
-	if (Zi = $t(Xi.value), X) {
+qa.addEventListener("change", () => {
+	if (Ja = Cr(qa.value), X) {
 		let e = X;
-		X = new lt(K.character, Zi), X.root.position.copy(e.root.position), X.velocityY = e.velocityY, X.grounded = e.grounded, V.remove(e.root), e.dispose(), V.add(X.root), H.reset();
+		X = new vn(q.character, Ja), X.root.position.copy(e.root.position), X.velocityY = e.velocityY, X.grounded = e.grounded, U.remove(e.root), e.dispose(), U.add(X.root), W.reset();
 	}
-	if (R) R.avatar = Zi, Ua();
+	if (B) B.avatar = Ja, Go();
 	else try {
-		window.localStorage.setItem("openworld-avatar-v2", Zi);
+		window.localStorage.setItem("openworld-avatar-v2", Ja);
 	} catch {}
 });
-var Xa = new l(), Za = new qe(), Z = new h(), Qa = {
+var Qo = new ue(), $o = new Ce(), Z = new S(), es = {
 	x: 0,
 	y: 0
-}, $a = null, eo = 0, to = () => !!z?.building && ["fence", "stone_path"].includes(z.buildKind);
-U.allowPrimaryDrag = () => !to();
-function no(e) {
-	Xa.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+}, ts = null, ns = 0, rs = () => !!V?.building && [
+	"fence",
+	"stone_path",
+	"irrigation_canal",
+	"wood_bridge",
+	"stone_bridge"
+].includes(V.buildKind);
+G.allowPrimaryDrag = () => !rs();
+function is(e) {
+	Po.x = e.clientX, Po.y = e.clientY, Qo.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
 }
-function ro(e) {
-	Za.setFromCamera(Xa, U.activeCamera);
-	let t = z?.movementTerrain ?? q;
-	return _r(Za.ray, t, !z?.indoors, e);
+function as(e) {
+	$o.setFromCamera(Qo, G.activeCamera);
+	let t = V?.movementTerrain ?? Vo;
+	return ci($o.ray, t, !V?.indoors, e);
 }
-B.domElement.addEventListener("pointerdown", (e) => {
-	e.button === 0 && (Pa.click(performance.now() / 1e3), Qa = {
+H.domElement.addEventListener("pointerdown", (e) => {
+	e.button === 0 && (Fo.click(performance.now() / 1e3), es = {
 		x: e.clientX,
 		y: e.clientY
-	}, $a = null, no(e), to() && X && ro(Z) && ($a = Z.clone()));
-}), B.domElement.addEventListener("pointermove", no), B.domElement.addEventListener("pointerenter", no), B.domElement.addEventListener("pointercancel", () => {
-	$a = null;
-}), B.domElement.addEventListener("pointerup", (e) => {
+	}, ts = null, is(e), rs() && X && as(Z) && (ts = Z.clone()));
+}), H.domElement.addEventListener("pointermove", is), H.domElement.addEventListener("pointerenter", is), H.domElement.addEventListener("pointercancel", () => {
+	ts = null;
+}), H.domElement.addEventListener("pointerup", (e) => {
 	if (e.button !== 0) return;
-	let t = $a;
-	if ($a = null, X && J && !X.isActing) {
-		if (no(e), Math.hypot(e.clientX - Qa.x, e.clientY - Qa.y) > 6) t && to() && ro(Z) && z?.placeLine(t, Z);
-		else if (ro(Z)) {
-			if (z?.click(Z, H)) return;
-			let e = J.beginHarvestAt(Z.x, Z.z, X.root.position.x, X.root.position.z, X.root.position.y), t = e ? new h(e.x, e.y, e.z) : Z, n = t.clone().sub(X.root.position).setY(0).normalize();
-			X.beginAction(t, e ? Gn(e.kind) : "attack"), e ? H.swing(e.x, e.y, e.z, n) : H.swing(X.root.position.x + n.x * 1.3, X.root.position.y, X.root.position.z + n.z * 1.3, n);
+	let t = ts;
+	if (ts = null, X && J && !X.isActing) {
+		if (is(e), Math.hypot(e.clientX - es.x, e.clientY - es.y) > 6) t && rs() && as(Z) && V?.placeLine(t, Z);
+		else if (as(Z)) {
+			if (V?.click(Z, W)) return;
+			let e = J.beginHarvestAt(Z.x, Z.z, X.root.position.x, X.root.position.z, X.root.position.y), t = e ? new S(e.x, e.y, e.z) : Z, n = t.clone().sub(X.root.position).setY(0).normalize();
+			X.beginAction(t, e ? Ht(e.kind) : "attack"), e ? W.swing(e.x, e.y, e.z, n) : W.swing(X.root.position.x + n.x * 1.3, X.root.position.y, X.root.position.z + n.z * 1.3, n);
 		}
 	}
 });
-var Q = /* @__PURE__ */ new Set(), io = new Or(), ao = !1, oo = !1;
+var Q = /* @__PURE__ */ new Set(), os = new yi(), ss = !1, cs = !1;
 if (window.addEventListener("keydown", (e) => {
-	if (z?.storyInput(e)) {
-		Q.clear(), oo = !1;
+	if (V?.storyInput(e)) {
+		Q.clear(), cs = !1;
 		return;
 	}
-	if (e.code === "Escape" && z && !e.repeat) {
-		z.togglePause(), Q.clear(), oo = !1;
+	if (e.code === "Escape" && V && !e.repeat) {
+		V.togglePause(), Q.clear(), cs = !1;
 		return;
 	}
 	if (document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLSelectElement || document.activeElement instanceof HTMLTextAreaElement || document.activeElement?.getAttribute("contenteditable") === "true") return;
 	let t = e.code;
-	t === "KeyK" && z && !e.repeat ? (z.toggleJournal(), Q.clear(), oo = !1) : t === "KeyM" && z && !e.repeat ? (z.toggleMap(), Q.clear(), oo = !1) : t === "KeyI" && z && !e.repeat ? (z.toggleInventory(), Q.clear(), oo = !1) : z?.paused || (t === "KeyX" && !e.repeat && z && !z.paused && (ao = !0), (t === "Space" || t.startsWith("Arrow")) && e.preventDefault(), z && !e.repeat && (t === "KeyC" && z.toggleInventory(), t === "KeyB" && z.toggleBuild(), t === "KeyH" && z.heal(), t === "KeyF" && !e.repeat && z.drinkAtWater(), /^Digit[1-9]$/.test(t) && z.useSlot(Number(t.slice(-1))), t === "KeyG" && (z.interact(), H.reset()), t === "KeyR" && !e.repeat && z.pickup()), t === "Space" && !e.repeat && (oo = !0), t === "KeyQ" && !e.repeat && (z ? z.switchHand() : U.rotateStep(Math.PI * .25)), t === "KeyE" && !e.repeat && U.rotateStep(-Math.PI * .25), t === "KeyN" && !e.repeat && !L && Sa(), t === "KeyL" && !e.repeat && !L && (la += Math.PI / 4), Q.add(t));
+	t === "KeyK" && V && !e.repeat ? (V.toggleJournal(), Q.clear(), cs = !1) : t === "KeyM" && V && !e.repeat ? (V.toggleMap(), Q.clear(), cs = !1) : t === "KeyI" && V && !e.repeat ? (V.toggleInventory(), Q.clear(), cs = !1) : V?.paused || (t === "KeyX" && !e.repeat && V && !V.paused && (ss = !0), (t === "Space" || t.startsWith("Arrow")) && e.preventDefault(), V && !e.repeat && (t === "KeyC" && V.toggleInventory(), t === "KeyB" && V.toggleBuild(), t === "KeyH" && V.heal(), t === "KeyF" && !e.repeat && V.drinkAtWater(), /^Digit[1-9]$/.test(t) && V.useSlot(Number(t.slice(-1))), t === "KeyG" && (V.interact(), W.reset()), t === "KeyR" && !e.repeat && (V.building ? V.rotateBuild() : V.pickup())), t === "Space" && !e.repeat && (cs = !0), t === "KeyQ" && !e.repeat && (V ? V.switchHand() : G.rotateStep(Math.PI * .25)), t === "KeyE" && !e.repeat && G.rotateStep(-Math.PI * .25), t === "KeyN" && !e.repeat && !z && xo(), t === "KeyL" && !e.repeat && !z && (oo += Math.PI / 4), Q.add(t));
 }), window.addEventListener("keyup", (e) => {
-	Q.delete(e.code), z?.storyRelease(e);
+	Q.delete(e.code), V?.storyRelease(e);
 }), window.addEventListener("blur", () => {
-	Q.clear(), oo = !1, z && !z.paused && z.togglePause();
-}), Yi.addEventListener("change", () => {
-	let e = Je[Yi.value];
-	e && Wa(e.id, e.defaultSeed);
-}), $i.addEventListener("click", () => {
+	Q.clear(), cs = !1, V && !V.paused && V.togglePause();
+}), Ka.addEventListener("change", () => {
+	let e = Ge[Ka.value];
+	e && Ko(e.id, e.defaultSeed);
+}), Xa.addEventListener("click", () => {
 	let e = Math.floor(1e3 + Math.random() * 89999);
-	Wa(K.id, e);
-}), document.getElementById("preview-origin")?.addEventListener("click", () => Wa("video-grove", hr)), Qi.addEventListener("change", () => {
-	let e = Number.parseInt(Qi.value, 10);
-	Number.isInteger(e) && e > 0 && e <= 2147483647 && Wa(K.id, e);
-}), ea.addEventListener("click", () => {
-	X && X.placeAt(2.4, 2.4, q);
-}), ta.hidden = U.fixedAngle, ta.addEventListener("click", () => {
-	let e = U.toggleMode() === "isometric" ? "Góc nhìn: ô vuông" : "Góc nhìn: sau nhân vật";
-	ta.textContent = e;
+	Ko(q.id, e);
+}), document.getElementById("preview-origin")?.addEventListener("click", () => Ko("video-grove", _n)), Ya.addEventListener("change", () => {
+	let e = Number.parseInt(Ya.value, 10);
+	Number.isInteger(e) && e > 0 && e <= 2147483647 && Ko(q.id, e);
+}), Za.addEventListener("click", () => {
+	X && X.placeAt(2.4, 2.4, Vo);
+}), Qa.hidden = G.fixedAngle, Qa.addEventListener("click", () => {
+	let e = G.toggleMode() === "isometric" ? "Góc nhìn: ô vuông" : "Góc nhìn: sau nhân vật";
+	Qa.textContent = e;
 	let t = document.getElementById("adventure-camera-mode");
 	t && (t.textContent = e);
-}), L && !U.fixedAngle) {
+}), z && !G.fixedAngle) {
 	let e = document.createElement("button");
-	e.id = "adventure-camera-mode", e.type = "button", e.textContent = "Góc nhìn: ô vuông", e.onclick = () => ta.click(), document.querySelector("#adventure-menu .menu-card")?.append(e);
+	e.id = "adventure-camera-mode", e.type = "button", e.textContent = "Góc nhìn: ô vuông", e.onclick = () => Qa.click(), document.querySelector("#adventure-menu .menu-card")?.append(e);
 }
 window.addEventListener("resize", () => {
-	U.resize(), ma();
+	G.resize(), fo();
 });
-var so = L && Ni.get("debug") === "1" ? new Tr(B, () => ({
-	seed: q.seed,
+var ls = z && Aa.get("debug") === "1" ? new gi(H, () => ({
+	seed: Vo.seed,
 	position: X?.root.position.toArray(),
-	hour: R?.survival.hour,
-	weather: R?.survival.weather,
-	biome: X ? q.biomeLabelAt(X.root.position.x, X.root.position.z) : "",
+	hour: B?.survival.hour,
+	weather: B?.survival.weather,
+	biome: X ? Vo.biomeLabelAt(X.root.position.x, X.root.position.z) : "",
 	quality: M.quality,
 	bloom: M.bloom,
 	activeChunks: J?.activeChunkCount,
 	pendingChunks: J?.pendingChunkCount
-}), () => !!J && J.pendingChunkCount === 0) : null, co = U.isoZoom, lo = L && br(Ni) && R ? new Cr(Ni, {
-	canvas: B.domElement,
+}), () => !!J && J.pendingChunkCount === 0) : null, us = G.isoZoom, ds = z && di(Aa) && B ? new mi(Aa, {
+	canvas: H.domElement,
 	apply: (e) => {
-		let t = Sr(e);
-		z.reviewMapAt({
+		let t = pi(e);
+		V.reviewMapAt({
 			...t,
 			y: 0
 		});
-		let n = Dr(32, innerWidth / innerHeight, Math.PI / 6, M.quality === "low").maxZoom;
-		U.resetIsometric(e.zoom === "far" ? n : Math.min(co, n), X.root.position), U.update(X.root.position, 1, q), H.reset(), N.suspend();
+		let n = vi(32, innerWidth / innerHeight, Math.PI / 6, M.quality === "low").maxZoom;
+		G.resetIsometric(e.zoom === "far" ? n : Math.min(us, n), X.root.position), G.update(X.root.position, 1, Vo), W.reset(), F.suspend();
 	},
 	pinClock: (e) => {
-		R.survival.elapsed = ((e.day - 1) * 24 + e.hour - 8) / 24 * gn, R.survival.weather = "clear", R.survival.weatherRemaining = 600;
+		B.survival.elapsed = ((e.day - 1) * 24 + e.hour - 8) / 24 * Nn, B.survival.weather = "clear", B.survival.weatherRemaining = 600;
 	},
-	ready: () => !!J && J.activeChunkCount >= 9 && J.pendingChunkCount === 0 && !z?.mapReviewStats.flowers.pending,
+	ready: () => !!J && J.activeChunkCount >= 9 && J.pendingChunkCount === 0 && !V?.mapReviewStats.flowers.pending,
 	metadata: () => ({
 		build: document.querySelector("script[src*=\"/openworld/openworld.js\"]")?.getAttribute("src"),
-		seed: q.seed,
-		generation: R.worldGeneration,
+		seed: Vo.seed,
+		generation: B.worldGeneration,
 		position: X?.root.position.toArray(),
-		hour: R.survival.hour,
-		day: R.survival.day,
-		weather: R.survival.weather,
-		zoom: U.isoZoom,
-		yaw: U.yaw,
+		hour: B.survival.hour,
+		day: B.survival.day,
+		weather: B.survival.weather,
+		zoom: G.isoZoom,
+		yaw: G.yaw,
 		viewport: [innerWidth, innerHeight],
-		logicalPixels: [B.domElement.width, B.domElement.height],
+		logicalPixels: [H.domElement.width, H.domElement.height],
 		settings: { ...M },
 		chunks: {
 			active: J?.activeChunkCount,
 			pending: J?.pendingChunkCount
 		},
-		visuals: z?.mapReviewStats
+		visuals: V?.mapReviewStats
 	})
 }) : null;
-lo && (B.debug.onShaderError = (e, t, n, r) => {
+ds && (H.debug.onShaderError = (e, t, n, r) => {
 	let i = {
 		program: e.getProgramInfoLog(t),
 		vertex: e.getShaderInfoLog(n),
 		fragment: e.getShaderInfoLog(r)
 	};
-	console.error("Map review shader error", i), lo.shaderError(i);
+	console.error("Map review shader error", i), ds.shaderError(i);
 });
-var uo = new l(), fo = new l(), po = new h(), mo = new h();
-document.addEventListener("visibilitychange", () => N.suspend());
-var ho = 0, go = 0, _o = 0, vo = 0, yo = 0, bo = 0, xo = performance.now(), $ = {
+var fs = new ue(), ps = new ue(), ms = new S(), hs = new S();
+document.addEventListener("visibilitychange", () => F.suspend());
+var gs = 0, _s = 0, vs = 0, ys = 0, bs = 0, xs = 0, Ss = performance.now(), $ = {
 	frames: 0,
 	ms: 0,
 	maxMs: 0,
@@ -6993,12 +7849,12 @@ var ho = 0, go = 0, _o = 0, vo = 0, yo = 0, bo = 0, xo = performance.now(), $ = 
 	maxRender: 0,
 	waitSpikes: 0,
 	regions: /* @__PURE__ */ new Set()
-}, So = document.createElement("output");
-So.id = "performance-trip", So.hidden = Ni.get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(So);
-var Co = [], wo = 0, To = document.createElement("output");
-To.id = "performance-readout", To.hidden = new URLSearchParams(location.search).get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(To);
-var Eo = document.createElement("output");
-if (Eo.id = "forest-performance-capture", Eo.hidden = Ni.get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(Eo), Ni.get("debug") === "1") {
+}, Cs = document.createElement("output");
+Cs.id = "performance-trip", Cs.hidden = Aa.get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(Cs);
+var ws = [], Ts = 0, Es = document.createElement("output");
+Es.id = "performance-readout", Es.hidden = new URLSearchParams(location.search).get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(Es);
+var Ds = document.createElement("output");
+if (Ds.id = "forest-performance-capture", Ds.hidden = Aa.get("debug") !== "1", document.querySelector("#adventure-menu .menu-card")?.append(Ds), Aa.get("debug") === "1") {
 	let e = document.createElement("select");
 	e.setAttribute("aria-label", "Cảnh đo hiệu năng");
 	for (let t of [
@@ -7018,122 +7874,124 @@ if (Eo.id = "forest-performance-capture", Eo.hidden = Ni.get("debug") !== "1", d
 	document.querySelector("#adventure-menu .menu-card")?.append(e);
 	let t = document.createElement("button");
 	t.id = "reset-performance", t.textContent = "Đo lại hiệu năng", t.onclick = () => {
-		N.start(e.value, {
+		F.start(e.value, {
 			build: document.querySelector("script[src*=\"/openworld/openworld.js\"]")?.getAttribute("src"),
-			canvasPixels: [B.domElement.width, B.domElement.height],
+			canvasPixels: [H.domElement.width, H.domElement.height],
 			browser: navigator.userAgent,
 			cpuThreads: navigator.hardwareConcurrency,
-			seed: q.seed,
-			generation: R?.worldGeneration,
+			seed: Vo.seed,
+			generation: B?.worldGeneration,
 			viewport: [innerWidth, innerHeight],
 			pixelRatio: devicePixelRatio,
 			settings: { ...M }
-		}), Co.length = 0, wo = 0, $.frames = $.ms = $.maxMs = $.over33 = $.maxCpu = $.maxRender = $.waitSpikes = 0, $.regions.clear(), So.textContent = "", To.textContent = "Đang chờ lượt đo mới";
+		}), ws.length = 0, Ts = 0, $.frames = $.ms = $.maxMs = $.over33 = $.maxCpu = $.maxRender = $.waitSpikes = 0, $.regions.clear(), Cs.textContent = "", Es.textContent = "Đang chờ lượt đo mới";
 	}, document.querySelector("#adventure-menu .menu-card")?.append(t);
 }
-var Do = 0, Oo = 0, ko = 60, Ao = R?.indoors ?? !1, jo = 0, Mo = ca, No = 0, Po = 0, Fo = 0, Io = !0;
-function Lo(t) {
-	requestAnimationFrame(Lo), lo?.beforeFrame();
-	let n = performance.now();
-	if (B.info.reset(), (!L || !z?.hasStarted || z.paused || document.hidden) && N.suspend(), Eo.textContent !== N.status && (Eo.textContent = N.status), To.hidden = Ni.get("debug") !== "1" && !M.showFps, document.hidden || z?.paused && J?.pendingChunkCount === 0 && t - ho < 100) {
-		xo = t;
+var Os = 0, ks = 0, As = 60, js = B?.indoors ?? !1, Ms = 0, Ns = ao, Ps = 0, Fs = 0, Is = 0, Ls = !0;
+function Rs(e) {
+	requestAnimationFrame(Rs), ds?.beforeFrame();
+	let t = performance.now();
+	if (H.info.reset(), (!z || !V?.hasStarted || V.paused || document.hidden) && F.suspend(), Ds.textContent !== F.status && (Ds.textContent = F.status), Es.hidden = Aa.get("debug") !== "1" && !M.showFps, document.hidden || V?.paused && J?.pendingChunkCount === 0 && e - gs < 100) {
+		Ss = e;
 		return;
 	}
-	ho = t;
-	let r = t - xo;
-	if (L && z?.hasStarted && !z.paused && !document.hidden && (N.frame({
-		ms: r,
-		cpu: _o,
-		render: vo,
-		calls: yo,
-		triangles: bo,
-		geometries: B.info.memory.geometries,
-		textures: B.info.memory.textures
-	}), $.frames++, $.ms += r, $.maxMs = Math.max($.maxMs, r), $.maxCpu = Math.max($.maxCpu, _o), $.maxRender = Math.max($.maxRender, vo), r > 33 && ($.over33++, _o + vo < 16 && $.waitSpikes++), X && !z.indoors && $.regions.add(Math.floor(X.root.position.x / 28) + "," + Math.floor(X.root.position.z / 28)), Co.push(r), Co.length > 600 && Co.shift(), ++wo % 60 == 0)) {
-		So.textContent = "Toàn lượt đo: " + $.frames + " khung · " + $.regions.size + " vùng đã đi qua · " + Math.round($.frames * 1e3 / $.ms) + " FPS TB · lớn nhất " + $.maxMs.toFixed(1) + " ms · " + $.over33 + " khung >33 ms · CPU max " + $.maxCpu.toFixed(1) + " ms · render max " + $.maxRender.toFixed(1) + " ms · " + $.waitSpikes + " khoảng chờ dài với công việc <16 ms";
-		let e = [...Co].sort((e, t) => e - t);
-		To.textContent = "Khung hình thực: " + Math.round(1e3 * Co.length / Co.reduce((e, t) => e + t, 0)) + " FPS TB · trung vị " + Math.round(1e3 / (e[Math.floor(e.length * .5)] || 16.7)) + " FPS · p95 " + e[Math.floor(e.length * .95)].toFixed(1) + " ms · lớn nhất " + e.at(-1).toFixed(1) + " ms · " + Co.length + " mẫu · CPU " + _o.toFixed(1) + " ms · render " + vo.toFixed(1) + " ms · " + yo + " lệnh vẽ";
+	gs = e;
+	let n = e - Ss;
+	if (z && V?.hasStarted && !V.paused && !document.hidden && (F.frame({
+		ms: n,
+		cpu: vs,
+		render: ys,
+		calls: bs,
+		triangles: xs,
+		geometries: H.info.memory.geometries,
+		textures: H.info.memory.textures
+	}), $.frames++, $.ms += n, $.maxMs = Math.max($.maxMs, n), $.maxCpu = Math.max($.maxCpu, vs), $.maxRender = Math.max($.maxRender, ys), n > 33 && ($.over33++, vs + ys < 16 && $.waitSpikes++), X && !V.indoors && $.regions.add(Math.floor(X.root.position.x / 28) + "," + Math.floor(X.root.position.z / 28)), ws.push(n), ws.length > 600 && ws.shift(), ++Ts % 60 == 0)) {
+		Cs.textContent = "Toàn lượt đo: " + $.frames + " khung · " + $.regions.size + " vùng đã đi qua · " + Math.round($.frames * 1e3 / $.ms) + " FPS TB · lớn nhất " + $.maxMs.toFixed(1) + " ms · " + $.over33 + " khung >33 ms · CPU max " + $.maxCpu.toFixed(1) + " ms · render max " + $.maxRender.toFixed(1) + " ms · " + $.waitSpikes + " khoảng chờ dài với công việc <16 ms";
+		let e = [...ws].sort((e, t) => e - t);
+		Es.textContent = "Khung hình thực: " + Math.round(1e3 * ws.length / ws.reduce((e, t) => e + t, 0)) + " FPS TB · trung vị " + Math.round(1e3 / (e[Math.floor(e.length * .5)] || 16.7)) + " FPS · p95 " + e[Math.floor(e.length * .95)].toFixed(1) + " ms · lớn nhất " + e.at(-1).toFixed(1) + " ms · " + ws.length + " mẫu · CPU " + vs.toFixed(1) + " ms · render " + ys.toFixed(1) + " ms · " + bs + " lệnh vẽ";
 	}
-	let i = Math.min(.05, r / 1e3);
-	if (M.quality === "low" && pa !== .75) pa = .75, ma();
-	else if (M.quality === "high" && !z?.paused && !lo && (No += Math.min(100, r), Po++, No >= 2400)) {
-		let e = No / Po;
-		Fo = e < 20 ? Fo + 1 : 0;
-		let t = e > 30 ? Math.max(.75, pa - .125) : Fo >= 3 ? Math.min(1, pa + .125) : pa;
-		t !== pa && (pa = t, ma(), Fo = 0), No = Po = 0;
+	let r = Math.min(.05, n / 1e3);
+	if (M.quality === "low" && uo !== .75) uo = .75, fo();
+	else if (M.quality === "high" && !V?.paused && !ds && (Ps += Math.min(100, n), Fs++, Ps >= 2400)) {
+		let e = Ps / Fs;
+		Is = e < 20 ? Is + 1 : 0;
+		let t = e > 30 ? Math.max(.75, uo - .125) : Is >= 3 ? Math.min(1, uo + .125) : uo;
+		t !== uo && (uo = t, fo(), Is = 0), Ps = Fs = 0;
 	}
-	let a = z ? z.simulationDelta(i) : i;
-	xo = t, Do += Math.max(0, r) / 1e3, Oo++, Do >= .4 && (ko = Math.round(Oo / Do), Do = 0, Oo = 0);
-	let o = 0, s = 0;
-	(Q.has("KeyW") || Q.has("ArrowUp")) && (s += 1), (Q.has("KeyS") || Q.has("ArrowDown")) && --s, (Q.has("KeyA") || Q.has("ArrowLeft")) && (o += 1), (Q.has("KeyD") || Q.has("ArrowRight")) && --o;
-	let c = io.sample(L ? navigator.getGamepads?.().find((e) => e?.connected) ?? null : null);
-	if (o += c.x, s += c.z, !z?.magicPad(c)) for (let e of c.pressed) z?.inventoryPad(e) || (e === 9 && z?.togglePause(), e === 8 && z?.toggleInventory(), e === 5 && z?.toggleMap(), z?.paused || (e === 0 && (oo = !0), e === 1 && (ao = !0), e === 2 && z?.interact(), e === 3 && z?.pickup(), e === 7 && z?.gamepadAction(H)));
-	c.look && z && !z.paused && U.rotateStep(-c.look * a), uo.set(o, s), uo.lengthSq() > 1 && uo.normalize();
-	let l = Q.has("ShiftLeft") || Q.has("ShiftRight") || c.sprint;
+	let i = V ? V.simulationDelta(r) : r;
+	Ss = e, Os += Math.max(0, n) / 1e3, ks++, Os >= .4 && (As = Math.round(ks / Os), Os = 0, ks = 0);
+	let a = 0, o = 0;
+	(Q.has("KeyW") || Q.has("ArrowUp")) && (o += 1), (Q.has("KeyS") || Q.has("ArrowDown")) && --o, (Q.has("KeyA") || Q.has("ArrowLeft")) && (a += 1), (Q.has("KeyD") || Q.has("ArrowRight")) && --a;
+	let s = os.sample(z ? navigator.getGamepads?.().find((e) => e?.connected) ?? null : null);
+	if (a += s.x, o += s.z, !V?.magicPad(s)) for (let e of s.pressed) V?.inventoryPad(e) || (e === 9 && V?.togglePause(), e === 8 && V?.toggleInventory(), e === 5 && V?.toggleMap(), V?.paused || (e === 0 && (cs = !0), e === 1 && (ss = !0), e === 2 && V?.interact(), e === 3 && V?.pickup(), e === 7 && V?.gamepadAction(W)));
+	s.look && V && !V.paused && G.rotateStep(-s.look * i), fs.set(a, o), fs.lengthSq() > 1 && fs.normalize();
+	let c = Q.has("ShiftLeft") || Q.has("ShiftRight") || s.sprint;
 	if (X && J && Y) {
-		let n = z?.indoors ?? !1, r = z?.movementTerrain ?? q;
-		if (!n) {
-			let e = Dr(U.isoZoom, innerWidth / innerHeight, U.pitch, M.quality === "low");
-			L && (U.maxIsoZoom = e.maxZoom, U.isoZoom > e.maxZoom && (U.isoZoom = e.maxZoom, U.resize())), J.viewRadius = L ? e.radius : Math.min(4, Math.max(2, Math.ceil(Math.max(U.isoZoom / Math.sin(U.pitch), U.isoZoom * innerWidth / innerHeight) * 1.15 / 28) + 1)), J.update(X.root.position.x, X.root.position.z);
+		let t = V?.indoors ?? !1, n = V?.movementTerrain ?? Vo;
+		if (!t) {
+			let e = vi(G.isoZoom, innerWidth / innerHeight, G.pitch, M.quality === "low");
+			z && (G.maxIsoZoom = e.maxZoom, G.isoZoom > e.maxZoom && (G.isoZoom = e.maxZoom, G.resize())), J.viewRadius = z ? e.radius : Math.min(4, Math.max(2, Math.ceil(Math.max(G.isoZoom / Math.sin(G.pitch), G.isoZoom * innerWidth / innerHeight) * 1.15 / 28) + 1)), J.update(X.root.position.x, X.root.position.z);
 		}
-		if (Ba && z) {
-			let e = n || J.activeChunkCount >= 9, t = I("play-adventure"), r = I("new-adventure"), i = Bi || !!qa(Hi);
-			t.disabled = Gi || !e || !i && !Ka, r.disabled = !e || i, e ? (Ba = !1, R.dead || (t.textContent = Gi ? "Bản lưu không đọc được" : i ? "Chơi tiếp" : Ka ? "Bắt đầu thế giới mới" : "Chưa có bản lưu", r.textContent = i ? "Xóa ô để tạo mới" : "Chơi mới")) : R.dead || (t.textContent = "Đang vào khu rừng…", r.textContent = "Đang chuẩn bị…");
+		if (Ho && V) {
+			let e = t || J.activeChunkCount >= 9, n = R("play-adventure"), r = R("new-adventure"), i = La || !!Yo(za);
+			n.disabled = Ha || !e || !i && !Jo, r.disabled = !e || i, e ? (Ho = !1, B.dead || (n.textContent = Ha ? "Bản lưu không đọc được" : i ? "Chơi tiếp" : Jo ? "Bắt đầu thế giới mới" : "Chưa có bản lưu", r.textContent = i ? "Xóa ô để tạo mới" : "Chơi mới")) : B.dead || (n.textContent = "Đang vào khu rừng…", r.textContent = "Đang chuẩn bị…");
 		}
-		J.root.visible = !n, Y.group.visible = !n, Ra.visible = !n, ka.visible = !n, n !== Ao && (H.reset(), U.impact.reset(), U.update(X.root.position, 1, r), Ao = n);
-		let o = [...n ? [] : J.getNearbyColliders(X.root.position.x, X.root.position.z, 6), ...z?.getColliders() ?? []];
-		z?.steer(uo, U.yaw, a, H) && (oo = !0), ao && R && !z?.paused && !X.isSwimming && R.tryDodge(uo.lengthSq() > .01), ao = !1, R && (X.equippedWeapon = R.survival.weaponVisual, X.movementFactor = R.survival.moveFactor * R.dodge.multiplier, X.bodyArmor = !!R.survival.bodyItem, X.armorVisual = Object.fromEntries(R.survival.armorItems.map((e) => [j[e.id].slot, e.id]))), a > 0 && X.update(a, uo, U.yaw, l && (!R || R.survival.canSprint), oo && !z?.paused, r, o, R?.chapter.inFloatingGrove(X.root.position.x, X.root.position.z) ? 1.5 : 1), oo = !1;
-		let s = X.root.position.x, c = X.root.position.z, u = t * .001;
-		d(u), e(s, c), at(u), le(K.terrain.waterLevel, !n), H.trackPlayer(X.root.position, X.grounded || X.isSwimming, X.isWading, K.terrain.waterLevel), Ra.position.set(s, K.terrain.waterLevel + Math.sin(u * 1.4) * .03, c);
-		let f = K.atmosphere.sunPosition, m = R?.survival.sunlight ?? 1, h = R ? (R.survival.hour - 6) / 24 * Math.PI * 2 : U.yaw + Math.PI + la - Math.PI / 3, g = Math.hypot(f[0], f[2]);
-		G.position.set(s + (R ? Math.cos(h) : Math.sin(h)) * g, X.root.position.y + (R ? Math.max(.08, m) * g : f[1]), c + (R ? Math.sin(h) : Math.cos(h)) * g), G.target.position.copy(X.root.position), G.target.updateMatrixWorld(), Y.crystalMesh.position.y = 1.65 + Math.sin(u * 2.2) * .14, Y.crystalMesh.rotation.y = u * .9, Y.crystalCapMesh.position.y = 3.2 + Math.sin(u * 2.2 + .8) * .1, Y.crystalCapMesh.rotation.y = -u * .35, Y.crystalLight.intensity = 4 + Math.sin(u * 3.5) * .6, Y.crystalGlow.position.y = Y.crystalMesh.position.y, Y.crystalGlow.material.opacity = .4 + Math.sin(u * 2.2) * .08 + W * .2, W = O.damp(W, R ? 1 - O.smoothstep(m, -.15, .22) : _a === 0 ? 0 : 1, R ? .6 : 3, a), va = O.damp(va, R && R.survival.weather !== "clear" ? 1 : 0, .25, a), ya = O.damp(ya, +!!["rain", "snow"].includes(R?.survival.weather ?? ""), .4, a), R && (ga.root.visible = ya > .01, ga.root.material.opacity = .32 * ya);
-		let _ = K.atmosphere;
-		if (G.intensity = O.lerp(_.sunIntensity, .24, W) * (1 - va * .55), n && (G.intensity = 0), G.color.set(_.sunColor).lerp(xa.set("#ffc18a"), R ? Math.max(0, 1 - Math.abs(m) * 3) * (1 - W) : 0), Ca.intensity = O.lerp(_.hemiIntensity, .38, W), n && (Ca.intensity = 1.1), Ca.color.set(_.hemiSky).lerp(xa.set("#617dac"), W), Oa.color.setRGB(1, 1, 1).lerp(xa.set("#172432"), W), Oa.color.multiplyScalar(1 - va * .22), xa.set(_.fogColor).lerp(ba, W), n && xa.set("#0c1113"), V.background.copy(xa), V.fog.color.copy(xa), Y.crystalLight.intensity *= 1 + W * 2, dn.value += a, $n.value = n || M.quality === "low" ? 0 : va, te.value = R?.survival.weather === "rain" ? 1.8 : R?.survival.weather === "snow" ? 1.3 : .8, ga.snow = R?.survival.weather === "snow", ga.root.material.color.set(ga.snow ? "#f2f5ff" : "#a1c4dc"), ga.update(a, X.root.position), n && (ga.root.visible = !1), R) {
-			let e = jr(R.survival.hour);
-			Na("#" + e.top.getHexString(), "#" + e.bottom.getHexString()), G.color.copy(e.sun), G.intensity = n ? 0 : e.sunI * (1 - va * .45), Ca.intensity = z?.cave.active ? .28 + M.caveBrightness * .7 : n ? 1.1 : e.hemiI * 1.18, xa.copy(n ? new ve("#0c1113") : e.fog), V.background.copy(xa), V.fog.color.copy(xa);
-			let t = V.fog;
-			t.near = n ? 120 : 60 + (J.viewRadius - .8) * 14, t.far = n ? 260 : 60 + J.viewRadius * 21, !n && R.survival.weather === "fog" && (t.near = Math.min(50, t.near), t.far = Math.min(85, t.far)), Aa.material.opacity = W * .8, ja.visible = W > .5, ja.position.set(-Math.cos(h) * 170, 90, -Math.sin(h) * 170), ja.lookAt(0, 0, 0), Ma.update(a, X.root.position, W, n, R.structures);
+		J.root.visible = !t, Y.group.visible = !t, zo.visible = !t, Oo.visible = !t, t !== js && (W.reset(), G.impact.reset(), G.update(X.root.position, 1, n), js = t);
+		let a = [...t ? [] : J.getNearbyColliders(X.root.position.x, X.root.position.z, 6), ...V?.getColliders() ?? []];
+		V?.steer(fs, G.yaw, i, W) && (cs = !0), ss && B && !V?.paused && !X.isSwimming && B.tryDodge(fs.lengthSq() > .01), ss = !1, B && (X.equippedWeapon = B.survival.weaponVisual, X.movementFactor = B.survival.moveFactor * B.dodge.multiplier, X.bodyArmor = !!B.survival.bodyItem, X.armorVisual = Object.fromEntries(B.survival.armorItems.map((e) => [P[e.id].slot, e.id]))), i > 0 && X.update(i, fs, G.yaw, c && (!B || B.survival.canSprint), cs && !V?.paused, n, a, B?.chapter.inFloatingGrove(X.root.position.x, X.root.position.z) ? 1.5 : 1), cs = !1;
+		let o = X.root.position.x, s = X.root.position.z, l = e * .001;
+		ce(l), Ue(o, s), $r(l), oe(q.terrain.waterLevel, !t), W.trackPlayer(X.root.position, X.grounded || X.isSwimming, X.isWading, q.terrain.waterLevel), zo.position.set(o, q.terrain.waterLevel + Math.sin(l * 1.4) * .03, s);
+		let u = q.atmosphere.sunPosition, d = B?.survival.sunlight ?? 1, f = B ? (B.survival.hour - 6) / 24 * Math.PI * 2 : G.yaw + Math.PI + oo - Math.PI / 3, p = Math.hypot(u[0], u[2]);
+		K.position.set(o + (B ? Math.cos(f) : Math.sin(f)) * p, X.root.position.y + (B ? Math.max(.08, d) * p : u[1]), s + (B ? Math.sin(f) : Math.cos(f)) * p), K.target.position.copy(X.root.position), K.target.updateMatrixWorld(), Y.crystalMesh.position.y = 1.65 + Math.sin(l * 2.2) * .14, Y.crystalMesh.rotation.y = l * .9, Y.crystalCapMesh.position.y = 3.2 + Math.sin(l * 2.2 + .8) * .1, Y.crystalCapMesh.rotation.y = -l * .35, Y.crystalLight.intensity = 4 + Math.sin(l * 3.5) * .6, Y.crystalGlow.position.y = Y.crystalMesh.position.y, Y.crystalGlow.material.opacity = .4 + Math.sin(l * 2.2) * .08 + go * .2, go = O.damp(go, B ? 1 - O.smoothstep(d, -.15, .22) : ho === 0 ? 0 : 1, B ? .6 : 3, i), _o = O.damp(_o, B && B.survival.weather !== "clear" ? 1 : 0, .25, i), vo = O.damp(vo, +!!["rain", "snow"].includes(B?.survival.weather ?? ""), .4, i), B && (mo.root.visible = vo > .01, mo.root.material.opacity = .32 * vo);
+		let h = q.atmosphere;
+		if (K.intensity = O.lerp(h.sunIntensity, .24, go) * (1 - _o * .55), t && (K.intensity = 0), K.color.set(h.sunColor).lerp(bo.set("#ffc18a"), B ? Math.max(0, 1 - Math.abs(d) * 3) * (1 - go) : 0), So.intensity = O.lerp(h.hemiIntensity, .38, go), t && (So.intensity = 1.1), So.color.set(h.hemiSky).lerp(bo.set("#617dac"), go), Do.color.setRGB(1, 1, 1).lerp(bo.set("#172432"), go), Do.color.multiplyScalar(1 - _o * .22), bo.set(h.fogColor).lerp(yo, go), t && bo.set("#0c1113"), U.background.copy(bo), U.fog.color.copy(bo), Y.crystalLight.intensity *= 1 + go * 2, Gt.value += i, ft.value = t || M.quality === "low" ? 0 : _o, ve.value = B?.survival.weather === "rain" ? 1.8 : B?.survival.weather === "snow" ? 1.3 : .8, mo.snow = B?.survival.weather === "snow", mo.root.material.color.set(mo.snow ? "#f2f5ff" : "#a1c4dc"), mo.update(i, X.root.position), t && (mo.root.visible = !1), B) {
+			let e = Si(B.survival.hour);
+			Mo("#" + e.top.getHexString(), "#" + e.bottom.getHexString()), K.color.copy(e.sun), K.intensity = t ? 0 : e.sunI * (1 - _o * .45), So.intensity = V?.cave.active ? .28 + M.caveBrightness * .7 : t ? 1.1 : e.hemiI * 1.18, bo.copy(t ? new Re("#0c1113") : e.fog), U.background.copy(bo), U.fog.color.copy(bo);
+			let n = U.fog;
+			n.near = t ? 120 : 60 + (J.viewRadius - .8) * 14, n.far = t ? 260 : 60 + J.viewRadius * 21, !t && B.survival.weather === "fog" && (n.near = Math.min(50, n.near), n.far = Math.min(85, n.far)), ko.material.opacity = go * .8, Ao.visible = go > .5, Ao.position.set(-Math.cos(f) * 170, 90, -Math.sin(f) * 170), Ao.lookAt(0, 0, 0), jo.update(i, X.root.position, go, t, B.structures);
 		}
-		U.update(X.root.position, i, r), wa.position.copy(G.position), wa.target.position.copy(X.root.position), wa.target.updateMatrixWorld(), wa.intensity = O.lerp(1.35, .3, W), n && (wa.intensity = 1.2), X.faceCamera(U.activeCamera), p(U.activeCamera, X.root.position, B.getDrawingBufferSize(fo)), n || J.faceCamera(U.activeCamera);
-		for (let e of J.updateActions(n ? 0 : a, (e) => {
-			if (!R) return !0;
-			let t = R.harvestHit(e.id, e.kind, e);
-			return Ha(t.text), t.completed || (H.impact(e.x, e.y, e.z, e.kind), U.impact.trigger(.06), X.pauseOnImpact(), Ua()), t.completed;
-		})) H.impact(e.x, e.y, e.z, e.kind), U.impact.trigger(e.kind === "boulder" || e.kind === "ruin_pillar" ? .1 : .065), X.pauseOnImpact(), R || Ha(e.rewardText), Ua();
-		if (z?.update(a, X, U.activeCamera, H, U, i), R?.regrown.length) {
-			for (let e of R.regrown.splice(0)) J.regrow(e.id, e.x, e.z), R.removed.delete(e.id);
-			Ua();
+		G.update(X.root.position, r, n), Co.position.copy(K.position), Co.target.position.copy(X.root.position), Co.target.updateMatrixWorld(), Co.intensity = O.lerp(1.35, .3, go), t && (Co.intensity = 1.2), X.faceCamera(G.activeCamera), ze(G.activeCamera, X.root.position, H.getDrawingBufferSize(ps)), t || J.faceCamera(G.activeCamera);
+		for (let e of J.updateActions(t ? 0 : i, (e) => {
+			if (!B) return !0;
+			let t = B.harvestHit(e.id, e.kind, e);
+			return Wo(t.text), t.completed || (W.impact(e.x, e.y, e.z, e.kind), G.impact.trigger(.06), X.pauseOnImpact(), Go()), t.completed;
+		})) W.impact(e.x, e.y, e.z, e.kind), G.impact.trigger(e.kind === "boulder" || e.kind === "ruin_pillar" ? .1 : .065), X.pauseOnImpact(), B || Wo(e.rewardText), Go();
+		if (V?.update(i, X, G.activeCamera, W, G, r), B?.regrown.length) {
+			for (let e of B.regrown.splice(0)) J.regrow(e.id, e.x, e.z), B.removed.delete(e.id);
+			Go();
 		}
-		mo.copy(Y.group.position), mo.y += Y.crystalMesh.position.y, H.update(z?.paused ? 0 : i, U.activeCamera, mo), (t >= jo || ca !== Mo) && (jo = t + 250, Mo = ca, n || b(J.root, ca), z && b(z.root, ca), z && n && b(z.interior.root, ca)), b(X.root, ca), po.copy(wa.position).sub(wa.target.position).normalize();
-		let v = O.lerp(.26, 0, W);
-		if (n || J.updateSpriteShadows(po, v), X.updateSpriteShadow(po, v), !Fa || z?.paused || R?.dead) Be(null), Pa.hide(), eo = 0;
-		else if (t >= eo) {
-			if (eo = t + 1e3 / 30, ro(Z)) {
-				let { gx: e, gz: i } = r.worldToGrid(Z.x, Z.z), a = r.preset.tileSize, o = (e + .5) * a, s = (i + .5) * a, c = r.heightAt(o, s), l = z?.pointerAt(Z), u = n ? null : J.hoverAt(Z.x, Z.z);
-				Be(l?.target ?? u);
+		hs.copy(Y.group.position), hs.y += Y.crystalMesh.position.y, W.update(V?.paused ? 0 : r, G.activeCamera, hs), (e >= Ms || ao !== Ns) && (Ms = e + 250, Ns = ao, t || C(J.root, ao), V && C(V.root, ao), V && t && C(V.interior.root, ao)), C(X.root, ao), ms.copy(Co.position).sub(Co.target.position).normalize();
+		let g = O.lerp(.26, 0, go);
+		if (t || J.updateSpriteShadows(ms, g), X.updateSpriteShadow(ms, g), !Io || V?.paused || B?.dead) V?.updateBuildPreview(null), m(null), Fo.hide(), No.show(null, 0, 0), ns = 0;
+		else if (e >= ns) {
+			if (ns = e + 1e3 / 30, V?.updateBuildPreview(null), as(Z)) {
+				let { gx: r, gz: i } = n.worldToGrid(Z.x, Z.z), a = n.preset.tileSize, o = (r + .5) * a, s = (i + .5) * a, c = n.heightAt(o, s);
+				No.show(B && !V?.building ? oi(B, Z) : null, Po.x, Po.y);
+				let l = V?.pointerAt(Z), u = t ? null : J.hoverAt(Z.x, Z.z);
+				m(l?.target ?? u);
 				let d = l?.state ?? (u ? "harvest" : "move"), f = {
 					x: o,
 					y: c,
 					z: s
 				};
-				z?.building ? d = z.session.canBuild(f, X.root.position, z.world, z.buildKind) ? "build" : "blocked" : l?.target ? (f.x = l.target.x, f.z = l.target.z, f.y = r.heightAt(f.x, f.z)) : u && (f.x = u.x, f.z = u.z, f.y = r.heightAt(u.x, u.z)), !n && f.y < r.waterLevelAt(f.x, f.z) && (f.y = r.waterLevelAt(f.x, f.z), d === "move" && (d = "water")), Pa.update(f, d, !0, t / 1e3, B.domElement.height * Math.abs(U.activeCamera.projectionMatrix.elements[5]) * .5);
-			} else Be(null), Pa.hide();
+				V?.building || V?.arrangingInterior ? (t && (f.x = Z.x, f.z = Z.z), d = V.updateBuildPreview(f) ? "build" : "blocked") : l?.target ? (f.x = l.target.x, f.z = l.target.z, f.y = n.heightAt(f.x, f.z)) : u && (f.x = u.x, f.z = u.z, f.y = n.heightAt(u.x, u.z)), !t && f.y < n.waterLevelAt(f.x, f.z) && (f.y = n.waterLevelAt(f.x, f.z), d === "move" && (d = "water")), Fo.update(f, d, !0, e / 1e3, H.domElement.height * Math.abs(G.activeCamera.projectionMatrix.elements[5]) * .5);
+			} else m(null), Fo.hide(), No.show(null, 0, 0);
 		}
-		let y = X.root.position;
-		document.documentElement.style.setProperty("--health-vignette", String(R ? Math.max(0, (40 - R.hp) / 70) : 0)), document.documentElement.style.setProperty("--rot-vignette", String(R?.chapter.fogWarning(X.root.position) ?? 0));
-		let ee = q.biomeLabelAt(y.x, y.z), x = J.generator.distribution.labelAt(y.x, y.z), S = X.grounded ? X.isSwimming ? "Bơi" : X.isWading ? "Lội nước" : X.speed > .4 ? X.isSprinting ? "Chạy nhanh" : "Đi bộ" : "Đứng yên" : "Nhảy";
-		ua.textContent = `FPS: ${ko} · Chunks: ${J.activeChunkCount}${J.pendingChunkCount ? ` (+${J.pendingChunkCount} đang tải)` : ""} · ${ee} / ${x} · ${S} · (${y.x.toFixed(1)}, ${y.y.toFixed(1)}, ${y.z.toFixed(1)})`;
+		let _ = X.root.position;
+		document.documentElement.style.setProperty("--health-vignette", String(B ? Math.max(0, (40 - B.hp) / 70) : 0)), document.documentElement.style.setProperty("--rot-vignette", String(B?.chapter.fogWarning(X.root.position) ?? 0));
+		let v = Vo.biomeLabelAt(_.x, _.z), y = J.generator.distribution.labelAt(_.x, _.z), b = X.grounded ? X.isSwimming ? "Bơi" : X.isWading ? "Lội nước" : X.speed > .4 ? X.isSprinting ? "Chạy nhanh" : "Đi bộ" : "Đứng yên" : "Nhảy";
+		so.textContent = `FPS: ${As} · Chunks: ${J.activeChunkCount}${J.pendingChunkCount ? ` (+${J.pendingChunkCount} đang tải)` : ""} · ${v} / ${y} · ${b} · (${_.x.toFixed(1)}, ${_.y.toFixed(1)}, ${_.z.toFixed(1)})`;
 	}
-	let u = U.activeCamera, f = M.quality !== "low" && !z?.indoors;
-	f !== Io && (B.shadowMap.enabled = f, Io = f, B.shadowMap.needsUpdate = f), go += i, f && go >= .2 && (B.shadowMap.needsUpdate = !0, go = 0);
-	let m = performance.now();
-	_o = m - n, ha.setEffects(M.bloom && M.quality !== "low", !!R?.story.dream.active, m), ha.begin(B);
-	let h = V.background, g = u.layers.mask, _ = V.matrixWorldAutoUpdate, v = u.matrixWorldAutoUpdate;
+	let l = G.activeCamera, u = M.quality !== "low" && !V?.indoors;
+	u !== Ls && (H.shadowMap.enabled = u, Ls = u, H.shadowMap.needsUpdate = u), _s += r, u && _s >= .2 && (H.shadowMap.needsUpdate = !0, _s = 0);
+	let d = performance.now();
+	vs = d - t, po.setEffects(M.bloom && M.quality !== "low", !!B?.story.dream.active, d), po.begin(H);
+	let f = U.background, p = l.layers.mask, h = U.matrixWorldAutoUpdate, g = l.matrixWorldAutoUpdate;
 	try {
-		u.layers.set(0), B.autoClear = !0, B.render(V, u), u.layers.set(1), B.autoClear = !1, V.background = null, V.matrixWorldAutoUpdate = !1, u.matrixWorldAutoUpdate = !1, B.render(V, u);
+		l.layers.set(0), H.autoClear = !0, H.render(U, l), l.layers.set(1), H.autoClear = !1, U.background = null, U.matrixWorldAutoUpdate = !1, l.matrixWorldAutoUpdate = !1, H.render(U, l);
 	} finally {
-		V.background = h, u.layers.mask = g, V.matrixWorldAutoUpdate = _, u.matrixWorldAutoUpdate = v;
+		U.background = f, l.layers.mask = p, U.matrixWorldAutoUpdate = h, l.matrixWorldAutoUpdate = g;
 	}
-	ha.present(B), vo = performance.now() - m, yo = B.info.render.calls, bo = B.info.render.triangles, so?.afterRender(), lo?.afterRender();
+	po.present(H), ys = performance.now() - d, bs = H.info.render.calls, xs = H.info.render.triangles, ls?.afterRender(), ds?.afterRender();
 }
-requestAnimationFrame(Lo);
+requestAnimationFrame(Rs);

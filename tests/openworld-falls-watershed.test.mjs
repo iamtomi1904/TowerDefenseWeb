@@ -14,3 +14,8 @@ test('Silver Falls has a connected elevated stream, a broad high bank and lower 
   assert.ok(fallsVegetation(f.lipX-12,f.z+25)>0);
  }
 });
+
+test('both bank stair lanes connect all three high stream terraces on foot',async()=>{
+ const {canTraverse}=await import('../src/openworld/traversal.ts');
+ for(const seed of [42,997,20261125]){const f=new TerrainField(preset,seed);for(const b of [260,292,320])for(const side of [-1,1]){const z=SILVER_FALLS.z+side*18;for(let x=b+7;x>b-7;x-=.2){assert.equal(canTraverse(f,{x,z},{x:x-.2,z},f.heightAt(x,z),.48,false),true,`${seed}: blocked stair at ${x},${z}`);}}}
+});

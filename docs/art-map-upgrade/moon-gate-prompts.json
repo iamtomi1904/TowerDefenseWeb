@@ -1,0 +1,96 @@
+{
+  "generator": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "items": [
+    {
+      "id": "moon-gate",
+      "width": 512,
+      "height": 640,
+      "prompt": "Game production sprite, ONE ancient MOON GATE monument, reference image is STYLE ONLY. Fine crisp small-pixel art, fixed dimetric 3/4 top-front camera, upper-left lighting, hard shaded clusters, limited ivory/sage stone palette, no smooth illustration. Full monument with generous transparent margins, isolated true alpha, NO ground plane, no cast shadow, no text. Lore: a large upright COMPLETE CIRCULAR ring of thousand-year-old ivory-white stone engraved with SILVER CONSTELLATIONS and small cyan runes, standing on a clearly readable SEVEN-TIER shallow stone dais. Ring structural outline remains complete but weathered, chipped edges, hairline cracks, subtle moss green staining, worn silver inlays. Two lower narrow columns flanking the ring, each with a small ANCIENT BIRD statue, one bird missing a wing. Elegant sacred forest ruins, majestic, NOT oriental architecture, NOT futuristic. The opening inside ring must be EMPTY TRUE TRANSPARENT alpha, no sky, no stars, no water, no solid color. Main ring seen slightly from above, its opening centered symmetrically and clearly defined. Rich detailed stonework, subtle moon-silver highlights, not neon everywhere. Bottom base fully visible.",
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-gate.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-c45ad0ef-9d0e-4743-bbdc-8f0b4b24f55f.png"
+    },
+    {
+      "id": "moon-beast",
+      "width": 256,
+      "height": 320,
+      "prompt": "ONE ancient moon spirit beast STATUE on a low chipped plinth. Mythic elegant winged STAG, large crescent-shaped antlers with star carvings, folded feathered wing, calm sentry seated posture. Thousand-year-old ivory-grey stone slightly moss green, silver celestial inlays glowing pale cyan in grooves. Clearly a RUIN: one antler tip missing, one wing partly broken off, a crack across shoulder, chipped base, some ivy at base, NOT a living animal, NOT intact. Fine crisp small-pixel game sprite matching reference STYLE ONLY, restrained 3-tone materials, upper-left light, fixed dimetric 3/4 top-front view, full statue isolated with true transparent alpha and margins, no ground tile, no cast shadow, no text, no smooth illustration, no 3D low-poly shapes. Regal sacred lunar sanctuary archaeology.",
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-beast.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7513a57c-53a8-41b7-a90e-55782abe7813.png"
+    },
+    {
+      "id": "moon-wall",
+      "width": 320,
+      "height": 192,
+      "prompt": "ONE low ancient ruined moon-sanctuary wall section, wide horizontal short modular masonry fragment with two broken pillar stumps at ends. Thousand-year-old pale ivory-grey stone with subtle moss green, chipped irregular stones, missing upper blocks and cracks, creeping moss at bottom, faint silver constellation/crescent carvings on worn stone faces. Max height about two standing people, not huge. At least half the upper wall collapsed; beautiful readable rich hand-pixel detail, fine small pixels, limited hard-shaded palette matching reference STYLE ONLY. Fixed dimetric 3/4 top-front camera, upper-left lighting. Single isolated wall fragment on TRUE TRANSPARENT alpha, no background, no ground plane, no large cast shadow, no text. NOT oriental, NOT new, NOT smooth illustration.",
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-wall.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-221d5d0d-2f09-4e43-b7f5-14d6ca4c1cc3.png"
+    },
+    {
+      "id": "moon-sickle",
+      "width": 192,
+      "height": 192,
+      "prompt": "One elegant crescent HARVEST SICKLE tool, fine crisp small pixel game inventory icon matching reference STYLE ONLY, ivory wooden handle wrapped in dark navy cloth, aged silver curved crescent blade with three tiny pale cyan lunar engravings, subtle gold ferrule. Practical short hand tool for carefully harvesting sacred flowers, not a huge weapon. Diagonal isolated complete object, transparent alpha background, generous margins, upper left light, hard-shaded limited palette, no text, no ground, no smooth rendering, no character.",
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-sickle.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-35c2fb73-eda5-4736-b918-fc534119ecd4.png"
+    },
+    {
+      "id": "moon-stone",
+      "width": 256,
+      "height": 256,
+      "prompt": "Single small MOONSTONE ORE OUTCROP for a sacred moon forest game, three irregular translucent pearl-white crystalline stones emerging from an aged moss-grey rock base, silver-lilac fractures with tiny cyan luminous mineral veins and crescent-like natural inclusions. A mineable natural rock, NOT a carved statue, not giant, no pedestal. Fine crisp small pixel art, fixed dimetric 3/4 top-front view matching reference STYLE ONLY, upper-left light, three hard shade clusters, whole isolated sprite, true transparent alpha background, generous margins, no ground plane, no cast shadow, no text, no smooth illustration. Elegant mysterious sacred mineral.",
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-stone.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-4b4d3e58-db3f-4ae3-8aef-76fa58c2933b.png"
+    },
+    {
+      "id": "pear-fruit",
+      "item": "white_pear",
+      "subject": "two small PEAR-WHITE PEARS with ivory fruit skin, tiny silver speckles and one soft silver-grey leaf, short brown stalks; unmistakably pear fruits, not a tree",
+      "prompt": "One inventory icon: two small PEAR-WHITE PEARS with ivory fruit skin, tiny silver speckles and one soft silver-grey leaf, short brown stalks; unmistakably pear fruits, not a tree. Fine crisp small pixel game art matching reference STYLE ONLY, limited hard-shaded colors, upper-left light, readable compact silhouette at 128 pixels, true transparent alpha background and margin, no ground, no text, no border, no smooth illustration.",
+      "width": 160,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/moon-gate/pear-fruit.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7d62ef99-a4e1-4a04-9bdc-51d07cb6eea0.png"
+    },
+    {
+      "id": "moon-sap-vial",
+      "item": "moon_willow_sap",
+      "subject": "small old clear glass vial with silver neck filigree, filled with pearly cyan luminous willow sap, small cork and crescent seal; no floating interface glow",
+      "prompt": "One inventory icon: small old clear glass vial with silver neck filigree, filled with pearly cyan luminous willow sap, small cork and crescent seal; no floating interface glow. Fine crisp small pixel game art matching reference STYLE ONLY, limited hard-shaded colors, upper-left light, readable compact silhouette at 128 pixels, true transparent alpha background and margin, no ground, no text, no border, no smooth illustration.",
+      "width": 160,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-sap-vial.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-2f3f7b77-2ba9-4c08-8736-82f4f771b0d8.png"
+    },
+    {
+      "id": "moon-thread-spool",
+      "item": "moon_thread",
+      "subject": "a single wooden spool wound with shimmering ivory-silver thread, one loose curling thread with three small pale cyan glints",
+      "prompt": "One inventory icon: a single wooden spool wound with shimmering ivory-silver thread, one loose curling thread with three small pale cyan glints. Fine crisp small pixel game art matching reference STYLE ONLY, limited hard-shaded colors, upper-left light, readable compact silhouette at 128 pixels, true transparent alpha background and margin, no ground, no text, no border, no smooth illustration.",
+      "width": 160,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-thread-spool.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-fbd9f284-67b8-4873-899c-1b5c5b9ef05c.png"
+    },
+    {
+      "id": "moon-silk-fold",
+      "item": "moon_silk",
+      "subject": "one neatly folded piece of ivory-white silver silk with navy-blue embroidered crescent and delicate pale gold edge, a few visible hard shaded fabric folds",
+      "prompt": "One inventory icon: one neatly folded piece of ivory-white silver silk with navy-blue embroidered crescent and delicate pale gold edge, a few visible hard shaded fabric folds. Fine crisp small pixel game art matching reference STYLE ONLY, limited hard-shaded colors, upper-left light, readable compact silhouette at 128 pixels, true transparent alpha background and margin, no ground, no text, no border, no smooth illustration.",
+      "width": 160,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-silk-fold.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-561035ee-8cd2-48be-8e37-83f97cf431f8.png"
+    },
+    {
+      "id": "moon-ink-bottle",
+      "item": "moon_ink",
+      "subject": "a small squat ancient glass ink bottle filled with silvery lilac ink, dark blue cork cap, tiny crescent seal, and short silver quill resting beside it; compact single inventory item",
+      "prompt": "One inventory icon: a small squat ancient glass ink bottle filled with silvery lilac ink, dark blue cork cap, tiny crescent seal, and short silver quill resting beside it; compact single inventory item. Fine crisp small pixel game art matching reference STYLE ONLY, limited hard-shaded colors, upper-left light, readable compact silhouette at 128 pixels, true transparent alpha background and margin, no ground, no text, no border, no smooth illustration.",
+      "width": 160,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/moon-gate/moon-ink-bottle.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-1744948d-885d-40df-8ce8-c3184dfdc281.png"
+    }
+  ]
+}

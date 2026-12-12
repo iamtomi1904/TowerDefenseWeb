@@ -33,18 +33,29 @@ async function bake(bytes,width,height,target){
 }
 
 /** Apply only explicitly redrawn scenery. Never regenerate any character or atlas. */
-export async function applyArtRedraws(manifest){
+export async function applyArtRedraws(manifest,onlyIds){
   const config=JSON.parse(await fs.readFile(configFile,'utf8'));
   for(const entry of config.assets){
-    if(!/^(nature_[a-z0-9_]+|lm_mother_tree_(sleep|awake)|lm_sunken_shrine(_clean)?|lm_cave_crystal_entrance|village_water_trough)$/.test(entry.id)||manifest[entry.id]?.atlas)throw Error('Redraw is not static scenery: '+entry.id);
-    const bytes=await sharp(path.join(root,entry.source)).resize(...entry.nativeGrid,{fit:'contain',kernel:'nearest',background:'#00000000'}).png().toBuffer();
+    if(onlyIds?.size&&!onlyIds.has(entry.id))continue;
+    if(!/^(nature_[a-z0-9_]+|lm_mother_tree_(sleep|awake)|lm_sunken_shrine(_clean)?|lm_cave_crystal_entrance|prop_cave_mouth_(s|m|l)|village_water_trough)$/.test(entry.id)||manifest[entry.id]?.atlas)throw Error('Redraw is not static scenery: '+entry.id);
+    let bytes=await sharp(path.join(root,entry.source)).resize(...entry.nativeGrid,{fit:'contain',kernel:'nearest',background:'#00000000'}).png().toBuffer();
+    // Normalize only existing dark mouth pixels; preserve their RGB and the exterior alpha silhouette.
+    if(entry.opaqueDarkRegion){
+      const {data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+      for(let i=3;i<data.length;i+=4)if(data[i]<2)data[i]=0;
+      const [left,top,right,bottom]=entry.opaqueDarkRegion;
+      for(let y=Math.floor(top*info.height);y<bottom*info.height;y++)for(let x=Math.floor(left*info.width);x<right*info.width;x++){
+        const i=(y*info.width+x)*4;if(data[i+3]>0&&Math.max(data[i],data[i+1],data[i+2])<45)data[i+3]=255;
+      }
+      bytes=await sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).png().toBuffer();
+    }
     const directory='/openworld-art/origin-life/',icon=directory+entry.id+'.png',world=directory+'world/'+entry.id+'.png';
     await bake(bytes,...entry.iconSize,path.join(root,'public'+icon));
     const details=await bake(bytes,...entry.worldSize,path.join(root,'public'+world));
     let glow=manifest[entry.id]?.glow;
     if(entry.glowMask){
       const worldFile=path.join(root,'public'+world),{data,info}=await sharp(worldFile).ensureAlpha().raw().toBuffer({resolveWithObject:true}),mask=Buffer.from(data);
-      for(let i=0;i<mask.length;i+=4){const cyan=entry.glowMask==='amethyst'?data[i+2]>110&&data[i]>data[i+1]*1.25&&data[i+2]>data[i+1]*1.3:entry.glowMask==='crystal'?data[i+1]>55&&data[i+2]<=data[i+1]*1.2&&(data[i+1]>data[i]*1.22||data[i]+data[i+1]+data[i+2]>700):entry.glowMask==='pearls'?data[i+1]>205&&data[i+2]>205&&data[i]+data[i+1]+data[i+2]>600:data[i+1]>140&&data[i+2]>120&&data[i]<data[i+1]*.8;if(!cyan){mask[i]=mask[i+1]=mask[i+2]=mask[i+3]=0;}}
+      for(let i=0;i<mask.length;i+=4){const cyan=entry.glowMask==='resin'?data[i]>110&&data[i]>data[i+1]*1.8&&data[i+2]>data[i+1]*1.2:entry.glowMask==='amethyst'?data[i+2]>110&&data[i]>data[i+1]*1.25&&data[i+2]>data[i+1]*1.3:entry.glowMask==='crystal'?data[i+1]>55&&data[i+2]<=data[i+1]*1.2&&(data[i+1]>data[i]*1.22||data[i]+data[i+1]+data[i+2]>700):entry.glowMask==='pearls'?data[i+1]>205&&data[i+2]>205&&data[i]+data[i+1]+data[i+2]>600:data[i+1]>140&&data[i+2]>120&&data[i]<data[i+1]*.8;if(!cyan){mask[i]=mask[i+1]=mask[i+2]=mask[i+3]=0;}}
       glow=world.replace('.png','-glow.png');await sharp(mask,{raw:{width:info.width,height:info.height,channels:4}}).png().toFile(path.join(root,'public'+glow));
     }
     manifest[entry.id]={...details,...(glow?{glow}:{}),icon,world,source:entry.source,prompt:'docs/art-style-audit/redraws.json',generator:entry.generator,nativeGrid:entry.nativeGrid,style:config.style,normal:'luminance-gradient bake; source alpha retained'};
@@ -53,7 +64,9 @@ export async function applyArtRedraws(manifest){
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const manifest=JSON.parse(await fs.readFile(manifestFile,'utf8'));
-  await applyArtRedraws(manifest);
+  const onlyIds=new Set(process.argv.slice(2));
+  if(onlyIds.size){const config=JSON.parse(await fs.readFile(configFile,'utf8'));for(const id of onlyIds)if(!config.assets.some(e=>e.id===id))throw Error('Unknown redraw: '+id);}
+  await applyArtRedraws(manifest,onlyIds);
   const art=Object.fromEntries(Object.entries(manifest).filter(([,entry])=>entry.world).map(([id,entry])=>{
     const {icon,world,foot,width,height}=entry;
     return [id,{icon,world,foot,width,height,...(entry.glow?{glow:entry.glow}:{}),...(entry.atlas?{type:'actor',atlas:entry.atlas,frames:entry.frames}:{})}];

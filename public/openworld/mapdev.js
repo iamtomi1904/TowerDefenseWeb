@@ -1,5 +1,5 @@
-import { N as e, a as t, gi as n, n as r, t as i, v as a, wi as o, y as s } from "./difficulty-CSVbBzxm.js";
-import { n as c, t as l } from "./cave-sites-BgVkP3q6.js";
+import { Li as e, N as t, a as n, ki as r, n as i, t as a, v as o, y as s } from "./difficulty-C3jAZbZr.js";
+import { n as c, t as l } from "./cave-sites-B0k-_qbz.js";
 // src/openworld/mapdev.ts
 var u = document.querySelector("canvas"), d = u.getContext("2d"), f = document.querySelector("output"), p = document.querySelector("input"), m = new URLSearchParams(location.search).get("seed");
 m && Number.isSafeInteger(Number(m)) && (p.value = m);
@@ -11,9 +11,9 @@ var h = {
 	highland: "#998c7b",
 	coast: "#b3c3a2"
 }, g = !1;
-function _(e) {
-	let t = e?.filter((e) => !e.reached) ?? [];
-	return t.length ? " · Chưa đến bằng đường bộ: " + t.map((e) => (o.find((t) => t.id === e.id)?.name ?? e.id) + (e.id === "lm:l08" ? " (đảo giữa hồ, cần bơi)" : "")).join(", ") : "";
+function _(t) {
+	let n = t?.filter((e) => !e.reached) ?? [];
+	return n.length ? " · Chưa đến bằng đường bộ: " + n.map((t) => (e.find((e) => e.id === t.id)?.name ?? t.id) + (t.id === "lm:l08" ? " (đảo giữa hồ, cần bơi)" : "")).join(", ") : "";
 }
 async function v() {
 	if (g) return;
@@ -21,13 +21,13 @@ async function v() {
 	let m = document.querySelector("button");
 	m.disabled = !0;
 	let v = Number(p.value) | 0, y = new s({
-		...a["video-grove"].terrain,
+		...o["video-grove"].terrain,
 		forestLandscape: !0,
 		generationVersion: 2,
 		chapterOne: !0,
 		maxHeight: 16,
 		hasRiver: !0
-	}, v), b = new t(y), x = 3008, S = performance.now(), C = {}, w = 0;
+	}, v), b = new n(y), x = 3008, S = performance.now(), C = {}, w = 0;
 	d.fillStyle = "#1b2925", d.fillRect(0, 0, u.width, u.height);
 	let T = /* @__PURE__ */ new Float32Array(35344);
 	for (let e = 0; e < 188; e++) {
@@ -50,7 +50,7 @@ async function v() {
 		for (let n of b.around(e, t)) E.set(n.id, n);
 		for (let n of c(v, e, t, y)) E.set(n.id, n);
 	}
-	for (let e of i.slice(1)) {
+	for (let e of a.slice(1)) {
 		let t = e.from / 16 * 4;
 		d.strokeStyle = [
 			"",
@@ -61,9 +61,9 @@ async function v() {
 		][e.id], d.lineWidth = 1, d.setLineDash([5, 4]), d.beginPath(), d.arc(376, 376, t, 0, Math.PI * 2), d.stroke(), d.fillStyle = d.strokeStyle, d.font = "10px system-ui", d.fillText("Vòng " + e.id, 376 + t + 3, 376);
 	}
 	d.setLineDash([]);
-	for (let e of o) E.set(e.id, {
-		x: e.x,
-		z: e.z,
+	for (let t of e) E.set(t.id, {
+		x: t.x,
+		z: t.z,
 		kind: "landmark"
 	});
 	for (let e of E.values()) {
@@ -71,29 +71,29 @@ async function v() {
 		t < 0 || n < 0 || t > 752 || n > 752 || (d.fillStyle = e.kind === "town" ? "#ffd27d" : e.kind === "cave" ? "#673c85" : e.kind === "waystone" ? "#d5ffef" : "#bfdcec", d.fillRect(t - 2, n - 2, e.kind === "town" ? 7 : 4, e.kind === "town" ? 7 : 4));
 	}
 	d.font = "bold 11px system-ui", d.textAlign = "left";
-	for (let e of o) {
-		let t = (e.x + x / 2) / 16 * 4, n = (e.z + x / 2) / 16 * 4;
-		if (d.strokeStyle = y.heightAt(e.x, e.z) < y.waterLevelAt(e.x, e.z) ? "#ff6455" : e.waterBias === void 0 ? "#c8ffe8" : "#78d6ec", d.beginPath(), d.arc(t, n, Math.max(2, e.areaRadius / 16 * 4), 0, Math.PI * 2), d.stroke(), d.fillStyle = "#142b25", d.fillRect(t + 4, n - 12, 38, 14), d.fillStyle = "#e7ffee", d.fillText(e.code, t + 6, n - 1), document.getElementById("qa-visual")?.checked) {
+	for (let t of e) {
+		let e = (t.x + x / 2) / 16 * 4, n = (t.z + x / 2) / 16 * 4;
+		if (d.strokeStyle = y.heightAt(t.x, t.z) < y.waterLevelAt(t.x, t.z) ? "#ff6455" : t.waterBias === void 0 ? "#c8ffe8" : "#78d6ec", d.beginPath(), d.arc(e, n, Math.max(2, t.areaRadius / 16 * 4), 0, Math.PI * 2), d.stroke(), d.fillStyle = "#142b25", d.fillRect(e + 4, n - 12, 38, 14), d.fillStyle = "#e7ffee", d.fillText(t.code, e + 6, n - 1), document.getElementById("qa-visual")?.checked) {
 			for (let [r, i, a] of [
 				[
-					e.visualRadius ?? 0,
+					t.visualRadius ?? 0,
 					"#fff2d0",
 					[]
 				],
 				[
-					e.heroRadius ?? 0,
+					t.heroRadius ?? 0,
 					"#f1ba58",
 					[3, 2]
 				],
 				[
-					e.fadeRadius ?? 0,
+					t.fadeRadius ?? 0,
 					"#72d2ed",
 					[1, 3]
 				]
-			]) d.strokeStyle = i, d.setLineDash([...a]), d.beginPath(), d.arc(t, n, r / 16 * 4, 0, Math.PI * 2), d.stroke();
+			]) d.strokeStyle = i, d.setLineDash([...a]), d.beginPath(), d.arc(e, n, r / 16 * 4, 0, Math.PI * 2), d.stroke();
 			d.setLineDash([]);
 		}
-		e.danger !== void 0 && (d.strokeStyle = "#ec7a9b", d.setLineDash([3, 2]), d.beginPath(), d.arc(t, n, Math.max(60, e.areaRadius) / 16 * 4, 0, Math.PI * 2), d.stroke(), d.setLineDash([]));
+		t.danger !== void 0 && (d.strokeStyle = "#ec7a9b", d.setLineDash([3, 2]), d.beginPath(), d.arc(e, n, Math.max(60, t.areaRadius) / 16 * 4, 0, Math.PI * 2), d.stroke(), d.setLineDash([]));
 	}
 	let D = document.getElementById("authored-sites");
 	D || (D = document.createElement("section"), D.id = "authored-sites", u.after(D)), D.replaceChildren();
@@ -115,34 +115,34 @@ async function v() {
 		t.textContent = e, A.append(t);
 	}
 	k.append(A);
-	for (let t of o) {
-		let i = document.createElement("tr");
+	for (let n of e) {
+		let e = document.createElement("tr");
 		for (let a of [
-			t.code,
-			t.name,
-			t.x + ", " + t.z,
-			y.heightAt(t.x, t.z).toFixed(2),
-			e[y.biomeAt(t.x, t.z).id],
-			String(r(t.x, t.z).id),
-			y.heightAt(t.x, t.z) < y.waterLevelAt(t.x, t.z) ? "⚠ Tâm dưới nước" : "Đất khô",
+			n.code,
+			n.name,
+			n.x + ", " + n.z,
+			y.heightAt(n.x, n.z).toFixed(2),
+			t[y.biomeAt(n.x, n.z).id],
+			String(i(n.x, n.z).id),
+			y.heightAt(n.x, n.z) < y.waterLevelAt(n.x, n.z) ? "⚠ Tâm dưới nước" : "Đất khô",
 			[
-				t.visualRadius,
-				t.heroRadius,
-				t.fadeRadius
+				n.visualRadius,
+				n.heroRadius,
+				n.fadeRadius
 			].join(" / "),
-			n.filter((e) => e.code.split(":")[0] === t.code).map((e) => (e.category ?? "hoa") + ": " + e.corePerTile + " → " + e.heroPerTile).join("; ")
+			r.filter((e) => e.code.split(":")[0] === n.code).map((e) => (e.category ?? "hoa") + ": " + e.corePerTile + " → " + e.heroPerTile).join("; ")
 		]) {
-			let e = document.createElement("td");
-			e.textContent = a, i.append(e);
+			let t = document.createElement("td");
+			t.textContent = a, e.append(t);
 		}
-		k.append(i);
+		k.append(e);
 	}
 	D.append(k);
-	let j = "Seed " + v + " · " + Math.round(performance.now() - S) + " ms · Nước " + (w / T.length * 100).toFixed(1) + "% · " + Object.entries(C).map(([t, n]) => e[t] + ": " + (n / T.length * 100).toFixed(1) + "%").join(" · ");
+	let j = "Seed " + v + " · " + Math.round(performance.now() - S) + " ms · Nước " + (w / T.length * 100).toFixed(1) + "% · " + Object.entries(C).map(([e, n]) => t[e] + ": " + (n / T.length * 100).toFixed(1) + "%").join(" · ");
 	f.textContent = j + " · Đang kiểm tra đường tới các địa điểm…";
 	let M = new Worker(new URL(
 		/* @vite-ignore */
-		"/openworld/assets/navigation-worker-C1OMcoWG.js",
+		"/openworld/assets/navigation-worker-CVJD2xIW.js",
 		"" + import.meta.url
 	), { type: "module" });
 	M.onmessage = (e) => {

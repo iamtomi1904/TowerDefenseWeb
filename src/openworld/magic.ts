@@ -6,7 +6,7 @@ export type RuneId=keyof typeof RUNES;
 export function nightKey(day:number,hour:number){return Math.max(0,day-(hour<6?1:0));}
 export const SPELLS={
   light:{name:'Ánh Lam',runes:['hoa','nhan'],cost:8,cooldown:5,duration:20,range:6,description:'Sáng quanh người, xua Sương Mục và đốt rễ đen.'},
-  grow:{name:'Gọi Mầm',runes:['mam','thuy'],cost:15,cooldown:1,duration:0,range:6,description:'Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày.'},
+  grow:{name:'Gọi Mầm',runes:['mam','thuy'],cost:15,cooldown:1,duration:0,range:6,description:'Đẩy cây sang giai đoạn kế tiếp. Mỗi ô chỉ nhận một lần/ngày.'},
   shield:{name:'Khiên Lá',runes:['mam','thach'],cost:12,cooldown:8,duration:8,range:0,description:'Hấp thụ 25 sát thương trong tối đa 8 giây.'},
   bind:{name:'Rễ Trói',runes:['re','thach'],cost:14,cooldown:10,duration:2,range:10,description:'Giữ quái 2 giây, boss 1 giây.'},
   bolt:{name:'Tia Lửa Lam',runes:['hoa','phong'],cost:6,cooldown:1.2,duration:0,range:14,description:'18 sát thương; gấp đôi khi trúng lõi Vua Slime Mục.'},

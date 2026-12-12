@@ -1,0 +1,509 @@
+{
+  "scope": "CPU scene construction and requested image paths only; canvas pixels and WebGL rendering are not validated.",
+  "requested": 738,
+  "missing": [],
+  "visited": [
+    {
+      "site": "L01",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L02",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L03",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L04",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L05",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L06",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L07",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L08",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L09",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L10",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L11",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L12",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L12b",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L13",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L13b",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L14",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L15",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L16N",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L16E",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L16S",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L16W",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L17",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L18",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L19",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L20",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L21",
+      "awake": false,
+      "constructed": true
+    },
+    {
+      "site": "L01",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L02",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L03",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L04",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L05",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L06",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L07",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L08",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L09",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L10",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L11",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L12",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L12b",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L13",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L13b",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L14",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L15",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L16N",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L16E",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L16S",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L16W",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L17",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L18",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L19",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L20",
+      "awake": true,
+      "constructed": true
+    },
+    {
+      "site": "L21",
+      "awake": true,
+      "constructed": true
+    }
+  ],
+  "errors": [],
+  "warnings": {
+    "THREE.Texture: Unable to serialize Texture.": 108
+  },
+  "propVariants": [
+    {
+      "kind": "pine_tree",
+      "flat": true
+    },
+    {
+      "kind": "oak_tree",
+      "flat": true
+    },
+    {
+      "kind": "hedge_block",
+      "flat": true
+    },
+    {
+      "kind": "stump",
+      "flat": true
+    },
+    {
+      "kind": "fallen_log",
+      "flat": true
+    },
+    {
+      "kind": "boulder",
+      "flat": true
+    },
+    {
+      "kind": "mushroom",
+      "flat": true
+    },
+    {
+      "kind": "blue_slime",
+      "flat": true
+    },
+    {
+      "kind": "ruin_pillar",
+      "flat": true
+    },
+    {
+      "kind": "nature_pine",
+      "flat": true
+    },
+    {
+      "kind": "nature_oak",
+      "flat": true
+    },
+    {
+      "kind": "nature_birch",
+      "flat": true
+    },
+    {
+      "kind": "nature_bamboo",
+      "flat": true
+    },
+    {
+      "kind": "nature_palm",
+      "flat": true
+    },
+    {
+      "kind": "nature_rubber",
+      "flat": true
+    },
+    {
+      "kind": "nature_willow",
+      "flat": true
+    },
+    {
+      "kind": "nature_maple",
+      "flat": true
+    },
+    {
+      "kind": "nature_cedar",
+      "flat": true
+    },
+    {
+      "kind": "nature_elm",
+      "flat": true
+    },
+    {
+      "kind": "nature_fruit_tree",
+      "flat": true
+    },
+    {
+      "kind": "nature_chestnut",
+      "flat": true
+    },
+    {
+      "kind": "nature_deadwood",
+      "flat": true
+    },
+    {
+      "kind": "nature_fallen_log",
+      "flat": true
+    },
+    {
+      "kind": "nature_vine_tree",
+      "flat": true
+    },
+    {
+      "kind": "nature_grass",
+      "flat": true
+    },
+    {
+      "kind": "nature_reed",
+      "flat": true
+    },
+    {
+      "kind": "nature_cattail",
+      "flat": true
+    },
+    {
+      "kind": "nature_flax",
+      "flat": true
+    },
+    {
+      "kind": "nature_hemp",
+      "flat": true
+    },
+    {
+      "kind": "nature_fern",
+      "flat": true
+    },
+    {
+      "kind": "nature_moss",
+      "flat": true
+    },
+    {
+      "kind": "nature_water_grass",
+      "flat": true
+    },
+    {
+      "kind": "nature_berry",
+      "flat": true
+    },
+    {
+      "kind": "nature_rose",
+      "flat": true
+    },
+    {
+      "kind": "nature_rattan",
+      "flat": true
+    },
+    {
+      "kind": "nature_cotton",
+      "flat": true
+    },
+    {
+      "kind": "nature_mint",
+      "flat": true
+    },
+    {
+      "kind": "nature_cap_mushroom",
+      "flat": true
+    },
+    {
+      "kind": "nature_oyster_mushroom",
+      "flat": true
+    },
+    {
+      "kind": "nature_glow_mushroom",
+      "flat": true
+    },
+    {
+      "kind": "nature_shelf_fungus",
+      "flat": true
+    },
+    {
+      "kind": "nature_boulder",
+      "flat": true
+    },
+    {
+      "kind": "nature_flint",
+      "flat": true
+    },
+    {
+      "kind": "nature_quartz",
+      "flat": true
+    },
+    {
+      "kind": "nature_iron",
+      "flat": true
+    },
+    {
+      "kind": "nature_copper",
+      "flat": true
+    },
+    {
+      "kind": "nature_tin",
+      "flat": true
+    },
+    {
+      "kind": "nature_coal",
+      "flat": true
+    },
+    {
+      "kind": "nature_clay_bank",
+      "flat": true
+    },
+    {
+      "kind": "nature_sand_bank",
+      "flat": true
+    },
+    {
+      "kind": "nature_limestone",
+      "flat": true
+    },
+    {
+      "kind": "nature_granite",
+      "flat": true
+    },
+    {
+      "kind": "nature_salt",
+      "flat": true
+    },
+    {
+      "kind": "nature_sulfur",
+      "flat": true
+    },
+    {
+      "kind": "nature_peat",
+      "flat": true
+    },
+    {
+      "kind": "nature_obsidian",
+      "flat": true
+    },
+    {
+      "kind": "nature_ice",
+      "flat": true
+    },
+    {
+      "kind": "nature_snow_berry",
+      "flat": true
+    },
+    {
+      "kind": "nature_crystal_geode",
+      "flat": true
+    }
+  ]
+}

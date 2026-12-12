@@ -1,0 +1,19 @@
+import fs from 'node:fs/promises';
+import sharp from 'sharp';
+const config=JSON.parse(await fs.readFile('docs/art-map-upgrade/silver-lake-prompts.json','utf8')),out='public/openworld-art/silver-lake';await fs.mkdir(out,{recursive:true});const manifest={};
+for(const item of config.items){
+ const {data,info}=await sharp(item.source).ensureAlpha().raw().toBuffer({resolveWithObject:true});for(let i=3;i<data.length;i+=4)data[i]=data[i]>=128?255:0;
+ const source=await sharp(data,{raw:{width:info.width,height:info.height,channels:4}}).png().toBuffer();let color,width=item.width,height=item.height;
+ if(item.frames===4){
+  const frames=[];for(let col=0;col<4;col++){const left=Math.floor(col*info.width/4),w=Math.floor((col+1)*info.width/4)-left,rawFrame=await sharp(source).extract({left,top:0,width:w,height:info.height}).png().toBuffer(),frame=await sharp(rawFrame).trim().png().toBuffer(),meta=await sharp(frame).metadata();frames.push({frame,meta});}
+  const scale=110/Math.max(...frames.flatMap(f=>[f.meta.width,f.meta.height])),layers=[];for(const [i,f]of frames.entries()){const w=Math.round(f.meta.width*scale),h=Math.round(f.meta.height*scale);layers.push({input:await sharp(f.frame).resize(w,h,{kernel:'nearest'}).png().toBuffer(),left:i*128+Math.floor((128-w)/2),top:Math.floor((128-h)/2)});}width=512;height=128;color=await sharp({create:{width,height,channels:4,background:'#00000000'}}).composite(layers).raw().toBuffer();
+ }else if(item.id==='silver-stag'||item.id==='silver-stag-graze'){
+  const rows=item.id==='silver-stag'?6:3;
+  const frames=[];for(let row=0;row<rows;row++)for(let col=0;col<4;col++){const left=Math.floor(col*info.width/4),top=Math.floor(row*info.height/rows),w=Math.floor((col+1)*info.width/4)-left,h=Math.floor((row+1)*info.height/rows)-top,frame=await sharp(source).extract({left,top,width:w,height:h}).png().toBuffer(),image=await sharp(frame).trim().png().toBuffer(),meta=await sharp(image).metadata();frames.push({image,meta});}
+  const scale=110/Math.max(...frames.flatMap(f=>[f.meta.width,f.meta.height])),layers=[];for(const [i,f]of frames.entries()){const w=Math.round(f.meta.width*scale),h=Math.round(f.meta.height*scale);layers.push({input:await sharp(f.image).resize(w,h,{kernel:'nearest'}).png().toBuffer(),left:i%4*128+Math.floor((128-w)/2),top:Math.floor(i/4)*128+115-h});}
+  width=512;height=rows*128;color=await sharp({create:{width,height,channels:4,background:'#00000000'}}).composite(layers).raw().toBuffer();
+ }else{const trimmed=await sharp(source).trim().png().toBuffer(),meta=await sharp(trimmed).metadata(),scale=Math.min(width*.92/meta.width,height*.88/meta.height),w=Math.round(meta.width*scale),h=Math.round(meta.height*scale),image=await sharp(trimmed).resize(w,h,{kernel:'nearest'}).png().toBuffer();color=await sharp({create:{width,height,channels:4,background:'#00000000'}}).composite([{input:image,left:Math.floor((width-w)/2),top:Math.round(height*.94)-h}]).raw().toBuffer();}
+ const normal=Buffer.alloc(color.length),glow=Buffer.alloc(color.length);for(let i=0;i<color.length;i+=4){const a=color[i+3]>=128?255:0;color[i+3]=a;normal.set([128,128,255,a],i);const [r,g,b]=color.subarray(i,i+3),lit=item.id==='silver-lake-ruin'?b>r*1.12&&g>r*1.08:r>175&&g>175&&b>160;if(a&&lit)glow.set([Math.round(r*.3),Math.round(g*.34),Math.round(b*.4),a],i);}
+ for(const [suffix,bytes]of [['',color],['-normal',normal],['-glow',glow]])await sharp(bytes,{raw:{width,height,channels:4}}).png().toFile(out+'/'+item.id+suffix+'.png');manifest[item.id]={world:'/openworld-art/silver-lake/'+item.id+'.png',width,height,foot:item.id.startsWith('silver-stag')?.9:.94,frames:item.frames??(item.id==='silver-stag'?24:1),source:item.source};
+}
+await fs.writeFile(out+'/manifest.json',JSON.stringify(manifest,null,2)+'\n');console.log('Built '+config.items.length+' silver lake assets.');

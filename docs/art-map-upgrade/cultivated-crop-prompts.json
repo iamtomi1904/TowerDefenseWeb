@@ -1,0 +1,18 @@
+{
+  "tool": "built-in image_gen",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "crop_carrot",
+      "prompt": "Fine small pixel-art game asset matching supplied apothecary STYLE REFERENCE, crisp stair-step edges and compact three-tone material shading, upper-left light, fixed elevated 3/4 camera, truly transparent background. No smooth illustration, blur, ground tile, labels, text, glow bloom or large cast shadow. One 2x2 growth-stage atlas of wild carrot crops, same scale and ground baseline inside each equal separated cell, transparent margin. Top left stage0 three little brown seeds in tiny soil mounds. Top right stage1 three delicate feathery short carrot sprouts, NOT round broad leaves. Bottom left stage2 three dense feathery leafy tops with very small orange root shoulders. Bottom right stage3 three fully mature carrot clusters, clear fernlike leaflets and orange root shoulders peeking above tiny soil clumps. Keep entire plants visible, coherent species, no harvested loose carrots. Native192px per cell."
+    },
+    {
+      "id": "crop_wood_mushroom",
+      "prompt": "Fine small pixel-art game asset matching supplied apothecary STYLE REFERENCE, crisp stair-step edges and compact three-tone material shading, upper-left light, fixed elevated 3/4 camera, truly transparent background. No smooth illustration, blur, ground tile, labels, text, glow bloom or large cast shadow. One 2x2 cultivation-growth atlas of ordinary edible woodland mushrooms on a rotting horizontal log, same log, same scale and baseline across four equal separated cells, transparent margin. Top left stage0 short aged brown log inoculated with small white mycelium dots. Top right stage1 same log with tiny mushroom pinheads. Bottom left stage2 same log with several short half-grown warm chestnut caps. Bottom right stage3 same log with 5 mature brown and cream mushrooms, clear gills and pale stems. Plain edible farm mushrooms, not poisonous red spots, not magic cyan. Native192px per cell."
+    },
+    {
+      "id": "carrot_item",
+      "prompt": "Fine small pixel-art game asset matching supplied apothecary STYLE REFERENCE, crisp stair-step edges and compact three-tone material shading, upper-left light, fixed elevated 3/4 camera, truly transparent background. No smooth illustration, blur, ground tile, labels, text, glow bloom or large cast shadow. One isolated inventory icon: three freshly harvested wild orange carrots with delicate feathery green tops, clustered together diagonally, roots clearly visible, slightly different sizes, a few soil pixels but no ground or log. Occupy center with transparent margin. Intended fine native160px pixel icon, readable orange root silhouettes, no border or panel."
+    }
+  ]
+}

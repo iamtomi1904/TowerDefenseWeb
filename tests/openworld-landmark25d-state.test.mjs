@@ -1,3 +1,4 @@
+import {syncLandmarkLighting,landmarkGlowIntensity} from '../src/openworld/landmark-sprite-layers.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
@@ -53,4 +54,23 @@ test('root lantern starts dark with one stationary body and a selective light la
  assert.equal(light.visible,false);assert.equal(light.material.map,light.material.emissiveMap);assert.notEqual(light.material.map,lamp.material.map);
  assert.equal(light.userData.rootLanternLight,true);assert.deepEqual(light.scale.toArray(),[1,1,1]);
  lamp.traverse(part=>{if(part.isMesh){part.geometry.dispose();disposeLandmarkMaterial(part.material);}});
+}));
+
+test('redrawn dry roots do not inherit a missing chapter glow while corrupted roots keep selective emission',()=>textures(()=>{
+ const dry=naturalSceneryModel('nature_giant_root_dry'),black=naturalSceneryModel('nature_black_root');
+ assert.equal(dry.material.emissiveMap,null);
+ assert.ok(black.material.emissiveMap);
+ for(const model of [dry,black]){model.geometry.dispose();disposeLandmarkMaterial(model.material);}
+}));
+
+test('reconstructed scenery keeps sprite lighting and day/night emission after resource state replacement',()=>textures(()=>{
+ const part=naturalSceneryModel('nature_lam_crystal_l'),mesh=new THREE.Mesh(part.geometry,part.material);
+ assert.equal(mesh.geometry.userData.landmarkArt,'nature_lam_crystal_l');
+ syncLandmarkLighting(mesh,0);assert.ok(mesh.layers.isEnabled(1));assert.equal(mesh.layers.isEnabled(0),false);
+ assert.equal(mesh.material.emissiveIntensity,landmarkGlowIntensity('nature_lam_crystal_l',0));
+ syncLandmarkLighting(mesh,1);assert.equal(mesh.material.emissiveIntensity,landmarkGlowIntensity('nature_lam_crystal_l',1));
+ mesh.geometry.dispose();disposeLandmarkMaterial(mesh.material);
+ const empty=naturalSceneryModel('nature_lam_crystal_l','nature_lam_crystal_l_depleted'),spent=new THREE.Mesh(empty.geometry,empty.material);
+ syncLandmarkLighting(spent,0);assert.equal(spent.material.emissiveMap,null);assert.equal(spent.material.emissiveIntensity,0);
+ spent.geometry.dispose();disposeLandmarkMaterial(spent.material);
 }));

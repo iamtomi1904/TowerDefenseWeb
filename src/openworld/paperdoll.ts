@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {paintGarment,paintHero,type HeroOutfit} from './hero-doll.ts';
+import {paintGarment,paintHero,paintOutfitGlow,type HeroOutfit} from './hero-doll.ts';
 import type {AvatarId} from './avatar.ts';
 import type {SpriteAction, SpriteFrame} from './sprite-assets.ts';
 
@@ -23,9 +23,9 @@ function textureFrom(pixels: Uint8ClampedArray, normal = false): THREE.CanvasTex
 export function outfitFrame(hero:AvatarId,equipped:HeroOutfit,direction:number,col:number,action:SpriteAction):SpriteFrame{
   const key=['outfit',hero,direction,col,action,...(['head','body','legs','feet'] as const).map(s=>equipped[s]??'')].join(':');
   const found=cache.get(key);if(found){cache.delete(key);cache.set(key,found);return found;}
-  const pixels=paintHero(hero,direction,col,action,equipped),frame={map:textureFrom(pixels),normalMap:textureFrom(pixels,true)};
+  const pixels=paintHero(hero,direction,col,action,equipped),frame:SpriteFrame={map:textureFrom(pixels),normalMap:textureFrom(pixels,true),...(Object.values(equipped).some(id=>id?.startsWith('moonweave_'))?{glowMap:textureFrom(paintOutfitGlow(hero,direction,col,action,equipped,pixels))}:{})};
   cache.set(key,frame);
-  if(cache.size>384){const oldest=cache.keys().next().value!;const previous=cache.get(oldest)!;previous.map.dispose();previous.normalMap.dispose();cache.delete(oldest);}
+  if(cache.size>384){const oldest=cache.keys().next().value!;const previous=cache.get(oldest)!;previous.map.dispose();previous.normalMap.dispose();previous.glowMap?.dispose();cache.delete(oldest);}
   return frame;
 }
 

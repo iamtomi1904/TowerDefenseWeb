@@ -1,0 +1,158 @@
+THE WORLD · RỪNG KHỞI NGUYÊN
+PHÂN TÍCH YÊU CẦU & THIẾT KẾ HỆ THỐNGXÂY NHÀ · TRỒNG TRỌT · CHĂN NUÔI · QUẢN LÝ THỊ TRẤN
+Tài liệu gồm 2 phần: Phần 1 (Phân tích nghiệp vụ & Giải pháp - BA) và Phần 2 (Thiết kế hệ thống chi tiết - System Designer)
+Mục
+Thông tin
+Dự án
+Game sinh tồn thế giới mở 'Rừng Khởi Nguyên' (The World)
+Phạm vi
+4 phân hệ liên kết: Xây nhà, Trồng trọt, Chăn nuôi, Quản lý thị trấn
+Vai trò thực hiện
+Phần 1: Business Analyst (BA) · Phần 2: Game / System Designer
+Ngày lập
+04/12/2026
+
+PHẦN 1: PHÂN TÍCH YÊU CẦU & GIẢI PHÁP (BUSINESS ANALYST)
+1.1 Bóc tách bài toán & Mục tiêu nghiệp vụ
+Yêu cầu xây dựng một hệ thống gồm 4 phân hệ có mối quan hệ nhân - quả trực tiếp với nhau, không thể thiết kế rời rạc:
+Xây nhà: Tạo không gian sinh sống cho người chơi và cư dân, làm nền tảng vật lý cho thị trấn.
+Trồng trọt: Tạo nguồn lương thực, nguyên liệu chế tạo và thức ăn thô cho vật nuôi.
+Chăn nuôi: Chuyển hoá nông sản thành đạm (trứng, sữa, thịt), vật liệu (da, lông) và phân bón.
+Quản lý thị trấn: Điều phối cư dân, công trình công cộng, kho bãi và chỉ số vận hành (Dân số, Lương thực, Hạnh phúc, An toàn) để tự động hoá 3 phân hệ trên.
+Mục tiêu cốt lõiChuyển trải nghiệm game từ sinh tồn đơn lẻ (solo survival) sang kiến tạo và vận hành thị trấn sống (town-building & farming sim), tận dụng tối đa tài nguyên hiện có trong game (3 cấp nhà, 19 trạm chế tạo, 9 loại hạt giống, 25 loài động vật và cơ chế Lãnh địa).
+
+1.2 Yêu cầu chức năng (Functional Requirements)
+Mã
+Phân hệ
+Yêu cầu chức năng chính
+FR-01
+Xây nhà
+Đặt móng công trình, góp dần vật liệu, xoay 4 hướng, nâng cấp nhà tại chỗ mà không mất đồ đạc bên trong.
+FR-02
+Xây nhà
+Phân biệt Nhà chính (của người chơi) và Nhà dân (tăng sức chứa giường để đón cư dân mới).
+FR-03
+Trồng trọt
+Quy trình: Xới đất -> Bón phân -> Gieo hạt -> Tưới nước/Mưa -> 4 giai đoạn lớn -> Thu hoạch (tách cây ngắn ngày & lâu năm).
+FR-04
+Trồng trọt
+Tích hợp yếu tố môi trường của game: Nút Mạch Lam Tinh (+20% tốc độ) và phép Gọi Mầm.
+FR-05
+Chăn nuôi
+Dẫn dụ/bắt, thuần hoá 8 loài hiền lành/trung tính sẵn có vào 3 loại chuồng; thu sản phẩm định kỳ không cần giết thịt và nhân giống.
+FR-06
+Chăn nuôi
+Quản lý chỉ số No/Khát/Thân thiện, máng ăn/uống tự động và thu gom phân chuồng.
+FR-07
+Thị trấn
+Xây dựng nhóm Công trình công cộng (Nhà Hội đồng, Chợ, Kho trung tâm, Nhà ăn, Giếng, Trạm xá, Đường, Chòi canh).
+FR-08
+Thị trấn
+Phân công nghề cho cư dân (Nông dân, Chăn nuôi, Thợ xây, Thợ chế biến, Lính canh) lấy/nộp tài nguyên qua Kho trung tâm.
+
+1.3 Yêu cầu phi chức năng (Non-Functional Requirements)
+Tính tương thích dữ liệu cũ: Không làm hỏng bản lưu hiện có, giữ nguyên các công thức/vật phẩm trong danh mục forest-catalog.
+Trải nghiệm không gây ức chế: Vật nuôi bị bỏ đói chỉ giảm sản lượng (không chết đột ngột); cây thiếu nước chỉ dừng lớn (không héo chết ngay trong 1 ngày).
+Hiệu năng mô phỏng: Chu kỳ sinh trưởng cây, vật nuôi và AI cư dân tính theo nhịp thời gian của game (ngày/giờ) để tránh giật lag khi thị trấn có 20-40 cư dân.
+1.4 Phân tích rủi ro & Giải pháp đề xuất
+Rủi ro nghiệp vụ
+Giải pháp đề xuất
+Người chơi bị quá tải vi mô khi vừa tưới hàng chục ô đất vừa cho từng con thú ăn
+Giải pháp 2 tầng: đầu game dùng Kênh tưới + Máng ăn/uống 3 ngày; giữa game mở Nghề Nông dân & Chăn nuôi để cư dân tự làm.
+Thiếu không gian túi đồ khi cầm đủ vật liệu xây nhà/công trình lớn
+Áp dụng cơ chế Đặt Móng -> Góp vật liệu từng phần (hoặc rút trực tiếp từ Kho trung tâm khi đứng trong vùng Lãnh địa).
+Mất cân bằng kinh tế (nông trại tạo quá nhiều đồ thừa)
+Tạo đầu ra tiêu thụ liên tục: Nhà ăn làng (nuôi dân tăng Hạnh phúc), Chợ giao thương (đổi bản vẽ hiếm/xu) và Thùng ủ phân.
+Phạm vi quá lớn nếu làm cùng lúc
+Chia 3 giai đoạn cuốn chiếu: (1) Xây nhà nâng cấp + Trồng trọt MVP -> (2) Chăn nuôi -> (3) Công trình công cộng & Tự động hoá thị trấn.
+
+PHẦN 2: THIẾT KẾ HỆ THỐNG CHI TIẾT (SYSTEM DESIGNER)
+2.1 Kiến trúc tổng thể & Vòng lặp cốt lõi (Core Loop)
+Bốn phân hệ vận hành theo một vòng tròn khép kín xoay quanh Kho trung tâm:
+1. Xây nhà & Hạ tầng: Tạo nhà ở, luống trồng, chuồng trại, kho chứa và công trình công cộng cho thị trấn.
+2. Trồng trọt: Cung cấp lương thực (lúa mì, táo, quả mọng), nguyên liệu chế tạo (lanh, bông, gỗ) và thức ăn cho vật nuôi (cỏ, hạt, cà rốt).
+3. Chăn nuôi: Cung cấp đạm (trứng, sữa, thịt), da/lông và Phân chuồng (ủ thành phân bón bón ngược lại cho Trồng trọt).
+4. Quản lý thị trấn: Cư dân tiêu thụ thức ăn từ Nhà ăn, làm việc tại Ruộng/Chuồng/Xưởng thông qua Kho trung tâm và bảo vệ thị trấn vào ban đêm.
+2.2 Phân hệ 1: Xây nhà & Quy hoạch
+Bước 1 - Đặt Móng (Phím B): Hiện lưới ô chân công trình (xanh = hợp lệ, đỏ = vướng nước sâu/vách đá/cây), hỗ trợ xoay 4 hướng (phím R) và kéo thẳng cho Đường lát đá / Hàng rào.
+Bước 2 - Góp vật liệu từng phần: Tương tác vào móng để nạp từng phần gỗ, đá, ván, sắt. Cư dân Thợ xây có thể tự mang vật liệu từ Kho trung tâm ra góp giúp.
+Bước 3 - Nâng cấp tại chỗ giữ nguyên nội thất: Nâng cấp từ Chòi lá (18x14) -> Nhà gỗ (26x20) -> Nhà đá thô (34x26) -> Nhà Lãnh địa (40x30) giữ nguyên toàn bộ rương, giường và trạm bên trong.
+Phân loại Nhà ở: Nhà chính (điểm hồi sinh + trạm cá nhân của người chơi) và Nhà dân / Nhà trọ (20x16 ô, 4 giường chuyên dụng để đón cư dân mới).
+2.3 Phân hệ 2: Trồng trọt
+4 Giai đoạn sinh trưởng: Hạt giống -> Mầm non -> Thân lá -> Chín / Sẵn sàng thu hoạch.
+Cây ngắn ngày vs Lâu năm: Cây ngắn ngày (Lúa mì, Lanh, Bông, Bạc hà, Cà rốt) thu xong trả đất trống và rơi 1-2 hạt tái gieo. Cây lâu năm (Táo, Quả mọng, Phong, Cây mủ) giữ thân và cho quả/nhựa mỗi 2 ngày.
+Độ ẩm & Dinh dưỡng: Đất khô làm cây tạm dừng lớn (không chết). Tưới bằng Bình nước, Trời mưa hoặc Kênh tưới (cấp ẩm tự động cho 8 ô xung quanh). Phân bón hữu cơ (ủ từ Phân chuồng + Lá mục) giảm 35% thời gian lớn và +1 sản lượng.
+Liên kết Phép & Sinh thái: Trồng trong bán kính 12 bước quanh Lam Tinh (+20% tốc độ); dùng phép Gọi Mầm đẩy nhanh 1 giai đoạn tức thì và cộng điểm Cân Bằng Mạch.
+2.4 Phân hệ 3: Chăn nuôi
+Quy trình 4 bước (không giết thịt): (1) Dẫn dụ bằng thức ăn hoặc bắt bằng bẫy -> (2) Đưa vào chuồng, cho ăn 2-3 lần để đạt 100% Thuần hoá -> (3) Tự ăn/uống qua Máng chứa 3 ngày -> (4) Khi Độ no >= 60% và Thân thiện >= 50%, thu sản phẩm định kỳ & Phân chuồng; cho 2 con trưởng thành ăn để nhân giống.
+Loại chuồng
+Kích thước
+Loài vật (từ 25 loài có sẵn)
+Sản phẩm định kỳ
+Chuồng gia cầm
+4x3 ô (tối đa 6 con)
+Gà lôi, Chim cút, Vịt trời
+Trứng, Lông vũ
+Chuồng thú nhỏ
+4x4 ô (tối đa 4 con)
+Thỏ rừng, Sóc đỏ
+Lông mềm, Hạt giống ngẫu nhiên, Phân bón
+Bãi rào & Chuồng lớn
+6x6 ô (tối đa 4 con)
+Hươu rừng, Lợn rừng, Hải ly
+Sữa hươu, Phân giàu đạm, Gỗ đẽo, Nấm đào
+
+An toàn ban đêm: Đóng Cổng chuồng, dựng Hàng rào và đặt Đèn cột quanh chuồng để ngăn Sói xám, Cáo đỏ và Slime.
+2.5 Phân hệ 4: Quản lý Thị trấn & Cư dân
+Công trình công cộng
+Kích thước
+Chức năng trong thị trấn
+Nhà Hội đồng & Bia Lãnh địa
+5x5 ô
+Quản lý dân số, phân công nghề, mở rộng ranh giới thị trấn
+Kho trung tâm & Hầm lạnh
+4x3 ô
+Điểm tập kết chung hạt giống, phân bón, thức ăn, thành phẩm; làm chậm hư hỏng
+Chợ giao thương
+4x3 ô
+Bán nông sản/trứng/sữa/vải dư thừa lấy xu và bản vẽ nâng cấp hiếm
+Nhà ăn / Quán trọ làng
+5x4 ô
+Cư dân ăn buổi tối; đồ ăn nấu chín giúp tăng mạnh Hạnh phúc
+Giếng làng / Tháp nước
+2x2 ô
+Cung cấp nước sạch cho dân và cấp nước cho Kênh tưới gần đó
+Trạm xá thảo dược
+3x3 ô
+Chữa nhiễm độc, hồi phục thể lực cho người chơi và cư dân
+Cối xay & Xưởng làng
+4x4 ô
+Cư dân tự xay bột, xẻ gỗ, chế biến đồ ăn cho Nhà ăn
+Đường lát đá & Chòi canh
+1x1 / 3x3
+Đường tăng +20% tốc độ chạy; Chòi canh + Đèn cột bảo vệ làng ban đêm
+
+Nghề cư dân
+Nơi làm việc
+Hành vi tự động hằng ngày
+Nông dân
+Ruộng đất quanh Kho
+Xới đất -> Bón phân -> Gieo hạt -> Tưới từ Giếng -> Thu hoạch nộp Kho
+Người chăn nuôi
+Chuồng trại
+Đổ đầy Máng ăn/uống -> Dọn Phân sang Thùng ủ -> Gom Trứng/Sữa/Lông vào Kho
+Thợ xây
+Công trình đang dựng móng
+Lấy Gỗ/Đá/Ván từ Kho ra góp vào các công trình đang xây dở
+Thợ chế biến
+Cối xay / Bếp / Xưởng làng
+Xay lúa mì thành bột, nấu món ăn cho Nhà ăn, ủ phân hữu cơ
+Lính canh
+Chòi canh & Đèn đường
+Tuần tra quanh Hàng rào từ 18:00-05:00, xua đuổi/đánh chặn Sói và Slime
+
+4 Chỉ số Thị trấn (Town Dashboard): Dân số / Giường · Lương thực dự trữ (ngày) · Hạnh phúc (0-100%, trên 70% tăng +20% tốc độ làm việc) · An toàn (0-100%).
+2.6 Thiết kế Giao diện (UX/UI) đồng bộ phong cách Giấy da & Gỗ
+Thanh Quản lý Thị trấn: Hiển thị 4 chỉ số gọn ở góc trên khi ở trong Lãnh địa + nút mở Bảng Hội đồng (phím T).
+Bảng Hội đồng (2 tab): Tab Cư dân (xem danh sách, Hạnh phúc, chọn Nghề nghiệp và Nhà ở) và Tab Kho & Sản lượng (thống kê thu/chi trong ngày).
+Tooltip kiểm tra nhanh (nền giấy da #d9c48d, chữ #382c21): Chỉ vào Ô đất trồng (hiện cây, 4 giai đoạn, độ ẩm, phân bón), Chuồng thú (hiện số thú, thức ăn/nước, sản phẩm), hoặc Móng công trình (thanh góp vật liệu).

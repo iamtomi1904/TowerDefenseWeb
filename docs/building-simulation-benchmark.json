@@ -1,0 +1,13 @@
+{
+  "scope": "CPU simulation only; no browser, rendering, pathfinding obstacles or GPU measurements",
+  "node": "v24.20.0",
+  "residents": 40,
+  "plots": 256,
+  "animals": 128,
+  "structures": 240,
+  "frames": 600,
+  "meanMs": 0.5975681666666647,
+  "p95Ms": 0.9692999999999756,
+  "maxMs": 1.8593999999999369,
+  "saveBytes": 147921
+}

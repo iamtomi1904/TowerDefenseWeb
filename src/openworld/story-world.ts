@@ -1,24 +1,32 @@
+import {MOON_GATE_OPENING} from './moon-gate-opening.ts';
+import {ruinGroundNight,ruinGroundTime} from './ruin-ground-glow.ts';
+import {MoonGateGarden} from './moon-gate-garden.ts';
+import {inMoonGateGarden} from './moon-gate-garden-plan.ts';
+import {watchtowerMasonry} from './watchtower-masonry.ts';
+import {summitObservatoryModel} from './landmark-25d.ts';
+import {silverLakeNightStrength} from './silver-lake-light.ts';
+import {SilverLakeView} from './silver-lake-view.ts';
 import {detailedCouncilMenhirModel,detailedCouncilTableModel} from './landmark-25d.ts';
 import {detailedBrokenWaystoneModel} from './landmark-25d.ts';
 import {silverFallsWater,silverFallsPool} from './terrain-waterfall.ts';
-import {landmarkSprite,borderGateModel,disposeLandmarkMaterial,beaconSanctuaryModel,beaconRitualEffects,beaconFlameModel,beaconEmberModel,seedBellModel,hollowMushroomLampModel,observatoryDaisModel,crystalMirrorModel,blackRootModel,loreSteleModel,bridgeIvyModel,menhirRuneModel,giantRootModel,lamCrystalClusterModel,towerFoundationModel,rootLanternModel,purifyPillarModel,bridgeGuardianModel,petrifiedPersonModel,landmarkEffectTime,landmarkNight,stoneLandmarkModel,naturalSceneryModel,ancientTreeModel,lakeStepstoneModel,batchSceneryBlocks,floatingPlatformModel,summitTelescopeModel,campSceneryModel} from './landmark-25d.ts';
+import {landmarkSprite,borderGateModel,disposeLandmarkMaterial,beaconSanctuaryModel,beaconRitualEffects,beaconFlameModel,beaconEmberModel,seedBellModel,hollowMushroomLampModel,crystalMirrorModel,blackRootModel,loreSteleModel,bridgeIvyModel,menhirRuneModel,giantRootModel,lamCrystalClusterModel,towerFoundationModel,rootLanternModel,purifyPillarModel,bridgeGuardianModel,petrifiedPersonModel,landmarkEffectTime,landmarkNight,stoneLandmarkModel,naturalSceneryModel,ancientTreeModel,lakeStepstoneModel,batchSceneryBlocks,floatingPlatformModel,campSceneryModel} from './landmark-25d.ts';
 import {MythicFx} from './mythic-fx.ts';
 import {GATE_COLOURS} from './site-environment.ts';
 import {signatureScenery} from './signature-scenery.ts';
 import {FlowerFieldView} from './flower-field.ts';
-import {chapterResourceArt,moonLotusBlooming} from './chapter-resources.ts';
+import {chapterResourceArt,chapterResourceHeight,moonLotusBlooming} from './chapter-resources.ts';
 import {landmarkScenery,type SceneryPoint} from './landmark-scenery.ts';
 import {faceInstancesToCamera} from './billboard.ts';
 import {MEADOW_RUNE,MEADOW_SIGNS,meadowRuneVisible} from './meadow-runes.ts';
 import {applyHorizontalSpriteDepth} from './sprite-lighting.ts';
-import {landmarkGlowIntensity} from './landmark-sprite-layers.ts';
+import {landmarkGlowIntensity,syncLandmarkLighting} from './landmark-sprite-layers.ts';
 import {drawMoonConstellation} from './moon-constellations.ts';
 import {nightKey} from './magic.ts';
 import {MOON_LAKE_DOCK} from './moon-lake.ts';
 import {onTowerSummit,TOWER_CHEST,TOWER_DIARY_CHEST,TOWER_STEPS,TOWER_SUMMIT,TOWER_HEIGHT,TOWER_MODEL_SIZE,TOWER_SIGNAL_HEIGHT,ARMILLARY_CENTER_HEIGHT,ARMILLARY_RINGS} from './watchtower.ts';
 import {HOUSES}from './homestead.ts';
 import type {Collider}from './props.ts';
-import {onFallsLanding,reverseFalls,SILVER_FALLS,damWaterZone,beaverDamPoint}from './chapter-waterworks.ts';
+import {onFallsBankPath,inSilverLake,onFallsLanding,reverseFalls,SILVER_FALLS,damWaterZone,beaverDamPoint}from './chapter-waterworks.ts';
 import {fullMoonNight}from './magic.ts';
 import {setRiverDiversion,animateRiverMaterial}from './river-surface.ts';
 import {createWaterTexture}from './terrain.ts';
@@ -59,9 +67,9 @@ export class StoryWorld {
   private readonly leyGlow:LeylineGlow;
   private guideTrail:THREE.Group|null=null;
   private originMotes:THREE.Group|null=null;
-  private chapterCards=new Map<string,THREE.Mesh>();private chapterMaterials=new Map<string,THREE.MeshStandardMaterial>();private deer:THREE.Mesh|null=null;private ghost:THREE.Mesh|null=null;private diverted:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>;private wisp:THREE.Mesh|null=null;private elder:THREE.Mesh|null=null;
+  private moonGarden:MoonGateGarden;private silverLake:SilverLakeView;private chapterCards=new Map<string,THREE.Mesh>();private chapterMaterials=new Map<string,THREE.MeshStandardMaterial>();private deer:THREE.Mesh|null=null;private ghost:THREE.Mesh|null=null;private diverted:THREE.Mesh<THREE.PlaneGeometry,THREE.MeshStandardMaterial>;private wisp:THREE.Mesh|null=null;private elder:THREE.Mesh|null=null;
   constructor(private field:TerrainField,private game?:AdventureSession){
-    this.mythic=new MythicFx(field,()=>game?.realm.houses.values()??[],()=>[...this.models.values()].flatMap(g=>g.children.filter(m=>m.userData.visualBob).map(m=>({x:g.position.x+m.position.x,y:g.position.y+m.userData.visualBob.base,z:g.position.z+m.position.z,phase:m.userData.visualBob.phase}))));this.root.add(this.mythic.root);
+    const lunarReady=(kind:string,x:number,z:number)=>!game||game.chapter.resources.plantReady(kind,x,z,game.survival.day,game.survival.hour);this.moonGarden=new MoonGateGarden(field,lunarReady);this.root.add(this.moonGarden.root);this.silverLake=new SilverLakeView(field,lunarReady);this.root.add(this.silverLake.root);this.mythic=new MythicFx(field,()=>game?.realm.houses.values()??[],()=>[...this.models.values()].flatMap(g=>g.children.filter(m=>m.userData.visualBob).map(m=>({x:g.position.x+m.position.x,y:g.position.y+m.userData.visualBob.base,z:g.position.z+m.position.z,phase:m.userData.visualBob.phase}))));this.root.add(this.mythic.root);
     this.flowers=new FlowerFieldView(field,(x,z)=>!!(game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<3)||game?.house&&Math.hypot(x-game.house.x,z-game.house.z)<7||game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<7)),()=>({damChoice:game?.chapter.damChoice??null,generation:game?.worldGeneration??(field.preset.generationVersion===1?1:2)}));this.root.add(this.flowers.root);
     const waterTexture=createWaterTexture(),waterMaterial=new THREE.MeshStandardMaterial({color:'#6ba9c0',map:waterTexture,transparent:true,opacity:.38,depthWrite:false,roughness:.2,metalness:.1});animateRiverMaterial(waterMaterial,true);this.textures.set('diverted-water',waterTexture);this.diverted=new THREE.Mesh(new THREE.PlaneGeometry(1,1),waterMaterial);this.diverted.rotation.x=-Math.PI/2;this.diverted.visible=false;this.root.add(this.diverted);this.root.name='chapter-one-landmarks';const points:number[]=[];
     for(let i=1;i<LEYLINE_ROUTE.length;i++){const a=handcraftedSite(LEYLINE_ROUTE[i-1]),b=handcraftedSite(LEYLINE_ROUTE[i]),n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/2);for(let j=0;j<n;j++){if(j%3)continue;for(const t of [j/n,(j+.7)/n]){const x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;points.push(x,field.heightAt(x,z)+.12,z);}}}
@@ -249,7 +257,7 @@ export class StoryWorld {
   private dressOutskirts(group:THREE.Group,site:HandcraftedSite){
     const points=landmarkScenery(site,this.field.seed,{
       heightAt:(x,z)=>this.field.groundHeightAt(x,z),waterLevelAt:(x,z)=>this.field.waterLevelAt(x,z),slopeAt:(x,z)=>this.field.slopeAt(x,z),biomeAt:(x,z)=>this.field.biomeAt(x,z),
-      occupied:(x,z)=>!!(this.game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<4)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.realm.owned.some(o=>Math.hypot(x-o.x,z-o.z)<8)||this.game?.farm.at(x,z))
+      occupied:(x,z)=>inSilverLake(x,z,1.65)||inMoonGateGarden(x,z,1.2)||onFallsBankPath(x,z)||!!(this.game?.structures.some(o=>Math.hypot(x-o.x,z-o.z)<4)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.realm.owned.some(o=>Math.hypot(x-o.x,z-o.z)<8)||this.game?.farm.at(x,z))
     });
     const families=new Map<string,SceneryPoint[]>();
     for(const point of points){const list=families.get(point.art)??[];list.push(point);families.set(point.art,list);}
@@ -300,7 +308,7 @@ export class StoryWorld {
     return campSceneryModel(art,size);
   }
   private signatureProps(group:THREE.Group,site:HandcraftedSite){
-   for(const p of signatureScenery(site,this.field,(x,z)=>!!(this.game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<8)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.structures.some(h=>Math.hypot(x-h.x,z-h.z)<3)||this.game?.farm.at(x,z)))){
+   for(const p of signatureScenery(site,this.field,(x,z)=>inSilverLake(x,z,1.65)||inMoonGateGarden(x,z,1.2)||onFallsBankPath(x,z)||!!(this.game?.realm.owned.some(h=>Math.hypot(x-h.x,z-h.z)<8)||this.game?.house&&Math.hypot(x-this.game.house.x,z-this.game.house.z)<8||this.game?.structures.some(h=>Math.hypot(x-h.x,z-h.z)<3)||this.game?.farm.at(x,z)))){
     const i=p.index,y=p.y;
     const mesh=this.signatureVolume(p.art,p.size)??(p.local?this.card(p.art,p.size,.88):this.painted(p.art,p.size));if(!mesh)continue;
     mesh.position.set(p.x,y-group.position.y,p.z);mesh.name=site.code+' signature '+i;
@@ -460,19 +468,21 @@ export class StoryWorld {
         if(tower){tower.position.z=0;g.add(tower);}
         for(const step of TOWER_STEPS){
           const x=step.x-s.x,z=step.z-s.z,thickness=step.summit?.24:.18;
-          const slab=towerFoundationModel(step.width,step.depth,thickness);
+          const slab=watchtowerMasonry(step.width,step.depth,thickness);
           slab.position.set(x,step.rise-thickness,z);slab.rotation.y=step.angle;g.add(slab);
-          if(!step.summit){
-            const bracket=b(x,step.rise-.48,z,.48,.30,.65,'#5b6577');bracket.rotation.y=step.angle;
-          }
+          if(!step.summit&&step.rise>.5&&TOWER_STEPS.indexOf(step)%4===0){const support=watchtowerMasonry(.7,1.15,Math.max(.2,step.rise-thickness));support.position.set(x,0,z);support.rotation.y=step.angle;g.add(support);}
         }
         for(const [x,z,size] of [[-8,-5,5],[8,-6,5.5],[-10,1,3.8],[9,2,4.2]]){
           const wall=stoneLandmarkModel(x<0?'wall-arch':'wall',size);
           wall.position.set(x,this.field.heightAt(s.x+x,s.z+z)-g.position.y,z);
           g.add(wall);
         }
-        b(0,TOWER_HEIGHT,0,1.35,.22,1.25,'#657184');
-        b(0,TOWER_HEIGHT+.22,0,.55,.51,.55,'#4f786c');
+        for(const [x,z]of [[-9,4],[9,1],[-5,-8]]){
+          const relic=detailedBrokenWaystoneModel(3.6),y=this.field.groundHeightAt(s.x+x,s.z+z)-g.position.y;relic.position.set(x,y,z);relic.userData.towerRelic=true;
+          const lamp=new THREE.PointLight('#a6f0ed',0,18,2);lamp.position.set(x,y+2.2,z);lamp.layers.enable(1);lamp.castShadow=false;g.add(lamp);relic.userData.towerRelicLight=lamp;g.add(relic);
+          const halo=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.ShaderMaterial({uniforms:{night:landmarkNight},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'varying vec2 haloUv;void main(){haloUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 haloUv;uniform float night;void main(){float r=length((haloUv-.5)*2.);gl_FragColor=vec4(.45,.88,.92,pow(max(0.,1.-r),2.)*night*.3);}'}));halo.rotation.x=-Math.PI/2;halo.position.set(x,y+.06,z);halo.layers.set(1);halo.userData={card:true,ownedMaterial:true};g.add(halo);
+        }
+        // The painted armillary already contains its carved pedestal; the summit has a masonry tread.
         const crystal=this.painted('lm_armillary',3.6)!;
         crystal.position.y=TOWER_HEIGHT+.4;crystal.userData.armillaryCrystal=true;g.add(crystal);
         // Three separate painted direction indicators retain puzzle feedback without rotating a 3D model.
@@ -510,7 +520,7 @@ export class StoryWorld {
         impact.userData={towerCache:true,towerBeamImpact:true,card:true,ownedMaterial:true};
         g.add(impact);
         const signalBase={x:0,y:TOWER_SIGNAL_HEIGHT,z:-3.0};
-        b(signalBase.x,signalBase.y-.25,signalBase.z,1.8,.25,1.6,'#677182');
+        const signalPlinth=towerFoundationModel(1.8,1.6,.25);signalPlinth.position.set(signalBase.x,signalBase.y-.25,signalBase.z);g.add(signalPlinth);
         const pyre=campSceneryModel('tower-signal-pyre',1.8)!;
         pyre.position.set(signalBase.x,signalBase.y,signalBase.z);g.add(pyre);
         const signal=this.card('beacon-flame',2.1,.91);
@@ -539,9 +549,15 @@ export class StoryWorld {
           const height=3.7+.35*(i%2),shell=seedBellModel(i);shell.position.set(x,height+.75,-2.25);g.add(shell);
           const note=new THREE.Group();note.userData={hollowBellNote:i,baseY:height+.20};note.visible=false;
           const mat=new THREE.MeshBasicMaterial({color:'#9ff3ec',transparent:true,opacity:1,depthWrite:false});
-          for(const geometry of [new THREE.SphereGeometry(.075,6,4).scale(1,.65,.35),new THREE.BoxGeometry(.035,.32,.025).translate(.055,.16,0),new THREE.BoxGeometry(.14,.04,.025).rotateZ(-.5).translate(.10,.30,0)]){
-            const part=new THREE.Mesh(geometry,mat);part.userData={card:true,ownedMaterial:note.children.length===0};note.add(part);
+          // One planar pixel silhouette, rather than sphere/box parts.
+          const pixels=['......##....','......####..','......#####.','......##.###','......##..##','......##....','......##....','......##....','......##....','......##....','..######....','.#######....','########....','#######.....','.#####......'];
+          const vertices:number[]=[];
+          for(let row=0;row<pixels.length;row++)for(let col=0;col<pixels[row].length;col++)if(pixels[row][col]==='#'){
+            const x=(col-5)*.025,y=(pixels.length-row)*.025,d=.025;
+            vertices.push(x,y,0,x+d,y,0,x+d,y+d,0,x,y,0,x+d,y+d,0,x,y+d,0);
           }
+          const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+          const glyph=new THREE.Mesh(geometry,mat);glyph.userData={card:true,ownedMaterial:true};note.add(glyph);
           note.position.set(x+.38,height+.20,-2.35);g.add(note);
         }
         for(const [x,y,z]of [[-3.6,3.25,-1.1],[3.6,3.25,-1.1],[-2.1,5.4,.6],[2.1,5.4,.6]]){
@@ -603,36 +619,41 @@ export class StoryWorld {
         const lit=!!this.game&&fullMoonNight(this.game.survival.day,this.game.survival.hour);
         g.userData.moonLit=lit;
         g.userData.gateSealed=!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light'));
-        const gate=s.kind==='moon'?this.painted(lit?'lm_moon_gate':'lm_moon_gate_dormant',13)!:borderGateModel(10,g.userData.gateSealed,s.code==='L16N'?'#b7e7f3':s.code==='L16S'?'#e9ad67':s.code==='L16W'?'#bc9bdf':'#8de4d9');
+        const gate=s.kind==='moon'?landmarkSprite('moon-gate-sanctuary',13):borderGateModel(10,g.userData.gateSealed,s.code==='L16N'?'#b7e7f3':s.code==='L16S'?'#e9ad67':s.code==='L16W'?'#bc9bdf':'#8de4d9');
+        if(s.kind==='moon'){this.cards.add(gate);gate.userData.moonGateRune=true;gate.userData.moonGateAwake=lit;}
         g.add(gate);
         if(s.kind==='moon'&&lit&&gate){
           this.addMoonlight(g,true);
           const sky=this.card('fx_moon_island',15,CHAPTER_ART.lm_moon_gate.foot,false);
           sky.material.map!.repeat.x=1/8;
           const portalMaterial=new THREE.MeshBasicMaterial({map:sky.material.map,color:'#0e1a3a',side:THREE.DoubleSide});
+          const openingMask=new THREE.TextureLoader().load('/openworld-art/silver-lake/moon-gate-opening.png?v=moon-sanctuary-2');openingMask.minFilter=openingMask.magFilter=THREE.NearestFilter;openingMask.generateMipmaps=false;this.textures.set('moon-gate-opening-mask',openingMask);
           portalMaterial.onBeforeCompile=shader=>{
+            shader.uniforms.openingMask={value:openingMask};
             shader.uniforms.portalTime=landmarkEffectTime;
-            shader.fragmentShader='uniform float portalTime;\n'+shader.fragmentShader;
+            shader.fragmentShader='uniform float portalTime;uniform sampler2D openingMask;\n'+shader.fragmentShader;
             shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',`
+              vec2 openingUv=vec2(fract(vMapUv.x*8.),vMapUv.y);
+              if(texture2D(openingMask,openingUv).a<.5)discard;
               vec4 celestial=texture2D(map,vMapUv);
               diffuseColor.rgb=mix(diffuseColor.rgb,celestial.rgb,celestial.a);
               vec2 p=floor(vec2(fract(vMapUv.x*8.0),vMapUv.y)*192.0)/192.0;
               float frame=mod(floor(portalTime*2.0),8.0);
               float reveal=step(3.0,frame)*(1.0-step(6.0,frame));
-              float across=abs(p.x-.60)/.14;
-              float top=.39+floor(sin(floor(p.x*60.0)*2.7)*2.0)/192.0;
-              float bottom=.21+.12*across;
+              float across=abs(p.x-.54)/.13;
+              float top=.51+floor(sin(floor(p.x*60.0)*2.7)*2.0)/192.0;
+              float bottom=.39+.10*across;
               float island=reveal*step(across,1.0)*step(bottom,p.y)*step(p.y,top);
               vec3 islandTone=mix(vec3(.042,.069,.141),vec3(.082,.118,.205),step(top-.009,p.y));
               diffuseColor.rgb=mix(diffuseColor.rgb,islandTone,island);
-              float falls=reveal*step(abs(p.x-.64),.003)*step(.17,p.y)*step(p.y,.392);
+              float falls=reveal*step(abs(p.x-.58),.003)*step(.34,p.y)*step(p.y,.512);
               float streak=step(.22,fract(p.y*43.0+frame*.25));
               diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.69,.84,.93),falls*streak);
             `);
           };
-          portalMaterial.customProgramCacheKey=()=> 'moon-sky-composite-v2';
-          const portalSky=new THREE.Mesh(new THREE.CircleGeometry(3.26,64),portalMaterial);
-          portalSky.position.set(0,6.11,0);portalSky.userData={card:true,ownedMaterial:true};gate.add(portalSky);
+          portalMaterial.customProgramCacheKey=()=> 'moon-sky-exact-opening-v3';
+          const portalSky=new THREE.Mesh(gate.geometry.clone(),portalMaterial);
+          portalSky.position.set(0,0,-.015);portalSky.userData={card:true,ownedMaterial:true};gate.add(portalSky);
           // The sky and island share a depth surface, so either viewing side sees both.
           sky.geometry.dispose();this.cards.delete(sky);
           gate.userData.moonPortal=true;
@@ -645,12 +666,12 @@ export class StoryWorld {
               this.textures.set(key,texture);
             }
             const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,opacity:.82,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
-            const stars=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.15),material);
-            stars.position.set(0,6.11,-.035);
+            const stars=new THREE.Mesh(new THREE.PlaneGeometry(13*MOON_GATE_OPENING.width*.72,16.25*MOON_GATE_OPENING.height*.60),material);
+            stars.position.set((MOON_GATE_OPENING.x-.5)*13,(MOON_GATE_OPENING.y-.06)*16.25,.025);
             stars.renderOrder=2;
             stars.userData.card=true;stars.userData.ownedMaterial=true;stars.userData.moonStars=index;
             stars.visible=false;gate.add(stars);
-            const rear=stars.clone();rear.geometry=stars.geometry.clone();rear.position.z=.035;
+            const rear=stars.clone();rear.geometry=stars.geometry.clone();rear.position.z=-.035;
             rear.userData={...stars.userData,ownedMaterial:false};gate.add(rear);
           }
         }
@@ -741,6 +762,8 @@ export class StoryWorld {
         break;
       }
       case 'lake': {
+        if(s.code==='L22')break; // Habitat owns Silver Lake; never reuse Moon Lake shrine/dock.
+
         const dock=MOON_LAKE_DOCK,deck=dock.deck-g.position.y;
         const wood=['#a5845f','#876a50','#b48e63'];
         for(let i=0;i<20;i++){
@@ -854,11 +877,7 @@ export class StoryWorld {
         break;
       }
       case 'mountain':{
-        g.add(observatoryDaisModel());
-        const telescope=summitTelescopeModel(7.5);
-        telescope.rotation.y=.58;
-        telescope.position.y=.15;
-        g.add(telescope);break;
+        g.add(summitObservatoryModel());break;
       }
       case 'camp':{
         const props=[
@@ -1112,11 +1131,11 @@ export class StoryWorld {
     }else if(eviction)this.releaseSite(eviction.site,eviction.group);
   }
 
-  update(p:{x:number;y:number;z:number},dt:number,outside:boolean,ember:boolean,hour:number,camera:THREE.Camera,playerSpeed=0){this.root.visible=outside;if(!outside){setRiverDiversion(null);return;}const swamp=handcraftedSite('L13');
+  update(p:{x:number;y:number;z:number},dt:number,outside:boolean,ember:boolean,hour:number,camera:THREE.Camera,playerSpeed=0){this.root.visible=outside;if(!outside){setRiverDiversion(null);return;}this.silverLake.update(dt,p,camera,hour);this.moonGarden.update(dt,p,camera,hour);const swamp=handcraftedSite('L13');
     const mistVisible=!!this.game&&!this.game.story.dream.active&&!this.game.story.events.has('rot')&&Math.hypot(p.x-swamp.x,p.z-swamp.z)<swamp.areaRadius+70;
     if(mistVisible&&!this.rotMist){this.rotMist=new RotMistView(this.field);this.root.add(this.rotMist.root);}
     if(this.rotMist){this.rotMist.root.visible=mistVisible;if(mistVisible)this.rotMist.update(p.x,p.z,dt,this.game!.magic.hasBuff('light'));}
-    const zone=damWaterZone(this.game?.chapter.damChoice??null,this.game?.worldGeneration);setRiverDiversion(zone);this.diverted.visible=!!zone;if(zone){this.diverted.position.set(zone.x,this.field.preset.waterLevel-zone.drop,zone.z);this.diverted.scale.set(zone.halfX*2,zone.halfZ*2,1);}this.time+=dt;landmarkEffectTime.value=this.time;this.flowers.update(dt,p,camera,this.time,1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),moonLotusBlooming(hour));this.mythic.update(dt,p,camera,{night:1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),fullMoon:!!this.game&&fullMoonNight(this.game.survival.day,hour),awake:!!this.game?.story.completed.has('main:10_heart'),purified:!!this.game?.chapter.puzzles.solved.has('purify'),bridge:!!this.game?.story.sideDone.has('side:bridge'),armillary:this.game?.chapter.puzzles.armillary??[0,0,0],hour,gardenAwake:(this.game?.story.petrified.size??0)>=5});this.lakeTime.value=this.time;this.fullMoon.value=this.game && fullMoonNight(this.game.survival.day,hour)?1:0;const crystalGlow=this.cardMaterials.get('lm_broken_waystone-glow');if(crystalGlow)crystalGlow.opacity=.12+.08*Math.cos(this.time*Math.PI/3);const daylight=Math.max(0,Math.sin((hour-6)/12*Math.PI));landmarkNight.value=1-daylight;for(const [id,mat]of this.chapterMaterials)mat.emissiveIntensity=landmarkGlowIntensity(id,daylight)*(id.startsWith('lm_mother_tree')?.55+.45*Math.round((.5+.5*Math.sin(this.time*Math.PI))*3)/3:1);
+    const zone=damWaterZone(this.game?.chapter.damChoice??null,this.game?.worldGeneration);setRiverDiversion(zone);this.diverted.visible=!!zone;if(zone){this.diverted.position.set(zone.x,this.field.preset.waterLevel-zone.drop,zone.z);this.diverted.scale.set(zone.halfX*2,zone.halfZ*2,1);}this.time+=dt;landmarkEffectTime.value=this.time;this.flowers.update(dt,p,camera,this.time,1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),moonLotusBlooming(hour));this.mythic.update(dt,p,camera,{night:1-Math.max(0,Math.sin((hour-6)/12*Math.PI)),fullMoon:!!this.game&&fullMoonNight(this.game.survival.day,hour),awake:!!this.game?.story.completed.has('main:10_heart'),purified:!!this.game?.chapter.puzzles.solved.has('purify'),bridge:!!this.game?.story.sideDone.has('side:bridge'),armillary:this.game?.chapter.puzzles.armillary??[0,0,0],hour,gardenAwake:(this.game?.story.petrified.size??0)>=5});this.lakeTime.value=this.time;this.fullMoon.value=this.game && fullMoonNight(this.game.survival.day,hour)?1:0;const crystalGlow=this.cardMaterials.get('lm_broken_waystone-glow');if(crystalGlow)crystalGlow.opacity=.12+.08*Math.cos(this.time*Math.PI/3);const daylight=Math.max(0,Math.sin((hour-6)/12*Math.PI));landmarkNight.value=1-daylight;ruinGroundNight.value=silverLakeNightStrength(hour);ruinGroundTime.value=this.time;for(const [id,mat]of this.chapterMaterials)mat.emissiveIntensity=landmarkGlowIntensity(id,daylight)*(id.startsWith('lm_mother_tree')?.55+.45*Math.round((.5+.5*Math.sin(this.time*Math.PI))*3)/3:1);
     this.streamSites(p,hour);
     const pool=this.textures.get('fx_rot_pool');
     if(pool)pool.offset.x=(Math.floor(this.time*4)%4)/4;
@@ -1134,7 +1153,7 @@ export class StoryWorld {
     for(const mesh of this.sceneryBatches)faceInstancesToCamera(mesh,this.sceneryRotation);
     if(this.game){const game=this.game,puzzles=game.chapter.puzzles;
       
-      const needed=new Set<string>();for(const n of game.chapter.resources.nodes){if(n.kind==='spirit_water_source')continue;const crystal=n.kind.startsWith('nature_lam_crystal_'),available=game.chapter.resources.visible(n,game.survival.day,game.survival.hour);if(Math.hypot(n.x-p.x,n.z-p.z)>85||!crystal&&!available)continue;needed.add(n.id);const artId=crystal&&!available?n.kind+'_depleted':chapterResourceArt(n,game.survival.hour);let mesh=this.chapterCards.get(n.id);if(mesh&&mesh.userData.resourceArt!==artId){if(mesh.userData.ownedMaterial)(mesh.material as THREE.Material).dispose();mesh.geometry.dispose();this.cards.delete(mesh);mesh.removeFromParent();this.chapterCards.delete(n.id);mesh=undefined;}if(!mesh){const part=naturalSceneryModel(artId,artId,n.size);mesh=part?new THREE.Mesh(part.geometry,part.material):this.painted(artId,n.size)??undefined;if(!mesh)continue;if(part)mesh.userData={card:true,ownedMaterial:true};mesh.userData.resourceArt=artId;this.chapterCards.set(n.id,mesh);this.root.add(mesh);}mesh.position.set(n.x,Math.max(this.field.heightAt(n.x,n.z),this.field.preset.waterLevel+.04),n.z);}
+      const needed=new Set<string>();for(const n of game.chapter.resources.nodes){if(n.kind==='spirit_water_source'||n.id.startsWith('chapter:lunar:')&&n.item!=='moon_relic_dust')continue;const crystal=n.kind.startsWith('nature_lam_crystal_'),available=game.chapter.resources.visible(n,game.survival.day,game.survival.hour);if(Math.hypot(n.x-p.x,n.z-p.z)>85||!crystal&&!available)continue;needed.add(n.id);const artId=crystal&&!available?n.kind+'_depleted':chapterResourceArt(n,game.survival.hour);let mesh=this.chapterCards.get(n.id);if(mesh&&mesh.userData.resourceArt!==artId){if(mesh.userData.ownedMaterial)(mesh.material as THREE.Material).dispose();mesh.geometry.dispose();this.cards.delete(mesh);mesh.removeFromParent();this.chapterCards.delete(n.id);mesh=undefined;}if(!mesh){const part=artId==='moon-relic-fragment'?landmarkSprite(artId,n.size):naturalSceneryModel(artId,artId,n.size);mesh=part?new THREE.Mesh(part.geometry,part.material):this.painted(artId,n.size)??undefined;if(!mesh)continue;if(part){mesh.userData={card:true,ownedMaterial:true};this.cards.add(mesh);}mesh.userData.resourceArt=artId;this.chapterCards.set(n.id,mesh);this.root.add(mesh);}mesh.position.set(n.x,chapterResourceHeight(n,this.field),n.z);}
       for(const clue of POINT_CLUES){if(Math.hypot(clue.x-p.x,clue.z-p.z)>85)continue;const key='clue:'+clue.id;needed.add(key);let mesh=this.chapterCards.get(key);if(!mesh){mesh=this.painted(clue.art,clue.size)??undefined;if(!mesh)continue;this.chapterCards.set(key,mesh);this.root.add(mesh);}mesh.position.set(clue.x,this.field.groundHeightAt(clue.x,clue.z),clue.z);}
       const place=(key:string,id:string,pt:{x:number;z:number},size:number,heightOffset=0)=>{if(Math.hypot(pt.x-p.x,pt.z-p.z)>100)return;needed.add(key);let mesh=this.chapterCards.get(key);if(mesh&&mesh.userData.chapterArt!==id){this.cards.delete(mesh);mesh.geometry.dispose();mesh.removeFromParent();this.chapterCards.delete(key);mesh=undefined;}if(!mesh){mesh=id.startsWith('pillar-')?this.card(id,size,.95):this.painted(id,size)??undefined;if(!mesh)return;mesh.userData.chapterArt=id;this.chapterCards.set(key,mesh);this.root.add(mesh);}mesh.position.set(pt.x,this.field.heightAt(pt.x,pt.z)+heightOffset,pt.z);};
       for(const [i,pt]of FLOATING_POINTS.entries()){
@@ -1571,9 +1590,11 @@ export class StoryWorld {
           m.scale.setScalar(.25+.75*Math.sin(t*Math.PI));
         }
       }
+      if(m.userData.moonGateRune){const material=(m as THREE.Mesh).material as THREE.MeshStandardMaterial;material.emissive.set('#c7e6ff');material.emissiveIntensity=(m.userData.moonGateAwake?2.8:.8)+landmarkNight.value*2.2;}
+      if(m.userData.towerRelic){const mat=(m as THREE.Mesh).material as THREE.MeshStandardMaterial;mat.emissive.set('#9be7ed');mat.emissiveIntensity=.15+landmarkNight.value*2.3;if(m.userData.towerRelicLight)m.userData.towerRelicLight.intensity=landmarkNight.value*45;}
       if(m.userData.fallsChest)m.visible=reverseFalls(hour)&&!this.game?.chapter.fallsChest;
       if(m.userData.fallsWater){
-        const {phase,fading}=m.userData.fallsWater,reversed=reverseFalls(hour);
+        const {phase,fading,night}=m.userData.fallsWater,reversed=reverseFalls(hour);if(night)night.value=silverLakeNightStrength(hour);
         phase.value=THREE.MathUtils.euclideanModulo(phase.value+(reversed?-1:1)*dt*20,1024);
         fading.value=THREE.MathUtils.clamp(fading.value+(reversed?1:-1)*dt/2.5,0,1);
       }
@@ -1585,8 +1606,8 @@ export class StoryWorld {
     // State animation must not rotate a painted silhouette away from the fixed camera.
     const parentRotation=new THREE.Quaternion();
     this.root.updateMatrixWorld(true);
-    this.root.traverse(object=>{if(!object.userData.landmark25d&&!(object instanceof THREE.Mesh&&object.geometry.userData.landmark25d))return;if(object.parent)object.parent.getWorldQuaternion(parentRotation);else parentRotation.identity();object.quaternion.copy(parentRotation.invert()).multiply(this.sceneryRotation);if(object instanceof THREE.Mesh&&object.userData.landmarkArt&&!object.userData.hollowLamp&&!object.userData.armillaryCrystal&&!object.userData.purifyState&&!object.userData.rootLanternLight){const material=object.material as THREE.MeshStandardMaterial;if(material.emissiveMap)material.emissiveIntensity=landmarkGlowIntensity(object.userData.landmarkArt,daylight);}});
+    this.root.traverse(object=>{if(!object.userData.landmark25d&&!(object instanceof THREE.Mesh&&object.geometry.userData.landmark25d))return;if(object.parent)object.parent.getWorldQuaternion(parentRotation);else parentRotation.identity();object.quaternion.copy(parentRotation.invert()).multiply(this.sceneryRotation);if(object instanceof THREE.Mesh)syncLandmarkLighting(object,daylight);});
   }
-  colliders():Collider[]{const out:Collider[]=[];for(const s of HANDCRAFTED_SITES){if(s.kind==='circle'){for(const [i,p]of MENHIR_POINTS.entries()){out.push({...p,radius:.65});if(i===1||i===5)for(const offset of [-1.2,1.2])out.push({x:p.x+offset,z:p.z,radius:.65});}out.push({x:s.x,z:s.z,radius:1.1});}if(s.kind==='hollow'||s.kind==='well'||s.kind==='mother')out.push({x:s.x,z:s.z+(s.kind==='hollow'?-1:0),radius:s.kind==='mother'?2.5:s.kind==='hollow'?1.5:1.54});if(s.kind==='waterfall'&&this.game&&!reverseFalls(this.game.survival.hour))for(const x of [-1.2,0,1.2])out.push({x:s.x+x,z:s.z-1.7,radius:.78});if(s.kind==='tower')for(const x of [-2,2])out.push({x:s.x+x,z:s.z-3,radius:1});if((s.kind==='gate'||s.kind==='moon')&&!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light')))for(const side of [-1,1])out.push({x:s.x+side*(s.kind==='moon'?3.9:2.7),z:s.z,radius:s.kind==='moon'?.68:.6});}if(this.game?.story.sideDone.has('side:bridge'))for(const x of [-2.2,2.2])for(let z=-11.7;z<=11.7;z+=.8)out.push({x:OLD_BRIDGE.x+x,z:OLD_BRIDGE.z+z,radius:.25});if(this.game)for(const n of this.game.chapter.resources.nodes)if((n.tool==='pick'||n.kind==='nature_dead_tree_swamp')&&this.game.chapter.resources.available(n,this.game.survival.day,this.game.survival.hour))out.push({x:n.x,z:n.z,radius:n.tier===2?.75:.45});return out.filter(c=>!this.game?.realm.owned.some(h=>Math.hypot(c.x-h.x,c.z-h.z)<7*HOUSES[h.home.tier].scale)&&!(this.game?.house&&Math.hypot(c.x-this.game.house.x,c.z-this.game.house.z)<7*HOUSES[this.game.activeHomestead.tier].scale));}
-  dispose(){this.mythic.dispose();this.flowers.dispose();this.rotMist?.dispose();this.leyGlow.dispose();setRiverDiversion(null);this.diverted.geometry.dispose();this.diverted.material.dispose();this.deer?.geometry.dispose();(this.deer?.material as THREE.Material|undefined)?.dispose();this.ghost?.geometry.dispose();(this.ghost?.material as THREE.Material|undefined)?.dispose();this.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.solidSceneryBatch)o.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)disposeLandmarkMaterial(o.material);}});this.elder?.geometry.dispose();(this.elder?.material as THREE.Material|undefined)?.dispose();this.root.removeFromParent();this.cube.dispose();for(const m of this.materials.values())m.dispose();for(const m of this.cardMaterials.values())m.dispose();for(const m of this.chapterMaterials.values())m.dispose();for(const t of this.textures.values())t.dispose();this.cards.clear();this.ley.geometry.dispose();(this.ley.material as THREE.Material).dispose();}
+  colliders():Collider[]{const out:Collider[]=[...this.silverLake.colliders(),...this.moonGarden.colliders()];for(const s of HANDCRAFTED_SITES){if(s.kind==='circle'){for(const [i,p]of MENHIR_POINTS.entries()){out.push({...p,radius:.65});if(i===1||i===5)for(const offset of [-1.2,1.2])out.push({x:p.x+offset,z:p.z,radius:.65});}out.push({x:s.x,z:s.z,radius:1.1});}if(s.kind==='hollow'||s.kind==='well'||s.kind==='mother')out.push({x:s.x,z:s.z+(s.kind==='hollow'?-1:0),radius:s.kind==='mother'?2.5:s.kind==='hollow'?1.5:1.54});if(s.kind==='waterfall'&&this.game&&!reverseFalls(this.game.survival.hour))for(const x of [-1.2,0,1.2])out.push({x:s.x+x,z:s.z-1.7,radius:.78});if(s.kind==='tower')for(const x of [-2,2])out.push({x:s.x+x,z:s.z-3,radius:1});if((s.kind==='gate'||s.kind==='moon')&&!(s.code==='L16E'&&this.game?.story.completed.has('main:11_second_light')))for(const side of [-1,1])out.push({x:s.x+side*(s.kind==='moon'?5.1:2.7),z:s.z,radius:s.kind==='moon'?.68:.6});}if(this.game?.story.sideDone.has('side:bridge'))for(const x of [-2.2,2.2])for(let z=-11.7;z<=11.7;z+=.8)out.push({x:OLD_BRIDGE.x+x,z:OLD_BRIDGE.z+z,radius:.25});if(this.game)for(const n of this.game.chapter.resources.nodes)if((n.tool==='pick'||n.kind==='nature_dead_tree_swamp')&&this.game.chapter.resources.available(n,this.game.survival.day,this.game.survival.hour))out.push({x:n.x,z:n.z,radius:n.tier===2?.75:.45});return out.filter(c=>!this.game?.realm.owned.some(h=>Math.hypot(c.x-h.x,c.z-h.z)<7*HOUSES[h.home.tier].scale)&&!(this.game?.house&&Math.hypot(c.x-this.game.house.x,c.z-this.game.house.z)<7*HOUSES[this.game.activeHomestead.tier].scale));}
+  dispose(){this.moonGarden.dispose();this.silverLake.dispose();this.mythic.dispose();this.flowers.dispose();this.rotMist?.dispose();this.leyGlow.dispose();setRiverDiversion(null);this.diverted.geometry.dispose();this.diverted.material.dispose();this.deer?.geometry.dispose();(this.deer?.material as THREE.Material|undefined)?.dispose();this.ghost?.geometry.dispose();(this.ghost?.material as THREE.Material|undefined)?.dispose();this.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.userData.chapterGeometry)o.geometry.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.solidSceneryBatch)o.dispose();if(o instanceof THREE.InstancedMesh&&o.userData.sceneryBatch){this.sceneryBatches.delete(o);o.dispose();}if(o instanceof THREE.Mesh&&o.userData.card){o.geometry.dispose();if(o.userData.ownedMaterial)disposeLandmarkMaterial(o.material);}});this.elder?.geometry.dispose();(this.elder?.material as THREE.Material|undefined)?.dispose();this.root.removeFromParent();this.cube.dispose();for(const m of this.materials.values())m.dispose();for(const m of this.cardMaterials.values())m.dispose();for(const m of this.chapterMaterials.values())m.dispose();for(const t of this.textures.values())t.dispose();this.cards.clear();this.ley.geometry.dispose();(this.ley.material as THREE.Material).dispose();}
 }

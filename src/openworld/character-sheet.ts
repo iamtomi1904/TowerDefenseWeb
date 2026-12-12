@@ -1,7 +1,7 @@
 /** Pure equipment and progression rules shared by combat, previews and saves. */
 export const SLOT_ORDER=['head','body','legs','feet','weapon','tool','offhand','bag','ring','neck','charm'] as const;
 export type EquipSlot=typeof SLOT_ORDER[number];
-export const SLOT_NAMES:Record<EquipSlot,string>={head:'Nón',body:'Áo',legs:'Quần',feet:'Giày',weapon:'Vũ khí',tool:'Công cụ',offhand:'Tay phụ',bag:'Túi đeo',ring:'Nhẫn',neck:'Dây chuyền',charm:'Bùa'};
+export const SLOT_NAMES:Record<EquipSlot,string>={head:'Nón',body:'Áo',legs:'Quần / Váy',feet:'Giày',weapon:'Vũ khí',tool:'Công cụ',offhand:'Tay phụ',bag:'Túi đeo',ring:'Nhẫn',neck:'Dây chuyền',charm:'Bùa'};
 export interface StatBlock {maxHp:number;attack:number;defense:number;moveFactor:number;warmth:number;bagSlots:number}
 export type GearStats=Partial<StatBlock>;
 export interface EquippedItem {uid:string;id:string;durability:number;slot:EquipSlot;stats:GearStats;set?:string}

@@ -1,0 +1,107 @@
+{
+  "generator": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "items": [
+    {
+      "id": "moonflower",
+      "width": 128,
+      "height": 160,
+      "prompt": "Production game asset, fine crisp pixel art matching reference style, small square pixel clusters, restrained material palettes and hard shaded clusters, upper-left light, fixed dimetric 3/4 top-front 2.5D view. True transparent alpha background, no ground tile, no cast shadow, no text, no border, no smooth illustration. Reference is style only, do not depict the building. One small wild MOONLIGHT FLOWER plant cluster, 3 graceful open ivory-white six-petaled blossoms with pale silver blue centers, narrow sage leaves, slim stems. A few clear petals large enough to read at game size. Soft moonlit silver accents, natural botanical form, subtle sacred feeling, NOT excessive glitter. Whole plant, bottom rooted centered, isolated.",
+      "source": "docs/art-map-upgrade/sources/silver-lake/moonflower.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-a843b952-d6cc-4731-a49b-ca7704fcf066.png"
+    },
+    {
+      "id": "silver-lotus",
+      "width": 192,
+      "height": 192,
+      "prompt": "Three tall white silver lotus flowers on visible stems above eight overlapping round silver-green leaves, one bud, transparent, fine pixel art, dimetric view.",
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-lotus-v2.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-d4dcc415-dc85-418c-ab08-9f7e92f95cb8.png"
+    },
+    {
+      "id": "silver-stag",
+      "width": 512,
+      "height": 768,
+      "prompt": "Sacred silver stag with huge antlers and silver-blue crescent filigree on body and antlers. 4 columns x6 rows walk front/right/back and idle front/right/back, transparent, same scale and baseline, fine pixel art.",
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-stag-v2.png",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-de706f72-b201-4ce2-8fab-d9f32fdee612.png",
+      "alphaEditPrompt": "Remove all background to true transparency; preserve the 24 poses, markings, antlers and cell positions."
+    },
+    {
+      "id": "white-pear",
+      "prompt": "Leafless white flowering pear tree like white cherry blossom. No leaves or fruit; white moon blossoms on spreading branches, fine pixel art, transparent, upper-left light, fixed dimetric view.",
+      "width": 256,
+      "height": 320,
+      "source": "docs/art-map-upgrade/sources/silver-lake/white-pear-v2.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-45f7a0eb-882f-482e-9197-401c6fb44015.png"
+    },
+    {
+      "id": "silver-aquatic",
+      "prompt": "Production game asset, fine crisp pixel art matching reference style, small square pixel clusters, restrained material palettes and hard shaded clusters, upper-left light, fixed dimetric 3/4 top-front 2.5D view. True transparent alpha background, no ground tile, no cast shadow, no text, no border, no smooth illustration. Reference is style only, do not depict the building. One elegant small silver aquatic shoreline plant clump, long ribbon leaves pale blue-green with silvery white veins and tips, several delicate pearl-white seed heads. Roots and short submerged stems visible at bottom, no water surface or scenery. Botanical wetland plant, graceful sacred silver glints, natural restrained colors. Whole plant bottom centered.",
+      "width": 128,
+      "height": 160,
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-aquatic.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-e2aead69-5dce-4a4b-b48e-1974c545d07c.png"
+    },
+    {
+      "id": "silver-lake-ruin",
+      "prompt": "Production game asset, fine crisp pixel art matching reference style, small square pixel clusters, restrained material palettes and hard shaded clusters, upper-left light, fixed dimetric 3/4 top-front 2.5D view. True transparent alpha background, no ground tile, no cast shadow, no text, no border, no smooth illustration. Reference is style only, do not depict the building. One ancient ruined lakeside shrine fragment, a broken pale silver limestone arch with incomplete crescent relief, weathered carved moon and water motifs, chipped edges and deep cracks, softly mossy sage patches, low broken stepped base, small ruined side column. Thousand-year-old European fantasy civilization, no east Asian motifs. Fine readable pixel stone carving, silver-blue faint rune accents, NOT crude blocks. Entire landmark isolated with generous margins.",
+      "width": 256,
+      "height": 256,
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-lake-ruin.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-bc4c40c4-526f-405a-b887-516ce0d741dc.png"
+    },
+    {
+      "id": "silver-dragonfly",
+      "prompt": "Fine crisp small-pixel game sprite sheet matching reference medium-small pixel clusters and restrained hard shading. Reference image is style only. Subject: a sacred silver dragonfly, slender silver-blue segmented abdomen, four delicate translucent ivory wings with silver veins, tiny pale blue eyes. EXACTLY four equal square cells in one horizontal row, 4 frames of hovering wing flap: wide open, halfway up, folded upward, halfway down. Same body size and centered pivot in all four cells. Fixed dimetric 3/4 overhead view. Whole insect fits comfortably in each cell. TRUE transparent alpha background, no checkerboard, no cell borders, no text, no ground, no blur, no smooth painting. Magical but natural readable insect.",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-2e15c9e8-5fa9-4412-999f-c77f2863d64c.png",
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-dragonfly.png",
+      "width": 512,
+      "height": 128,
+      "frames": 4
+    },
+    {
+      "id": "white-butterfly",
+      "prompt": "Fine crisp small-pixel game sprite sheet matching reference medium-small pixel clusters and restrained hard shading. Reference image is style only. Subject: a graceful white butterfly, ivory scalloped wings with very subtle silver veins and pale lavender shaded edges, slim dark silver body. EXACTLY four equal square cells in one horizontal row, 4 frames of hovering wing flap: wide open, halfway up, folded upward, halfway down. Same body size and centered pivot in all four cells. Fixed dimetric 3/4 overhead view. Whole insect fits comfortably in each cell. TRUE transparent alpha background, no checkerboard, no cell borders, no text, no ground, no blur, no smooth painting. Magical but natural readable insect.",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-5b89aad3-0283-4134-aee7-7a01750265ce.png",
+      "source": "docs/art-map-upgrade/sources/silver-lake/white-butterfly.png",
+      "width": 512,
+      "height": 128,
+      "frames": 4
+    },
+    {
+      "id": "moon-grass",
+      "width": 128,
+      "height": 160,
+      "frames": 1,
+      "source": "docs/art-map-upgrade/sources/silver-lake/moon-grass.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-110ae3b2-5c50-4798-927c-e18967a56bc5.png",
+      "prompt": "Edit this exact moon-grass sprite: recolor EVERY green leaf and green stem to luminous ivory WHITE and SILVER. No green, no sage, no yellow-green anywhere. Use cool pearl white highlights, light silver grey midtones and restrained lavender-grey shadows so leaf shapes remain readable. Keep the same graceful plant silhouette, white seedheads, small crescent details, fine pixel art clusters, bottom root pivot, transparent background. Only palette change; no added objects."
+    },
+    {
+      "id": "silver-stag-graze",
+      "width": 512,
+      "height": 384,
+      "frames": 12,
+      "source": "docs/art-map-upgrade/sources/silver-lake/silver-stag-graze.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-46682d75-f3eb-44ec-89ef-60ad5c7258c2.png",
+      "prompt": "Use the silver stag reference to make a NEW grazing animation sprite sheet. Preserve its silver white coat, exact crescent filigree markings, large branching antlers, anatomy and palette. EXACT 4 columns x 3 rows, 12 full-body poses on TRUE transparent alpha, no painted background, no checkerboard, no floor shadows. Row1 front view, row2 right side view, row3 back view. Each row: lowering head, nose touching grass with folded neck, chewing with tiny head shift, slightly lifting head. Feet stay planted at identical baseline and same body size across all cells. Antlers never clipped. Head must visibly point DOWN toward ground, not normal upright idle. Fine crisp small-pixel shading consistent with style reference, fixed dimetric 3/4 camera, no text."
+    },
+    {
+      "id": "moon-lamp",
+      "width": 160,
+      "height": 224,
+      "source": "docs/art-map-upgrade/sources/silver-lake/moon-lamp-ruin.png",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-4bfd11d5-d4b1-4bc6-8653-c381e3734f75.png",
+      "prompt": "Edit this moon lamp monument to be a genuinely BROKEN ANCIENT RUIN, not an intact decorative lamp. Preserve fine pixel art, dimetric angle, overall tall silhouette, bottom root pivot and transparent background. Break away roughly one third of the crescent arch; leave jagged fractured stubs and clearly missing stone sections. Split the pedestal with large dark cracks, missing corners and eroded carved surfaces; tilt the upper fragment slightly. The hanging lantern cage is partly broken, two ribs missing, but its surviving pearl crystal still emits magical silver-white light. Only surviving lunar rune fragments glow. Add a few fallen matching stone fragments at the base, sparse grey moss and age, no restoration, no new pristine stone, no intact perfect crescent. TRUE transparent alpha background no painted backdrop no text. The ruined relic MUST still look capable of glowing at night."
+    },
+    {
+      "id": "moon-willow",
+      "width": 256,
+      "height": 320,
+      "source": "docs/art-map-upgrade/sources/silver-lake/moon-willow.png",
+      "generatedPath": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-c6b1b6f7-1575-490e-bc51-21db327eced2.png",
+      "prompt": "Single MOONLIGHT WILLOW tree for a sacred ancient moon gate in a fixed dimetric 2.5D pixel-art fantasy game. Graceful old pale silver-grey trunk with twisting roots and several arching branches, long fine hanging curtains of pearl-WHITE and SILVER leaves, cool lavender-grey shaded clusters, tiny moon-white luminous tips. Absolutely NO GREEN foliage. Natural layered willow canopy with readable separated hanging fronds and gaps, not a round balloon, not opaque solid blobs. Fine small crisp square pixel clusters, restrained hard three-tone material shading, upper-left light matching the style reference only. Whole tree including roots fits with safe margins, bottom centered root pivot, true transparent alpha background, no ground tile, no cast shadow, no text, no smooth painted illustration. Ancient, calm, sacred and moonlit."
+    }
+  ]
+}

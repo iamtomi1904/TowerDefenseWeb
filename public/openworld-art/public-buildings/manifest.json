@@ -1,0 +1,2114 @@
+{
+  "village_church": {
+    "source": "docs/art-map-upgrade/sources/village_church-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_church.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_church-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_church_r1": {
+    "source": "docs/art-map-upgrade/sources/village_church-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_church_r1.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_church-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_church_r2": {
+    "source": "docs/art-map-upgrade/sources/village_church-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_church_r2.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_church-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_church_r3": {
+    "source": "docs/art-map-upgrade/sources/village_church-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_church_r3.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_church-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_barracks": {
+    "source": "docs/art-map-upgrade/sources/village_barracks-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_barracks.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_barracks-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_barracks_r1": {
+    "source": "docs/art-map-upgrade/sources/village_barracks-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_barracks_r1.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_barracks-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_barracks_r2": {
+    "source": "docs/art-map-upgrade/sources/village_barracks-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_barracks_r2.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_barracks-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_barracks_r3": {
+    "source": "docs/art-map-upgrade/sources/village_barracks-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_barracks_r3.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_barracks-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_adventurer_guild": {
+    "source": "docs/art-map-upgrade/sources/village_adventurer_guild-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_adventurer_guild.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_adventurer_guild-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_adventurer_guild_r1": {
+    "source": "docs/art-map-upgrade/sources/village_adventurer_guild-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_adventurer_guild_r1.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_adventurer_guild-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_adventurer_guild_r2": {
+    "source": "docs/art-map-upgrade/sources/village_adventurer_guild-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_adventurer_guild_r2.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_adventurer_guild-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_adventurer_guild_r3": {
+    "source": "docs/art-map-upgrade/sources/village_adventurer_guild-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_adventurer_guild_r3.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_adventurer_guild-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_weapon_shop": {
+    "source": "docs/art-map-upgrade/sources/village_weapon_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_weapon_shop.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_weapon_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_weapon_shop_r1": {
+    "source": "docs/art-map-upgrade/sources/village_weapon_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_weapon_shop_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_weapon_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_weapon_shop_r2": {
+    "source": "docs/art-map-upgrade/sources/village_weapon_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_weapon_shop_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_weapon_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_weapon_shop_r3": {
+    "source": "docs/art-map-upgrade/sources/village_weapon_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_weapon_shop_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_weapon_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_tool_shop": {
+    "source": "docs/art-map-upgrade/sources/village_tool_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_tool_shop.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_tool_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_tool_shop_r1": {
+    "source": "docs/art-map-upgrade/sources/village_tool_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_tool_shop_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_tool_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_tool_shop_r2": {
+    "source": "docs/art-map-upgrade/sources/village_tool_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_tool_shop_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_tool_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_tool_shop_r3": {
+    "source": "docs/art-map-upgrade/sources/village_tool_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_tool_shop_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_tool_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_general_shop": {
+    "source": "docs/art-map-upgrade/sources/village_general_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_general_shop.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_general_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_general_shop_r1": {
+    "source": "docs/art-map-upgrade/sources/village_general_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_general_shop_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_general_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_general_shop_r2": {
+    "source": "docs/art-map-upgrade/sources/village_general_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_general_shop_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_general_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_general_shop_r3": {
+    "source": "docs/art-map-upgrade/sources/village_general_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_general_shop_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_general_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_seed_shop": {
+    "source": "docs/art-map-upgrade/sources/village_seed_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_seed_shop.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_seed_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_seed_shop_r1": {
+    "source": "docs/art-map-upgrade/sources/village_seed_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_seed_shop_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_seed_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_seed_shop_r2": {
+    "source": "docs/art-map-upgrade/sources/village_seed_shop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_seed_shop_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_seed_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_seed_shop_r3": {
+    "source": "docs/art-map-upgrade/sources/village_seed_shop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_seed_shop_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_seed_shop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_council": {
+    "source": "docs/art-map-upgrade/sources/village_council-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_council.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_council-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_council_r1": {
+    "source": "docs/art-map-upgrade/sources/village_council-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_council_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_council-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_council_r2": {
+    "source": "docs/art-map-upgrade/sources/village_council-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_council_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_council-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_council_r3": {
+    "source": "docs/art-map-upgrade/sources/village_council-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_council_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_council-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_trade_market": {
+    "source": "docs/art-map-upgrade/sources/village_trade_market-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_trade_market.png",
+    "width": 512,
+    "height": 512,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_trade_market-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_trade_market_r1": {
+    "source": "docs/art-map-upgrade/sources/village_trade_market-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_trade_market_r1.png",
+    "width": 512,
+    "height": 512,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_trade_market-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_trade_market_r2": {
+    "source": "docs/art-map-upgrade/sources/village_trade_market-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_trade_market_r2.png",
+    "width": 512,
+    "height": 512,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_trade_market-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_trade_market_r3": {
+    "source": "docs/art-map-upgrade/sources/village_trade_market-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_trade_market_r3.png",
+    "width": 512,
+    "height": 512,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_trade_market-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_central_store": {
+    "source": "docs/art-map-upgrade/sources/village_central_store-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_central_store.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "correctionPrompt": "docs/art-map-upgrade/warehouse-rear-correction-prompt.json",
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_central_store-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_central_store_r1": {
+    "source": "docs/art-map-upgrade/sources/village_central_store-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_central_store_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "correctionPrompt": "docs/art-map-upgrade/warehouse-rear-correction-prompt.json",
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_central_store-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_central_store_r2": {
+    "source": "docs/art-map-upgrade/sources/village_central_store-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_central_store_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "correctionPrompt": "docs/art-map-upgrade/warehouse-rear-correction-prompt.json",
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_central_store-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_central_store_r3": {
+    "source": "docs/art-map-upgrade/sources/village_central_store-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_central_store_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "correctionPrompt": "docs/art-map-upgrade/warehouse-rear-correction-prompt.json",
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_central_store-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_dining_house": {
+    "source": "docs/art-map-upgrade/sources/village_dining_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_dining_house.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_dining_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_dining_house_r1": {
+    "source": "docs/art-map-upgrade/sources/village_dining_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_dining_house_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_dining_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_dining_house_r2": {
+    "source": "docs/art-map-upgrade/sources/village_dining_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_dining_house_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_dining_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_dining_house_r3": {
+    "source": "docs/art-map-upgrade/sources/village_dining_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_dining_house_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_dining_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_poultry_coop": {
+    "source": "docs/art-map-upgrade/sources/farm_poultry_coop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_poultry_coop.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_poultry_coop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_poultry_coop_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_poultry_coop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_poultry_coop_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_poultry_coop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_poultry_coop_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_poultry_coop-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_poultry_coop_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_poultry_coop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_poultry_coop_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_poultry_coop-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_poultry_coop_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_poultry_coop-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_small_hutch": {
+    "source": "docs/art-map-upgrade/sources/farm_small_hutch-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_small_hutch.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_small_hutch-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_small_hutch_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_small_hutch-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_small_hutch_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_small_hutch-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_small_hutch_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_small_hutch-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_small_hutch_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_small_hutch-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_small_hutch_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_small_hutch-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_small_hutch_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_small_hutch-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_large_barn": {
+    "source": "docs/art-map-upgrade/sources/farm_large_barn-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_large_barn.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_large_barn-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_large_barn_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_large_barn-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_large_barn_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_large_barn-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_large_barn_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_large_barn-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_large_barn_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_large_barn-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_large_barn_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_large_barn-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_large_barn_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/farm_large_barn-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "farm_feed_trough": {
+    "source": "docs/art-map-upgrade/sources/farm_feed_trough-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 634,
+      "height": 620
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_feed_trough.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_feed_trough_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_feed_trough-atlas.png",
+    "region": {
+      "left": 634,
+      "top": 0,
+      "width": 634,
+      "height": 620
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_feed_trough_r1.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_feed_trough_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_feed_trough-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 620,
+      "width": 634,
+      "height": 620
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_feed_trough_r2.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_feed_trough_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_feed_trough-atlas.png",
+    "region": {
+      "left": 634,
+      "top": 620,
+      "width": 634,
+      "height": 620
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_feed_trough_r3.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_irrigation_canal": {
+    "source": "docs/art-map-upgrade/sources/farm_irrigation_canal-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_irrigation_canal.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_irrigation_canal_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_irrigation_canal-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_irrigation_canal_r1.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_irrigation_canal_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_irrigation_canal-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_irrigation_canal_r2.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_irrigation_canal_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_irrigation_canal-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_irrigation_canal_r3.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_frost_canopy": {
+    "source": "docs/art-map-upgrade/sources/farm_frost_canopy-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_frost_canopy.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_frost_canopy_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_frost_canopy-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_frost_canopy_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_frost_canopy_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_frost_canopy-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_frost_canopy_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_frost_canopy_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_frost_canopy-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_frost_canopy_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_compost_bin": {
+    "source": "docs/art-map-upgrade/sources/farm_compost_bin-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 627,
+      "height": 627
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/farm_compost_bin.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_compost_bin_r1": {
+    "source": "docs/art-map-upgrade/sources/farm_compost_bin-atlas.png",
+    "region": {
+      "left": 627,
+      "top": 0,
+      "width": 627,
+      "height": 627
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/farm_compost_bin_r1.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_compost_bin_r2": {
+    "source": "docs/art-map-upgrade/sources/farm_compost_bin-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 627,
+      "width": 627,
+      "height": 627
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/farm_compost_bin_r2.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "farm_compost_bin_r3": {
+    "source": "docs/art-map-upgrade/sources/farm_compost_bin-atlas.png",
+    "region": {
+      "left": 627,
+      "top": 627,
+      "width": 627,
+      "height": 627
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/farm_compost_bin_r3.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/farm-infrastructure-prompts.json"
+  },
+  "village_resident_house": {
+    "source": "docs/art-map-upgrade/sources/village_resident_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_resident_house.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_resident_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_resident_house_r1": {
+    "source": "docs/art-map-upgrade/sources/village_resident_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_resident_house_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_resident_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_resident_house_r2": {
+    "source": "docs/art-map-upgrade/sources/village_resident_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_resident_house_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_resident_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_resident_house_r3": {
+    "source": "docs/art-map-upgrade/sources/village_resident_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_resident_house_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_resident_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_herbal_clinic": {
+    "source": "docs/art-map-upgrade/sources/village_herbal_clinic-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_herbal_clinic.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_herbal_clinic-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_herbal_clinic_r1": {
+    "source": "docs/art-map-upgrade/sources/village_herbal_clinic-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_herbal_clinic_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_herbal_clinic-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_herbal_clinic_r2": {
+    "source": "docs/art-map-upgrade/sources/village_herbal_clinic-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_herbal_clinic_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_herbal_clinic-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_herbal_clinic_r3": {
+    "source": "docs/art-map-upgrade/sources/village_herbal_clinic-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_herbal_clinic_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_herbal_clinic-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_hut": {
+    "source": "docs/art-map-upgrade/sources/house_hut-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/house_hut.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_hut-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_hut_r1": {
+    "source": "docs/art-map-upgrade/sources/house_hut-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/house_hut_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_hut-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_hut_r2": {
+    "source": "docs/art-map-upgrade/sources/house_hut-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/house_hut_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_hut-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_hut_r3": {
+    "source": "docs/art-map-upgrade/sources/house_hut-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/house_hut_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_hut-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_cabin": {
+    "source": "docs/art-map-upgrade/sources/house_cabin-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/house_cabin.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_cabin-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_cabin_r1": {
+    "source": "docs/art-map-upgrade/sources/house_cabin-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/house_cabin_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_cabin-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_cabin_r2": {
+    "source": "docs/art-map-upgrade/sources/house_cabin-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/house_cabin_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_cabin-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_cabin_r3": {
+    "source": "docs/art-map-upgrade/sources/house_cabin-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/house_cabin_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_cabin-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_stone_house": {
+    "source": "docs/art-map-upgrade/sources/house_stone_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/house_stone_house.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_stone_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_stone_house_r1": {
+    "source": "docs/art-map-upgrade/sources/house_stone_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/house_stone_house_r1.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_stone_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_stone_house_r2": {
+    "source": "docs/art-map-upgrade/sources/house_stone_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/house_stone_house_r2.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_stone_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_stone_house_r3": {
+    "source": "docs/art-map-upgrade/sources/house_stone_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/house_stone_house_r3.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_stone_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_manor_house": {
+    "source": "docs/art-map-upgrade/sources/house_manor_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/house_manor_house.png",
+    "width": 448,
+    "height": 448,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_manor_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_manor_house_r1": {
+    "source": "docs/art-map-upgrade/sources/house_manor_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/house_manor_house_r1.png",
+    "width": 448,
+    "height": 448,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_manor_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_manor_house_r2": {
+    "source": "docs/art-map-upgrade/sources/house_manor_house-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/house_manor_house_r2.png",
+    "width": 448,
+    "height": 448,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_manor_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "house_manor_house_r3": {
+    "source": "docs/art-map-upgrade/sources/house_manor_house-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/house_manor_house_r3.png",
+    "width": 448,
+    "height": 448,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/house_manor_house-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_watchtower": {
+    "source": "docs/art-map-upgrade/sources/village_watchtower-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_watchtower.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_watchtower-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_watchtower_r1": {
+    "source": "docs/art-map-upgrade/sources/village_watchtower-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_watchtower_r1.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_watchtower-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_watchtower_r2": {
+    "source": "docs/art-map-upgrade/sources/village_watchtower-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_watchtower_r2.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_watchtower-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_watchtower_r3": {
+    "source": "docs/art-map-upgrade/sources/village_watchtower-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_watchtower_r3.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_watchtower-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_stone_well": {
+    "source": "docs/art-map-upgrade/sources/village_stone_well-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 631,
+      "height": 623
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_stone_well.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/well-watchtower-prompts.json"
+  },
+  "village_stone_well_r1": {
+    "source": "docs/art-map-upgrade/sources/village_stone_well-atlas.png",
+    "region": {
+      "left": 631,
+      "top": 0,
+      "width": 631,
+      "height": 623
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_stone_well_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/well-watchtower-prompts.json"
+  },
+  "village_stone_well_r2": {
+    "source": "docs/art-map-upgrade/sources/village_stone_well-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 623,
+      "width": 631,
+      "height": 623
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_stone_well_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/well-watchtower-prompts.json"
+  },
+  "village_stone_well_r3": {
+    "source": "docs/art-map-upgrade/sources/village_stone_well-atlas.png",
+    "region": {
+      "left": 631,
+      "top": 623,
+      "width": 631,
+      "height": 623
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_stone_well_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/well-watchtower-prompts.json"
+  },
+  "village_windmill": {
+    "source": "docs/art-map-upgrade/sources/village_windmill-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_windmill.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_windmill-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_windmill_r1": {
+    "source": "docs/art-map-upgrade/sources/village_windmill-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_windmill_r1.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_windmill-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_windmill_r2": {
+    "source": "docs/art-map-upgrade/sources/village_windmill-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_windmill_r2.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_windmill-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_windmill_r3": {
+    "source": "docs/art-map-upgrade/sources/village_windmill-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_windmill_r3.png",
+    "width": 384,
+    "height": 384,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_windmill-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_smithy": {
+    "source": "docs/art-map-upgrade/sources/village_smithy-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_smithy.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_smithy-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_smithy_r1": {
+    "source": "docs/art-map-upgrade/sources/village_smithy-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 0,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_smithy_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_smithy-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_smithy_r2": {
+    "source": "docs/art-map-upgrade/sources/village_smithy-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_smithy_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_smithy-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_smithy_r3": {
+    "source": "docs/art-map-upgrade/sources/village_smithy-atlas.png",
+    "region": {
+      "left": 887,
+      "top": 443,
+      "width": 887,
+      "height": 443
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_smithy_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+    "nativeSource": "docs/art-map-upgrade/sources/native-redraw/village_smithy-atlas.png",
+    "projection": "native dimetric illustration, no runtime deformation"
+  },
+  "village_craft_bench": {
+    "source": "docs/art-map-upgrade/sources/village_craft_bench-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 0,
+    "icon": "/openworld-art/public-buildings/village_craft_bench.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/production-buildings-prompts.json"
+  },
+  "village_craft_bench_r1": {
+    "source": "docs/art-map-upgrade/sources/village_craft_bench-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 0,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 1,
+    "icon": "/openworld-art/public-buildings/village_craft_bench_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/production-buildings-prompts.json"
+  },
+  "village_craft_bench_r2": {
+    "source": "docs/art-map-upgrade/sources/village_craft_bench-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 2,
+    "icon": "/openworld-art/public-buildings/village_craft_bench_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/production-buildings-prompts.json"
+  },
+  "village_craft_bench_r3": {
+    "source": "docs/art-map-upgrade/sources/village_craft_bench-atlas.png",
+    "region": {
+      "left": 656,
+      "top": 599,
+      "width": 656,
+      "height": 599
+    },
+    "rotation": 3,
+    "icon": "/openworld-art/public-buildings/village_craft_bench_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/production-buildings-prompts.json"
+  },
+  "village_lamp_post": {
+    "source": "docs/art-map-upgrade/sources/village_lamp_post-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 0,
+      "width": 620,
+      "height": 634
+    },
+    "rotation": 0,
+    "glow": "/openworld-art/public-buildings/village_lamp_post-glow.png",
+    "icon": "/openworld-art/public-buildings/village_lamp_post.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/village-lamp-prompts.json"
+  },
+  "village_lamp_post_r1": {
+    "source": "docs/art-map-upgrade/sources/village_lamp_post-atlas.png",
+    "region": {
+      "left": 620,
+      "top": 0,
+      "width": 620,
+      "height": 634
+    },
+    "rotation": 1,
+    "glow": "/openworld-art/public-buildings/village_lamp_post_r1-glow.png",
+    "icon": "/openworld-art/public-buildings/village_lamp_post_r1.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/village-lamp-prompts.json"
+  },
+  "village_lamp_post_r2": {
+    "source": "docs/art-map-upgrade/sources/village_lamp_post-atlas.png",
+    "region": {
+      "left": 0,
+      "top": 634,
+      "width": 620,
+      "height": 634
+    },
+    "rotation": 2,
+    "glow": "/openworld-art/public-buildings/village_lamp_post_r2-glow.png",
+    "icon": "/openworld-art/public-buildings/village_lamp_post_r2.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/village-lamp-prompts.json"
+  },
+  "village_lamp_post_r3": {
+    "source": "docs/art-map-upgrade/sources/village_lamp_post-atlas.png",
+    "region": {
+      "left": 620,
+      "top": 634,
+      "width": 620,
+      "height": 634
+    },
+    "rotation": 3,
+    "glow": "/openworld-art/public-buildings/village_lamp_post_r3-glow.png",
+    "icon": "/openworld-art/public-buildings/village_lamp_post_r3.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/village-lamp-prompts.json"
+  }
+}

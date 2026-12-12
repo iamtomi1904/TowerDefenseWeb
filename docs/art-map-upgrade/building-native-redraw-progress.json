@@ -1,0 +1,40 @@
+{
+  "request": "Vẽ lại tất cả nhà, không ép ảnh",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "projection": "Native 2:1 dimetric drawing; vertical posts; foundation edges at +/-26.565 degrees; never fold or shear illustrations at runtime",
+  "status": "installed-and-built-runtime-visual-review-pending",
+  "families": {
+    "house_hut": "redrawn-four-views-installed",
+    "house_cabin": "redrawn-four-views-installed",
+    "house_stone_house": "redrawn-four-views-installed",
+    "house_manor_house": "redrawn-four-views-installed",
+    "village_resident_house": "redrawn-four-views-installed",
+    "village_church": "redrawn-four-views-installed",
+    "village_barracks": "redrawn-four-views-installed",
+    "village_adventurer_guild": "redrawn-four-views-installed",
+    "village_weapon_shop": "redrawn-four-views-installed",
+    "village_tool_shop": "redrawn-four-views-installed",
+    "village_general_shop": "redrawn-four-views-installed",
+    "village_seed_shop": "redrawn-four-views-installed",
+    "village_council": "redrawn-four-views-installed",
+    "village_trade_market": "redrawn-four-views-installed",
+    "village_central_store": "redrawn-four-views-installed",
+    "village_dining_house": "redrawn-four-views-installed",
+    "village_herbal_clinic": "redrawn-four-views-installed",
+    "village_watchtower": "redrawn-four-views-installed",
+    "village_windmill": "redrawn-four-views-installed",
+    "village_smithy": "redrawn-four-views-installed",
+    "farm_poultry_coop": "redrawn-four-views-installed",
+    "farm_small_hutch": "redrawn-four-views-installed",
+    "farm_large_barn": "redrawn-four-views-installed"
+  },
+  "preserve": [
+    "moon goddess fountain",
+    "saved house ownership",
+    "interiors",
+    "world grid and village layout"
+  ],
+  "promptSet": "docs/art-map-upgrade/native-building-redraw-prompts.json",
+  "inspectionSheet": "docs/art-map-upgrade/previews/native-building-redraws.png",
+  "runtimeVisualReview": "Not verified: computer-use kernel initialization fails with Windows error 32"
+}

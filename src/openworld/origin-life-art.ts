@@ -104,9 +104,9 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "nature_dead_tree_swamp": {
     "icon": "/openworld-art/origin-life/nature_dead_tree_swamp.png",
     "world": "/openworld-art/origin-life/world/nature_dead_tree_swamp.png",
-    "foot": 0.984375,
-    "width": 192,
-    "height": 192
+    "foot": 0.962890625,
+    "width": 512,
+    "height": 512
   },
   "nature_lily_pad": {
     "icon": "/openworld-art/origin-life/nature_lily_pad.png",
@@ -118,9 +118,9 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "nature_snow_pine": {
     "icon": "/openworld-art/origin-life/nature_snow_pine.png",
     "world": "/openworld-art/origin-life/world/nature_snow_pine.png",
-    "foot": 0.953125,
-    "width": 192,
-    "height": 192
+    "foot": 0.934375,
+    "width": 256,
+    "height": 320
   },
   "old_map": {
     "icon": "/openworld-art/origin-life/old_map.png",
@@ -140,9 +140,9 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "nature_giant_root_dry": {
     "icon": "/openworld-art/origin-life/nature_giant_root_dry.png",
     "world": "/openworld-art/origin-life/world/nature_giant_root_dry.png",
-    "foot": 0.7604166666666666,
-    "width": 384,
-    "height": 192
+    "foot": 0.7375,
+    "width": 640,
+    "height": 320
   },
   "nature_giant_root": {
     "icon": "/openworld-art/origin-life/nature_giant_root.png",
@@ -297,23 +297,24 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "prop_cave_mouth_s": {
     "icon": "/openworld-art/origin-life/prop_cave_mouth_s.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_s.png",
-    "foot": 0.921875,
-    "width": 192,
-    "height": 192
+    "foot": 0.8463541666666666,
+    "width": 384,
+    "height": 384
   },
   "prop_cave_mouth_m": {
     "icon": "/openworld-art/origin-life/prop_cave_mouth_m.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_m.png",
-    "foot": 0.9270833333333334,
-    "width": 256,
-    "height": 192
+    "foot": 0.9453125,
+    "width": 512,
+    "height": 384
   },
   "prop_cave_mouth_l": {
     "icon": "/openworld-art/origin-life/prop_cave_mouth_l.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_l.png",
-    "foot": 0.92578125,
-    "width": 320,
-    "height": 256
+    "foot": 0.935546875,
+    "width": 640,
+    "height": 512,
+    "glow": "/openworld-art/origin-life/world/prop_cave_mouth_l-glow.png"
   },
   "lam_star": {
     "icon": "/openworld-art/origin-life/lam_star.png",
@@ -473,7 +474,7 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
   "nature_maple": {
     "icon": "/openworld-art/origin-life/nature_maple.png",
     "world": "/openworld-art/origin-life/world/nature_maple.png",
-    "foot": 0.909375,
+    "foot": 0.8625,
     "width": 256,
     "height": 320
   },
@@ -615,5 +616,34 @@ export const ORIGIN_LIFE_ART:Record<string,{icon:string;world:string;foot:number
     "foot": 0.9270833333333334,
     "width": 768,
     "height": 768
+  },
+  "nature_black_root": {
+    "icon": "/openworld-art/origin-life/nature_black_root.png",
+    "world": "/openworld-art/origin-life/world/nature_black_root.png",
+    "foot": 0.8203125,
+    "width": 384,
+    "height": 384,
+    "glow": "/openworld-art/origin-life/world/nature_black_root-glow.png"
+  },
+  "nature_village_flower_rose": {
+    "icon": "/openworld-art/origin-life/nature_village_flower_rose.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_rose.png",
+    "foot": 0.828125,
+    "width": 128,
+    "height": 128
+  },
+  "nature_village_flower_violet": {
+    "icon": "/openworld-art/origin-life/nature_village_flower_violet.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_violet.png",
+    "foot": 0.8515625,
+    "width": 128,
+    "height": 128
+  },
+  "nature_village_flower_marigold": {
+    "icon": "/openworld-art/origin-life/nature_village_flower_marigold.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_marigold.png",
+    "foot": 0.84375,
+    "width": 128,
+    "height": 128
   }
 };

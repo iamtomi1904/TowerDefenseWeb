@@ -1,3 +1,4 @@
+import {caveStoneTexture} from './cave-surfaces.ts';
 import {naturalSceneryModel,fixedLandmarkFacing} from './landmark-25d.ts';
 import {isBeaverCaveDoor}from './chapter-waterworks.ts';
 import {carveCrystalChamber,WOLF_CAVE_DOOR,deepCavePoints} from './chapter-cave-layout.ts';
@@ -20,7 +21,7 @@ export class CaveWorld {
  readonly chapterRoom:{x:number;z:number}|null;readonly layout;readonly nodes;readonly spaceId;private nodeViews=new Map<string,THREE.Mesh>();
  private oreViews=new Map<string,{mesh:THREE.InstancedMesh;slot:number}>();
  private readonly hiddenOre=new THREE.Matrix4().makeScale(0,0,0);
- private roomPrepared=false;
+ private roomPrepared=false;private surfaceTextures:THREE.Texture[]=[];
  private readonly seed:number;
  active=false;private returned={x:16,z:-4};private key:string;private layoutVersion=2;
  readonly door:{x:number;z:number};constructor(field:TerrainField,door={...CAVE_DOOR}){this.door=door;const ringForCave=field.preset.chapterOne?chapterRingAt:ringAt;this.seed=caveSeed(field.seed,door.x,door.z);
@@ -39,12 +40,13 @@ export class CaveWorld {
   const floorHeight=this.terrain.heightAt;
   const open=(x:number,z:number)=>floorHeight(x,z)<20;
   const block=(root:THREE.Group,w:number,h:number,d:number,c:string,x:number,y:number,z:number)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:1}));m.position.set(x,y,z);m.receiveShadow=true;root.add(m);return m;};
-  const floor=new THREE.InstancedMesh(new THREE.BoxGeometry(1.97,.35,1.97),new THREE.MeshStandardMaterial({color:'#ac8066',roughness:1}),this.layout.cells.size);
+  const floorMap=caveStoneTexture(),wallMap=caveStoneTexture(true);this.surfaceTextures.push(floorMap,wallMap);
+  const floor=new THREE.InstancedMesh(new THREE.BoxGeometry(1.97,.35,1.97),new THREE.MeshStandardMaterial({map:floorMap,roughness:1}),this.layout.cells.size);
   const walls=new Set<string>();let i=0;const matrix=new THREE.Matrix4();
   for(const k of this.layout.cells){const x=(k%this.layout.size-this.layout.size/2)*2+1,z=(Math.floor(k/this.layout.size)-this.layout.size/2)*2+1;floor.setMatrixAt(i++,matrix.makeTranslation(x,floorHeight(x,z)-.18,z));for(const [a,b]of [[1,0],[-1,0],[0,1],[0,-1]])if(!open(x+a*2,z+b*2)){const key=[x+a*2,z+b*2].join(',');if(!walls.has(key)){walls.add(key);}}}
-  const wallMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1.98,1.5,1.98),new THREE.MeshStandardMaterial({color:'#654b48',roughness:1}),walls.size);
+  const wallMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(1.98,1.5,1.98),new THREE.MeshStandardMaterial({map:wallMap,roughness:1}),walls.size);
   i=0;
-  for(const key of walls){const [x,z]=key.split(',').map(Number);wallMesh.setMatrixAt(i++,matrix.makeTranslation(x,.55,z));}
+  for(const key of walls){const [x,z]=key.split(',').map(Number);const adjacent=[[x-2,z],[x+2,z],[x,z-2],[x,z+2]].filter(([a,b])=>open(a,b)).map(([a,b])=>floorHeight(a,b));const base=adjacent.length?Math.max(...adjacent):0;wallMesh.setMatrixAt(i++,matrix.makeTranslation(x,base+.55,z));}
   wallMesh.receiveShadow=true;this.root.add(wallMesh);
   const families=new Map<string,typeof this.nodes>();
   for(const n of this.nodes){const group=families.get(n.kind);if(group)group.push(n);else families.set(n.kind,[n]);}
@@ -53,7 +55,7 @@ export class CaveWorld {
    if(!model)continue;
    model.geometry.applyQuaternion(fixedLandmarkFacing());
    const mesh=new THREE.InstancedMesh(model.geometry,model.material,nodes.length);
-   mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+   mesh.layers.set(1);mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
    for(const [slot,n] of nodes.entries()){
     mesh.setMatrixAt(slot,n.taken?this.hiddenOre:matrix.makeTranslation(n.x,n.y,n.z));
     this.oreViews.set(n.id,{mesh,slot});
@@ -102,6 +104,7 @@ export class CaveWorld {
    });
    root.clear();root.removeFromParent();
   }
+  for(const texture of this.surfaceTextures)texture.dispose();this.surfaceTextures.length=0;
   this.nodeViews.clear();this.oreViews.clear();
  }
 }

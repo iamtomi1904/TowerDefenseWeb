@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "village_resident_house",
+      "prompt": "Precisely edit ONLY TOP RIGHT QUADRANT of this transparent 2x2 game rotation sprite atlas. Other three quadrants pixel-identical, no changes. Top right must show REAR-LEFT 3/4 view of the SAME building; front facade facing away, front entrance completely hidden. Render rear and left side, match fine pixel art and same scale, roof, chimney, stone base, palette. REMOVE front door, entrance steps and porch canopy ONLY from top-right cell. Rear facade has cream timber plaster and two small shuttered domestic windows, plain back roof without duplicated front dormer. Keep single chimney and overall building shape. Preserve genuinely transparent background and clear margins. Do not edit other cells or add text."
+    },
+    {
+      "id": "village_herbal_clinic",
+      "prompt": "Precisely edit ONLY TOP RIGHT QUADRANT of this transparent 2x2 game rotation sprite atlas. Other three quadrants pixel-identical, no changes. Top right must show REAR-LEFT 3/4 view of the SAME building; front facade facing away, front entrance completely hidden. Render rear and left side, match fine pixel art and same scale, roof, chimney, stone base, palette. REMOVE all front counter, awning, leaf sign, entrance steps, door and front flower planters ONLY from top-right cell. Replace rear facade with cream timber plaster, rear shuttered window and simple hanging herb-drying rail. Do not put any counter, sign, awning or door on rear. Preserve genuinely transparent background and clear margins. Do not edit other cells or add text."
+    }
+  ]
+}

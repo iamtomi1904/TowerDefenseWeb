@@ -32,3 +32,10 @@ test('deep save spawns afloat; exhaustion slows swimming without trapping the pl
  assert.ok(p.root.position.x>3);assert.equal(p.isSprinting,false);assert.equal(p.velocityY,0);assert.ok(p.speed<2);
  const a=new SurvivalState();for(let i=0;i<100;i++)a.update(.1,false,true);assert.ok(Math.abs(a.stamina-40)<1e-6);a.update(1,false,false);assert.ok(Math.abs(a.stamina-48)<1e-6);
 });
+
+test('Silver Lake uses its elevated waterline immediately and swims beyond the narrow shallow rim',async()=>{
+ const {TerrainField}=await import('../src/openworld/terrain.ts'),{WORLD_PRESETS}=await import('../src/openworld/presets.ts');
+ const f=new TerrainField({...WORLD_PRESETS['video-grove'].terrain,forestLandscape:true,generationVersion:2,chapterOne:true},20261125),p=swimmer();
+ for(const [x,z]of [[224,-236],[224,-214]]){p.placeAt(x,z,f);assert.equal(p.isSwimming,true);assert.ok(Math.abs(p.root.position.y-(f.waterLevelAt(x,z)-1.05))<1e-6);assert.equal(p.swimRing.visible,true);assert.equal(p.sprite.material.clippingPlanes.length,1);assert.equal(p.swimPlane.constant,-f.waterLevelAt(x,z));p.update(.02,new THREE.Vector2(),0,false,false,f,[]);assert.equal(p.isSwimming,true);}
+ p.placeAt(224,-211,f);assert.equal(p.isSwimming,false);assert.equal(p.swimRing.visible,false);
+});

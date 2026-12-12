@@ -15,7 +15,8 @@ test('cave seeds depend on world and door; layouts reproduce with one reachable 
   assert.equal(seen.size,a.cells.size);for(const k of a.cells){assert.ok(k%a.size>0&&k%a.size<a.size-1&&Math.floor(k/a.size)>0&&Math.floor(k/a.size)<a.size-1);}
  }
 });
-test('cave entry, local movement bounds, reload and exit preserve the return point',()=>{
+test('cave entry, local movement bounds, reload and exit preserve the return point',t=>{
+ const load=THREE.TextureLoader.prototype.load;THREE.TextureLoader.prototype.load=()=>new THREE.Texture();t.after(()=>{THREE.TextureLoader.prototype.load=load;});
  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),memory=new Map();
  Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}});
  const field=new TerrainField({forestLandscape:true,tileSize:2,stepHeight:.85,waterLevel:-.25,spawnHeight:0,spawnFlatRadius:14},20261125);

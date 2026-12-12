@@ -10,6 +10,7 @@ export function spriteLayerGeometry(width:number,height:number,foot:number,minV:
 }
 
 export function landmarkGlowIntensity(id:string,daylight:number){
+ if(id==='nature_black_root')return .12+(1-daylight)*.32;
  if(id==='lm_cave_crystal_entrance')return .2+(1-daylight)*.45;
  if(id.startsWith('nature_lam_crystal_'))return .16+(1-daylight)*.32;
  if(id==='lm_mother_tree_sleep'||id==='lm_mother_tree_sleep-trunk')return .35+(1-daylight)*.55;
@@ -17,4 +18,13 @@ export function landmarkGlowIntensity(id:string,daylight:number){
  const magical=['spirit_wisp','lm_root_lantern_on','seed_origin_awake','lm_mother_tree_awake'];
  const prominent=magical.some(key=>id===key||id===key+'-trunk');
  return prominent?.5+(1-daylight)*1.5:.18+(1-daylight)*.95;
+}
+
+/** Reconstructed scenery meshes retain the same sprite light layer and selective glow policy. */
+export function syncLandmarkLighting(mesh:THREE.Mesh,daylight:number){
+ mesh.layers.set(1);
+ const art=mesh.userData.landmarkArt??mesh.geometry.userData.landmarkArt;
+ if(!art||mesh.userData.hollowLamp||mesh.userData.armillaryCrystal||mesh.userData.purifyState||mesh.userData.rootLanternLight)return;
+ const material=mesh.material as THREE.MeshStandardMaterial;
+ if(material.emissiveMap)material.emissiveIntensity=landmarkGlowIntensity(art,daylight);
 }

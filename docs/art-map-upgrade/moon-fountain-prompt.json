@@ -1,0 +1,29 @@
+{
+  "tool": "built-in image_gen",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "source": "C:/Users/Admin/.codex/generated_images/01a2119d-ece4-74e1-b2a7-588d128c3ecb/exec-8c8b03d5-d68a-4f46-b75b-c06cdebd0ea8.png",
+  "request": "Central village square fountain with a sparkling moon goddess statue, fine pixel 2.5D, transparent alpha",
+  "constraints": [
+    "One carved adult moon goddess in a long robe",
+    "Broad open limestone pool with turquoise water and four spouts",
+    "Small crescent and moon inlays glow; aged seams and subtle moss",
+    "Orthographic three quarter, upper left light, hard small pixel clusters, no landscape or text"
+  ],
+  "bake": "384x384, nearest-neighbour, binary alpha, foot .94, matching normal/glow",
+  "westernCorrection": {
+    "tool": "built-in image_gen",
+    "source": "exec-6dc4634c-8a2c-4885-8067-e852fafe6f7c.png",
+    "request": "Replace Eastern goddess styling with Western European / Greco-Roman fantasy moon goddess: classical draped chiton, wavy hair, crescent diadem, simple classical pedestal. Keep pool, four spouts, pixel style and transparency."
+  },
+  "artemisReference": {
+    "userReference": "C:/Users/Admin/AppData/Local/Temp/codex-clipboard-c8743362-16a1-40cd-b3f2-dfcbdd4db767.png",
+    "tool": "built-in image_gen",
+    "source": "exec-be05fa25-5331-4f97-81bf-dbf10cdf0afe.png",
+    "request": "Artemis-inspired Western adult moon/hunt goddess drawing a crescent bow, flowing ivory stone draped chiton, restrained gold bow/belt and antlered deer; keep pool/spouts, transparent pixel 2.5D."
+  },
+  "metallicDress": {
+    "tool": "built-in image_gen",
+    "source": "exec-aefecf21-f239-4830-a81d-b1e531f17b3d.png",
+    "request": "Adult Artemis statue: asymmetric ivory draped dress, deep neckline, high thigh slit; metallic gold leaf and crescent filigree on hems, bodice, belt, cuffs and bow. Preserve fountain, deer, pose, pixel 2.5D and transparency."
+  }
+}

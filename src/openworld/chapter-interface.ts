@@ -1,3 +1,4 @@
+import {moonRelicAt,MOON_RELIC_TEXT} from './moon-relics.ts';
 import {nearOldBridgeEnd} from './chapter-crossings.ts';
 import {drawMoonConstellation} from './moon-constellations.ts';
 import {GARDEN_MEMORIES,gardenMemoryFigure} from './petrified-garden.ts';
@@ -46,6 +47,7 @@ export class ChapterInterface{
  private end(){this.button('Trở về · Esc',()=>this.close());}
  interact(p:Point,npc?:TownNpc){
   if(this.open||!this.c.canOpen()||!this.c.outside())return false;
+  const lunarRelic=moonRelicAt(p);if(lunarRelic){const info=MOON_RELIC_TEXT[lunarRelic.kind];this.begin(info.name);const img=this.el('img','');img.src='/openworld-art/silver-lake/'+lunarRelic.kind+'.png';img.className='clue-object';img.alt=info.name;this.el('p',info.text);this.end();return true;}
   const pointClue=nearbyPointClue(p);
   if(pointClue&&inspectPointClue(this.g,pointClue.id,p,this.c.groundAt(pointClue.x,pointClue.z))){
     const clue=CHAPTER_CLUES.find(c=>c.id===pointClue.id)!;
@@ -136,7 +138,7 @@ export class ChapterInterface{
     this.begin('Cổng Nguyệt');
     const days=this.g.story.constellationDays,{day,hour}=this.g.survival;
     const lit=fullMoonNight(day,hour);
-    this.el('p',lit?'Ánh trăng xuyên qua vòng đá. Giữa những ngôi sao thấp thoáng bóng Thiên Đảo.':'Các nét khắc nằm im. Hãy trở lại trong đêm trăng tròn, từ 19 giờ đến trước 5 giờ.');
+    this.el('p',lit?'Ánh trăng xuyên qua vòng đá. Giữa những ngôi sao thấp thoáng bóng Thiên Đảo.':'Hoa văn bạc vẫn sáng dịu, nhưng bên trong vòng đá chỉ là không khí. Hãy trở lại trong đêm trăng tròn, từ 19 giờ đến trước 5 giờ.');
     if(lit){
       const recorded=[...days].indexOf(nightKey(day,hour));
       const stars=drawMoonConstellation(recorded>=0?recorded:Math.min(days.size,2));
@@ -144,6 +146,9 @@ export class ChapterInterface{
       stars.style.display='block';stars.style.margin='0 auto';stars.style.maxWidth='100%';
       this.dialog.append(stars);
     }
+    this.el('p','Người Gieo Hạt từng dùng cổng này để lên Thiên Đảo. Chỉ đi qua được khi có đủ sáu Hạt Nguyên ở Chương 7.');
+    this.el('p','Thu hái: Liềm Nguyệt cắt hoa và cỏ ban đêm; rung nhẹ Lê Trắng. Bình Nguyệt dùng hứng nhựa liễu và tách cánh sen lúc 22:00–02:00 đêm trăng tròn. Cuốc sắt khai thác Đá Ánh Trăng.');
+    this.el('small','Ghi đủ ba chòm sao để học dệt Lụa Nguyệt và chế tác trang phục quý.');
     const log=this.el('ol','');
     const drawLog=()=>{log.replaceChildren();[...days].slice(0,3).forEach((night,i)=>this.el('li',MOON_CONSTELLATIONS[i]+' · đêm '+night,log));};
     drawLog();

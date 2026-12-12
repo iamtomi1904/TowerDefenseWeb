@@ -1,0 +1,323 @@
+THE WORLD · RỪNG KHỞI NGUYÊN
+THIẾT KẾ HỆ THỐNGXÂY DỰNG · TRỒNG TRỌT · CHĂN NUÔI
+Tài liệu thiết kế game (Game Design Document - không chứa mã nguồn)Tích hợp với hệ sinh thái, Cân Bằng Mạch và Lãnh địa của Chương 1
+Mục
+Nội dung
+Phạm vi áp dụng
+Game sinh tồn thế giới mở 'Rừng Khởi Nguyên' (The World - Chương 1)
+Mục tiêu tài liệu
+Chuẩn hoá cơ chế, vòng lặp liên kết, thông số cân bằng và giao diện cho 3 hệ thống: Xây dựng, Trồng trọt, Chăn nuôi
+Quy ước đọc
+[HIỆN TRẠNG] = đã có trong dữ liệu game hiện tại · [ĐỀ XUẤT] = cơ chế/công trình/vật phẩm thiết kế mới
+Ngày lập
+03/12/2026
+
+1. Tổng quan & Vòng lặp liên kết 3 hệ thống
+Trong Rừng Khởi Nguyên, người chơi bắt đầu từ tay không bên cạnh Đèn Hiệu Khởi Nguyên và từng bước xây dựng nơi trú ẩn, tự chủ lương thực, thuần hoá sinh vật và phát triển thành Lãnh địa. Ba hệ thống Xây dựng, Trồng trọt và Chăn nuôi không đứng tách rời mà tạo thành một vòng lặp sinh tồn - kinh tế khép kín:
+Xây dựng tạo hạ tầng: Cung cấp nhà ở, trạm chế tạo, hàng rào bảo vệ, giếng nước, luống đất nâng cấp, chuồng trại và kho chứa.
+Trồng trọt nuôi sống & cung nguyên liệu: Cung cấp lương thực (lúa mì, táo, quả mọng, nấm), nguyên liệu chế tạo (lanh, bông, nhựa mủ, gỗ) và thức ăn cho vật nuôi.
+Chăn nuôi khép kín chuỗi tài nguyên: Cung cấp thực phẩm đạm (trứng, sữa, thịt), nguyên liệu may mặc/chế tạo (da, lông) và phân chuồng để bón ngược lại cho Trồng trọt.
+Gắn kết với Lore & Phép Ấn Văn: Trồng cây giúp tăng 'Cân Bằng Mạch' (Luật Trao Trả), phép 'Gọi Mầm' thúc đẩy mùa màng, và Nút Mạch Lam Tinh giúp cây quanh vùng lớn nhanh hơn 20%.
+Nguyên tắc thiết kế cốt lõi1. Dễ tiếp cận ở đầu game (chỉ cần gỗ, đá, xẻng, hạt cỏ là bắt đầu được), có chiều sâu ở giữa/cuối game (phân bón, lai/nhân giống, bảo vệ ban đêm, tự động hoá bằng cư dân Lãnh địa).2. Mọi công trình, cây trồng và vật nuôi đều bám sát danh mục vật phẩm thật đang có trong game (forest-catalog) để tránh đứt gãy tiến trình.
+
+2. Hệ thống Xây dựng: Nhà ở, Công trình Công cộng & Nông trại
+2.1 Hiện trạng và định hướng mở rộng
+[HIỆN TRẠNG] Nhà ở 3 cấp: Chòi lá (18x14 ô), Nhà gỗ (26x20 ô), Nhà đá thô (34x26 ô); vào/ra bằng phím G để mở bản đồ nội thất riêng; đặt/thu hồi nội thất bằng phím J.
+[HIỆN TRẠNG] Trạm chế tạo & Lãnh địa: Đã có 19 loại trạm (Bàn thao tác, Lửa trại, Lò rèn, Cối xay gió, Giếng đá, Đèn cột...) và cơ chế lập Lãnh địa (từ Làng cấp 1-2 lên Quốc gia cấp 6, tối đa 40 cư dân).
+[ĐỀ XUẤT] Cần hoàn thiện như game xây dựng thực thụ: Bổ sung quy trình dựng móng - góp vật liệu - nâng cấp nhà tại chỗ, hệ thống Nhà ở cho cư dân, và danh mục Công trình công cộng (Quảng trường, Chợ, Nhà ăn, Trạm xá, Đường, Cầu, Chòi canh) gắn với chỉ số Hạnh phúc & An toàn.
+2.2 Quy trình Xây dựng & Quy tắc Đặt công trình
+1. Lưới ô & Bóng xem trước: Khi chọn bản vẽ (phím B), hiện khung lưới mờ dưới con trỏ. Ô hợp lệ tô xanh lá, ô bị chặn (nước sâu, vách đá, cây/đá chưa dọn, quá sát Đèn Hiệu) tô đỏ kèm lý do ngắn. Cho phép xoay 4 hướng (phím R).
+2. Dựng móng & Góp vật liệu từng phần: Thay vì phải mang đủ 100% vật liệu nặng trong túi mới đặt được, người chơi có thể đặt Khung móng trước, rồi tương tác để góp dần Gỗ, Đá, Ván, Sắt vào công trình (hoặc cư dân Thợ xây phụ góp từ Kho).
+3. Kết nối hạ tầng tự động (Snap): Đường lát đá, hàng rào gỗ/đá và kênh tưới tự động nối góc/thẳng khi đặt liền kề, hỗ trợ kéo đặt theo đường thẳng.
+4. Độ bền, Sửa chữa & Thu hồi: Công trình ngoài trời thu hồi bằng phím J (hoàn lại vật liệu theo độ bền). Khi bị Slime, Sói hoặc thời tiết xấu làm hư hại, dùng búa/gỗ/đá sửa tại chỗ.
+2.3 Hệ thống Nhà ở & Nâng cấp tại chỗ
+Nhà ở không chỉ là điểm hồi sinh của người chơi mà còn là hạt nhân của Lãnh địa. Mỗi ngôi nhà có bản đồ nội thất riêng, sức chứa giường và chỉ số Ấm áp / Tiện nghi:
+Cấp nhà
+Kích thước
+Sức chứa & Phòng
+Cách xây / Nâng cấp
+Lợi ích mang lại
+Cấp 1: Chòi lá
+18x14 ô
+1-2 Giường · 1 phòng
+12 Gỗ + 6 Đá + 8 Sợi + 2 Dây (Bản vẽ Chòi)
+Trú mưa/lạnh cơ bản, điểm hồi sinh, chứa tối đa 2 cư dân
+Cấp 2: Nhà gỗ
+26x20 ô
+3-4 Giường · 2 phòng
+Nâng cấp từ Chòi lá hoặc xây mới (+Ván, Dây)
+Giữ ấm ban đêm, đủ chỗ đặt Bếp + Bàn thao tác + Rương
+Cấp 3: Nhà đá thô
+34x26 ô
+5-6 Giường · 3 phòng
+Nâng cấp từ Nhà gỗ (+Đá, Sắt, Đất sét)
+Chống chịu tốt trước Sói/Slime/bão tuyết; tăng Hạnh phúc cư dân
+Cấp 4: Nhà Lãnh địa (đề xuất)
+40x30 ô
+8 Giường · 4 phòng + Hầm
+Nâng cấp từ Nhà đá (+Gạch nung, Kính, Thép)
+Mở khoá tầng hầm bảo quản nông sản và phòng làm việc
+Nhà dân / Nhà trọ (đề xuất)
+20x16 ô
+4 Giường chuyên dụng
+Xây thêm quanh Quảng trường
+Chuyên dùng đón cư dân mới mà không chiếm không gian nhà chính
+
+Nâng cấp giữ nguyên nội thất: Khi nâng cấp từ Chòi lá lên Nhà gỗ hoặc Nhà đá tại chỗ, toàn bộ rương đồ, giường và trạm đã đặt bên trong được giữ nguyên, không bị mất.
+2.4 Hệ thống Công trình Công cộng & Hạ tầng Làng (Đề xuất)
+Để người chơi có cảm giác kiến tạo một ngôi làng sống động phục vụ Trồng trọt và Chăn nuôi, các công trình công cộng được chia làm 4 nhóm:
+Nhóm
+Công trình công cộng
+Kích thước
+Vai trò trong làng / nông trại
+Hành chính
+Nhà Hội đồng & Bia Lãnh địa
+5x5 ô
+Trung tâm quản lý: xem danh sách cư dân, phân công nghề, mở rộng ranh giới đất
+Kinh tế
+Chợ & Sạp giao thương
+4x3 ô
+Thương nhân ghé định kỳ; bán nông sản/trứng/sữa/vải lấy xu & bản vẽ hiếm
+Hậu cần
+Kho trung tâm & Hầm lạnh
+4x3 ô
+Lưu trữ chung hạt giống, phân bón, thức ăn gia súc; làm chậm hư hỏng thực phẩm
+Chế biến
+Cối xay gió & Xưởng làng
+4x4 ô
+Cư dân tự xay lúa mì thành bột, xẻ gỗ thành ván khi có nguyên liệu trong Kho
+Sinh hoạt
+Giếng làng & Tháp nước
+2x2 ô
+Cung cấp nước sạch cho cư dân và tự cấp nước cho hệ thống Kênh tưới gần đó
+Cộng đồng
+Nhà ăn / Quán trọ làng
+5x4 ô
+Cư dân tụ tập buổi tối ăn thức ăn nấu từ nông trại; tăng +15% Hạnh phúc & tốc độ làm việc
+Y tế
+Trạm xá thảo dược
+3x3 ô
+Chữa nhiễm độc, hồi phục thể lực nhanh cho người chơi và cư dân bị thương
+Hạ tầng
+Đường lát đá & Cầu gỗ/đá
+1x1 ô
+Tăng +20% tốc độ di chuyển trên đường; nối liền khu ruộng, chuồng trại qua sông
+An ninh
+Đèn cột & Chòi canh gác
+1x1 / 3x3
+Đèn tự sáng từ 18:00 ngăn quái sinh gần trại; Chòi canh giúp phát hiện/đẩy lùi Sói, Slime
+
+2.5 Công trình chuyên dụng cho Nông trại & Chăn nuôi (Đề xuất)
+Nhóm
+Tên công trình
+Kích thước
+Nguyên liệu dự kiến
+Chức năng chính
+Nông trại
+Luống gỗ nâng cấp
+2x2 ô
+4 Gỗ + 2 Đất thịt
+Giữ ẩm lâu gấp 2 lần đất xới thường; chống cỏ dại mọc chen
+Nông trại
+Thùng ủ phân
+1x1 ô
+6 Gỗ + 2 Dây
+Chuyển Phân chuồng + Lá mục/Nấm hỏng thành Phân bón hữu cơ
+Nông trại
+Kênh tưới / Bể dẫn nước
+1x1 ô
+4 Đá + 2 Đất sét
+Tự động giữ ẩm cho 8 ô đất trồng xung quanh khi chứa đầy nước
+Nông trại
+Mái che sương giá
+3x3 ô
+6 Gỗ + 4 Vải/Sợi
+Bảo vệ cây trồng khỏi tuyết/sương lạnh ở vùng Bắc (Rừng Thông Tuyết)
+Chăn nuôi
+Chuồng gia cầm
+4x3 ô
+12 Gỗ + 6 Sợi + 2 Ván
+Nuôi tối đa 6 con (Gà lôi, Chim cút, Vịt trời); tự gom trứng vào ô chứa
+Chăn nuôi
+Chuồng thú nhỏ
+4x4 ô
+14 Gỗ + 8 Đá + 4 Ván
+Nuôi tối đa 4 con (Thỏ rừng, Sóc đỏ); giữ ấm ban đêm
+Chăn nuôi
+Bãi rào & Chuồng lớn
+6x6 ô
+24 Gỗ + 12 Đá + 8 Ván + 4 Dây
+Nuôi tối đa 4 con (Hươu rừng, Lợn rừng, Hải ly); cần kèm Cổng chuồng
+Chăn nuôi
+Máng ăn & Máng nước
+2x1 ô
+4 Gỗ + 2 Đá
+Chứa sẵn thức ăn/nước uống cho tối đa 3 ngày; giảm thao tác chăm thủ công
+Bảo vệ
+Hàng rào chắc & Cổng
+1x1 ô
+2 Gỗ + 1 Dây (hoặc 3 Đá)
+Chặn thú nuôi đi lạc và ngăn Sói/Slime xâm nhập chuồng/ruộng
+
+2.6 Chỉ số Làng & Điều kiện phát triển
+Sức chứa (Giường): Tổng số giường hợp lệ trong các Nhà ở quyết định số cư dân tối đa có thể đón về làng.
+Hạnh phúc (0-100%): Tăng nhờ Nhà ở cấp cao, Nhà ăn có đủ lương thực đa dạng (bánh mì, trứng, táo, súp) và Đèn đường. Hạnh phúc >= 70% giúp cư dân tăng 20% tốc độ làm nông/chăn nuôi.
+An toàn: Đo bằng độ phủ Đèn cột, Hàng rào và Chòi canh; giảm tỷ lệ quái phá ruộng hoặc tấn công chuồng trại vào ban đêm.
+3. Hệ thống Trồng trọt (Farming & Agronomy)
+3.1 Hiện trạng và nâng cấp
+[HIỆN TRẠNG] Game đã có 9 loại hạt/cây liên quan (Hạt lúa mì, Hạt lanh, Hạt bông, Hạt bạc hà, Hạt quả mọng, Hạt táo, Hạt phong, Hạt cây mủ, Hạt cỏ), cơ chế xới đất bằng xẻng (phím V) và tưới nước/chờ mưa. [ĐỀ XUẤT] Chuẩn hoá vòng đời cây trồng theo 4 giai đoạn rõ rệt, bổ sung chỉ số đất, phân bón, cây lâu năm và liên kết phép Ấn Văn.
+3.2 Chu trình sinh trưởng & Chăm sóc
+Bước 1 - Chuẩn bị đất: Dùng Xẻng xới ô đất thịt hoặc đặt Luống gỗ nâng cấp. Có thể bón 1 lớp Phân bón hữu cơ trước hoặc sau khi gieo.
+Bước 2 - Gieo hạt: Chọn hạt từ thanh nhanh (1-9) để gieo. Mỗi loại cây hiển thị thời gian chín dự kiến (tính theo ngày trong game, 1 ngày = 20 phút thực).
+Bước 3 - 4 Giai đoạn hình ảnh: Giai đoạn 1: Hạt mới gieo -> Giai đoạn 2: Mầm non -> Giai đoạn 3: Thân/lá phát triển -> Giai đoạn 4: Ra hoa/quả chín (có hiệu ứng lấp lánh nhẹ hoặc biểu tượng sẵn sàng hái).
+Bước 4 - Tưới nước & Thời tiết: Đất khô làm cây ngừng lớn (không chết ngay, chỉ dừng tiến độ). Tưới bằng Bình nước, Kênh tưới hoặc Trời mưa sẽ hồi 100% độ ẩm cho 1 ngày.
+Cây lâu năm vs Cây ngắn ngày: Lúa mì, Lanh, Bông thu hoạch 1 lần rồi để lại đất trống (rơi 1-2 hạt giống để tái gieo). Táo, Quả mọng, Phong, Cây mủ sau khi trưởng thành sẽ giữ nguyên thân cây và cho quả/nhựa định kỳ mỗi 2 ngày.
+3.3 Phân bón, Sinh thái & Phép Ấn Văn
+Yếu tố tác động
+Cách kích hoạt
+Hiệu quả lên cây trồng
+Phân bón thường
+Ủ từ Lá mục + Nấm/Cỏ thừa trong Thùng ủ phân
+Giảm 25% thời gian lớn cho 1 vụ
+Phân bón giàu đạm
+Ủ từ Phân chuồng (Chăn nuôi) + Lá mục
+Giảm 35% thời gian lớn và +1 sản lượng khi thu hoạch
+Gần Nút Mạch Lam Tinh
+Trồng trong bán kính 12 bước quanh Lam Tinh
++20% tốc độ sinh trưởng tự nhiên
+Phép 'Gọi Mầm' (Mầm + Thủy)
+Thi triển phép lên khu vực ruộng
+Đẩy nhanh 1 giai đoạn sinh trưởng tức thì và +Cân Bằng Mạch
+Bỏ mặc không rào chắn
+Không có hàng rào khi Thỏ rừng/Lợn rừng ở gần
+Thú hoang có thể ăn mất cây ở giai đoạn 3-4
+
+3.4 Bảng cây trồng tiêu chuẩn (Kết hợp hiện có & đề xuất)
+Cây trồng
+Loại
+Thời gian chín
+Sản phẩm thu hoạch
+Công dụng chính
+Lúa mì (có sẵn)
+Ngắn ngày
+2 ngày
+2-3 Bó lúa mì + 1-2 Hạt
+Xay bột tại Cối xay gió làm bánh mì; thức ăn gia cầm/lợn
+Cỏ (có sẵn)
+Ngắn ngày
+1 ngày
+2-3 Sợi/Cỏ khô + 1 Hạt
+Bện dây, lợp mái, làm thức ăn cho Hươu và Thỏ
+Lanh & Bông (có sẵn)
+Ngắn ngày
+2 ngày
+2-3 Sợi lanh / Bông
+Dệt vải tại Bàn dệt, may áo ấm, băng gạc y tế
+Bạc hà (có sẵn)
+Ngắn ngày
+1.5 ngày
+2 Lá bạc hà + 1 Hạt
+Pha thuốc giải độc, trà thảo mộc hồi thể lực
+Quả mọng (có sẵn)
+Lâu năm
+3 ngày (hồi 2 ngày)
+3-4 Quả mọng
+Ăn nhanh (+no, +thể lực), làm mồi nhử/thức ăn thú nhỏ
+Táo rừng (có sẵn)
+Lâu năm
+4 ngày (hồi 2 ngày)
+2-3 Táo rừng
+Thức ăn giá trị cao, chế biến bánh/nước ép
+Cà rốt rừng (đề xuất)
+Ngắn ngày
+1.5 ngày
+2-3 Cà rốt
+Thuần hoá và nhân giống Thỏ rừng, nấu súp
+Nấm gỗ mục (đề xuất)
+Trồng trên gỗ
+2 ngày
+2-3 Nấm rừng / Nấm sáng
+Trồng trong bóng râm hoặc hang để thu nấm quanh năm
+
+4. Hệ thống Chăn nuôi (Animal Husbandry & Ranching)
+4.1 Vòng đời thuần hoá & Nuôi nhốt (4 bước)
+[HIỆN TRẠNG] Game đã có 25 loài động vật với AI sinh hoạt theo ngày/đêm, bầy đàn và bảng vật phẩm rơi. [ĐỀ XUẤT] Mở rộng cơ chế biến một số loài hiền lành/trung tính thành vật nuôi trang trại qua 4 bước:
+1. Dẫn dụ / Bắt giữ: Dùng thức ăn ưa thích cầm trên tay để dụ thú đi theo (trong bán kính ngắn) hoặc dùng Bẫy lưới/Lồng gỗ để bắt Thỏ, Gà lôi, Chim cút, Vịt trời.
+2. Thuần hoá: Đưa thú vào Chuồng hoặc Bãi rào có Cổng. Cho ăn liên tiếp 2-3 lần để thanh 'Thuần hoá' đạt 100%, chuyển trạng thái từ Hoang dã sang Vật nuôi (có thể đặt tên và không chạy trốn người chơi).
+3. Chăm sóc hằng ngày: Vật nuôi có 3 chỉ số: Độ no, Độ khát và Thân thiện (0-100%). Nếu có Máng ăn và Máng nước đầy trong chuồng, vật nuôi tự ăn/uống mỗi sáng và sinh ra Phân chuồng.
+4. Thu hoạch & Nhân giống: Khi Độ no >= 60% và Thân thiện >= 50%, vật nuôi cho sản phẩm định kỳ (trứng, lông, sữa) mà KHÔNG cần giết thịt. Cho 2 con trưởng thành cùng loài ăn món ăn nhân giống khi chuồng còn chỗ trống để sinh con non (lớn sau 2 ngày).
+4.2 Bảng vật nuôi từ 25 loài hiện có của game
+Loài (có sẵn)
+Nhóm chuồng
+Thức ăn ưa thích
+Sản phẩm định kỳ (không giết)
+Ghi chú thiết kế
+Gà lôi
+Chuồng gia cầm
+Hạt cỏ, Hạt lúa mì
+1 Trứng / ngày · Lông vũ mỗi 2 ngày
+Dễ thuần hoá nhất ở đầu game
+Chim cút
+Chuồng gia cầm
+Hạt cỏ, Quả mọng
+2 Trứng nhỏ / ngày
+Tổ nhẹ, tốn ít thức ăn
+Vịt trời
+Chuồng gia cầm (gần nước)
+Hạt lúa mì, Tôm suối
+1 Trứng vịt / ngày · Lông chống thấm
+Tăng tốc đẻ trứng nếu chuồng đặt gần bờ sông/hồ
+Thỏ rừng
+Chuồng thú nhỏ
+Cỏ, Cà rốt rừng, Quả mọng
+Lông thỏ mềm mỗi 2 ngày · Phân bón
+Sinh sản nhanh (cần kiểm soát giới hạn chuồng)
+Sóc đỏ
+Chuồng thú nhỏ
+Quả mọng, Hạt phong
+Hạt giống ngẫu nhiên mỗi 2 ngày
+Đóng vai trò 'tìm hạt' hỗ trợ Trồng trọt
+Hươu rừng
+Bãi rào & Chuồng lớn
+Cỏ, Táo, Lá non
+Sữa hươu mỗi 2 ngày · Phân giàu đạm
+Nhút nhát, cần cho ăn từ từ để thuần hoá
+Lợn rừng
+Bãi rào & Chuồng lớn
+Nấm, Cà rốt, Lúa mì
+Phân giàu đạm · Đôi khi đào ra Nấm/Củ
+Cần hàng rào chắc vì có thể húc hàng rào gỗ yếu
+Hải ly
+Bãi rào gần sông
+Cành gỗ, Vỏ cây
+Gỗ đã đẽo / Ván thô mỗi 2 ngày
+Hỗ trợ nguồn gỗ nhỏ tại khu trại ven sông
+
+4.3 An toàn chuồng trại & Rủi ro ban đêm
+Thú săn mồi ban đêm: Sói xám, Cáo đỏ (hoạt động đêm) và Slime (khi Cân Bằng Mạch < 30 hoặc đêm Không Trăng) có thể tiếp cận chuồng nếu không có Hàng rào kín.
+Phòng vệ: Đặt Đèn cột / Đuốc quanh chuồng để xua thú nhát sáng; đóng Cổng chuồng vào ban đêm; đặt Bãi rào trong bán kính an toàn quanh Nhà ở hoặc Đèn Hiệu.
+Bệnh tật khi bẩn/đói: Nếu chuồng tích tụ quá nhiều phân chưa dọn hoặc bỏ đói > 2 ngày, vật nuôi bị giảm Thân thiện và tạm ngừng cho sản phẩm (không chết đột ngột để tránh gây ức chế cho người chơi).
+5. Tích hợp với Lãnh địa & Kinh tế game
+Khi người chơi lập Lãnh địa tại Làng Bến Lau hoặc Thung Lũng Bình Minh (từ cấp Làng 1-2 lên Thị trấn 3-4), hai nghề mới được mở khoá cho cư dân nhằm tự động hoá công việc tay chân:
+Nghề Nông dân (Cư dân): Tự động tưới cây bằng nước từ Giếng đá/Bể nước, bón phân từ Kho nông sản chung, thu hoạch cây chín và gieo lại hạt cùng loại.
+Nghề Người chăn nuôi (Cư dân): Tự động đổ đầy Máng ăn/Máng nước từ Kho, dọn Phân chuồng đưa vào Thùng ủ phân, và thu gom Trứng/Sữa/Lông vào Kho nông sản chung.
+Giao thương & Nhiệm vụ: Các sản phẩm chế biến từ nông trại (Bánh mì, Phô mai từ sữa hươu, Vải lanh thượng hạng, Trứng luộc) dùng để bán cho thương nhân Bến Lau hoặc hoàn thành đơn hàng/nhiệm vụ phụ.
+6. Giao diện người dùng (HUD) & Lộ trình triển khai
+6.1 Đề xuất giao diện đồng bộ phong cách giấy da & gỗ
+Thẻ kiểm tra ô đất / chuồng (Tooltip): Khi trỏ chuột hoặc đứng cạnh ô đất/chuồng, hiện bảng nhỏ nền giấy da (#d9c48d) hiển thị: Tên cây/loài, Thanh tiến độ chín/độ no, Độ ẩm/Nước và gợi ý thao tác nhanh (VD: 'E: Bón phân · R: Thu hoạch').
+Bảng quản lý chuồng trại: Bấm tương tác vào Chuồng để mở danh sách vật nuôi bên trong (tối đa 4-6 ô), xem chỉ số No/Khát/Thân thiện, nút 'Thu sản phẩm' và 'Nhân giống'.
+Cảnh báo tinh gọn trên HUD: Chỉ hiện biểu tượng nhỏ cạnh bảng nhiệm vụ khi có chuồng hết thức ăn/nước hoặc cây trồng bị đóng băng, tránh làm rối màn hình chơi.
+6.2 Lộ trình triển khai đề xuất (3 giai đoạn)
+Giai đoạn
+Phạm vi nội dung
+Tiêu chí hoàn thành
+Giai đoạn 1 (MVP)
+Luống gỗ nâng cấp, Thùng ủ phân, 4 giai đoạn sinh trưởng cây trồng, Hàng rào & Cổng xoay 4 hướng
+Người chơi trồng, bón phân và thu hoạch ổn định; cây phản ứng đúng với mưa và phép Gọi Mầm
+Giai đoạn 2 (Chăn nuôi)
+Chuồng gia cầm + Chuồng thú nhỏ (Gà lôi, Chim cút, Vịt, Thỏ, Sóc), Máng ăn/uống, Phân chuồng
+Bắt/thuần hoá được 5 loài; thu trứng/lông/phân chuồng định kỳ; nhân giống hoạt động
+Giai đoạn 3 (Mở rộng & Lãnh địa)
+Bãi rào lớn (Hươu, Lợn rừng, Hải ly), Kênh tưới, Mái che sương giá, Cư dân Nông dân & Chăn nuôi
+Chuỗi sản xuất khép kín tự vận hành khi mở Lãnh địa; không xung đột với AI thú hoang
+

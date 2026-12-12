@@ -1,9 +1,11 @@
+import {ruinGroundBlend} from './ruin-ground.ts';
+import {inMoonGateGarden} from './moon-gate-garden-plan.ts';
 import {oldBridgeVegetation} from './chapter-crossings.ts';
 import {SITE_VISUAL_DESIGNS} from './site-visual-designs.ts';
 import {villageCourtyards} from './village-foundations.ts';
 import type {BiomeId} from './biome.ts';
 import {smoothstep} from './noise.ts';
-import {fallsVegetation,SILVER_FALLS} from './chapter-waterworks.ts';
+import {inSilverLake,fallsVegetation,SILVER_FALLS} from './chapter-waterworks.ts';
 
 export const beaconPulse=(elapsed:number)=>Math.sin(elapsed*6);
 export const BEACON_RADIUS=25;
@@ -47,7 +49,8 @@ export const HANDCRAFTED_SITES:readonly HandcraftedSite[]=( [
   {code:'L18',name:'Giếng Thì Thầm',x:-150,z:-60,flatRadius:6,kind:'well'},
   {code:'L19',name:'Vườn Người Hóa Mộc',x:-284,z:168,flatRadius:12,areaRadius:24,kind:'garden'},
   {code:'L20',name:'Rừng Đá Lơ Lửng',x:232,z:-314,flatRadius:12,areaRadius:28,kind:'floating'},
-  {code:'L21',name:'Cổng Nguyệt',x:-200,z:-420,flatRadius:10,areaRadius:18,danger:4,kind:'moon'}
+  {code:'L21',name:'Cổng Nguyệt',x:-200,z:-420,flatRadius:29,blend:12,areaRadius:42,danger:4,kind:'moon'},
+  {code:'L22',name:'Hồ Bạc',x:224,z:-236,flatRadius:0,areaRadius:46,visualRadius:46,heroRadius:46,fadeRadius:90,kind:'lake'}
 ] satisfies Input[]).map(site);
 
 export const STORY_ROADS:readonly (readonly [string,string])[]=[['L01','L03'],['L01','L04'],['L04','L05'],['L03','L18'],['L18','L06'],['L06','L07'],['L01','L09'],['L09','L10'],['L10','L11'],['L03','L08'],['L08','L19'],['L19','L13']];
@@ -59,7 +62,7 @@ const cells=new Map<string,HandcraftedSite[]>();
 for(const s of HANDCRAFTED_SITES){const r=Math.max(s.areaRadius+24,s.biomeRadius??0);for(let x=Math.floor((s.x-r)/64);x<=Math.floor((s.x+r)/64);x++)for(let z=Math.floor((s.z-r)/64);z<=Math.floor((s.z+r)/64);z++){const key=x+','+z,list=cells.get(key)??[];list.push(s);cells.set(key,list);}}
 export function nearbyStorySites(x:number,z:number){return cells.get(Math.floor(x/64)+','+Math.floor(z/64))??[];}
 /** Clearing edges fade over twelve units; rivers, waterfalls and swamp remain natural. */
-export function storyVegetation(x:number,z:number){let weight=Math.min(fallsVegetation(x,z),oldBridgeVegetation(x,z));for(const s of nearbyStorySites(x,z)){if(!s.flatRadius||s.reuse)continue;weight=Math.min(weight,smoothstep(s.flatRadius+4,s.flatRadius+16,Math.hypot(x-s.x,z-s.z)));}return weight;}
+export function storyVegetation(x:number,z:number){if(ruinGroundBlend(x,z)>0)return 0;if(inSilverLake(x,z,1.65)||inMoonGateGarden(x,z,1.2))return 0;let weight=Math.min(fallsVegetation(x,z),oldBridgeVegetation(x,z));for(const s of nearbyStorySites(x,z)){if(!s.flatRadius||s.reuse)continue;weight=Math.min(weight,smoothstep(s.flatRadius+4,s.flatRadius+16,Math.hypot(x-s.x,z-s.z)));}return weight;}
 export function storySiteConflict(x:number,z:number){return nearbyStorySites(x,z).some(s=>Math.hypot(x-s.x,z-s.z)<s.areaRadius+20);}
 
 export interface StoryFoundation {x:number;z:number;y:number;radius:number;blend?:number}

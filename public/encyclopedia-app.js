@@ -130,6 +130,7 @@
     }
 
     const assetById = new Map(assetsData.assets.map((a) => [a.id, a]));
+    const catalogImages=new Map(catalogData.entries.map(e=>[e.id,e.image]));for(const asset of assetsData.assets)for(const id of asset.catalogIds||[])if(asset.icon===catalogImages.get(id))assetById.set(id,asset);
     const stations = catalogData.stations || {};
     const stationName = (id) => stations[id] || id;
 
@@ -164,7 +165,7 @@
         group1: kindToGroup1[e.kind] || 'Khác / chưa phân loại',
         group2: kindToGroup2[e.kind] || e.group,
         asset,
-        image: asset?.icon || e.image,
+        image: e.image || asset?.icon,
         hint: e.habitat ? `Thường gặp tại: ${e.habitat}` : e.finding || (e.recipe ? `Chế tạo tại ${stationName(e.recipe.station)}` : 'Khám phá Rừng Khởi Nguyên để mở khoá.'),
       };
       items.push(item);

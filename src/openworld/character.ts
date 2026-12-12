@@ -1,3 +1,5 @@
+import {ruinGroundNight} from './ruin-ground-glow.ts';
+import {safeTowerMove,TOWER_SUMMIT} from './watchtower.ts';
 import {outfitFrame} from './paperdoll.ts';
 import {heroHandSocket,heldWeaponPose,combatAnimation,HERO_ACTION_DURATION,HERO_CELL,HERO_PIVOT,type HeroAction} from './hero-poses.ts';
 import * as THREE from 'three';
@@ -18,6 +20,7 @@ export class ExplorerCharacter {
 
   private sprite: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial>;
   private hitTime = 0;
+  private landingTime = 0;
   usingTool=false;
   private actionTime = 0;
   private actionDuration = 0.28;
@@ -32,6 +35,7 @@ export class ExplorerCharacter {
   equippedWeapon: string | null = 'axe';
   movementFactor = 1;
   bodyArmor = false;armorVisual:Partial<Record<'head'|'body'|'legs'|'feet',string>>={};
+  private previewPose:{action:HeroAction;frame:number;direction:number}|null=null;
   private readonly avatar: AvatarId;
 
   velocityY = 0;
@@ -51,7 +55,7 @@ export class ExplorerCharacter {
     this.avatar = avatar;
     this.root.name = 'pixel-explorer';
     this.swimRing.rotation.x=-Math.PI/2;this.swimRing.layers.set(SPRITE_LIGHT_LAYER);this.swimRing.visible=false;this.root.add(this.swimRing);
-    const initial = sharedAvatarFrame(this.avatar,'walk',0,0)!;
+    const initial = sharedAvatarFrame(this.avatar,'idle',0,0)!;
     const geometry = new THREE.PlaneGeometry(3.0, 3.0);
     geometry.translate(0,3*(HERO_PIVOT[1]/HERO_CELL-.5),0);
     this.sprite = new THREE.Mesh(geometry, createLitSpriteMaterial(initial.map, initial.normalMap));
@@ -85,23 +89,28 @@ export class ExplorerCharacter {
     const direction = front > 0.55 ? 0 : front < -0.55 ? 2 : 1;
     const stepping = (this.grounded || this.isSwimming) && this.speed > 0.4;
     const stride = [0, 1, 2, 3][Math.floor(this.animTime) % 4];
-    const action:HeroAction=this.hitTime>0?'hit':this.isSwimming?'swim':this.actionTime>0?this.actionKind:this.usingTool?'fish':this.isSprinting?'run':'walk';
-    const frame = action==='hit' ? Math.min(3, Math.floor((1 - this.hitTime / 0.32) * 4))
-      : action==='swim'||action==='fish'&&this.actionTime<=0 ? stride
+    let action:HeroAction=this.hitTime>0?'hit':this.isSwimming?'swim':this.actionTime>0?this.actionKind:!this.grounded?(this.velocityY>0?'jump':'fall'):this.landingTime>0?'land':this.usingTool?'fish':this.speed>.4?(this.isSprinting?'run':'walk'):'idle';
+    let frame = action==='hit' ? Math.min(3, Math.floor((1 - this.hitTime / 0.32) * 4))
+      : action==='land'&&this.actionTime<=0 ? Math.min(3,Math.floor((1-this.landingTime/HERO_ACTION_DURATION.land)*4))
+      : action==='jump'&&this.actionTime<=0 ? Math.min(3,Math.max(0,Math.floor((1-this.velocityY/this.preset.jumpVelocity)*4)))
+      : action==='fall'&&this.actionTime<=0 ? Math.min(3,Math.floor(Math.abs(this.velocityY)/this.preset.jumpVelocity*4))
+      : action==='idle'||action==='swim'||action==='fish'&&this.actionTime<=0 ? stride
       : this.actionTime > 0 ? Math.min(3, Math.floor((1 - this.actionTime / this.actionDuration) * 4))
       : stepping ? stride : 0;
     const faceLeft = Math.sin(relative) < 0;
-    const dir = direction === 1 && faceLeft ? 3 : direction;
+    let dir = direction === 1 && faceLeft ? 3 : direction;
+    if(this.previewPose){action=this.previewPose.action;frame=this.previewPose.frame;dir=this.previewPose.direction;}
     const textures = Object.values(this.armorVisual).some(Boolean)?outfitFrame(this.avatar,this.armorVisual,dir,frame,action):sharedAvatarFrame(this.avatar,action,dir,frame)!;
     this.sprite.material.map = textures.map;
+    const glow=textures.glowMap??null;if(!!this.sprite.material.emissiveMap!==!!glow)this.sprite.material.needsUpdate=true;this.sprite.material.emissiveMap=glow;this.sprite.material.emissive.set('#dcf5ff');this.sprite.material.emissiveIntensity=glow ? .2+ruinGroundNight.value*1.1 : 0;
     this.sprite.material.userData.spriteNormalMap = textures.normalMap;
     if (this.sprite.material.normalMap) this.sprite.material.normalMap = textures.normalMap;
     this.castShadowMesh.material.map = textures.map;
     this.sprite.scale.x = 1;
     if (this.weaponMesh) {
       const weapon=weaponFrame(this.equippedWeapon??'');
-      const emptyHands=action==='pick'||action==='gather'&&!/shovel|sickle|knife/.test(this.equippedWeapon??'')||action==='cast'&&!/staff/.test(this.equippedWeapon??'');
-      this.weaponMesh.visible = !!weapon && (this.actionTime > 0||this.usingTool) && this.hitTime <= 0 && !this.isSwimming && !emptyHands;
+      const emptyHands=['swim','till','feed','build'].includes(action)||action==='sow'||action==='water'||action==='pick'&&!/sickle|knife/.test(this.equippedWeapon??'')||action==='gather'&&!/shovel|sickle|knife/.test(this.equippedWeapon??'')||action==='cast'&&!/staff/.test(this.equippedWeapon??'');
+      this.weaponMesh.visible = !!weapon && (this.actionTime > 0||this.usingTool||!!this.previewPose) && this.hitTime <= 0 && !this.isSwimming && !emptyHands;
       if (this.weaponMesh.visible) {
         if (weapon) {this.weaponMesh.material.map = weapon.map; this.weaponMesh.material.normalMap = weapon.normalMap; this.weaponMesh.material.userData.spriteNormalMap = weapon.normalMap;}
         const [x,y]=heroHandSocket(dir,frame,action);
@@ -117,11 +126,20 @@ export class ExplorerCharacter {
   get isActing(): boolean {return this.actionTime > 0;}
   playHitAnimation(): void {this.hitTime = 0.32;} // Presentation hook; does not decide damage/HP.
   pauseOnImpact(): void {this.impactPause = 0.045;}
+  /** Pose-only fitting room override; never advances gameplay or changes equipment state. */
+  setPreviewPose(action:HeroAction|null,frame=0,direction=0):void{this.previewPose=action?{action,frame:Math.max(0,Math.min(3,Math.floor(frame))),direction:((Math.floor(direction)%4)+4)%4}:null;}
+
   beginAction(target: THREE.Vector3, kind: HeroAction = 'attack'): void {
     this.actionKind = kind==='attack'?combatAnimation(this.equippedWeapon):kind;
     this.actionDuration = HERO_ACTION_DURATION[this.actionKind];
     this.actionTime = this.actionDuration;
     this.faceToward(target);
+  }
+
+  /** Presentation only while the realm dialog pauses movement and the world clock. */
+  advanceWorkAnimation(dt:number):void {
+    if(!Number.isFinite(dt)||dt<=0||!['feed','build'].includes(this.actionKind))return;
+    this.actionTime=Math.max(0,this.actionTime-dt);
   }
 
   faceToward(target:{x:number;z:number}):void {
@@ -165,8 +183,18 @@ export class ExplorerCharacter {
     this.root.position.set(x, y, z);
     this.sprite.position.y=this.isSwimming?SWIM_SPRITE_LIFT:0;
     this.groundY = ground;
+    this.landingTime = 0;
     this.velocityY = 0;
-    this.grounded = true;
+    this.grounded = !this.isSwimming;
+    this.syncWaterPresentation(waterLevel);
+  }
+
+  private syncWaterPresentation(waterLevel:number):void{
+    this.swimPlane.constant=-waterLevel;
+    for(const mesh of [this.sprite,this.weaponMesh])if(mesh){mesh.material.clippingPlanes=this.isSwimming?[this.swimPlane]:[];mesh.material.userData.surfaceClip?.set(waterLevel,this.isSwimming?1:0);}
+    this.shadowMesh.visible=!this.isSwimming;
+    this.swimRing.visible=this.isSwimming;this.swimRing.position.y=waterLevel-this.root.position.y+.04;
+    this.isWading=this.root.position.y<waterLevel+.05;
   }
 
   update(
@@ -184,6 +212,7 @@ export class ExplorerCharacter {
     this.impactPause = Math.max(0, this.impactPause - dt);
     this.actionTime = Math.max(0, this.actionTime - animationDt);
     this.hitTime = Math.max(0, this.hitTime - dt);
+    this.landingTime = Math.max(0,(this.landingTime??0)-dt);
     const hasMove = moveInput.lengthSq() > 0.001;
     const depth=waterDepth(terrain.heightAt(this.root.position.x,this.root.position.z),waterLevel);
     const wading=terrain.preset.forestLandscape&&depth>0.05;
@@ -238,6 +267,7 @@ export class ExplorerCharacter {
       }
     }
 
+    if(this.grounded&&!jumpPressed&&Math.hypot(this.root.position.x-TOWER_SUMMIT.x,this.root.position.z-TOWER_SUMMIT.z)<10){const ground=terrain.groundHeightAt?.(TOWER_SUMMIT.x,TOWER_SUMMIT.z)??terrain.heightAt(TOWER_SUMMIT.x,TOWER_SUMMIT.z),safe=safeTowerMove(this.root.position,{x:nextX,z:nextZ},ground);nextX=safe.x;nextZ=safe.z;}
     if(!canTraverse(terrain,this.root.position,{x:nextX,z:nextZ},this.root.position.y,0.48,!!terrain.preset.forestLandscape)){nextX=this.root.position.x;nextZ=this.root.position.z;}
     this.root.position.x = nextX;
     this.root.position.z = nextZ;
@@ -258,6 +288,7 @@ export class ExplorerCharacter {
       this.velocityY -= p.gravity * dt;
       this.root.position.y += this.velocityY * dt;
       if (this.root.position.y <= groundY) {
+        if(this.velocityY< -1.5)this.landingTime=HERO_ACTION_DURATION.land;
         this.root.position.y = groundY;
         this.velocityY = 0;
         this.grounded = true;
@@ -267,11 +298,7 @@ export class ExplorerCharacter {
     }
 
     }
-    this.swimPlane.constant=-waterLevel;
-    for(const mesh of [this.sprite,this.weaponMesh])if(mesh){mesh.material.clippingPlanes=this.isSwimming?[this.swimPlane]:[];mesh.material.userData.surfaceClip?.set(waterLevel,this.isSwimming?1:0);}
-    this.shadowMesh.visible=!this.isSwimming;
-    this.swimRing.visible=this.isSwimming;this.swimRing.position.y=waterLevel-this.root.position.y+.04;
-    this.isWading = this.root.position.y < waterLevel + 0.05;
+    this.syncWaterPresentation(waterLevel);
 
     const heightAboveGround = Math.max(0, this.root.position.y - groundY);
     this.shadowMesh.position.y = groundY - this.root.position.y + 0.03;
@@ -282,7 +309,7 @@ export class ExplorerCharacter {
 
   private animate(dt: number): void {
     const moving = this.speed > 0.4;
-    this.animTime += dt * (this.isSwimming?4.5:moving ? (this.isSprinting ? 14 : 9) : 2.4);
-    this.sprite.position.y = this.isSwimming ? SWIM_SPRITE_LIFT+Math.sin(this.animTime*1.5)*0.035 : this.grounded && moving ? Math.abs(Math.sin(this.animTime * Math.PI / 2)) * 0.08 : 0;
+    this.animTime += dt * (this.isSwimming?4.5:moving ? Math.min(12,Math.max(3,this.speed/this.preset.walkSpeed*7)) : 2.4);
+    this.sprite.position.y = this.isSwimming ? SWIM_SPRITE_LIFT+Math.sin(this.animTime*1.5)*0.035 : 0; // Gait bob is already drawn by the shared rig; do not bounce the sprite twice.
   }
 }

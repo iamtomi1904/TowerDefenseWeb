@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "village_lamp_post",
+      "prompt": "Create ONE isolated forest-village street lamp game asset as a transparent 2x2 rotation atlas. Use provided apothecary only as STYLE reference: fine small-pixel art, crisp stepped contours, three tones per material, upper-left daylight, no smooth illustration or chunky voxels. Fixed elevated orthographic three-quarter camera. Four equal cells, same scale and complete object with safe transparent margins: top-left front/right, top-right back/right, bottom-left back/left, bottom-right front/left. Same physical lamp rotated90degrees in each view. A slender tall weathered warm-oak lamp post, low square pale stone foot, one angled brace supports a short horizontal arm at top, ONE hanging small bronze-framed hexagonal lantern suspended from the arm by an iron hook. Lantern has luminous turquoise/cyan glass panes, modest moss-green shingle cap, detailed tiny rivets and woodgrain. Keep all glowing blue strictly INSIDE glass; no halo, rays or sparks outside. Single lamp and arm on one side, physically consistent reverse views, not repeated front. Small square one-by-one footprint; tall enough to stand above a human but not a massive tower. No text, labels, people, plants, landscape, ground tile, drop shadow, blur. Intended native256px per view, thin readable silhouette with no cropped lamp arm."
+    }
+  ]
+}

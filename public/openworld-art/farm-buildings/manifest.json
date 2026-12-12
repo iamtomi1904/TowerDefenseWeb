@@ -1,0 +1,47 @@
+{
+  "farm_small_hutch": {
+    "source": "docs/art-map-upgrade/sources/farm-small-hutch.png",
+    "icon": "/openworld-art/farm-buildings/farm_small_hutch.png",
+    "world": "/openworld-art/farm-buildings/farm_small_hutch.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "generator": "Built-in image_gen, nearest-neighbor bake; source and prompt preserved."
+  },
+  "construction_frame": {
+    "source": "docs/art-map-upgrade/sources/construction-frame.png",
+    "icon": "/openworld-art/farm-buildings/construction_frame.png",
+    "world": "/openworld-art/farm-buildings/construction_frame.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "generator": "Built-in image_gen, nearest-neighbor bake; source and prompt preserved."
+  },
+  "animal_cage": {
+    "source": "docs/art-map-upgrade/sources/animal-cage.png",
+    "icon": "/openworld-art/farm-buildings/animal_cage.png",
+    "world": "/openworld-art/farm-buildings/animal_cage.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "generator": "Built-in image_gen, nearest-neighbor bake; source and prompt preserved."
+  },
+  "village_watchtower": {
+    "source": "docs/art-map-upgrade/sources/village-watchtower.png",
+    "icon": "/openworld-art/farm-buildings/village_watchtower.png",
+    "world": "/openworld-art/farm-buildings/village_watchtower.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "generator": "Built-in image_gen, nearest-neighbor bake; source and prompt preserved."
+  },
+  "house_manor_house": {
+    "source": "docs/art-map-upgrade/sources/manor-house.png",
+    "icon": "/openworld-art/farm-buildings/house_manor_house.png",
+    "world": "/openworld-art/farm-buildings/house_manor_house.png",
+    "width": 320,
+    "height": 320,
+    "foot": 0.94,
+    "generator": "Built-in image_gen, nearest-neighbor bake; source and prompt preserved."
+  }
+}

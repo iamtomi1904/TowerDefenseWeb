@@ -1,0 +1,11 @@
+{
+  "asset": "nature_maple",
+  "generator": "imagegen built-in",
+  "source": "docs/art-map-upgrade/sources/nature_maple-village-v2.png",
+  "prompt": "Redraw the tree in reference 1 as ONE production game sprite. Reference 2 is the approved small-pixel rendering style. New mature MAPLE tree for a European fantasy village in a fixed 3/4 dimetric game. Change the silhouette substantially: broad spreading asymmetrical crown with 5-7 irregular branching leaf masses, a slightly leaning forked warm brown trunk and readable branch forks. Crown is wider across its shoulders, NOT pointed or egg-shaped. Show a few small air gaps between clusters and hanging branch tips. Many tiny palmate leaves grouped into readable layered sprays, not big repeated star-shaped leaf symbols covering the surface. Restrained autumn palette: muted honey amber and copper, touches of olive yellow-green, shaded umber and dark warm green undersides; very little scarlet. Crisp fine pixel art matching reference 2, hard stepped edges, three compact shades per material, upper-left light. Avoid neon orange, shiny red fireball, round balloon or conical topiary, smooth painting, low-poly facets. Single complete tree only, including modest roots, no ground tile, no cast shadow, no decorations or text. Upright composition on a 4:5 canvas, approximately 5% top margin, bottom-center root foot at 91% of canvas height with transparent margin below. Maintain the footprint and overall scale of reference 1. TRUE transparent background. Intended native detail around 256x320 pixels.",
+  "references": [
+    "public/openworld-art/origin-life/world/nature_maple.png",
+    "docs/art-map-upgrade/style-reference.png"
+  ],
+  "reason": "Vẽ lại cây phong trong làng theo phản hồi: tán tròn nhọn như quả trứng; cần tán phân cành và giữ khoảng trống giữa cụm lá."
+}

@@ -1,0 +1,5 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "prompt": "One isolated portable wooden animal capture cage for a woodland pixel-art game. Empty cage, no animal. Fine pixel art on a 256x256 native grid, fixed dimetric three-quarter front-right view, matching a detailed moss-green-roof forest village pharmacy and wooden animal hutch. Small rectangular bent-wood and timber carrying cage, narrow vertical wooden slats with fine grain, sturdy corner joints, front hinged barred door with simple bronze latch, woven rope carry handle, a small layer of straw inside visible through slats. Warm natural brown wood, three hard shades per material, dark brown precise pixel outline, upper-left light. Clearly readable cage silhouette at small inventory scale. Crisp fine square clusters, no chunky voxel blocks, no smooth vector painting, no blur or antialiasing, no text, no ground tile, no scenery, centered with safe transparent margins. Genuine transparent background."
+}

@@ -1,9 +1,11 @@
+import {ruinGroundBlend} from './ruin-ground.ts';
+import {silverLakeGroundBlend} from './chapter-ground.ts';
 import {SILVER_LAKE} from './chapter-waterworks.ts';
 import * as THREE from 'three';
 import {HANDCRAFTED_SITES,type HandcraftedSite} from './handcrafted-sites.ts';
 import {landmarkSprite} from './landmark-25d.ts';
 import type {TerrainField} from './terrain.ts';
-const ICONS:Record<HandcraftedSite['kind'],string>={beacon:'beacon-altar',cave:'prop_cave_mouth_l',village:'village_market',meadow:'nature_blue_bell',circle:'lm_council_table',tower:'lm_watchtower_ruin',lake:'lm_lake_shrine',bridge:'lm_bridge_old',camp:'prop_tent_torn',waterfall:'spirit_water_source',mountain:'summit-telescope',swamp:'nature_dead_tree_swamp',temple:'lm_sunken_shrine',hill:'nature_boulder',mother:'lm_mother_tree_awake',gate:'lm_border_gate',hollow:'lm_spirit_hollow',well:'lm_whisper_well',garden:'lm_petrified_person_a',floating:'lm_floating_stone_m',moon:'lm_moon_gate'};
+const ICONS:Record<HandcraftedSite['kind'],string>={beacon:'beacon-altar',cave:'prop_cave_mouth_l',village:'village_market',meadow:'nature_blue_bell',circle:'lm_council_table',tower:'watchtower-ruin-25d',lake:'lm_lake_shrine',bridge:'lm_bridge_old',camp:'prop_tent_torn',waterfall:'spirit_water_source',mountain:'summit-observatory',swamp:'nature_dead_tree_swamp',temple:'lm_sunken_shrine',hill:'nature_boulder',mother:'lm_mother_tree_awake',gate:'lm_border_gate',hollow:'lm_spirit_hollow',well:'lm_whisper_well',garden:'lm_petrified_person_a',floating:'lm_floating_stone_m',moon:'lm_moon_gate'};
 const pause=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
 /** Read-only regional LOD sampled from the same height, water and biome functions as play. */
 export class OriginForestOverview{
@@ -15,8 +17,7 @@ export class OriginForestOverview{
   for(const site of HANDCRAFTED_SITES){const button=document.createElement('button');button.textContent=site.code;button.title=site.name;button.setAttribute('aria-label','Xem '+site.code+' · '+site.name);Object.assign(button.style,{position:'absolute',font:'bold 11px system-ui',padding:'3px 5px',pointerEvents:'auto',transform:'translate(-50%,0)',borderRadius:'3px',background:'#15372de8'});button.onclick=()=>select(site.code);this.labels.append(button);
    const mesh=landmarkSprite(site.code==='L12b'?'lm_cave_crystal_entrance':ICONS[site.kind],site.kind==='mother'?64:42);this.root.add(mesh);this.markers.push({mesh,button,point:new THREE.Vector3(site.x,0,site.z)});
   }
-  const lakeButton=document.createElement('button');lakeButton.textContent=SILVER_LAKE.name;lakeButton.setAttribute('aria-label','Xem Hồ Bạc · Thượng nguồn Thác Tơ Bạc');Object.assign(lakeButton.style,{position:'absolute',font:'bold 11px system-ui',padding:'3px 5px',pointerEvents:'auto',transform:'translate(-50%,0)',background:'#15372de8'});lakeButton.onclick=()=>select('L11');this.labels.append(lakeButton);
-  const empty=new THREE.Mesh(new THREE.PlaneGeometry(0,0),new THREE.MeshBasicMaterial());empty.visible=false;this.root.add(empty);this.markers.push({mesh:empty,button:lakeButton,point:new THREE.Vector3(SILVER_LAKE.x,0,SILVER_LAKE.z)});
+
  }
  set visible(value:boolean){this.root.visible=value;this.labels.hidden=!value;}
  ensure(field:TerrainField,progress:(percent:number)=>void){return this.task??=this.build(field,progress);}
@@ -24,7 +25,7 @@ export class OriginForestOverview{
   const step=6,min=-738,max=738,n=(max-min)/step,heights=new Float32Array(n*n),wet=new Uint8Array(n*n),colours=new Uint32Array(n*n);
   const biomeColour:Record<string,number>={temperate:0x6aab55,wetland:0x527d59,taiga:0xdce7e6,highland:0x91a18a,dry:0xc9ba79,coast:0xa9bd7c};
   for(let row=0;row<n;row++){
-   for(let col=0;col<n;col++){const x=min+(col+.5)*step,z=min+(row+.5)*step,i=row*n+col,ground=field.groundHeightAt(x,z),surface=field.waterLevelAt(x,z);wet[i]=ground<surface?1:0;heights[i]=wet[i]?surface:ground;colours[i]=wet[i]?0x3698ab:(biomeColour[field.biomeAt(x,z,ground).id]??0x6aab55);}
+   for(let col=0;col<n;col++){const x=min+(col+.5)*step,z=min+(row+.5)*step,i=row*n+col,ground=field.groundHeightAt(x,z),surface=field.waterLevelAt(x,z);wet[i]=ground<surface?1:0;heights[i]=wet[i]?surface:ground;colours[i]=wet[i]?0x3698ab:(biomeColour[field.biomeAt(x,z,ground).id]??0x6aab55);if(!wet[i]&&silverLakeGroundBlend(x,z)>.4)colours[i]=0xd6e0ed;if(!wet[i]&&ruinGroundBlend(x,z)>.4)colours[i]=0x969fa9;}
    if(row%8===0){progress(Math.round(row/n*70));await pause();}
   }
   const positions:number[]=[],colors:number[]=[],c=new THREE.Color();

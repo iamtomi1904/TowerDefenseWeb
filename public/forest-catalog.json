@@ -21,7 +21,8 @@
     "anvil": "Đe rèn",
     "windmill": "Cối xay gió",
     "rune_bench": "Bàn Khắc Ấn",
-    "tanning_rack": "Khung thuộc da"
+    "tanning_rack": "Khung thuộc da",
+    "compost_bin": "Thùng ủ phân"
   },
   "entries": [
     {
@@ -4902,7 +4903,17 @@
         },
         "station": "soaking_vat",
         "seconds": 30,
-        "count": 2
+        "count": 2,
+        "alternatives": [
+          {
+            "flax_stem": 4,
+            "stream_water": 1
+          },
+          {
+            "flax_stem": 4,
+            "clean_water": 1
+          }
+        ]
       },
       "stack": 20
     },
@@ -6526,9 +6537,9 @@
       "kind": "house",
       "group": "Nhà map đầu",
       "description": "Nền đất cao, hai khu: ngủ và thao tác; 1 cửa trước, sân lửa ngoài nhà; chừa lối đi rộng 2 ô.",
-      "art": "a primitive broad palm thatch hut with woven leaf walls, timber posts, raised dirt foundation, wide open doorway, no glass windows",
-      "image": "/openworld-art/v6/house_hut.png",
-      "status": "design",
+      "art": "Fine pixel residence atlas with four saved orientations",
+      "image": "/openworld-art/public-buildings/house_hut.png",
+      "status": "runtime",
       "recipe": {
         "cost": {
           "wood": 12,
@@ -6565,9 +6576,9 @@
       "kind": "house",
       "group": "Nhà map đầu",
       "description": "Ba khu: ngủ, kho, xưởng; bếp đất có ống thoát khói; cửa chính và cửa sau; 2 lối đi độc lập.",
-      "art": "a simple log cabin with split wooden shingle roof, stone footings, wooden shutter windows without glass, open front door",
-      "image": "/openworld-art/v6/house_cabin.png",
-      "status": "design",
+      "art": "Fine pixel residence atlas with four saved orientations",
+      "image": "/openworld-art/public-buildings/house_cabin.png",
+      "status": "runtime",
       "recipe": {
         "cost": {
           "wood": 24,
@@ -6605,9 +6616,9 @@
       "kind": "house",
       "group": "Nhà map đầu",
       "description": "Bốn khu: sảnh, ngủ, kho, xưởng; vùng rèn lát đá tách giường; không xây lò sát vật liệu dễ cháy.",
-      "art": "a rough fieldstone cottage with heavy timber beams, hand made clay tile roof, wooden shutters without glass and broad open door",
-      "image": "/openworld-art/v6/house_stone_house.png",
-      "status": "design",
+      "art": "Fine pixel residence atlas with four saved orientations",
+      "image": "/openworld-art/public-buildings/house_stone_house.png",
+      "status": "runtime",
       "recipe": {
         "cost": {
           "wood": 20,
@@ -6647,8 +6658,8 @@
       "kind": "furniture",
       "group": "Nội thất map đầu",
       "description": "Chế công cụ đầu tiên, bện dây, xẻ ván, bản vẽ",
-      "art": "a rough timber woodworking workbench with simple stone tools and timber pegs",
-      "image": "/openworld-art/v9/furn_workbench.png",
+      "art": "Shared painted architecture: village_craft_bench",
+      "image": "/openworld-art/public-buildings/village_craft_bench.png",
       "status": "runtime",
       "recipe": {
         "cost": {
@@ -6851,8 +6862,8 @@
       "kind": "furniture",
       "group": "Nội thất map đầu",
       "description": "Luyện thỏi, rèn công cụ; cần học bản vẽ lò",
-      "art": "a primitive rough stone and red clay bloomery forge with small leather free wooden bellows",
-      "image": "/openworld-art/v9/furn_forge.png",
+      "art": "Shared painted architecture: village_smithy",
+      "image": "/openworld-art/public-buildings/village_smithy.png",
       "status": "runtime",
       "recipe": {
         "cost": {
@@ -9023,8 +9034,8 @@
       "kind": "furniture",
       "group": "Căn cứ & trang trí",
       "description": "Cột đèn dầu nhựa cây. Vệt sáng ấm theo giờ; đèn thật được giới hạn theo khoảng cách.",
-      "art": "Cột đèn dầu nhựa cây. Vệt sáng ấm theo giờ; đèn thật được giới hạn theo khoảng cách.",
-      "image": "/openworld-art/v37/furn_lamp_post.png",
+      "art": "Shared painted architecture: village_lamp_post",
+      "image": "/openworld-art/public-buildings/village_lamp_post.png",
       "status": "runtime",
       "stationId": "lamp_post",
       "placement": "Ngoài nhà",
@@ -9133,8 +9144,8 @@
       "kind": "furniture",
       "group": "Căn cứ & trang trí",
       "description": "Giếng xây bằng đá và gỗ. Đứng gần bấm G để uống; muốn mang nước vẫn cần bình đã chế.",
-      "art": "Giếng xây bằng đá và gỗ. Đứng gần bấm G để uống; muốn mang nước vẫn cần bình đã chế.",
-      "image": "/openworld-art/v37/furn_well.png",
+      "art": "Shared painted architecture: village_stone_well",
+      "image": "/openworld-art/public-buildings/village_stone_well.png",
       "status": "runtime",
       "stationId": "well",
       "placement": "Ngoài nhà",
@@ -9156,8 +9167,8 @@
       "kind": "furniture",
       "group": "Căn cứ & trang trí",
       "description": "Cối xay ngũ cốc. Thay cối nghiền đá khi gia công và nghiền nhanh hơn 50%.",
-      "art": "Cối xay ngũ cốc. Thay cối nghiền đá khi gia công và nghiền nhanh hơn 50%.",
-      "image": "/openworld-art/v37/furn_windmill.png",
+      "art": "Shared painted architecture: village_windmill",
+      "image": "/openworld-art/public-buildings/village_windmill.png",
       "status": "runtime",
       "stationId": "windmill",
       "placement": "Ngoài nhà",
@@ -9573,7 +9584,7 @@
         "seconds": 8,
         "count": 1
       },
-      "uses": "Tăng 25% sinh trưởng. Mỗi ô chỉ nhận một lần/ngày."
+      "uses": "Giảm 35% thời gian sinh trưởng và thêm 1 sản phẩm thu hoạch. Mỗi vụ chỉ bón một lần."
     },
     {
       "id": "rune_stone_mam",
@@ -9875,7 +9886,7 @@
       "kind": "nature",
       "group": "Tài nguyên Khởi Nguyên",
       "description": "Cụm Lam Tinh nhỏ; nguồn thu hoạch riêng, vật phẩm rơi cần nhặt.",
-      "image": "/openworld-art/v40/nature_lam_crystal_s.png",
+      "image": "/openworld-art/origin-life/nature_lam_crystal_s.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
       "stack": 50,
@@ -9905,7 +9916,7 @@
       "kind": "nature",
       "group": "Tài nguyên Khởi Nguyên",
       "description": "Cụm Lam Tinh lớn; nguồn thu hoạch riêng, vật phẩm rơi cần nhặt.",
-      "image": "/openworld-art/v40/nature_lam_crystal_l.png",
+      "image": "/openworld-art/origin-life/nature_lam_crystal_l.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
       "stack": 50,
@@ -9995,7 +10006,7 @@
       "kind": "nature",
       "group": "Tài nguyên Khởi Nguyên",
       "description": "Rễ Mục; nguồn thu hoạch riêng, vật phẩm rơi cần nhặt.",
-      "image": "/openworld-art/v40/nature_black_root.png",
+      "image": "/openworld-art/origin-life/nature_black_root.png",
       "status": "runtime",
       "rarity": "Linh Mạch",
       "stack": 50,
@@ -10627,6 +10638,1259 @@
         "count": 3
       },
       "uses": "Mỗi lần bón tiêu hao một phần; không dùng khi cây đã chín."
+    },
+    {
+      "id": "furn_poultry_coop",
+      "name": "Chuồng gia cầm",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Chuồng gia cầm dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_coop",
+      "image": "/openworld-art/public-buildings/farm_poultry_coop.png",
+      "status": "runtime",
+      "stationId": "poultry_coop",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 12,
+          "fiber": 6,
+          "plank": 2
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_small_hutch",
+      "name": "Chuồng thú nhỏ",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Chuồng thú nhỏ dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_coop",
+      "image": "/openworld-art/public-buildings/farm_small_hutch.png",
+      "status": "runtime",
+      "stationId": "small_hutch",
+      "placement": "Ngoài nhà",
+      "footprint": "8×8 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 14,
+          "stone": 8,
+          "plank": 4
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_large_barn",
+      "name": "Chuồng lớn",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Chuồng lớn dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_granary",
+      "image": "/openworld-art/public-buildings/farm_large_barn.png",
+      "status": "runtime",
+      "stationId": "large_barn",
+      "placement": "Ngoài nhà",
+      "footprint": "12×12 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 12,
+          "plank": 8,
+          "cord": 4
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_feed_trough",
+      "name": "Máng ăn và nước",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Máng ăn và nước dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_water_trough",
+      "image": "/openworld-art/public-buildings/farm_feed_trough.png",
+      "status": "runtime",
+      "stationId": "feed_trough",
+      "placement": "Ngoài nhà",
+      "footprint": "4×2 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 4,
+          "stone": 2
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_compost_bin",
+      "name": "Thùng ủ phân",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Thùng ủ phân dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: furn_barrel",
+      "image": "/openworld-art/public-buildings/farm_compost_bin.png",
+      "status": "runtime",
+      "stationId": "compost_bin",
+      "placement": "Ngoài nhà",
+      "footprint": "2×2 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 6,
+          "cord": 2
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "manure",
+      "name": "Phân chuồng",
+      "kind": "animal_material",
+      "group": "Sản phẩm chăn nuôi",
+      "description": "Phân chuồng thu được khi chăm sóc vật nuôi, không cần giết.",
+      "art": "Fine pixel ranch produce; source and prompt preserved.",
+      "image": "/openworld-art/ranch-products/manure.png",
+      "status": "runtime",
+      "uses": "Chăn nuôi và chế biến",
+      "stack": 50
+    },
+    {
+      "id": "deer_milk",
+      "name": "Sữa hươu",
+      "kind": "animal_material",
+      "group": "Sản phẩm chăn nuôi",
+      "description": "Sữa hươu thu được khi chăm sóc vật nuôi, không cần giết.",
+      "art": "Fine pixel ranch produce; source and prompt preserved.",
+      "image": "/openworld-art/ranch-products/deer_milk.png",
+      "status": "runtime",
+      "uses": "Chăn nuôi và chế biến",
+      "stack": 50
+    },
+    {
+      "id": "poultry_egg",
+      "name": "Trứng gia cầm",
+      "kind": "animal_material",
+      "group": "Sản phẩm chăn nuôi",
+      "description": "Trứng gia cầm thu được khi chăm sóc vật nuôi, không cần giết.",
+      "art": "Fine pixel ranch produce; source and prompt preserved.",
+      "image": "/openworld-art/ranch-products/poultry_egg.png",
+      "status": "runtime",
+      "uses": "Chăn nuôi và chế biến",
+      "stack": 50
+    },
+    {
+      "id": "rabbit_wool",
+      "name": "Lông thỏ mềm",
+      "kind": "animal_material",
+      "group": "Sản phẩm chăn nuôi",
+      "description": "Lông thỏ mềm thu được khi chăm sóc vật nuôi, không cần giết.",
+      "art": "Fine pixel ranch produce; source and prompt preserved.",
+      "image": "/openworld-art/ranch-products/rabbit_wool.png",
+      "status": "runtime",
+      "uses": "Chăn nuôi và chế biến",
+      "stack": 50
+    },
+    {
+      "id": "furn_town_hall",
+      "name": "Tòa thị chính",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Quản lý cư dân và nghề nghiệp",
+      "art": "Shared painted architecture: village_council",
+      "image": "/openworld-art/public-buildings/village_council.png",
+      "status": "runtime",
+      "stationId": "town_hall",
+      "placement": "Ngoài nhà",
+      "footprint": "12×10 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 40,
+          "stone": 30,
+          "plank": 20,
+          "cord": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_village_market",
+      "name": "Chợ giao thương",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Giao thương hàng trong kho làng",
+      "art": "Shared painted architecture: village_trade_market",
+      "image": "/openworld-art/public-buildings/village_trade_market.png",
+      "status": "runtime",
+      "stationId": "village_market",
+      "placement": "Ngoài nhà",
+      "footprint": "20×16 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 40,
+          "stone": 20,
+          "plank": 24,
+          "fiber": 16
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_central_warehouse",
+      "name": "Kho trung tâm",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Kho chung hạt, thức ăn và thành phẩm",
+      "art": "Shared painted architecture: village_central_store",
+      "image": "/openworld-art/public-buildings/village_central_store.png",
+      "status": "runtime",
+      "stationId": "central_warehouse",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 20,
+          "plank": 12,
+          "cord": 6
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_dining_hall",
+      "name": "Nhà hàng Bến Lau",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Bữa ăn và hạnh phúc cư dân",
+      "art": "Shared painted architecture: village_dining_house",
+      "image": "/openworld-art/public-buildings/village_dining_house.png",
+      "status": "runtime",
+      "stationId": "dining_hall",
+      "placement": "Ngoài nhà",
+      "footprint": "12×10 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 28,
+          "stone": 10,
+          "plank": 16,
+          "fiber": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_herbal_clinic",
+      "name": "Bệnh viện thảo dược",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Chữa độc và hồi sức bằng thuốc trong kho",
+      "art": "Shared painted architecture: village_herbal_clinic",
+      "image": "/openworld-art/public-buildings/village_herbal_clinic.png",
+      "status": "runtime",
+      "stationId": "herbal_clinic",
+      "placement": "Ngoài nhà",
+      "footprint": "10×10 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 20,
+          "stone": 12,
+          "plank": 8,
+          "fiber": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_villager_home",
+      "name": "Nhà dân",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Bốn giường dành cho cư dân",
+      "art": "Shared painted architecture: village_resident_house",
+      "image": "/openworld-art/public-buildings/village_resident_house.png",
+      "status": "runtime",
+      "stationId": "villager_home",
+      "placement": "Ngoài nhà",
+      "footprint": "10×8 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 20,
+          "stone": 10,
+          "fiber": 12,
+          "cord": 4
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "garden_soil",
+      "name": "Đất trồng",
+      "kind": "raw",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Đất thịt lấy bằng xẻng, dùng nâng luống gỗ.",
+      "art": "Shared soil icon; dedicated icon pending.",
+      "image": "/openworld-art/v12/clay.png",
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "rich_compost",
+      "name": "Phân bón giàu đạm",
+      "kind": "raw",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Phân chuồng ủ với lá mục; giảm 35% thời gian lớn và thêm 1 sản lượng.",
+      "art": "Shared soil icon; dedicated icon pending.",
+      "image": "/openworld-art/origin-life/compost.png",
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "furn_irrigation_canal",
+      "name": "Kênh tưới",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Kênh tưới dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_water_trough",
+      "image": "/openworld-art/public-buildings/farm_irrigation_canal.png",
+      "status": "runtime",
+      "stationId": "irrigation_canal",
+      "placement": "Ngoài nhà",
+      "footprint": "2×2 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "stone": 4,
+          "clay": 2
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_frost_canopy",
+      "name": "Mái che sương giá",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Mái che sương giá dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: village_pavilion",
+      "image": "/openworld-art/public-buildings/farm_frost_canopy.png",
+      "status": "runtime",
+      "stationId": "frost_canopy",
+      "placement": "Ngoài nhà",
+      "footprint": "6×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 6,
+          "fiber": 4
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "animal_cage",
+      "name": "Lồng bắt thú nhỏ",
+      "kind": "processed",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Bắt thú nhỏ ở gần, mang về chuồng phù hợp để thả. Lồng dùng lại được.",
+      "art": "Fine pixel carrying cage; generated source preserved.",
+      "image": "/openworld-art/farm-buildings/animal_cage.png",
+      "status": "runtime",
+      "stack": 1,
+      "recipe": {
+        "station": "workbench",
+        "cost": {
+          "wood": 4,
+          "plank": 2,
+          "cord": 2
+        },
+        "seconds": 12,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_pen_gate",
+      "name": "Cổng chuồng",
+      "kind": "furniture",
+      "group": "Nông trại & chăn nuôi",
+      "description": "Cổng chuồng dùng chung cho nông trại và làng Bến Lau.",
+      "art": "Shared painted architecture: furn_fence",
+      "image": "/openworld-art/v37/furn_fence.png",
+      "status": "runtime",
+      "stationId": "pen_gate",
+      "placement": "Ngoài nhà",
+      "footprint": "2×0.4 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 2,
+          "cord": 1
+        },
+        "seconds": 30,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_watchtower",
+      "name": "Chòi canh làng",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Một vệ binh trực chòi bảo vệ bán kính 24 bước vào ban đêm",
+      "art": "Shared painted architecture: village_watchtower",
+      "image": "/openworld-art/public-buildings/village_watchtower.png",
+      "status": "runtime",
+      "stationId": "watchtower",
+      "placement": "Ngoài nhà",
+      "footprint": "6×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 12,
+          "plank": 8,
+          "cord": 6
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "boiled_egg",
+      "name": "Trứng luộc",
+      "kind": "consumable",
+      "group": "Thức ăn chăn nuôi",
+      "description": "Ăn hoặc phục vụ nhà ăn · hồi 30 no, 18 thể lực, 4 máu.",
+      "image": "/openworld-art/ranch-products/poultry_egg.png",
+      "status": "runtime",
+      "stack": 20,
+      "recipe": {
+        "station": "clay_stove",
+        "cost": {
+          "poultry_egg": 1,
+          "clean_water": 1
+        },
+        "seconds": 15,
+        "count": 1,
+        "alternatives": [
+          {
+            "poultry_egg": 1,
+            "clean_water": 1
+          },
+          {
+            "quail_material_1": 2,
+            "clean_water": 1
+          }
+        ]
+      },
+      "uses": "Ăn hoặc phục vụ nhà ăn · hồi 30 no, 18 thể lực, 4 máu."
+    },
+    {
+      "id": "warm_milk",
+      "name": "Sữa hươu ấm",
+      "kind": "consumable",
+      "group": "Thức ăn chăn nuôi",
+      "description": "Uống hoặc phục vụ nhà ăn · hồi 25 no, 25 thể lực, 6 máu.",
+      "image": "/openworld-art/ranch-products/deer_milk.png",
+      "status": "runtime",
+      "stack": 20,
+      "recipe": {
+        "station": "clay_stove",
+        "cost": {
+          "deer_milk": 1
+        },
+        "seconds": 15,
+        "count": 1
+      },
+      "uses": "Uống hoặc phục vụ nhà ăn · hồi 25 no, 25 thể lực, 6 máu."
+    },
+    {
+      "id": "carrot_seed",
+      "name": "Hạt cà rốt rừng",
+      "kind": "raw",
+      "group": "Hạt giống",
+      "image": "/openworld-art/crops/crop_carrot_s0.png",
+      "description": "Gieo cà rốt rừng trong1.5ngày; thu2–3củ và hạt giống.",
+      "finding": "Mua tại quầy hạt giống Bến Lau hoặc thu hoạch cà rốt.",
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "carrot",
+      "name": "Cà rốt rừng",
+      "kind": "raw",
+      "group": "Nông sản",
+      "image": "/openworld-art/crops/carrot_item.png",
+      "description": "Ăn, nấu súp hoặc dùng làm mồi và thức ăn cho thỏ/lợn.",
+      "sources": [
+        "carrot_seed"
+      ],
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "mushroom_spawn",
+      "name": "Phôi nấm gỗ mục",
+      "kind": "raw",
+      "group": "Hạt giống",
+      "image": "/openworld-art/crops/crop_wood_mushroom_s0.png",
+      "description": "Trồng cùng2gỗ trên luống trong bóng râm hoặc dưới mái che;2ngày ra nấm, giữ gỗ sau thu hoạch.",
+      "finding": "Mua tại quầy hạt giống Bến Lau.",
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "carrot_soup",
+      "name": "Súp cà rốt",
+      "kind": "consumable",
+      "group": "Thức ăn nông trại",
+      "image": "/openworld-art/v10/mushroom_stew.png",
+      "description": "Súp rau dùng cà rốt và nước sạch; phục vụ nhà ăn.",
+      "recipe": {
+        "station": "clay_stove",
+        "cost": {
+          "carrot": 2,
+          "clean_water": 1
+        },
+        "seconds": 20,
+        "count": 1
+      },
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "deer_cheese",
+      "name": "Phô mai sữa hươu",
+      "kind": "consumable",
+      "group": "Thành phẩm nông trại",
+      "description": "Phô mai từ sữa hươu và muối; phục vụ nhà ăn hoặc bán thương nhân.",
+      "image": "/openworld-art/ranch-products/deer_cheese.png",
+      "recipe": {
+        "station": "clay_stove",
+        "cost": {
+          "deer_milk": 2,
+          "refined_salt": 1
+        },
+        "seconds": 35,
+        "count": 1
+      },
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "fine_linen",
+      "name": "Vải lanh thượng hạng",
+      "kind": "processed",
+      "group": "Thành phẩm nông trại",
+      "description": "Dệt từ chỉ lanh và nước sạch, sản phẩm giao thương của làng.",
+      "image": "/openworld-art/ranch-products/fine_linen.png",
+      "recipe": {
+        "station": "weaving_rack",
+        "cost": {
+          "linen_yarn": 3,
+          "clean_water": 1
+        },
+        "seconds": 30,
+        "count": 1
+      },
+      "status": "runtime",
+      "stack": 50
+    },
+    {
+      "id": "house_manor_house",
+      "name": "Nhà Lãnh địa",
+      "kind": "house",
+      "group": "Nhà nâng cấp",
+      "recipe": {
+        "cost": {
+          "wood": 40,
+          "stone": 40,
+          "plank": 32,
+          "cord": 12,
+          "brick": 48,
+          "glass": 12,
+          "steel_ingot": 8
+        },
+        "station": "construction",
+        "seconds": 180,
+        "count": 1
+      },
+      "tier": 4,
+      "width": 40,
+      "depth": 30,
+      "description": "Nhà tám giường, bốn phòng và hầm riêng; nâng cấp giữ nội thất.",
+      "image": "/openworld-art/public-buildings/house_manor_house.png",
+      "art": "Fine pixel residence atlas with four saved orientations",
+      "status": "runtime"
+    },
+    {
+      "id": "furn_wood_bridge",
+      "name": "Ô cầu gỗ",
+      "kind": "furniture",
+      "group": "Hạ tầng làng",
+      "description": "Ô cầu 2×2 nối tiếp từ bờ hoặc cầu liền kề; có mặt đi được trên nước.",
+      "art": "modular wood_bridge",
+      "image": "/openworld-art/infrastructure/wood_bridge.png",
+      "status": "runtime",
+      "recipe": {
+        "cost": {
+          "wood": 2,
+          "plank": 2,
+          "cord": 1
+        },
+        "station": "construction",
+        "seconds": 15,
+        "count": 1
+      },
+      "stationId": "wood_bridge",
+      "footprint": "1 × 1",
+      "placement": "Ngoài nhà; nối từ bờ qua nước"
+    },
+    {
+      "id": "furn_stone_bridge",
+      "name": "Ô cầu đá",
+      "kind": "furniture",
+      "group": "Hạ tầng làng",
+      "description": "Ô cầu 2×2 nối tiếp từ bờ hoặc cầu liền kề; có mặt đi được trên nước.",
+      "art": "modular stone_bridge",
+      "image": "/openworld-art/infrastructure/stone_bridge.png",
+      "status": "runtime",
+      "recipe": {
+        "cost": {
+          "stone": 6,
+          "clay": 1,
+          "plank": 1
+        },
+        "station": "construction",
+        "seconds": 15,
+        "count": 1
+      },
+      "stationId": "stone_bridge",
+      "footprint": "1 × 1",
+      "placement": "Ngoài nhà; nối từ bờ qua nước"
+    },
+    {
+      "id": "furn_weapon_shop",
+      "name": "Tiệm vũ khí",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Tòa tiệm vũ khí và trang bị chiến đấu",
+      "art": "Shared painted architecture: village_weapon_shop",
+      "image": "/openworld-art/public-buildings/village_weapon_shop.png",
+      "status": "runtime",
+      "stationId": "weapon_shop",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 16,
+          "plank": 12,
+          "cord": 4
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_tool_shop",
+      "name": "Tiệm dụng cụ",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Tòa tiệm bán dụng cụ khai thác và làm vườn",
+      "art": "Shared painted architecture: village_tool_shop",
+      "image": "/openworld-art/public-buildings/village_tool_shop.png",
+      "status": "runtime",
+      "stationId": "tool_shop",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 12,
+          "plank": 12,
+          "cord": 4
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_general_shop",
+      "name": "Tiệm tạp hóa",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Tòa tiệm bán hàng hóa sinh hoạt",
+      "art": "Shared painted architecture: village_general_shop",
+      "image": "/openworld-art/public-buildings/village_general_shop.png",
+      "status": "runtime",
+      "stationId": "general_shop",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 12,
+          "plank": 12,
+          "fiber": 8
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_seed_shop",
+      "name": "Tiệm hạt giống",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Tòa tiệm bán cây và hạt giống",
+      "art": "Shared painted architecture: village_seed_shop",
+      "image": "/openworld-art/public-buildings/village_seed_shop.png",
+      "status": "runtime",
+      "stationId": "seed_shop",
+      "placement": "Ngoài nhà",
+      "footprint": "8×6 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 24,
+          "stone": 12,
+          "plank": 12,
+          "fiber": 8
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_church",
+      "name": "Nhà thờ Mặt Trăng",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Thánh đường Mặt Trăng và sân nghỉ trong làng",
+      "art": "Shared painted architecture: village_church",
+      "image": "/openworld-art/public-buildings/village_church.png",
+      "status": "runtime",
+      "stationId": "church",
+      "placement": "Ngoài nhà",
+      "footprint": "12×12 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 32,
+          "stone": 48,
+          "plank": 24,
+          "cord": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_barracks",
+      "name": "Đồn quân",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Đồn trú vệ binh và sân tập của Bến Lau",
+      "art": "Shared painted architecture: village_barracks",
+      "image": "/openworld-art/public-buildings/village_barracks.png",
+      "status": "runtime",
+      "stationId": "barracks",
+      "placement": "Ngoài nhà",
+      "footprint": "14×12 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 32,
+          "stone": 48,
+          "plank": 24,
+          "cord": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "furn_adventurer_guild",
+      "name": "Hội thám hiểm",
+      "kind": "furniture",
+      "group": "Công trình làng",
+      "description": "Hội quán thám hiểm với bảng nhận nhiệm vụ",
+      "art": "Shared painted architecture: village_adventurer_guild",
+      "image": "/openworld-art/public-buildings/village_adventurer_guild.png",
+      "status": "runtime",
+      "stationId": "adventurer_guild",
+      "placement": "Ngoài nhà",
+      "footprint": "12×10 bước",
+      "recipe": {
+        "station": "construction",
+        "cost": {
+          "wood": 40,
+          "stone": 24,
+          "plank": 24,
+          "cord": 12
+        },
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moon_stone",
+      "name": "Đá Ánh Trăng",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+      "image": "/openworld-art/silver-lake/moon-stone.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Cuốc sắt · 19:00–05:00 · khai thác mạch đá tự nhiên, hồi phục 7 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "moon_blossom",
+      "name": "Hoa Ánh Trăng",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+      "image": "/openworld-art/silver-lake/moonflower.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Liềm Nguyệt · 20:00–04:00 khi có trăng · hồi phục 3 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "white_pear",
+      "name": "Lê Trắng",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+      "image": "/openworld-art/lunar-items/white_pear.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Rung nhẹ cây ba lần · 19:00–05:00 · hồi phục 3 đêm, không chặt cây.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "moon_grass_fiber",
+      "name": "Sợi Cỏ Nguyệt",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+      "image": "/openworld-art/silver-lake/moon-grass.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Liềm Nguyệt · 19:00–05:00 · chừa rễ, hồi phục 2 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "moon_willow_sap",
+      "name": "Nhựa Liễu Nguyệt",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+      "image": "/openworld-art/lunar-items/moon_willow_sap.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Bình Nguyệt · 22:00–02:00 đêm trăng tròn · Cân Bằng Mạch ≥20 và 4 Linh Lực · hồi phục 5 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "silver_lotus_petal",
+      "name": "Cánh Sen Bạc",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+      "image": "/openworld-art/silver-lake/silver-lotus.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Bình Nguyệt · tách một cánh lúc 22:00–02:00 đêm trăng tròn, không nhổ sen · hồi phục 4 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "moon_relic_dust",
+      "name": "Bụi Ấn Nguyệt",
+      "kind": "raw",
+      "group": "Nguyên liệu Ánh Trăng",
+      "description": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+      "image": "/openworld-art/silver-lake/moon-lamp.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "finding": "Nhặt trên mảnh đá rời ban đêm sau khi học Ấn Nhãn; không phá tượng và tường · hồi phục 7 đêm.",
+      "uses": "Chế tác chỉ, lụa, mực và trang bị ánh trăng."
+    },
+    {
+      "id": "moon_vial",
+      "name": "Bình Nguyệt",
+      "kind": "processed",
+      "group": "Chế tác Ánh Trăng",
+      "description": "Bình hứng nhựa và tách cánh sen; giữ lại sau thu hoạch.",
+      "image": "/openworld-art/lunar-items/moon_vial.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "recipe": {
+        "cost": {
+          "glass_bottle": 1,
+          "quartz": 2,
+          "resin_glue": 1
+        },
+        "station": "glass_bench",
+        "seconds": 25,
+        "count": 1
+      }
+    },
+    {
+      "id": "moon_thread",
+      "name": "Chỉ Nguyệt",
+      "kind": "processed",
+      "group": "Chế tác Ánh Trăng",
+      "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+      "image": "/openworld-art/lunar-items/moon_thread.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "recipe": {
+        "cost": {
+          "moon_grass_fiber": 3,
+          "moon_blossom": 1,
+          "linen_yarn": 1
+        },
+        "station": "weaving_rack",
+        "seconds": 30,
+        "count": 2
+      }
+    },
+    {
+      "id": "pear_essence",
+      "name": "Tinh chất Lê Trắng",
+      "kind": "processed",
+      "group": "Chế tác Ánh Trăng",
+      "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+      "image": "/openworld-art/lunar-items/pear_essence.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "recipe": {
+        "cost": {
+          "white_pear": 2,
+          "clean_water": 1
+        },
+        "station": "seed_press",
+        "seconds": 25,
+        "count": 1
+      }
+    },
+    {
+      "id": "moon_ink",
+      "name": "Mực Ấn Nguyệt",
+      "kind": "processed",
+      "group": "Chế tác Ánh Trăng",
+      "description": "Nguyên liệu trung gian cho trang phục và trang bị quý ánh trăng.",
+      "image": "/openworld-art/lunar-items/moon_ink.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "recipe": {
+        "cost": {
+          "moon_relic_dust": 2,
+          "moon_blossom": 2,
+          "moon_willow_sap": 1
+        },
+        "station": "rune_bench",
+        "seconds": 35,
+        "count": 1
+      }
+    },
+    {
+      "id": "moon_silk",
+      "name": "Lụa Nguyệt",
+      "kind": "processed",
+      "group": "Chế tác Ánh Trăng",
+      "description": "Lụa quý, học sau khi ghi đủ ba chòm sao ở Cổng Nguyệt.",
+      "image": "/openworld-art/lunar-items/moon_silk.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "stack": 30,
+      "recipe": {
+        "cost": {
+          "moon_thread": 3,
+          "silver_lotus_petal": 1,
+          "moon_willow_sap": 1,
+          "pear_essence": 1
+        },
+        "station": "weaving_rack",
+        "seconds": 50,
+        "count": 1
+      }
+    },
+    {
+      "id": "moon_sickle",
+      "name": "Liềm Nguyệt",
+      "kind": "tool",
+      "group": "Trang phục và dụng cụ",
+      "description": "Liềm nhỏ cắt hoa và cỏ nguyệt, chừa rễ.",
+      "image": "/openworld-art/lunar-items/moon_sickle.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "tool",
+      "defense": 0,
+      "attack": 3,
+      "durability": 180,
+      "stats": {},
+      "recipe": {
+        "cost": {
+          "ingot": 2,
+          "quartz": 3,
+          "wood": 2,
+          "linen_yarn": 1
+        },
+        "station": "forge",
+        "seconds": 25,
+        "count": 1
+      }
+    },
+    {
+      "id": "linen_blouse",
+      "name": "Áo lanh tay phồng",
+      "kind": "armor",
+      "group": "Trang phục và dụng cụ",
+      "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+      "image": "/openworld-art/lunar-items/linen_blouse.png",
+      "status": "runtime",
+      "rarity": "Phổ biến",
+      "slot": "coat",
+      "defense": 3,
+      "attack": 0,
+      "durability": 110,
+      "stats": {},
+      "recipe": {
+        "cost": {
+          "fine_linen": 2,
+          "linen_yarn": 2
+        },
+        "station": "weaving_rack",
+        "seconds": 25,
+        "count": 1
+      }
+    },
+    {
+      "id": "linen_skirt",
+      "name": "Váy lanh xếp nếp",
+      "kind": "armor",
+      "group": "Trang phục và dụng cụ",
+      "description": "Trang phục lanh mềm, khớp các tư thế và ô trang bị.",
+      "image": "/openworld-art/lunar-items/linen_skirt.png",
+      "status": "runtime",
+      "rarity": "Phổ biến",
+      "slot": "pants",
+      "defense": 2,
+      "attack": 0,
+      "durability": 110,
+      "stats": {},
+      "recipe": {
+        "cost": {
+          "fine_linen": 2,
+          "linen_yarn": 1
+        },
+        "station": "weaving_rack",
+        "seconds": 25,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_coat",
+      "name": "Áo Lụa Nguyệt",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_coat.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "coat",
+      "defense": 7,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "warmth": 0.65
+      },
+      "recipe": {
+        "cost": {
+          "moon_silk": 3,
+          "moon_ink": 1,
+          "moon_thread": 2
+        },
+        "station": "weaving_rack",
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_skirt",
+      "name": "Váy Lụa Nguyệt",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_skirt.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "pants",
+      "defense": 5,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "warmth": 0.4
+      },
+      "recipe": {
+        "cost": {
+          "moon_silk": 2,
+          "moon_thread": 2,
+          "moon_ink": 1
+        },
+        "station": "weaving_rack",
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_pants",
+      "name": "Quần Lụa Nguyệt",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_pants.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "pants",
+      "defense": 5,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "warmth": 0.4
+      },
+      "recipe": {
+        "cost": {
+          "moon_silk": 2,
+          "moon_thread": 2,
+          "moon_ink": 1
+        },
+        "station": "weaving_rack",
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_boots",
+      "name": "Ủng Chỉ Nguyệt",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_boots.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "boots",
+      "defense": 3,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "moveFactor": 0.04
+      },
+      "recipe": {
+        "cost": {
+          "moon_silk": 1,
+          "tanned_leather": 2,
+          "moon_thread": 2
+        },
+        "station": "weaving_rack",
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_circlet",
+      "name": "Trán Nguyệt Bạc",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_circlet.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "hat",
+      "defense": 3,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "maxHp": 6
+      },
+      "recipe": {
+        "cost": {
+          "moon_thread": 2,
+          "moon_stone": 3,
+          "moon_ink": 1
+        },
+        "station": "rune_bench",
+        "seconds": 45,
+        "count": 1
+      }
+    },
+    {
+      "id": "moonweave_charm",
+      "name": "Bùa Ấn Nguyệt",
+      "kind": "armor",
+      "group": "Trang phục Ánh Trăng",
+      "description": "Trang bị quý trắng bạc, viền vàng nhạt và hoa văn nguyệt; học sau khi ghi đủ ba chòm sao.",
+      "image": "/openworld-art/lunar-items/moonweave_charm.png",
+      "status": "runtime",
+      "rarity": "Quý hiếm",
+      "slot": "charm",
+      "defense": 1,
+      "attack": 0,
+      "durability": 180,
+      "stats": {
+        "maxHp": 10
+      },
+      "recipe": {
+        "cost": {
+          "moon_ink": 2,
+          "moon_stone": 2,
+          "moon_thread": 1
+        },
+        "station": "rune_bench",
+        "seconds": 45,
+        "count": 1
+      }
     }
   ],
   "art": {
@@ -10685,6 +11949,42 @@
       "station": "rune_bench",
       "seconds": 12,
       "count": 1
+    },
+    "compost_from_manure": {
+      "name": "Ủ phân giàu đạm",
+      "station": "compost_bin",
+      "seconds": 60,
+      "cost": {
+        "manure": 2,
+        "leaf_litter": 2
+      },
+      "output": {
+        "rich_compost": 3
+      }
+    },
+    "compost_leaf_litter": {
+      "name": "Ủ lá mục",
+      "station": "compost_bin",
+      "seconds": 45,
+      "cost": {
+        "leaf_litter": 3,
+        "food": 1
+      },
+      "output": {
+        "compost": 3
+      }
+    },
+    "wool_bandage": {
+      "name": "Băng lông thỏ mềm",
+      "station": "workbench",
+      "cost": {
+        "rabbit_wool": 2,
+        "cord": 1
+      },
+      "output": {
+        "bandage": 1
+      },
+      "seconds": 12
     }
   }
 }

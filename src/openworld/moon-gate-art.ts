@@ -1,0 +1,3 @@
+export const MOON_GATE_ART={world:'/openworld-art/silver-lake/moon-gate.png?v=moon-sanctuary-2',width:512,height:640,foot:.94,glow:'/openworld-art/silver-lake/moon-gate-glow.png?v=moon-sanctuary-2'} as const;
+
+export const MOON_GATE_DECOR_ART=Object.fromEntries(['moon-wall','moon-beast','moon-stone','moon-relic-fragment'].map(id=>{const file=id==='moon-relic-fragment'?'moon-wall':id;return [id,{world:'/openworld-art/silver-lake/'+file+'.png?v=moon-sanctuary-2',width:file==='moon-wall'?320:256,height:file==='moon-wall'?192:file==='moon-beast'?320:256,foot:.94,glow:'/openworld-art/silver-lake/'+file+'-glow.png?v=moon-sanctuary-2'}];}));

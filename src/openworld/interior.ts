@@ -1,3 +1,7 @@
+import {interiorCells} from './interior-grid.ts';
+import {interiorShellDetails} from './interior-shell-details.ts';
+import {architectureFor} from './building-architecture.ts';
+import {FARM_BUILDING_ART} from './farm-building-art.ts';
 import {furnitureExtent} from './art-style.ts';
 import {redrawnProp} from './sprite-assets.ts';
 import {createLitSpriteMaterial} from './sprite-lighting.ts';
@@ -12,11 +16,12 @@ import {SPRITE_LIGHT_LAYER} from './sprite-lighting.ts';
 export class InteriorWorld {
   readonly root = new THREE.Group();
   readonly terrain: TerrainField;
-  private shellTier = 0;
+  private shellTier = '';
+  private shellProfile(){return [this.home.tier,this.home.residentDwelling,this.home.cellarRoom,this.home.layout.width,this.home.layout.depth].join(':');}
   private readonly shell = new THREE.Group();
   private readonly cameraOrientation = new THREE.Quaternion();
   private walls: Collider[] = [];
-  private furniture = new Map<string, {kind: Furnishing['kind']; view: THREE.Group; collider: Collider}>();
+  private furniture = new Map<string, {kind: Furnishing['kind']; rotation?:number; view: THREE.Group; collider: Collider}>();
   private readonly home: HomesteadState;
   colliders: Collider[] = [];
   constructor(preset: TerrainPreset, home: HomesteadState) {
@@ -40,8 +45,8 @@ export class InteriorWorld {
     const box = (w: number, h: number, d: number, color: string, x: number, y: number, z: number) =>
       this.box(w, h, d, color, x, y, z, group);
     const customStation=['glass_furnace','glass_bench','tanning_rack'].includes(kind);
-    const art=customStation?null:redrawnProp('furn_'+kind);
-    if(art){const extent=furnitureExtent(kind),g=new THREE.PlaneGeometry(extent,extent);g.translate(0,extent/2,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.name='painted-furniture';m.userData.stationId=obj.id;m.position.set(x,0,z);m.layers.set(SPRITE_LIGHT_LAYER);group.add(m);}
+    const art=customStation?null:redrawnProp('furn_'+kind,obj.rotation);
+    if(art){const extent=furnitureExtent(kind),def=architectureFor(kind),entry=def?FARM_BUILDING_ART[def.art]:undefined,g=new THREE.PlaneGeometry(extent,extent);g.translate(0,((entry?.foot??1)-.5)*extent,0);const m=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));m.name='painted-furniture';m.userData.stationId=obj.id;if(entry)(m.material as THREE.MeshStandardMaterial).userData.spritePixelGrid=new THREE.Vector2(entry.width,entry.height);m.position.set(x,0,z);m.layers.set(SPRITE_LIGHT_LAYER);group.add(m);}
     else if (kind === 'workbench') {
       box(2, 0.2, 1.2, '#b6864a', x, 1.1, z);
       for (const dx of [-0.75, 0.75]) for (const dz of [-0.4, 0.4]) box(0.2, 1, 0.2, '#62432c', x + dx, 0.5, z + dz);
@@ -84,17 +89,17 @@ export class InteriorWorld {
   sync(): void {
     this.root.visible = this.home.space === 'home';
     if (!this.root.visible) return;
-    let changed = this.shellTier !== this.home.tier;
+    let changed = this.shellTier !== this.shellProfile();
     if (changed) this.rebuildShell();
     const objects = this.home.interior.objects;
     const live = new Set<string>();
     for (const obj of objects) {
       live.add(obj.id);
       const entry = this.furniture.get(obj.id);
-      if (!entry || entry.kind !== obj.kind) {
+      if (!entry || entry.kind !== obj.kind || (entry.rotation??0)!==(obj.rotation??0)) {
         if (entry) this.release(entry.view);
         this.furniture.set(obj.id, {
-          kind: obj.kind, view: this.furnishing(obj),
+          kind: obj.kind, rotation:obj.rotation??0, view: this.furnishing(obj),
           collider: {x: obj.x, z: obj.z, radius: obj.kind === 'bed' ? 1.1 : 0.85},
         });
         changed = true;
@@ -110,20 +115,20 @@ export class InteriorWorld {
       this.furniture.delete(id);
       changed = true;
     }
-    if (changed) this.colliders = [...this.walls, ...Array.from(this.furniture.values(), entry => entry.collider)];
+    if (changed) this.colliders = [...this.walls, ...objects.flatMap(o=>interiorCells(o).map(p=>({...p,radius:.46})))];
   }
   private rebuildShell(): void {
     for (const child of [...this.shell.children]) this.release(child);
-    this.shellTier = this.home.tier;
+    this.shellTier = this.shellProfile();
     this.walls = [];
     const {width, depth} = this.home.layout;
     this.box(width + 0.6, 0.25, depth + 0.6, '#554435', 0, -0.18, 0);
     const tiles = Math.ceil(width) * Math.ceil(depth*2);
     const floor = new THREE.InstancedMesh(new THREE.BoxGeometry(0.98, 0.08, 0.46), new THREE.MeshStandardMaterial({color:'#ffffff', roughness: 1}), tiles);
     const matrix = new THREE.Matrix4(); let i = 0;
-    for (let z = -depth / 2 + 0.25; z < depth / 2; z+=.5) for (let x = -width / 2 + 0.5; x < width / 2; x++) {floor.setMatrixAt(i,matrix.makeTranslation(x,-.02,z));floor.setColorAt(i++,new THREE.Color(this.home.tier===3?'#b6b3a1':((Math.round(x*2)+Math.round(z*2))%3===0?'#b77d4c':'#c58a54')));}
+    for (let z = -depth / 2 + 0.25; z < depth / 2; z+=.5) for (let x = -width / 2 + 0.5; x < width / 2; x++) {floor.setMatrixAt(i,matrix.makeTranslation(x,-.02,z));floor.setColorAt(i++,new THREE.Color(this.home.cellarRoom?['#888d7e','#999d89','#a6a68e'][i%3]:this.home.tier>=3?['#b9b59f','#c4bda5','#aca992'][i%3]:['#bd935e','#c59b67','#af8354'][(Math.round(x*2)+Math.round(z*2)+1000)%3]));}
     floor.count = i; floor.instanceMatrix.needsUpdate = true; floor.receiveShadow = true; this.shell.add(floor);
-    const color = this.home.tier === 3 ? '#8c9690' : '#71543a';
+    const color = this.home.cellarRoom?'#888e80':this.home.tier===1&&!this.home.residentDwelling?'#a77f52':this.home.tier>=3?'#a7aa99':'#d3c5a1';
     this.box(width, 1.45, 0.3, color, 0, 0.7, -depth / 2);
     this.box(0.3, 1.45, depth, color, -width / 2, 0.7, 0);
     this.box(0.3, 0.55, depth, color, width / 2, 0.25, 0);
@@ -133,16 +138,25 @@ export class InteriorWorld {
     this.box(2.5, 0.06, 1.1, '#e2c786', 0, 0.02, depth / 2 - 0.7);
     for (let x = -width / 2; x <= width / 2; x += 0.6) for (const z of [-depth / 2, depth / 2]) this.walls.push({x, z, radius: 0.45});
     for (let z = -depth / 2; z <= depth / 2; z += 0.6) for (const x of [-width / 2, width / 2]) this.walls.push({x, z, radius: 0.45});
+    if(this.home.tier===4&&!this.home.cellarRoom){
+      // Four rooms open onto a central hall; keep all pre-upgrade furniture clear.
+      const occupied=(x:number,z:number)=>this.home.interior.objects.some(o=>Math.hypot(o.x-x,o.z-z)<1.8);
+      const piece=(x:number,z:number,w:number,d:number)=>{if(occupied(x,z))return;this.box(w,.65,d,'#a8a18a',x,.3,z);this.walls.push({x,z,radius:.35});};
+      for(const x of [-2,2])for(let z=-depth/2+.6;z<depth/2-1;z+=.6)if(Math.abs(Math.abs(z)-7)>1.8)piece(x,z,.3,.6);
+      for(let x=-width/2+.6;x<width/2-.6;x+=.6)if(Math.abs(x)>3)piece(x,0,.6,.3);
+    }
+    if(this.home.tier===4&&!this.home.residentDwelling){const sx=this.home.cellarRoom?0:width/2-4,sz=this.home.cellarRoom?depth/2-2.2:depth/2-4;this.box(2.2,.06,2.8,'#373b32',sx,.04,sz);for(let i=0;i<6;i++)this.box(1.8,.08,.22,i%2?'#be975f':'#957343',sx,.09,sz-1.1+i*.44);for(const x of [-1.1,1.1])this.box(.16,.12,2.9,'#c3b99b',sx+x,.09,sz);}
     // Higher house tiers receive authored interior dressing instead of shared
     // placeholder blocks. These are decorative and never consume inventory.
     if(this.home.tier>=2){this.wallArt('wall_shelf',-width/2+.28,0,-depth/2+.9,1.25);this.wallArt('rune_pillar',width/2-.28,0,0,1.45);}
-    if(this.home.tier>=3){this.wallArt('rune_bench',0,0,-depth/2+.38,1.8);this.wallArt('firefly_jar',width/2-1.1,0,depth/2-1.1,.9);}
+    if(this.home.tier>=3&&!this.home.cellarRoom){this.wallArt('rune_bench',0,0,-depth/2+.38,1.8);this.wallArt('firefly_jar',width/2-1.1,0,depth/2-1.1,.9);}
     for(const x of [-width/2+1.2,width/2-1.2])for(const z of [-depth/2+1.2,depth/2-1.2]){
       this.box(.14,.8,.14,'#78502c',x,.45,z);
       const flame=this.box(.18,.3,.18,'#ffcf67',x,1,z);
       (flame.material as THREE.MeshStandardMaterial).emissive.set('#ffc14d');
       const lamp=new THREE.PointLight('#ffb95b',2.5,6);lamp.layers.enable(SPRITE_LIGHT_LAYER);lamp.position.set(x,1.1,z);this.shell.add(lamp);
     }
+    this.shell.add(interiorShellDetails(width,depth,this.home.tier,this.home.cellarRoom));
     const light = new THREE.PointLight('#ffe2ae', 7, Math.max(width, depth) * 1.5); light.layers.enable(SPRITE_LIGHT_LAYER); light.position.set(0, 6, 0); this.shell.add(light);
   }
   dispose(): void {
@@ -151,7 +165,7 @@ export class InteriorWorld {
     this.furniture.clear();
     this.walls = [];
     this.colliders = [];
-    this.shellTier = 0;
+    this.shellTier = '';
     this.root.removeFromParent();
   }
 }

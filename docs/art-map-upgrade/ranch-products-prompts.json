@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "deer-milk",
+      "prompt": "Create ONE isolated inventory icon for a woodland 2.5D pixel art game, transparent background, no text or border, no ground tile. Match attached approved reference style: fine crisp pixel clusters comparable to native 128px item, 3 hard tones per material, upper-left light, dimetric three-quarter view, clear silhouette, not smooth painting and not giant voxel blocks. A small rustic ceramic milk jug, cream-white glaze with warm brown handle and thin rope around its neck, cork lid beside it and a clearly visible creamy milk surface, one modest blue-green cloth tied to handle; cozy farm produce, no label."
+    },
+    {
+      "id": "poultry-egg",
+      "prompt": "Create ONE isolated inventory icon for a woodland 2.5D pixel art game, transparent background, no text or border, no ground tile. Match attached approved reference style: fine crisp pixel clusters comparable to native 128px item, 3 hard tones per material, upper-left light, dimetric three-quarter view, clear silhouette, not smooth painting and not giant voxel blocks. Three large cream poultry eggs in a shallow small straw nest, two upright and one resting sideways, subtle warm speckles, compact legible silhouette; no bird, no background foliage."
+    },
+    {
+      "id": "rabbit-wool",
+      "prompt": "Create ONE isolated inventory icon for a woodland 2.5D pixel art game, transparent background, no text or border, no ground tile. Match attached approved reference style: fine crisp pixel clusters comparable to native 128px item, 3 hard tones per material, upper-left light, dimetric three-quarter view, clear silhouette, not smooth painting and not giant voxel blocks. A soft compact bundle of ivory rabbit wool with clearly defined gently curled tufts, tied loosely with a brown twine, soft ash shadows and pale warm highlights, wool is clearly fiber rather than a rock or flower."
+    },
+    {
+      "id": "manure",
+      "prompt": "Create ONE isolated inventory icon for a woodland 2.5D pixel art game, transparent background, no text or border, no ground tile. Match attached approved reference style: fine crisp pixel clusters comparable to native 128px item, 3 hard tones per material, upper-left light, dimetric three-quarter view, clear silhouette, not smooth painting and not giant voxel blocks. A low rustic wooden compost scoop holding a small heap of dark brown manure mixed with two small straw pieces and one muted green leaf, compact useful farming material icon, natural earthy tones, no face or comic smell lines."
+    }
+  ]
+}

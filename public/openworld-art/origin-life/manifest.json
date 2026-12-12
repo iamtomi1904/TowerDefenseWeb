@@ -143,12 +143,19 @@
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "nature_dead_tree_swamp": {
-    "width": 192,
-    "height": 192,
-    "foot": 0.984375,
+    "width": 512,
+    "height": 512,
+    "foot": 0.962890625,
     "icon": "/openworld-art/origin-life/nature_dead_tree_swamp.png",
     "world": "/openworld-art/origin-life/world/nature_dead_tree_swamp.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/dead-swamp-tree-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      512,
+      512
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "nature_lily_pad": {
@@ -161,12 +168,19 @@
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "nature_snow_pine": {
-    "width": 192,
-    "height": 192,
-    "foot": 0.953125,
+    "width": 256,
+    "height": 320,
+    "foot": 0.934375,
     "icon": "/openworld-art/origin-life/nature_snow_pine.png",
     "world": "/openworld-art/origin-life/world/nature_snow_pine.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/snow-pine-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      256,
+      320
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "old_map": {
@@ -189,12 +203,19 @@
     "glow": "/openworld-art/origin-life/world/elder_ring-glow.png"
   },
   "nature_giant_root_dry": {
-    "width": 384,
-    "height": 192,
-    "foot": 0.7604166666666666,
+    "width": 640,
+    "height": 320,
+    "foot": 0.7375,
     "icon": "/openworld-art/origin-life/nature_giant_root_dry.png",
     "world": "/openworld-art/origin-life/world/nature_giant_root_dry.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/nature_giant_root_dry-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      640,
+      320
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "nature_giant_root": {
@@ -531,30 +552,52 @@
     "source": "imagegen built-in"
   },
   "prop_cave_mouth_s": {
-    "width": 192,
-    "height": 192,
-    "foot": 0.921875,
+    "width": 384,
+    "height": 384,
+    "foot": 0.8463541666666666,
     "icon": "/openworld-art/origin-life/prop_cave_mouth_s.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_s.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/prop_cave_mouth_s-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      384,
+      384
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "prop_cave_mouth_m": {
-    "width": 256,
-    "height": 192,
-    "foot": 0.9270833333333334,
+    "width": 512,
+    "height": 384,
+    "foot": 0.9453125,
     "icon": "/openworld-art/origin-life/prop_cave_mouth_m.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_m.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/prop_cave_mouth_m-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      512,
+      384
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "prop_cave_mouth_l": {
-    "width": 320,
-    "height": 256,
-    "foot": 0.92578125,
+    "width": 640,
+    "height": 512,
+    "foot": 0.935546875,
+    "glow": "/openworld-art/origin-life/world/prop_cave_mouth_l-glow.png",
     "icon": "/openworld-art/origin-life/prop_cave_mouth_l.png",
     "world": "/openworld-art/origin-life/world/prop_cave_mouth_l.png",
-    "source": "imagegen built-in",
+    "source": "docs/art-map-upgrade/sources/prop_cave_mouth_l-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      640,
+      512
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"
   },
   "lam_star": {
@@ -811,10 +854,10 @@
   "nature_maple": {
     "width": 256,
     "height": 320,
-    "foot": 0.909375,
+    "foot": 0.8625,
     "icon": "/openworld-art/origin-life/nature_maple.png",
     "world": "/openworld-art/origin-life/world/nature_maple.png",
-    "source": "docs/art-map-upgrade/sources/nature_maple-family-25d.png",
+    "source": "docs/art-map-upgrade/sources/nature_maple-village-v2.png",
     "prompt": "docs/art-style-audit/redraws.json",
     "generator": "imagegen built-in",
     "nativeGrid": [
@@ -1130,6 +1173,71 @@
     "nativeGrid": [
       768,
       768
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
+    "normal": "luminance-gradient bake; source alpha retained"
+  },
+  "nature_black_root": {
+    "width": 384,
+    "height": 384,
+    "foot": 0.8203125,
+    "glow": "/openworld-art/origin-life/world/nature_black_root-glow.png",
+    "icon": "/openworld-art/origin-life/nature_black_root.png",
+    "world": "/openworld-art/origin-life/world/nature_black_root.png",
+    "source": "docs/art-map-upgrade/sources/nature_black_root-fine-25d.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      384,
+      384
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
+    "normal": "luminance-gradient bake; source alpha retained"
+  },
+  "nature_village_flower_rose": {
+    "width": 128,
+    "height": 128,
+    "foot": 0.828125,
+    "icon": "/openworld-art/origin-life/nature_village_flower_rose.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_rose.png",
+    "source": "docs/art-map-upgrade/sources/village_flower_rose.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      128,
+      128
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
+    "normal": "luminance-gradient bake; source alpha retained"
+  },
+  "nature_village_flower_violet": {
+    "width": 128,
+    "height": 128,
+    "foot": 0.8515625,
+    "icon": "/openworld-art/origin-life/nature_village_flower_violet.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_violet.png",
+    "source": "docs/art-map-upgrade/sources/village_flower_violet.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      128,
+      128
+    ],
+    "style": "origin-medium-pixel-2026-12-02",
+    "normal": "luminance-gradient bake; source alpha retained"
+  },
+  "nature_village_flower_marigold": {
+    "width": 128,
+    "height": 128,
+    "foot": 0.84375,
+    "icon": "/openworld-art/origin-life/nature_village_flower_marigold.png",
+    "world": "/openworld-art/origin-life/world/nature_village_flower_marigold.png",
+    "source": "docs/art-map-upgrade/sources/village_flower_marigold.png",
+    "prompt": "docs/art-style-audit/redraws.json",
+    "generator": "imagegen built-in",
+    "nativeGrid": [
+      128,
+      128
     ],
     "style": "origin-medium-pixel-2026-12-02",
     "normal": "luminance-gradient bake; source alpha retained"

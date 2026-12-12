@@ -102,7 +102,24 @@ export function crossedLeafSheets(width:number,height:number,foot:number){
   return geometry;
 }
 
-export function paintedTreeModel(kind:string,visualKind:string,extent:number){
+/** A fixed dimetric relief preserves the maple's open branch gaps without inflating it into an egg. */
+export function paintedMapleRelief(rows:readonly OutlineRow[],width:number,height:number,foot:number){
+ if(rows.length<3)return null;const bands=Math.min(72,rows.length-1),positions:number[]=[],uvs:number[]=[],indices:number[]=[],r=Math.SQRT1_2;
+ for(let band=0;band<=bands;band++){
+  const row=rows[Math.round((rows.length-1)*band/bands)],depth=Math.max(.04,(row.right-row.left)*width*.075),y=(foot-row.y)*height;
+  for(const face of [1,-1])for(const u of [row.left,row.right]){const x=(u-.5)*width;positions.push((x+face*depth)*r,y,(-x+face*depth)*r);uvs.push(u,1-row.y);}
+  if(band<bands){const a=band*4,b=a+4;indices.push(a,b,a+1,a+1,b,b+1,a+2,a+3,b+2,a+3,b+3,b+2,a,a+2,b,b,a+2,b+2,a+1,b+1,a+3,a+3,b+1,b+3);}
+ }
+ indices.push(0,1,2,1,3,2);const end=bands*4;indices.push(end,end+2,end+1,end+1,end+2,end+3);
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
+}
+
+/** A single fixed dimetric card keeps every painted leaf gap intact, without extruded UV strips. */
+export function paintedTreeCard(rows:readonly OutlineRow[],width:number,height:number,foot:number){
+ const roots=rows.filter(r=>r.y<=foot&&r.y>foot-.06),anchor=roots.length?roots.reduce((n,r)=>n+(r.left+r.right)/2,0)/roots.length:.5;
+ const geometry=new THREE.PlaneGeometry(width,height);geometry.translate((.5-anchor)*width,(foot-.5)*height,0);geometry.rotateY(Math.PI/4);return geometry;
+}
+export function paintedTreeModel(kind:string,visualKind:string,extent:number,flat=false){
   const key=visualKind==='pine_tree'?'nature_pine':visualKind==='oak_tree'?'nature_oak':visualKind;
   const art=redrawnProp(key)??(kind==='pine_tree'?redrawnPine():null);
   if(!art)return null;
@@ -114,10 +131,10 @@ export function paintedTreeModel(kind:string,visualKind:string,extent:number){
   const rows=textureOutline(map);
   const foot=entry?.foot??rows.at(-1)?.y??1;
   const openBranches=/bamboo|palm|willow|vine_tree|deadwood|dead_tree|fallen_log|stump/.test(kind);
-  const volume=openBranches?null:pixelTreeVolume(rows,extent,height,foot);
-  const geometry=volume??crossedLeafSheets(extent,height,foot);
+  const maple=key==='nature_maple',volume=flat||openBranches?null:maple?paintedMapleRelief(rows,extent,height,foot):pixelTreeVolume(rows,extent,height,foot);
+  const geometry=flat?paintedTreeCard(rows,extent,height,foot):volume??crossedLeafSheets(extent,height,foot);
   const material=new THREE.MeshLambertMaterial({map,alphaTest:.48,side:volume?THREE.FrontSide:THREE.DoubleSide});
-  if(volume){
+  if(volume&&!maple){
     material.customProgramCacheKey=()=> 'painted-tree-azimuth-v1';
     material.onBeforeCompile=shader=>{
       shader.vertexShader='attribute vec4 treeTextureProfile;\n'+shader.vertexShader;
@@ -135,6 +152,6 @@ export function paintedTreeModel(kind:string,visualKind:string,extent:number){
       `);
     };
   }
-  const farGeometry=volume?pixelTreeVolume(rows,extent,height,foot,'far')??undefined:undefined;
+  const farGeometry=volume&&!maple?pixelTreeVolume(rows,extent,height,foot,'far')??undefined:undefined;
   return {geometry,material,farGeometry};
 }

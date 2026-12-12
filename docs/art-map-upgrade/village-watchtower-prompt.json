@@ -1,0 +1,5 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "prompt": "Create ONE game sprite of a rural forest-village wooden watchtower, on transparent background, no text, no character. Match attached approved pixel-art building reference in dimetric 3/4 fixed camera, upper-left sunlight, medium-fine pixel clusters with crisp stair-step outlines, limited 3 hard tones per material, no smooth painted gradients. A sturdy square four-post timber lookout 2 stories high, stone footings, readable cross braces, open raised platform with wooden railing, ladder on front-left, small moss-green shingle hipped roof, modest hanging amber lantern, rope lashings, aged warm brown wood. Practical gentle fantasy village, not a castle and not ruined. Clear believable structure, legs spaced apart, weathered details, no floating pieces. Entire isolated tower visible, safe transparent margin, ground feet at bottom. Fine pixel density comparable to 192-256px native asset, not large voxel blocks. Single object only."
+}

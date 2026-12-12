@@ -1,0 +1,1 @@
+export const SUMMIT_OBSERVATORY_ART={world:'/openworld-art/landmark-25d/summit-observatory.png?v=ancient-ruin-2',width:512,height:512,foot:.94,glow:'/openworld-art/landmark-25d/summit-observatory-glow.png?v=ancient-ruin-2'} as const;

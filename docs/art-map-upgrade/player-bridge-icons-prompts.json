@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "docs/art-map-upgrade/style-reference.png",
+  "wood": {
+    "source": "exec-b78038e4-5fc3-483c-a522-f67c1998ade3.png",
+    "prompt": "One isolated modular bridge tile inventory icon, orthographic three-quarter, square flat walkable deck on four short supports, no railings/arch/land/water/text/border/people. Match style-reference.png: fine crisp pixel clusters, stepped edges, compact 3-tone material ramps, upper-left light. Genuine transparent alpha, full silhouette with margin. No blur, antialiasing or smooth illustration. Eight warm honey-oak planks, subtle fine grain, dark iron nail heads, two underside beams and four timber piles. Slightly weathered, well maintained, readable small."
+  },
+  "stone": {
+    "source": "exec-6674925a-769c-4e00-9f28-06bea88d0744.png",
+    "prompt": "One isolated modular bridge tile inventory icon, orthographic three-quarter, square flat walkable deck on four short supports, no railings/arch/land/water/text/border/people. Match style-reference.png: fine crisp pixel clusters, stepped edges, compact 3-tone material ramps, upper-left light. Genuine transparent alpha, full silhouette with margin. No blur, antialiasing or smooth illustration. Grey sage fitted small stone pavers, hard thin dark joints, subtle corner moss, two dark stone bearers and four squared masonry piers. Slightly weathered, well maintained, readable small."
+  }
+}

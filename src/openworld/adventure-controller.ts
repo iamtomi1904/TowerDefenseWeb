@@ -1,5 +1,21 @@
+import {snapInterior} from './interior-grid.ts';
+import {isPlayerBridge,bridgeDeckPoint,buildPlayerBridge} from './player-bridge.ts';
+import {structureCondition} from './structure-condition.ts';
+import {architectureBodyColliders,rectangularBodyColliders} from './architecture-colliders.ts';
+import {villageSafePosition} from './village-safe-position.ts';
+import {houseLotSize} from './building-footprint.ts';
+import {setupCivicLamp,updateCivicLamp} from './civic-lamp.ts';
+import {orientedBuildingArt} from './public-building-art.ts';
+import {TownHud} from './town-hud.ts';
+import {ConstructionView} from './construction-view.ts';
+import {buildingFacing,rotationQuarter} from './construction.ts';
+import {FARM_BUILDING_ART} from './farm-building-art.ts';
+import {attachGroundedBuilding,updateGroundedBuilding} from './building-ground-projection.ts';
+import {buildIrrigationChannel,updateIrrigationChannel} from './irrigation-view.ts';
+import {ORIGIN_LIFE_ART} from './origin-life-art.ts';
+import {houseExteriorWidth,houseDoorOffset,architectureFor} from './building-architecture.ts';
 import {colliderGrid} from './collider-grid.ts';
-import {buildingSceneryModel} from './scenery-model.ts';
+import {landmarkSprite} from './landmark-25d.ts';
 import {harvestAnimation} from './harvesting.ts';
 import type {GamePointerState} from './game-pointer.ts';
 import {forestPerformance} from './forest-performance.ts';
@@ -24,8 +40,8 @@ import {waterViewPoint} from './water-view.ts';
 import {StoryInterface} from './story-interface.ts';
 import {StoryWorld} from './story-world.ts';
 import {HEAT_STATIONS} from './station-fuel.ts';
-import {OutdoorLamps,fenceForStructures,buildPavers} from './base-dressing-view.ts';
-import {buildLine} from './base-dressing.ts';
+import {OutdoorLamps,buildPenGate,fenceForStructures,buildPavers} from './base-dressing-view.ts';
+import {buildLine,buildLineRotation} from './base-dressing.ts';
 import {CATALOG_RECIPES} from './catalog-data.ts';
 import {LandmarkView} from './landmark-view.ts';
 import {CaveHazardView} from './cave-hazard-view.ts';
@@ -77,24 +93,26 @@ const put = (id: string, value: string) => {const el = $(id); if (el&&el.textCon
 /** The playable mode uses the same art/world engine while keeping the preview's tools intact. */
 export class AdventureController {
   readonly root = new THREE.Group();
-  paused = true;private saveConflict=false;
+  paused = true;private saveConflict=false;private villageSpawnChecked=false;
   private readonly impactClock=new ImpactClock();
   private readonly pushOffsets=new Map<string,PushOffset>();
   simulationDelta(realDt:number):number {return this.impactClock.step(realDt,this.paused||this.saveConflict);}
   private arranging=false;private selectedFurniture:string|null=null;private furnitureSpace='';
+  private constructionView=new ConstructionView();
   building = false;
-  buildKind: StructureKind = 'house';
+  buildKind: StructureKind = 'house';buildRotation=0;
   private panelOpen = false;
   private gearSignature = '';
   private lamps=new OutdoorLamps();private fenceSignature="";private structureViews = new Map<string, THREE.Group>();private stationArtTime=0;
   readonly interior: InteriorWorld;readonly realmWorld:RealmWorld;private realmPanel:RealmPanel;
-  private projectileView=new ProjectileView();readonly sites:WorldSitesView;readonly cave:CaveSystem;private wildlifeView=new WildlifeView();private caveFaunaView=new WildlifeView();private caveHazards=new CaveHazardView();private batSwing:{id:string;remaining:number;weapon?:string}|null=null;private caveNoise=0;private lastCavePoint:Point|null=null;
+  private projectileView=new ProjectileView();readonly sites:WorldSitesView;readonly cave:CaveSystem;private ranchView=new WildlifeView();private wildlifeView=new WildlifeView();private caveFaunaView=new WildlifeView();private caveHazards=new CaveHazardView();private batSwing:{id:string;remaining:number;weapon?:string}|null=null;private caveNoise=0;private lastCavePoint:Point|null=null;
   private inventory: InventoryView;
   readonly landmarks:LandmarkView;private travelHeld=false;private travelProgress=0;private travelOrigin='';private travelPosition={x:0,z:0};
   private map: ExpeditionMap;
   readonly memory:ChapterMemory;private memoryShown=false;private removeChapterTest=()=>{};private magicView=new ChapterMagicView();private chapterCave:ChapterCave;private encounterView=new ChapterEncounterView();private storyUI:StoryInterface;private storyWorld:StoryWorld;private chapterUI:ChapterInterface;private spellHeld=0;private spellTimer:number|undefined;private spellTarget:Point|null=null;
   private groundView = new GroundItemView();
-  private houseTier = 0;private torchSprite:THREE.Mesh|null=null;
+  private townHud:TownHud;
+  private houseTier = 0;private houseRenderKey='';private torchSprite:THREE.Mesh|null=null;
   get indoors(): boolean {return this.session.indoors||this.cave.active;}
   get movementTerrain(): TerrainField {return this.session.story.dream.active?this.memory.terrain:this.cave.active?this.cave.terrain:this.session.realm.active?this.realmWorld.terrain:this.indoors?this.interior.terrain:this.field;}
   private readonly debug=new URLSearchParams(location.search).get('debug')==='1';
@@ -137,17 +155,18 @@ export class AdventureController {
     const audioToggle={checked:gameSettings.sound};const settings=settingsPanel(()=>{audioToggle.checked=gameSettings.sound;this.audio.setVolume(gameSettings.volume);this.audio.music=gameSettings.music;if(this.started)void this.audio.setEnabled(gameSettings.sound).catch(()=>{});});document.querySelector('#adventure-menu .menu-card')!.append(settings);this.audio.setVolume(gameSettings.volume);this.audio.music=gameSettings.music;
     this.root.add(this.lamps.root);this.landmarks=new LandmarkView(field);this.root.add(this.landmarks.root);
     this.beesView=new MeadowBees(session,field);this.root.add(this.beesView.root);this.storyWorld=new StoryWorld(field,session);this.root.add(this.storyWorld.root,this.encounterView.root,this.magicView.root);
-    this.sites=new WorldSitesView(field,session);this.root.add(this.sites.root,this.farmView.root,this.fishingView.root);this.cave=new CaveSystem(field);this.root.add(this.wildlifeView.root,this.projectileView.root,this.caveFaunaView.root,this.caveHazards.root);
+    this.sites=new WorldSitesView(field,session);this.root.add(this.sites.root,this.farmView.root,this.fishingView.root,this.constructionView.root);this.cave=new CaveSystem(field);this.root.add(this.ranchView.root,this.wildlifeView.root,this.projectileView.root,this.caveFaunaView.root,this.caveHazards.root);
     this.memory=new ChapterMemory(field,session);this.root.add(this.memory.root);
     this.interior = new InteriorWorld(field.preset, session.homestead); this.interior.sync();
-    this.realmWorld=new RealmWorld(field,session,()=>context.colliders());this.root.add(this.realmWorld.root);this.realmPanel=new RealmPanel(session,context.save,()=>{this.paused=false;},context.toast,()=>{const p=context.player().root.position;return this.realmWorld.npcs.filter(n=>Math.hypot(n.x-p.x,n.z-p.z)<8);});
+    this.realmWorld=new RealmWorld(field,session,()=>context.colliders());this.root.add(this.realmWorld.root);this.realmPanel=new RealmPanel(session,context.save,()=>{this.paused=false;},context.toast,()=>{const p=context.player().root.position;return this.realmWorld.npcs.filter(n=>Math.hypot(n.x-p.x,n.z-p.z)<8);},()=>({...this.world,heightAt:(x,z)=>field.heightAt(x,z),blocked:(x,z,r)=>context.nearbyColliders(x,z,r).some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius)}),(action,target)=>{const actor=context.player();if(!actor.isActing)actor.beginAction(new THREE.Vector3(target.x,target.y,target.z),action);},(mode,kind)=>this.startRealmWork(mode,kind));
+    this.townHud=new TownHud(session,tab=>{if(!this.started||this.paused||session.dead)return;this.paused=true;this.destination=null;this.building=false;this.realmPanel.show(null,tab);});
     const realmButton=document.createElement('button');realmButton.id='realm-toggle';realmButton.textContent='♜ Lãnh địa · T';realmButton.onclick=()=>this.toggleRealm();document.body.appendChild(realmButton);
     window.addEventListener('keydown',e=>{if(e.code==='KeyT'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement)){const site=this.landmarks.nearby(context.player().root.position);if(site?.kind==='waystone'&&!this.paused){this.travelHeld=true;e.preventDefault();}else this.toggleRealm();}} ,{signal:this.buttons.signal});
     const spawnSites=new Map<string,ReturnType<typeof field.towns.around>>();const spawnAllowed=(x:number,z:number)=>{const key=Math.floor(x/128)+':'+Math.floor(z/128);let towns=spawnSites.get(key);if(!towns){towns=field.towns.around(x,z).filter(t=>field.townEligible(t));if(spawnSites.size>=256)spawnSites.delete(spawnSites.keys().next().value!);spawnSites.set(key,towns);}return !towns.some(t=>Math.hypot(x-t.x,z-t.z)<t.radius+3)&&![...session.realm.houses.values()].some(h=>Math.hypot(x-h.x,z-h.z)<5*HOUSES[h.home.tier].scale)&&!session.structures.some(o=>Math.hypot(x-o.x,z-o.z)<2.5);};
     field.waterLevelModifier=(x,z,base)=>damWaterLevel(x,z,base,session.chapter.damChoice,session.worldGeneration);
     const outdoorGroundAt=(x:number,z:number)=>field.groundHeightAt(x,z);
-    field.platformHeightAt=(x,z,base)=>this.realmWorld.dockHeight(x,z,base)??session.chapter.platformAt(x,z,base,field.preset.waterLevel,outdoorGroundAt);
-    this.world = {spawnAllowed,visibleAt:(x,z)=>{if(!this.spawnCamera)return true;this.spawnProjection.set(x,field.heightAt(x,z)+1,z).project(this.spawnCamera);return Math.abs(this.spawnProjection.x)<1.15&&Math.abs(this.spawnProjection.y)<1.15&&Math.abs(this.spawnProjection.z)<1;},heightAt: (x, z) => this.movementTerrain.heightAt(x, z), waterLevel: field.preset.waterLevel,watercourseAt:(x,z)=>field.watercourseAt(x,z),biomeAt:(x,z)=>field.biomeAt(x,z),habitatAt:(x,z)=>field.habitatAt(x,z),
+    field.platformHeightAt=(x,z,base)=>session.bridgeHeightAt(x,z,base)??this.realmWorld.dockHeight(x,z,base)??session.chapter.platformAt(x,z,base,field.preset.waterLevel,outdoorGroundAt);
+    this.world = {spawnAllowed,visibleAt:(x,z)=>{if(!this.spawnCamera)return true;this.spawnProjection.set(x,field.heightAt(x,z)+1,z).project(this.spawnCamera);return Math.abs(this.spawnProjection.x)<1.15&&Math.abs(this.spawnProjection.y)<1.15&&Math.abs(this.spawnProjection.z)<1;},heightAt: (x, z) => this.movementTerrain.heightAt(x, z), waterLevel: field.preset.waterLevel,waterLevelAt:(x,z)=>field.waterLevelAt(x,z),watercourseAt:(x,z)=>field.watercourseAt(x,z),biomeAt:(x,z)=>field.biomeAt(x,z),habitatAt:(x,z)=>field.habitatAt(x,z),
       blocked: (x, z, r) => [...this.indoors ? [] : context.nearbyColliders(x,z,r), ...this.getColliders()].some(c => Math.hypot(x - c.x, z - c.z) < r + c.radius)};
     session.initialize({...this.world,spawnAllowed, heightAt:(x,z)=>field.heightAt(x,z)});
     this.inventory = new InventoryView(session, {arrange:()=>arrangeToggle.click(),fuel:id=>this.transact(()=>session.loadFuel(context.player().root.position,id)),sleep:()=>this.transact(()=>session.sleep(context.player().root.position)),craftStock:()=>session.craftStock(context.player().root.position),fillWater:()=>this.transact(()=>session.fillWaterStation(context.player().root.position,this.world)),
@@ -163,7 +182,7 @@ export class AdventureController {
       discard: (ref, amount) => {this.transact(() => session.discard(ref, amount, context.player().root.position));},
       upgrade: () => this.transact(() => {
         const point=context.player().root.position;if(session.realm.active?!session.realm.active.owned:!session.house||!session.indoors&&Math.hypot(point.x-session.house.x,point.z-session.house.z)>6)return 'Vào đúng căn nhà thuộc sở hữu để nâng cấp.';
-        const result = session.activeHomestead.upgrade(session.supplies); this.interior.sync(); return result;
+        const result = session.startHouseUpgrade(point,{...this.world,heightAt:(x,z)=>field.heightAt(x,z),blocked:(x,z,r)=>context.nearbyColliders(x,z,r).some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius)}); this.interior.sync(); return result;
       }),
       chest: deposit => this.transact(() => {
         const p = context.player().root.position;
@@ -205,8 +224,8 @@ export class AdventureController {
     this.root.name = 'adventure-gameplay';
     const torch=redrawnProp('torch');if(torch){const g=new THREE.PlaneGeometry(.85,.85);g.translate(0,.3,0);this.torchSprite=new THREE.Mesh(g,createLitSpriteMaterial(torch.map,torch.normalMap));this.torchSprite.layers.set(1);this.root.add(this.torchSprite);}
     this.root.add(this.groundView.root);
-    const farmControls=document.createElement('div');farmControls.className='farm-controls';const farmButton=document.createElement('button');farmButton.id='farm-toggle';farmButton.textContent='V · Làm vườn';farmButton.onclick=()=>{if(this.paused||this.indoors)return;this.farming=!this.farming;this.planting=undefined;this.building=false;farmButton.setAttribute('aria-pressed',String(this.farming));context.toast(this.farming?'Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo.':'Đã rời chế độ làm vườn.');};const waterButton=document.createElement('button');waterButton.id='water-farm';waterButton.textContent='Tưới luống';waterButton.onclick=()=>{if(!this.paused)this.transact(()=>session.waterFarm(context.player().root.position));};farmControls.append(farmButton,waterButton);document.body.appendChild(farmControls);window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))farmButton.click();},{signal:this.buttons.signal});
-    const arrange=document.createElement('div');arrange.className='arrange-controls';const arrangeToggle=document.createElement('button');arrangeToggle.id='arrange-toggle';arrangeToggle.textContent='J · Sắp xếp';const pack=document.createElement('button');pack.id='pack-furniture';pack.textContent='Thu vào túi';pack.hidden=true;const arrangeLabel=document.createElement('span');arrangeLabel.hidden=true;arrangeToggle.onclick=()=>{if(this.panelOpen)this.toggleInventory();if(!this.started||this.paused||this.cave.active)return;this.arranging=!this.arranging;this.selectedFurniture=null;this.building=false;this.destination=null;arrangeToggle.setAttribute('aria-pressed',String(this.arranging));context.toast(this.arranging?'Bấm đồ đã đặt để chọn; bấm ô trống để di chuyển, hoặc Thu vào túi. WASD để tới gần, J để kết thúc.':'Đã kết thúc sắp xếp.');};pack.onclick=()=>{if(this.selectedFurniture){context.toast(session.packFurniture(this.selectedFurniture,context.player().root.position));this.selectedFurniture=null;context.save();}};arrange.append(arrangeToggle,pack,arrangeLabel);document.body.appendChild(arrange);window.addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))arrangeToggle.click();},{signal:this.buttons.signal});
+    const farmControls=document.createElement('div');farmControls.className='farm-controls';const farmButton=document.createElement('button');farmButton.id='farm-toggle';farmButton.textContent='V · Làm vườn';farmButton.onclick=()=>{if(this.paused||this.indoors)return;this.farming=!this.farming;this.planting=undefined;this.building=false;farmButton.setAttribute('aria-pressed',String(this.farming));context.toast(this.farming?'Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo.':'Đã rời chế độ làm vườn.');};const waterButton=document.createElement('button');waterButton.id='water-farm';waterButton.textContent='Tưới luống';waterButton.onclick=()=>{if(!this.paused)this.transact(()=>{const actor=context.player(),text=session.waterFarm(actor.root.position);if(text.startsWith('Đã tưới'))actor.beginAction(actor.root.position.clone(),'water');return text;});};const soilButton=document.createElement('button');soilButton.textContent='Lấy đất trồng';soilButton.onclick=()=>{if(!this.paused)this.transact(()=>session.gatherGardenSoil(context.player().root.position,this.world));};const lureButton=document.createElement('button');lureButton.id='ranch-lure-toggle';lureButton.textContent='Nhử thú';lureButton.setAttribute('aria-pressed',String(session.husbandry.lureEnabled));lureButton.onclick=()=>{if(this.paused||this.indoors)return;context.toast(session.toggleRanchLure());lureButton.setAttribute('aria-pressed',String(session.husbandry.lureEnabled));context.save();};farmControls.append(farmButton,waterButton,soilButton,lureButton);document.body.appendChild(farmControls);window.addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))farmButton.click();},{signal:this.buttons.signal});
+    const arrange=document.createElement('div');arrange.className='arrange-controls';const arrangeToggle=document.createElement('button');arrangeToggle.id='arrange-toggle';arrangeToggle.textContent='J · Sắp xếp';const pack=document.createElement('button');pack.id='pack-furniture';pack.textContent='Thu vào túi';pack.hidden=true;const arrangeLabel=document.createElement('span');arrangeLabel.hidden=true;arrangeToggle.onclick=()=>{if(this.panelOpen)this.toggleInventory();if(!this.started||this.paused||this.cave.active)return;this.arranging=!this.arranging;this.selectedFurniture=null;this.building=false;this.destination=null;arrangeToggle.setAttribute('aria-pressed',String(this.arranging));context.toast(this.arranging?'Bấm đồ đã đặt để chọn; bấm ô trống để di chuyển, hoặc Thu vào túi. WASD để tới gần, J để kết thúc.':'Đã kết thúc sắp xếp.');};pack.onclick=()=>{if(this.selectedFurniture){context.toast(session.packFurniture(this.selectedFurniture,context.player().root.position));this.selectedFurniture=null;context.save();}};const rotate=document.createElement('button');rotate.id='rotate-furniture';rotate.textContent='Xoay 90°';rotate.hidden=true;rotate.onclick=()=>{if(this.selectedFurniture){context.toast(session.rotateFurniture(this.selectedFurniture,context.player().root.position,{...this.world,heightAt:(x,z)=>field.heightAt(x,z),blocked:(x,z,r)=>context.nearbyColliders(x,z,r).some(c=>Math.hypot(x-c.x,z-c.z)<r+c.radius)}));context.save();}};arrange.append(arrangeToggle,rotate,pack,arrangeLabel);document.body.appendChild(arrange);window.addEventListener('keydown',e=>{if(e.code==='KeyJ'&&!e.repeat&&!(e.target instanceof HTMLInputElement)&&!(e.target instanceof HTMLSelectElement))arrangeToggle.click();},{signal:this.buttons.signal});
     const fish=document.createElement('div');fish.className='fishing-controls';fish.hidden=true;const reel=document.createElement('button');reel.id='reel-fishing';reel.onclick=()=>this.reelFishing();const cancel=document.createElement('button');cancel.textContent='Thu dây';cancel.onclick=()=>this.transact(()=>session.cancelFishing());fish.append(reel,cancel);document.body.appendChild(fish);
     const pickupButton = document.createElement('button'); pickupButton.id = 'pickup-item'; pickupButton.hidden = true; pickupButton.type = 'button';
     pickupButton.addEventListener('click', () => this.pickup(), {signal:this.buttons.signal}); document.body.appendChild(pickupButton);
@@ -361,7 +380,7 @@ export class AdventureController {
   }
   inventoryPad(button:number){if(!this.panelOpen)return false;if(button>=12&&button<=15)this.inventory.moveFocus(button===12?-5:button===13?5:button===14?-1:1);if(button===4||button===5)this.inventory.cycleTab(button===4?-1:1);if(button===0&&(document.activeElement instanceof HTMLButtonElement))document.activeElement.click();return true;}
   switchHand(){if(!this.started||this.paused)return;const s=this.session.survival;s.selectHand(s.activeHand==='weapon'?'tool':'weapon');this.context.toast(s.activeHand==='tool'?'Đang cầm công cụ · Q đổi vũ khí':'Đang cầm vũ khí · Q đổi công cụ');this.context.save();}
-  placeLine(from:Point,to:Point){if(!this.building||this.paused||!['fence','stone_path'].includes(this.buildKind))return false;let built=0;for(const cell of buildLine(from,to)){const p={...cell,y:this.movementTerrain.heightAt(cell.x,cell.z)},before=this.session.structures.length;this.session.build(p,this.context.player().root.position,this.world,this.buildKind);if(this.session.structures.length===before)break;built++;}this.context.toast(built?'Đã đặt '+built+' ô '+BUILDINGS[this.buildKind].name:'Vị trí bị chặn, chưa học bản vẽ hoặc chưa đủ nguyên liệu.');this.context.save();return true;}
+  placeLine(from:Point,to:Point){if(!this.building||this.paused||!['fence','stone_path','irrigation_canal','wood_bridge','stone_bridge'].includes(this.buildKind))return false;const cells=buildLine(from,to),rotation=this.buildKind==='fence'?buildLineRotation(cells,this.buildRotation):this.buildRotation;let built=0;for(const cell of cells){const p={...cell,y:this.movementTerrain.heightAt(cell.x,cell.z)},before=this.session.structures.length+this.session.construction.projects.size;this.session.build(p,this.context.player().root.position,this.world,this.buildKind,rotation);if(this.session.structures.length+this.session.construction.projects.size===before)break;built++;}this.context.toast(built?'Đã đặt '+built+' ô '+BUILDINGS[this.buildKind].name:'Vị trí bị chặn, chưa học bản vẽ hoặc chưa đủ nguyên liệu.');this.context.save();return true;}
   useSlot(slot: number): void {
     if (this.paused || this.session.dead) return;
     this.inventory.setActive(slot);
@@ -373,6 +392,7 @@ export class AdventureController {
   private useItem(ref: string, toggle = true): void {
     if(ref.startsWith('furn_')&&Object.hasOwn(BUILDINGS,ref.slice(5))){if(this.panelOpen)this.toggleInventory();this.buildKind=ref.slice(5)as StructureKind;this.building=false;this.toggleBuild();return;}
     const survival = this.session.survival;
+    if(this.session.husbandry.lureEnabled){const bait=this.session.setRanchBait(ref);if(bait!==null){this.planting=undefined;this.farming=false;this.building=false;if(this.panelOpen)this.toggleInventory();this.context.toast(bait);this.context.save();return;}}
     if(isCropSeed(ref)){this.planting=ref;this.farming=true;document.getElementById('farm-toggle')?.setAttribute('aria-pressed','true');this.building=false;if(this.panelOpen)this.toggleInventory();this.context.toast('Đã chọn hạt · bấm luống trống để gieo, V để dừng.');return;}
     this.planting=undefined;
     if(ref.startsWith('seal_')){if(this.panelOpen)this.toggleInventory();this.castSpell(ref.slice(5) as SpellId);return;}
@@ -388,7 +408,7 @@ export class AdventureController {
     this.context.save();
   }
   toggleRealm():void{if(this.realmPanel.open){this.realmPanel.hide();return;}if(!this.started||this.paused||this.session.dead)return;this.paused=true;this.destination=null;this.building=false;this.realmPanel.show(this.realmWorld.nearbyNpc(this.context.player().root.position));}
-  interact(): void {if(!this.paused&&this.memory.interact(this.context.player().root.position)){this.context.save();return;}if(!this.paused&&!this.indoors){const p=this.context.player().root.position,elder=this.realmWorld.npcs.find(n=>n.town==='town:origin'&&n.role==='elder'&&Math.hypot(n.x-p.x,n.z-p.z)<7);const service=this.realmWorld.nearbyNpc(p);if(service?.service){this.paused=true;this.destination=null;this.realmPanel.show(service);return;}const sign=this.realmWorld.nearbySign(p);if(sign&&this.storyUI.readVillageSign(sign))return;if(this.chapterUI.interact(p,this.realmWorld.npcs.filter(n=>Math.hypot(n.x-p.x,n.z-p.z)<7).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]))return;if(this.storyUI.interact(p,elder))return;if([...this.realmWorld.wells,...this.session.structures.filter(s=>s.kind==="well")].some(w=>Math.hypot(w.x-p.x,w.z-p.z)<4)){this.session.survival.thirst=Math.min(100,this.session.survival.thirst+35);this.context.toast("Đã uống nước giếng · +35 nước. Muốn mang theo cần bình đã chế.");this.context.save();return;}}this.arranging=false;this.selectedFurniture=null;
+  interact(): void {if(!this.paused&&this.indoors){const actor=this.context.player(),wasCellar=this.session.realm.active?.purpose==='cellar',stairs=this.session.useCellarStairs(actor.root.position);if(stairs){this.realmWorld.syncRoom();this.interior.sync();actor.placeAt(stairs.x,stairs.z,this.movementTerrain);this.destination=null;this.building=false;this.context.toast(wasCellar?'Đã lên tầng chính.':'Đã xuống hầm bảo quản · đến bậc thang rồi bấm tương tác để lên.');this.context.save();return;}}if(!this.paused&&this.memory.interact(this.context.player().root.position)){this.context.save();return;}if(!this.paused&&!this.indoors){const p=this.context.player().root.position,elder=this.realmWorld.npcs.find(n=>n.town==='town:origin'&&n.role==='elder'&&Math.hypot(n.x-p.x,n.z-p.z)<7);const service=this.realmWorld.nearbyNpc(p);if(service?.service){this.paused=true;this.destination=null;this.realmPanel.show(service);return;}const sign=this.realmWorld.nearbySign(p);if(sign&&this.storyUI.readVillageSign(sign))return;if(this.chapterUI.interact(p,this.realmWorld.npcs.filter(n=>Math.hypot(n.x-p.x,n.z-p.z)<7).sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0]))return;if(this.storyUI.interact(p,elder))return;if([...this.realmWorld.wells,...this.session.structures.filter(s=>s.kind==="well")].some(w=>Math.hypot(w.x-p.x,w.z-p.z)<4)){this.session.survival.thirst=Math.min(100,this.session.survival.thirst+35);this.context.toast("Đã uống nước giếng · +35 nước. Muốn mang theo cần bình đã chế.");this.context.save();return;}}this.arranging=false;this.selectedFurniture=null;
     if(!this.paused&&!this.indoors){const site=this.landmarks.nearby(this.context.player().root.position);if(site){if(site.kind==='waystone'){const fresh=this.session.waystones.activate(site);this.session.exploration.reveal(site.x,site.z,140);this.context.toast(fresh?'Đã kích hoạt trụ · hồi sinh tại đây. Giữ T gần trụ để dịch chuyển sau khi có trụ thứ hai.':'Đã chọn trụ làm điểm hồi sinh.');}else{this.session.survival.thirst=Math.min(100,this.session.survival.thirst+35);this.context.toast('Đã uống nước giếng · +35 nước. Muốn mang theo cần bình đã chế tạo.');}this.context.save();return;}}
 
     if(this.panelOpen)this.toggleInventory();
@@ -405,22 +425,33 @@ export class AdventureController {
     if (!s.house || s.dead) {this.context.toast('Bạn chưa có nhà.'); return;}
     if (s.indoors) {
       if (Math.hypot(player.root.position.x, player.root.position.z - (s.activeHomestead.layout.depth / 2 - 1)) > 4) {this.context.toast('Đến cửa có vạch sáng để ra ngoài.'); return;}
-      s.activeHomestead.leave(); player.placeAt(s.house.x, s.house.z + 3.7 * HOUSES[s.activeHomestead.tier].scale, this.field);
+      s.activeHomestead.leave();const f=buildingFacing(s.house.rotation),r=3.7*HOUSES[s.homestead.tier].scale;player.placeAt(s.house.x+f.x*r,s.house.z+f.z*r,this.field);
     } else {
-      if (Math.hypot(player.root.position.x - s.house.x, player.root.position.z - (s.house.z + 2.5 * HOUSES[s.activeHomestead.tier].scale)) > 4) {this.context.toast('Đến gần cửa nhà để vào.'); return;}
+      if (Math.hypot(player.root.position.x - s.mainDoor!.x, player.root.position.z - s.mainDoor!.z) > 4) {this.context.toast('Đến gần cửa nhà để vào.'); return;}
       s.position = [player.root.position.x, player.root.position.z]; const [x, z] = s.activeHomestead.enter();
       player.placeAt(x, z, this.interior.terrain);
     }
     this.destination = null; this.building = false; this.impactClock.reset();this.pushOffsets.clear();this.interior.sync(); this.context.save();
   }
+  private buildPlacementStatus='';
+  get arrangingInterior(){return this.arranging&&this.indoors&&!!this.selectedFurniture;}
+  updateBuildPreview(point:Point|null){if(point&&this.arrangingInterior&&!this.paused){const preview=this.session.interiorMovePreview(this.selectedFurniture!,point,this.context.player().root.position);if(preview){Object.assign(point,preview.point);this.constructionView.showPreview(preview.kind,preview.point,preview.rotation,preview.valid,true);return preview.valid;}}if(!point||!this.building||this.paused){this.buildPlacementStatus='';this.constructionView.showPreview(this.buildKind,null,this.buildRotation,false);return false;}const p={x:Math.floor(point.x/2)*2+1,y:point.y,z:Math.floor(point.z/2)*2+1};if(this.indoors)Object.assign(p,snapInterior(this.buildKind,point.x,point.z,this.buildRotation));p.y=this.movementTerrain.heightAt(p.x,p.z);if(isPlayerBridge(this.buildKind))p.y=bridgeDeckPoint(p,this.world,[...this.session.structures,...this.session.construction.projects.values()]).y;const valid=this.session.canBuild(p,this.context.player().root.position,this.world,this.buildKind,undefined,this.buildRotation);this.buildPlacementStatus=valid?'Vị trí hợp lệ':this.session.buildPlacementHint(p,this.context.player().root.position,this.world,this.buildKind,this.buildRotation);Object.assign(point,p);this.constructionView.showPreview(this.buildKind,p,this.buildRotation,valid,this.indoors);return valid;}
+  rotateBuild(){if(!this.building||this.paused)return;this.buildRotation=rotationQuarter(this.buildRotation+1);this.context.toast('Hướng cửa: '+['Nam','Đông','Bắc','Tây'][this.buildRotation]);}
+  private startRealmWork(mode:'build'|'farm',kind?:StructureKind):void {
+    if(!this.started||this.saveConflict||this.session.dead||this.indoors||this.cave.active)return;
+    this.paused=false;this.destination=null;this.arranging=false;this.selectedFurniture=null;this.planting=undefined;this.building=false;
+    if(mode==='build'){if(kind)this.buildKind=kind;this.toggleBuild();}
+    else {this.farming=true;this.context.toast('Làm vườn · cầm xẻng rồi bấm đất để xới; chọn hạt trong túi để gieo.');}
+    document.getElementById('farm-toggle')?.setAttribute('aria-pressed',String(this.farming));
+  }
   toggleBuild(): void {this.arranging=false;this.selectedFurniture=null;this.farming=false;this.planting=undefined;
     if(this.cave.active){this.context.toast("Không dựng công trình trong hang.");return;}
     if (this.paused) return;
     const recipe = BUILDINGS[this.buildKind];
-    if (!(this.session.activeHomestead.stock(this.session.supplies)[('furn_'+this.buildKind)as keyof typeof RESOURCES]??0)&&!this.session.activeHomestead.canPay(this.session.supplies, recipe.cost)) {this.context.toast('Chưa đủ nguyên liệu. Xem công thức trong túi.'); return;}
+    if (this.indoors&&!(this.session.activeHomestead.stock(this.session.supplies)[('furn_'+this.buildKind)as keyof typeof RESOURCES]??0)&&!this.session.activeHomestead.canPay(this.session.supplies, recipe.cost)) {this.context.toast('Chưa đủ nguyên liệu. Xem công thức trong túi.'); return;}
     this.building = !this.building;
     this.destination = null;
-    this.context.toast(this.building ? 'Bấm ô đất trống để đặt. Hàng rào/đường: kéo thành hàng. B để hủy.' : 'Đã hủy đặt nhà.');
+    this.context.toast(this.building ? 'Bấm ô đất trống để đặt. Hàng rào/đường/kênh: kéo thành hàng. B để hủy.' : 'Đã hủy đặt nhà.');
   }
   heal(allowRest = true): void {if (!this.paused) {this.context.toast(this.session.heal(this.context.player().root.position, allowRest&&!this.cave.active)); this.context.save();}}
   drinkAtWater(): void {if(!this.paused)this.transact(()=>this.session.drinkFromSource(this.context.player().root.position,this.world));}
@@ -450,8 +481,8 @@ export class AdventureController {
     if(this.session.realm.active)return this.realmWorld.roomColliders;
     if (this.indoors) return this.interior.colliders;
     const colliders = this.session.nodes.filter(n => !n.removed && ['pine_tree', 'oak_tree', 'boulder', 'iron_ore'].includes(n.kind)).map(n => ({x: n.x, z: n.z, radius: n.kind === 'boulder' ? 0.8 : 0.65}));
-    if (this.session.house) colliders.push({x: this.session.house.x, z: this.session.house.z, radius: 2.15 * HOUSES[this.session.activeHomestead.tier].scale});
-    for (const item of this.session.structures){if(item.kind==='stone_path')continue;colliders.push({x:item.x,z:item.z,radius:item.kind==='workbench'?.9:item.kind==='fence'?.32:.6});if(item.kind==='fence')for(const [dx,dz]of [[2,0],[0,2]])if(this.session.structures.some(o=>o.kind==='fence'&&o.x===item.x+dx&&o.z===item.z+dz))colliders.push({x:item.x+dx/2,z:item.z+dz/2,radius:.4});}
+    if (this.session.house) {const width=houseExteriorWidth(this.session.homestead.tier);colliders.push(...rectangularBodyColliders({...this.session.house,width,depth:width*.7}));}
+    for (const item of this.session.structures){const body=architectureBodyColliders(item);if(body.length)continue;if(item.kind==='stone_path'||isPlayerBridge(item.kind))continue;if(item.kind==='pen_gate'){const angle=(item.rotation??0)*Math.PI/2;for(const side of [-1,1])colliders.push({x:item.x+Math.cos(angle)*side,z:item.z-Math.sin(angle)*side,radius:.2});if(!item.gateOpen)colliders.push({x:item.x,z:item.z,radius:.6});continue;}if(item.kind==='frost_canopy'){for(const x of [-2.5,2.5])for(const z of [-2.5,2.5])colliders.push({x:item.x+x,z:item.z+z,radius:.18});continue;}if(item.kind==='fence'){const angle=(item.rotation??0)*Math.PI/2;for(const t of [-.7,0,.7])colliders.push({x:item.x+Math.cos(angle)*t,z:item.z-Math.sin(angle)*t,radius:.32});continue;}colliders.push({x:item.x,z:item.z,radius:item.kind==='workbench'?.9:.6});}
     return [...colliders,...this.storyWorld.colliders(),...this.landmarks.sites.map(s=>({x:s.x,z:s.z,radius:s.kind==='well'?1.4:.85})),...this.realmWorld.colliders()];
   }
   pointerAt(p:Point):{state:GamePointerState;target?:{x:number;z:number}}|null{
@@ -474,17 +505,18 @@ export class AdventureController {
     }
     if (this.paused || this.session.dead || this.impactClock.active) return true;
     const player = this.context.player();this.spellTarget={...point};
-    if(this.arranging){if(this.furnitureSpace!==this.session.itemSpace){this.furnitureSpace=this.session.itemSpace;this.selectedFurniture=null;}const target=this.session.furnitureNear(player.root.position).find(o=>Math.hypot(o.x-point.x,o.z-point.z)<1.8);if(target){this.selectedFurniture=target.id;this.context.toast('Đã chọn '+BUILDINGS[target.kind].name+' · bấm ô mới để di chuyển hoặc Thu vào túi.');}else if(this.selectedFurniture){const to={x:Math.floor(point.x/2)*2+1,y:this.movementTerrain.heightAt(point.x,point.z),z:Math.floor(point.z/2)*2+1};this.context.toast(this.session.moveFurniture(this.selectedFurniture,to,player.root.position,this.world));this.context.save();}else this.context.toast('Bấm chọn một món nội thất hoặc trạm đã đặt trong tầm 8 bước.');return true;}
+    if(this.arranging){if(this.furnitureSpace!==this.session.itemSpace){this.furnitureSpace=this.session.itemSpace;this.selectedFurniture=null;}const target=this.session.furnitureNear(player.root.position).filter(o=>Math.hypot(o.x-point.x,o.z-point.z)<1.8).sort((a,b)=>Math.hypot(a.x-point.x,a.z-point.z)-Math.hypot(b.x-point.x,b.z-point.z))[0];if(target){this.selectedFurniture=target.id;this.context.toast('Đã chọn '+BUILDINGS[target.kind].name+' · bấm ô mới để di chuyển hoặc Thu vào túi.');}else if(this.selectedFurniture){const to={x:this.indoors?point.x:Math.floor(point.x/2)*2+1,y:this.movementTerrain.heightAt(point.x,point.z),z:this.indoors?point.z:Math.floor(point.z/2)*2+1};this.context.toast(this.session.moveFurniture(this.selectedFurniture,to,player.root.position,this.world));this.context.save();}else this.context.toast('Bấm chọn một món nội thất hoặc trạm đã đặt trong tầm 8 bước.');return true;}
     if (this.building) {
-      const target = {x: Math.floor(point.x / 2) * 2 + 1, y: 0, z: Math.floor(point.z / 2) * 2 + 1}; target.y = this.movementTerrain.heightAt(target.x, target.z);
-      const count = this.session.structures.length;
+      const target = {x: Math.floor(point.x / 2) * 2 + 1, y: 0, z: Math.floor(point.z / 2) * 2 + 1};if(this.indoors)Object.assign(target,snapInterior(this.buildKind,point.x,point.z,this.buildRotation)); target.y = this.movementTerrain.heightAt(target.x, target.z);
+      const projectCount=this.session.construction.projects.size;const count = this.session.structures.length;
       const insideCount = this.session.activeHomestead.interior.objects.length;
-      this.context.toast(this.session.build(target, player.root.position, this.world, this.buildKind));
-      if (this.buildKind === 'house' && this.session.house || this.session.structures.length > count || this.session.activeHomestead.interior.objects.length > insideCount) {this.building = false; this.interior.sync(); this.context.save();}
+      this.context.toast(this.session.build(target, player.root.position, this.world, this.buildKind,this.buildRotation));
+      if (this.session.construction.projects.size>projectCount || this.buildKind === 'house' && this.session.house || this.session.structures.length > count || this.session.activeHomestead.interior.objects.length > insideCount) {this.building = false; this.interior.sync(); this.context.save();}
       return true;
     }
+    if(!this.indoors){const project=[...this.session.construction.projects.values()].find(p=>Math.hypot(p.x-point.x,p.z-point.z)<2.5);if(project){if(Math.hypot(project.x-player.root.position.x,project.z-player.root.position.z)>5){this.destination={x:project.x,y:project.y,z:project.z+3};this.travelTime=0;}else{this.paused=true;this.destination=null;this.realmPanel.show(null);}return true;}}
     if(!this.indoors){const npc=this.realmWorld.nearbyNpc(point);if(npc){if(Math.hypot(npc.x-player.root.position.x,npc.z-player.root.position.z)>4){if(!arrived){this.destination={x:npc.x,y:npc.y,z:npc.z+1};this.travelTime=0;}}else{this.destination=null;if(!this.chapterUI.interact(player.root.position,npc)){this.paused=true;this.realmPanel.show(npc);}}return true;}}
-    if(!this.indoors&&(this.farming||this.session.farm.at(point.x,point.z))){if(Math.hypot(point.x-player.root.position.x,point.z-player.root.position.z)>4.5){if(!arrived){this.destination={...point};this.travelTime=0;}}else{const ripe=(this.session.farm.at(point.x,point.z)?.growth??0)>=1;this.context.toast(this.session.farmAction(point,player.root.position,this.world,this.planting));player.beginAction(new THREE.Vector3(point.x,point.y,point.z),ripe?'pick':'gather');this.context.save();this.destination=null;}return true;}
+    if(!this.indoors&&(this.farming||this.session.farm.at(point.x,point.z))){if(Math.hypot(point.x-player.root.position.x,point.z-player.root.position.z)>4.5){if(!arrived){this.destination={...point};this.travelTime=0;}}else{const ripe=(this.session.farm.at(point.x,point.z)?.growth??0)>=1;const text=this.session.farmAction(point,player.root.position,this.world,this.planting);this.context.toast(text);if(text.startsWith('Đã thu hoạch')||text.startsWith('Đã gieo')||text.startsWith('Đã xới')||text.startsWith('Đã dọn'))player.beginAction(new THREE.Vector3(point.x,point.y,point.z),ripe?'pick':text.startsWith('Đã gieo')?'sow':text.startsWith('Đã xới')?'till':'gather');this.context.save();this.destination=null;}return true;}
     if (this.session.acting) return true;
     const item = this.session.loot.items.find(item => item.space === this.session.itemSpace && Math.hypot(item.x-point.x,item.z-point.z)<1.0);
     if(item) {
@@ -508,7 +540,7 @@ export class AdventureController {
     }
     const stoneStep=this.session.chapter.puzzles.circleCursor;
     const menhir=this.session.chapter.hitMenhir(point,player.root.position);if(menhir!==null){if(this.session.chapter.puzzles.circleCursor>stoneStep)this.audio.stoneNote(stoneStep);this.context.toast(menhir);player.beginAction(new THREE.Vector3(point.x,point.y,point.z));this.destination=null;this.context.save();return true;}
-    const chapterNode=this.session.chapter.resourceAt(point);if(chapterNode){if(Math.hypot(chapterNode.x-player.root.position.x,chapterNode.z-player.root.position.z)>3.8){if(!arrived){this.destination={...point};this.travelTime=0;}}else{this.context.toast(this.session.chapter.harvest(chapterNode,player.root.position,this.world));player.beginAction(new THREE.Vector3(chapterNode.x,this.world.heightAt(chapterNode.x,chapterNode.z),chapterNode.z),chapterNode.tool==='axe'?'chop':chapterNode.tool==='pick'?'mine':chapterNode.tool==='hand'?'pick':'gather');this.destination=null;this.context.save();}return true;}
+    const chapterNode=this.session.chapter.resourceAt(point,this.world);if(chapterNode){if(Math.hypot(chapterNode.x-player.root.position.x,chapterNode.z-player.root.position.z)>3.8){if(!arrived){this.destination={...point};this.travelTime=0;}}else{this.context.toast(this.session.chapter.harvest(chapterNode,player.root.position,this.world));player.beginAction(new THREE.Vector3(chapterNode.x,this.world.heightAt(chapterNode.x,chapterNode.z),chapterNode.z),chapterNode.tool==='axe'?'chop':chapterNode.tool==='pick'?'mine':chapterNode.tool==='hand'?'pick':'gather');this.destination=null;this.context.save();}return true;}
     const previousCast=this.session.fishing.cast;const fishing=this.session.tryFishing(point,player.root.position,this.world);if(fishing!==null){this.context.toast(fishing);this.destination=null;if(this.session.fishing.cast)player.beginAction(new THREE.Vector3(this.session.fishing.cast.point.x,this.session.fishing.cast.point.y,this.session.fishing.cast.point.z),previousCast?'fish':'fish_cast');else if(previousCast)player.beginAction(new THREE.Vector3(previousCast.point.x,previousCast.point.y,previousCast.point.z),'fish');this.context.save();return true;}
     const shot=this.session.tryShoot(point,player.root.position);if(shot){if(shot.text)this.context.toast(shot.text);if(shot.target){player.beginAction(new THREE.Vector3(shot.target.x,shot.target.y,shot.target.z));this.destination=null;this.context.save();}return true;}
     const wildlife = this.session.beginWildlifeAction(point,player.root.position);
@@ -576,15 +608,19 @@ export class AdventureController {
   }
   private createHouse(point: Point): THREE.Group {
     const house = new THREE.Group(); house.position.set(point.x, point.y, point.z);
-    const tier=this.session.activeHomestead.tier;
-    house.add(buildingSceneryModel('house_'+HOUSES[tier].blueprint,7));
+    const tier=this.session.homestead.tier,lot=houseLotSize(tier),scale=HOUSES[tier].scale;
+    const yard=new THREE.Mesh(new THREE.PlaneGeometry(lot.width/scale,lot.depth/scale),new THREE.MeshStandardMaterial({color:'#a79b74',roughness:1}));yard.rotation.x=-Math.PI/2;yard.rotation.z=-(this.session.house?.rotation??0)*Math.PI/2;yard.position.y=.015;yard.receiveShadow=true;yard.name='private-courtyard';house.add(yard);
+    const sprite=landmarkSprite(orientedBuildingArt('house_'+HOUSES[tier].blueprint,this.session.house?.rotation),houseExteriorWidth(1));
+    attachGroundedBuilding(sprite,'house_'+HOUSES[tier].blueprint,houseExteriorWidth(1),this.session.house?.rotation??0,{width:houseExteriorWidth(1),depth:houseExteriorWidth(1)*.7});
+    sprite.name='painted-house';house.add(sprite);const f=buildingFacing(this.session.house?.rotation),step=new THREE.Mesh(new THREE.BoxGeometry(1.3,.12,.7),new THREE.MeshStandardMaterial({color:'#c2b18b'}));const doorOffset=houseDoorOffset(tier)/scale;step.position.set(f.x*doorOffset,.07,f.z*doorOffset);step.rotation.y=(this.session.house?.rotation??0)*Math.PI/2;house.add(step);
     this.root.add(house); return house;
   }
   private disposeGroup(root: THREE.Object3D): void {
     root.traverse(obj => {if (obj instanceof THREE.Mesh) {obj.geometry.dispose(); for (const mat of Array.isArray(obj.material) ? obj.material : [obj.material]) if (!mat.userData.shared) mat.dispose();}});
   }
   update(dt: number, player: ExplorerCharacter, camera: THREE.Camera, effects: ActionEffects, camCtrl: WorldCameraController, feedbackDt=dt): void {
-    this.spawnCamera=camera;
+    if(this.paused&&this.realmPanel.open&&!this.session.dead)player.advanceWorkAnimation(feedbackDt);
+    this.spawnCamera=camera;if(this.paused||!this.building&&!this.arrangingInterior)this.updateBuildPreview(null);
     const levelBefore=this.session.survival.progress.level;
     if(this.cave.active&&!this.paused){const pos=player.root.position,moved=this.lastCavePoint?Math.hypot(pos.x-this.lastCavePoint.x,pos.z-this.lastCavePoint.z)>.005:false;this.lastCavePoint={x:pos.x,y:pos.y,z:pos.z};this.caveNoise=Math.max(0,this.caveNoise-dt);this.cave.fauna.update(dt,pos,this.caveNoise>0?1.4:moved?(player.isSprinting?1:.35):0,this.session.torchRemaining>0,(n,species)=>{this.session.hurtInCave(n,pos,species);});if(this.batSwing){this.batSwing.remaining-=dt;if(this.batSwing.remaining<=0){const a=this.cave.fauna.animals.get(this.batSwing.id),weapon=this.session.survival.selected===1?this.session.survival.weaponItem?.uid:undefined;if(a&&weapon===this.batSwing.weapon&&Math.hypot(a.x-pos.x,a.z-pos.z)<4){const hit=this.cave.fauna.hit(a.id,this.session.survival.attack);this.session.survival.wearWeapon(0);this.caveNoise=1.4;if(hit?.dead){this.session.survival.gainXp(Math.round(18*ringAt(this.cave.door.x,this.cave.door.z).hp));this.session.loot.spawn(hit.drops,{...a,y:this.cave.terrain.heightAt(a.x,a.z)},this.cave.spaceId);this.context.toast(ANIMALS[a.species].name+' đã hạ · vật liệu rơi · đến gần hoặc R để nhặt.');}else this.context.toast('Đã đánh trúng '+ANIMALS[a.species].name.toLowerCase()+'.');this.cave.save(player);this.context.save();}this.batSwing=null;}}}else{this.lastCavePoint=null;this.batSwing=null;}
     this.chapterCave.update(player.root.position,camera,this.paused?0:dt);
@@ -601,6 +637,11 @@ export class AdventureController {
     if(!travelUI.hidden&&this.travelHeld&&this.session.waystones.cooldown<=0){const p=player.root.position;if(this.travelProgress===0){this.travelPosition={x:p.x,z:p.z};this.travelOrigin=stone!.id;}if(this.travelOrigin!==stone!.id||Math.hypot(p.x-this.travelPosition.x,p.z-this.travelPosition.z)>.3||this.session.acting){this.travelHeld=false;this.travelProgress=0;}else{this.travelProgress+=dt;if(this.travelProgress>=3){const target=this.session.waystones.travel(stone!,select.value);if(target){this.magicView.departure(p);player.placeAt(target.x,target.z+3.4,this.field);this.magicView.arrival(player.root.position);this.session.position=[target.x,target.z+3.4];this.destination=null;this.context.toast('Đã dịch chuyển · hồi chiêu 180 giây.');this.context.save();}this.travelHeld=false;this.travelProgress=0;}}}else this.travelProgress=0;
     put('waystone-hold',this.session.waystones.cooldown>0?'Hồi chiêu '+Math.ceil(this.session.waystones.cooldown)+'s':this.travelProgress>0?'Dịch chuyển '+Math.floor(this.travelProgress/3*100)+'%':'Giữ T hoặc giữ nút · 3 giây');
     this.cave.setChapterDoor(damCaveDoor(this.session.chapter.damChoice,this.session.worldGeneration));this.realmWorld.sync(player.root.position,camera,dt);
+    if(!this.villageSpawnChecked&&this.started&&!this.paused&&!this.indoors&&!this.cave.active&&!this.session.story.dream.active&&this.realmWorld.streetAccess.total>0&&Math.hypot(player.root.position.x+80,player.root.position.z)<105){
+      this.villageSpawnChecked=true;const p=player.root.position,barriers=this.realmWorld.colliders(),publicBlocked=(x:number,z:number)=>barriers.some(c=>Math.hypot(x-c.x,z-c.z)<c.radius+.35),safe=villageSafePosition({x:p.x,y:this.field.heightAt(p.x,p.z),z:p.z},publicBlocked,(x,z)=>this.field.heightAt(x,z),(x,z)=>this.field.waterLevelAt(x,z),(x,z)=>this.world.blocked(x,z,.4),q=>this.session.communityRoads.contains(q));
+      if(safe){player.placeAt(safe.x,safe.z,this.field);this.session.position=[safe.x,safe.z];this.destination=null;this.context.toast('Đã đưa bạn ra lối đi an toàn sau khi cập nhật quy hoạch Bến Lau.');this.context.save();}
+    }
+
     if(this.session.story.dream.active&&!this.memoryShown){const d=this.session.story.dream;player.placeAt(d.local[0],d.local[1],this.memory.terrain);this.destination=null;}this.memoryShown=this.session.story.dream.active;this.memory.update(camera);
     if(this.reflectionRequested){camCtrl.inspectReflection();this.reflectionRequested=false;}
     for(const event of this.session.chapter.spellEvents)this.audio.spell(event.id);
@@ -646,6 +687,7 @@ export class AdventureController {
       const label=lost?'Tàn Lửa mất phương hướng':target.name;
       if(this.compassText.textContent!==label)this.compassText.textContent=label;
     }
+    this.townHud.update(dt,this.started&&!this.paused&&!this.session.dead&&!this.cave.active&&!this.session.story.dream.active);
     this.beesView.update(this.paused?0:dt,player.root.position,camera);this.storyWorld.update(player.root.position,this.paused?0:dt,!this.indoors,this.session.story.hasEmber,this.session.survival.hour,camera,player.speed);this.storyUI.update();document.getElementById('chapter-spells-toggle')!.hidden=!this.session.story.hasEmber;const chapterNotices=this.session.chapter.notices.splice(0);if(chapterNotices.length)this.context.toast(chapterNotices.join(' · '));
     this.session.caveActive=this.cave.active;this.session.caveSpace=this.cave.spaceId;this.cave.sync(player.root.position);this.cave.faceCamera(camera);this.root.visible=true;this.cave.root.visible=this.cave.active;this.cave.portal.visible=!this.indoors;
     if (!this.paused) {this.session.survival.clockRate=gameSettings.dayRate;this.session.update(dt, player.root.position, this.world, player.isSprinting,player.isSwimming);if(!this.indoors){const before=Math.floor(this.session.exploration.cells.size/32);this.session.exploration.reveal(player.root.position.x,player.root.position.z);this.session.survival.gainXp((Math.floor(this.session.exploration.cells.size/32)-before)*2);} }
@@ -668,11 +710,13 @@ export class AdventureController {
       biome,night:hour>=19||hour<5,ruin:ruins,score,
       falls:{distance:Math.hypot(soundPoint.x-348,soundPoint.z+232),reverse:hour>=18&&hour<18.5},floatingDistance:Math.hypot(soundPoint.x-232,soundPoint.z+314),
     });
+    this.audio.streetPerformance(this.realmWorld.streetPerformanceTime,Math.hypot(player.root.position.x+89,player.root.position.z-5),this.paused||this.indoors||this.cave.active);
     this.sites.sync(player.root.position,this.indoors);
     this.projectileView.root.visible=!this.indoors;
     if(this.projectileView.root.visible)this.projectileView.update(this.session.projectiles.arrows,camera,this.paused?0:dt);
+    const ranchAnimals=this.session.husbandry.visualAnimals(this.session.survival.elapsed,this.session.survival.day,(x,z)=>this.field.heightAt(x,z));for(const [id,a]of this.session.villageAgriculture.husbandry.visualAnimals(this.session.survival.elapsed,this.session.survival.day,(x,z)=>this.field.heightAt(x,z)))ranchAnimals.set('community:'+id,{...a,id:'community:'+id});this.ranchView.update(ranchAnimals,camera,!this.indoors&&!this.cave.active);
     this.wildlifeView.update(this.session.wildlife.animals,camera,!this.indoors,
-      fullMoonNight(this.session.survival.day,this.session.survival.hour));
+      fullMoonNight(this.session.survival.day,this.session.survival.hour),this.session.survival.hour);
     this.farmView.update(this.session.farm.plots.values(),camera,!this.indoors,dt);const fc=document.querySelector<HTMLElement>('.farm-controls');if(fc)fc.hidden=this.paused||this.indoors;
     if(!this.paused&&!this.session.dead){const collected=this.session.autoPickup(player.root.position);for(const item of collected){this.groundView.collect(item.id);this.pickupBatch.set(item.name,(this.pickupBatch.get(item.name)??0)+item.amount);}if(collected.length&&!this.pickupWait){this.pickupWait=.6;this.audio.impact('pickup');}
       if(this.pickupWait>0){this.pickupWait-=dt;if(this.pickupWait<=0){const feed=$('pickup-feed');feed.textContent=[...this.pickupBatch].map(([name,n])=>'+'+n+' '+name).join(' · ');feed.hidden=false;this.pickupBatch.clear();this.pickupShow=2.4;this.context.save();}}
@@ -719,7 +763,7 @@ export class AdventureController {
     }
     put('pickup-item', label);
     player.equippedWeapon = this.session.survival.weaponVisual;
-    player.movementFactor = this.session.survival.moveFactor*(this.session.chapter.mudRemaining>0?.6:this.session.chapter.marshFooting&&!player.isSwimming?.7:1);
+    player.movementFactor = this.session.survival.moveFactor*(player.grounded&&!player.isSwimming?this.session.roadMoveFactor(player.root.position):1)*(this.session.chapter.mudRemaining>0?.6:this.session.chapter.marshFooting&&!player.isSwimming?.7:1);
     player.swimExhausted=this.session.survival.stamina<=1;
     for (const event of this.session.drainEvents()) {
       this.context.toast(event.text);this.audio.impact(event.type);
@@ -756,20 +800,26 @@ export class AdventureController {
       if (view.ring.visible) {view.ring.position.set(mob.aimX - mob.x, 0.06, mob.aimZ - mob.z); view.ring.scale.setScalar(0.5 + (1 - Math.max(0, mob.timer) / 0.6) * 0.5);}
     }
     for (const [id, view] of this.mobViews) if (!this.session.creatures.has(id)) {this.root.remove(view.root); this.disposeGroup(view.root); this.mobViews.delete(id);this.pushOffsets.delete(id);}
-    if (this.houseView && this.houseTier !== this.session.activeHomestead.tier) {this.root.remove(this.houseView); this.disposeGroup(this.houseView); this.houseView = null;}
-    if (this.session.house && !this.houseView) {this.houseView = this.createHouse(this.session.house); this.houseTier = this.session.activeHomestead.tier; this.houseView.scale.setScalar(HOUSES[this.houseTier as 1 | 2 | 3].scale);}
-    if (this.houseView) {this.houseView.visible = !this.indoors;const painted=this.houseView.getObjectByName('painted-house');if(painted)camera.getWorldQuaternion(painted.quaternion);}
+    const houseKey=this.session.house?JSON.stringify([this.session.house.x,this.session.house.y,this.session.house.z,this.session.house.rotation??0,this.session.homestead.tier]):'';
+    if (this.houseView && this.houseRenderKey !== houseKey) {this.root.remove(this.houseView); this.disposeGroup(this.houseView); this.houseView = null;}
+    if (this.session.house && !this.houseView) {this.houseView = this.createHouse(this.session.house);this.houseRenderKey=houseKey; this.houseTier = this.session.homestead.tier; this.houseView.scale.setScalar(HOUSES[this.houseTier as 1 | 2 | 3 | 4].scale);}
+    if (this.houseView) {this.houseView.visible = !this.indoors;const painted=this.houseView.getObjectByName('painted-house');if(painted instanceof THREE.Mesh&&!updateGroundedBuilding(painted,camera))camera.getWorldQuaternion(painted.quaternion);}
     this.homeMarker.visible = !this.indoors;
     this.interior.sync();
-    const fenceSig=this.session.structures.filter(o=>o.kind==="fence").map(o=>o.id+":"+o.x+":"+o.z).join("|");if(this.fenceSignature!==fenceSig){this.fenceSignature=fenceSig;for(const [id,view]of this.structureViews)if(view.userData.fence){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}}
+    this.constructionView.update(this.session.construction.projects.values(),camera,!this.indoors&&!this.cave.active);
+    const fenceSig=this.session.structures.filter(o=>o.kind==="fence"||o.kind==="pen_gate"||o.kind==="irrigation_canal").map(o=>o.id+":"+o.x+":"+o.y+":"+o.z+":"+o.rotation+":"+o.gateOpen).join("|");if(this.fenceSignature!==fenceSig){this.fenceSignature=fenceSig;for(const [id,view]of this.structureViews)if(view.userData.fence){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}}
+    for(const [id,view]of this.structureViews){const item=this.session.structures.find(s=>s.id===id);if(item&&view.userData.structureArtKey!==item.kind+':'+rotationQuarter(item.rotation)){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}}
     for (const structure of this.session.structures) if (!this.structureViews.has(structure.id)) {
       const group = new THREE.Group(); group.position.set(structure.x, structure.y, structure.z);
       const block = (w: number, h: number, d: number, color: string, x: number, y: number, z: number) => {const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color, roughness: 1})); mesh.position.set(x, y, z); mesh.castShadow = true; group.add(mesh);};
       const customStation=['glass_furnace','glass_bench','tanning_rack'].includes(structure.kind);
-      const art=customStation?null:redrawnProp('furn_'+structure.kind);
-      if(structure.kind==="fence"){group.userData.fence=true;group.add(fenceForStructures(this.session.structures,structure));}
+      const art=customStation?null:redrawnProp('furn_'+structure.kind,structure.rotation);
+      if(isPlayerBridge(structure.kind))group.add(buildPlayerBridge(structure.kind,structure.rotation));
+      else if(structure.kind==="pen_gate"){group.userData.fence=true;group.add(buildPenGate(structure.gateOpen,structure.rotation));}
+      else if(structure.kind==="fence"){group.userData.fence=true;group.add(fenceForStructures(this.session.structures,structure));}
+      else if(structure.kind==='irrigation_canal'){group.userData.fence=true;group.add(buildIrrigationChannel(this.session.structures,structure));}
       else if(structure.kind==="stone_path")group.add(buildPavers([-.5,.5].flatMap(x=>[-.5,.5].map(z=>({x,y:0,z}))),this.field.seed^Math.floor(structure.x*31+structure.z)));
-      else if(art){const extent=furnitureExtent(structure.kind),g=new THREE.PlaneGeometry(extent,extent);g.translate(0,extent/2,0);const painted=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));painted.layers.set(SPRITE_LIGHT_LAYER);painted.name='painted-station';painted.userData.stationId=structure.id;group.add(painted);}
+      else if(art){const extent=furnitureExtent(structure.kind),definition=architectureFor(structure.kind),metadata=definition?(FARM_BUILDING_ART[definition.art]??ORIGIN_LIFE_ART[definition.art]):undefined,height=metadata?extent*metadata.height/metadata.width:extent,g=new THREE.PlaneGeometry(extent,height);g.translate(0,((metadata?.foot??1)-.5)*height,0);const painted=new THREE.Mesh(g,createLitSpriteMaterial(art.map,art.normalMap));painted.layers.set(SPRITE_LIGHT_LAYER);painted.name='painted-station';painted.userData.stationId=structure.id;if(structure.kind==='lamp_post'&&art.glowMap)setupCivicLamp(painted.material as THREE.MeshStandardMaterial,art.glowMap);if(metadata)(painted.material as THREE.MeshStandardMaterial).userData.spritePixelGrid=new THREE.Vector2(metadata.width,metadata.height);if(definition)attachGroundedBuilding(painted,definition.art,extent,structure.rotation??0,{width:definition.width,depth:definition.depth});group.add(painted);}
       else if (structure.kind === 'glass_furnace') {
         block(1.9,.75,1.65,'#7d7771',0,.42,0);block(1.35,1.65,1.15,'#9b6b4e',0,1.42,-.05);block(.7,.22,.08,'#77d5d1',0,1.52,.58);block(.55,.85,.12,'#332b2d',0,1.05,.62);const light=new THREE.PointLight('#8fe8df',4.5,8);light.layers.enable(SPRITE_LIGHT_LAYER);light.position.y=1.5;group.add(light);
       } else if (structure.kind === 'glass_bench') {
@@ -789,21 +839,21 @@ export class AdventureController {
         const light = new THREE.PointLight('#ffb957', 4, 10); light.layers.enable(SPRITE_LIGHT_LAYER); light.position.y = 1.4; group.add(light);
       }
       for(const child of group.children)child.userData.stationId=structure.id;
-      this.root.add(group); this.structureViews.set(structure.id, group);
+      group.userData.structureArtKey=structure.kind+':'+rotationQuarter(structure.rotation);this.root.add(group); this.structureViews.set(structure.id, group);
     }
-    for(const [id,view]of this.structureViews){const item=this.session.structures.find(o=>o.id===id);if(!item){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}else view.position.set(item.x,item.y,item.z);}
-    for (const group of this.structureViews.values()){group.visible=!this.indoors;const sprite=group.getObjectByName('painted-station');if(sprite)camera.getWorldQuaternion(sprite.quaternion);}
+    for(const [id,view]of this.structureViews){const item=this.session.structures.find(o=>o.id===id);if(!item){this.disposeGroup(view);view.removeFromParent();this.structureViews.delete(id);}else{view.position.set(item.x,item.y,item.z);if(item.kind==='irrigation_canal')updateIrrigationChannel(view,item.storage?.clean_water??0,this.session.survival.elapsed);}}
+    for (const group of this.structureViews.values()){group.visible=!this.indoors;const sprite=group.getObjectByName('painted-station');if(sprite instanceof THREE.Mesh&&!updateGroundedBuilding(sprite,camera))camera.getWorldQuaternion(sprite.quaternion);}
     if (this.session.house) this.homeMarker.position.set(this.session.house.x, this.session.house.y + 0.04, this.session.house.z);
-    const controls=document.querySelector<HTMLElement>('.arrange-controls');if(controls){controls.hidden=this.paused||this.cave.active||!!this.session.fishing.cast;const pack=controls.querySelector<HTMLButtonElement>('#pack-furniture')!,label=controls.querySelector('span')!;pack.hidden=!this.arranging||!this.selectedFurniture;label.hidden=!this.arranging;const arrangeLabel=this.selectedFurniture?'Chọn ô mới để di chuyển':'Chọn đồ đã đặt';if(label.textContent!==arrangeLabel)label.textContent=arrangeLabel;}
-    this.lamps.update([...this.realmWorld.lamps,...this.session.structures.filter(o=>['lamp_post','firefly_jar'].includes(o.kind)).map(o=>({...o,id:o.id}))],player.root.position,this.session.survival.hour,!this.indoors,1+(this.session.torchRemaining>0?1:0),this.session.torchRemaining>0?player.root.position:undefined);
+    const controls=document.querySelector<HTMLElement>('.arrange-controls');if(controls){controls.hidden=this.paused||this.cave.active||!!this.session.fishing.cast;const pack=controls.querySelector<HTMLButtonElement>('#pack-furniture')!,label=controls.querySelector('span')!;pack.hidden=!this.arranging||!this.selectedFurniture;const rotate=controls.querySelector<HTMLButtonElement>('#rotate-furniture');if(rotate)rotate.hidden=pack.hidden;label.hidden=!this.arranging;const selected=this.session.structures.find(b=>b.id===this.selectedFurniture),condition=selected&&!this.indoors?structureCondition(selected):100;pack.textContent=condition<100?'Dỡ · thu hồi vật liệu':'Thu vào túi';const arrangeLabel=this.selectedFurniture?'Chọn ô mới để di chuyển'+(condition<100?' · Độ bền '+Math.round(condition)+'% · T → Xây dựng để sửa':''):'Chọn đồ đã đặt';if(label.textContent!==arrangeLabel)label.textContent=arrangeLabel;}
+    this.lamps.update([...this.realmWorld.lamps,...[...this.session.staffedTowers,...this.session.publicStaffedTowers].map(t=>({...t,id:t.id+':watch-lamp'})),...this.session.structures.filter(o=>['lamp_post','firefly_jar'].includes(o.kind)).map(o=>({...o,id:o.id}))],player.root.position,this.session.survival.hour,!this.indoors,1+(this.session.torchRemaining>0?1:0),this.session.torchRemaining>0?player.root.position:undefined);
     if(this.debug){let readout=document.getElementById('scene-diagnostics');if(!readout){readout=document.createElement('output');readout.id='scene-diagnostics';document.querySelector('#adventure-menu .menu-card')!.append(readout);}const lamps=this.realmWorld.lamps.length+this.session.structures.filter(o=>o.kind==='lamp_post').length;readout.textContent='Cột đèn: '+this.lamps.activeLights+' thật / '+lamps+' vệt sáng · Tổng đèn ngoài trời đang bật: '+(this.indoors?0:this.lamps.activeLights+1+(this.session.torchRemaining>0?1:0))+'/4 · Slime trong công trình: '+[...this.session.creatures.values()].filter(m=>m.hp>0&&this.world.spawnAllowed?.(m.x,m.z)===false).length;}
-    this.stationArtTime+=dt;const activeStations=new Map<string,boolean>();for(const job of this.session.craftJobs)if(job.stationId&&job.space===this.session.itemSpace&&!this.session.craftBlocked(job)){const station=(job.kind==='gear'?GEAR[job.id as GearId]:PROCESSING[job.id as keyof typeof PROCESSING]).station;activeStations.set(job.stationId,HEAT_STATIONS.has(station as string));}for(const root of [this.root,this.interior.root,this.realmWorld.roomRoot])root.traverse(mesh=>{if(mesh instanceof THREE.Mesh&&mesh.userData.stationId)animateStationSprite(mesh,activeStations.has(mesh.userData.stationId),activeStations.get(mesh.userData.stationId)??false,this.stationArtTime,(()=>{const job=this.session.craftJobs.find(j=>j.stationId===mesh.userData.stationId);return job?1-job.remaining/((CATALOG_RECIPES as Record<string,{seconds:number}>)[job.id]?.seconds??15):0;})());});
+    this.stationArtTime+=dt;const activeStations=new Map<string,boolean>();for(const job of this.session.craftJobs)if(job.stationId&&job.space===this.session.itemSpace&&!this.session.craftBlocked(job)){const station=(job.kind==='gear'?GEAR[job.id as GearId]:PROCESSING[job.id as keyof typeof PROCESSING]).station;activeStations.set(job.stationId,HEAT_STATIONS.has(station as string));}for(const root of [this.root,this.interior.root,this.realmWorld.roomRoot])root.traverse(mesh=>{if(mesh instanceof THREE.Mesh&&mesh.userData.stationId&&(mesh.material as THREE.MeshStandardMaterial).userData.civicLamp)updateCivicLamp(mesh.material as THREE.MeshStandardMaterial,this.session.survival.hour);else if(mesh instanceof THREE.Mesh&&mesh.userData.stationId)animateStationSprite(mesh,activeStations.has(mesh.userData.stationId),activeStations.get(mesh.userData.stationId)??false,this.stationArtTime,(()=>{const job=this.session.craftJobs.find(j=>j.stationId===mesh.userData.stationId);return job?1-job.remaining/((CATALOG_RECIPES as Record<string,{seconds:number}>)[job.id]?.seconds??15):0;})());});
     if(this.session.survival.progress.level>levelBefore)this.context.toast("Lên cấp "+this.session.survival.progress.level+" · +1 điểm kỹ năng · I để phân bổ");
     this.renderHud(player.root.position);
   }
   private showDeathMenu(){
     this.deathShown=true;this.paused=true;this.building=false;this.destination=null;$('adventure-menu').hidden=false;
-    put('menu-title','Hành trình vẫn còn phía trước');put('menu-description','Nguyên nhân: '+(this.session.deathReason||'Kiệt sức trong lần chơi trước')+'. Hồi sinh tại '+(this.session.waystones.respawn?'trụ dịch chuyển đã chọn':this.session.house?'nhà đã xây':'đèn hiệu khởi đầu')+'. Túi đồ và công trình được giữ nguyên.');
+    put('menu-title','Hành trình vẫn còn phía trước');put('menu-description','Nguyên nhân: '+(this.session.deathReason||'Kiệt sức trong lần chơi trước')+'. Hồi sinh tại '+(this.session.waystones.respawn?'trụ dịch chuyển đã chọn':this.session.homeRespawn?'nhà thuộc sở hữu':'đèn hiệu khởi đầu')+'. Túi đồ và công trình được giữ nguyên.');
     put('play-adventure','Hồi sinh và tiếp tục · Enter');const test=$('play-test-mode');if(test)test.hidden=true;document.querySelector<HTMLElement>('.test-travel')?.setAttribute('hidden','');
   }
   private renderHud(position: Point): void {
@@ -851,7 +901,7 @@ export class AdventureController {
 
 
     put('build-house', this.building ? 'B · Hủy đặt' : 'B · Dựng chòi · cần bản vẽ');
-    put('build-hint', this.building ? `ĐẶT ${BUILDINGS[this.buildKind].name.toUpperCase()} · Chọn vùng xanh · B để hủy` : '');
+    put('build-hint', this.building ? `ĐẶT ${BUILDINGS[this.buildKind].name.toUpperCase()} · Hướng ${['Nam','Đông','Bắc','Tây'][this.buildRotation]} · R xoay · B hủy · ${this.buildPlacementStatus}` : '');
     const home = s.house ?? {x: 0, z: 0};
     const distance = Math.round(Math.hypot(position.x - home.x, position.z - home.z));
     put('location-label', this.indoors ? `${s.activeHomestead.layout.name} · Nội thất ${s.activeHomestead.layout.width} × ${s.activeHomestead.layout.depth} · G ở cửa để ra` : `${s.house ? 'Nhà' : 'Đèn hiệu'} cách ${distance} bước · Đã hạ ${s.kills} slime`);
@@ -868,5 +918,5 @@ export class AdventureController {
     if(this.cave.active){put('location-label',(this.cave.door.x===16&&this.cave.door.z===-8?'Hang Rễ Cổ':this.cave.door.x===420&&this.cave.door.z===-380?'Hang Tinh Thạch':this.cave.door.x===270&&this.cave.door.z===300?'Hang Sói':'Hang rừng')+' · G ở vạch sáng để ra');put('quest-text','Click hoặc WASD để đi; click quặng để khai thác, R để nhặt. Quay về vạch sáng để ra ngoài.');}
 
   }
-  dispose(): void {this.compass.remove();window.clearTimeout(this.spellTimer);this.memory.dispose();this.removeChapterTest();this.magicView.dispose();this.chapterCave.dispose();this.encounterView.dispose();this.chapterUI.dispose();document.getElementById('chapter-spells-toggle')?.remove();this.storyUI.dispose();this.field.platformHeightAt=undefined;this.field.waterLevelModifier=undefined;this.beesView.dispose();this.storyWorld.dispose();this.lamps.dispose();this.landmarks.dispose();$('waystone-travel')?.remove();this.fishingView.dispose();document.querySelector('.fishing-controls')?.remove();$('pickup-feed')?.remove();$('health-hint')?.remove();$('rot-hint')?.remove();$('tutorial-next')?.remove();document.querySelector('.arrange-controls')?.remove();this.farmView.dispose();document.querySelector('.farm-controls')?.remove();this.projectileView.dispose();this.audio.dispose();document.querySelector('.game-settings')?.remove();document.querySelector('.seed-info')?.remove();$('download-feedback')?.remove();document.querySelector('.test-travel')?.remove();this.sites.dispose();this.wildlifeView.dispose();this.caveFaunaView.dispose();this.caveHazards.dispose();this.cave.dispose();this.map.dispose();this.buttons.abort(); $('pickup-item')?.remove(); this.groundView.root.removeFromParent(); this.groundView.dispose(); this.realmWorld.dispose();this.realmPanel.dispose();document.getElementById('realm-toggle')?.remove();this.interior.dispose(); this.disposeGroup(this.root); this.root.removeFromParent();}
+  dispose(): void {this.townHud.dispose();this.constructionView.dispose();this.compass.remove();window.clearTimeout(this.spellTimer);this.memory.dispose();this.removeChapterTest();this.magicView.dispose();this.chapterCave.dispose();this.encounterView.dispose();this.chapterUI.dispose();document.getElementById('chapter-spells-toggle')?.remove();this.storyUI.dispose();this.field.platformHeightAt=undefined;this.field.waterLevelModifier=undefined;this.beesView.dispose();this.storyWorld.dispose();this.lamps.dispose();this.landmarks.dispose();$('waystone-travel')?.remove();this.fishingView.dispose();document.querySelector('.fishing-controls')?.remove();$('pickup-feed')?.remove();$('health-hint')?.remove();$('rot-hint')?.remove();$('tutorial-next')?.remove();document.querySelector('.arrange-controls')?.remove();this.farmView.dispose();document.querySelector('.farm-controls')?.remove();this.projectileView.dispose();this.audio.dispose();document.querySelector('.game-settings')?.remove();document.querySelector('.seed-info')?.remove();$('download-feedback')?.remove();document.querySelector('.test-travel')?.remove();this.sites.dispose();this.ranchView.dispose();this.wildlifeView.dispose();this.caveFaunaView.dispose();this.caveHazards.dispose();this.cave.dispose();this.map.dispose();this.buttons.abort(); $('pickup-item')?.remove(); this.groundView.root.removeFromParent(); this.groundView.dispose(); this.realmWorld.dispose();this.realmPanel.dispose();document.getElementById('realm-toggle')?.remove();this.interior.dispose(); this.disposeGroup(this.root); this.root.removeFromParent();}
 }

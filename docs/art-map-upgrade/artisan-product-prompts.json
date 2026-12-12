@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "deer-cheese",
+      "prompt": "Create a single isolated inventory icon for a fine small-pixel 2.5D forest village game, genuinely transparent background. Match supplied apothecary STYLE reference only: clean stepped edges, small deliberate pixel clusters, restrained 3-tone material shading, top-left lighting. Slight elevated 3/4 view. Centered with generous clear margin, no border, text, ground scene, blur, smooth rendering or large chunky voxels. Native160px icon intended. A small golden-cream rustic deer-milk cheese wheel on a very small simple wooden round serving board, one wedge cut and set alongside showing pale ivory interior. A few tiny irregular holes, thin muted gold rind, one restrained green herb sprig. Readable cheese silhouette, not bread or cake."
+    },
+    {
+      "id": "fine-linen",
+      "prompt": "Create a single isolated inventory icon for a fine small-pixel 2.5D forest village game, genuinely transparent background. Match supplied apothecary STYLE reference only: clean stepped edges, small deliberate pixel clusters, restrained 3-tone material shading, top-left lighting. Slight elevated 3/4 view. Centered with generous clear margin, no border, text, ground scene, blur, smooth rendering or large chunky voxels. Native160px icon intended. A neatly folded stack of premium natural ivory linen cloth, subtle pale oatmeal pixel weave, three visible folded layers with fine fringe at lower edge, tied with a narrow muted moss-green ribbon. A short flax stem placed across top corner, simple natural village textile, no ornate embroidery or magical effects. Readable cloth folds, not a book."
+    }
+  ]
+}

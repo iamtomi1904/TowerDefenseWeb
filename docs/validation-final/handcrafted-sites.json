@@ -3,7 +3,7 @@
   "chapterOne": true,
   "generationVersion": 2,
   "scope": "Terrain/foundations only; does not prove sprite colliders, swimming or interior access.",
-  "passed": true,
+  "passed": false,
   "rows": [
     {
       "code": "L01",
@@ -57,11 +57,11 @@
       "x": -80,
       "z": 0,
       "center": 1.7,
-      "flatSpan": 2.55,
+      "flatSpan": 0,
       "waterPercent": 0,
       "biome": "temperate",
       "streamEdge": 249.64751314754017,
-      "surfaceWaterDistance": 56.1426753904728,
+      "surfaceWaterDistance": 87.13208364316786,
       "nearestProcedural": {
         "id": "well:-1:-1",
         "distance": 100.01999800039991
@@ -217,26 +217,28 @@
         "id": "cave:208:-204",
         "distance": 44.72135954999579
       },
-      "edgeStep": 3.4,
-      "introducedEdgeStep": 1.7,
+      "edgeStep": 3.4000000000000004,
+      "introducedEdgeStep": 3.4000000000000004,
       "ring": 2,
       "exceptions": [],
-      "issues": []
+      "issues": [
+        "Nền tạo mép mới vượt hai bậc"
+      ]
     },
     {
       "code": "L11",
       "name": "Thác Tơ Bạc",
       "x": 348,
       "z": -232,
-      "center": 0,
-      "flatSpan": 4.25,
-      "waterPercent": 36.36363636363637,
-      "biome": "coast",
-      "streamEdge": 3.605640554061381,
-      "surfaceWaterDistance": 2,
+      "center": -1.7,
+      "flatSpan": 22.099999999999998,
+      "waterPercent": 22.094110314739794,
+      "biome": "temperate",
+      "streamEdge": -9.906094963855569,
+      "surfaceWaterDistance": 0,
       "nearestProcedural": {
-        "id": "cave:392:-248",
-        "distance": 46.8187996428785
+        "id": "cave:208:-204",
+        "distance": 142.772546380598
       },
       "edgeStep": 0,
       "introducedEdgeStep": 0,
@@ -357,7 +359,7 @@
       "center": 2.55,
       "flatSpan": 0,
       "waterPercent": 0,
-      "biome": "taiga",
+      "biome": "temperate",
       "streamEdge": 70.27172647799756,
       "surfaceWaterDistance": 55.78530272392541,
       "nearestProcedural": {

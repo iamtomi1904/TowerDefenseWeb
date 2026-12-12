@@ -33,15 +33,15 @@ export function silverFallsWater(field:TerrainField) {
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);
   geometry.computeVertexNormals();
-  const phase={value:0},fading={value:0};
+  const phase={value:0},fading={value:0},night={value:0};
   const material=new THREE.MeshBasicMaterial({color:'#6cbce0',side:THREE.DoubleSide,transparent:true,depthWrite:false});
   const detailGrid={value:new THREE.Vector2(Math.ceil(outside*16),Math.max(19,Math.ceil((surface-outlet)*4)))};
-  material.customProgramCacheKey=()=> 'silver-falls-calm-lake-v5';
+  material.customProgramCacheKey=()=> 'silver-falls-moon-lake-v8-night';
   material.onBeforeCompile=shader=>{
-    shader.uniforms.fallsPhase=phase;shader.uniforms.fallsFade=fading;shader.uniforms.fallsGrid=detailGrid;
+    shader.uniforms.fallsNight=night;shader.uniforms.fallsPhase=phase;shader.uniforms.fallsFade=fading;shader.uniforms.fallsGrid=detailGrid;
     shader.vertexShader='varying vec2 fallsUv;\n varying vec2 fallsWorld;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfallsUv=uv;fallsWorld=(modelMatrix*vec4(position,1.0)).xz;');
     shader.uniforms.silverLakeBounds={value:new THREE.Vector4(SILVER_LAKE.x,SILVER_LAKE.z,SILVER_LAKE.radiusX,SILVER_LAKE.radiusZ)};
-    shader.fragmentShader='varying vec2 fallsUv;\n varying vec2 fallsWorld;\n uniform vec4 silverLakeBounds;\nuniform float fallsPhase, fallsFade;\nuniform vec2 fallsGrid;\n'+shader.fragmentShader.replace('#include <color_fragment>',
+    shader.fragmentShader='varying vec2 fallsUv;\n varying vec2 fallsWorld;\n uniform vec4 silverLakeBounds;\nuniform float fallsPhase, fallsFade,fallsNight;\nuniform vec2 fallsGrid;\n'+shader.fragmentShader.replace('#include <color_fragment>',
       `#include <color_fragment>
       float lane=floor(fallsUv.x*fallsGrid.x);
       float cell=floor((fallsUv.y*fallsGrid.y-fallsPhase)+mod(lane*5.,17.));
@@ -53,14 +53,29 @@ export function silverFallsWater(field:TerrainField) {
       diffuseColor.rgb += vec3(.65,.74,.85)*glint*twinkle;
       float lakeRadius=length((fallsWorld-silverLakeBounds.xy)/silverLakeBounds.zw);
       float calmLake=1.0-step(1.0,lakeRadius);
-      vec3 stillWater=mix(vec3(.23,.52,.60),vec3(.34,.63,.67),step(.88,lakeRadius)*.35);
+      // Static pixel tones describe depth without introducing flowing lake patterns.
+      vec2 lakeCell=floor(fallsWorld*4.0);
+      float lakeGrain=fract(sin(dot(lakeCell,vec2(127.1,311.7)))*43758.5453);
+      float lakeShelf=step(.64,lakeRadius)*.22+step(.88,lakeRadius)*.35;
+      vec3 stillWater=mix(vec3(.08,.30,.38),vec3(.22,.48,.51),lakeShelf);
+      stillWater+=(step(.84,lakeGrain)-step(lakeGrain,.16))*.008;
+      // Quiet depth bands and broken silver shoreline reflections, no fast lake current.
+      float shore= smoothstep(.79,.99,lakeRadius);
+      float shoreLine=step(.92,lakeRadius)*step(lakeRadius,.98)*step(.44,lakeGrain);
+      float reflection=step(.965,sin(fallsWorld.y*2.7+sin(fallsWorld.x*.35)))*step(.90,lakeGrain);
+      stillWater+=vec3(.14,.18,.18)*shore+vec3(.20,.23,.22)*shoreLine;
+      stillWater+=vec3(.17,.20,.21)*reflection;
+      vec2 currentCell=floor(fallsWorld*8.)/8.;
+      float currentLine=step(.94,sin(currentCell.y*4.+sin(currentCell.x*.31)))*step(.62,sin(currentCell.x*.9-fallsPhase*.16));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.90,.92),currentLine*.3*(1.-calmLake));
       diffuseColor.rgb=mix(diffuseColor.rgb,stillWater,calmLake);
-      diffuseColor.a *= mix(mix(.91,.29,fallsFade),.90,calmLake);
+      diffuseColor.rgb+=vec3(.10,.15,.22)*calmLake*fallsNight;
+      diffuseColor.a *= mix(mix(.91,.29,fallsFade),.98,calmLake);
       `);
   };
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name='Silver Falls terrain water';mesh.renderOrder=2;
-  mesh.userData={card:true,ownedMaterial:true,fallsWater:{phase,fading}};
+  mesh.userData={card:true,ownedMaterial:true,fallsWater:{phase,fading,night}};
   return mesh;
 }
 

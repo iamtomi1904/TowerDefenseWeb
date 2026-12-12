@@ -1,3 +1,4 @@
+import {propVisualGroups} from './prop-visual-variants.ts';
 import {linkInstancedShadow,syncInstancedShadowBounds,updateInstancedShadowLight} from './instanced-shadows.ts';
 import {changedInstance} from './instance-upload.ts';
 import {enableGpuBillboard,setBillboardBasis} from './gpu-billboard.ts';
@@ -369,7 +370,8 @@ export class ChunkManager {
         if (rule.colliderRadius > 0) colliders.push({x: item.x, z: item.z, radius: rule.colliderRadius * item.scale});
       }
 
-      const visualKind=rule.kind==='nature_pine'&&this.field.biomeAt((cx+.5)*chunkWorldSize,(cz+.5)*chunkWorldSize).weights.taiga>.55?'nature_snow_pine':rule.kind;
+      for(const [visualKind,visualItems] of propVisualGroups(rule.kind,items,(x,z)=>this.field.biomeAt(x,z).weights.taiga)){
+      const items=visualItems;
       let batch:PropBatch|undefined;
       let batchKey=visualKind;
       if(this.field.preset.forestLandscape){
@@ -436,6 +438,7 @@ export class ChunkManager {
           harvested: false
         });
       }this.colliderCache=null;yield;
+      }
     }
 
     this.colliderCache=null;

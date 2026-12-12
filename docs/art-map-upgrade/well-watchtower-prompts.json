@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "styleReference": "docs/art-map-upgrade/style-reference.png",
+  "assets": [
+    {
+      "id": "village_watchtower",
+      "prompt": "Create ONE isolated forest-village game infrastructure asset as a transparent 2x2 rotation atlas. Use supplied apothecary as STYLE reference only: fine small-pixel art, crisp stepped edges, restrained 3-tone wood/stone, top-left light. Fixed elevated orthographic 3/4 camera. Four equal scale cells with whole object contained and clear transparent margins: top left front/right; top right back/right; bottom left back/left; bottom right front/left. Same design and geometry in all four views; rear has no duplicated front entrance. No text, labels, people, scenery, ground tile, big cast shadow, blur, smooth illustration or chunky voxel blocks. A tall timber village watchtower, square6by6 footprint, raised stone footings, heavy warm oak braced legs, two open levels, high observation deck with waist-high railing, dark moss-green shingle pyramidal roof. Narrow ladder on ONE side only, stable diagonally cross-braced posts, little bronze bell beneath roof and ONE unlit blue glass lantern at front deck rail. Refined weathered timber grain, iron bolts, subtle worn stone cracks. Upper deck large enough for one human guard, taller than a small cottage but not giant fortress. No guard or flag. Intended native320px per view."
+    },
+    {
+      "id": "village_stone_well",
+      "prompt": "Create ONE isolated forest-village game infrastructure asset as a transparent 2x2 rotation atlas. Use supplied apothecary as STYLE reference only: fine small-pixel art, crisp stepped edges, restrained 3-tone wood/stone, top-left light. Fixed elevated orthographic 3/4 camera. Four equal scale cells with whole object contained and clear transparent margins: top left front/right; top right back/right; bottom left back/left; bottom right front/left. Same design and geometry in all four views; rear has no duplicated front entrance. No text, labels, people, scenery, ground tile, big cast shadow, blur, smooth illustration or chunky voxel blocks. A practical low village water well, square4by4 footprint, round waist-high pale gray stone rim with irregular hand-laid masonry, clean dark teal water inside. Two warm oak posts support muted green shingle gable roof, horizontal wooden winch spindle with rope and one wooden bucket hung just above water. Small crank on ONE side, tiny timber latch on front, worn stones and sparse moss in stone joints. No plants outside, paving platform or surrounding ground. Same bucket/crank arrangement rotates coherently. Intended native256px per view."
+    }
+  ]
+}

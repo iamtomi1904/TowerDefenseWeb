@@ -1,5 +1,6 @@
 import {drawVillageCartography,drawMapSymbol,drawMapCompassAndScale,knownMapLandmarks,zoomMapAt} from './map-cartography.ts';
 import {mapRaster} from './map-raster.ts';
+import type {VillageMapBuilding} from './village-map-buildings.ts';
 import {WOLF_CAVE_DOOR} from './chapter-cave-layout.ts';
 import {SUMMIT_SIGHTINGS} from './chapter-gameplay.ts';
 import {handcraftedSite,HANDCRAFTED_SITES,LEYLINE_ROUTE} from './handcrafted-sites.ts';
@@ -18,6 +19,8 @@ export class ExpeditionMap {
   private refreshTerrain(){const key=JSON.stringify([this.session.worldGeneration,this.session.chapter.damChoice,this.field.foundations]);if(key!==this.worldKey){this.worldKey=key;this.mapEpoch++;this.tiles.clear();}}
   private span=192;private center={x:0,z:0};private pinList=document.createElement('div');private pinMode=false;
   private position={x:0,z:0};
+  private villageBuildings:VillageMapBuilding[]=[];
+  private rememberVillageBuildings(){const current=this.session.communityStructures.filter(b=>b.id.startsWith('public:')&&Math.hypot(b.x+80,b.z)<125);if(current.some(b=>b.kind==='town_hall')&&(current.length!==this.villageBuildings.length||current.some((b,i)=>{const old=this.villageBuildings[i];return !old||b.id!==old.id||b.x!==old.x||b.z!==old.z||b.rotation!==old.rotation;})))this.villageBuildings=current.map(({id,kind,x,z,rotation})=>({id,kind,x,z,rotation}));}
   private hunterLead=document.createElement('button');
   private summitSights=document.createElement('select');
   private landmarkIcons=new Image();
@@ -71,7 +74,7 @@ export class ExpeditionMap {
     this.canvas.addEventListener('contextmenu',e=>{e.preventDefault();place(e);});this.canvas.addEventListener('wheel',e=>{e.preventDefault();const r=this.canvas.getBoundingClientRect(),view=zoomMapAt(this.center,this.span,this.span*(e.deltaY>0?1.25:.8),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);this.span=view.span;this.center=view.center;this.draw();},{passive:false});
     this.canvas.tabIndex=0;this.canvas.addEventListener('keydown',e=>{const distance=this.span*.2;if(e.key==='ArrowLeft')this.center.x-=distance;else if(e.key==='ArrowRight')this.center.x+=distance;else if(e.key==='ArrowUp')this.center.z-=distance;else if(e.key==='ArrowDown')this.center.z+=distance;else if(e.key==='Home')this.center={...this.position};else if(['+','=','-'].includes(e.key))this.span=zoomMapAt(this.center,this.span,this.span*(e.key==='-'?1.25:.8),.5,.5).span;else return;e.preventDefault();this.draw();});
     this.canvas.width=this.canvas.height=512;this.canvas.setAttribute('role','img');this.canvas.setAttribute('aria-label','Bản đồ hướng Bắc ở trên; vùng chưa khám phá được che tối');
-    const legend=document.createElement('p');legend.textContent='Bắc ↑ · Xanh lục: rừng · Vàng nâu: đường/đất khô · Xám: núi/di tích · Tím: đầm · Trắng: thông tuyết · Nước tối dần theo độ sâu · Biểu tượng riêng cho 21 địa danh';
+    const legend=document.createElement('p');legend.textContent='Bắc ↑ · Xanh lục: rừng · Vàng nâu: đường/đất khô · Xám: núi/di tích · Tím: đầm · Trắng: thông tuyết · Nước tối dần theo độ sâu · Biểu tượng riêng cho địa danh và công trình làng: thị chính, chợ, thuốc, vũ khí, dụng cụ, hạt giống, nhà thờ và Hội thám hiểm';
     const hint=document.createElement('p');hint.textContent='Kéo hoặc phím mũi tên để di chuyển · Cuộn để phóng/thu tại con trỏ · Home về người chơi · Chuột phải hoặc nút Ghim để đánh dấu vùng đã biết. Bấm ghim bên dưới để xóa. Thế giới tạm dừng khi xem.';
     this.dialog.append(header,tools,this.canvas,this.caption,this.pinList,legend,hint);document.body.append(this.dialog);
     this.dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();this.close();});
@@ -80,7 +83,7 @@ export class ExpeditionMap {
   show(position:{x:number;z:number}){this.refreshTerrain();const start=performance.now();this.position={x:position.x,z:position.z};this.center={...this.position};const fresh=[...this.session.waystones.activated.values()].filter(s=>!this.shownWaystones.has(s.id));for(const s of fresh)this.shownWaystones.add(s.id);const nearest=fresh.sort((a,b)=>Math.hypot(a.x-position.x,a.z-position.z)-Math.hypot(b.x-position.x,b.z-position.z))[0];this.reveal=nearest?{x:nearest.x,z:nearest.z,start}:null;this.draw();this.caption.dataset.firstDrawMs=(performance.now()-start).toFixed(2);this.dialog.showModal();this.caption.dataset.openMs=(performance.now()-start).toFixed(2);if(this.reveal)this.animateReveal();}
   private animateReveal(){cancelAnimationFrame(this.revealFrame);const frame=()=>{if(!this.open||!this.reveal)return;this.draw();if(this.reveal)this.revealFrame=requestAnimationFrame(frame);};this.revealFrame=requestAnimationFrame(frame);}
   close(){cancelAnimationFrame(this.revealFrame);this.reveal=null;this.dialog.close();}
-  warm(position:{x:number;z:number}){this.refreshTerrain();
+  warm(position:{x:number;z:number}){this.rememberVillageBuildings();this.refreshTerrain();
     // Prepare the four possible initial viewport tiles while exploring, before opening the dialog.
     for(let rz=Math.floor((position.z-96)/512);rz<=Math.floor((position.z+96)/512);rz++)
       for(let rx=Math.floor((position.x-96)/512);rx<=Math.floor((position.x+96)/512);rx++)this.tile(rx,rz);
@@ -92,11 +95,11 @@ export class ExpeditionMap {
     else{const revision=region.revision;setTimeout(()=>{if(this.tiles.get(key)!==tile||tile!.revision!==revision)return;tile!.canvas.getContext('2d')!.putImageData(new ImageData(mapRaster(region.bits,rx,rz,this.field),64,64),0,0);if(this.open)this.draw();},0);}
     return tile.canvas;
   }
-  private draw(){const renderStart=performance.now();
+  private draw(){this.rememberVillageBuildings();const renderStart=performance.now();
     const ctx=this.canvas.getContext('2d')!,minX=this.center.x-this.span/2,minZ=this.center.z-this.span/2,scale=512/this.span;
     ctx.imageSmoothingEnabled=false;ctx.fillStyle='#111f20';ctx.fillRect(0,0,512,512);
     for(let rz=Math.floor(minZ/512);rz<=Math.floor((minZ+this.span)/512);rz++)for(let rx=Math.floor(minX/512);rx<=Math.floor((minX+this.span)/512);rx++){const tile=this.tile(rx,rz);if(tile)ctx.drawImage(tile,(rx*512-minX)*scale,(rz*512-minZ)*scale,512*scale,512*scale);}
-    if(this.showPlaces)drawVillageCartography(ctx,minX,minZ,scale,(x,z)=>this.session.exploration.seen(x,z),this.session.realm.houses.values());
+    if(this.showPlaces)drawVillageCartography(ctx,minX,minZ,scale,(x,z)=>this.session.exploration.seen(x,z),this.session.realm.houses.values(),this.villageBuildings);
     if(this.showLey&&this.session.story.hasEmber){
       ctx.strokeStyle='#9ff3ec99';ctx.lineWidth=1.5;ctx.beginPath();
       for(let i=1;i<LEYLINE_ROUTE.length;i++){

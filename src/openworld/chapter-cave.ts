@@ -66,7 +66,7 @@ export class ChapterCave{
   const art=node.kind+(depleted?'_depleted':'');
   const part=naturalSceneryModel(node.kind,art,size);
   if(!part)return this.card(node.kind,node,size);
-  const mesh=new THREE.Mesh(part.geometry,part.material);
+  const mesh=new THREE.Mesh(part.geometry,part.material);mesh.layers.set(1);
   mesh.position.set(node.x,this.cave.terrain.heightAt(node.x,node.z),node.z);
   mesh.castShadow=mesh.receiveShadow=true;
   mesh.userData={volumeResource:true,resourceArt:art};this.cards.push(mesh);this.root.add(mesh);return mesh;

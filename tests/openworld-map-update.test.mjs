@@ -49,3 +49,11 @@ test('cartography keeps unknown pixels transparent and distinguishes real water 
  const flooded={...field,preset:field.preset,roadHeightAt:(x,z)=>x<8?-1:-5,waterLevelAt:()=>0};mask[0]=3;
  const depths=mapRaster(mask,0,0,flooded);assert.ok(depths[0]>depths[4]);assert.ok(depths[1]>depths[5]);
 });
+import {visibleVillageBuildings} from '../src/openworld/village-map-buildings.ts';
+test('village map signs follow relocated buildings and require exploration of the whole rotated footprint',()=>{
+ const moved={id:'public:tool_shop:moved',kind:'tool_shop',x:-60,z:10,rotation:1};
+ assert.equal(visibleVillageBuildings(()=>false,[moved]).length,0);
+ assert.equal(visibleVillageBuildings((x,z)=>Math.hypot(x+60,z-10)<2,[moved]).length,0);
+ const a=visibleVillageBuildings(()=>true,[moved])[0];assert.equal(a.x,-60);assert.equal(a.z,10);assert.equal(a.width,6);assert.equal(a.depth,8);assert.equal(a.symbol,'tools');
+ assert.equal(visibleVillageBuildings(()=>true,[{...moved,id:'owned:shop'},{...moved,x:1000}]).length,0);
+});

@@ -157,7 +157,7 @@
     },
     {
       "id": "nature_maple",
-      "source": "docs/art-map-upgrade/sources/nature_maple-family-25d.png",
+      "source": "docs/art-map-upgrade/sources/nature_maple-village-v2.png",
       "nativeGrid": [
         256,
         320
@@ -171,8 +171,8 @@
         320
       ],
       "generator": "imagegen built-in",
-      "prompt": "Create ONE replacement tree sprite for the SAME game as the references, copying the EXACT rendering language of the oak reference: dense SMALL layered pixel leaf clusters, irregular leafy edge, visible warm reddish-brown forked branches, dark teal-green undersides, upper-left yellow-green highlights, crisp stepped pixel outlines and three hard shades per material. Native 256x320 small-pixel detail. Reference1 is pharmacy approved pixel style, reference2 is the new oak for leaf/stroke consistency, reference3 is the OLD species identity only. Do NOT retain the old coarse blobs. Fixed dimetric 3/4 top-front view. Full upright tree including roots, bottom-center foot, safe margin, transparent background, no ground tile, shadow, text, glow, smooth illustration or low-poly rendering. MAPLE tree in autumn, same small leaf-cluster scale, branching, pixel linework and hard shading as the green oak. Serrated palmate maple leaf sprays, irregular spreading crown. Restrained warm copper-orange and brick-red foliage with golden upper-left tips and dark russet underside, avoid neon saturated red fireball.",
-      "description": "Đồng bộ lá nhỏ, thân phân nhánh và ánh sáng theo sồi mới."
+      "prompt": "Redraw the tree in reference 1 as ONE production game sprite. Reference 2 is the approved small-pixel rendering style. New mature MAPLE tree for a European fantasy village in a fixed 3/4 dimetric game. Change the silhouette substantially: broad spreading asymmetrical crown with 5-7 irregular branching leaf masses, a slightly leaning forked warm brown trunk and readable branch forks. Crown is wider across its shoulders, NOT pointed or egg-shaped. Show a few small air gaps between clusters and hanging branch tips. Many tiny palmate leaves grouped into readable layered sprays, not big repeated star-shaped leaf symbols covering the surface. Restrained autumn palette: muted honey amber and copper, touches of olive yellow-green, shaded umber and dark warm green undersides; very little scarlet. Crisp fine pixel art matching reference 2, hard stepped edges, three compact shades per material, upper-left light. Avoid neon orange, shiny red fireball, round balloon or conical topiary, smooth painting, low-poly facets. Single complete tree only, including modest roots, no ground tile, no cast shadow, no decorations or text. Upright composition on a 4:5 canvas, approximately 5% top margin, bottom-center root foot at 91% of canvas height with transparent margin below. Maintain the footprint and overall scale of reference 1. TRUE transparent background. Intended native detail around 256x320 pixels.",
+      "description": "Phong tán rộng phân cành, cụm lá thưa khoảng hở, sắc đồng và vàng mật dịu; dùng relief cố định giữ dáng."
     },
     {
       "id": "nature_fruit_tree",
@@ -620,6 +620,217 @@
       "prompt": "Redraw FIRST reference, an ancient natural crystal cave entrance sprite, in the fine small-pixel style of SECOND reference (pharmacy STYLE ONLY). Fixed 3/4 dimetric view, same dark arched cave opening with rough broken grey slate rock rim and clusters of violet lavender quartz crystals growing from the upper left and both sides, tiny moss tufts. Keep identity and centered bottom ground foot, but draw real fine stone strata, small chipped edges, short hairline fractures and finely faceted purple crystal details at approximately 640x640 native density. The dark opening remains unobstructed and clearly walkable, around one third of object width, faint teal depth far inside, no doorway or constructed columns. Natural ancient mystical cave, not a toy arch or low-poly blocks. 3 hard material shades, upper-left light, crisp square stepped outlines, no smooth painting/gradient/blur/noisy speckles. Complete isolated cave entrance fills about 85 percent frame width with safe margin, genuine transparent alpha background, no ground tile, scenery, characters, text, particles or external glow.",
       "description": "Bản địa danh nét nhỏ; giữ chân, góc nhìn và nhận diện vật liệu.",
       "glowMask": "amethyst"
+    },
+    {
+      "id": "nature_dead_tree_swamp",
+      "source": "docs/art-map-upgrade/sources/dead-swamp-tree-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/dead-swamp-tree-before-fine-25d.png",
+      "nativeGrid": [
+        512,
+        512
+      ],
+      "worldSize": [
+        512,
+        512
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as a fine-pixel isolated ancient dead swamp tree sprite for a fixed dimetric 2.5D game. SECOND reference is approved pixel STYLE ONLY. Preserve the tall slim twisted grey-brown dead trunk, spreading exposed roots at bottom center, irregular asymmetric bare branching crown with open gaps, sparse hanging olive moss. Same 3/4 view, upper-left light. Make detailed readable wood grain and narrow bark fissures, worn branch stubs, small root ridges, with real small pixels about 384x512 native density, restrained three hard shades per material. Root wood matches weathered grey-brown forest roots, not bleached white or orange. No leafy canopy, no face, no crystals or fantasy additions. Crisp stepped pixel outlines, no smooth painting, no gradients or blur, no noisy dithering. Full tree including branch tips and roots, safe transparent margin all around, genuinely transparent background, no ground tile, cast shadow, scenery, text or halo.",
+      "description": "Cây khô đầm lầy, vân gỗ nhỏ, cành trống rõ hình và rêu rủ thưa."
+    },
+    {
+      "id": "nature_giant_root_dry",
+      "source": "docs/art-map-upgrade/sources/nature_giant_root_dry-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/nature_giant_root_dry-before-fine-25d.png",
+      "nativeGrid": [
+        640,
+        320
+      ],
+      "worldSize": [
+        640,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference: one long low ancient dry exposed ROOT, NOT a whole tree or an arch. SECOND reference approved pixel STYLE ONLY. Preserve its horizontal silhouette, thicker curved left end, tapering irregular right end, small downward offshoots, fixed 3/4 dimetric view and bottom ground contact. Weathered muted grey-brown wood matching ancient forest roots, narrow winding bark grooves, small splits, worn ends, readable fine hard-edged pixel detail at about 640x320 native density. Upper-left lighting, 3 main wood shades, no huge block pixels, blur, gradients or noisy speckles. No leaves, moss carpet, crystals, magical symbols, additional roots or terrain tile. Full isolated root with safe transparent margin, genuine transparent background, no cast shadow, text or glow.",
+      "description": "Rễ cổ nét nhỏ; giữ nhận diện và tỷ lệ 2,5D."
+    },
+    {
+      "id": "nature_black_root",
+      "source": "docs/art-map-upgrade/sources/nature_black_root-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/nature_black_root-before-fine-25d.png",
+      "nativeGrid": [
+        384,
+        384
+      ],
+      "worldSize": [
+        384,
+        384
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as one corrupted BLACK ROOT clump for a fixed dimetric 2.5D pixel game. SECOND reference is approved pixel STYLE ONLY. Preserve the same short diagonal rising hooked root, broad spread of three or four grounded smaller roots and tiny stones at foot; NOT a whole tree or giant arch. Charcoal-purple weathered bark with readable fine narrow grain and splits, a few thin dark crimson-magenta resin seams running down it, sparse wet resin beads. Restrained charcoal and muted violet wood with small magenta accents, three hard material shades, upper-left light. Fine actual small pixels at about 384x384 native density, stepped crisp outlines, no smooth lowpoly render, blur, soft gradient or noisy dithering. Maintain same 3/4 angle, bottom-center foot, scale and identity. Full isolated sprite in transparent alpha with safe margin. No leafy crown, extra scenery, ground tile, skulls, characters, text, external glow or cast shadow.",
+      "description": "Rễ cổ nét nhỏ; giữ nhận diện và tỷ lệ 2,5D.",
+      "glowMask": "resin"
+    },
+    {
+      "id": "prop_cave_mouth_s",
+      "source": "docs/art-map-upgrade/sources/prop_cave_mouth_s-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/prop_cave_mouth_s-before-fine-25d.png",
+      "nativeGrid": [
+        384,
+        384
+      ],
+      "worldSize": [
+        384,
+        384
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as one cave entrance game sprite. SECOND reference is approved PIXEL STYLE ONLY. Fixed 3/4 dimetric camera, upper-left lighting, fine small square pixels, hard stepped contours and three hard shades per material matching approved pharmacy. Replace smooth cartoon/vector surfaces with readable fine stone chips, narrow mineral fractures, bark grooves and small separated moss leaves. Preserve original silhouette, viewing angle, proportions, centered ground foot and a clearly open dark walkable cave mouth. Full entrance with safe transparent margins, genuine alpha transparency; no floor tile, landscape, cast shadow, characters, text, UI, halo, blur, gradients or noisy speckles. SMALL variant: squat natural grey rock arch, one weathered grey-brown root winding across left side and top, small hanging moss tufts; unobstructed dark central opening. No pillars, crystals, mushrooms or additional structure. Density about384x384 pixels. Preserve its compact asymmetrical low shape.",
+      "description": "Miệng hang nét nhỏ, giữ tỷ lệ và dấu hiệu phân cấp."
+    },
+    {
+      "id": "prop_cave_mouth_m",
+      "source": "docs/art-map-upgrade/sources/prop_cave_mouth_m-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/prop_cave_mouth_m-before-fine-25d.png",
+      "nativeGrid": [
+        512,
+        384
+      ],
+      "worldSize": [
+        512,
+        384
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as one cave entrance game sprite. SECOND reference is approved PIXEL STYLE ONLY. Fixed 3/4 dimetric camera, upper-left lighting, fine small square pixels, hard stepped contours and three hard shades per material matching approved pharmacy. Replace smooth cartoon/vector surfaces with readable fine stone chips, narrow mineral fractures, bark grooves and small separated moss leaves. Preserve original silhouette, viewing angle, proportions, centered ground foot and a clearly open dark walkable cave mouth. Full entrance with safe transparent margins, genuine alpha transparency; no floor tile, landscape, cast shadow, characters, text, UI, halo, blur, gradients or noisy speckles. MEDIUM variant: wider tall irregular grey slate arch with a broken pointed rock summit; two short pale weathered standing stones flanking the opening, each retaining the simple engraved lozenge of original; tiny orange mushrooms by feet and sparse moss. Keep these original identifiers subtle, not glowing. Density about512x384 pixels. No cyan crystals or extra symbols, stairs or constructed doorway.",
+      "description": "Miệng hang nét nhỏ, giữ tỷ lệ và dấu hiệu phân cấp.",
+      "opaqueDarkRegion": [
+        0.32,
+        0.43,
+        0.68,
+        0.945
+      ]
+    },
+    {
+      "id": "prop_cave_mouth_l",
+      "source": "docs/art-map-upgrade/sources/prop_cave_mouth_l-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/prop_cave_mouth_l-before-fine-25d.png",
+      "nativeGrid": [
+        640,
+        512
+      ],
+      "worldSize": [
+        640,
+        512
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Redraw FIRST reference as one cave entrance game sprite. SECOND reference is approved PIXEL STYLE ONLY. Fixed 3/4 dimetric camera, upper-left lighting, fine small square pixels, hard stepped contours and three hard shades per material matching approved pharmacy. Replace smooth cartoon/vector surfaces with readable fine stone chips, narrow mineral fractures, bark grooves and small separated moss leaves. Preserve original silhouette, viewing angle, proportions, centered ground foot and a clearly open dark walkable cave mouth. Full entrance with safe transparent margins, genuine alpha transparency; no floor tile, landscape, cast shadow, characters, text, UI, halo, blur, gradients or noisy speckles. LARGE variant: broad natural blue-grey stone arch, several long teeth of rock inside upper rim, old twisting grey-brown roots across sides, sparse moss, four clusters of faceted luminous cyan quartz in exactly the same approximate places as original. Fine crystal face edges and stone fissures. Dark open central mouth remains broad and unobstructed. Density about640x512 pixels. Light belongs inside crystal facets, no outer halo, no extra constructed columns or symbols.",
+      "description": "Miệng hang nét nhỏ, giữ tỷ lệ và dấu hiệu phân cấp.",
+      "glowMask": "cyan",
+      "opaqueDarkRegion": [
+        0.32,
+        0.43,
+        0.68,
+        0.945
+      ]
+    },
+    {
+      "id": "nature_snow_pine",
+      "source": "docs/art-map-upgrade/sources/snow-pine-fine-25d.png",
+      "previousWorld": "docs/art-map-upgrade/revisions/snow-pine-before-fine-25d.png",
+      "nativeGrid": [
+        256,
+        320
+      ],
+      "worldSize": [
+        256,
+        320
+      ],
+      "iconSize": [
+        320,
+        320
+      ],
+      "generator": "imagegen built-in",
+      "prompt": "Create a SNOW-COVERED variant of the FIRST reference pine tree game sprite. Preserve its exact tall narrow silhouette, many irregular layered drooping needle sprays, visible reddish-brown trunk and exposed roots, fine small pixel rendering, upper-left light and fixed 3/4 dimetric view. SECOND reference is approved pixel style only. THIRD reference shows the intended snow identity only; do not copy its simplified coarse blobs. Settle fresh white snow in separated irregular soft-shaped but hard-pixel edged caps along upper branch surfaces, snow white highlights with pale ice-blue hard shadow tones, leaving substantial dark teal-green fine needles visible below each bough and in gaps. Snow should visibly cover each tier, not just a few dots, but never turn whole tree into stacked white cones. Keep same branch density and fine-pixel scale as FIRST reference, about 256x320 native pixels. Restrained three main shades per material, crisp stepped contours, no smooth rendering, gradients, blur, noisy speckles, glow, falling particles or extra objects. Full upright tree including roots with safe transparent margin all around, genuinely transparent background, bottom-center ground foot. No ground tile, snowy floor or cast shadow.",
+      "description": "Thông phủ tuyết cùng tầng nhánh/vân lá với thông rừng, tuyết đọng mặt trên từng tán."
+    },
+    {
+      "id": "nature_village_flower_rose",
+      "source": "docs/art-map-upgrade/sources/village_flower_rose.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-7db52c94-06d1-4879-9e9d-6f5ab7100472.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: a pink garden rose, vivid dusty pink petals #E0457B, one open layered flower head. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "nature_village_flower_violet",
+      "source": "docs/art-map-upgrade/sources/village_flower_violet.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-bc9dcfdf-03c3-4f3d-a9ed-bda4431f3d57.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: a violet garden crocus, purple petals #7A5CD6, one open cup-shaped flower head with tiny golden stamens. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
+    },
+    {
+      "id": "nature_village_flower_marigold",
+      "source": "docs/art-map-upgrade/sources/village_flower_marigold.png",
+      "generatedPath": "C:\\Users\\Admin\\.codex\\generated_images\\01a2119d-ece4-74e1-b2a7-588d128c3ecb\\exec-3f2cbb66-0f5a-4b44-b7be-43e896c66f87.png",
+      "generator": "imagegen built-in",
+      "prompt": "Production pixel-art game sprite: ONE small living flowering plant: an orange garden marigold, warm orange petals #F2A93B, one open scalloped flower head. One slender green stem and 3 restrained leaves, rooted at the bottom center. Clear readable large blossom, petals occupy roughly upper third of plant. Orthographic 3/4 top-front dimetric view for a medieval forest village. Fine crisp pixel clusters, hard stepped outlines, compact 3-tone material palette, light upper left, approximate 128x128 native pixel-art level. Match the reference's pixel edges and palette discipline only; do NOT draw a building, pot, soil, patch, multiple plants, background, shadows or text. Generous fully transparent margin, entire plant visible, isolated sprite. No glow, glitter, blur, gradients or illustration smoothing.",
+      "nativeGrid": [
+        128,
+        128
+      ],
+      "worldSize": [
+        128,
+        128
+      ],
+      "iconSize": [
+        192,
+        192
+      ]
     }
   ]
 }
