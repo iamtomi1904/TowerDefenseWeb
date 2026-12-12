@@ -3,10 +3,19 @@ namespace Fixcel25D {
  public sealed class PlayerTravelStep {public double x,z;public bool jump,arrived,failed;public MotionPoint target;}
  public sealed class SourcePlayerTravel {
  public MotionPoint? Destination{get;private set;}readonly SourceNavigationJobs jobs=new SourceNavigationJobs();List<NavPoint> route=new List<NavPoint>();string key="";double elapsed,jumpWait;
- public void Begin(MotionPoint point){Destination=point;elapsed=0;}
+ bool followingSurvey;
+ public void Begin(MotionPoint point){followingSurvey=false;Destination=point;elapsed=0;}
+ static string DestinationKey(string space,MotionPoint target)=>space+":"+SourceNumber.Fixed(target.x,2)+":"+SourceNumber.Fixed(target.z,2);
+ public void BeginRoute(MotionPoint target,List<NavPoint> points,string space){
+  Cancel();
+  Begin(target);
+  followingSurvey=true;
+  route.AddRange(points);
+  key=DestinationKey(space,target);
+ }
  public void Pause(){key="";jobs.Clear();}
  public void Cancel(){Destination=null;Pause();route.Clear();}
- public PlayerTravelStep Step(double dt,double inputX,double inputZ,double yaw,MotionPoint position,string space,NavWorld world,Func<double> now=null){var result=new PlayerTravelStep{x=inputX,z=inputZ};jumpWait=Math.Max(0,jumpWait-dt);if(inputX*inputX+inputZ*inputZ>.001)Cancel();if(!Destination.HasValue){Pause();return result;}if(dt<=0)return result;var target=Destination.Value;result.target=target;string next=space+":"+SourceNumber.Fixed(target.x,2)+":"+SourceNumber.Fixed(target.z,2);elapsed+=dt;if(next!=key){key=next;route.Clear();jobs.Request("player",key,new NavPoint(position.x,position.z),new NavPoint(target.x,target.z),world,2.15,4096);}if(jobs.Count>0){var ready=jobs.Step(1.25,now);if(ready.Count==0)return result;route=ready[0].route??new List<NavPoint>();if(route.Count==0&&WebMath.Hypot(target.x-position.x,target.z-position.z)>2.7){Cancel();result.failed=true;return result;}}while(route.Count>0&&WebMath.Hypot(route[0].x-position.x,route[0].z-position.z)<.4)route.RemoveAt(0);if(route.Count==0||elapsed>45){Destination=null;key="";result.arrived=WebMath.Hypot(target.x-position.x,target.z-position.z)<3;return result;}double dx=route[0].x-position.x,dz=route[0].z-position.z,angle=Math.Atan2(dx,dz)-yaw;result.x=Math.Sin(angle);result.z=Math.Cos(angle);double rise=world.heightAt(route[0].x,route[0].z)-position.y;if(rise>.35&&rise<=1.05&&WebMath.Hypot(dx,dz)<1.6&&jumpWait<=0){jumpWait=.9;result.jump=true;}return result;}
+ public PlayerTravelStep Step(double dt,double inputX,double inputZ,double yaw,MotionPoint position,string space,NavWorld world,Func<double> now=null){var result=new PlayerTravelStep{x=inputX,z=inputZ};jumpWait=Math.Max(0,jumpWait-dt);if(inputX*inputX+inputZ*inputZ>.001)Cancel();if(!Destination.HasValue){Pause();return result;}if(dt<=0)return result;var target=Destination.Value;result.target=target;string next=DestinationKey(space,target);elapsed+=dt;if(next!=key){key=next;route.Clear();jobs.Request("player",key,new NavPoint(position.x,position.z),new NavPoint(target.x,target.z),world,2.15,4096);}if(jobs.Count>0){var ready=jobs.Step(1.25,now);if(ready.Count==0)return result;route=ready[0].route??new List<NavPoint>();if(route.Count==0&&WebMath.Hypot(target.x-position.x,target.z-position.z)>2.7){Cancel();result.failed=true;return result;}}while(route.Count>0&&WebMath.Hypot(route[0].x-position.x,route[0].z-position.z)<.4){route.RemoveAt(0);if(followingSurvey)elapsed=0;}if(followingSurvey&&elapsed>5&&route.Count>0){Cancel();result.failed=true;return result;}if(route.Count==0||elapsed>45){Destination=null;key="";result.arrived=WebMath.Hypot(target.x-position.x,target.z-position.z)<3;return result;}double dx=route[0].x-position.x,dz=route[0].z-position.z,angle=Math.Atan2(dx,dz)-yaw;result.x=Math.Sin(angle);result.z=Math.Cos(angle);double rise=world.heightAt(route[0].x,route[0].z)-position.y;if(rise>.35&&rise<=1.05&&WebMath.Hypot(dx,dz)<1.6&&jumpWait<=0){jumpWait=.9;result.jump=true;}return result;}
  }
 }
 

@@ -116,7 +116,7 @@ namespace Fixcel25D {
   int surveyCell=-1;
   IReadOnlyList<CaveBlocker> surveyedWalls;
   void BeginCaveSurvey(){
-   showSurfaceInCave=false;
+   caveMapNotice=null;showSurfaceInCave=false;
    surveyCell=-1;
    exploredCave.Clear();
    caveRoute.Clear();
@@ -140,8 +140,13 @@ namespace Fixcel25D {
    // Flood only through open neighbours, so a thin wall hides the room beyond.
    TraceCave(layout,cell,exploredCave,caveRoute,walls,Movement.definition.colliderRadius);
   }
-  static void TraceCave(SourceCaveLayout layout,int cell,HashSet<int> known,HashSet<int> route,IReadOnlyList<CaveBlocker> walls=null,double radius=.42){
+  static void TraceCave(SourceCaveLayout layout,int cell,HashSet<int> known,HashSet<int> route,IReadOnlyList<CaveBlocker> walls=null,double radius=.42,int destination=-1,List<NavPoint> path=null){
    int n=layout.size,exit=CaveCell(n,layout.entry.x,layout.entry.z);
+   if(path!=null){
+    path.Clear();
+    if(!known.Contains(destination))return;
+    exit=destination;
+   }
    var queue=new Queue<int>();
    var parent=new Dictionary<int,int>();
    route.Clear();
@@ -155,7 +160,7 @@ namespace Fixcel25D {
      foreach(int offset in offsets){
       int next=here+offset;
       if(Math.Abs(next%n-here%n)>1||parent.ContainsKey(next)||!layout.Contains(next))continue;
-      if(depth>=3&&!known.Contains(next))continue;
+      if((path!=null||depth>=3)&&!known.Contains(next))continue;
       if(walls!=null&&walls.Count>0){
        double x=(here%n-n/2)*2+1,z=(here/n-n/2)*2+1;
        double dx=next%n-here%n,dz=next/n-here/n;
@@ -173,7 +178,28 @@ namespace Fixcel25D {
      }
     }
    }
-   if(parent.ContainsKey(exit))for(int k=exit;k>=0;k=parent[k])route.Add(k);
+   if(parent.ContainsKey(exit))for(int k=exit;k>=0;k=parent[k]){
+    route.Add(k);
+    if(path!=null)path.Add(new NavPoint((k%n-n/2)*2+1,(k/n-n/2)*2+1));
+   }
+   path?.Reverse();
+  }
+  string caveMapNotice;
+  void TravelToSurveyCell(int destination){
+   if(!InCave||State.health<=0)return;
+   var layout=CrystalCave.Layout;
+   var path=new List<NavPoint>();
+   TraceCave(layout,surveyCell,exploredCave,new HashSet<int>(),ActiveVaultWalls(),Movement.definition.colliderRadius,destination,path);
+   if(path.Count==0){caveMapNotice="Chọn ô đã khám phá có đường thông từ vị trí hiện tại.";return;}
+   var end=path[path.Count-1];
+   var target=new MotionPoint(end.x,CrystalCave.Floor.Height(end.x,end.z),end.z);
+   CancelClickTravel();
+   travelAction="survey";
+   travelNav=TravelWorld();
+   playerTravel.BeginRoute(target,path,CurrentLootSpace);
+   caveMapNotice=null;
+   Panel=false;
+   Say("Đang đi theo sơ đồ hang · dùng phím di chuyển để dừng.");
   }
   void DrawCaveSurvey(){
    var layout=CrystalCave.Layout;
@@ -181,7 +207,20 @@ namespace Fixcel25D {
    GUILayout.Label(name+" · "+exploredCave.Count+"/"+layout.Cells.Count+" ô đã khám phá",title);
    GUILayout.Label("Vàng · vị trí của bạn     Lam · cửa hang     Ngọc · đường về cửa     Cam · tương tác     Tím · tài nguyên     Trắng · đồ rơi",label);
    float side=Mathf.Clamp(Mathf.Min(Screen.width-100,Screen.height-360),120,550);
+   GUILayout.BeginHorizontal();
+   if(GUILayout.Button("Đi về cửa hang"))TravelToSurveyCell(CaveCell(layout.size,layout.entry.x,layout.entry.z));
+   if(travelAction=="survey"&&ClickTravelDestination.HasValue&&GUILayout.Button("Dừng đi"))CancelClickTravel();
+   GUILayout.Label(caveMapNotice??"Nhấp vào ô đã biết để đi tới.",label);
+   GUILayout.EndHorizontal();
    var rect=GUILayoutUtility.GetRect(side,side,GUILayout.ExpandWidth(true));
+   var mouse=Event.current;
+   if(mouse.type==EventType.MouseDown&&mouse.button==0&&rect.Contains(mouse.mousePosition)){
+    int size=layout.size;
+    var local=(mouse.mousePosition-rect.center)*size/Mathf.Min(rect.width,rect.height);
+    int x=Mathf.FloorToInt(local.x)+size/2,z=Mathf.FloorToInt(local.y)+size/2;
+    mouse.Use();
+    if(x>=0&&x<size&&z>=0&&z<size)TravelToSurveyCell(z*size+x);
+   }
    if(Event.current.type==EventType.Repaint){
     int n=layout.size;
     float unit=Mathf.Min(rect.width,rect.height)/n;
@@ -228,6 +267,10 @@ namespace Fixcel25D {
     var entry=layout.entry;
     int door=CaveCell(n,entry.x,entry.z);
     if(exploredCave.Contains(door))Tile(door,Color.cyan,1.65f);
+    if(travelAction=="survey"&&ClickTravelDestination.HasValue){
+     var goal=ClickTravelDestination.Value;
+     Mark(goal.x,goal.z,new Color(1,.36f,.56f),1.25f);
+    }
     if(surveyCell>=0)Tile(surveyCell,Color.yellow,1.12f);
     GUI.color=old;
    }
