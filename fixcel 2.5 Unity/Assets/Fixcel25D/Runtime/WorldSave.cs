@@ -7,6 +7,8 @@ namespace Fixcel25D {
  [Serializable]public class ResourceState {public string id;public int hits,readyDay;public bool chapterTime,natureTime,permanent;public double x,z;public float ready;}
  [Serializable]public class BuildingWear {public string id;public int condition,weatherWearDay;}
  [Serializable]public class WorldSave {
+  [NonSerialized] public string recoverySource;
+  [NonSerialized] public int recoverySlot=-1;
   public BuildingWear[] buildingWear;
   public CellarVisit cellarVisit;public HouseDoor[] dynamicHomes;public ConstructionSave construction;public PublicEconomySave publicEconomy;public RanchProductionSave privateRanch;public NatureHarvestCycle[] harvestCycles;public BeeSwarmSave beeSwarm;public TerrainForageDay[] terrainForaging;public MudPatch[] mudTrails;public double mudRemaining;public CreaturePopulationSave creaturePopulation;public int version=2,seed=20261125,day=1;public string hero="lam",name="Rừng Khởi Nguyên";public float x=2.4f,y,z=2.4f,hour=8,health=100,hunger=100,thirst=100,stamina=100,mana=50;
   public SettlementSave settlement;public RootGuardianSave rootGuardian;public RootLampsSave rootLamps;public MemoryDreamSave memoryDream;public RotSave rotEncounter;public PurifySave purifyPillars;public WaystonesSave waystones;public GateAnchor[] gateAnchors=Array.Empty<GateAnchor>();public OriginPlantSave originPlant;public GrowPlot[] growPlots=Array.Empty<GrowPlot>();public GrownPlotDay[] grownPlots=Array.Empty<GrownPlotDay>();public double fogExposure;public LeyBalanceSave leyBalance;
@@ -21,8 +23,41 @@ namespace Fixcel25D {
   const int CurrentVersion=2;
   public static string Root=>Path.Combine(Application.persistentDataPath,"Fixcel25D","worlds");
   public static string FileName(int slot){if(slot<0||slot>2)throw new ArgumentOutOfRangeException(nameof(slot));return Path.Combine(Root,"world-"+(slot+1)+".json");}
-  public static bool HasFiles(int slot){var p=FileName(slot);return File.Exists(p)||File.Exists(p+".bak")||File.Exists(p+".tmp");}
-  public static WorldSave Load(int slot){var p=FileName(slot);foreach(var f in new[]{p,p+".bak",p+".tmp"})try{if(!File.Exists(f))continue;var info=new FileInfo(f);if(info.Length<=0||info.Length>MaxSaveBytes){Debug.LogWarning("World save ignored because its size is outside the supported range: "+Path.GetFileName(f));continue;}var s=JsonUtility.FromJson<WorldSave>(File.ReadAllText(f));if(s==null)continue;if(!Migrate(s))continue;return s;}catch(Exception e){Debug.LogWarning(e.Message);}return null;}
+  public static bool HasFiles(int slot){
+   var p=FileName(slot);
+   return File.Exists(p)||File.Exists(p+".bak")||File.Exists(p+".tmp")||File.Exists(p+".pending");
+  }
+  static WorldSave ReadCandidate(string path,out bool newer){
+   newer=false;
+   try{
+    var info=new FileInfo(path);
+    if(!info.Exists||info.Length<=0||info.Length>MaxSaveBytes)return null;
+    var s=JsonUtility.FromJson<WorldSave>(File.ReadAllText(path));
+    if(s==null)return null;
+    newer=s.version>CurrentVersion;
+    if(!Migrate(s)||s.day<1||(s.seed!=20261125&&s.seed!=42&&s.seed!=701)||
+       (s.hero!="lam"&&s.hero!="phong")||!float.IsFinite(s.x)||!float.IsFinite(s.z)||!float.IsFinite(s.hour))return null;
+    return s;
+   }catch(Exception e){Debug.LogWarning(Path.GetFileName(path)+": "+e.Message);return null;}
+  }
+  public static WorldSave Load(int slot){
+   string path=FileName(slot);
+   var primary=ReadCandidate(path,out bool newer);
+   if(primary!=null||newer)return primary;
+   WorldSave best=null;
+   DateTime latest=DateTime.MinValue;
+   foreach(string suffix in new[]{".bak",".tmp",".pending"}){
+    var candidate=ReadCandidate(path+suffix,out _);
+    if(candidate==null)continue;
+    if(!DateTime.TryParse(candidate.savedAt,null,System.Globalization.DateTimeStyles.RoundtripKind,out var stamp))
+     stamp=DateTime.MinValue;
+    stamp=stamp.ToUniversalTime();
+    if(best!=null&&stamp<=latest)continue;
+    best=candidate;latest=stamp;
+    best.recoverySource=suffix;best.recoverySlot=slot;
+   }
+   return best;
+  }
   static bool Migrate(WorldSave s){
    // Early JSON saves can deserialize a missing version as zero; they use the v1 layout.
    if(s.version==0)s.version=1;
@@ -39,13 +74,31 @@ namespace Fixcel25D {
    if(s.questProgress!=null){if(s.questProgress.version==0)s.questProgress.version=1;if(s.questProgress.version!=1)return false;s.questProgress.events??=Array.Empty<string>();s.questProgress.completed??=Array.Empty<string>();s.questProgress.sideDone??=Array.Empty<string>();s.questProgress.shards??=Array.Empty<int>();}
    return s.version==CurrentVersion;
   }
-  public static bool Write(int slot,WorldSave save){if(slot<0)return false;try{Directory.CreateDirectory(Root);save.version=CurrentVersion;save.savedAt=DateTime.UtcNow.ToString("O");var json=JsonUtility.ToJson(save,true);var bytes=new UTF8Encoding(false).GetBytes(json);if(bytes.Length<=0||bytes.LongLength>MaxSaveBytes){Debug.LogError("World save refused because its serialized size is outside the supported range.");return false;}var file=FileName(slot);File.WriteAllBytes(file+".tmp",bytes);if(File.Exists(file))File.Replace(file+".tmp",file,file+".bak");else File.Move(file+".tmp",file);return true;}catch(Exception e){Debug.LogError("World save failed; the previous save was left in place when possible. "+e.Message);return false;}}
+  public static bool Write(int slot,WorldSave save){
+   if(slot<0||slot>2||save==null)return false;
+   string previous=save.savedAt;
+   bool committed=false;
+   try{
+    Directory.CreateDirectory(Root);
+    save.version=CurrentVersion;
+    save.savedAt=DateTime.UtcNow.ToString("O");
+    var bytes=new UTF8Encoding(false).GetBytes(JsonUtility.ToJson(save,true));
+    if(bytes.Length<=0||bytes.LongLength>MaxSaveBytes)return false;
+    string file=FileName(slot);
+    bool recovering=save.recoverySlot==slot&&!string.IsNullOrEmpty(save.recoverySource);
+    // Keep the only readable copy intact, even if the session came from a staging file.
+    string stage=file+(recovering&&save.recoverySource==".pending"?".tmp":".pending");
+    using(var stream=new FileStream(stage,FileMode.Create,FileAccess.Write,FileShare.None)){
+     stream.Write(bytes,0,bytes.Length);
+     stream.Flush(true);
+    }
+    if(File.Exists(file))File.Replace(stage,file,recovering?null:file+".bak");
+    else File.Move(stage,file);
+    committed=true;
+    save.recoverySource=null;save.recoverySlot=-1;
+    return true;
+   }catch(Exception e){Debug.LogError("World save failed: "+e.Message);return false;}
+   finally{if(!committed)save.savedAt=previous;}
+  }
  }
 }
-
-
-
-
-
-
-
