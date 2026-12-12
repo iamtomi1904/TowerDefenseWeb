@@ -1,0 +1,12 @@
+using System;using System.Collections.Generic;using static Fixcel25D.WorldGeneration.WorldMath;
+namespace Fixcel25D.WorldGeneration {
+ public sealed class NativeShorePlants {
+  readonly NativeForestGenerator forest;readonly NativeTerrainField field;readonly ForestNoise patch;readonly WorldCache<(int,int),GeneratedProp> cache=new WorldCache<(int,int),GeneratedProp>(40000);
+  public NativeShorePlants(NativeForestGenerator forest){this.forest=forest;field=forest.Terrain;patch=new ForestNoise(field.Seed^0x612b3);}
+  GeneratedProp Candidate(int gx,int gz){if(cache.TryGet((gx,gz),out var cached))return cached;var rng=new ForestRandom(unchecked(field.Seed^gx*83492791^gz*297121507^0x1377));double x=(gx+.2+rng.Next()*.6)*1.8,z=(gz+.2+rng.Next()*.6)*1.8;GeneratedProp result=null;var water=field.Watercourse(x,z);double bank=water.distance-water.width,cover=Smooth(.35,.64,.5+patch.Fbm(x*.045,z*.045,2)*.7);
+   if(Hypot(x,z)>24&&bank>-2&&bank<5&&rng.Next()<cover*.65*field.StoryVegetation(x,z)){var h=field.Habitat(x,z);var kinds=h.soil=="shallow_water"?new[]{"nature_water_grass"}:rng.Next()<.5?new[]{"nature_reed","nature_cattail"}:new[]{"nature_cattail","nature_reed"};string kind=Array.Find(kinds,k=>forest.Definition.Allows(k,h));if(kind!=null){double y=field.Height(x,z),r=.25;if(Math.Abs(field.Height(x+r,z)-y)<.08&&Math.Abs(field.Height(x-r,z)-y)<.08&&Math.Abs(field.Height(x,z+r)-y)<.08&&Math.Abs(field.Height(x,z-r)-y)<.08)result=new GeneratedProp{id=$"shore:{kind}:{gx}:{gz}",kind=kind,x=x,y=y-.04,z=z,scale=.72+rng.Next()*.30,rotY=rng.Next()*Math.PI*2,priority=rng.Next(),spacing=1.05};}}
+   cache.Set((gx,gz),result);return result;
+  }
+  public List<GeneratedProp> GenerateChunk(int cx,int cz,double size=28){double minX=cx*size,minZ=cz*size;var items=new List<GeneratedProp>();for(int z=(int)Math.Floor(minZ/1.8);z<=Math.Floor((minZ+size)/1.8);z++)for(int x=(int)Math.Floor(minX/1.8);x<=Math.Floor((minX+size)/1.8);x++){var p=Candidate(x,z);if(p==null||p.x<minX||p.x>=minX+size||p.z<minZ||p.z>=minZ+size||forest.HasCandidateNear(p.x,p.z,1.05))continue;bool loses=false;for(int dz=-1;dz<=1&&!loses;dz++)for(int dx=-1;dx<=1;dx++){if(dx==0&&dz==0)continue;var other=Candidate(x+dx,z+dz);if(other!=null&&(other.priority<p.priority||other.priority==p.priority&&string.CompareOrdinal(other.id,p.id)<0)&&Hypot(other.x-p.x,other.z-p.z)<1.05){loses=true;break;}}if(!loses){items.Add(p);if(items.Count>=64)return items;}}return items;}
+ }
+}

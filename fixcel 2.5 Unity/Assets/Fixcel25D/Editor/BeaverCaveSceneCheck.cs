@@ -1,0 +1,4 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class BeaverCaveSceneCheck {
+ public static void Run(){int count=0;foreach(int seed in new[]{20261125,42,701})foreach(string choice in new[]{"keep","break"}){var root=new GameObject("Beaver cave source review");var cave=root.AddComponent<NativeBeaverCaveView>();cave.Initialize(seed,choice);var d=cave.Details;if(d.resources.Length!=1||d.resources[0].tier!=2||d.resources[0].hits!=5||d.resources[0].count!=5||d.resources[0].days!=7)throw new Exception("Beaver crystal definition differs");if(cave.Floor.Height(d.resources[0].x,d.resources[0].z)>=10)throw new Exception("Crystal is outside cave walkable space");if(cave.Exact.GetComponentsInChildren<MeshRenderer>().Length==0)throw new Exception("Cave source scene did not stream");UnityEngine.Object.DestroyImmediate(root);count++;}Debug.Log("FIXCEL_BEAVER_CAVE_SCENES_PASSED scenes="+count);}
+}}

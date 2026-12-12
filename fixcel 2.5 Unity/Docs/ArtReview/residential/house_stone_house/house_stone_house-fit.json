@@ -1,0 +1,41 @@
+{
+  "name": "house_stone_house",
+  "passed": true,
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    104,
+    797.7702425083429
+  ],
+  "corner": [
+    720.0751140045029,
+    1102.4557047233184
+  ],
+  "right": [
+    1150,
+    887.39714856091
+  ],
+  "leftSlope": 0.49455895115534354,
+  "rightSlope": -0.5002235580395338,
+  "contourSamples": 729,
+  "maxContourResidualPixels": 1.6808797519947802,
+  "worldFitErrors": [
+    0.039945559856539546,
+    0.0037604377703722245
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 16.678758737138455,
+  "sha256": "273b4095c2abd53d686466b882f750114c85639ebcc3226671f93475add88444",
+  "resampling": "none",
+  "sourceFootprint": [
+    11.56,
+    8.092
+  ],
+  "gableFace": "left",
+  "front": true,
+  "mirrorX": false,
+  "mirrorOf": null,
+  "endpointSearchMarginPixels": 12
+}

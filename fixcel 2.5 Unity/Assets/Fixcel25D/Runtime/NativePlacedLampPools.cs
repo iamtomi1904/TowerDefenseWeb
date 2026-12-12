@@ -1,0 +1,14 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+namespace Fixcel25D {
+ public sealed class NativePlacedLampPools:MonoBehaviour {
+  PixelGame game;Mesh mesh;Material material;MeshRenderer renderer;int signature=int.MinValue;
+  readonly List<Vector3> positions=new List<Vector3>();readonly List<PlacedStation> towers=new List<PlacedStation>();
+  public void Initialize(PixelGame owner){game=owner;mesh=new Mesh();material=new Material(Shader.Find("Fixcel25D/OutdoorLampPool"));material.mainTexture=Content.Texture("village-light-pool.png");gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;renderer=gameObject.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;}
+  public void UpdateView(){if(!game||renderer==null||material==null||mesh==null||!game.Running||game.State==null||game.Craft==null||game.Craft.Stations==null){if(renderer)renderer.enabled=false;return;}renderer.enabled=!game.OutsideUnavailable;material.SetFloat("_PoolAlpha",(float)(NativeOutdoorLamps.PoolAlpha(game.State.hour)*.78));positions.Clear();int hash=17;foreach(var s in game.Craft.Stations)if(s!=null&&!s.unavailable&&string.IsNullOrEmpty(s.room)&&(s.kind=="lamp_post"||s.kind=="firefly_jar"))Add(s.x,s.y,s.z,ref hash);AddStaffedTowers(game.Craft.Stations,game.Settlement?.Residents,ref hash);var village=game.VillageEndpointData;if(game.PublicEconomy?.Work?.Residents!=null)AddStaffedTowers(village?.stations,game.PublicEconomy.Work.Residents,ref hash);unchecked{hash=hash*31+positions.Count;}if(hash==signature)return;signature=hash;var vertices=new Vector3[positions.Count*4];var uv=new Vector2[vertices.Length];var indices=new int[positions.Count*6];for(int i=0;i<positions.Count;i++){var p=positions[i];for(int j=0;j<4;j++){float u=j/2,v=j%2;vertices[i*4+j]=WorldCoordinates.ToUnity(new Vector3(p.x+(u-.5f)*16,p.y+.06f,p.z+(v-.5f)*16));uv[i*4+j]=new Vector2(u,v);}int n=i*6,k=i*4;indices[n]=k;indices[n+1]=k+2;indices[n+2]=k+1;indices[n+3]=k+2;indices[n+4]=k+3;indices[n+5]=k+1;}mesh.Clear();mesh.vertices=vertices;mesh.uv=uv;mesh.triangles=indices;mesh.RecalculateBounds();}
+  void Add(float x,float y,float z,ref int hash){positions.Add(new Vector3(x,y,z));unchecked{hash=hash*31+x.GetHashCode();hash=hash*31+y.GetHashCode();hash=hash*31+z.GetHashCode();}}
+  void AddStaffedTowers(IEnumerable<PlacedStation> stations,IList<SettlementResident> residents,ref int hash){if(stations==null||residents==null)return;int guards=0;foreach(var r in residents)if(r!=null&&r.role=="guard"&&SourceNpcCare.CanWork(r))guards++;if(guards<=0)return;towers.Clear();foreach(var s in stations)if(s!=null&&!s.unavailable&&string.IsNullOrEmpty(s.room)&&s.kind=="watchtower")towers.Add(s);towers.Sort((a,b)=>string.CompareOrdinal(a.id??a.uid,b.id??b.uid));for(int i=0;i<Math.Min(guards,towers.Count);i++){var s=towers[i];Add(s.x,s.y,s.z,ref hash);}}
+  void OnDestroy(){RuntimeObjects.Release(mesh);RuntimeObjects.Release(material);}
+ }
+}

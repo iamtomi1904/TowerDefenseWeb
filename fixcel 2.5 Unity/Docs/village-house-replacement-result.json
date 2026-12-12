@@ -1,0 +1,32 @@
+{
+  "implemented": [
+    "Exact source mapping of 42 village homes across 3 seeds",
+    "Replace only original house sprite and doorstep meshes",
+    "Remove original house body colliders before installing dynamic house collision",
+    "Allow upgraded purchased-home state to restore under original ownership and ID",
+    "Preserve original source base height and fixed lot coordinates",
+    "Apply replacement immediately during world initialization",
+    "Initialize unvisited old room snapshot before tier migration"
+  ],
+  "verified": [
+    "14 mappings per seed each with 2 exact meshes and source colliders",
+    "Controlled upgraded purchased-home state preserves ownership and tier",
+    "Old exterior runtime-owned and old body collisions removed",
+    "New door enters matching room tier",
+    "Two whole-world JSON reloads preserve replacement"
+  ],
+  "log": "unity-village-house-replacement-final-build.log",
+  "exitCode": 0,
+  "buildBytes": 522109028,
+  "notCompleted": [
+    "Natural village-lot upgrade command: existing eligible houses all refuse expanded footprint",
+    "Need diagnose source parity of village lot occupied footprint and owned-home layout fitting",
+    "Natural upgrade work to completion on a purchased lot unproven",
+    "Manual visual alignment and neighborhood layout acceptance"
+  ],
+  "failedChecks": [
+    "unity-village-house-upgrade-build.log: no eligible natural lot",
+    "unity-village-house-upgrade-diagnostic.log: all tested plans refuse clearance",
+    "unity-village-house-replacement-build.log: initialization applied only next frame; fixed"
+  ]
+}

@@ -1,0 +1,4 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class CaveDifficultyCheck {
+ public static void Run(){var data=Content.Json<CaveDifficulties>("cave-difficulty.json");if(data.caves.Length!=5)throw new Exception("Cave door coverage");foreach(var d in data.caves){var animal=new CaveAnimal{id="wolf:0",species="animal_wolf",hp=35,maxHp=35,state="windup",timer=0};var model=new SourceCaveFauna(42,new[]{animal},Array.Empty<CaveAnimalDefinition>(),(x,z)=>0,d.damage,d.loot);double damage=0;model.Update(.01,0,0,0,0,false,(n,s)=>damage+=n);double expected=Math.Floor(12*d.damage+.5);if(damage!=expected||animal.hp!=35)throw new Exception("Wolf ring damage/health "+d.x+","+d.z);Debug.Log("FIXCEL_CAVE_DIFFICULTY "+d.x+","+d.z+" hp="+d.hp+" damage="+damage+" loot="+d.loot);}WolfSessionCheck.Run();}
+}}

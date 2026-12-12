@@ -1,0 +1,15 @@
+# Vòng Ấn — native command and story state
+
+SourceStoneCircle ports puzzles.ts menhir/reset/tick/restore and ChapterGameplay.hitMenhir's reach, Mộc Linh prerequisite, swing delay and stamina cost. Geometry positions, rune assignments and touch order are exported from the actual source modules. It is a striking sequence, not a rotation puzzle: order 0,4,1,3,5,6,2; wrong hits reset progress, lock for three seconds and request two moss slimes. The action delay is transient across saves, matching the source chapter save; puzzle delay persists.
+
+Unity left click picks a menhir on the player's ground plane before generic harvesting. E/G near a menhir opens the original observation and reset controls. Striking requires proximity within four units, at least three stamina and main:04_spirits; observing uses the source 2.6-unit reach. Moving outside radius 40 resets an unfinished circle. A solved circle persists and cannot reset. Completion marks circle, reconciles main:05_circle, grants the source Môn rune and hints for L07/L08/L12b without inventing an inventory reward.
+
+Wrong-hit ambush records preserve the source serial IDs, two opposite positions ten units from the hit, moss variant, 30 HP, initial 0.5 timer, and eight-alive spawning cap. They persist but are **not yet rendered or simulated as combat enemies**. They must be joined to the shared chapter-creature runtime, not replaced by a message or harmless decoration. Dynamic menhir glow, dawn shadow clue, midnight movement/mist/wisps, shard sockets and stone audio are also not ported by this change. This group is therefore **partial**, not a completed L06 experience.
+
+Tools/export-stone-circle.mjs invokes the original Puzzles and ChapterGameplay methods. Editor StoneCircleCheck compares 576 operations, 36 source hit boundary/payment cases, 40 restores and six ambush waves. Native checks cover the prerequisite, wrong hit and ambush save, partial/successful world reload, main:05 progression, rune and landmark hints. The result is recorded in unity-stone-circle.log and Docs/stone-circle-result.json. Manual input, visual and full combat parity remain open.
+
+Update: dynamic menhir/rune glow, dawn shadow, midnight lift/mist/wisps/trails and shard socket state are now connected in CIRCLE-VISUALS-PORT.md. That follow-up does not add ambush combat or stone audio, and foreground occlusion/manual acceptance remain open.
+
+Update: ambush records are now rendered and simulated by SourceMossCombat / NativeMossCombatView, including melee, aimed attacks, armor wear, shield absorption, knockback and saved death state. See MOSS-COMBAT-PORT.md. Stone sound, foreground occlusion and full manual L06 acceptance remain outstanding.
+
+Follow-up: source stone hum/sequence notes and the foreground reveal mechanism are now connected. See STONE-AUDIO-PORT.md and SOURCE-FOCUS-PORT.md. The original L06 arch before/after capture confirms the previously hidden hero becomes visible through the source dither; this is not all-site manual or full-game acceptance.

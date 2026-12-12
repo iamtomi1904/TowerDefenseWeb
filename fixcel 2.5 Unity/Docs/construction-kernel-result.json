@@ -1,0 +1,22 @@
+{
+  "implemented": [
+    "57 source construction definitions and phase material costs",
+    "Per-phase delivery and three-second work progression",
+    "Half spent material refund on cancellation",
+    "Morning worker haul four units with efficiency bonus",
+    "Pinned project priority and bounded hourly catchup",
+    "Project snapshots and source cost-based restore"
+  ],
+  "sourceConstructionKinds": 57,
+  "sourceWorkSteps": 387,
+  "sourceHaulSteps": 84,
+  "runtimeIntegrated": false,
+  "previewRebuilt": false,
+  "pending": [
+    "Footprint placement rules and foundation preview",
+    "Construction visual phase renderer",
+    "Contribute and work interaction UI",
+    "Builder work targets and completed building instantiation",
+    "House upgrades retaining interior and WorldSave integration"
+  ]
+}

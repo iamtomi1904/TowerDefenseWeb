@@ -1,0 +1,50 @@
+{
+  "deer_milk": {
+    "source": "docs/art-map-upgrade/sources/deer-milk.png",
+    "icon": "/openworld-art/ranch-products/deer_milk.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/ranch-products-prompts.json"
+  },
+  "poultry_egg": {
+    "source": "docs/art-map-upgrade/sources/poultry-egg.png",
+    "icon": "/openworld-art/ranch-products/poultry_egg.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/ranch-products-prompts.json"
+  },
+  "rabbit_wool": {
+    "source": "docs/art-map-upgrade/sources/rabbit-wool.png",
+    "icon": "/openworld-art/ranch-products/rabbit_wool.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/ranch-products-prompts.json"
+  },
+  "manure": {
+    "source": "docs/art-map-upgrade/sources/manure.png",
+    "icon": "/openworld-art/ranch-products/manure.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/ranch-products-prompts.json"
+  },
+  "deer_cheese": {
+    "source": "docs/art-map-upgrade/sources/deer-cheese.png",
+    "icon": "/openworld-art/ranch-products/deer_cheese.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/artisan-product-prompts.json"
+  },
+  "fine_linen": {
+    "source": "docs/art-map-upgrade/sources/fine-linen.png",
+    "icon": "/openworld-art/ranch-products/fine_linen.png",
+    "width": 160,
+    "height": 160,
+    "tool": "built-in image_gen",
+    "prompt": "docs/art-map-upgrade/artisan-product-prompts.json"
+  }
+}

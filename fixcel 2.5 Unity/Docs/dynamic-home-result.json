@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "16 original source house templates across 4 tiers and 4 orientations",
+    "Completed new house registers door profile ownership and dynamic exterior",
+    "Original source door offsets step geometry and body colliders",
+    "Dynamic home state merged before ownership and interior restoration",
+    "Built home enters existing private interior system",
+    "Completed home persists with whole world save"
+  ],
+  "nativeChecks": [
+    "All 16 source templates contain geometry door and collision",
+    "Build house through all source material and work phases",
+    "Project removed and home:1 owned",
+    "Source orientation and tier1 room profile",
+    "Dynamic collision appended",
+    "Enter arrange permissions and exit",
+    "Full world JSON reload restores ownership and working door"
+  ],
+  "log": "unity-dynamic-home-build.log",
+  "exitCode": 0,
+  "buildBytes": 521886220,
+  "pending": [
+    "House upgrade planning and completion",
+    "Existing purchased home exterior replacement on upgrade",
+    "Full tier4 cellar lifecycle",
+    "Multiple owned house lifecycle and corrupted-save edge acceptance",
+    "Manual visual alignment and door route acceptance"
+  ]
+}

@@ -1,0 +1,1170 @@
+[0001] THE WORLD — LORE CHÍNH & ROADMAP
+[0002] Tài liệu canon (nguồn chuẩn) của thế giới · phiên bản Lore 1.1 (v4)
+[0003] game_story cho Tommy
+[0004] 29/11/2026
+[0005] LORE CHÍNH (CANON) CỦA THẾ GIỚI "THE WORLD"Nguồn chuẩn cho mọi tài liệu, quest, hội thoại, asset và code.Lore 1.1 (v4) · thêm canon hình ảnh & khám phá tự do · Spec: Spec-Rung-Khoi-Nguyen-v4.docx
+[0006] Mục lục
+[0007] Tuyên bố: đây là LORE CHÍNH (CANON)      Bộ tài liệu gồm 2 file      Mức độ chốt của nội dung      Bảng thuật ngữ chuẩnPhần I — Thế giới giả tưởng “The World”      1.1 Thần thoại sáng thế: “Hạt Sao và Đại Thụ”      1.2 Nguồn năng lượng ma thuật      1.3 Hệ phép thuật “Ấn Văn”      1.4 Bảy Nguyên Tố & bảng màu ma thuật      1.5 Chủng tộc & sinh vật huyền bí      1.6 Phe phái      1.7 Phản diện chính: Vô Diện — “Kẻ Gặm Rễ”      1.8 Dòng thời gian lịch sử      1.9 Canon hình ảnh & cảm giác thế giới (CANON – mềm, thêm ở Lore 1.1)Phần II — Roadmap các vùng đất & tính liên kết      2.1 Bản đồ thế giới tổng thể      2.2 Bảng tổng quan 8 vùng + 1 vùng phụ      2.3 Hồ sơ chi tiết từng vùng      2.4 Thứ tự mở khóa & điều kiện      2.5 Tiến trình thế lực: Làng → Thị trấn/Doanh trại → Thành → Quốc gia      2.6 Manh mối gieo trong Rừng Khởi Nguyên (foreshadowing)Phần III — Sợi chỉ cốt truyện xuyên suốt      3.1 Ba sợi chỉ chính      3.2 Cấu trúc ba hồi      3.3 Nhân vật xuyên suốt      3.4 Sáu ký ức của Ai Vân (sợi chỉ B)      3.5 Hai kết thúc (Ch.8)      3.6 Luật kể chuyện (áp dụng cho mọi vùng)Phần IV — Rừng Khởi Nguyên: chương mở đầu của roadmap (tóm tắt)      4.1 Vai trò trong roadmap      4.2 Câu chuyện chương 1 trong 6 nhịp      4.3 Những gì Chương 1 gieo cho cả roadmap      4.4 Liên kết sang SpecPhần V — Quản lý canon      5.1 Lore ↔ hệ thống game (để lore không lệch khỏi code)      5.2 Quy trình sửa canon      5.3 Câu hỏi lore còn MỞ (có đề xuất mặc định)      5.4 Nhật ký thay đổi
+[0008] Tuyên bố: đây là LORE CHÍNH (CANON)
+[0009] TÀI LIỆU NÀY LÀ LORE CHÍNH CỦA “THE WORLD”. Mọi thông tin về thế giới (thần thoại, phép thuật, chủng tộc, phe phái, phản diện, lịch sử, địa lý các vùng và thứ tự cốt truyện) lấy file này làm chuẩn. Mọi tài liệu khác (spec từng map, mô tả quest, hội thoại, mô tả asset, code) phải khớp với file này. Khi có mâu thuẫn, file này thắng, trừ khi file này được sửa và ghi vào nhật ký thay đổi ở Phần V.
+[0010] Bộ tài liệu gồm 2 file
+[0011] File
+[0012] Vai trò
+[0013] Nội dung
+[0014] Ai dùng
+[0015] Lore-va-Roadmap-The-World.docx (file này)
+[0016] Lore chính / canon + roadmap toàn game
+[0017] Thần thoại sáng thế, hệ phép Ấn Văn, chủng tộc, phe phái, phản diện, dòng thời gian, bản đồ thế giới, 8 vùng + vùng phụ, tiến trình lãnh địa, sợi chỉ cốt truyện, foreshadowing
+[0018] Tommy (game designer), người viết truyện, artist khi cần bối cảnh
+[0019] Spec-Rung-Khoi-Nguyen.docx
+[0020] Spec phát triển cho map đầu tiên: Chương 1 của roadmap
+[0021] Backlog và milestone, quy trình tạo map trên seed 20261125, các chi tiết cần thiết kế thêm, 21 địa danh, quest, câu đố, quái/boss, 148 asset cần vẽ, tích hợp kỹ thuật
+[0022] Dev và artist khi làm game
+[0023] Quy tắc tham chiếu: file Lore chỉ tóm tắt Rừng Khởi Nguyên (Phần IV) và trỏ sang Spec. File Spec không định nghĩa lại lore. Khi Spec cần một khái niệm (Tàn Lửa, Mục Khí, Ấn Văn…), nó trỏ về mục tương ứng ở file này (ký hiệu [Lore §x.y]).
+[0024] Mức độ chốt của nội dung
+[0025] Nhãn
+[0026] Nghĩa
+[0027] Ví dụ
+[0028] CANON
+[0029] Đã chốt. Muốn đổi phải sửa file này và ghi nhật ký
+[0030] Thần thoại Hạt Sao, 4 luật Ấn Văn, Vô Diện = Ai Vân, thứ tự 8 vùng
+[0031] CANON – mềm
+[0032] Hướng đã chốt, chi tiết (tên phụ, số liệu) còn đổi được
+[0033] Tên boss các vùng sau, phép nhánh từng nguyên tố
+[0034] MỞ
+[0035] Chưa quyết, có đề xuất mặc định (liệt kê ở §5.3)
+[0036] Kết thúc phụ, số chương có thể đảo thứ tự
+[0037] Mặc định: mọi nội dung trong file này là CANON, trừ chỗ ghi rõ “mềm” hoặc “mở”.
+[0038] Quy ước đọc: “Phần I–V” là phần của tài liệu này. “Chương N” hoặc “Ch.N” là chương của game, tức một vùng đất trong roadmap (Chương 1 = Rừng Khởi Nguyên, Chương 2 = Bờ Sương Bạc…).
+[0039] Bảng thuật ngữ chuẩn
+[0040] Viết đúng chính tả này trong mọi tài liệu, UI và hội thoại. Cột “ID code” là tên gợi ý dùng trong code.
+[0041] Thuật ngữ
+[0042] Nghĩa ngắn
+[0043] ID code gợi ý
+[0044] Mục
+[0045] The World
+[0046] Tên dự án và tên thế giới
+[0047] —
+[0048] —
+[0049] Biển Hư
+[0050] Hư không nguyên thủy, đói và lặng; nguồn của Mục Khí
+[0051] void_sea
+[0052] §1.1
+[0053] Hạt Sao
+[0054] Ngôi sao rơi xuống Biển Hư, hạt giống của thế giới
+[0055] star_seed
+[0056] §1.1
+[0057] Đại Thụ Vô Cực
+[0058] Cây Thế Giới mọc từ Hạt Sao; mọi vùng đất là cành và rễ của nó
+[0059] world_tree
+[0060] §1.1
+[0061] Bảy Quả Nguyên Tố
+[0062] Mộc, Thủy, Thạch, Hỏa, Băng, Ảnh, Thiên
+[0063] element_*
+[0064] §1.4
+[0065] Nguyên Khí
+[0066] Năng lượng sống chảy trong thế giới
+[0067] ley_energy
+[0068] §1.2
+[0069] Linh Mạch
+[0070] Dòng Nguyên Khí chạy ngầm dưới đất (ley line)
+[0071] ley_line
+[0072] §1.2
+[0073] Lam Tinh
+[0074] Tinh thể Nguyên Khí đông lại, tài nguyên phép cơ bản
+[0075] lam_crystal
+[0076] §1.2
+[0077] Mục Khí
+[0078] Khí mục rữa rò từ Biển Hư; slime là nhựa cây nhiễm Mục Khí
+[0079] rot
+[0080] §1.2
+[0081] Ấn Văn
+[0082] Hệ phép bằng rune khắc
+[0083] rune, magic
+[0084] §1.3
+[0085] Ấn chú
+[0086] Phép ghép từ 2 ấn
+[0087] spell
+[0088] §1.3
+[0089] Ấn Hư
+[0090] Ấn thứ chín, bị cấm
+[0091] rune_void
+[0092] §1.3, §1.7
+[0093] Cân Bằng Mạch
+[0094] Chỉ số lãnh địa: lấy Nguyên Khí phải trả lại
+[0095] leyBalance
+[0096] §1.3
+[0097] Người Gieo Hạt / Lam Ấn
+[0098] Dân tộc pháp sư-làm vườn đã biến mất
+[0099] —
+[0100] §1.5
+[0101] Đèn Hiệu
+[0102] 7 ngọn đèn cổ giữ Nguyên Khí cho 7 vùng; hạt nhân lãnh thổ
+[0103] beacon
+[0104] §2.5
+[0105] Trụ Lam
+[0106] Trụ dịch chuyển cổ (chính là waystone trong code)
+[0107] waystone
+[0108] §1.8
+[0109] Tàn Lửa
+[0110] Đốm lửa xanh người chơi nhận ở Đèn Hiệu Khởi Nguyên
+[0111] ember
+[0112] §3.3
+[0113] Người Mang Tàn Lửa
+[0114] Danh xưng của nhân vật người chơi
+[0115] —
+[0116] §3.3
+[0117] Hạt Khởi Nguyên / Hạt Mộc
+[0118] Phần thưởng Chương 1, trồng thành Đèn Hiệu thứ hai
+[0119] seed_origin
+[0120] §4
+[0121] Hội Giữ Đèn
+[0122] Hội bí mật giữ lửa các Đèn Hiệu
+[0123] —
+[0124] §1.6
+[0125] Vô Diện
+[0126] Phản diện chính, vốn là Tể Ấn Sư Ai Vân
+[0127] faceless
+[0128] §1.7
+[0129] Mặt Nạ Trắng
+[0130] Thành viên Giáo phái Vô Diện
+[0131] —
+[0132] §1.6
+[0133] Đêm Tàn Lửa
+[0134] Thảm họa năm −1000 KTS
+[0135] —
+[0136] §1.8
+[0137] KTS (Kỷ Tái Sinh)
+[0138] Lịch tính từ năm người chơi đến (năm 1 KTS)
+[0139] —
+[0140] §1.8
+[0141] Đại Trận
+[0142] Trận pháp nối 7 Đèn Hiệu, mở cấp Quốc gia và đường vào Biển Hư
+[0143] —
+[0144] §2.4
+[0145] Cổng Biên Giới
+[0146] 4 cổng rễ ở rìa Rừng Khởi Nguyên, chặn nội dung truyện các vùng sau
+[0147] border_gate
+[0148] §2.4
+[0149] Phần I — Thế giới giả tưởng “The World”
+[0150] 1.1 Thần thoại sáng thế: “Hạt Sao và Đại Thụ”
+[0151] “Trước khi có đất, chỉ có Biển Hư — đen, lặng và đói. Rồi một vì sao rơi xuống, mang theo tiếng hát.” — Bia khắc ở Đèn Hiệu Khởi Nguyên
+[0152] Biển Hư (Hư Không). Ban đầu chỉ có một biển tối không đáy, không thời gian. Biển Hư không ác, nhưng nó đói: thứ gì rơi vào cũng tan ra.
+[0153] Hạt Sao Khởi Nguyên. Một ngôi sao vỡ rơi xuống Biển Hư. Lõi của nó không tan mà nảy mầm. Đó là hạt giống đầu tiên.
+[0154] Đại Thụ Vô Cực. Hạt mọc thành một cây khổng lồ. Rễ cây đan nhau, đẩy Biển Hư xuống dưới và tạo ra đất liền. Nhựa cây là Nguyên Khí, sức sống của mọi thứ. Lá rụng hóa thành muông thú, chim, cá. Tiếng lá xào xạc hóa thành Ấn Văn, ngôn ngữ đầu tiên.
+[0155] Bảy Quả Nguyên Tố. Đại Thụ kết bảy quả rồi gửi chúng theo bảy nhánh rễ đi khắp đất mới. Mỗi quả nở thành một miền: Mộc, Thủy, Thạch, Hỏa, Băng, Ảnh, Thiên. Mỗi miền mang khí hậu, sinh vật và phép thuật riêng. Đây chính là các vùng đất của game.
+[0156] Đại Thụ ngủ. Sau khi trao hết quả, Đại Thụ chìm vào lòng đất ngủ. Thân nó hóa thành đá và rừng. Rừng Khởi Nguyên mọc trên chính thân Đại Thụ, ở trung tâm thế giới. Nhánh cuối cùng còn thức chính là Cây Mẹ Khởi Nguyên.
+[0157] Biển Hư vẫn ở dưới. Chỗ nào Nguyên Khí cạn hay ứ đọng, Biển Hư rò lên thành Mục Khí: hơi thối làm vật sống mục rữa và biến chất.
+[0158] Ý nghĩa cho game: thế giới procedural của Tommy lấy (0,0) làm tâm. Vì vậy Rừng Khởi Nguyên đúng là “rốn” của thế giới, các vùng khác tỏa ra bốn phía theo biome có sẵn. Cốt truyện khớp với cách sinh map.
+[0159] 1.2 Nguồn năng lượng ma thuật
+[0160] Tên
+[0161] Bản chất
+[0162] Hình ảnh trong game
+[0163] Màu chủ đạo
+[0164] Nguyên Khí (“Ánh Lam” theo dân gian)
+[0165] Nhựa sống của Đại Thụ, chảy khắp thế giới
+[0166] Ánh xanh lam mờ, hạt sáng bay lên
+[0167] #72C9C1, lõi #E8FFFF
+[0168] Linh Mạch
+[0169] Các “mạch” Nguyên Khí, chính là rễ Đại Thụ dưới đất
+[0170] Ban đêm, khi có Tàn Lửa: những đường sáng mảnh chạy trên mặt đất, chỗ giao nhau sáng hơn (Nút Mạch)
+[0171] #5FD6E0 trên nền tối
+[0172] Lam Tinh
+[0173] Nguyên Khí ngưng tụ thành tinh thể ở Nút Mạch
+[0174] Cụm pha lê lục giác, phát sáng nhịp chậm như thở
+[0175] #9FF3EC / #72C9C1 / #367D7A / bóng #1F4C4F
+[0176] Nguyên Tố Tinh (7 loại)
+[0177] Lam Tinh nhiễm tính của một miền
+[0178] Đổi màu theo miền (xem bảng 1.4)
+[0179] —
+[0180] Mục Khí
+[0181] Hơi rò của Biển Hư, phản đề của Nguyên Khí
+[0182] Sương tím-xám, bọt đen, rễ đen có gai, mắt đỏ mờ
+[0183] #2A1A33, #5A3A6B, mắt #C8324A
+[0184] Tàn Lửa
+[0185] Ngọn lửa xanh của Đèn Hiệu, là “chìa” để người thường cảm được Nguyên Khí
+[0186] Lửa xanh lam-trắng, không khói
+[0187] #E8FFFF → #72C9C1 → #367D7A
+[0188] Slime là gì? Nhựa cây (Nguyên Khí lỏng) bị Mục Khí nhiễm đông lại thành khối biết bò. Slime xanh là nhựa nhiễm nhẹ, slime bùn là nhiễm nặng. Khi hạ slime, phần gel còn lại vẫn là nhựa, nên dùng được để chế tạo. Lời giải thích này khớp với item gel đã có.
+[0189] 1.3 Hệ phép thuật “Ấn Văn”
+[0190] Bốn luật của Ấn Văn
+[0191] Luật Mạch (gần nguồn mới mạnh). Phép mạnh nhất khi đứng gần Linh Mạch hoặc Lam Tinh. Xa mạch thì phải mang tinh thể theo làm “pin”. Gameplay: hệ số phép = 1,0 gần Nút Mạch, 0,6 ở xa. Mỗi tinh thể trong túi cấp một số điểm Linh Lực.
+[0192] Luật Ấn (động từ + danh từ + vật dẫn). Một phép gồm Ấn Văn (rune, phần “làm gì”), Môi (tinh thể nguyên tố, phần “bằng gì”) và Vật Dẫn (khắc trên đá, gậy, nhẫn, đèn, cột). Gameplay: chế Đá Ấn (dùng một lần) ở trạm mới Bàn Khắc Ấn. Có Gậy Rễ (vật dẫn) thì dùng ấn chú lặp lại, tốn Linh Lực.
+[0193] Luật Trao Trả (lấy phải trả). Mỗi lần rút Nguyên Khí là “vay” của Linh Mạch. Không trả (trồng cây, dâng tinh thể, giữ rừng) thì Nợ Mạch tăng, và Mục Khí rò lên quanh nơi đó. Gameplay: lãnh địa có chỉ số Cân Bằng Mạch (−100 đến +100). Chặt cây, khai mỏ, dùng phép làm giảm chỉ số. Trồng cây, gieo hoa lam tinh, dựng Trụ Ấn làm tăng. Khi Cân Bằng < −30, quanh làng sinh slime nhiều hơn. Đây là cầu nối giữa phép thuật và sinh tồn/xây dựng.
+[0194] Luật Trăng (sáng mạnh, tối yếu). Ấn Văn mạnh hơn vào đêm trăng, Mục Khí mạnh hơn vào đêm không trăng. Gameplay: có chu kỳ trăng 8 ngày game: không trăng → khuyết → bán nguyệt → tròn. Đêm trăng tròn thì câu đố mở, Sói Bạch Mao xuất hiện. Đêm không trăng thì slime ×1,5.
+[0195] Tám Ấn Văn cơ bản (học trong Rừng Khởi Nguyên)
+[0196] #
+[0197] Ấn
+[0198] Nghĩa
+[0199] Hình dạng glyph (vẽ trên lưới 16×16)
+[0200] Học ở đâu
+[0201] 1
+[0202] Mầm
+[0203] Sinh trưởng, chữa lành
+[0204] Một nét dọc, hai nhánh chữ V mở lên trên, chấm tròn ở gốc
+[0205] Hốc Mộc Linh
+[0206] 2
+[0207] Hỏa
+[0208] Lửa, sức nóng, ánh sáng
+[0209] Tam giác nhọn đỉnh trên, bên trong có một nét cong như lưỡi lửa
+[0210] Đèn Hiệu (bia)
+[0211] 3
+[0212] Thủy
+[0213] Nước, phản chiếu, dòng chảy
+[0214] Ba đường lượn sóng nằm ngang, đường giữa dài nhất
+[0215] Hồ Gương Trăng
+[0216] 4
+[0217] Thạch
+[0218] Đá, bền vững, phòng thủ
+[0219] Hình vuông nghiêng 45° (thoi) có nét ngang giữa
+[0220] Tháp Canh Đổ
+[0221] 5
+[0222] Phong
+[0223] Gió, tốc độ, âm thanh
+[0224] Xoắn ốc 1,5 vòng mở ra phải
+[0225] Núi Vọng Phong
+[0226] 6
+[0227] Rễ
+[0228] Trói buộc, kết nối, níu giữ
+[0229] Nét dọc, phía dưới tỏa 3 rễ cong, phía trên một vòng nhỏ
+[0230] Hang Rễ Cổ
+[0231] 7
+[0232] Nhãn
+[0233] Nhìn thấu, tiết lộ
+[0234] Hình mắt hạnh nhân, con ngươi là chấm vuông 2×2
+[0235] Giếng Thì Thầm
+[0236] 8
+[0237] Môn
+[0238] Mở, đi qua, dịch chuyển
+[0239] Hai nét dọc song song nối bằng vòm trên, như cổng
+[0240] Vòng Đá Khởi Nguyên
+[0241] Ấn thứ chín, Hư (vòng tròn bị cắt chéo, có răng cưa), là ấn cấm. Người chơi chỉ thấy nó (bị cạo trên bích họa, khắc trên mặt nạ ở Đền Chìm) chứ không học được trong Chương 1.
+[0242] Ấn chú khởi đầu (ghép 2 ấn)
+[0243] Ấn chú
+[0244] Công thức
+[0245] Hiệu ứng (bám hệ có sẵn)
+[0246] Linh Lực
+[0247] Mở ở
+[0248] Ánh Lam
+[0249] Hỏa + Nhãn
+[0250] Quả cầu sáng bay theo người 120 giây, đẩy lùi slime yếu, giảm mất thân nhiệt ban đêm
+[0251] 10
+[0252] Quest 4
+[0253] Gọi Mầm
+[0254] Mầm + Thủy
+[0255] Cây trồng trong r 3 đv lớn thêm 1 giai đoạn; +3 Cân Bằng Mạch
+[0256] 20
+[0257] Quest 4
+[0258] Khiên Lá
+[0259] Mầm + Thạch
+[0260] Khiên lá xoay quanh người, chặn 1 đòn (≤ 20 sát thương) trong 8 giây
+[0261] 15
+[0262] Quest 6
+[0263] Rễ Trói
+[0264] Rễ + Thạch
+[0265] Rễ trồi lên giữ chân quái 3 giây (boss 1 giây)
+[0266] 20
+[0267] Quest 6
+[0268] Tia Lửa Lam
+[0269] Hỏa + Phong
+[0270] Bắn tia lửa xanh, gây 18 sát thương, đốt slime ×1,5. Dùng đường đạn của cung có sẵn
+[0271] 12
+[0272] Quest 8
+[0273] Mắt Mạch
+[0274] Nhãn + Môn
+[0275] Xung sáng r 40 đv: hiện tài nguyên, rương ẩn, rune ẩn; mở sương bản đồ
+[0276] 25
+[0277] Quest 9
+[0278] Cửa Lam
+[0279] Môn + Phong
+[0280] Dịch chuyển về Trụ Lam đã kích hoạt mà không cần đứng ở trụ (hồi 600 giây)
+[0281] 40
+[0282] Quest 11
+[0283] Sáu bậc tiến trình phép thuật (trải dài cả game)
+[0284] Bậc
+[0285] Tên
+[0286] Người chơi làm được gì
+[0287] Vùng mở
+[0288] Gắn với lãnh địa
+[0289] 0
+[0290] Cảm Mạch
+[0291] Thấy Linh Mạch và rune ẩn vào ban đêm (nhờ Tàn Lửa)
+[0292] Rừng Khởi Nguyên (đầu)
+[0293] —
+[0294] 1
+[0295] Khắc Ấn
+[0296] Chế Đá Ấn dùng một lần ở Bàn Khắc Ấn
+[0297] Rừng Khởi Nguyên
+[0298] Làng cấp 1
+[0299] 2
+[0300] Ấn Chú
+[0301] Có Gậy Rễ, thanh Linh Lực, 7 ấn chú
+[0302] Rừng Khởi Nguyên (cuối)
+[0303] Làng cấp 2
+[0304] 3
+[0305] Trận Ấn
+[0306] Dựng Trụ Ấn và trận pháp cho lãnh địa: vùng an toàn, tăng trồng trọt, đèn hiệu nhỏ
+[0307] Bờ Sương Bạc, Cao Nguyên
+[0308] Thị trấn / Doanh trại (cấp 3)
+[0309] 4
+[0310] Nguyên Tố
+[0311] Mỗi vùng mở một nhánh phép nguyên tố
+[0312] Mỗi vùng 2–6
+[0313] Thành (cấp 4–5)
+[0314] 5
+[0315] Hợp Ấn
+[0316] Ghép nhiều nguyên tố; Đại Trận Quốc Gia nối các Đèn Hiệu
+[0317] Thiên Đảo
+[0318] Quốc gia (cấp 6, mới)
+[0319] 1.4 Bảy Nguyên Tố & bảng màu ma thuật
+[0320] Nguyên tố
+[0321] Miền
+[0322] Tinh thể
+[0323] Màu sáng / chính / tối / glow
+[0324] Ấn đặc trưng
+[0325] Tính cách phép
+[0326] Mộc
+[0327] Rừng Khởi Nguyên
+[0328] Lam Tinh (Mộc Lam)
+[0329] #C8FFE8 / #72C9C1 / #367D7A / #9FF3EC
+[0330] Mầm, Rễ
+[0331] Hồi phục, trồng trọt, trói
+[0332] Thủy
+[0333] Bờ Sương Bạc (Đông)
+[0334] Hải Tinh
+[0335] #D8F4FF / #4FA8E0 / #1F4E8A / #8FD8FF
+[0336] Thủy, Nhãn
+[0337] Phản chiếu, thủy triều, chữa độc
+[0338] Thạch
+[0339] Cao Nguyên Vọng Thạch (Đông Bắc)
+[0340] Hổ Phách Tinh
+[0341] #FFE6A8 / #E0A040 / #7A4A1A / #FFD070
+[0342] Thạch
+[0343] Phòng thủ, công trình, golem
+[0344] Hỏa
+[0345] Thảo Nguyên Hỏa Sa (Nam)
+[0346] Xích Tinh
+[0347] #FFE0A0 / #F06529 / #8A2A14 / #FFB060
+[0348] Hỏa, Phong
+[0349] Tấn công, rèn, ảo ảnh nhiệt
+[0350] Băng
+[0351] Bắc Lâm Băng Nguyệt (Bắc)
+[0352] Sương Tinh
+[0353] #FFFFFF / #BFE8FF / #5C8FB8 / #E0F6FF
+[0354] Thủy + Thạch
+[0355] Đóng băng, lưu giữ ký ức
+[0356] Ảnh
+[0357] Vực Lầy Vạn Rễ (Tây)
+[0358] Ảnh Tinh
+[0359] #D8C0F0 / #7A4E8A / #2A1A33 / #B080E0
+[0360] Nhãn, Rễ
+[0361] Bóng tối, tàng hình, hiến tế
+[0362] Thiên
+[0363] Thiên Đảo Lơ Lửng (trên trời)
+[0364] Tinh Tú Thạch
+[0365] #FFFBE0 / #F2D06B / #8A6A20 / #FFF0A0
+[0366] Môn, Phong
+[0367] Bay, dịch chuyển, chòm sao
+[0368] (Hư)
+[0369] Biển Hư (dưới cùng)
+[0370] Hư Tinh (cấm)
+[0371] #3A3050 / #14101C / #000000 / viền #C8324A
+[0372] Hư
+[0373] Hút, xóa, nuốt
+[0374] 1.5 Chủng tộc & sinh vật huyền bí
+[0375] Chủng tộc
+[0376] Ở đâu
+[0377] Mô tả
+[0378] Quan hệ với người chơi
+[0379] Xuất hiện lần đầu
+[0380] Con người (dân Bến Lau, lưu dân)
+[0381] Khắp nơi
+[0382] Hậu duệ lính gác và dân thường thời Lam Ấn, đã quên phép
+[0383] Cư dân lãnh địa
+[0384] Rừng Khởi Nguyên
+[0385] Người Gieo Hạt (Lam Ấn)
+[0386] Đã biến mất
+[0387] Dân tộc pháp sư-làm vườn, cao gầy, đeo mũ trùm lá, mắt phát sáng lam
+[0388] Chỉ còn tượng, hồn, ký ức
+[0389] Tượng, bích họa
+[0390] Người Hóa Mộc
+[0391] Vườn Người Hóa Mộc
+[0392] Người Lam Ấn tự hóa thành cây để phong ấn Mục Khí trong Đêm Tàn Lửa
+[0393] Thì thầm, cho manh mối
+[0394] Rừng Khởi Nguyên
+[0395] Mộc Linh
+[0396] Hốc Mộc Linh, gốc cây cổ
+[0397] Tinh linh rừng cao 0,6 đv, thân bằng gỗ non, đầu là một đèn lồng nấm phát sáng. Nhút nhát, nói bằng tiếng chuông
+[0398] Dạy rune Mầm; sau này có thể làm cư dân phép
+[0399] Rừng Khởi Nguyên
+[0400] Ma trơi lam (Linh Hỏa)
+[0401] Di tích, ban đêm
+[0402] Mảnh hồn Lam Ấn còn sót, dẫn đường
+[0403] Dẫn tới bí mật
+[0404] Rừng Khởi Nguyên
+[0405] Ngư Nhân Triều Bạc
+[0406] Bờ Sương Bạc
+[0407] Người cá vảy bạc, sống ở rạn san hô phát sáng
+[0408] Đối tác thương mại
+[0409] Manh mối ở Hồ Gương Trăng
+[0410] Thạch Nhân
+[0411] Cao Nguyên Vọng Thạch
+[0412] Người đá chậm rãi, ngủ hàng trăm năm, thân khảm hổ phách
+[0413] Thợ xây, lính doanh trại
+[0414] Tượng nhỏ trong Hang Tinh Thạch
+[0415] Sa Hỏa tộc
+[0416] Thảo Nguyên Hỏa Sa
+[0417] Dân du mục có sừng ngắn, da đồng, cưỡi thằn lằn cát
+[0418] Đoàn buôn, lính đánh thuê
+[0419] Bùa xương ở Trại Thợ Săn
+[0420] Hồ Tuyết tộc
+[0421] Bắc Lâm Băng Nguyệt
+[0422] Người cáo tai nhọn, lông trắng, giữ Thư Viện Băng
+[0423] Học giả, thầy dạy phép
+[0424] Lông cáo trắng ở Rừng Thông Tuyết
+[0425] Thiên Điểu
+[0426] Thiên Đảo
+[0427] Người chim cánh vàng, thờ chòm sao
+[0428] Đồng minh cuối
+[0429] Lông vũ vàng gần Cổng Nguyệt
+[0430] Hồn Mục
+[0431] Nơi có Mục Khí
+[0432] Bóng người bằng sương tím, mặt trắng trơn như mặt nạ
+[0433] Kẻ thù, tay sai của Vô Diện
+[0434] Đền Chìm (thấy bóng)
+[0435] 1.6 Phe phái
+[0436] Phe
+[0437] Mục tiêu
+[0438] Lãnh đạo / đại diện
+[0439] Xuất hiện
+[0440] Vai trò
+[0441] Hội Giữ Đèn
+[0442] Bí mật giữ lửa các Đèn Hiệu suốt nghìn năm
+[0443] Già Lau (trưởng làng Bến Lau) là người giữ đèn cuối cùng của Rừng
+[0444] Rừng (lộ ra ở quest 10)
+[0445] Người dẫn dắt; về sau là “Hội đồng” của quốc gia
+[0446] Giáo phái Vô Diện
+[0447] Đánh thức Hư Vương, nhấn chìm thế giới vào Biển Hư để “hết khổ đau”
+[0448] Các “Mặt Nạ Trắng”
+[0449] Ký hiệu trên mặt nạ ở Đền Chìm, trại thợ săn bị lục soát
+[0450] Phản diện xuyên suốt
+[0451] Liên minh Cảng Triều
+[0452] Buôn bán, kiểm soát đường biển
+[0453] Hội trưởng Ngư Nhân và thương gia người
+[0454] Chương 2
+[0455] Kinh tế, thuyền
+[0456] Thạch Hội
+[0457] Canh giữ mỏ hổ phách và lăng Thạch Vương
+[0458] Trưởng lão Thạch Nhân
+[0459] Chương 3
+[0460] Quân sự, xây dựng
+[0461] Các bộ lạc Hỏa Sa
+[0462] Tự do, thờ Phượng Tro
+[0463] Ba tù trưởng
+[0464] Chương 4
+[0465] Kỵ binh, đường buôn
+[0466] Thư Viện Băng
+[0467] Lưu giữ ký ức thế giới trong băng
+[0468] Hồ Tuyết tộc
+[0469] Chương 5
+[0470] Tri thức, phép cao cấp
+[0471] Thiên Viện
+[0472] Quan sát vì sao, giữ Hạt Thiên
+[0473] Thiên Điểu
+[0474] Chương 7
+[0475] Mở quốc gia
+[0476] 1.7 Phản diện chính: Vô Diện — “Kẻ Gặm Rễ”
+[0477] Thân phận: từng là Tể Ấn Sư Ai Vân, pháp sư giỏi nhất của Lam Ấn, người phát minh Trụ Lam.
+[0478] Sai lầm: muốn Nguyên Khí không bao giờ cạn, ông tạo Ấn thứ chín, Hư, để hút Nguyên Khí từ cả bảy miền về một chỗ. Ấn Hư mở một lỗ xuống Biển Hư và nuốt luôn gương mặt, tên tuổi lẫn ký ức của ông. Từ đó ông thành Vô Diện.
+[0479] Đêm Tàn Lửa: Mục Khí trào lên. Người Lam Ấn tự hóa thành cây (Người Hóa Mộc) quanh lỗ Hư ở phía tây, phong ấn Vô Diện dưới Vực Lầy Vạn Rễ. Bảy Đèn Hiệu tắt dần, chỉ Đèn Khởi Nguyên còn le lói.
+[0480] Hiện tại: phong ấn yếu dần. Mục Khí rò ra ở đầm lầy phía tây nam Rừng Khởi Nguyên. Giáo phái Vô Diện đang tìm cách làm vỡ phong ấn.
+[0481] Bi kịch (để kết game có chiều sâu): Vô Diện không muốn hủy diệt. Ông muốn mọi người không bao giờ chết. Đoạn kết cho phép người chơi trả lại tên cho ông (dùng các mảnh ký ức thu được) thay vì chỉ giết.
+[0482] 1.8 Dòng thời gian lịch sử
+[0483] KỶ HƯ ─────── (không thời gian) Biển Hư lặng và đói  │NĂM 0 ─────── Hạt Sao rơi → Đại Thụ Vô Cực nảy mầm  │KỶ ĐẠI THỤ ── (~10.000 năm) Đất liền, muông thú, Ấn Văn, Bảy Quả Nguyên Tố  │KỶ LAM ẤN ─── (−3000 → −1200 KTS) Người Gieo Hạt, 7 Đèn Hiệu, Trụ Lam, thời hoàng kim  │            −1500: Ai Vân phát minh Trụ LamKỶ PHÂN LY ── (−1200 → −1000) Tranh giành Nguyên Khí; Ai Vân tạo Ấn Hư  │ĐÊM TÀN LỬA ─ (−1000 KTS) Mục Khí trào lên; Người Hóa Mộc phong ấn Vô Diện;  │            6/7 Đèn Hiệu tắt; Tháp Canh sụp; Đền Thủy chìm vào đầmKỶ TRO TÀN ── (−1000 → 0) Con người sống rời rạc; Hội Giữ Đèn bí mật giữ lửa;  │            −300: lập làng Bến Lau; −40: Giáo phái Vô Diện xuất hiệnNĂM 1 KTS ─── Người mang Tàn Lửa (người chơi) đến Rừng Khởi Nguyên  ◄ CHƯƠNG 1  │NĂM 1–? ───── Thắp lại 7 Đèn Hiệu → Đại Trận → Quốc gia → đối mặt Vô Diện(KTS = Kỷ Tái Sinh)
+[0484] Thời điểm
+[0485] Sự kiện
+[0486] Dấu vết trong Rừng Khởi Nguyên
+[0487] Năm 0
+[0488] Hạt Sao rơi
+[0489] Bích họa ở Hang Rễ Cổ: ngôi sao rơi xuống biển đen
+[0490] Kỷ Đại Thụ
+[0491] Bảy Quả Nguyên Tố
+[0492] Bàn đá ở Vòng Đá có 7 hốc nhỏ quanh 3 hốc lớn (chỉ 3 hốc dùng được ở Chương 1)
+[0493] Kỷ Lam Ấn
+[0494] Dựng Đèn Hiệu, Trụ Lam
+[0495] Đèn Hiệu Khởi Nguyên, các Trụ Lam, Vòng Đá
+[0496] −1500
+[0497] Ai Vân phát minh Trụ Lam
+[0498] Trụ Lam gãy ở Đồng Hoa khắc tên “Ai Vân” (đã bị cạo một nửa)
+[0499] −1000
+[0500] Đêm Tàn Lửa
+[0501] Tháp Canh sụp, Đền Chìm, Vườn Người Hóa Mộc, rễ đen ở đầm
+[0502] −300
+[0503] Lập Bến Lau
+[0504] Bia làng, cổng tre
+[0505] −40
+[0506] Giáo phái Vô Diện
+[0507] Mặt nạ trắng ở Đền Chìm, trại thợ săn bị lục soát
+[0508] 1.9 Canon hình ảnh & cảm giác thế giới (CANON – mềm, thêm ở Lore 1.1)
+[0509] Phần này chốt cảm giác của The World để mọi vùng sau nhìn và nghe cùng một “giọng”. Hướng này rút từ loạt devlog Isocore (kênh @John-Brx) mà dự án dùng làm tham chiếu kỹ thuật; chi tiết kỹ thuật nằm ở Spec Phần 10.
+[0510] Nguyên tắc
+[0511] Ý nghĩa trong thế giới
+[0512] Hệ quả khi thiết kế vùng mới
+[0513] Đêm là lúc phép thuật hiện ra
+[0514] Ban ngày The World trông như rừng núi bình thường; khi tối, Linh Mạch, Lam Tinh, rune và di tích phát sáng (ánh sáng thật trên sprite có normal map)
+[0515] Mỗi vùng có ít nhất 1 hiện tượng chỉ thấy ban đêm
+[0516] Mỗi vùng một màu chủ đạo
+[0517] Màu theo nguyên tố (§1.4): Mộc lục-lam, Thủy bạc, Thạch hổ phách, Hỏa đỏ cam, Băng trắng xanh, Ảnh tím, Thiên vàng sao
+[0518] Không vùng nào “toàn xanh lá”; biến thể cây, nấm, đá mang màu vùng
+[0519] Nước sâu giữ ký ức
+[0520] Nước càng sâu càng tối; trong lore, đáy hồ sâu là nơi Nguyên Khí lắng lại và giữ hình ảnh quá khứ (Hồ Gương Trăng)
+[0521] Mặt nước sâu là chỗ đặt ký ức, gương, cổng
+[0522] Mỗi vùng đất có lý do để đến
+[0523] Đại Thụ phân Nguyên Khí khác nhau cho từng nhánh, nên mỗi vùng sinh ra vật liệu riêng (§2.2)
+[0524] Mỗi vùng có ít nhất 1 tài nguyên chỉ có ở đó
+[0525] Càng xuống sâu càng giàu, càng nguy
+[0526] Rễ Đại Thụ (Mạch Ngầm) giữ Nguyên Khí đặc nhất, nhưng Mục Khí cũng rò từ dưới lên
+[0527] Lam Tinh lớn và Hạt quý nằm sâu trong hang, không nằm trên đường
+[0528] Thế giới tự do, không ép đường
+[0529] Linh Mạch “chỉ đường” chứ không “ra lệnh”; người chơi là người mang Tàn Lửa, tự chọn đốm sáng nào thắp trước
+[0530] Quest dẫn bằng dấu hiệu trong thế giới; vùng nguy hiểm chặn bằng mối nguy đọc được, không bằng tường vô hình (§3.6 luật 7–8)
+[0531] Âm thanh theo vùng
+[0532] Mỗi vùng có tiếng nền riêng (ếch đầm, gió núi, sóng, ngân thấp ở di tích)
+[0533] Mỗi vùng mới có 1 lớp ambient riêng
+[0534] Phần II — Roadmap các vùng đất & tính liên kết
+[0535] 2.1 Bản đồ thế giới tổng thể
+[0536] Thế giới là một bông hoa bảy cánh quanh thân Đại Thụ. Rừng Khởi Nguyên nằm ở tâm (0,0). Mỗi cánh là một miền nguyên tố, nằm đúng hướng mà generator procedural đang có xu hướng sinh biome tương ứng. Riêng Thiên Đảo lơ lửng phía trên tâm, còn Biển Hư ở phía dưới mọi thứ.
+[0537] Bản đồ thế giới The World — 8 vùng quanh Rừng Khởi Nguyên
+[0538]                          ❄ BẮC LÂM BĂNG NGUYỆT (Băng · taiga) — Ch.5                                       │ Cổng Bắc        ▲ CAO NGUYÊN VỌNG THẠCH ───────┤          (Thạch · highland) — Ch.3     │        ☁ THIÊN ĐẢO LƠ LỬNG (Thiên) — Ch.7                                        │          (trên trời, lên qua Cổng Nguyệt) ░ VỰC LẦY VẠN RỄ ── Cổng Tây ── 🌳 RỪNG KHỞI NGUYÊN ── Cổng Đông ── ≈ BỜ SƯƠNG BẠC  (Ảnh · wetland) — Ch.6           (Mộc · temperate) — Ch.1        (Thủy · coast) — Ch.2                                        │ Cổng Nam                                ☀ THẢO NGUYÊN HỎA SA (Hỏa · dry) — Ch.4                  ▼▼▼ dưới tất cả: BIỂN HƯ / VỰC HƯ KHÔNG — Ch.8 (cuối) ▼▼▼                  ⇣ nối các vùng bằng hang: MẠCH NGẦM (vùng phụ, dungeon rễ)
+[0539] 2.2 Bảng tổng quan 8 vùng + 1 vùng phụ
+[0540] Ch.
+[0541] Vùng
+[0542] Biome trong code
+[0543] Nguyên tố
+[0544] Chủ đề
+[0545] Lãnh địa đạt tới
+[0546] Boss chính
+[0547] Mở khóa bằng
+[0548] 1
+[0549] Rừng Khởi Nguyên
+[0550] temperate (+ ép wetland/highland/taiga cục bộ)
+[0551] Mộc
+[0552] Khởi đầu, sinh tồn, dựng làng, thức tỉnh phép
+[0553] Làng (cấp 1–2)
+[0554] Vua Slime Mục, Thủ Hộ Rễ
+[0555] Bắt đầu game
+[0556] 2
+[0557] Bờ Sương Bạc
+[0558] coast
+[0559] Thủy
+[0560] Biển, thương cảng, thủy triều, gương
+[0561] Thị trấn cảng (cấp 3)
+[0562] Nàng Triều (hải mãng)
+[0563] Hạt Khởi Nguyên → Cổng Đông
+[0564] 3
+[0565] Cao Nguyên Vọng Thạch
+[0566] highland
+[0567] Thạch
+[0568] Núi, mỏ, người đá, phòng thủ
+[0569] Doanh trại (cấp 3, nhánh quân sự)
+[0570] Thạch Vương Ngủ Say
+[0571] Hải Tinh + cầu treo từ Núi Vọng Phong
+[0572] 4
+[0573] Thảo Nguyên Hỏa Sa
+[0574] dry
+[0575] Hỏa
+[0576] Sa mạc, du mục, ảo ảnh, rèn
+[0577] Thành (cấp 4)
+[0578] Phượng Tro
+[0579] Hổ Phách Tinh + đoàn buôn → Cổng Nam
+[0580] 5
+[0581] Bắc Lâm Băng Nguyệt
+[0582] taiga
+[0583] Băng
+[0584] Tuyết, thư viện ký ức, cáo chín đuôi
+[0585] Thành lớn (cấp 5)
+[0586] Cửu Vĩ Sương Hồ
+[0587] Xích Tinh làm tan băng Cổng Bắc
+[0588] 6
+[0589] Vực Lầy Vạn Rễ
+[0590] wetland
+[0591] Ảnh
+[0592] Đầm lầy tối, phong ấn, Người Hóa Mộc
+[0593] Thành lớn + liên minh doanh trại
+[0594] Mẫu Mục (hóa thân của Vô Diện)
+[0595] 4 Đèn Hiệu đã thắp → Cổng Tây
+[0596] 7
+[0597] Thiên Đảo Lơ Lửng
+[0598] (vùng giả tưởng mới)
+[0599] Thiên
+[0600] Đảo bay, chòm sao, cổng trăng
+[0601] QUỐC GIA (cấp 6, mới)
+[0602] Thiên Thủ Tinh Tú
+[0603] 6 Hạt Nguyên + Cổng Nguyệt (đêm trăng tròn)
+[0604] 8
+[0605] Biển Hư / Vực Hư Không
+[0606] (vùng giả tưởng mới)
+[0607] Hư
+[0608] Thế giới ngược, ký ức, chung kết
+[0609] Quốc gia (Đại Trận)
+[0610] Vô Diện
+[0611] Đại Trận 7 Đèn Hiệu
+[0612] phụ
+[0613] Mạch Ngầm
+[0614] cave (mở rộng)
+[0615] Mộc + mọi nguyên tố
+[0616] Dungeon rễ nối mọi vùng dưới lòng đất
+[0617] —
+[0618] Sâu Gặm Rễ (mini)
+[0619] Hang lớn ở mỗi vùng
+[0620] Mục đích tài nguyên của từng vùng (thêm ở Lore 1.1)
+[0621] Mỗi vùng có một lý do để đến: một vật liệu chỉ có ở đó, dùng để mở vùng kế tiếp hoặc nâng lãnh địa. Cách nghĩ này khớp nguyên tắc “mỗi biome có mục đích” của devlog Isocore (rừng tuyết cho vật liệu ma thuật, sa mạc cho quặng hiếm).
+[0622] Ch.
+[0623] Vùng
+[0624] Tài nguyên chỉ có ở đó
+[0625] Dùng để
+[0626] Mối nguy môi trường
+[0627] 1
+[0628] Rừng Khởi Nguyên
+[0629] Lam Tinh, Gỗ Cổ, Sen Trăng
+[0630] Ấn Văn bậc 0–2, Trụ Ấn Làng
+[0631] Sương Mục (đầm)
+[0632] 2
+[0633] Bờ Sương Bạc
+[0634] Hải Tinh, ngọc trai
+[0635] Thị trấn cảng, thuyền
+[0636] Thủy triều
+[0637] 3
+[0638] Cao Nguyên Vọng Thạch
+[0639] Hổ Phách Tinh, obsidian
+[0640] Doanh trại, Golem
+[0641] Lở đá, gió núi
+[0642] 4
+[0643] Thảo Nguyên Hỏa Sa
+[0644] Xích Tinh, quặng hiếm (đồng, lưu huỳnh)
+[0645] Thành, Rèn Ấn
+[0646] Nóng, thiếu nước
+[0647] 5
+[0648] Bắc Lâm Băng Nguyệt
+[0649] Sương Tinh (vật liệu ma thuật), tuyết tùng
+[0650] Thành lớn, thư viện phép
+[0651] Lạnh
+[0652] 6
+[0653] Vực Lầy Vạn Rễ
+[0654] Ảnh Tinh, than bùn
+[0655] Liên minh doanh trại
+[0656] Mục Khí đặc
+[0657] 7
+[0658] Thiên Đảo Lơ Lửng
+[0659] Tinh Tú Thạch, bụi sao
+[0660] Quốc gia
+[0661] Rơi vào hư không
+[0662] 8
+[0663] Biển Hư
+[0664] — (ký ức)
+[0665] Đại Trận
+[0666] Hư Không
+[0667] phụ
+[0668] Mạch Ngầm
+[0669] Lam Tinh lớn, nhựa phát sáng
+[0670] Đường tắt giữa vùng
+[0671] Bóng tối, càng sâu càng nguy
+[0672] 2.3 Hồ sơ chi tiết từng vùng
+[0673] Chương 1 — Rừng Khởi Nguyên (tóm tắt ở Phần IV; spec chi tiết trong Spec-Rung-Khoi-Nguyen.docx)
+[0674] Mảnh truyện: người chơi nhận Tàn Lửa, học Ấn Văn, đánh thức Cây Mẹ và biết về Vô Diện qua giấc mơ rễ.
+[0675] Phép mở: bậc 0–2 (Cảm Mạch, Khắc Ấn, Ấn Chú), 8 rune, 7 ấn chú.
+[0676] Tài nguyên đặc trưng: Lam Tinh, hoa lam tinh, sen trăng, gỗ cổ, nhựa lam.
+[0677] Kết quả: Hạt Mộc, tức Hạt Khởi Nguyên, trồng giữa làng thành Đèn Hiệu thứ hai.
+[0678] Chương 2 — Bờ Sương Bạc (Đông · coast · Thủy)
+[0679] Chủ đề: bờ biển sương bạc, vách đá trắng, rạn san hô phát sáng dưới nước nông, thành cổ Lam Ấn nửa chìm. Thủy triều lên xuống theo giờ game, lúc triều rút lộ ra đường đi và di tích.
+[0680] Lore: Đèn Hiệu Thủy nằm trên một ngọn hải đăng đã chìm. Ngư Nhân Triều Bạc giữ một nửa chìa khóa, thương gia người giữ nửa còn lại, và hai bên không tin nhau.
+[0681] Phe: Liên minh Cảng Triều (trung lập, buôn bán), Ngư Nhân (cảnh giác), cướp biển Mặt Nạ Trắng (tay sai Vô Diện).
+[0682] Boss: Nàng Triều, hải mãng khổng lồ có vây phát sáng xanh biển, từng là thần hộ hải đăng, bị Mục Khí làm điên. (Lươn Chúa ở Hồ Gương Trăng là “con” của nó.)
+[0683] Mảnh truyện chính: Đèn Hiệu Thủy chứa ký ức thứ nhất của Ai Vân, lúc ông còn trẻ và yêu biển.
+[0684] Phép / tài nguyên: Hải Tinh; nhánh phép Thủy (Gương Nước: soi đường ẩn; Thủy Triều: đẩy lùi; Thanh Lọc: chữa độc). Ngọc trai, muối, rong, san hô, gỗ trôi.
+[0685] Lãnh địa: mở cấp 3 Thị trấn (chợ, bến thuyền, nghề Ngư dân, giao thương bằng thuyền với Bến Lau).
+[0686] Chương 3 — Cao Nguyên Vọng Thạch (Đông Bắc · highland · Thạch)
+[0687] Chủ đề: cao nguyên bậc thang rất hợp với địa hình bậc của engine, đá hổ phách, những người khổng lồ đá đang ngủ, cầu treo, mỏ sâu.
+[0688] Lore: Thạch Nhân là “con cháu” của rễ Đại Thụ hóa đá. Thạch Vương ngủ để giữ Đèn Hiệu Thạch khỏi bị Mục Khí nuốt, nhưng giấc ngủ đã biến thành ác mộng.
+[0689] Phe: Thạch Hội (bảo thủ), thợ mỏ người (tham lam), Mặt Nạ Trắng đào trộm hổ phách.
+[0690] Boss: Thạch Vương Ngủ Say, cự nhân đá 3 pha. Pha 3: các bậc địa hình sụp xuống.
+[0691] Mảnh truyện: ký ức thứ hai, cảnh Ai Vân phát minh Trụ Lam cùng Thạch Nhân.
+[0692] Phép / tài nguyên: Hổ Phách Tinh; nhánh Thạch (Tường Ấn, Golem nhỏ, Giáp Đá). Sắt, thiếc, granite, obsidian, hổ phách.
+[0693] Lãnh địa: mở Doanh trại (nhánh quân sự song song Thị trấn): công trình doanh trại, sân tập, tháp canh. Vệ binh lên hạng Lính, có thể chiêu mộ Thạch Nhân làm lính phòng thủ.
+[0694] Chương 4 — Thảo Nguyên Hỏa Sa (Nam · dry · Hỏa)
+[0695] Chủ đề: thảo nguyên vàng cháy chuyển dần sang sa mạc đỏ, ảo ảnh thành phố giữa trưa, ốc đảo, mỏ muối (đã có nature_salt), giông cát.
+[0696] Lore: Đèn Hiệu Hỏa bị chia ba và giấu trong ba bộ lạc. Phượng Tro tái sinh mỗi 100 năm, lần này nó sinh ra từ tro bị nhiễm Mục.
+[0697] Phe: ba bộ lạc Sa Hỏa (mỗi bộ lạc một nhiệm vụ trung thành), đoàn buôn lạc đà, Mặt Nạ Trắng.
+[0698] Boss: Phượng Tro, chim lửa có cánh than đen, lõi đỏ cam.
+[0699] Mảnh truyện: ký ức thứ ba, Ai Vân mất người thân trong một nạn đói và bắt đầu sợ cái chết.
+[0700] Phép / tài nguyên: Xích Tinh; nhánh Hỏa (Tia Lửa nâng cấp, Ảo Ảnh, Rèn Ấn để khắc rune lên vũ khí). Đồng, lưu huỳnh, cát kính, da thằn lằn.
+[0701] Lãnh địa: lên cấp 4 Thành: tường thành, chợ lớn, lò rèn ấn, tuyến buôn đoàn xe.
+[0702] Chương 5 — Bắc Lâm Băng Nguyệt (Bắc · taiga · Băng)
+[0703] Chủ đề: rừng thông tuyết, cực quang xanh-tím, hồ băng có ký ức đông cứng bên trong (nhìn xuống băng thấy cảnh quá khứ), Thư Viện Băng.
+[0704] Lore: Hồ Tuyết tộc lưu mọi ký ức thế giới trong băng. Cửu Vĩ Sương Hồ, thủ thư, đã tự đóng băng mình sau khi đọc ký ức về Vô Diện.
+[0705] Phe: Thư Viện Băng (trí thức), thợ săn phương Bắc, Mặt Nạ Trắng muốn đốt thư viện.
+[0706] Boss: Cửu Vĩ Sương Hồ, cáo chín đuôi băng. Mỗi đuôi là một ký ức; phá đuôi nào thì mở một đoạn lore.
+[0707] Mảnh truyện: ký ức thứ tư, Đêm Tàn Lửa nhìn từ chính Ai Vân. Người chơi biết ông có thể được cứu.
+[0708] Phép / tài nguyên: Sương Tinh; nhánh Băng (Đóng Băng mặt nước để đi qua, Lưu Ký Ức là “save” một vùng và chống Mục, Giáp Sương). Băng, quả tuyết, tuyết tùng, lông thú (đã có hình v13).
+[0709] Lãnh địa: lên cấp 5 Thành lớn: Thư viện lãnh địa (mở nghiên cứu phép), nhà kho đông lạnh.
+[0710] Chương 6 — Vực Lầy Vạn Rễ (Tây · wetland · Ảnh)
+[0711] Chủ đề: đầm lầy bất tận, cây Người Hóa Mộc cao như tháp, sương tím, bầu trời luôn chạng vạng; trung tâm là Lỗ Hư.
+[0712] Lore: nơi phong ấn Vô Diện. Rễ Người Hóa Mộc đang mục dần.
+[0713] Phe: tàn dư Người Hóa Mộc (thì thầm), Giáo phái Vô Diện (căn cứ chính), các doanh trại đồng minh của người chơi.
+[0714] Boss: Mẫu Mục, khối slime-rễ khổng lồ, là hóa thân Mục của Vô Diện. Trận chiến gồm nhiều doanh trại: dùng lính của lãnh địa để giữ tuyến.
+[0715] Mảnh truyện: ký ức thứ năm. Người chơi gặp bóng của Vô Diện lần đầu; hắn đề nghị “bất tử cho dân của ngươi”.
+[0716] Phép / tài nguyên: Ảnh Tinh (dùng nhiều thì tăng Nợ Mạch); nhánh Ảnh (Tàng Hình, Hút Hồn, Bóng Phân Thân). Than bùn, gỗ chết, nhựa đen tinh lọc.
+[0717] Lãnh địa: Liên minh Doanh trại: các doanh trại ở nhiều vùng gửi quân về một chiến dịch.
+[0718] Chương 7 — Thiên Đảo Lơ Lửng (trên trời · vùng giả tưởng)
+[0719] Chủ đề: quần đảo bay trên mây, thác nước rơi vào hư không, cầu ánh sao, vườn chòm sao. Lên được bằng Cổng Nguyệt ở Rừng Khởi Nguyên vào đêm trăng tròn, sau khi có đủ 6 Hạt Nguyên.
+[0720] Lore: quê của Hạt Sao. Thiên Điểu giữ Hạt Thiên, hạt cuối cùng, và không tin người đất liền.
+[0721] Phe: Thiên Viện, Thiên Điểu nổi loạn.
+[0722] Boss: Thiên Thủ Tinh Tú, người khổng lồ ghép từ chòm sao. Đây là thử thách chứ không phải ác nhân.
+[0723] Mảnh truyện: ký ức thứ sáu. Gương mặt thật của Ai Vân được tìm thấy trong một vì sao.
+[0724] Phép / tài nguyên: Tinh Tú Thạch; nhánh Thiên (Bay lượn ngắn, Cầu Sao, Gọi Sao Băng). Lông vũ vàng, bụi sao, mây kết tinh.
+[0725] Lãnh địa: QUỐC GIA. Dựng Đại Trận nối 7 Đèn Hiệu, đặt tên quốc gia, có quốc kỳ và hội đồng (Hội Giữ Đèn).
+[0726] Chương 8 — Biển Hư / Vực Hư Không (chung kết)
+[0727] Chủ đề: thế giới ngược, tối và phản chiếu, các vùng đã đi qua hiện ra méo mó, đảo ký ức trôi lơ lửng.
+[0728] Boss: Vô Diện. Kết thúc có hai nhánh: Giết (thế giới an toàn nhưng Đại Thụ mất một rễ, có một vùng chết) hoặc Trả Tên (dùng 6 ký ức: Vô Diện hóa thành cây thứ tám, Biển Hư lặng lại).
+[0729] Sau kết: chơi tự do, mở rộng quốc gia, có các sự kiện Mục Khí ngẫu nhiên.
+[0730] Vùng phụ — Mạch Ngầm (dưới lòng đất)
+[0731] Dungeon trong rễ Đại Thụ, nối hang lớn của mọi vùng (mở rộng hệ hang 3 cấp đã có). Có Lam Tinh lớn, hồ nhựa phát sáng, sinh vật hang (dơi, bọ hang có sẵn) và Sâu Gặm Rễ (mini boss lặp lại).
+[0732] Đường tắt giữa các vùng: người chơi “đi trong rễ thế giới”.
+[0733] (Lore 1.1) Mỗi lối vào Mạch Ngầm mở ra một khoảng không riêng trong rễ: không có hai hang giống nhau, nhưng cùng một cửa luôn dẫn tới cùng một hang. Càng xuống sâu Nguyên Khí càng đặc (Lam Tinh lớn) và Mục Khí càng rò mạnh (quái mạnh hơn).
+[0734] 2.4 Thứ tự mở khóa & điều kiện
+[0735] flowchart LR  R1["Ch.1 Rừng Khởi Nguyên<br/>Hạt Mộc · Làng"] -->|Cổng Đông| R2["Ch.2 Bờ Sương Bạc<br/>Hạt Thủy · Thị trấn"]  R1 -->|Cầu treo Núi Vọng Phong| R3["Ch.3 Cao Nguyên<br/>Hạt Thạch · Doanh trại"]  R2 --> R3  R3 -->|Cổng Nam + đoàn buôn| R4["Ch.4 Hỏa Sa<br/>Hạt Hỏa · Thành"]  R4 -->|Xích Tinh làm tan Cổng Bắc| R5["Ch.5 Băng Nguyệt<br/>Hạt Băng · Thành lớn"]  R5 -->|4 Đèn Hiệu đã thắp| R6["Ch.6 Vực Lầy Vạn Rễ<br/>Hạt Ảnh · Liên minh"]  R6 -->|6 Hạt + trăng tròn, Cổng Nguyệt| R7["Ch.7 Thiên Đảo<br/>Hạt Thiên · QUỐC GIA"]  R7 -->|Đại Trận 7 Đèn| R8["Ch.8 Biển Hư<br/>Vô Diện"]  R1 -.hang lớn.-> UG["Mạch Ngầm"]
+[0736] Sơ đồ liên kết các vùng, nguyên tố và tiến trình lãnh địa
+[0737] Thứ tự
+[0738] Vùng
+[0739] Điều kiện vào
+[0740] Vật phẩm mang ra
+[0741] Dùng để mở
+[0742] 1
+[0743] Rừng Khởi Nguyên
+[0744] —
+[0745] Hạt Mộc, Gậy Rễ, 8 rune
+[0746] Cổng Đông (rễ phong ấn rút đi)
+[0747] 2
+[0748] Bờ Sương Bạc
+[0749] Cổng Đông
+[0750] Hạt Thủy, Hải Tinh, thuyền
+[0751] Cầu treo lên Cao Nguyên (qua sông lớn), đường biển
+[0752] 3
+[0753] Cao Nguyên Vọng Thạch
+[0754] Cầu treo hoặc đường thuyền
+[0755] Hạt Thạch, Hổ Phách Tinh, Doanh trại
+[0756] Phá tường đá Cổng Nam, có quân hộ tống đoàn buôn
+[0757] 4
+[0758] Thảo Nguyên Hỏa Sa
+[0759] Cổng Nam
+[0760] Hạt Hỏa, Xích Tinh
+[0761] Làm tan băng Cổng Bắc
+[0762] 5
+[0763] Bắc Lâm Băng Nguyệt
+[0764] Cổng Bắc
+[0765] Hạt Băng, Sương Tinh, ký ức Đêm Tàn Lửa
+[0766] Mở khóa ký ức để vào Lỗ Hư
+[0767] 6
+[0768] Vực Lầy Vạn Rễ
+[0769] Cổng Tây (cần 4 Đèn Hiệu)
+[0770] Hạt Ảnh, mặt nạ của Ai Vân
+[0771] Đủ 6 Hạt
+[0772] 7
+[0773] Thiên Đảo
+[0774] Cổng Nguyệt (trăng tròn + 6 Hạt)
+[0775] Hạt Thiên, gương mặt Ai Vân
+[0776] Đại Trận
+[0777] 8
+[0778] Biển Hư
+[0779] Đại Trận 7 Đèn Hiệu
+[0780] —
+[0781] Kết game
+[0782] Linh hoạt: Ch.2 và Ch.3 có thể đảo thứ tự. Sau Ch.4, người chơi chọn Ch.5 hoặc chuẩn bị Ch.6. Thế giới procedural vẫn mở, Cổng Biên Giới chỉ chặn nội dung truyện và vùng độ khó cao.
+[0783] 2.5 Tiến trình thế lực: Làng → Thị trấn/Doanh trại → Thành → Quốc gia
+[0784] Bám theo realm-state.ts (cấp 1–5, tối đa 40 cư dân, nghề có sẵn), chỉ đề xuất thêm cấp 6 Quốc gia và nhánh Doanh trại.
+[0785] Cấp
+[0786] Tên
+[0787] Chương
+[0788] Điều kiện (code hiện có + đề xuất)
+[0789] Mở thêm
+[0790] 1
+[0791] Làng
+[0792] 1
+[0793] Có nhà + 40 gỗ, 30 đá, 10 ván, 6 dây (có sẵn)
+[0794] Trụ Ấn Làng, Bàn Khắc Ấn, chiêu mộ
+[0795] 2
+[0796] Làng lớn
+[0797] 1
+[0798] 2 cư dân, ngân khố 200 (có sẵn) + Hạt Khởi Nguyên đã trồng
+[0799] Đèn Hiệu thứ hai (vùng an toàn), cư dân Mộc Linh
+[0800] 3a
+[0801] Thị trấn
+[0802] 2
+[0803] 4 cư dân, ngân khố 300 + Hải Tinh
+[0804] Chợ, bến thuyền, nghề Ngư dân, buôn bán
+[0805] 3b
+[0806] Doanh trại (nhánh)
+[0807] 3
+[0808] Thị trấn + 2 vệ binh + Hổ Phách Tinh
+[0809] Sân tập, tháp canh, lính Thạch Nhân, tuần tra
+[0810] 4
+[0811] Thành
+[0812] 4
+[0813] 6 cư dân, ngân khố 400 + Xích Tinh
+[0814] Tường thành, lò rèn ấn, đoàn buôn
+[0815] 5
+[0816] Thành lớn / Thủ phủ
+[0817] 5–6
+[0818] 8 cư dân, ngân khố 500 + Sương Tinh
+[0819] Thư viện phép, liên minh doanh trại
+[0820] 6
+[0821] QUỐC GIA (mới)
+[0822] 7
+[0823] 4+ khu định cư (tiền đồn ở các vùng) + 7 Đèn Hiệu + Đại Trận
+[0824] Quốc kỳ, hội đồng, luật, phép Hợp Ấn
+[0825] Đèn Hiệu chính là “hạt nhân lãnh thổ”: mỗi vùng có một Đèn Hiệu để thắp lại. Thắp xong thì có thể dựng tiền đồn của lãnh địa ở đó. Code đã có ringAt(x,z,anchors), nhận nhà làm neo để giảm độ khó; Đèn Hiệu và tiền đồn chỉ cần đưa thêm vào anchors, nên không cần hệ mới.
+[0826] 2.6 Manh mối gieo trong Rừng Khởi Nguyên (foreshadowing)
+[0827] #
+[0828] Manh mối
+[0829] Vị trí trong Rừng
+[0830] Người chơi thấy gì
+[0831] Báo trước
+[0832] F1
+[0833] Vảy bạc + vạch thủy triều trên đá đảo
+[0834] Hồ Gương Trăng
+[0835] Vảy lớn như bàn tay, phát sáng xanh biển; vạch nước cao hơn mặt hồ 3 m
+[0836] Ch.2, Nàng Triều
+[0837] F2
+[0838] Tượng Thạch Nhân tí hon khảm hổ phách
+[0839] Hang Tinh Thạch (phòng pha lê)
+[0840] Tượng cao 30 cm, mắt hổ phách mở ra rồi nhắm lại khi người chơi đến gần
+[0841] Ch.3, Thạch Vương
+[0842] F3
+[0843] Bùa xương + cát đỏ
+[0844] Trại Thợ Săn Bỏ Hoang
+[0845] Khải từng mua bùa của một thương nhân phương Nam. Cát đỏ không có trong rừng
+[0846] Ch.4, Sa Hỏa tộc
+[0847] F4
+[0848] Lông cáo trắng không tan + băng không tan giữa hè
+[0849] Rừng Thông Tuyết, gần Cây Mẹ
+[0850] Một cục băng chứa ánh sáng chuyển động, nhìn vào thấy cảnh quá khứ trong 2 giây
+[0851] Ch.5, Thư Viện Băng
+[0852] F5
+[0853] Mặt nạ trắng có khắc ấn Hư
+[0854] Đền Chìm (sau boss)
+[0855] Mặt nạ trơn, không mắt; ấn Hư khắc ở trán
+[0856] Ch.6–8, Vô Diện
+[0857] F6
+[0858] Lông vũ vàng rơi từ trời và Cổng Nguyệt
+[0859] Cổng Nguyệt (đêm trăng tròn)
+[0860] Lông vũ vàng phát sáng rơi chậm; qua cổng thấy đảo bay thoáng hiện
+[0861] Ch.7, Thiên Đảo
+[0862] F7
+[0863] Giếng Thì Thầm
+[0864] Giếng Thì Thầm
+[0865] Mỗi đêm nghe một câu nói từ một vùng khác (“…triều lên rồi…”, “…lửa không tắt…”)
+[0866] Tất cả các vùng
+[0867] F8
+[0868] Bích họa 8 người, người thứ 8 bị cạo mặt
+[0869] Hang Rễ Cổ / Vòng Đá
+[0870] Bảy Người Gieo Hạt nắm tay quanh cây, người thứ 8 đứng ngoài, mặt bị cạo
+[0871] Ai Vân / Vô Diện
+[0872] F9
+[0873] Nhẫn Hội Giữ Đèn của Già Lau
+[0874] Làng Bến Lau
+[0875] Nhẫn đồng có hình ngọn lửa xanh nhỏ, Già Lau giấu tay khi bị nhìn
+[0876] Hội Giữ Đèn, lộ ra ở quest 10
+[0877] F10
+[0878] Bàn đá 7 hốc nhỏ
+[0879] Vòng Đá Khởi Nguyên
+[0880] Chỉ 1 hốc (Mộc) sáng sau Chương 1, 6 hốc còn tối
+[0881] Bảy Hạt Nguyên Tố
+[0882] Phần III — Sợi chỉ cốt truyện xuyên suốt
+[0883] Phần này nối các vùng ở Phần II thành một câu chuyện liền mạch. Mỗi chương (vùng) phải đóng góp vào ít nhất một trong ba sợi chỉ dưới đây.
+[0884] 3.1 Ba sợi chỉ chính
+[0885] Sợi chỉ
+[0886] Câu hỏi người chơi mang theo
+[0887] Bắt đầu
+[0888] Mỗi chương thêm gì
+[0889] Kết thúc
+[0890] A. Thắp lại Bảy Đèn Hiệu (sợi chính, gắn gameplay)
+[0891] “Làm sao để làng mình sống sót và lớn lên?”
+[0892] Ch.1: Tàn Lửa, Đèn Hiệu thứ hai mọc ở làng
+[0893] Mỗi vùng: 1 Hạt Nguyên Tố + 1 Đèn Hiệu thắp lại + 1 bậc lãnh địa
+[0894] Ch.7: Đại Trận 7 Đèn → Quốc gia
+[0895] B. Ai là Vô Diện? (sợi bí ẩn)
+[0896] “Kẻ không mặt là ai, và hắn muốn gì?”
+[0897] Ch.1: bích họa người thứ 8 bị cạo mặt, mặt nạ trắng ở Đền Chìm
+[0898] Mỗi vùng: 1 ký ức của Ai Vân
+[0899] Ch.8: lựa chọn Giết hoặc Trả Tên
+[0900] C. Lấy và Trả (sợi chủ đề)
+[0901] “Sức mạnh có giá bao nhiêu?”
+[0902] Ch.1: luật Trao Trả, chỉ số Cân Bằng Mạch
+[0903] Mỗi vùng có một phe đã “lấy quá nhiều” và hậu quả của nó
+[0904] Ch.8: Vô Diện là hình ảnh tột cùng của “lấy mà không trả”
+[0905] 3.2 Cấu trúc ba hồi
+[0906] Hồi
+[0907] Chương
+[0908] Tông
+[0909] Người chơi học được
+[0910] Cột mốc lãnh địa
+[0911] Hồi I — Gieo hạt
+[0912] 1–3
+[0913] Ấm áp, khám phá, huyền bí nhẹ
+[0914] Thế giới từng có phép; Đèn Hiệu nuôi đất; có kẻ đang gặm rễ cây thế giới
+[0915] Làng → Thị trấn / Doanh trại
+[0916] Hồi II — Rễ mục
+[0917] 4–6
+[0918] Căng thẳng, các phe va chạm, Mục Khí lan rộng
+[0919] Đêm Tàn Lửa thật sự đã xảy ra thế nào; Vô Diện từng là người tốt
+[0920] Thành → Thành lớn, liên minh
+[0921] Hồi III — Trả lại
+[0922] 7–8
+[0923] Hùng tráng, bi kịch
+[0924] Lựa chọn cuối cùng có giá của nó
+[0925] Quốc gia, Đại Trận
+[0926] 3.3 Nhân vật xuyên suốt
+[0927] Nhân vật
+[0928] Vai trò
+[0929] Ch.1
+[0930] Các chương sau
+[0931] Kết
+[0932] Người Mang Tàn Lửa (người chơi)
+[0933] Người gieo hạt mới. Hai xuất thân: Người thám hiểm (nhà bản đồ) / Lữ khách trùm mũ (máu Hội Giữ Đèn)
+[0934] Nhận Tàn Lửa, dựng làng, trồng Hạt Khởi Nguyên
+[0935] Thắp đèn, dựng thế lực
+[0936] Người quyết định số phận Vô Diện
+[0937] Già Lau
+[0938] Trưởng làng Bến Lau, Người Giữ Đèn cuối cùng của Rừng
+[0939] Người dẫn đường, lộ thân phận ở quest 10
+[0940] Đi cùng đoàn tới từng Đèn Hiệu; lập Hội đồng khi lên Quốc gia
+[0941] Hy sinh hoặc sống tùy lựa chọn ở Ch.8 (mở)
+[0942] Mộc Linh
+[0943] Tinh linh rừng, “con” của Cây Mẹ
+[0944] Dạy ấn Mầm, đến gõ cửa nhà người chơi
+[0945] Trở thành cư dân phép của lãnh địa
+[0946] Hát gọi Cây thứ tám nếu chọn Trả Tên
+[0947] Khải
+[0948] Thợ săn, người cứu được ở Đồi Sói
+[0949] Gia nhập làng làm vệ binh
+[0950] Đội trưởng Doanh trại (Ch.3)
+[0951] Chỉ huy quân ở Đại Trận
+[0952] Ai Vân / Vô Diện
+[0953] Tể Ấn Sư phát minh Trụ Lam, tạo Ấn Hư
+[0954] Chỉ là dấu vết: tên bị cạo, mặt nạ trắng, bích họa
+[0955] 6 ký ức, bóng của hắn (Ch.6), gương mặt thật (Ch.7)
+[0956] Boss cuối, hai kết
+[0957] Mặt Nạ Trắng
+[0958] Giáo phái Vô Diện
+[0959] Lục soát trại thợ săn, để lại mặt nạ ở Đền Chìm
+[0960] Kẻ thù lặp lại ở mọi vùng, mỗi vùng một “Mặt Nạ” cấp cao
+[0961] Bị giải tán hoặc theo Vô Diện
+[0962] 3.4 Sáu ký ức của Ai Vân (sợi chỉ B)
+[0963] #
+[0964] Vùng
+[0965] Vật mang ký ức
+[0966] Cảnh trong ký ức
+[0967] Người chơi hiểu ra
+[0968] —
+[0969] Ch.1 Rừng Khởi Nguyên
+[0970] Bích họa 8 người, Trụ Lam khắc tên bị cạo
+[0971] (chưa phải ký ức, chỉ là dấu vết)
+[0972] Có người thứ tám bị xóa khỏi lịch sử
+[0973] 1
+[0974] Ch.2 Bờ Sương Bạc
+[0975] Đèn Hiệu Thủy
+[0976] Ai Vân trẻ, yêu biển, vẽ Trụ Lam đầu tiên trên cát
+[0977] Hắn từng là người bình thường
+[0978] 2
+[0979] Ch.3 Cao Nguyên
+[0980] Lăng Thạch Vương
+[0981] Ai Vân cùng Thạch Nhân dựng mạng Trụ Lam
+[0982] Hắn là thiên tài, được kính trọng
+[0983] 3
+[0984] Ch.4 Hỏa Sa
+[0985] Lò Phượng Tro
+[0986] Nạn đói, người thân của Ai Vân chết
+[0987] Nỗi sợ cái chết bắt đầu
+[0988] 4
+[0989] Ch.5 Băng Nguyệt
+[0990] Đuôi của Cửu Vĩ Sương Hồ
+[0991] Đêm Tàn Lửa nhìn từ mắt Ai Vân
+[0992] Hắn không muốn hủy diệt; có thể cứu
+[0993] 5
+[0994] Ch.6 Vực Lầy
+[0995] Mặt nạ của Ai Vân
+[0996] Gặp bóng Vô Diện: lời mời “bất tử cho dân của ngươi”
+[0997] Lựa chọn giữa an toàn và tự do
+[0998] 6
+[0999] Ch.7 Thiên Đảo
+[1000] Một vì sao
+[1001] Gương mặt thật của Ai Vân
+[1002] Đủ 6 ký ức thì mở kết Trả Tên
+[1003] 3.5 Hai kết thúc (Ch.8)
+[1004] Kết
+[1005] Điều kiện
+[1006] Điều xảy ra
+[1007] Hệ quả cho lãnh địa
+[1008] Giết
+[1009] Hạ Vô Diện
+[1010] Thế giới an toàn, nhưng Đại Thụ mất một rễ, xuất hiện một vùng chết
+[1011] Quốc gia mạnh về quân sự; vùng chết thành nội dung hậu truyện
+[1012] Trả Tên
+[1013] Có đủ 6 ký ức + Cân Bằng Mạch của quốc gia ≥ ngưỡng (mở: đề xuất 70/100)
+[1014] Vô Diện nhớ lại tên mình và hóa thành cây thứ tám, Biển Hư lặng lại
+[1015] Mở phép Hợp Ấn đầy đủ; Mộc Linh khắp nơi
+[1016] 3.6 Luật kể chuyện (áp dụng cho mọi vùng)
+[1017] Gameplay trước, lời sau: lore lộ ra qua vật thể có thể chạm (bia, bích họa, ký ức, hiện tượng), hạn chế đoạn văn dài.
+[1018] Mỗi vùng có đủ 5 phần: một Đèn Hiệu, một Hạt Nguyên Tố, một boss canh giữ, một ký ức của Ai Vân, một phe phái mới.
+[1019] Gieo trước 1 chương: mỗi vùng gieo ít nhất 2 manh mối cho vùng kế tiếp (như 10 manh mối F1–F10 trong Rừng Khởi Nguyên, §2.6).
+[1020] Không ai là ác thuần túy: kể cả Giáo phái Vô Diện cũng có lý do (“hết khổ đau”).
+[1021] Luật đã chốt của game giữ nguyên: chết thì giữ túi đồ và nhà, hồi sinh ở nhà hoặc Đèn Hiệu/Trụ Lam. Trong truyện, Tàn Lửa “kéo” người chơi về ngọn lửa gần nhất.
+[1022] Phép thuật luôn có giá: mọi phép mới đều gắn với luật Trao Trả (§1.3), thường qua Cân Bằng Mạch hoặc tài nguyên.
+[1023] Khám phá tự do, không ép đường (Lore 1.1): mỗi vùng có một trục mở đầu ngắn, sau đó các nhánh làm theo thứ tự bất kỳ; điều kiện là trạng thái (đã có gì) chứ không phải thứ tự quest. Lore quan trọng nằm ở nơi người chơi tự tìm thấy.
+[1024] Thế giới chỉ đường (Lore 1.1): dẫn người chơi bằng Linh Mạch, ánh sáng di tích, ma trơi, cột sáng Trụ Lam; vùng chưa nên đến được chặn bằng mối nguy đọc được (sương, lạnh, quái mạnh), không bằng tường vô hình.
+[1025] Phần IV — Rừng Khởi Nguyên: chương mở đầu của roadmap (tóm tắt)
+[1026] Phần này chỉ là tóm tắt canon. Toàn bộ chi tiết thực thi (map, tọa độ, quest từng bước, câu đố, quái, asset, backlog) nằm trong Spec-Rung-Khoi-Nguyen.docx. Nếu Spec và phần này lệch nhau về lore, phần này thắng; nếu lệch về số liệu và vị trí, Spec thắng.
+[1027] 4.1 Vai trò trong roadmap
+[1028] Mục
+[1029] Canon
+[1030] Vị trí
+[1031] Trên thân Đại Thụ Vô Cực, trung tâm thế giới (khớp tâm map (0,0) của game)
+[1032] Nguyên tố
+[1033] Mộc
+[1034] Biome nền
+[1035] temperate, có túi wetland, taiga, highland theo địa hình thật của seed 20261125
+[1036] Bậc lãnh địa
+[1037] Làng (cấp 1) → Làng lớn (cấp 2)
+[1038] Phép mở
+[1039] Bậc 0–2: Cảm Mạch, Khắc Ấn, Ấn Chú; 8 ấn cơ bản; 7 ấn chú khởi đầu
+[1040] Boss
+[1041] Vua Slime Mục (Đền Chìm), Thủ Hộ Rễ (Cây Mẹ)
+[1042] Phe xuất hiện
+[1043] Hội Giữ Đèn (ẩn), Giáo phái Vô Diện (dấu vết), Mộc Linh
+[1044] Phần thưởng chương
+[1045] Hạt Khởi Nguyên (Hạt Mộc), trồng giữa làng thành Đèn Hiệu thứ hai
+[1046] Mở ra
+[1047] Cổng Đông → Ch.2 Bờ Sương Bạc (và thoáng thấy Cổng Nguyệt trên trời)
+[1048] 4.2 Câu chuyện chương 1 trong 6 nhịp
+[1049] Thức dậy cạnh ngọn lửa: người chơi tỉnh dậy cạnh Đèn Hiệu Khởi Nguyên, nhận Tàn Lửa.
+[1050] Làng bên sông: gặp Già Lau ở Bến Lau, nghe chuyện “ngọn đèn không bao giờ tắt”.
+[1051] Mái nhà và tiếng chuông: dựng nhà ở Thung Lũng Bình Minh; Mộc Linh dạy ấn đầu tiên.
+[1052] Ba mảnh ấn: giải câu đố ở Vòng Đá, Tháp Canh, Hồ Gương Trăng, Hang Tinh Thạch; lập lãnh địa.
+[1053] Nhựa đen dưới đầm: thanh tẩy Đền Chìm, hạ Vua Slime Mục, nhặt mặt nạ trắng.
+[1054] Trái tim rừng: giấc mơ rễ, đánh thức Cây Mẹ, hạ Thủ Hộ Rễ; Già Lau lộ thân phận; trồng Hạt Khởi Nguyên → Đèn Hiệu thứ hai.
+[1055] (Chuỗi 11 bước, 14 nhiệm vụ phụ và 21 địa danh: xem Spec, Phần 5–6.)
+[1056] 4.3 Những gì Chương 1 gieo cho cả roadmap
+[1057] Gieo trong Rừng
+[1058] Nở ở
+[1059] Sợi chỉ
+[1060] Tàn Lửa và Đèn Hiệu thứ hai
+[1061] Mọi chương (mỗi vùng một Đèn Hiệu)
+[1062] A
+[1063] Bàn đá 7 hốc ở Vòng Đá, chỉ hốc Mộc sáng
+[1064] Ch.2–7 (mỗi Hạt sáng thêm 1 hốc)
+[1065] A
+[1066] Bích họa 8 người, tên “Ai Vân” bị cạo
+[1067] Ch.2–8 (6 ký ức)
+[1068] B
+[1069] Mặt nạ trắng ở Đền Chìm
+[1070] Ch.6–8
+[1071] B
+[1072] Chỉ số Cân Bằng Mạch
+[1073] Kết Trả Tên
+[1074] C
+[1075] 10 manh mối F1–F10 (§2.6)
+[1076] Ch.2–8
+[1077] A, B
+[1078] Khải, Mộc Linh, Già Lau
+[1079] Doanh trại (Ch.3), cư dân phép, Hội đồng quốc gia
+[1080] A
+[1081] 4.4 Liên kết sang Spec
+[1082] Muốn biết
+[1083] Xem trong Spec-Rung-Khoi-Nguyen.docx
+[1084] Việc cần làm, độ ưu tiên, milestone
+[1085] Phần 2 — Backlog phát triển & milestone
+[1086] Cách dựng map trên seed 20261125, tọa độ đã kiểm
+[1087] Phần 3 — Quy trình tạo map
+[1088] Câu hỏi còn mở và đề xuất mặc định
+[1089] Phần 4 — Chi tiết cần thiết kế thêm
+[1090] Quest, bố cục map
+[1091] Phần 5
+[1092] 21 địa danh, câu đố
+[1093] Phần 6
+[1094] Tài nguyên, quái, boss, ngày/đêm, trăng
+[1095] Phần 7
+[1096] 156 asset cần vẽ
+[1097] Phần 8
+[1098] Kỹ thuật áp dụng từ video Isocore
+[1099] Phần 10
+[1100] Tích hợp vào code v36
+[1101] Phần 9
+[1102] Phần V — Quản lý canon
+[1103] 5.1 Lore ↔ hệ thống game (để lore không lệch khỏi code)
+[1104] Khái niệm lore
+[1105] Hệ thống có sẵn trong code v36
+[1106] Ghi chú
+[1107] Đèn Hiệu Khởi Nguyên, vùng an toàn
+[1108] Spawn beacon (0,0), RINGS[0] bán kính 45, vùng phẳng r ≈ 25
+[1109] Lý giải vì sao trại không có quái
+[1110] Trụ Lam
+[1111] Waystones (landmarks.ts), hồi chiêu 180 giây
+[1112] Trụ Lam = waystone, chỉ đổi tên và hình
+[1113] Mục Khí, slime
+[1114] Slime 30 HP, 14 sát thương, rơi gel
+[1115] Slime = nhựa cây nhiễm Mục Khí
+[1116] Làng Bến Lau
+[1117] town:origin (−80,0), r 35
+[1118] Seed cố định nên luôn giống nhau
+[1119] Thắp Đèn Hiệu → giảm độ khó
+[1120] ringAt(x,z,anchors) nhận nhà làm neo
+[1121] Thêm Đèn Hiệu, tiền đồn vào anchors
+[1122] Làng → Thành
+[1123] realm-state.ts cấp 1–5
+[1124] Đề xuất thêm cấp 6 Quốc gia
+[1125] Chết giữ đồ
+[1126] Hồi sinh ở nhà hoặc waystone
+[1127] Giữ nguyên, không phạt nặng
+[1128] Mùa đông Bắc Lâm, độc đầm lầy
+[1129] Thân nhiệt, thời tiết snow/fog
+[1130] Dùng hệ sinh tồn có sẵn
+[1131] 5.2 Quy trình sửa canon
+[1132] Đề xuất thay đổi (ai, vì sao, ảnh hưởng chương nào).
+[1133] Kiểm tra mâu thuẫn với bảng thuật ngữ, timeline (§1.8), 3 sợi chỉ (Phần III) và Spec các map đã làm.
+[1134] Sửa file này, tăng số phiên bản (Lore 1.0 → 1.1), ghi vào nhật ký §5.4.
+[1135] Cập nhật các Spec bị ảnh hưởng (Spec ghi “dựa trên Lore x.y” ở trang đầu).
+[1136] 5.3 Câu hỏi lore còn MỞ (có đề xuất mặc định)
+[1137] #
+[1138] Câu hỏi
+[1139] Đề xuất mặc định
+[1140] M1
+[1141] Già Lau sống hay chết ở Ch.8?
+[1142] Phụ thuộc kết: Giết → ông hy sinh giữ Đại Trận; Trả Tên → ông sống, làm trưởng Hội đồng
+[1143] M2
+[1144] Ch.2 và Ch.3 có bắt buộc theo thứ tự?
+[1145] Không, cho đảo; Ch.3 chỉ khó hơn nếu đi trước
+[1146] M3
+[1147] Hư Vương (Giáo phái nhắc tới) có thật không?
+[1148] Không có thật; đó là tên Giáo phái gọi Vô Diện
+[1149] M4
+[1150] Người chơi có học được Ấn Hư không?
+[1151] Không học được; chỉ dùng 1 lần trong kết Trả Tên (đảo ngược Ấn Hư)
+[1152] M5
+[1153] Mạch Ngầm mở từ chương nào?
+[1154] Mở cửa đầu tiên ở Ch.1 (hang lớn), có nội dung thật từ Ch.3
+[1155] M6
+[1156] Tên riêng cho 6 Đèn Hiệu còn lại
+[1157] Đèn Hiệu Thủy / Thạch / Hỏa / Băng / Ảnh / Thiên (đặt tên riêng sau khi làm Spec từng vùng)
+[1158] M7
+[1159] Có hậu truyện sau Ch.8?
+[1160] Để mở: kết Giết sinh “vùng chết”, có thể thành DLC
+[1161] 5.4 Nhật ký thay đổi
+[1162] Phiên bản
+[1163] Ngày
+[1164] Thay đổi
+[1165] Lore 1.0
+[1166] 29/11/2026
+[1167] Tách từ bản thiết kế v2 thành file lore chính. Thêm tuyên bố canon, bảng thuật ngữ, Phần III (sợi chỉ cốt truyện, 6 ký ức, hai kết, luật kể chuyện), Phần IV (tóm tắt Rừng Khởi Nguyên), Phần V (quản lý canon). Ghi rõ Đền Chìm ở tây nam Rừng (khớp tọa độ đã kiểm trên seed thật trong Spec).
+[1168] Lore 1.1 (v4)
+[1169] 29/11/2026
+[1170] Thêm §1.9 Canon hình ảnh & cảm giác thế giới (đêm là lúc phép hiện ra, màu chủ đạo mỗi vùng, nước sâu giữ ký ức, mỗi vùng có lý do để đến, khám phá tự do), bảng mục đích tài nguyên từng vùng (§2.2), ghi chú Mạch Ngầm theo độ sâu (§2.3), luật kể chuyện 7–8 (§3.6). Nguồn cảm hứng: devlog Isocore của kênh @John-Brx. Không đổi thần thoại, phe phái, phản diện, thứ tự vùng

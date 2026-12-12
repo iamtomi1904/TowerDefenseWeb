@@ -1,0 +1,21 @@
+{
+  "scope": "Adventure terrain palette only; not visual map acceptance",
+  "source": "TowerDefenseWeb/src/openworld/main.ts buildWorld",
+  "checks": {
+    "grassLow": {
+      "web": "#78c94e",
+      "unity": "#78c94e",
+      "matches": true
+    },
+    "grassHigh": {
+      "web": "#64b544",
+      "unity": "#64b544",
+      "matches": true
+    },
+    "cliffRock": {
+      "web": "#805b47",
+      "unity": "#805b47",
+      "matches": true
+    }
+  }
+}

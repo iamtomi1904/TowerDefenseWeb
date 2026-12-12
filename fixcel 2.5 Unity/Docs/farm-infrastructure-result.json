@@ -1,0 +1,28 @@
+{
+  "sourceCases": 56,
+  "sourceVisualVariants": 648,
+  "implemented": [
+    "Eight neighboring cells watered by canal",
+    "Canal morning refill once per day from worker stock",
+    "Height and water thresholds match source",
+    "Canopy covering and freezing protection",
+    "Seed selection from inventory and hotbar",
+    "Fertilizer use from inventory and hotbar",
+    "Farming advances in caves",
+    "Wet dry frozen raised and established source visual templates"
+  ],
+  "checks": [
+    "Direct original applyFarmInfrastructure fixture comparison",
+    "Serialized irrigation day prevents repeat refill",
+    "Native integration loads all 648 visual variants",
+    "Unity preview build successful"
+  ],
+  "log": "unity-farm-infrastructure-build.log",
+  "buildBytes": 512829436,
+  "exitCode": 0,
+  "limits": [
+    "World visual acceptance pending; template loading is not rendered visual approval",
+    "Public autonomous farming and wildlife grazing pending",
+    "Sleep segmentation and footprint overlap audit pending"
+  ]
+}

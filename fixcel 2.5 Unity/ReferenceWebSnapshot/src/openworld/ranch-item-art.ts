@@ -1,0 +1,1 @@
+export const RANCH_ITEM_ART:Record<string,string>=Object.fromEntries(['deer_milk','poultry_egg','rabbit_wool','manure','deer_cheese','fine_linen'].map(id=>[id,'/openworld-art/ranch-products/'+id+'.png']));

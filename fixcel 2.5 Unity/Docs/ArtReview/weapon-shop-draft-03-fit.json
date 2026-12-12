@@ -1,0 +1,31 @@
+{
+  "status": "measured grid-fit candidate; not all house views fixed",
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    223,
+    904.9402533087596
+  ],
+  "corner": [
+    587.1351562752903,
+    1083.9102676623788
+  ],
+  "right": [
+    1061,
+    850.4344192905629
+  ],
+  "leftSlope": 0.49149336796888615,
+  "rightSlope": -0.49270557093164064,
+  "maxContourResidualPixels": 1.711515716607778,
+  "contourSamples": 742,
+  "worldFitErrors": [
+    0.07884871065076024,
+    0.06647433884651172
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 14.882090125105865,
+  "sha256": "7a63473c6e4c4485a6be424f50694ab9c70e97dc6a498d46403acf5853ea3a24",
+  "resampling": "none; copied generated PNG byte-for-byte"
+}

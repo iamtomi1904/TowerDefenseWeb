@@ -1,0 +1,11 @@
+# Source foreground reveal
+
+The scene exporter previously retained geometry/material appearance but lost the source material's focus callback and each card's anchor when merging meshes. Static arches could completely cover the hero even though the native shader already contained the reveal formula.
+
+Tools/export-focus-metadata.mjs now invokes the actual source material callback, distinguishes sprite hero+NPC focus from StoryWorld's hero-only cards, and matches original geometry hashes and world transforms. It exported 4,117 / 4,269 / 4,273 entries for seeds 20261125 / 42 / 701, including all four L06 foreground arches. No source PNG, footprint, object placement, geometry or camera direction is changed. Unsupported/missing geometric matches abort export.
+
+ExactScene material caching includes focus mode, static batches carry individual world anchors in UV channel 3, and baked dynamic cards use explicit anchors. World-space animated cards update their anchors; local guiding-wisp meshes use their actual object origins. Village actor batches now carry moving per-actor anchors. Both standard and basic shader families apply the same pixel dither, with basic StoryWorld cards excluding NPC focus. The existing natural-forest focus path is retained.
+
+Tools/export-sprite-focus-reference.mjs invokes updateSpriteFocus and updateVillageSpriteFocus, checks their returned uniforms against the guarded injected shader expressions, then derives the source discard masks. Editor SpriteFocusCheck compares 98,304 actual GPU pixels across front/back, hero/NPC and two orthographic scales. It additionally checks StoryWorld hero-only behavior and real per-card batch anchors. The observed run returned 0: 12,659 source metadata entries, 774 live anchor batches and 6,584 changed foreground pixels in the fixed L06 arch comparison. The before/after captures were inspected: the hero is invisible behind the original arch with focus disabled and visible through the source three-pixel dither with focus enabled.
+
+Artifacts: unity-sprite-focus.log, Docs/sprite-focus-result.json, Docs/Previews/unity-focus-off.png and unity-focus-on.png. This verifies the focus mechanism and one actual L06 occlusion case; it does not certify all landmark composition, all moving NPC cases, interior occlusion, audio hardware or the full game port.

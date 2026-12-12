@@ -1,0 +1,14 @@
+using System;using System.IO;using System.Collections.Generic;using UnityEngine;
+namespace Fixcel25D.Editor {
+ public static class FishPopulationCheck {
+  [Serializable]sealed class Point {public double x,z;}
+  [Serializable]sealed class Hit {public string id;public Ingredient[] drops;}
+  // JsonUtility cannot deserialize jagged arrays: snapshots are wrapped by the export adapter.
+  [Serializable]sealed class State {public FishAnimal[] animals;}
+  [Serializable]sealed class WrappedCase {public int seed;public Point at;public FishAnimal[] spawned;public State[] states;public Hit hit;}
+  [Serializable]sealed class Fixture {public WrappedCase[] cases;}
+  static void Compare(SourceFishPopulation model,FishAnimal[] expected){if(new List<FishAnimal>(model.Animals.Values).FindAll(a=>SourceFishPopulation.Fish(a.species)).Count!=expected.Length)throw new Exception("Fish count differs got="+model.Animals.Count+" expected="+expected.Length);foreach(var e in expected){if(!model.Animals.TryGetValue(e.id,out var a)||a.species!=e.species||Math.Abs(a.x-e.x)>1e-8||Math.Abs(a.z-e.z)>1e-8||Math.Abs(a.y-e.y)>1e-8||Math.Abs(a.phase-e.phase)>1e-8||a.state!=e.state)throw new Exception("Fish source state differs "+e.id);}}
+  public static void Run(){var definitions=Content.Json<FishPopulationDefinitions>("fish-population.json");var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText("Assets/Fixcel25D/Editor/Fixtures/fish-population-reference.json"));int states=0;foreach(var c in fixture.cases){var w=new FishWorld{waterLevel=0,Height=(x,z)=>-3+Math.Sin(x*.01)*.1,Blocked=(x,z,r)=>false,Temperature=(x,z)=>.5,Canopy=(x,z)=>.5,Visible=(x,z)=>false};var model=new SourceFishPopulation(c.seed,definitions);for(int i=0;i<25;i++)model.Stream(c.at.x,c.at.z,w,1,12);Compare(model,c.spawned);for(int i=0;i<120;i++){model.Update(.05,c.at.x,c.at.z,w,false,12);if(i%20==19){Compare(model,c.states[i/20].animals);states++;}}if(!string.IsNullOrEmpty(c.hit?.id)){var result=model.Catch(c.hit.id,1);if(result.Length!=c.hit.drops.Length)throw new Exception("Fish drops differ");foreach(var e in c.hit.drops)if(!Array.Exists(result,r=>r.id==e.id&&r.count==e.count))throw new Exception("Fish drop amount differs");if(model.Animals.ContainsKey(c.hit.id))throw new Exception("Caught fish remains alive");}var snapshot=JsonUtility.FromJson<FishPopulationSave>(JsonUtility.ToJson(model.Snapshot()));var restored=new SourceFishPopulation(c.seed,definitions);restored.Restore(snapshot);if(restored.Animals.Count!=model.Animals.Count)throw new Exception("Fish save lost population");}File.WriteAllText("Docs/fish-population-result.json","{\"sourceSpawnCases\":"+fixture.cases.Length+",\"sourceMovementSnapshots\":"+states+",\"sourceCatchDrops\":true,\"populationSave\":true,\"worldAdapterAndVisuals\":false}");Debug.Log("FISH_POPULATION_PASSED cases="+fixture.cases.Length+" states="+states+" drops/save");}
+ }
+}
+

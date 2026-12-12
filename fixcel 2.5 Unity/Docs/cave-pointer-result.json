@@ -1,0 +1,24 @@
+{
+  "implemented": [
+    "Cave clicks use source terrain ray picker instead of independent object planes",
+    "Remote ore and cave ground create click navigation",
+    "Arrival retries cave deposit fauna and ore dispatch in source order",
+    "WASD cancels cave navigation",
+    "Crystal vault navigation includes the same blockers as movement",
+    "Navigation route keys use JavaScript fixed rounding"
+  ],
+  "nativeChecks": [
+    "Remote ore approach requested",
+    "Manual cancellation",
+    "Arrival mines exact clicked ore",
+    "Ray uses active cave floor"
+  ],
+  "log": "unity-cave-pointer-build.log",
+  "buildBytes": 514014631,
+  "exitCode": 0,
+  "pending": [
+    "Full cave routes visual and traversal acceptance",
+    "All fauna and loot pointer interaction coverage",
+    "Outside combat arrival dispatch"
+  ]
+}

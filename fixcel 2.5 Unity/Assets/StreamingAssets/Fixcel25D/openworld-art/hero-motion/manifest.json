@@ -1,0 +1,39 @@
+{
+  "rigVersion": 4,
+  "generator": "Runtime pixel rig: hero-poses.ts + hero-doll.ts; heads and wearable layers retained.",
+  "cell": 128,
+  "pivot": [
+    64,
+    108
+  ],
+  "columns": 4,
+  "actions": [
+    "idle",
+    "jump",
+    "fall",
+    "land"
+  ],
+  "directions": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "rows": "actionIndex * 4 + directionIndex",
+  "heroes": {
+    "lam": {
+      "file": "lam-motion-extra.png",
+      "normal": "lam-motion-extra-normal.png",
+      "width": 512,
+      "height": 2048,
+      "frames": 64
+    },
+    "phong": {
+      "file": "phong-motion-extra.png",
+      "normal": "phong-motion-extra-normal.png",
+      "width": 512,
+      "height": 2048,
+      "frames": 64
+    }
+  }
+}

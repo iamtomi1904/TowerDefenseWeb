@@ -1,0 +1,8 @@
+{
+  "scope": "Origin initial-render artifacts from uninitialized guardian aura and temple pool",
+  "whitePixelsInAffectedRectangle": {
+    "before-aura-fix": 8105,
+    "baseline": 0
+  },
+  "removedPixels": 8105
+}

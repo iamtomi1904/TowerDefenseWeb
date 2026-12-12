@@ -1,0 +1,137 @@
+[
+  {
+    "id": "furn_workbench",
+    "icon": "/openworld-art/v9/furn_workbench.png",
+    "world": "/openworld-art/v9/world/furn_workbench.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_workbench-source.png"
+  },
+  {
+    "id": "furn_campfire",
+    "icon": "/openworld-art/v9/furn_campfire.png",
+    "world": "/openworld-art/v9/world/furn_campfire.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_campfire-source.png"
+  },
+  {
+    "id": "furn_bed",
+    "icon": "/openworld-art/v9/furn_bed.png",
+    "world": "/openworld-art/v9/world/furn_bed.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_bed-source.png"
+  },
+  {
+    "id": "furn_chest",
+    "icon": "/openworld-art/v9/furn_chest.png",
+    "world": "/openworld-art/v9/world/furn_chest.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_chest-source.png"
+  },
+  {
+    "id": "furn_weaving_rack",
+    "icon": "/openworld-art/v9/furn_weaving_rack.png",
+    "world": "/openworld-art/v9/world/furn_weaving_rack.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_weaving_rack-source.png"
+  },
+  {
+    "id": "furn_drying_rack",
+    "icon": "/openworld-art/v9/furn_drying_rack.png",
+    "world": "/openworld-art/v9/world/furn_drying_rack.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_drying_rack-source.png"
+  },
+  {
+    "id": "furn_clay_stove",
+    "icon": "/openworld-art/v9/furn_clay_stove.png",
+    "world": "/openworld-art/v9/world/furn_clay_stove.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_clay_stove-source.png"
+  },
+  {
+    "id": "furn_pottery_bench",
+    "icon": "/openworld-art/v9/furn_pottery_bench.png",
+    "world": "/openworld-art/v9/world/furn_pottery_bench.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_pottery_bench-source.png"
+  },
+  {
+    "id": "furn_kiln",
+    "icon": "/openworld-art/v9/furn_kiln.png",
+    "world": "/openworld-art/v9/world/furn_kiln.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_kiln-source.png"
+  },
+  {
+    "id": "furn_forge",
+    "icon": "/openworld-art/v9/furn_forge.png",
+    "world": "/openworld-art/v9/world/furn_forge.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_forge-source.png"
+  },
+  {
+    "id": "furn_grinding_stone",
+    "icon": "/openworld-art/v9/furn_grinding_stone.png",
+    "world": "/openworld-art/v9/world/furn_grinding_stone.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_grinding_stone-source.png"
+  },
+  {
+    "id": "furn_soaking_vat",
+    "icon": "/openworld-art/v9/furn_soaking_vat.png",
+    "world": "/openworld-art/v9/world/furn_soaking_vat.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_soaking_vat-source.png"
+  },
+  {
+    "id": "furn_stone_bench",
+    "icon": "/openworld-art/v9/furn_stone_bench.png",
+    "world": "/openworld-art/v9/world/furn_stone_bench.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_stone_bench-source.png"
+  },
+  {
+    "id": "furn_seed_press",
+    "icon": "/openworld-art/v9/furn_seed_press.png",
+    "world": "/openworld-art/v9/world/furn_seed_press.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_seed_press-source.png"
+  },
+  {
+    "id": "furn_wall_shelf",
+    "icon": "/openworld-art/v9/furn_wall_shelf.png",
+    "world": "/openworld-art/v9/world/furn_wall_shelf.png",
+    "logicalPixels": 64,
+    "pivot": "bottom-center",
+    "normal": "flat",
+    "source": "assets/openworld/v9/furn_wall_shelf-source.png"
+  }
+]

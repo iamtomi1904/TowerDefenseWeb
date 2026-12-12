@@ -1,0 +1,41 @@
+{
+  "name": "house_stone_house_r2",
+  "passed": true,
+  "canvas": [
+    1254,
+    1254
+  ],
+  "left": [
+    103,
+    887.491179827924
+  ],
+  "corner": [
+    536.1936812695513,
+    1103.345518242979
+  ],
+  "right": [
+    1152,
+    795.4363687533215
+  ],
+  "leftSlope": 0.49828598095534393,
+  "rightSlope": -0.5000097272864064,
+  "contourSamples": 729,
+  "maxContourResidualPixels": 1.4375943914087657,
+  "worldFitErrors": [
+    0.02019731063109226,
+    0.012787297103377325
+  ],
+  "worldFitTolerance": 0.12,
+  "imageHeight": 16.62212177128056,
+  "sha256": "355bdd6b9fe8f22169e2d27d80f0b80936116ae2f2c0a262c0ac565532151917",
+  "resampling": "none",
+  "sourceFootprint": [
+    8.092,
+    11.56
+  ],
+  "gableFace": "right",
+  "front": false,
+  "mirrorX": true,
+  "mirrorOf": "house_stone_house_r3",
+  "endpointSearchMarginPixels": 12
+}

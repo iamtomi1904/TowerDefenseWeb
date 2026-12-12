@@ -1,0 +1,7 @@
+{
+    "sourcePointSamples": 4200,
+    "sourceVisibilityRules": 648,
+    "maxPositionError": 0.0,
+    "nativeDialogueSightPaymentCooldownExpiryReload": true,
+    "manualVisualAcceptance": false
+}

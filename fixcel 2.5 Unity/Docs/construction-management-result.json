@@ -1,0 +1,29 @@
+{
+  "implemented": [
+    "Native construction management panel",
+    "Bag contribution with source reach and height gates",
+    "Private central warehouse contribution within owned territory",
+    "Priority pin toggle",
+    "Demolition with half-spent refund to settlement stock",
+    "WorldSave persistence"
+  ],
+  "nativeChecks": [
+    "Actual bag contribution of 12 materials",
+    "Duplicate delivery does not charge again",
+    "Town contribution debits stock",
+    "Private owned-home warehouse radius",
+    "Priority preserved",
+    "Half refund returns wood stone fiber to town stock",
+    "Project spending and priority survive JSON"
+  ],
+  "log": "unity-construction-management-final-build.log",
+  "buildBytes": 521714370,
+  "exitCode": 0,
+  "pending": [
+    "Player foundation placement and preview",
+    "Work commands and completed infrastructure creation",
+    "New houses and house upgrade completion",
+    "Builder scheduling and haul runtime integration",
+    "Manual visual acceptance"
+  ]
+}

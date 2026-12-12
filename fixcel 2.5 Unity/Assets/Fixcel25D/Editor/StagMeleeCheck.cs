@@ -1,0 +1,4 @@
+using System;using UnityEngine;
+namespace Fixcel25D.Editor {public static class StagMeleeCheck {
+ public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();var p=game.Position;var animals=game.World.Stags.Population.Animals;animals.Clear();animals["stag-melee-check"]=new StagAnimal{id="stag-melee-check",x=p.x+1,y=p.y,z=p.z,homeX=p.x+1,homeZ=p.z,hp=2,maxHp=40};game.State.stamina=100;if(!game.BeginWildlifeAttack(p.x+1,p.z)||game.State.stamina!=96)throw new Exception("Native silver stag melee selection/stamina");game.TickWildlifeAttack(.15);if(!animals.ContainsKey("stag-melee-check"))throw new Exception("Silver stag hit before source windup");game.TickWildlifeAttack(.011);if(animals.ContainsKey("stag-melee-check"))throw new Exception("Native silver stag melee did not resolve");Debug.Log("FIXCEL_NATIVE_STAG_MELEE_PASSED selection stamina windup kill");PreviewBuild.Run();}
+}}

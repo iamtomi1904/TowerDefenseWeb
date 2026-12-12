@@ -1,0 +1,27 @@
+{
+  "implemented": [
+    "Outdoor construction placement kernel mirrors source body and reserved lot distances",
+    "Footprint grid checks terrain water blocked surfaces and overlap",
+    "Private and public plots nodes creatures houses and active project spacing",
+    "Source bridge support rules reused",
+    "Added missing house and three upgrade tiers to source footprint export",
+    "Runtime construction world context and project reservation against farming"
+  ],
+  "sourcePlacementCases": 3240,
+  "nativeChecks": [
+    "Original house body lot and rotated dimensions present",
+    "398 public plots in runtime context",
+    "Existing home placement refused",
+    "Live project included in context",
+    "Farm overlap rejects reserved project"
+  ],
+  "log": "unity-construction-placement-build.log",
+  "buildBytes": 521708449,
+  "exitCode": 0,
+  "pending": [
+    "Foundation placement controls and preview",
+    "Contribute work pin cancel UI",
+    "Complete building and dynamic home creation",
+    "Native visual and live placement acceptance"
+  ]
+}

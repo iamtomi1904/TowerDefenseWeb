@@ -1,0 +1,47 @@
+[
+  {
+    "id": "beacon-altar",
+    "path": "/openworld-art/v39/beacon-altar.png",
+    "width": 256,
+    "height": 256,
+    "bounds": [
+      16,
+      55,
+      235,
+      222
+    ],
+    "foot": 0.87109375,
+    "source": "imagegen built-in",
+    "processing": "nearest-neighbor resize only"
+  },
+  {
+    "id": "beacon-flame",
+    "path": "/openworld-art/v39/beacon-flame.png",
+    "width": 256,
+    "height": 256,
+    "bounds": [
+      85,
+      34,
+      166,
+      232
+    ],
+    "foot": 0.91015625,
+    "source": "imagegen built-in",
+    "processing": "nearest-neighbor resize only"
+  },
+  {
+    "id": "rune-stele",
+    "path": "/openworld-art/v39/rune-stele.png",
+    "width": 256,
+    "height": 256,
+    "bounds": [
+      80,
+      49,
+      161,
+      208
+    ],
+    "foot": 0.81640625,
+    "source": "imagegen built-in",
+    "processing": "nearest-neighbor resize only"
+  }
+]

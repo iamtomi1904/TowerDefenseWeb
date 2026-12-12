@@ -1,0 +1,8 @@
+using System;using UnityEngine;
+namespace Fixcel25D {
+ public partial class PixelGame {
+  InteriorFurniture NearbyInteriorChest(){if(!Indoors)return null;return Interior.Rules.Objects.Find(o=>(o.kind=="chest"||o.kind=="barrel")&&WebMath.Hypot(o.x-Position.x,o.z-Position.z)<4);}
+  public string TransferInteriorChest(bool deposit){if(!Indoors)return "Đứng gần rương trong nhà.";if(!OwnsCurrentInterior)return "Rương thuộc về cư dân. Mua căn nhà để sử dụng.";var chest=NearbyInteriorChest();if(chest==null)return "Đứng gần rương trong nhà.";string text=SourceChestTransfers.Transfer(Interior.Rules,Bag,chest.id,deposit,true);StoreInterior();Save();return text;}
+  void DrawInteriorChest(){GUILayout.Label("Rương trong nhà",title);if(!Indoors){GUILayout.Label("Vào nhà để dùng rương.");return;}if(!OwnsCurrentInterior){GUILayout.Label("Rương thuộc về cư dân. Mua căn nhà để sử dụng.");return;}var chest=NearbyInteriorChest();if(chest==null){GUILayout.Label("Đến gần rương hoặc thùng trong nhà rồi mở lại bảng này.");return;}GUILayout.Label("Gửi toàn bộ nguyên liệu, thức ăn và đồ nội thất đóng gói. Trang bị giữ trong túi.",label);GUILayout.BeginHorizontal();if(GUILayout.Button("Gửi vào rương"))Say(TransferInteriorChest(true));if(GUILayout.Button("Lấy về túi"))Say(TransferInteriorChest(false));GUILayout.EndHorizontal();GUILayout.Label("Túi: "+Bag.Used+"/"+Bag.UsableCapacity+" ô");scroll=GUILayout.BeginScrollView(scroll);bool any=false;foreach(var item in chest.storage??Array.Empty<ItemStack>())if(item.count>0){GUILayout.Label(Catalog.Name(item.id)+" ×"+item.count);any=true;}if(!any)GUILayout.Label("Rương trống.");GUILayout.EndScrollView();}
+ }
+}

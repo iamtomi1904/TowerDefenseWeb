@@ -1,0 +1,7 @@
+{
+  "source": "docs/art-map-upgrade/sources/village-moon-fountain.png",
+  "prompt": "docs/art-map-upgrade/moon-fountain-prompt.json",
+  "size": 384,
+  "foot": 0.94,
+  "tool": "built-in image_gen"
+}

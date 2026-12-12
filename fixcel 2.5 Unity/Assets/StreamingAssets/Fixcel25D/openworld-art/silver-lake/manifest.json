@@ -1,0 +1,98 @@
+{
+  "moonflower": {
+    "world": "/openworld-art/silver-lake/moonflower.png",
+    "width": 128,
+    "height": 160,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/moonflower.png"
+  },
+  "silver-lotus": {
+    "world": "/openworld-art/silver-lake/silver-lotus.png",
+    "width": 192,
+    "height": 192,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-lotus-v2.png"
+  },
+  "silver-stag": {
+    "world": "/openworld-art/silver-lake/silver-stag.png",
+    "width": 512,
+    "height": 768,
+    "foot": 0.9,
+    "frames": 24,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-stag-v2.png"
+  },
+  "white-pear": {
+    "world": "/openworld-art/silver-lake/white-pear.png",
+    "width": 256,
+    "height": 320,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/white-pear-v2.png"
+  },
+  "silver-aquatic": {
+    "world": "/openworld-art/silver-lake/silver-aquatic.png",
+    "width": 128,
+    "height": 160,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-aquatic.png"
+  },
+  "silver-lake-ruin": {
+    "world": "/openworld-art/silver-lake/silver-lake-ruin.png",
+    "width": 256,
+    "height": 256,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-lake-ruin.png"
+  },
+  "silver-dragonfly": {
+    "world": "/openworld-art/silver-lake/silver-dragonfly.png",
+    "width": 512,
+    "height": 128,
+    "foot": 0.94,
+    "frames": 4,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-dragonfly.png"
+  },
+  "white-butterfly": {
+    "world": "/openworld-art/silver-lake/white-butterfly.png",
+    "width": 512,
+    "height": 128,
+    "foot": 0.94,
+    "frames": 4,
+    "source": "docs/art-map-upgrade/sources/silver-lake/white-butterfly.png"
+  },
+  "moon-grass": {
+    "world": "/openworld-art/silver-lake/moon-grass.png",
+    "width": 128,
+    "height": 160,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/moon-grass.png"
+  },
+  "silver-stag-graze": {
+    "world": "/openworld-art/silver-lake/silver-stag-graze.png",
+    "width": 512,
+    "height": 384,
+    "foot": 0.9,
+    "frames": 12,
+    "source": "docs/art-map-upgrade/sources/silver-lake/silver-stag-graze.png"
+  },
+  "moon-lamp": {
+    "world": "/openworld-art/silver-lake/moon-lamp.png",
+    "width": 160,
+    "height": 224,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/moon-lamp-ruin.png"
+  },
+  "moon-willow": {
+    "world": "/openworld-art/silver-lake/moon-willow.png",
+    "width": 256,
+    "height": 320,
+    "foot": 0.94,
+    "frames": 1,
+    "source": "docs/art-map-upgrade/sources/silver-lake/moon-willow.png"
+  }
+}

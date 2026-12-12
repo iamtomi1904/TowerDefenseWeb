@@ -1,0 +1,31 @@
+{
+  "implemented": [
+    "Construction plan picker in native construction tab",
+    "Source-exported preparation station and public-building gates",
+    "Recipe blueprint and territory preparation gates",
+    "Foundation aiming reuses native footprint outline with valid invalid colors",
+    "Quarter rotation and cancel input",
+    "Actual foundation command with source placement validation",
+    "No early material charge",
+    "Packed stations retain carried-placement route"
+  ],
+  "nativeChecks": [
+    "Campfire foundation on source-valid generated terrain",
+    "Rotation preserved",
+    "No initial spent or delivered materials",
+    "Duplicate overlapping foundation refused",
+    "Upgrade excluded from new foundation plans",
+    "Begin aim rotate and cancel state",
+    "Snapshot restore preserves foundation"
+  ],
+  "log": "unity-construction-foundation-build.log",
+  "exitCode": 0,
+  "buildBytes": 521725155,
+  "pending": [
+    "Completed new houses and house upgrades",
+    "Builder schedules and hauling integration",
+    "Full painted ghost model rather than outline only",
+    "Manual pointer visual acceptance",
+    "All plan-specific gates and packed-placement parity acceptance"
+  ]
+}

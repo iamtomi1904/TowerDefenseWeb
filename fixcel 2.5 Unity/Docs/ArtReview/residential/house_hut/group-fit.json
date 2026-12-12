@@ -1,0 +1,170 @@
+{
+  "views": 4,
+  "installed": true,
+  "reports": [
+    {
+      "name": "house_hut",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        99,
+        792.9804774375086
+      ],
+      "corner": [
+        710.3187282963463,
+        1100.3134948129068
+      ],
+      "right": [
+        1154,
+        878.9430677377896
+      ],
+      "leftSlope": 0.5027377751568144,
+      "rightSlope": -0.4989402104467827,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 0.9035231522082086,
+      "worldFitErrors": [
+        0.0641115206023915,
+        0.08702648989379225
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 9.736992495853768,
+      "sha256": "77ae1c8c077153255d06d8109e06c15aacee6fd008050630a3bfba7b81b91ca7",
+      "resampling": "none",
+      "sourceFootprint": [
+        6.8,
+        4.76
+      ],
+      "gableFace": "left",
+      "front": true,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_hut_r1",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        99,
+        878.9306899706294
+      ],
+      "corner": [
+        542.6497276326703,
+        1100.3082513026548
+      ],
+      "right": [
+        1154,
+        792.9987729433503
+      ],
+      "leftSlope": 0.4989917665751842,
+      "rightSlope": -0.5026733318843729,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 0.8997273826657874,
+      "worldFitErrors": [
+        0.08683106776183497,
+        0.06392120949499151
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 9.737004081288163,
+      "sha256": "77ae1c8c077153255d06d8109e06c15aacee6fd008050630a3bfba7b81b91ca7",
+      "resampling": "none",
+      "sourceFootprint": [
+        4.76,
+        6.8
+      ],
+      "gableFace": "right",
+      "front": true,
+      "mirrorX": true,
+      "mirrorOf": "house_hut",
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_hut_r3",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        99,
+        793.8724204579019
+      ],
+      "corner": [
+        711.8373847544215,
+        1100.6080833964406
+      ],
+      "right": [
+        1151,
+        881.0824036563369
+      ],
+      "leftSlope": 0.5005172180568833,
+      "rightSlope": -0.49987333192591027,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 1.093789786247953,
+      "worldFitErrors": [
+        0.041851661626237484,
+        0.058336413540446684
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 9.760382724313907,
+      "sha256": "86a8a7c6ce52682c7e65483cd1b0e98275fadf1ea31273aa4801e3d18f47cdef",
+      "resampling": "none",
+      "sourceFootprint": [
+        6.8,
+        4.76
+      ],
+      "gableFace": "left",
+      "front": false,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    },
+    {
+      "name": "house_hut_r2",
+      "passed": true,
+      "canvas": [
+        1254,
+        1254
+      ],
+      "left": [
+        97,
+        882.5711845687174
+      ],
+      "corner": [
+        534.3767163356964,
+        1100.8009724529688
+      ],
+      "right": [
+        1144,
+        805.2355597166726
+      ],
+      "leftSlope": 0.4989515439060434,
+      "rightSlope": -0.48483288065987473,
+      "contourSamples": 729,
+      "maxContourResidualPixels": 1.294168441136435,
+      "worldFitErrors": [
+        0.07580951696090832,
+        0.08539696152649565
+      ],
+      "worldFitTolerance": 0.12,
+      "imageHeight": 9.848505965825403,
+      "sha256": "c78c29570cfe8dca9c0580f4d25b8948cf6e0a188dc9dd0c3a1c38e505098803",
+      "resampling": "none",
+      "sourceFootprint": [
+        4.76,
+        6.8
+      ],
+      "gableFace": "right",
+      "front": false,
+      "mirrorX": false,
+      "mirrorOf": null,
+      "endpointSearchMarginPixels": 12
+    }
+  ]
+}

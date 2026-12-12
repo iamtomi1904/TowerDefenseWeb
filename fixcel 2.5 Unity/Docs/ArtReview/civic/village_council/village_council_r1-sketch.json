@@ -1,0 +1,22 @@
+{
+  "view": 1,
+  "name": "village_council_r1",
+  "width": 10,
+  "depth": 12,
+  "left": [
+    109.99999999999994,
+    879.0909090909091
+  ],
+  "corner": [
+    591.8181818181818,
+    1120
+  ],
+  "right": [
+    1170,
+    830.909090909091
+  ],
+  "front": true,
+  "gableFace": "right",
+  "mirrorX": true,
+  "mirrorOf": "village_council"
+}

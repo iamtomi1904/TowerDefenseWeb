@@ -1,0 +1,11 @@
+Ground loot rings | Fixcel25D/LootRing | Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00) | NO TEXTURE
+Original ground cover | Fixcel25D/GroundCover | Center: (-13.90, 1.01, 14.05), Extents: (13.74, 1.14, 13.55) | NO TEXTURE
+Native web terrain | Fixcel25D/Terrain | Center: (-14.00, 0.85, -14.00), Extents: (14.00, 0.85, 14.00) | Original terrain grass
+Original 400 stars | Fixcel25D/Stars | Center: (-1.14, 140.96, -1.09), Extents: (238.30, 104.41, 238.98) | NO TEXTURE
+Original sky sphere 260 / 24 / 16 | Fixcel25D/Sky | Center: (0.00, 0.00, 0.00), Extents: (260.00, 260.00, 260.00) | NO TEXTURE
+Native web terrain | Fixcel25D/Terrain | Center: (14.00, 0.00, 14.00), Extents: (14.00, 0.00, 14.00) | Original terrain grass
+Original player-following river surface | Fixcel25D/Water | Center: (2.40, -0.25, -2.40), Extents: (120.00, 0.00, 120.00) | water-surface.png
+Native web terrain | Fixcel25D/Terrain | Center: (-14.00, 0.85, 14.00), Extents: (14.00, 0.85, 14.00) | Original terrain grass
+Rừng Khởi Nguyên • 2.5D | Fixcel25D/ActionParticle | Center: (0.00, 0.00, 0.00), Extents: (0.00, 0.00, 0.00) | NO TEXTURE
+Original ground cover | Fixcel25D/GroundCover | Center: (-14.11, 1.01, -14.15), Extents: (13.30, 1.14, 13.33) | NO TEXTURE
+Native web terrain | Fixcel25D/Terrain | Center: (14.00, 0.00, -14.00), Extents: (14.00, 0.00, 14.00) | Original terrain grass

@@ -1,0 +1,24 @@
+{
+  "sourceCases": 84,
+  "implemented": [
+    "Hourly farmer work 8-17 with catchup bound",
+    "Harvest and stock deposit and replant priority",
+    "Pending till water fertilizer and empty planting",
+    "Health stamina role eligibility",
+    "Daily notices for missing stock or blocked soil",
+    "Assign reclaim and mark managed village plots",
+    "Warehouse and owned home radius requirements for marking",
+    "Serialized farmWorkHour prevents repeated work"
+  ],
+  "nativeCheck": "pending visual, harvest, stock, replant, hourly settlement save",
+  "log": "unity-farm-work-build.log",
+  "buildBytes": 512845641,
+  "exitCode": 0,
+  "pending": [
+    "Resident travel and work animation at actual plots",
+    "Public Ben Lau farming simulation",
+    "Exact construction/public farm overlap audit",
+    "Sleep segmentation integration",
+    "Wildlife grazing and husbandry"
+  ]
+}

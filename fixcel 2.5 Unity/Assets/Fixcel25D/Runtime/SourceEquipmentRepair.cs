@@ -1,0 +1,12 @@
+using System;using System.Collections.Generic;
+namespace Fixcel25D {
+ [Serializable]public sealed class RepairDefinition {public string id,station;public int durability;public Ingredient[] cost;}
+ [Serializable]public sealed class RepairDefinitions {public RepairDefinition[] definitions;}
+ public static class SourceEquipmentRepair {
+  public static string Repair(PixelInventory bag,RepairDefinitions data,ISet<string> stations){var damaged=new List<InventorySlot>();foreach(var item in bag.Slots)if(bag.IsGear(item)){var d=Array.Find(data.definitions,o=>o.id==item.item);if(d!=null&&item.durability<d.durability)damaged.Add(item);}if(damaged.Count==0)return "Trang bị còn nguyên vẹn.";var eligible=damaged.FindAll(i=>stations.Contains(Array.Find(data.definitions,d=>d.id==i.item).station));if(eligible.Count==0)return "Đến đúng trạm đã chế món đồ để sửa.";var cost=new Dictionary<string,int>();foreach(var item in eligible){var d=Array.Find(data.definitions,o=>o.id==item.item);double ratio=(d.durability-item.durability)/d.durability;foreach(var c in d.cost)if(c.count>0)cost[c.id]=(cost.TryGetValue(c.id,out int n)?n:0)+Math.Max(1,(int)Math.Ceiling(c.count*ratio*.35));}var required=new List<Ingredient>();var labels=new List<string>();foreach(var c in cost){required.Add(new Ingredient{id=c.Key,count=c.Value});labels.Add(c.Value+" "+c.Key);}if(!bag.Pay(required.ToArray()))return "Sửa đồ cần: "+string.Join(", ",labels);foreach(var item in eligible)item.durability=Array.Find(data.definitions,d=>d.id==item.item).durability;return "Đã sửa "+eligible.Count+" món tại đúng trạm.";}
+ }
+ public partial class PixelGame {
+  public HashSet<string> NearbyRepairStations(){var found=new HashSet<string>();if(Indoors){foreach(var item in Interior.Rules.Objects)if(WebMath.Hypot(item.x-Position.x,item.z-Position.z)<4)found.Add(item.kind);}else{foreach(var item in Craft.Stations)if(WebMath.Hypot(item.x-Position.x,item.z-Position.z)<5&&Math.Abs(item.y-Position.y)<.65)found.Add(item.kind);foreach(var item in villageEndpoints?.stations??Array.Empty<PlacedStation>())if(WebMath.Hypot(item.x-Position.x,item.z-Position.z)<5&&Math.Abs(item.y-Position.y)<.65)found.Add(item.kind);}if(found.Contains("windmill"))found.Add("grinding_stone");return found;}
+  public string RepairEquipmentAtStation(){string text=SourceEquipmentRepair.Repair(Bag,Content.Json<RepairDefinitions>("equipment-repair.json"),NearbyRepairStations());Save();Say(text);return text;}
+ }
+}

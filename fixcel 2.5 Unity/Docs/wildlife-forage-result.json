@@ -1,0 +1,16 @@
+{
+  "feature": "Wildlife forage",
+  "sourceCases": 24,
+  "checks": [
+    "home position rather than moving animal position",
+    "strict distance and height boundaries",
+    "source drops",
+    "no animal damage",
+    "daily limit persists through serialized population restore"
+  ],
+  "unityLog": "unity-wildlife-forage-build.log",
+  "unityMarker": "FIXCEL_NATIVE_FORAGE_PASSED",
+  "buildBytes": 508777120,
+  "exitCode": 0,
+  "scope": "Forage interaction and population save; full chapter acceptance pending"
+}

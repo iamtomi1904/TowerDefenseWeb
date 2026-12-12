@@ -1,0 +1,65 @@
+{
+    "residentialPlacements": 14,
+    "newPlacements": 7,
+    "newViewsExercised": 8,
+    "maxProjectedContactError": 0.08702648431062698,
+    "entries": [
+        {
+            "family": "house_stone_house",
+            "texture": "building-redraws/house_stone_house_r3.png",
+            "preview": "Docs/Previews/Residential/unity-residence-0.png",
+            "view": 2,
+            "width": 11.5600004196167,
+            "depth": 8.092000007629395
+        },
+        {
+            "family": "house_hut",
+            "texture": "building-redraws/house_hut_r3.png",
+            "preview": "Docs/Previews/Residential/unity-residence-1.png",
+            "view": 2,
+            "width": 6.800000190734863,
+            "depth": 4.760000228881836
+        },
+        {
+            "family": "house_stone_house",
+            "texture": "building-redraws/house_stone_house_r1.png",
+            "preview": "Docs/Previews/Residential/unity-residence-2.png",
+            "view": 1,
+            "width": 8.092000007629395,
+            "depth": 11.5600004196167
+        },
+        {
+            "family": "house_stone_house",
+            "texture": "building-redraws/house_stone_house.png",
+            "preview": "Docs/Previews/Residential/unity-residence-3.png",
+            "view": 0,
+            "width": 11.5600004196167,
+            "depth": 8.092000007629395
+        },
+        {
+            "family": "house_hut",
+            "texture": "building-redraws/house_hut.png",
+            "preview": "Docs/Previews/Residential/unity-residence-4.png",
+            "view": 0,
+            "width": 6.800000190734863,
+            "depth": 4.760000228881836
+        },
+        {
+            "family": "house_stone_house",
+            "texture": "building-redraws/house_stone_house_r2.png",
+            "preview": "Docs/Previews/Residential/unity-residence-5.png",
+            "view": 3,
+            "width": 8.092000007629395,
+            "depth": 11.5600004196167
+        },
+        {
+            "family": "house_hut",
+            "texture": "building-redraws/house_hut_r2.png",
+            "preview": "Docs/Previews/Residential/unity-residence-6.png",
+            "view": 3,
+            "width": 4.760000228881836,
+            "depth": 6.800000190734863
+        }
+    ],
+    "limitation": "Covers current hut/cabin/stone-house exterior images and their source footprints. Public buildings, interiors, doors/gameplay and whole-game parity remain incomplete."
+}

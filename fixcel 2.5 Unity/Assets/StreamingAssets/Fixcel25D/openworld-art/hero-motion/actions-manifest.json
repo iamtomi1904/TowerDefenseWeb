@@ -1,0 +1,241 @@
+{
+  "rigVersion": 4,
+  "cell": 128,
+  "pivot": [
+    64,
+    108
+  ],
+  "columns": 4,
+  "directions": [
+    "front",
+    "right",
+    "back",
+    "left"
+  ],
+  "heroes": {
+    "lam": {
+      "idle": {
+        "file": "lam-idle.png",
+        "frames": 16,
+        "duration": 1.6
+      },
+      "jump": {
+        "file": "lam-jump.png",
+        "frames": 16,
+        "duration": 0.45
+      },
+      "fall": {
+        "file": "lam-fall.png",
+        "frames": 16,
+        "duration": 0.45
+      },
+      "land": {
+        "file": "lam-land.png",
+        "frames": 16,
+        "duration": 0.24
+      },
+      "walk": {
+        "file": "lam-walk.png",
+        "frames": 16,
+        "duration": 0.4
+      },
+      "run": {
+        "file": "lam-run.png",
+        "frames": 16,
+        "duration": 0.3
+      },
+      "attack": {
+        "file": "lam-attack.png",
+        "frames": 16,
+        "duration": 0.28
+      },
+      "hit": {
+        "file": "lam-hit.png",
+        "frames": 16,
+        "duration": 0.32
+      },
+      "gather": {
+        "file": "lam-gather.png",
+        "frames": 16,
+        "duration": 0.42
+      },
+      "cast": {
+        "file": "lam-cast.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "chop": {
+        "file": "lam-chop.png",
+        "frames": 16,
+        "duration": 0.44
+      },
+      "mine": {
+        "file": "lam-mine.png",
+        "frames": 16,
+        "duration": 0.4
+      },
+      "pick": {
+        "file": "lam-pick.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "swim": {
+        "file": "lam-swim.png",
+        "frames": 16,
+        "duration": 1.2
+      },
+      "bow": {
+        "file": "lam-bow.png",
+        "frames": 16,
+        "duration": 0.44
+      },
+      "fish": {
+        "file": "lam-fish.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "fish_cast": {
+        "file": "lam-fish_cast.png",
+        "frames": 16,
+        "duration": 0.6
+      },
+      "sow": {
+        "file": "lam-sow.png",
+        "frames": 16,
+        "duration": 0.65
+      },
+      "water": {
+        "file": "lam-water.png",
+        "frames": 16,
+        "duration": 0.85
+      },
+      "till": {
+        "file": "lam-till.png",
+        "frames": 16,
+        "duration": 0.75
+      },
+      "feed": {
+        "file": "lam-feed.png",
+        "frames": 16,
+        "duration": 0.7
+      },
+      "build": {
+        "file": "lam-build.png",
+        "frames": 16,
+        "duration": 0.65
+      }
+    },
+    "phong": {
+      "idle": {
+        "file": "phong-idle.png",
+        "frames": 16,
+        "duration": 1.6
+      },
+      "jump": {
+        "file": "phong-jump.png",
+        "frames": 16,
+        "duration": 0.45
+      },
+      "fall": {
+        "file": "phong-fall.png",
+        "frames": 16,
+        "duration": 0.45
+      },
+      "land": {
+        "file": "phong-land.png",
+        "frames": 16,
+        "duration": 0.24
+      },
+      "walk": {
+        "file": "phong-walk.png",
+        "frames": 16,
+        "duration": 0.4
+      },
+      "run": {
+        "file": "phong-run.png",
+        "frames": 16,
+        "duration": 0.3
+      },
+      "attack": {
+        "file": "phong-attack.png",
+        "frames": 16,
+        "duration": 0.28
+      },
+      "hit": {
+        "file": "phong-hit.png",
+        "frames": 16,
+        "duration": 0.32
+      },
+      "gather": {
+        "file": "phong-gather.png",
+        "frames": 16,
+        "duration": 0.42
+      },
+      "cast": {
+        "file": "phong-cast.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "chop": {
+        "file": "phong-chop.png",
+        "frames": 16,
+        "duration": 0.44
+      },
+      "mine": {
+        "file": "phong-mine.png",
+        "frames": 16,
+        "duration": 0.4
+      },
+      "pick": {
+        "file": "phong-pick.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "swim": {
+        "file": "phong-swim.png",
+        "frames": 16,
+        "duration": 1.2
+      },
+      "bow": {
+        "file": "phong-bow.png",
+        "frames": 16,
+        "duration": 0.44
+      },
+      "fish": {
+        "file": "phong-fish.png",
+        "frames": 16,
+        "duration": 0.48
+      },
+      "fish_cast": {
+        "file": "phong-fish_cast.png",
+        "frames": 16,
+        "duration": 0.6
+      },
+      "sow": {
+        "file": "phong-sow.png",
+        "frames": 16,
+        "duration": 0.65
+      },
+      "water": {
+        "file": "phong-water.png",
+        "frames": 16,
+        "duration": 0.85
+      },
+      "till": {
+        "file": "phong-till.png",
+        "frames": 16,
+        "duration": 0.75
+      },
+      "feed": {
+        "file": "phong-feed.png",
+        "frames": 16,
+        "duration": 0.7
+      },
+      "build": {
+        "file": "phong-build.png",
+        "frames": 16,
+        "duration": 0.65
+      }
+    }
+  }
+}

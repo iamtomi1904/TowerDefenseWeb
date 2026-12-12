@@ -1,0 +1,677 @@
+{
+  "scope": "Original web session after buying and resyncing realm layout, original realm static colliders. Natural forest colliders not included.",
+  "cases": [
+    {
+      "seed": 20261125,
+      "id": "town:origin:house:8:8",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:house:10:9",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:house:3:10",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:house:7:10",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:15",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 8
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:16",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 8,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:17",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:18",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:19",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 3,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:20",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 3
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:21",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:22",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:23",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 20261125,
+      "id": "town:origin:yard:24",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:house:2:10",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:house:5:10",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:house:9:10",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:14",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:15",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 8
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:16",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 10,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:17",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:18",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:19",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 3,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:20",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 3
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:21",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:22",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:23",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 42,
+      "id": "town:origin:yard:24",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:11",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:12",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:13",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:14",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:15",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 8
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:16",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 10,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:17",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:18",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:19",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 3,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:20",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 4,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 3
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:21",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 7
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:22",
+      "tier": 2,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 2
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:23",
+      "tier": 3,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 8,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 1
+      }
+    },
+    {
+      "seed": 701,
+      "id": "town:origin:yard:24",
+      "tier": 1,
+      "result": "Chưa đủ nền trống quanh nhà để nới rộng · dọn vật cản, luống hoặc công trình sát bên trước.",
+      "occupied": [],
+      "reasons": {
+        "occupied": 0,
+        "privatePlots": 0,
+        "publicPlots": 6,
+        "nodes": [],
+        "height": 0,
+        "water": 0,
+        "blocked": 0
+      }
+    }
+  ]
+}
