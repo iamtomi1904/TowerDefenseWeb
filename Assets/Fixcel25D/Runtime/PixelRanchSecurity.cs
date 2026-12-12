@@ -73,10 +73,50 @@ namespace Fixcel25D {
    }
   }
   static int StationHealth(PlacedStation b)=>b.condition<=0?100:Math.Clamp(b.condition,10,100);
+  readonly Dictionary<string,PlacedStation> homeTargets=new Dictionary<string,PlacedStation>();
+  PlacedStation HomeTarget(HouseDoor h){
+   if(!homeTargets.TryGetValue(h.id,out var b))homeTargets[h.id]=b=new PlacedStation{id=h.id};
+   b.kind=h.tier<=1?"house":"house_upgrade_"+h.tier;
+   b.x=(float)h.centerX;b.z=(float)h.centerZ;b.y=(float)h.y;b.rotation=h.rotation;
+   return b;
+  }
+  IEnumerable<PlacedStation> RepairTargets(){
+   foreach(var b in Craft.Stations)if(OutdoorBarrier(b)&&b.kind!="stone_path")yield return b;
+   foreach(var b in villageEndpoints?.stations??Array.Empty<PlacedStation>())if(OutdoorBarrier(b)&&b.kind!="stone_path")yield return b;
+   foreach(var h in houseDoors.doors)if(h.profile!="cellar"&&h.profile!="residents")yield return HomeTarget(h);
+  }
+  void RestoreBuildingWear(){
+   homeTargets.Clear();wearCheckedDay=-1;
+   var saved=new Dictionary<string,BuildingWear>();
+   foreach(var w in State.buildingWear??Array.Empty<BuildingWear>())if(!string.IsNullOrEmpty(w?.id))saved[w.id]=w;
+   void Restore(string id,PlacedStation b){
+    saved.TryGetValue(id,out var w);
+    b.condition=w==null?100:Math.Clamp(w.condition,10,100);
+    b.weatherWearDay=Math.Clamp(w?.weatherWearDay??0,0,State.day);
+   }
+   foreach(var b in villageEndpoints?.stations??Array.Empty<PlacedStation>())Restore("public:"+b.id,b);
+   foreach(var h in houseDoors.doors)if(h.profile!="cellar"&&h.profile!="residents")Restore("home:"+h.id,HomeTarget(h));
+  }
+  void CaptureBuildingWear(){
+   var rows=new List<BuildingWear>();
+   void Add(string id,PlacedStation b){
+    if(StationHealth(b)<100||b.weatherWearDay>0)rows.Add(new BuildingWear{id=id,condition=StationHealth(b),weatherWearDay=b.weatherWearDay});
+   }
+   foreach(var b in villageEndpoints?.stations??Array.Empty<PlacedStation>())Add("public:"+b.id,b);
+   foreach(var pair in homeTargets)Add("home:"+pair.Key,pair.Value);
+   State.buildingWear=rows.ToArray();
+  }
+  string RepairName(PlacedStation b){
+   if(b.id!=null&&homeTargets.TryGetValue(b.id,out var home)&&home==b)return Array.Find(houseDoors.doors,h=>h.id==b.id)?.label??"Nhà";
+   return Catalog.StationName(b.kind);
+  }
+  int wearCheckedDay=-1,wearStationCount,wearHouseCount;
   void WeatherOutdoorStations(){
    if(State.hour<6||(State.weather!="rain"&&State.weather!="snow"))return;
-   foreach(var b in Craft.Stations){
-    if(!OutdoorBarrier(b)||b.kind=="stone_path"||b.weatherWearDay>=State.day)continue;
+   if(wearCheckedDay==State.day&&wearStationCount==Craft.Stations.Count&&wearHouseCount==houseDoors.doors.Length)return;
+   wearCheckedDay=State.day;wearStationCount=Craft.Stations.Count;wearHouseCount=houseDoors.doors.Length;
+   foreach(var b in RepairTargets()){
+    if(b.weatherWearDay>=State.day)continue;
     b.weatherWearDay=State.day;b.condition=Math.Max(10,StationHealth(b)-2);
    }
   }
@@ -92,12 +132,12 @@ namespace Fixcel25D {
    if(State.stamina<3)return "Chưa đủ thể lực.";
    if(!Bag.Pay(new[]{new Ingredient{id="wood",count=2},new Ingredient{id="stone",count=1}}))return "Cần 2 gỗ và 1 đá cho một lượt sửa.";
    b.condition=Math.Min(100,health+25);State.stamina-=3;Bag.Wear(tool.uid,1);Save();
-   return "Đã sửa "+Catalog.StationName(b.kind)+" · độ bền "+b.condition+"%.";
+   return "Đã sửa "+RepairName(b)+" · độ bền "+b.condition+"%.";
   }
   void DrawStationRepairs(){
-   foreach(var b in Craft.Stations){
-    if(!OutdoorBarrier(b)||b.kind=="stone_path"||StationHealth(b)>=100)continue;
-    if(GUILayout.Button("Sửa "+Catalog.StationName(b.kind)+" · "+Math.Round(b.x)+", "+Math.Round(b.z)+" · "+StationHealth(b)+"% · 2 gỗ, 1 đá"))Say(RepairOutdoorStation(b));
+   foreach(var b in RepairTargets()){
+    if(StationHealth(b)>=100)continue;
+    if(GUILayout.Button("Sửa "+RepairName(b)+" · "+Math.Round(b.x)+", "+Math.Round(b.z)+" · "+StationHealth(b)+"% · 2 gỗ, 1 đá"))Say(RepairOutdoorStation(b));
    }
   }
   void RaidPrivatePen(RanchPenState p){

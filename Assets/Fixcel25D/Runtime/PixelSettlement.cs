@@ -84,7 +84,7 @@ namespace Fixcel25D{public partial class PixelGame{
   foreach(var p in Farm.Plots.Values)if(p.owner=="village"&&!string.IsNullOrEmpty(p.seed)&&p.growth<1&&p.water<.15)dry++;
   if(dry>0)RealmAlert(3,dry+" luống giao làng thiếu nước");
   if(IndustryFuelAlert())RealmAlert(5,"Bếp đang chờ nhiên liệu");
-  int worn=Craft.Stations.FindAll(s=>OutdoorBarrier(s)&&s.kind!="stone_path"&&StationHealth(s)<70).Count;
+  int worn=0;foreach(var target in RepairTargets())if(StationHealth(target)<70)worn++;
   if(worn>0)RealmAlert(2,worn+" công trình cần sửa · cầm búa đá và mang gỗ, đá");
   int hungry=PrivateRanch.Animals.FindAll(a=>a.hunger<60||a.thirst<60).Count;
   if(hungry>0)RealmAlert(4,hungry+" vật nuôi của bạn cần ăn hoặc uống");
