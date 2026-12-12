@@ -324,7 +324,13 @@ namespace Fixcel25D {
      !occupied.Add(job.station??"construction")?"Đang xếp hàng":
      station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0?"Hết nhiên liệu":"Đang làm";
     GUILayout.BeginHorizontal();
-    GUILayout.Label($"{Catalog.Name(job.recipe)} · {status} · {job.remaining:0.0}s",label);
+    string location="";
+    if(station!=null){
+     var door=string.IsNullOrEmpty(station.room)?null:System.Array.Find(houseDoors.doors,d=>d.id==station.room);
+     string room=string.IsNullOrEmpty(station.room)?"Ngoài trời":door?.label??"Trong nhà";
+     location=$" · {Catalog.StationName(station.kind)} · {room} ({station.x:0.#}, {station.z:0.#})";
+    }
+    GUILayout.Label($"{Catalog.Name(job.recipe)} · {status} · {job.remaining:0.0}s{location}",label);
     if(GUILayout.Button("Hủy",GUILayout.Width(80)))cancel=job;
     GUILayout.EndHorizontal();
    }

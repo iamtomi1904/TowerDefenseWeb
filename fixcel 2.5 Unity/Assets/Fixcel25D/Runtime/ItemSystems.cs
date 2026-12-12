@@ -93,7 +93,28 @@ namespace Fixcel25D {
         public string Cancel(CraftJob job){if(!Jobs.Contains(job))return "";if(!bag.CanReceive(job.paid))return "Dọn túi để nhận lại nguyên liệu.";foreach(var c in job.paid??Array.Empty<Ingredient>())bag.Add(c.id,c.count);Jobs.Remove(job);return "Đã hủy và hoàn nguyên liệu.";}
         public void Capture(WorldSave save){save.stations=Stations.ToArray();save.craftJobs=Jobs.ToArray();}
         bool ValidProjectStation(PlacedStation s)=>s.id==s.uid&&s.uid.StartsWith("structure-project-",StringComparison.Ordinal)&&long.TryParse(s.uid.Substring(18),out long n)&&n>0&&float.IsFinite(s.x)&&float.IsFinite(s.y)&&float.IsFinite(s.z)&&Array.Exists(bag.Catalog.Data.items,i=>i.stationId==s.kind);
-        public void Restore(WorldSave save){Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill")))Stations.Add(s);if(save.craftJobs!=null)foreach(var j in save.craftJobs){var r=bag.Catalog.Recipe(j.recipe);if(r!=null&&j.remaining>=0&&(r.station=="construction"&&string.IsNullOrEmpty(j.station)||Stations.Exists(s=>s.uid==j.station&&(s.kind==r.station||r.station=="grinding_stone"&&s.kind=="windmill"))))Jobs.Add(j);}}
+        public static void BindOrigin(CraftJob job,PlacedStation station){
+            job.x=station.x;job.y=station.y;job.z=station.z;
+            job.space=string.IsNullOrEmpty(station.room)?"outside":"room:"+station.room;
+            job.hasOrigin=true;
+        }
+        public void RefreshJobOrigins(PlacedStation station){
+            foreach(var job in Jobs)if(job.station==station.uid)BindOrigin(job,station);
+        }
+        public void Restore(WorldSave save){Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill")))Stations.Add(s);
+            if(save.craftJobs==null)return;
+            foreach(var j in save.craftJobs){
+                if(j==null||string.IsNullOrEmpty(j.recipe)||!float.IsFinite(j.remaining)||j.remaining<0)continue;
+                var r=bag.Catalog.Recipe(j.recipe);
+                if(r==null)continue;
+                if(!string.IsNullOrEmpty(j.station)){
+                    var station=Stations.Find(s=>s.uid==j.station&&(s.kind==r.station||r.station=="grinding_stone"&&s.kind=="windmill"));
+                    if(station==null)continue;
+                    BindOrigin(j,station);
+                }else if(r.station!="construction")continue;
+                Jobs.Add(j);
+            }
+        }
     }
 }
 

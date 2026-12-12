@@ -34,9 +34,7 @@ namespace Fixcel25D {
    string problem=RelocationProblem(b,ref at,rotation);
    if(problem!=null)return problem;
    b.x=at.x;b.y=at.y;b.z=at.z;b.rotation=rotation;
-   foreach(var job in Craft.Jobs)if(job.station==b.uid){
-    job.x=b.x;job.y=b.y;job.z=b.z;job.hasOrigin=true;
-   }
+   Craft.RefreshJobOrigins(b);
    if(b.kind=="villager_home")RefreshResidentHousing();
    RefreshStationLayout();
    return "Đã cập nhật vị trí "+Catalog.StationName(b.kind)+".";
