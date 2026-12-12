@@ -1,7 +1,7 @@
 ﻿using System;using System.Collections.Generic;using System.Text.RegularExpressions;
 namespace Fixcel25D {
  [Serializable]public sealed class DiscoveryChunk {public string key,data;}
- [Serializable]public sealed class DiscoverySave {public int version=2;public DiscoveryChunk[] chunks;public MapPin[] pins,poi;}
+ [Serializable]public sealed class DiscoverySave {public int version=2;public DiscoveryChunk[] chunks;public MapPin[] pins,poi;public MapPin target;}
  [Serializable]public sealed class MapPin {public string id,label,kind;public double x,z;public MapPin Copy()=>(MapPin)MemberwiseClone();}
  // Exploration.reveal/seen/region byte layout. Pins and map UI are separate.
  public sealed class SourceDiscoveryBits {
@@ -15,9 +15,36 @@ namespace Fixcel25D {
   public bool Region(int rx,int rz,out byte[] bytes,out int version){string key=rx+","+rz;version=versions.TryGetValue(key,out var v)?v:1;return bits.TryGetValue(key,out bytes);}
   static bool ValidPin(MapPin p)=>p!=null&&p.id!=null&&p.id.Length<100&&p.label!=null&&p.label.Length<=80&&Finite(p.x)&&Finite(p.z)&&Math.Abs(p.x)<1e6&&Math.Abs(p.z)<1e6&&Array.IndexOf(new[]{"pin","town","cave","ruin","camp","waystone","well","landmark"},p.kind)>=0;
   public bool Discover(MapPin p){if(!ValidPin(p)||Poi.ContainsKey(p.id))return false;Poi[p.id]=p.Copy();Revision++;return true;}
-  public bool AddPin(double x,double z,string label="Địa điểm đã ghim"){if(Pins.Count>=32||!Seen(x,z))return false;Pins.Add(new MapPin{id="pin:"+Revision+":"+Pins.Count,x=x,z=z,kind="pin",label=label.Substring(0,Math.Min(80,label.Length))});Revision++;return true;}
-  public bool RemovePin(string id){int i=Pins.FindIndex(p=>p.id==id);if(i<0)return false;Pins.RemoveAt(i);Revision++;return true;}
-  public DiscoverySave Snapshot(){var chunks=new List<DiscoveryChunk>();foreach(var pair in bits)chunks.Add(new DiscoveryChunk{key=pair.Key,data=Convert.ToBase64String(pair.Value)});var pins=Pins.ConvertAll(p=>p.Copy()).ToArray();var poi=new List<MapPin>();foreach(var p in Poi.Values)poi.Add(p.Copy());return new DiscoverySave{chunks=chunks.ToArray(),pins=pins,poi=poi.ToArray()};}
-  public void Restore(DiscoverySave s){bits.Clear();versions.Clear();Pins.Clear();Poi.Clear();Count=0;Revision++;if(s?.version!=2||s.chunks==null)return;int n=0;foreach(var c in s.chunks){if(n++>=8192)break;if(c==null||!Regex.IsMatch(c.key??"",@"^-?\d{1,6},-?\d{1,6}$")||!Regex.IsMatch(c.data??"",@"^[A-Za-z0-9+/]{683}=$"))continue;byte[] bytes;try{bytes=Convert.FromBase64String(c.data);}catch{continue;}if(bytes.Length!=512)continue;bits[c.key]=bytes;versions[c.key]=1;}foreach(var bytes in bits.Values)foreach(byte value in bytes)for(int i=0;i<8;i++)Count+=(value>>i)&1;int pinIndex=0;foreach(var p in s.pins??Array.Empty<MapPin>()){if(pinIndex++>=32)break;if(ValidPin(p))Pins.Add(p.Copy());}int poiCount=0;foreach(var p in s.poi??Array.Empty<MapPin>()){if(poiCount++>=50000)break;if(ValidPin(p))Poi[p.id]=p.Copy();}}
+  public MapPin Target{get;private set;}
+  public void ClearTarget()=>Target=null;
+  public bool Track(double x,double z,string label,string pinId=null){
+   if(pinId!=null){
+    var pin=Pins.Find(p=>p.id==pinId);
+    if(pin==null)return false;
+    Target=pin.Copy();
+   }else{
+    if(string.IsNullOrWhiteSpace(label))label="Mục tiêu";
+    var point=new MapPin{id="",kind="landmark",x=x,z=z,label=label.Substring(0,Math.Min(80,label.Length))};
+    if(!ValidPin(point))return false;
+    Target=point;
+   }
+   return true;
+  }
+  string UniquePinId(){
+   int index=Pins.Count;
+   string id;
+   do{id="pin:"+Revision+":"+index++;}while(Pins.Exists(p=>p.id==id));
+   return id;
+  }
+  public bool AddPin(double x,double z,string label="Địa điểm đã ghim"){if(Pins.Count>=32||!Seen(x,z))return false;Pins.Add(new MapPin{id=UniquePinId(),x=x,z=z,kind="pin",label=label.Substring(0,Math.Min(80,label.Length))});Revision++;return true;}
+  public bool RemovePin(string id){int i=Pins.FindIndex(p=>p.id==id);if(i<0)return false;if(Target?.kind=="pin"&&Target.id==id)ClearTarget();Pins.RemoveAt(i);Revision++;return true;}
+  public DiscoverySave Snapshot(){var chunks=new List<DiscoveryChunk>();foreach(var pair in bits)chunks.Add(new DiscoveryChunk{key=pair.Key,data=Convert.ToBase64String(pair.Value)});var pins=Pins.ConvertAll(p=>p.Copy()).ToArray();var poi=new List<MapPin>();foreach(var p in Poi.Values)poi.Add(p.Copy());return new DiscoverySave{target=Target?.Copy(),chunks=chunks.ToArray(),pins=pins,poi=poi.ToArray()};}
+  public void Restore(DiscoverySave s){ClearTarget();bits.Clear();versions.Clear();Pins.Clear();Poi.Clear();Count=0;Revision++;if(s?.version!=2||s.chunks==null)return;int n=0;foreach(var c in s.chunks){if(n++>=8192)break;if(c==null||!Regex.IsMatch(c.key??"",@"^-?\d{1,6},-?\d{1,6}$")||!Regex.IsMatch(c.data??"",@"^[A-Za-z0-9+/]{683}=$"))continue;byte[] bytes;try{bytes=Convert.FromBase64String(c.data);}catch{continue;}if(bytes.Length!=512)continue;bits[c.key]=bytes;versions[c.key]=1;}foreach(var bytes in bits.Values)foreach(byte value in bytes)for(int i=0;i<8;i++)Count+=(value>>i)&1;int pinIndex=0;foreach(var p in s.pins??Array.Empty<MapPin>()){if(pinIndex++>=32)break;if(ValidPin(p)){
+   var pin=p.Copy();
+   if(string.IsNullOrEmpty(pin.id)||Pins.Exists(other=>other.id==pin.id))pin.id=UniquePinId();
+   Pins.Add(pin);
+  }}
+  if(ValidPin(s.target))Track(s.target.x,s.target.z,s.target.label,s.target.kind=="pin"?s.target.id:null);
+  int poiCount=0;foreach(var p in s.poi??Array.Empty<MapPin>()){if(poiCount++>=50000)break;if(ValidPin(p))Poi[p.id]=p.Copy();}}
  }
 }

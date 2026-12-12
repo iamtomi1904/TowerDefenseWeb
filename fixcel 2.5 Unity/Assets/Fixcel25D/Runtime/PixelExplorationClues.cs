@@ -70,7 +70,7 @@ namespace Fixcel25D {
     if(point==null&&site==null)continue;
     double x=point!=null?point.x:site.x,z=point!=null?point.z:site.z;
     GUILayout.BeginHorizontal();
-    if(GUILayout.Button("Xem nơi tìm thấy"))ShowJournalPoint(x,z);
+    if(GUILayout.Button("Xem nơi tìm thấy"))ShowJournalPoint(x,z,clue.title);
     var pin=Discovery.Pins.Find(p=>p.x==x&&p.z==z&&p.label==clue.title);
     if(pin!=null){
      if(GUILayout.Button("Bỏ ghim"))RemoveExplorationPin(pin.id);

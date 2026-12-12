@@ -110,12 +110,12 @@ namespace Fixcel25D {
    GUILayout.Label(lit?"Đèn Hiệu thứ hai đã thức. Rễ phong ấn Cổng Đông đã rút, hành trình tiếp theo chờ ở bên kia.":"Sương chưa tan trên những vùng đất xa. Bản phác thảo giữ lại những gì giếng đã kể.",label);
   }
   int journalPage;
-  Vector2? journalTarget;
+  Vector2? journalTarget=>Discovery?.Target is MapPin t?new Vector2((float)t.x,(float)t.z):null;
   static readonly string[] JournalPages={"Hành trình","Manh mối","Địa danh","Ấn Văn","Thế giới"};
   readonly Vector2[] journalScroll=new Vector2[JournalPages.Length];
-  void ShowJournalPoint(double x,double z){
+  void ShowJournalPoint(double x,double z,string name){
    CenterMapAt(x,z);
-   journalTarget=new Vector2((float)x,(float)z);
+   Discovery.Track(x,z,name);
    mapPlaces=true;
    Tab="Bản đồ";
   }
@@ -125,7 +125,7 @@ namespace Fixcel25D {
     if(!discoveredSites.Contains(site.id))continue;
     GUILayout.Label($"{site.name} · ({site.x}, {site.z})",label);
     GUILayout.BeginHorizontal();
-    if(GUILayout.Button("Xem trên bản đồ"))ShowJournalPoint(site.x,site.z);
+    if(GUILayout.Button("Xem trên bản đồ"))ShowJournalPoint(site.x,site.z,site.name);
     var pin=Discovery.Pins.Find(p=>p.x==site.x&&p.z==site.z&&p.label==site.name);
     if(pin!=null){
      if(GUILayout.Button("Bỏ ghim"))RemoveExplorationPin(pin.id);
@@ -178,7 +178,7 @@ namespace Fixcel25D {
   bool DrawMainObjectives(string id){
    void Check(bool done,string text)=>GUILayout.Label((done?"✓ ":"◇ ")+text,label);
    void Point(string text,double x,double z){
-    if(GUILayout.Button($"{text} · Bản đồ ({x:0}, {z:0})"))ShowJournalPoint(x,z);
+    if(GUILayout.Button($"{text} · Bản đồ ({x:0}, {z:0})"))ShowJournalPoint(x,z,text);
    }
    var story=StoryProgress;
    switch(id){
@@ -303,7 +303,7 @@ namespace Fixcel25D {
   }
   void DrawSideObjective(StoryQuestDefinition quest){
    void Point(string text,double x,double z){
-    if(GUILayout.Button($"{text} · Bản đồ ({x:0}, {z:0})"))ShowJournalPoint(x,z);
+    if(GUILayout.Button($"{text} · Bản đồ ({x:0}, {z:0})"))ShowJournalPoint(x,z,text);
    }
    void Count(string text,int have,int need){
     GUILayout.Label((have>=need?"✓ ":"◇ ")+text+" · "+have+"/"+need,label);
@@ -426,7 +426,7 @@ namespace Fixcel25D {
     if(done)continue;
     if(DrawMainObjectives(q.id))continue;
     var site=Array.Find(World.Sites,s=>s.code==q.target||s.id==q.target);
-    if(site!=null&&GUILayout.Button($"Xem trên bản đồ · {site.name} ({site.x}, {site.z})"))ShowJournalPoint(site.x,site.z);
+    if(site!=null&&GUILayout.Button($"Xem trên bản đồ · {site.name} ({site.x}, {site.z})"))ShowJournalPoint(site.x,site.z,site.name);
    }
    if(available.Count==0&&StoryProgress.Completed.Contains("main:11_second_light"))
     GUILayout.Label("Đã có một nơi để trở về. Trong giấc ngủ, tiếng chuông vẫn vọng từ phía bắc.",label);
@@ -448,7 +448,7 @@ namespace Fixcel25D {
        GUILayout.Label(MoonConstellations[i]+" · đêm "+days[i],label);
       break;
      case "side:tower_diary" when DiaryChestReady:
-      if(GUILayout.Button("Xem dấu rương Lam Ấn dưới Tháp Canh"))ShowJournalPoint(DiaryChestX,DiaryChestZ);
+      if(GUILayout.Button("Xem dấu rương Lam Ấn dưới Tháp Canh"))ShowJournalPoint(DiaryChestX,DiaryChestZ,"Rương Lam Ấn");
       break;
      case "side:tower_diary" when !done:
       GUILayout.Label($"Đã ghép {State.journalPages?.Length??0}/4 trang",label);break;
