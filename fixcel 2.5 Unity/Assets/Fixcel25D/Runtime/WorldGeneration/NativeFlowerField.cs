@@ -26,10 +26,10 @@ namespace Fixcel25D.WorldGeneration
         PixelWorld world; NativeTerrainField terrain; FlowerFieldSpecData[] specs; ForestNoise noise;
         readonly Dictionary<Vector2Int,GameObject> chunks=new Dictionary<Vector2Int,GameObject>();
         readonly Dictionary<Vector2Int,List<FlowerPoint>> samples=new Dictionary<Vector2Int,List<FlowerPoint>>();
-        readonly Dictionary<Vector2Int,string> signatures=new Dictionary<Vector2Int,string>();
+        readonly Dictionary<Vector2Int,List<FlowerPoint>> signatures=new Dictionary<Vector2Int,List<FlowerPoint>>();
         readonly Dictionary<string,HashSet<CandidateKey>> selectedByField=new Dictionary<string,HashSet<CandidateKey>>();
         readonly Dictionary<string,Material> materials=new Dictionary<string,Material>();
-        public Func<double,double,bool> Occupied; public Func<string> PlacementStateKey; string placementStateKey; bool hasPlacementStateKey,lotusBloom=true,hasLotusBloom;
+        public Func<double,double,bool> Occupied; public Func<bool> SitesChanged; public Func<string> PlacementStateKey; string placementStateKey; bool hasPlacementStateKey,lotusBloom=true,hasLotusBloom;
         Vector2Int last=new Vector2Int(int.MinValue,int.MinValue); Vector3 lastPlayer=new Vector3(float.PositiveInfinity,0,float.PositiveInfinity); int lastRadius=-1; float refreshClock;
         sealed class Batch { public readonly List<Vector3> vertices=new List<Vector3>(),normals=new List<Vector3>(); public readonly List<Vector4> tangents=new List<Vector4>(); public readonly List<Vector2> uv=new List<Vector2>(),phase=new List<Vector2>(); public readonly List<Color> colors=new List<Color>(); public readonly List<int> triangles=new List<int>(); }
 
@@ -41,10 +41,15 @@ namespace Fixcel25D.WorldGeneration
         public void Stream(Vector3 player,bool force=false,int radius=2,bool bloomLotus=true)
         {
             if(!hasLotusBloom||lotusBloom!=bloomLotus){hasLotusBloom=true;lotusBloom=bloomLotus;signatures.Clear();force=true;}
+            if(SitesChanged?.Invoke()==true){
+                foreach(var list in samples.Values)foreach(var point in list)point.occupancyKnown=false;
+                force=true;
+            }
             string nextState=PlacementStateKey?.Invoke()??string.Empty;if(!hasPlacementStateKey||nextState!=placementStateKey){hasPlacementStateKey=true;placementStateKey=nextState;samples.Clear();signatures.Clear();foreach(var root in chunks.Values)ReleaseChunk(root);chunks.Clear();selectedByField.Clear();last=new Vector2Int(int.MinValue,int.MinValue);lastRadius=-1;lastPlayer=new Vector3(float.PositiveInfinity,0,float.PositiveInfinity);}refreshClock+=Time.deltaTime;
             int worldChunk=Mathf.Max(1,Mathf.RoundToInt((float)(terrain.Settings.tileSize*CellsPerChunk)));
             var center=new Vector2Int(Mathf.FloorToInt(player.x/worldChunk),Mathf.FloorToInt(player.z/worldChunk));
-            if(!force&&center==last&&radius==lastRadius&&Hypot(player.x-lastPlayer.x,player.z-lastPlayer.z)<=10&&refreshClock<2)return;
+            if(!force&&center==last&&radius==lastRadius&&(player.x==lastPlayer.x&&player.z==lastPlayer.z||
+                refreshClock<2&&Hypot(player.x-lastPlayer.x,player.z-lastPlayer.z)<=10))return;
             last=center;lastRadius=radius;lastPlayer=player;refreshClock=0;
             var wanted=new HashSet<Vector2Int>();
             for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++)
@@ -64,8 +69,11 @@ namespace Fixcel25D.WorldGeneration
                 if(point.occupied)continue;
                 point.distance=distance;active.Add(point);
             }
-            active.Sort((a,b)=>{int d=a.distance.CompareTo(b.distance);if(d!=0)return d;d=a.key.CompareTo(b.key);return d!=0?d:string.CompareOrdinal(a.field.code,b.field.code);});
-            if(active.Count>MaxActiveFlowers)active.RemoveRange(MaxActiveFlowers,active.Count-MaxActiveFlowers);
+            if(active.Count>MaxActiveFlowers)
+            {
+                active.Sort((a,b)=>{int d=a.distance.CompareTo(b.distance);if(d!=0)return d;d=a.key.CompareTo(b.key);return d!=0?d:string.CompareOrdinal(a.field.code,b.field.code);});
+                active.RemoveRange(MaxActiveFlowers,active.Count-MaxActiveFlowers);
+            }
             var visible=new Dictionary<Vector2Int,List<FlowerPoint>>();
             foreach(var point in active)
             {
@@ -75,9 +83,11 @@ namespace Fixcel25D.WorldGeneration
             foreach(var key in wanted)
             {
                 if(!visible.TryGetValue(key,out var list)||list.Count==0){if(chunks.TryGetValue(key,out var empty)){ReleaseChunk(empty);chunks.Remove(key);}signatures.Remove(key);continue;}
-                string signature=Signature(list);if(signatures.TryGetValue(key,out var old)&&old==signature)continue;
+                // Distance selects flowers at the cap, but must not reorder unchanged meshes.
+                list.Sort(CompareFlowers);
+                if(signatures.TryGetValue(key,out var old)&&SameFlowers(old,list))continue;
                 if(chunks.TryGetValue(key,out var prior)){ReleaseChunk(prior);chunks.Remove(key);}
-                chunks[key]=RenderChunk(key,list);signatures[key]=signature;
+                chunks[key]=RenderChunk(key,list);signatures[key]=list;
             }
         }
 
@@ -154,11 +164,20 @@ namespace Fixcel25D.WorldGeneration
             return root;
         }
 
-        string Signature(List<FlowerPoint> points)
+        static int CompareFlowers(FlowerPoint a,FlowerPoint b)
         {
-            var builder=new System.Text.StringBuilder(points.Count*20);
-            foreach(var point in points)builder.Append(point.field.code).Append(':').Append(point.key).Append(':').Append(point.species).Append(':').Append(ArtId(point)).Append(';');
-            return builder.ToString();
+            int order=a.key.CompareTo(b.key);
+            if(order!=0)return order;
+            order=string.CompareOrdinal(a.field.code,b.field.code);
+            if(order!=0)return order;
+            order=a.x.CompareTo(b.x);
+            return order!=0?order:a.z.CompareTo(b.z);
+        }
+        static bool SameFlowers(List<FlowerPoint> a,List<FlowerPoint> b)
+        {
+            if(a.Count!=b.Count)return false;
+            for(int i=0;i<a.Count;i++)if(a[i]!=b[i])return false;
+            return true;
         }
 
         string ArtId(FlowerPoint point){string id=point.field.species[point.species].id;return !lotusBloom&&id=="nature_moon_lotus"?"nature_moon_lotus_bud":id;}

@@ -1,21 +1,34 @@
 using System.Collections.Generic;
-using System.Globalization;
+
 using UnityEngine;
 
 namespace Fixcel25D {
  public partial class PixelGame {
-  static string FlowerPositionKey(double x,double z)=>x.ToString("R",CultureInfo.InvariantCulture)+","+z.ToString("R",CultureInfo.InvariantCulture);
-  string FlowerPlacementStateKey(){
-   var entries=new List<string>{"dam:"+(State?.damChoice??string.Empty)};
-   if(Craft?.Stations!=null)foreach(var s in Craft.Stations)if(s!=null)entries.Add("craft:"+FlowerPositionKey(s.x,s.z)+":"+(s.room??string.Empty)+":"+s.unavailable);
-   if(villageEndpoints?.stations!=null)foreach(var s in villageEndpoints.stations)if(s!=null)entries.Add("village:"+FlowerPositionKey(s.x,s.z));
-   if(houseDoors?.doors!=null&&Housing!=null)foreach(var h in houseDoors.doors)if(h!=null&&Housing.Owns(h.id))entries.Add("home:"+h.id+":"+FlowerPositionKey(h.centerX,h.centerZ));
-   entries.Sort(System.StringComparer.Ordinal);return string.Join("|",entries);
+  // Compare only footprints that actually exclude flowers. Reuse storage on every frame.
+  readonly List<(double x,double z,int radius)> flowerSites=new List<(double,double,int)>();
+  bool FlowerSitesChanged(){
+   int index=0;
+   bool changed=false;
+   void Site(double x,double z,int radius){
+    var site=(x,z,radius);
+    if(index==flowerSites.Count){flowerSites.Add(site);changed=true;}
+    else if(flowerSites[index]!=site){flowerSites[index]=site;changed=true;}
+    index++;
+   }
+   if(Craft?.Stations!=null)foreach(var s in Craft.Stations)
+    if(s!=null&&string.IsNullOrEmpty(s.room)&&!s.unavailable)Site(s.x,s.z,3);
+   if(villageEndpoints?.stations!=null)foreach(var s in villageEndpoints.stations)
+    if(s!=null)Site(s.x,s.z,3);
+   if(houseDoors?.doors!=null&&Housing!=null)foreach(var h in houseDoors.doors)
+    if(h!=null&&Housing.Owns(h.id))Site(h.centerX,h.centerZ,7);
+   if(index<flowerSites.Count){flowerSites.RemoveRange(index,flowerSites.Count-index);changed=true;}
+   return changed;
   }
   bool FlowerOccupied(double x,double z){
-   if(Craft!=null)foreach(var s in Craft.Stations)if(s!=null&&string.IsNullOrEmpty(s.room)&&!s.unavailable&&WebMath.Hypot(x-s.x,z-s.z)<3)return true;
-   if(villageEndpoints?.stations!=null)foreach(var s in villageEndpoints.stations)if(s!=null&&WebMath.Hypot(x-s.x,z-s.z)<3)return true;
-   if(houseDoors?.doors!=null&&Housing!=null)foreach(var h in houseDoors.doors)if(h!=null&&Housing.Owns(h.id)&&WebMath.Hypot(x-h.centerX,z-h.centerZ)<7)return true;
+   foreach(var site in flowerSites){
+    double dx=x-site.x,dz=z-site.z;
+    if(dx*dx+dz*dz<site.radius*site.radius)return true;
+   }
    return false;
   }
  }
