@@ -74,7 +74,7 @@ namespace Fixcel25D
             }
             return false;
         }
-        public void Stream(Vector3 webPosition, HashSet<string> hidden, bool force = false, int radius = 2)
+        public void Stream(Vector3 webPosition, HashSet<string> hidden, bool force = false, int radius = 2, bool deferOuter = false)
         {
             var center = new Vector2Int(Mathf.FloorToInt(webPosition.x / ChunkSize), Mathf.FloorToInt(webPosition.z / ChunkSize));
             if (!force && center == last && radius==lastRadius) return; last = center;lastRadius=radius;
@@ -85,22 +85,31 @@ namespace Fixcel25D
             var ordered = new List<Vector2Int>(wanted); ordered.Sort((a, b) => { int d = (a - center).sqrMagnitude.CompareTo((b - center).sqrMagnitude); return d != 0 ? d : a.y != b.y ? a.y.CompareTo(b.y) : a.x.CompareTo(b.x); });
             foreach (var key in ordered)
             {
-                if (!chunks.TryGetValue(key, out var chunk))
+                if (chunks.TryGetValue(key, out var chunk))
                 {
-                    chunk = new Chunk { props = Generator.GenerateChunk(key.x, key.y) };
-                    chunk.props.AddRange(Generator.Shore.GenerateChunk(key.x,key.y));
-                    chunks.Add(key, chunk);
-                    foreach (var p in chunk.props)
-                    {
-                        if (Generator.Excluded(p.x, p.z)) continue;
-                        Props[p.id] = new Placement { id = p.id, kind = p.kind, resource = p.kind, precise=true,preciseX=p.x,preciseY=p.y,preciseZ=p.z,x = (float)p.x, y = (float)p.y, z = (float)p.z };
-                        liveColliderRadii[p.id] = (float)(colliderRadii[p.kind] * p.scale);
-                        chunk.Include(Props[p.id],liveColliderRadii[p.id]);
-                    }
-                    Build(chunk, key, hidden);
+                    if (force && chunk.VisibilityChanged(hidden)) { ReleaseGeometry(chunk.root); Build(chunk,key,hidden); }
+                    continue;
                 }
-                else if (force && chunk.VisibilityChanged(hidden)) { ReleaseGeometry(chunk.root); Build(chunk, key, hidden); }
+                if (!deferOuter || Math.Max(Math.Abs(key.x-center.x),Math.Abs(key.y-center.y))<radius)
+                    EnsureChunk(key,hidden);
             }
+        }
+
+        internal bool IsStreamed(Vector2Int key)=>chunks.ContainsKey(key);
+        internal void EnsureChunk(Vector2Int key,HashSet<string> hidden)
+        {
+            if(chunks.ContainsKey(key))return;
+            var chunk = new Chunk { props = Generator.GenerateChunk(key.x, key.y) };
+            chunk.props.AddRange(Generator.Shore.GenerateChunk(key.x,key.y));
+            chunks.Add(key, chunk);
+            foreach (var p in chunk.props)
+            {
+                if (Generator.Excluded(p.x, p.z)) continue;
+                Props[p.id] = new Placement { id = p.id, kind = p.kind, resource = p.kind, precise=true,preciseX=p.x,preciseY=p.y,preciseZ=p.z,x = (float)p.x, y = (float)p.y, z = (float)p.z };
+                liveColliderRadii[p.id] = (float)(colliderRadii[p.kind] * p.scale);
+                chunk.Include(Props[p.id],liveColliderRadii[p.id]);
+            }
+            Build(chunk, key, hidden);
         }
         static readonly Color SnowTint = ParseLinear("#dbe6f0"), DryTint = ParseLinear("#dbc28a");
         static Color ParseLinear(string text) { ColorUtility.TryParseHtmlString(text, out var color); return color.linear; }

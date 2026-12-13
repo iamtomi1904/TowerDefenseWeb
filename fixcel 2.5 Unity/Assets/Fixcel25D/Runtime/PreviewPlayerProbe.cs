@@ -61,8 +61,11 @@ namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
   var origin=game.Position;
   int reusedBefore=game.World.TerrainReuseCount;
   var route=new double[360];
+  var scene=game.World;
+  scene.TrackStreaming=true;
   double routeStart=Time.realtimeSinceStartupAsDouble,lastFrame=routeStart;
   for(int i=0;i<route.Length;i++){
+   scene.TreeMs=scene.FlowerMs=scene.SiteMs=scene.TerrainMs=0;
    float offset=Mathf.Min(i+1,route.Length-1-i)*.35f;
    game.PlaceMovement(origin.x+offset,origin.z);
    yield return null;
@@ -70,6 +73,7 @@ namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
    if(i==route.Length-1)ReadCenter();
    double now=Time.realtimeSinceStartupAsDouble;
    route[i]=(now-lastFrame)*1000;
+   if(route[i]>50)Debug.Log($"FIXCEL_HITCH frame={i} ms={route[i]:F1} trees={scene.TreeMs:F1} flowers={scene.FlowerMs:F1} sites={scene.SiteMs:F1} terrain={scene.TerrainMs:F1}");
    lastFrame=now;
   }
   Array.Sort(route);

@@ -16,29 +16,62 @@ namespace Fixcel25D {
   public float Height(float x,float z)=>(float)Terrain.Height(x,z);
   public float Water(float x,float z)=>(float)Terrain.Water(x,z);
   public bool Swimming(Vector3 p)=>Water(p.x,p.z)>Height(p.x,p.z)+.95f;
-  public void Refresh(Vector3 player,bool force=false){Shader.SetGlobalVector("_FixcelCoverFocus",new Vector4(player.x,player.z,0,0));int radius=MapStreaming.Radius(Camera.orthographicSize,Camera.aspect);Forest.Stream(player,Hidden,force,radius);Flowers.Stream(player,force,radius,Hour>=22||Hour<2);var center=Cell(player.x,player.z);if(!force&&center==last&&radius==lastRadius){
+  public void Refresh(Vector3 player,bool force=false){Shader.SetGlobalVector("_FixcelCoverFocus",new Vector4(player.x,player.z,0,0));int radius=MapStreaming.Radius(Camera.orthographicSize,Camera.aspect);var center=Cell(player.x,player.z);
+  bool gradual=!force&&lastRadius==radius&&radius>=3&&(center-last).sqrMagnitude<=2;
+  double started=Time.realtimeSinceStartupAsDouble;
+  Forest.Stream(player,Hidden,force,radius,gradual);
+  double trees=Time.realtimeSinceStartupAsDouble;
+  Flowers.Stream(player,force,radius,Hour>=22||Hour<2);
+  double flowers=Time.realtimeSinceStartupAsDouble;
+  if(TrackStreaming){TreeMs+=(trees-started)*1000;FlowerMs+=(flowers-trees)*1000;}
+  if(!force&&center==last&&radius==lastRadius){
    if(pendingTerrain.Count>0){
-    var next=pendingTerrain.Dequeue();
-    chunks[next]=AcquireTerrain(next);
+    var next=pendingTerrain.Peek();
+    if(!Forest.IsStreamed(next)){
+     double before=Time.realtimeSinceStartupAsDouble;
+     Forest.EnsureChunk(next,Hidden);
+     if(TrackStreaming)TreeMs+=(Time.realtimeSinceStartupAsDouble-before)*1000;
+     if(!chunks.ContainsKey(next))return;
+    }
+    pendingTerrain.Dequeue();
+    if(!chunks.ContainsKey(next))chunks[next]=AcquireTerrain(next);
    }
    return;
   }
   // Only defer the outer guard ring during adjacent steps. Warps, zoom changes
   // and explicit refreshes must make the whole scene available immediately.
-  bool gradual=!force&&lastRadius==radius&&radius>=3&&(center-last).sqrMagnitude<=2;
+
   pendingTerrain.Clear();
-  last=center;lastRadius=radius;Exact.Stream(player);var wanted=new HashSet<Vector2Int>();var keep=new HashSet<string>();for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++){var k=center+new Vector2Int(x,z);wanted.Add(k);if(!chunks.ContainsKey(k)){
-   if(gradual&&Math.Max(Math.Abs(x),Math.Abs(z))==radius&&!spareTerrain.ContainsKey(k))
+  last=center;lastRadius=radius;Exact.Stream(player);
+  if(TrackStreaming)SiteMs+=(Time.realtimeSinceStartupAsDouble-flowers)*1000;
+  var wanted=new HashSet<Vector2Int>();var keep=new HashSet<string>();for(int z=-radius;z<=radius;z++)for(int x=-radius;x<=radius;x++){var k=center+new Vector2Int(x,z);wanted.Add(k);if(!chunks.ContainsKey(k)){
+   if(gradual&&Math.Max(Math.Abs(x),Math.Abs(z))==radius)
+   {
+    // Reactivate cached ground before retiring the opposite row. Trees still stream gradually.
+    if(spareTerrain.ContainsKey(k))chunks[k]=TakeOrBuildTerrain(k);
     pendingTerrain.Enqueue(k);
+   }
    else chunks[k]=AcquireTerrain(k);
-  }if(cells.TryGetValue(k,out var list))foreach(var o in list){if(o.size<=0||Hidden.Contains(o.id)||o.id.StartsWith("lm:")||o.id.StartsWith("village:")||o.id.StartsWith("lunar:"))continue;keep.Add(o.id);if(!visible.ContainsKey(o.id)){var a=Content.Art(o.kind);var t=a==null?null:Content.Texture(a.path);if(!t)continue;var g=new GameObject(o.id);g.transform.SetParent(transform);g.transform.position=WorldCoordinates.ToUnity(o.Position);g.AddComponent<PixelSprite>().Setup(t,o.size,a.foot,Content.Texture(a.glow),o.flip);visible[o.id]=g;}}}foreach(var k in new List<Vector2Int>(chunks.Keys))if(!wanted.Contains(k)){RetireTerrain(k,chunks[k]);chunks.Remove(k);}foreach(var k in new List<string>(visible.Keys))if(!keep.Contains(k)){RuntimeObjects.Release(visible[k]);visible.Remove(k);}}
+  }else if(!Forest.IsStreamed(k))pendingTerrain.Enqueue(k);
+  if(cells.TryGetValue(k,out var list))foreach(var o in list){if(o.size<=0||Hidden.Contains(o.id)||o.id.StartsWith("lm:")||o.id.StartsWith("village:")||o.id.StartsWith("lunar:"))continue;keep.Add(o.id);if(!visible.ContainsKey(o.id)){var a=Content.Art(o.kind);var t=a==null?null:Content.Texture(a.path);if(!t)continue;var g=new GameObject(o.id);g.transform.SetParent(transform);g.transform.position=WorldCoordinates.ToUnity(o.Position);g.AddComponent<PixelSprite>().Setup(t,o.size,a.foot,Content.Texture(a.glow),o.flip);visible[o.id]=g;}}}foreach(var k in new List<Vector2Int>(chunks.Keys))if(!wanted.Contains(k)){RetireTerrain(k,chunks[k]);chunks.Remove(k);}foreach(var k in new List<string>(visible.Keys))if(!keep.Contains(k)){RuntimeObjects.Release(visible[k]);visible.Remove(k);}}
   // Two rows at the usual radius of three. Only immutable terrain meshes are retained.
   readonly Queue<Vector2Int> pendingTerrain=new Queue<Vector2Int>();
   const int SpareTerrainLimit=14;
   readonly Dictionary<Vector2Int,GameObject> spareTerrain=new Dictionary<Vector2Int,GameObject>();
   readonly LinkedList<Vector2Int> retirementOrder=new LinkedList<Vector2Int>();
   internal int TerrainReuseCount{get;private set;}
+  internal bool TrackStreaming;
+  internal double TreeMs,FlowerMs,SiteMs,TerrainMs;
   GameObject AcquireTerrain(Vector2Int key){
+   double start=Time.realtimeSinceStartupAsDouble;
+   Forest.EnsureChunk(key,Hidden);
+   double ready=Time.realtimeSinceStartupAsDouble;
+   if(TrackStreaming)TreeMs+=(ready-start)*1000;
+   var result=TakeOrBuildTerrain(key);
+   if(TrackStreaming)TerrainMs+=(Time.realtimeSinceStartupAsDouble-ready)*1000;
+   return result;
+  }
+  GameObject TakeOrBuildTerrain(Vector2Int key){
    if(!spareTerrain.TryGetValue(key,out var root))return MakeChunk(key);
    retirementOrder.Remove(key);
    spareTerrain.Remove(key);
