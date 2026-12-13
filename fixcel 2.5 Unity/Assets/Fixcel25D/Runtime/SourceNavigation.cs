@@ -9,6 +9,8 @@ namespace Fixcel25D {
   public Func<double,double,bool> preferred;
   public double waterLevel;
   public bool staged;
+  // Leave room for the rounded search grid and the last steering step.
+  public double arrivalRadius=3;
   public Action refreshObstacles;
   public Func<double,double,bool> explored;
   public Func<double,double,double> waterAt;
