@@ -44,6 +44,7 @@ namespace Fixcel25D {
    double x=(Input.GetKey(KeyCode.A)||Input.GetKey(KeyCode.LeftArrow)?1:0)-(Input.GetKey(KeyCode.D)||Input.GetKey(KeyCode.RightArrow)?1:0);
    double z=(Input.GetKey(KeyCode.W)||Input.GetKey(KeyCode.UpArrow)?1:0)-(Input.GetKey(KeyCode.S)||Input.GetKey(KeyCode.DownArrow)?1:0);
    double length=WebMath.Hypot(x,z);if(length>1){x/=length;z/=length;}
+   if(InDream){StepMemoryWalk(dt,x,z,Input.GetKey(KeyCode.LeftShift),Input.GetKeyDown(KeyCode.Space));return;}
    var steer=SteerClickTravel(dt,x,z);
    if(Input.GetKeyDown(KeyCode.X))TryDodge(steer.x,steer.z);
    StepMovement(dt,steer.x,steer.z,Input.GetKey(KeyCode.LeftShift)&&CanSprintNeeds,Input.GetKeyDown(KeyCode.Space)||steer.jump);
