@@ -29,7 +29,7 @@ namespace Fixcel25D {public partial class PixelGame {
  NavWorld TravelWorld()=>new NavWorld{refreshObstacles=RefreshTravelObstacles,heightAt=movementSurface.height,waterLevel=movementSurface.forest?World.Terrain.Settings.waterLevel:-100,blocked=(x,z,r)=>{if(!OutsideUnavailable){if(World.Blocked(new Vector3((float)x,0,(float)z),(float)r))return true;if(travelBuckets.TryGetValue((TravelCell(x),TravelCell(z)),out var local))foreach(var c in local)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(InCave){foreach(var c in ActiveVaultWalls())if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(Indoors){foreach(var c in Interior.Colliders)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}return false;}};
  PlayerTravelStep SteerClickTravel(double dt,double x,double z){if(WalkingTower&&(OutsideUnavailable||State.health<=0))CancelClickTravel();
  if(WalkingToPin&&(OutsideUnavailable||State.health<=0||Discovery.Target==null||
-    (travelAction=="tower-entry"?!IsTowerPin(Discovery.Target):Discovery.Target.x!=ClickTravelDestination.Value.x||Discovery.Target.z!=ClickTravelDestination.Value.z)))CancelClickTravel();
+    Discovery.Target.x!=trackedPinX||Discovery.Target.z!=trackedPinZ))CancelClickTravel();
  var result=playerTravel.Step(dt,x,z,Math.PI/4,Movement.position,CurrentLootSpace,travelNav);if(result.failed)Say("Chưa tìm được lối đến đó. Chọn điểm ở phía lối đi hoặc gần hơn.");if(result.arrived){
  if(travelAction=="tower-entry"){
   result.arrived=false;
@@ -40,7 +40,7 @@ namespace Fixcel25D {public partial class PixelGame {
   Say(travelAction=="tower-down"?"Đã xuống chân tháp.":AtTowerSummit()?"Đã lên đỉnh tháp · E để xem Thiên Cầu.":"Đã tới bậc cuối.");
   return result;
  }
- if(travelAction=="map-pin"){Say("Đã đến gần "+Discovery.Target.label+".");return result;}
+ if(travelAction=="map-pin"){var door=DoorForPin(Discovery.Target);Say(AtDoor(door)?"E / G · Vào "+DoorName(door):"Đã đến gần "+Discovery.Target.label+".");return result;}
  if(InDream){Say("Đã đến nơi · nhấn G để tương tác.");return result;}if(InCave&&travelAction=="survey")Say(WebMath.Hypot(Position.x-CrystalCave.Layout.entry.x,Position.z-CrystalCave.Layout.entry.z)<=4?"Đã tới cửa hang · nhấn E để ra ngoài.":"Đã tới ô đã chọn.");else if(InCave)SelectCavePoint(result.target,true);else if(travelAction=="farm")Say(UseGarden(result.target.x,result.target.z));else if(SelectNpcPoint(result.target,true)){}else if(!SelectLootPoint(result.target,true)&&!SelectArrivalCombat(result.target)&&!SelectSessionPoint(result.target))SelectNaturePoint(result.target);}return result;}
  public ResourceNode ChapterTarget(double x,double z)=>OutsideUnavailable?null:SourceResourceTarget.Chapter(World.Data.resources,x,z,n=>n.space=="outside"&&ResourceAvailable(n),World.Terrain.Height,World.Terrain.Water);
  public bool SelectChapterPoint(MotionPoint point,bool arrived=false){var node=ChapterTarget(point.x,point.z);if(node==null)return false;if(WebMath.Hypot(node.x-Position.x,node.z-Position.z)>3.8){if(!arrived)BeginClickTravel(point,"chapter");return true;}CancelClickTravel();var placement=Array.Find(World.Data.placements,p=>p.resource==node.id);if(placement!=null)HarvestChapterNode(node,placement);return true;}

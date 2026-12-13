@@ -108,6 +108,7 @@ namespace Fixcel25D {
    Say(up?"Đang lên Tháp Canh Đổ · WASD để dừng":"Đang xuống chân tháp · WASD để dừng");
    return true;
   }
+  double trackedPinX,trackedPinZ;
   bool WalkingToPin=>(travelAction=="map-pin"||travelAction=="tower-entry")&&ClickTravelDestination.HasValue;
   bool IsTowerPin(MapPin pin)=>pin!=null&&WebMath.Hypot(pin.x-movementTower.Data.x,pin.z-movementTower.Data.z)<.5;
   public bool WalkToTrackedPin(){
@@ -117,9 +118,12 @@ namespace Fixcel25D {
    if(tower&&AtTowerSummit()){Panel=false;Say("Đã ở đỉnh Tháp Canh Đổ.");return true;}
    if(tower&&NearbyTread()>=0)return FollowTowerStairs(true);
    var foot=movementTower.Data.steps[0];
-   double x=tower?foot.x:pin.x,z=tower?foot.z:pin.z;
-   if(!Discovery.Seen(x,z)){Say("Cần khám phá chân tháp trước.");return false;}
+   var door=DoorForPin(pin);
+   var destination=door==Mouth.None?new NavPoint(pin.x,pin.z):DoorPoint(door);
+   double x=tower?foot.x:destination.x,z=tower?foot.z:destination.z;
+   if(!Discovery.Seen(x,z)){Say(tower?"Cần khám phá chân tháp trước.":"Cần khám phá cửa hang trước.");return false;}
    BeginClickTravel(new MotionPoint(x,World.Height((float)x,(float)z),z),tower?"tower-entry":"map-pin");
+   trackedPinX=pin.x;trackedPinZ=pin.z;
    travelNav.staged=true;
    travelNav.arrivalRadius=tower?1.65:MapArrivalRadius(pin);
    travelNav.waterAt=movementSurface.water;
@@ -186,10 +190,12 @@ namespace Fixcel25D {
    var target=Discovery?.Target;
    if(target==null||OutsideUnavailable||Panel||State.health<=0||Event.current.type!=EventType.Repaint)return;
    var p=Position;
-   double dx=target.x-p.x,dz=target.z-p.z;
+   var door=DoorForPin(target);
+   var destination=door==Mouth.None?new NavPoint(target.x,target.z):DoorPoint(door);
+   double dx=destination.x-p.x,dz=destination.z-p.z;
    double remaining=WebMath.Hypot(dx,dz);
    int distance=(int)Math.Ceiling(remaining);
-   bool atGoal=IsTowerPin(target)?AtTowerSummit():remaining<MapArrivalRadius(target);
+   bool atGoal=door!=Mouth.None?AtDoor(door):IsTowerPin(target)?AtTowerSummit():remaining<MapArrivalRadius(target);
    if((WalkingToPin||WalkingTower)&&playerTravel.NextTurn(Movement.position) is NavPoint turn){
     dx=turn.x-p.x;dz=turn.z-p.z;
    }

@@ -5,7 +5,7 @@ namespace Fixcel25D {
   public NativeCrystalCaveView CrystalCave{get;private set;}public SourceCrystalPuzzle CrystalPuzzle{get;private set;}public bool InCave=>CrystalCave!=null;public bool OutsideUnavailable=>Indoors||InCave||InDream;public string CrystalCaveSpace=>"cave:"+State.seed+(wolfCaveMode?":270:300":beaverCaveMode?":176:"+SourceDamWater.Z(State.damChoice):(rootCaveMode?":16:-8":":420:-380"));bool rootCaveMode,beaverCaveMode,wolfCaveMode;public SourceRootMural RootMural{get;private set;}double CaveDoorX=>wolfCaveMode?270:beaverCaveMode?176:rootCaveMode?16:420;double CaveDoorZ=>wolfCaveMode?300:beaverCaveMode?SourceDamWater.Z(State.damChoice):rootCaveMode?-8:-380;
   CrystalCaveSave caveState;MovementSurface caveOutdoorSurface;Vector3 caveReturn;Color caveBackground;readonly Dictionary<Renderer,bool> caveExterior=new Dictionary<Renderer,bool>();readonly Vector4[] caveLights=new Vector4[8],caveLightColors=new Vector4[8];
   void InitializeCrystalCaveSession(){caveHarvest=null;caveMiningSwing.Cancel();wolfCaveMode=State.wolfCave?.active==true;beaverCaveMode=!wolfCaveMode&&SourceDamWater.Valid(State.damChoice)&&State.beaverCave?.active==true;rootCaveMode=!wolfCaveMode&&!beaverCaveMode&&State.rootCave?.active==true;RootMural=new SourceRootMural(SourceCaveLayout.Generate(SourceCaveLayout.Seed(State.seed,16,-8),true));RootMural.Restore(State.rootMural);if(RootMural.Solved)AddUnlock(ref State.chapterUnlocks.solvedPuzzles,"mural");caveState=wolfCaveMode?State.wolfCave:beaverCaveMode?State.beaverCave:rootCaveMode?State.rootCave:State.crystalCave?.version==1?State.crystalCave:new CrystalCaveSave();CrystalPuzzle=new SourceCrystalPuzzle();CrystalPuzzle.Restore(State.crystalCave?.puzzle);if(CrystalPuzzle.Solved)AddUnlock(ref State.chapterUnlocks.solvedPuzzles,"crystal");if(!caveState.active||Indoors)return;bool Valid(double n)=>!double.IsNaN(n)&&!double.IsInfinity(n)&&Math.Abs(n)<1e6;uint seed=SourceCaveLayout.Seed(State.seed,CaveDoorX,CaveDoorZ);var layout=SourceCaveLayout.Generate(seed,rootCaveMode||beaverCaveMode);if(!rootCaveMode&&!beaverCaveMode&&!wolfCaveMode)layout.CarveCrystalChamber();var floor=new SourceCaveFloor(seed,layout);if(!Valid(caveState.x)||!Valid(caveState.z)||!Valid(caveState.returnX)||!Valid(caveState.returnZ)||floor.Height(caveState.x,caveState.z)>=10||WebMath.Hypot(caveState.returnX-CaveDoorX,caveState.returnZ-CaveDoorZ-2)>=5){caveState.active=false;return;}OpenCrystalCave(new Vector3((float)caveState.returnX,0,(float)caveState.returnZ),new CavePoint(caveState.x,caveState.z));}
-  public bool EnterCrystalCave(){if(!Running||OutsideUnavailable||State.health<=0||WebMath.Hypot(Position.x-420,Position.z+378)>=4)return false;wolfCaveMode=false;beaverCaveMode=false;rootCaveMode=false;caveState=State.crystalCave??new CrystalCaveSave();OpenCrystalCave(Position,null);Save();Say("Hang Pha Lê · G bên gương để xoay; Ánh Lam tẩy gương bị Mục.");return true;}
+  public bool EnterCrystalCave(){if(!AtDoor(Mouth.Crystal))return false;wolfCaveMode=false;beaverCaveMode=false;rootCaveMode=false;caveState=State.crystalCave??new CrystalCaveSave();OpenCrystalCave(Position,null);Save();Say("Hang Pha Lê · G bên gương để xoay; Ánh Lam tẩy gương bị Mục.");return true;}
   List<CaveBlocker> sealedVault,openVault;
   IReadOnlyList<CaveBlocker> ActiveVaultWalls(){
    if(!InCave||CrystalCave.Room==null)return Array.Empty<CaveBlocker>();
@@ -28,7 +28,44 @@ namespace Fixcel25D {
   bool CrystalRewardReachable()=>InCave&&!rootCaveMode&&!beaverCaveMode&&!wolfCaveMode&&CrystalPuzzle.Solved&&SourceCrystalVault.Inside(CrystalCave.Room,Position.x,Position.z);
   bool InteractCrystalCave(){if(!InCave)return EnterWolfCave()||EnterBeaverCave()||EnterRootCave()||EnterCrystalCave();if(LeaveCrystalCave())return true;if(rootCaveMode)return InteractRootMural();if(wolfCaveMode){Say(RescueHunterKhai());return true;}if(beaverCaveMode){if(!HarvestCrystalDeposit(Position.x,Position.z))Say("Hang Hải Ly · cầm cuốc sắt bên cụm Lam Tinh lớn. G tại cửa để ra ngoài.");return true;}if(HarvestCrystalDeposit(Position.x,Position.z))return true;int best=-1;double distance=1.6;for(int i=0;i<4;i++){var p=SourceCrystalVault.WorldCell(CrystalCave.Room,SourceCrystalPuzzle.MirrorCells[i,0],SourceCrystalPuzzle.MirrorCells[i,1]);double d=WebMath.Hypot(Position.x-p.x,Position.z-p.z);if(d<distance){distance=d;best=i;}}if(best>=0)UseCrystalMirror(best);else Say("Tìm bốn gương · G để xoay · Ánh Lam tẩy gương bị Mục. Ra hang tại vạch cửa màu vàng.");return true;}
   void UpdateCrystalCave(float rawDt){float dt=Mathf.Min(rawDt,.05f);clock.Advance(dt);clock.Capture(State);TickMudTrails(dt);TickFarming(dt);TickChapterHarvest(dt);string weatherAtStart=State.weather;weather.Advance(dt,World.Terrain.Biome(caveReturn.x,caveReturn.z).temp);weather.Capture(State);World.Sky.UpdateSky(State.hour,dt,World.WeatherView.CloudBlend,State.weather);Craft.OutputPosition=Position;Craft.Weather=State.weather;Craft.Tick(dt);RootBridge.Tick(dt);TickMirrorClock(dt);StoneCircle.Tick(dt);OffensiveSpells.TickBounds(dt);if(Input.GetKeyDown(KeyCode.H))RecoverWithFood();UpdateMovement(dt);SurveyCavePosition();double stamina=State.stamina;TickConsumableEffects(dt);TickMagic(dt);TickSurvivalNeeds(dt,weatherAtStart,stamina);if(State.health<=0)return;crystalHarvestWait=Math.Max(0,crystalHarvestWait-dt);TickRootMural(dt,Input.GetKey(KeyCode.G));TickCaveCombat(dt);if(State.health<=0)return;CrystalCave.HasEmber=StoryProgress.Completed.Contains("main:01_ember");CrystalCave.Present(dt);if(wolfCaveMode)CrystalCave.Wolf.Present(StoryProgress.SideDone.Contains("side:hunter_lost"));caveFaunaView.Present();caveHazardView.Present(CaveFauna.Hazards);CrystalCave.Deposits.Present(CrystalDeposits,State.day);if(beaverCaveMode)CrystalCave.Beaver.PresentResource(CrystalDeposits,State.day);TickCaveMining(dt);if(!UpdateSpellAim())CaveMiningPointer();if(Input.GetKeyDown(KeyCode.R))PickupGround();if(Input.GetKeyDown(KeyCode.E)||Input.GetKeyDown(KeyCode.G)){InteractCrystalCave();if(!InCave)return;}for(int i=0;i<9;i++)if(Input.GetKeyDown(KeyCode.Alpha1+i))ActivateHotbar(i);PresentMagic(dt);Loot.Tick(dt,Position,CrystalCaveSpace,true);FollowCrystalCave();autosave+=dt;if(autosave>=60){Save();autosave=0;}}
-  void DrawCrystalCaveHint(){if(Panel)return;if(InWolfCave){GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Sói · đánh đuổi hai sói canh hang\nG bên Khải để cứu · R nhặt vật phẩm · G tại cửa để ra ngoài");return;}if(!OutsideUnavailable&&WebMath.Hypot(Position.x-270,Position.z-302)<4){GUI.Box(new Rect(Screen.width/2-160,Screen.height-149,320,30),"G · Vào Hang Sói");return;}if(InBeaverCave){GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Hải Ly · cầm cuốc sắt bên cụm Lam Tinh lớn\nG hoặc chuột trái để khai thác · R nhặt vật phẩm · G tại cửa để ra ngoài");return;}if(!InCave&&!OutsideUnavailable&&SourceDamWater.Valid(State.damChoice)&&WebMath.Hypot(Position.x-176,Position.z-SourceDamWater.Z(State.damChoice)-2)<4){GUI.Box(new Rect(Screen.width/2-160,Screen.height-149,320,30),"G · Vào Hang Hải Ly");return;}if(!InCave){if(!Indoors&&WebMath.Hypot(Position.x-420,Position.z+378)<4)GUI.Box(new Rect(Screen.width/2-160,Screen.height-149,320,30),"G · Vào Hang Pha Lê");return;}GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Pha Lê · G: xoay gương / ra hang tại cửa\n"+(CrystalPuzzle.Solved?"Cửa rune đã mở · vào buồng sau cửa để nhặt Mảnh Ấn · R":"Gương bị Mục cần Ánh Lam · nối tia sáng qua cả bốn gương"));}
+  enum Mouth { None, Roots, Crystal, Wolf, Beaver }
+  NavPoint DoorPoint(Mouth door){
+   switch(door){
+    case Mouth.Roots:return new NavPoint(16,-6);
+    case Mouth.Crystal:return new NavPoint(420,-378);
+    case Mouth.Wolf:return new NavPoint(270,302);
+    case Mouth.Beaver:return new NavPoint(176,SourceDamWater.Z(State.damChoice)+2);
+    default:return default;
+   }
+  }
+  static string DoorName(Mouth door)=>door==Mouth.Roots?"Hang Rễ Cổ":door==Mouth.Wolf?"Hang Sói":door==Mouth.Beaver?"Hang Hải Ly":"Hang Tinh Thạch";
+  bool AtDoor(Mouth door){
+   if(door==Mouth.None||!Running||OutsideUnavailable||State.health<=0||door==Mouth.Beaver&&!SourceDamWater.Valid(State.damChoice))return false;
+   var p=DoorPoint(door);
+   return WebMath.Hypot(Position.x-p.x,Position.z-p.z)<4;
+  }
+  Mouth DoorForPin(MapPin pin){
+   if(pin==null)return Mouth.None;
+   for(var door=Mouth.Roots;door<=Mouth.Beaver;door++){
+    if(door==Mouth.Beaver&&!SourceDamWater.Valid(State.damChoice))continue;
+    var p=DoorPoint(door);
+    if(Math.Abs(pin.x-p.x)<.01&&(Math.Abs(pin.z-p.z)<.01||Math.Abs(pin.z-(p.z-2))<.01))return door;
+   }
+   return Mouth.None;
+  }
+  void DrawCrystalCaveHint(){
+   if(Panel||State.health<=0)return;
+   if(!InCave){
+    for(var door=Mouth.Roots;door<=Mouth.Beaver;door++)if(AtDoor(door)){
+     GUI.Box(new Rect(Screen.width/2-160,Screen.height-149,320,30),"E / G · Vào "+DoorName(door));
+     break;
+    }
+    return;
+   }
+   if(rootCaveMode)return;
+   if(InWolfCave){GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Sói · đánh đuổi hai sói canh hang\nG bên Khải để cứu · R nhặt vật phẩm · G tại cửa để ra ngoài");return;}
+   if(InBeaverCave){GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Hải Ly · cầm cuốc sắt bên cụm Lam Tinh lớn\nG hoặc chuột trái để khai thác · R nhặt vật phẩm · G tại cửa để ra ngoài");return;}
+   GUI.Box(new Rect(Screen.width/2-290,Screen.height-149,580,58),"Hang Pha Lê · G: xoay gương / ra hang tại cửa\n"+(CrystalPuzzle.Solved?"Cửa rune đã mở · vào buồng sau cửa để nhặt Mảnh Ấn · R":"Gương bị Mục cần Ánh Lam · nối tia sáng qua cả bốn gương"));}
  }
 }
 
