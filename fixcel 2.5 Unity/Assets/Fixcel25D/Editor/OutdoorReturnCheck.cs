@@ -1,6 +1,42 @@
 using System;using System.IO;using UnityEngine;
 namespace Fixcel25D.Editor {
  public static class OutdoorReturnCheck {
+  public static void CheckAndBuild(){
+   Run();
+   var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+   g.TestMode=false;
+   if(g.Slot>=0)throw new Exception("Expected temporary world");
+   var door=Content.Json<HouseDoors>("house-doors-20261125.json").doors[0];
+   g.Bag.Add("cooked_mushroom",3);
+   int food=g.Bag.ResourceCount("cooked_mushroom");
+   if(food<2)throw new Exception("Food fixture");
+   g.State.health=1;
+   g.State.hunger=40;
+   g.RecoverWithFood();
+   if(g.Bag.ResourceCount("cooked_mushroom")!=food-1)throw new Exception("Free rest without main house");
+   g.CompleteBuiltHome(new ConstructionProject{kind="house",x=32,z=32,rotation=0});
+   void Rest(float x,float z){
+    g.TeleportTo(x,z);
+    g.State.health=1;
+    g.RecoverWithFood();
+    if(g.State.health!=(float)g.Bag.Stats.maxHp||g.Bag.ResourceCount("cooked_mushroom")!=food-1)
+     throw new Exception("Rest should preserve food at "+g.Position);
+   }
+   Rest(2.4f,2.4f);
+   Rest(32,37.9f);
+   g.Housing.ClaimBuilt(door.id);
+   Rest((float)door.centerX,(float)door.centerZ+5);
+   g.TeleportTo(420,-378);
+   if(!g.EnterCrystalCave())throw new Exception("Cave entry failed");
+   g.State.health=0;g.State.exhausted=true;g.State.stamina=0;g.Movement.swimExhausted=true;
+   g.State.poisonRemaining=9;g.State.hunger=1;g.State.thirst=2;
+   g.RespawnAtBeacon();
+   if(g.InCave||!g.CanSprintNeeds||g.Movement.swimExhausted||g.State.poisonRemaining!=0||
+      g.State.invulnerableRemaining!=2||g.State.hunger!=50||g.State.thirst!=50||
+      WebMath.Hypot(g.Position.x-32,g.Position.z-35.7)>.01)throw new Exception("Cave respawn at main home "+g.Position);
+   Debug.Log("FIXCEL_REST_AND_RESPAWN_PASSED");
+   ProjectSetup.Build();
+  }
   static void AssertMoon(PixelGame game,string step){float expected=LunarRules.FullMoon(game.State.day,game.State.hour)?1:0;if(Shader.GetGlobalFloat("_FixcelStoryFullMoon")!=expected)throw new Exception(step+": wrong world day used for lunar effects");if(Shader.GetGlobalInt("_FixcelInteriorPointCount")!=0)throw new Exception(step+": interior light leaked outside");}
   public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();game.State.day=7;game.State.hour=22;game.State.weather="rain";
    var door=Content.Json<HouseDoors>("house-doors-20261125.json").doors[0];game.TeleportTo((float)door.x,(float)door.z);AssertMoon(game,"teleport");if(!game.ToggleInterior()||!game.Indoors)throw new Exception("Interior return fixture did not enter");Shader.SetGlobalFloat("_FixcelStoryFullMoon",0);game.LeaveInterior();if(game.Indoors)throw new Exception("Interior did not close");AssertMoon(game,"house exit");

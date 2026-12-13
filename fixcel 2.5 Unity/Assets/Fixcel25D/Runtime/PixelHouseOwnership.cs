@@ -57,7 +57,7 @@ namespace Fixcel25D {
    World.Hour=State.hour;
    State.hunger=Mathf.Max(0,State.hunger-(float)(seconds*.025));
    State.thirst=Mathf.Max(0,State.thirst-(float)(seconds*.04));
-   State.stamina=100;
+   RestoreRestedEnergy();
    State.health=Mathf.Min((float)Bag.Stats.maxHp,State.health+20);
    SyncInteriorCraftStations();
    Craft.OutputPosition=Position;
