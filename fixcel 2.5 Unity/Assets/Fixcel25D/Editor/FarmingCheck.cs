@@ -1,4 +1,27 @@
 using System;using UnityEngine;
 namespace Fixcel25D.Editor {public static class FarmingCheck {
+ public static void CheckAndBuild(){
+  RuntimeSmoke.Run();
+  var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+  var pos=g.Position;
+  var a=g.Farm.Prepare(pos.x,pos.y,pos.z);
+  var b=g.Farm.Prepare(pos.x+2,pos.y,pos.z);
+  a.water=0;b.water=.2;
+  g.Bag.Add("clean_water",2);
+  g.Bag.Add("compost",2);
+  int water=g.Bag.Count("clean_water"),compost=g.Bag.Count("compost");
+  g.TendPlot(b.x,b.z,"water");
+  g.TendPlot(b.x,b.z,"water");
+  if(a.water!=0||b.water!=1||g.Bag.Count("clean_water")!=water-1)throw new Exception("Targeted water");
+  a.owner="village";
+  g.TendPlot(a.x,a.z,"water");
+  g.TendPlot(a.x,a.z,"compost");
+  if(a.water!=0||a.fertilized||g.Bag.Count("clean_water")!=water-1||g.Bag.Count("compost")!=compost)throw new Exception("Village ownership");
+  g.TendPlot(b.x,b.z,"compost");
+  g.TendPlot(b.x,b.z,"compost");
+  if(!b.fertilized||g.Bag.Count("compost")!=compost-1)throw new Exception("Targeted compost");
+  Debug.Log("FIXCEL_TARGET_FARM_PASSED");
+  ProjectSetup.Build();
+ }
  public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();var position=game.Position;var p=game.Farm.Prepare(position.x+1,position.y,position.z+1);if(p==null)throw new Exception("Native farm cell");foreach(var crop in Content.Json<FarmingDefinitions>("farming.json").crops){p.seed=null;if(!game.Farm.Plant(p,crop.id,cost=>true))throw new Exception("Native farm plant");foreach(var growth in new[]{0,.1,.5,1.0}){p.growth=growth;game.GetComponentInChildren<NativeFarmView>();game.World.GetComponent<NativeFarmView>().Present();}var drops=game.Farm.Harvest(p,game.State.seed);if(drops==null||drops.Length==0)throw new Exception("Native farm harvest");}p.seed=null;game.World.GetComponent<NativeFarmView>().Present();p.seed="carrot_seed";p.growth=1;string text=game.FarmAction(p.x,p.z);if(!text.StartsWith("Đã thu hoạch")||p.seed!=null||p.growth!=0)throw new Exception("Native farm interaction");game.State.growPlots=new[]{p};var resumed=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(game.State));var farm=new SourceFarming(Content.Json<FarmingDefinitions>("farming.json"));farm.Restore(resumed.growPlots);if(farm.Plots.Count!=1||farm.At(p.x,p.z).cycle!=p.cycle)throw new Exception("Native farm world save");Debug.Log("FIXCEL_NATIVE_FARM_PASSED 49-source-visuals harvest ground-loot world-save");PreviewBuild.Run();}
 }}

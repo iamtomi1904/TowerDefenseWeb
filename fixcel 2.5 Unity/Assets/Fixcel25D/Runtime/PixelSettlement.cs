@@ -116,7 +116,7 @@ namespace Fixcel25D{public partial class PixelGame{
  void DrawRealmPlots(){
   if(!OutsideUnavailable&&State.health>0&&GUILayout.Button("Ra làm vườn · V")){
    CancelClickTravel();CancelStationPlacement();CancelRootBridgePlacement();
-   farming=true;farmSeed=null;orderVillageFarm=false;Panel=false;
+   SetGarden(true);Panel=false;
   }
   int managed=0,ready=0,dry=0;
   foreach(var p in Farm.Plots.Values)if(p.owner=="village"){

@@ -39,7 +39,7 @@ namespace Fixcel25D {
   }
   bool SelectRanchBait(string id){
    if(!lureEnabled||!ranchFoods.Contains(id)||Bag.Count(id)<1)return false;
-   lureFood=id;farming=false;farmSeed=null;CancelStationPlacement();CancelRootBridgePlacement();
+   lureFood=id;SetGarden(false);CancelStationPlacement();CancelRootBridgePlacement();
    Say("Đang nhử bằng "+Catalog.Name(id)+" · mỗi con nhận một phần.");Save();return true;
   }
   bool ReachRanchAnimal(FishAnimal a){
