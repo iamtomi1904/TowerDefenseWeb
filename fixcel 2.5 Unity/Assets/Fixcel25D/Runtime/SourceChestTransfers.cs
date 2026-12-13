@@ -28,11 +28,30 @@ namespace Fixcel25D {
    chest.storage=items;
    return moved;
   }
+  public static long MoveAll(SourceInterior room,PixelInventory bag,InteriorFurniture chest,bool deposit,bool matchingOnly,out long left){
+   left=0;
+   long moved=0;
+   if(chest==null||!room.Objects.Contains(chest)||(chest.kind!="chest"&&chest.kind!="barrel"))return 0;
+   // Iterate stacks that actually exist, in the same resource order as the web game.
+   var eligible=new HashSet<string>();
+   if(!deposit||matchingOnly){
+    foreach(var stack in chest.storage??Array.Empty<ItemStack>())
+     if(stack!=null&&stack.count>0)eligible.Add(stack.id);
+   }else{
+    foreach(var slot in bag.Slots)if(slot!=null&&!bag.IsGear(slot))eligible.Add(slot.item);
+   }
+   foreach(var id in room.Definition.resources){
+    if(!eligible.Remove(id))continue;
+    moved+=Move(bag,chest,id,int.MaxValue,deposit);
+    left+=deposit?bag.ResourceCount(id):Array.Find(chest.storage??Array.Empty<ItemStack>(),s=>s.id==id)?.count??0;
+   }
+   return moved;
+  }
   public static string Transfer(SourceInterior room,PixelInventory bag,string id,bool deposit,bool owned){
    if(!owned)return "Rương thuộc về cư dân.";
    var chest=room.Objects.Find(o=>o.id==id&&(o.kind=="chest"||o.kind=="barrel"));
    if(chest==null)return "Không tìm thấy rương.";
-   foreach(var resource in room.Definition.resources)Move(bag,chest,resource,int.MaxValue,deposit);
+   MoveAll(room,bag,chest,deposit,false,out _);
    return deposit?"Đã gửi vật phẩm vào rương.":"Đã lấy trong sức chứa túi; phần còn lại giữ trong rương.";
   }
  }

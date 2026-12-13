@@ -4,6 +4,7 @@ namespace Fixcel25D.Editor {
   [Serializable]sealed class Case {public bool owned,deposit;public string kind,text;public int gearCount,capacity;public ItemStack[] bag,storage,expectedBag,expectedStorage;}
   [Serializable]sealed class Fixture {public Case[] cases;}
   static int Count(ItemStack[] values,string id){int n=0;foreach(var v in values??Array.Empty<ItemStack>())if(v.id==id)n+=v.count;return n;}
+  public static void CheckAndBuild(){Run();ProjectSetup.Build();}
   public static void Run(){var fixture=JsonUtility.FromJson<Fixture>(File.ReadAllText("Assets/Fixcel25D/Editor/Fixtures/chest-transfer-reference.json"));var catalog=new ItemCatalog();
  if(catalog.Item("gel")==null)throw new Exception("Source gel resource missing from inventory catalog");var ammo=new PixelInventory(catalog);
  if(ammo.Add("stone_arrow",111)!=111||ammo.GearCount!=0||ammo.Used!=3)throw new Exception("Arrows must be stackable ammunition");var ammoSave=new WorldSave();ammo.Capture(ammoSave);var restoredAmmo=new PixelInventory(catalog);restoredAmmo.Restore(JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(ammoSave)));
@@ -20,8 +21,24 @@ namespace Fixcel25D.Editor {
  game.ToggleInterior();
  game.BuyCurrentHouse();var chest=game.Interior.Rules.Objects.Find(o=>o.kind=="chest");
  game.PlaceMovement(chest.x,chest.z+1);int original=game.Bag.Count("wood"),added=game.Bag.Add("wood",13);int storedBefore=Count(chest.storage,"wood");
- if(game.TransferInteriorChest(true)!="Đã gửi vật phẩm vào rương."||game.Bag.Count("wood")!=0||Count(chest.storage,"wood")!=storedBefore+original+added)throw new Exception("Runtime chest deposit failed");int total=Count(chest.storage,"wood");
+ if(!game.TransferInteriorChest(true).StartsWith("Đã gửi ")||game.Bag.Count("wood")!=0||Count(chest.storage,"wood")!=storedBefore+original+added)throw new Exception("Runtime chest deposit failed");int total=Count(chest.storage,"wood");
  if(!game.SelectChest(chest.id)||game.TransferChestStack(chest.id,"wood",5,false)!=5||game.TransferChestStack(chest.id,"wood",2,true)!=2)throw new Exception("Selective transfer");
+ string other=Array.Find(game.Interior.Rules.Definition.resources,id=>id!="wood"&&Count(chest.storage,id)==0&&game.Catalog.Item(id)!=null&&game.Catalog.Rules.Gear(id)==null);
+ if(other==null||game.Bag.Add(other,1)!=1)throw new Exception("Missing quick stack fixture");
+ if(!game.TransferInteriorChest(true,true).StartsWith("Đã gửi 3 ")||game.Bag.ResourceCount(other)!=1||
+    Count(chest.storage,other)!=0||Count(chest.storage,"wood")!=total)throw new Exception("Quick stack mixed resources");
+ game.Bag.RemoveResource(other,1);
+ if(game.TransferChestStack(chest.id,"wood",3,false)!=3)throw new Exception("Quick stack restore");
+ var full=new PixelInventory(game.Catalog);
+ int capacity=full.Room("wood");
+ full.Add("wood",capacity-1);
+ var isolated=new InteriorFurniture{id="test",kind="barrel",storage=new[]{new ItemStack("wood",4)}};
+ game.Interior.Rules.Objects.Add(isolated);
+ if(SourceChestTransfers.MoveAll(game.Interior.Rules,full,isolated,false,false,out long left)!=1||left!=3||
+    SourceChestTransfers.MoveAll(game.Interior.Rules,full,isolated,false,false,out left)!=0||left!=3||
+    Count(isolated.storage,"wood")!=3)throw new Exception("Partial withdrawal");
+ game.Interior.Rules.Objects.Remove(isolated);
+ Debug.Log("FIXCEL_QUICK_STACK_PASSED");
  var storedId=chest.id;
  game.StartWorld(0,Saves.Load(0),false);
  chest=game.Interior.Rules.Objects.Find(o=>o.id==storedId);

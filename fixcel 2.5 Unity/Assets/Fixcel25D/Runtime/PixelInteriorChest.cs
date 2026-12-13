@@ -33,13 +33,19 @@ namespace Fixcel25D {
    if(moved>0){StoreInterior();Save();}
    return moved;
   }
-  public string TransferInteriorChest(bool deposit){
+  public string TransferInteriorChest(bool deposit,bool matchingOnly=false){
    if(!Indoors||State.health<=0)return "Đứng gần rương trong nhà.";
    if(!OwnsCurrentInterior)return "Rương thuộc về cư dân. Mua căn nhà để sử dụng.";
    var chest=NearbyInteriorChest();
    if(chest==null)return "Đứng gần rương trong nhà.";
-   string text=SourceChestTransfers.Transfer(Interior.Rules,Bag,chest.id,deposit,true);
-   StoreInterior();Save();return text;
+   long moved=SourceChestTransfers.MoveAll(Interior.Rules,Bag,chest,deposit,matchingOnly,out long left);
+   if(moved==0){
+    if(left>0)return deposit?"Rương đã đầy.":"Túi đã đầy. Vật phẩm vẫn ở trong rương.";
+    return matchingOnly?"Túi không có vật phẩm trùng loại với rương.":deposit?"Không có nguyên liệu để gửi.":"Rương trống.";
+   }
+   StoreInterior();Save();
+   if(left>0)return deposit?$"Đã gửi {moved}, còn {left} trong túi.":$"Đã lấy {moved}, còn {left} trong rương.";
+   return deposit?$"Đã gửi {moved} vật phẩm vào rương.":$"Đã lấy {moved} vật phẩm từ rương.";
   }
   void DrawInteriorChest(){
    GUILayout.Label("Rương trong nhà",title);
@@ -54,6 +60,7 @@ namespace Fixcel25D {
    GUILayout.Label($"Túi · {Bag.Used}/{Bag.UsableCapacity} ô · Trang bị luôn giữ trong túi.",label);
    GUILayout.BeginHorizontal();
    if(GUILayout.Button("Gửi tất cả"))Say(TransferInteriorChest(true));
+   if(GUILayout.Button("Gửi loại đã có"))Say(TransferInteriorChest(true,true));
    if(GUILayout.Button("Lấy tất cả"))Say(TransferInteriorChest(false));
    GUILayout.EndHorizontal();
    GUILayout.BeginHorizontal();
