@@ -5,7 +5,11 @@ namespace Fixcel25D {
  public class PixelCharacter:MonoBehaviour {
   public string Hero="lam",Action="idle",Weapon;public int Direction,Frame,MovementFrame;public bool UseMovementFrame,WeaponVisible;public Vector3? HeldToolTip=>heldWeapon?heldWeapon.TipWeb:null;NativeHeldWeapon heldWeapon;[NonSerialized]public PixelInventory Inventory;public bool Preview;public string PreviewAction="walk";public readonly Dictionary<string,string> Clothes=new Dictionary<string,string>{{"body","basic_shirt"},{"legs","basic_trousers"},{"feet","basic_boots"}};
   PixelSprite sprite;NativeHeroSwimRing swimRing;Texture2D canvas;CharacterData data;string last="";readonly Color32[] pixels=new Color32[128*128];readonly Dictionary<string,Color32[]> layers=new Dictionary<string,Color32[]>();
-  public void Initialize(string hero,PixelInventory inventory){Hero=hero;Inventory=inventory;data=Content.Json<CharacterData>("characters.json");canvas=new Texture2D(128,128,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};sprite=gameObject.AddComponent<PixelSprite>();sprite.Setup(canvas,3,108f/128);swimRing=gameObject.AddComponent<NativeHeroSwimRing>();swimRing.Initialize();heldWeapon=gameObject.AddComponent<NativeHeldWeapon>();LateUpdate();}
+  public void Initialize(string hero,PixelInventory inventory){Hero=hero;Inventory=inventory;data=Content.Json<CharacterData>("characters.json");canvas=new Texture2D(128,128,TextureFormat.RGBA32,false){filterMode=FilterMode.Point};sprite=gameObject.AddComponent<PixelSprite>();sprite.Setup(canvas,3,108f/128);
+   var heroMaterial=sprite.Renderer.sharedMaterial;
+   heroMaterial.SetFloat("_HeroReveal",1);
+   heroMaterial.renderQueue=3999;
+   swimRing=gameObject.AddComponent<NativeHeroSwimRing>();swimRing.Initialize();heldWeapon=gameObject.AddComponent<NativeHeldWeapon>();LateUpdate();}
   Color32[] Layer(string id,string action){string key=id+"-"+action;if(!layers.TryGetValue(key,out var p)){var t=Content.Texture("Characters/"+key+".png");p=t?t.GetPixels32():null;layers[key]=p;}return p;}
   void Paint(Color32[] layer,int dx=0,int dy=0,bool atlas=true){if(layer==null)return;int width=atlas?512:128,height=atlas?512:128;for(int y=0;y<128;y++)for(int x=0;x<128;x++){int sx=x+(atlas?Frame*128:0),sy=(atlas?Direction*128:0)+y;var c=layer[(height-1-sy)*width+sx];int tx=x+dx,ty=y+dy;if(c.a==0||tx<0||tx>127||ty<0||ty>127)continue;int i=(127-ty)*128+tx;if(c.a==255)pixels[i]=c;else pixels[i]=Color.Lerp(pixels[i],c,c.a/255f);}}
   public CharacterData AppearanceData=>data;
