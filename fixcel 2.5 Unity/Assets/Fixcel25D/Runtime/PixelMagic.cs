@@ -22,6 +22,67 @@ namespace Fixcel25D {
   }
   SpellDefinition WheelFormula()=>Array.Find(SourceMagicState.Spells,d=>
    (d.a==runeA&&d.b==runeB)||(d.a==runeB&&d.b==runeA));
+  string aimedSpell,aimedMode,aimSpace;
+  public bool SpellAiming=>aimedSpell!=null;
+  float AimRange=>aimedSpell=="grow"?6:aimedSpell=="bind"?10:14;
+  public void CancelSpellAim(){aimedSpell=aimedMode=aimSpace=null;}
+  public bool BeginSpellAim(string id,string mode){
+   if(!Running||State.health<=0||InDream||Indoors||id=="grow"&&InCave||
+      (id!="bind"&&id!="bolt"&&id!="grow")||(mode!="seal"&&mode!="pair"&&mode!="staff"))return false;
+   SyncMagicUnlocks();
+   var error=Magic.CanCast(id);
+   if(error!=null){Say(error);return false;}
+   CancelStationPlacement();CancelRootBridgePlacement();CancelClickTravel();
+   aimedSpell=id;aimedMode=mode;aimSpace=CurrentLootSpace;Panel=false;
+   return true;
+  }
+  bool AimInRange(Vector3 target)=>float.IsFinite(target.y)&&WebMath.Hypot(target.x-Position.x,target.z-Position.z)<=AimRange;
+  public SpellCast ConfirmSpellAim(Vector3 target){
+   if(!SpellAiming||aimSpace!=CurrentLootSpace||Panel||State.health<=0){
+    CancelSpellAim();return new SpellCast{message="Đã hủy chọn mục tiêu."};
+   }
+   if(!AimInRange(target))return new SpellCast{message="Ngoài tầm phép."};
+   var result=aimedSpell=="bind"?CastBind(target,aimedMode):aimedSpell=="bolt"?CastBolt(target,aimedMode):CastGrow(target,aimedMode);
+   if(result.ok)CancelSpellAim();
+   return result;
+  }
+  bool AimPointer(out Vector3 target){
+   target=default;
+   if(Input.mousePosition.y>=Screen.height-(Screen.width<1000?148:121)||OverQuickDock()||
+      (!InCave&&(WaystoneControlsUnderPointer()||FishingControlsUnderPointer()||FarmingControlsUnderPointer()))||
+      !PointerTerrain(out var point))return false;
+   target=new Vector3((float)point.x,(float)point.y,(float)point.z);
+   return true;
+  }
+  bool UpdateSpellAim(){
+   if(!SpellAiming)return false;
+   if(aimSpace!=CurrentLootSpace||Panel||State.health<=0){CancelSpellAim();return true;}
+   if(Input.GetMouseButtonDown(0)&&AimPointer(out var target)){
+    var result=ConfirmSpellAim(target);
+    if(!result.ok)Say(result.message);
+   }
+   return true;
+  }
+  void DrawSpellAim(){
+   if(!SpellAiming||Panel)return;
+   string name=aimedSpell=="grow"?"Gọi Mầm":aimedSpell=="bind"?"Rễ Trói":"Tia Lửa Lam";
+   bool hit=AimPointer(out var target);
+   bool valid=hit&&AimInRange(target);
+   var old=GUI.color;
+   GUI.color=valid?new Color(.55f,1,.92f):new Color(1,.64f,.48f);
+   if(hit){
+    float x=Input.mousePosition.x,y=Screen.height-Input.mousePosition.y;
+    var dot=Texture2D.whiteTexture;
+    for(int i=0;i<12;i++){
+     float angle=i*Mathf.PI/6;
+     GUI.DrawTexture(new Rect(x+13*Mathf.Cos(angle)-1,y+13*Mathf.Sin(angle)-1,3,3),dot);
+    }
+    GUI.DrawTexture(new Rect(x-2,y-2,4,4),dot);
+   }
+   string hint=!hit?"Chọn mặt đất":valid?"Nhấp để dùng":"Ngoài tầm";
+   GUI.Box(new Rect(Screen.width/2-205,Screen.width<1000?148:121,410,32),$"{name} · {AimRange} bước · {hint} · Esc / chuột phải để hủy");
+   GUI.color=old;
+  }
   void ReleaseRuneWheel(){
    if(runeB==null){wheelNotice="Chọn đủ hai ấn để thi triển.";return;}
    var formula=WheelFormula();
@@ -37,9 +98,7 @@ namespace Fixcel25D {
    switch(formula.id){
     case "root_bridge":BeginRootBridgePlacement("pair");break;
     case "gate":CastGate("pair");break;
-    case "grow":CastGrow(PointerSpellTarget(6),"pair");break;
-    case "bind":CastBind(PointerSpellTarget(10),"pair");break;
-    case "bolt":CastBolt(PointerSpellTarget(14),"pair");break;
+    case "grow":case "bind":case "bolt":BeginSpellAim(formula.id,"pair");break;
     default:CastNativeSpell(formula.id,"pair");break;
    }
   }
@@ -73,7 +132,12 @@ namespace Fixcel25D {
    if(GUI.Button(new Rect(origin.x-32,bottom,92,34),"Chọn lại"))runeA=runeB=wheelNotice=null;
    if(GUI.Button(new Rect(origin.x+66,bottom,79,34),"Đóng"))Panel=false;
   }
-  void DrawMagic(){SyncMagicUnlocks();GUILayout.Label("Ấn Văn",title);GUILayout.Label("Cân Bằng Mạch · "+LeyBalance.Value.ToString("0")+"/100");if(TestMode&&GUILayout.Button("Bộ thử 6 phép · nạp Nguyên khí / xóa hồi chiêu"))GrantNativeSpellTestKit();GUILayout.Label("Nguyên khí "+State.mana.ToString("0.0")+"/"+MaxMana+" · Khắc Ấn bậc "+Magic.Rank);foreach(var def in SourceMagicState.Spells){bool known=Magic.Known.Contains(def.id);GUILayout.Label((known?"":"[Chưa học] ")+def.name+" · "+def.cost+" Nguyên khí · hồi "+def.cooldown+"s");if(def.id=="gate"){GUILayout.Label("Về Đèn Hiệu hoặc trụ đã kích hoạt gần nhất; dùng được từ nhà và hang.");GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Cửa Lam"))CastGate();if(GUILayout.Button("Ghép Môn + Phong"))CastGate("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastGate("staff");GUILayout.EndHorizontal();continue;}if(def.id=="grow"){DrawGrowTargets();continue;}if(def.id=="root_bridge"){GUILayout.Label("Chọn hai bờ trong 12 bước; xoay 360° và đổi chiều dài theo con trỏ. Cầu tồn tại 20 giây.");string bridgeError=Magic.CanCast("root_bridge");if(bridgeError!=null)GUILayout.Label(bridgeError);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Cầu Rễ"))BeginRootBridgePlacement();if(GUILayout.Button("Ghép Rễ + Phong"))BeginRootBridgePlacement("pair");if(GUILayout.Button("Dùng Gậy Rễ"))BeginRootBridgePlacement("staff");GUILayout.EndHorizontal();continue;}if(def.id=="shield"){GUILayout.Label("Hấp thụ 25 sát thương trong tối đa 8 giây.");string shieldError=Magic.CanCast("shield");if(shieldError!=null)GUILayout.Label(shieldError);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Khiên Lá"))CastShield();if(GUILayout.Button("Ghép Mầm + Thạch"))CastShield("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastShield("staff");GUILayout.EndHorizontal();continue;}if(def.id=="bind"||def.id=="bolt"){string id=def.id;GUILayout.Label("Nhắm vị trí dưới con trỏ; Z dùng lại phép. Rễ Trói dừng quái 2 giây, boss 1 giây; Tia Lửa Lam gây 18 sát thương theo pha trăng.");GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn")){if(id=="bind")CastBind(PointerSpellTarget(10));else CastBolt(PointerSpellTarget(14));}if(GUILayout.Button("Ghép hai rune")){if(id=="bind")CastBind(PointerSpellTarget(10),"pair");else CastBolt(PointerSpellTarget(14),"pair");}if(GUILayout.Button("Dùng Gậy Rễ")){if(id=="bind")CastBind(PointerSpellTarget(10),"staff");else CastBolt(PointerSpellTarget(14),"staff");}GUILayout.EndHorizontal();continue;}if(def.id=="sight"){GUILayout.Label("Nhìn dấu ẩn trong 30 giây. Ở Hồ Gương, tới bàn thờ rồi chọn Nhìn Gương Hồ.");GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Mắt Mạch"))CastSight();if(GUILayout.Button("Ghép Nhãn + Môn"))CastSight("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastSight("staff");GUILayout.EndHorizontal();continue;}if(def.id!="light"){if(known)GUILayout.Label("Hiệu ứng thế giới chưa được chuyển xong.");continue;}GUILayout.Label("Sáng quanh người trong 20 giây và bảo vệ trước Sương Mục.");string error=Magic.CanCast("light");if(error!=null)GUILayout.Label(error);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Ánh Lam"))CastLight();if(GUILayout.Button("Ghép Hỏa + Nhãn"))CastLight("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastLight("staff");GUILayout.EndHorizontal();}GUILayout.Label("Z: dùng lại phép gần nhất bằng đá ấn; phép có hướng nhắm theo con trỏ.");}
+  void DrawMagic(){SyncMagicUnlocks();GUILayout.Label("Ấn Văn",title);GUILayout.Label("Cân Bằng Mạch · "+LeyBalance.Value.ToString("0")+"/100");if(TestMode&&GUILayout.Button("Bộ thử 6 phép · nạp Nguyên khí / xóa hồi chiêu"))GrantNativeSpellTestKit();GUILayout.Label("Nguyên khí "+State.mana.ToString("0.0")+"/"+MaxMana+" · Khắc Ấn bậc "+Magic.Rank);foreach(var def in SourceMagicState.Spells){bool known=Magic.Known.Contains(def.id);GUILayout.Label((known?"":"[Chưa học] ")+def.name+" · "+def.cost+" Nguyên khí · hồi "+def.cooldown+"s");if(def.id=="gate"){GUILayout.Label("Về Đèn Hiệu hoặc trụ đã kích hoạt gần nhất; dùng được từ nhà và hang.");GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Cửa Lam"))CastGate();if(GUILayout.Button("Ghép Môn + Phong"))CastGate("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastGate("staff");GUILayout.EndHorizontal();continue;}if(def.id=="grow"){DrawGrowTargets();continue;}if(def.id=="root_bridge"){GUILayout.Label("Chọn hai bờ trong 12 bước; xoay 360° và đổi chiều dài theo con trỏ. Cầu tồn tại 20 giây.");string bridgeError=Magic.CanCast("root_bridge");if(bridgeError!=null)GUILayout.Label(bridgeError);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Cầu Rễ"))BeginRootBridgePlacement();if(GUILayout.Button("Ghép Rễ + Phong"))BeginRootBridgePlacement("pair");if(GUILayout.Button("Dùng Gậy Rễ"))BeginRootBridgePlacement("staff");GUILayout.EndHorizontal();continue;}if(def.id=="shield"){GUILayout.Label("Hấp thụ 25 sát thương trong tối đa 8 giây.");string shieldError=Magic.CanCast("shield");if(shieldError!=null)GUILayout.Label(shieldError);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Khiên Lá"))CastShield();if(GUILayout.Button("Ghép Mầm + Thạch"))CastShield("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastShield("staff");GUILayout.EndHorizontal();continue;}if(def.id=="bind"||def.id=="bolt"){string id=def.id;GUILayout.Label("Chọn cách dùng phép rồi nhấp lên địa hình. Z dùng lại phép.");
+   GUILayout.BeginHorizontal();
+   if(GUILayout.Button("Dùng Đá Ấn"))BeginSpellAim(id,"seal");
+   if(GUILayout.Button("Ghép hai rune"))BeginSpellAim(id,"pair");
+   if(GUILayout.Button("Dùng Gậy Rễ"))BeginSpellAim(id,"staff");
+   GUILayout.EndHorizontal();continue;}if(def.id=="sight"){GUILayout.Label("Nhìn dấu ẩn trong 30 giây. Ở Hồ Gương, tới bàn thờ rồi chọn Nhìn Gương Hồ.");GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Mắt Mạch"))CastSight();if(GUILayout.Button("Ghép Nhãn + Môn"))CastSight("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastSight("staff");GUILayout.EndHorizontal();continue;}if(def.id!="light"){if(known)GUILayout.Label("Hiệu ứng thế giới chưa được chuyển xong.");continue;}GUILayout.Label("Sáng quanh người trong 20 giây và bảo vệ trước Sương Mục.");string error=Magic.CanCast("light");if(error!=null)GUILayout.Label(error);GUILayout.BeginHorizontal();if(GUILayout.Button("Dùng Đá Ấn Ánh Lam"))CastLight();if(GUILayout.Button("Ghép Hỏa + Nhãn"))CastLight("pair");if(GUILayout.Button("Dùng Gậy Rễ"))CastLight("staff");GUILayout.EndHorizontal();}GUILayout.Label("Z: dùng lại phép gần nhất bằng đá ấn; phép có hướng nhắm theo con trỏ.");}
  }
 }
 

@@ -15,7 +15,10 @@ namespace Fixcel25D {
   void UpdateRootBridgePlacement(){if(!RootBridgeAiming)return;if(Input.GetMouseButtonDown(1)){CancelRootBridgePlacement();return;}var target=PointerSpellTarget(12);PreviewRootBridge(target);if(Input.GetMouseButtonDown(0)&&Input.mousePosition.y>180&&Input.mousePosition.y<Screen.height-45)ConfirmRootBridge(target);}
   public Vector3 ResolveSpellTarget(Vector3 target,double range){var p=Position;return !float.IsNaN(target.x)&&!float.IsInfinity(target.x)&&!float.IsNaN(target.z)&&!float.IsInfinity(target.z)&&WebMath.Hypot(target.x-p.x,target.z-p.z)<=range?target:p+new Vector3(0,0,-3);}
   Vector3 PointerSpellTarget(double range)=>PointerTerrain(out var point)?new Vector3((float)point.x,(float)point.y,(float)point.z):Position;
-  public void UseQuickSpell(){if(RootBridgeAiming){CancelRootBridgePlacement();return;}SyncMagicUnlocks();if(Magic.Last=="root_bridge")BeginRootBridgePlacement(Magic.Rank>=2&&Held=="root_staff"?"staff":"seal");else CastSelectedSpell();}
+  public void UseQuickSpell(){if(RootBridgeAiming){CancelRootBridgePlacement();return;}SyncMagicUnlocks();if(Magic.Last=="root_bridge")BeginRootBridgePlacement(Magic.Rank>=2&&Held=="root_staff"?"staff":"seal");else if(Magic.Last=="bind"||Magic.Last=="bolt"||Magic.Last=="grow"){
+    string mode=Magic.Rank>=2&&Held=="root_staff"?"staff":"seal";
+    if(BeginSpellAim(Magic.Last,mode)&&AimPointer(out var target)&&AimInRange(target))ConfirmSpellAim(target);
+   }else CastSelectedSpell();}
   public SpellCast CastSelectedSpell(){SyncMagicUnlocks();string mode=Magic.Rank>=2&&Held=="root_staff"?"staff":"seal";var id=SourceMagicState.Definition(Magic.Last)?.id??"light";if(id=="root_bridge")return CastRootBridge(PointerSpellTarget(12),mode);if(id=="bind")return CastBind(PointerSpellTarget(10),mode);if(id=="bolt")return CastBolt(PointerSpellTarget(14),mode);if(id=="gate")return CastGate(mode);if(id=="grow")return CastGrow(PointerSpellTarget(6),mode);if(id=="sight")return CastSight(mode);if(id=="shield")return CastShield(mode);if(id=="light")return CastLight(mode);var result=new SpellCast{message="Phép này chưa được chuyển xong sang thế giới Unity."};Say(result.message);return result;}
  }
 }
