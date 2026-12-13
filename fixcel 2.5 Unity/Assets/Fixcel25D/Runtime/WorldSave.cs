@@ -7,6 +7,7 @@ namespace Fixcel25D {
  [Serializable]public class ResourceState {public string id;public int hits,readyDay;public bool chapterTime,natureTime,permanent;public double x,z;public float ready;}
  [Serializable]public class BuildingWear {public string id;public int condition,weatherWearDay;}
  [Serializable]public class WorldSave {
+  public string trackedBounty;public int trackedBountyDay;
   [NonSerialized] public string recoverySource;
   [NonSerialized] public int recoverySlot=-1;
   public BuildingWear[] buildingWear;

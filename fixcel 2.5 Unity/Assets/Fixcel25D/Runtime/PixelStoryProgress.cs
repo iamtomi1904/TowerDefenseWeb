@@ -411,6 +411,11 @@ namespace Fixcel25D {
    if(site!=null)Point(site.name,site.x,site.z);
   }
   void DrawJournalQuests(){
+   var tracked=TrackedBounty();
+   if(tracked!=null){
+    GUILayout.Label($"Bến Lau · Đơn ngày {State.day} · đến 00:00",title);
+    DrawBounty(tracked,false);
+   }
    if(CurrentTutorial!=null){
     GUILayout.Label(CurrentTutorial.title,title);
     GUILayout.Label(CurrentTutorial.text,label);
