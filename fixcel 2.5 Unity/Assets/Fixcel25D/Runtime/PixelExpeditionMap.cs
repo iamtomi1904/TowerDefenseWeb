@@ -151,7 +151,7 @@ namespace Fixcel25D {
    trackedPinX=pin.x;trackedPinZ=pin.z;
    travelNav.staged=true;
    travelNav.arrivalRadius=tower?1.65:MapArrivalRadius(pin);
-   travelNav.waterAt=movementSurface.water;
+
    var cells=new Dictionary<(int,int),bool>();
    travelNav.explored=(x,z)=>{
     var cell=((int)Math.Floor(x/8),(int)Math.Floor(z/8));

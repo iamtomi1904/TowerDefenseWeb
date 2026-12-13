@@ -26,7 +26,7 @@ namespace Fixcel25D {public partial class PixelGame {
     }
   }
  }
- NavWorld TravelWorld()=>new NavWorld{refreshObstacles=RefreshTravelObstacles,heightAt=movementSurface.height,waterLevel=movementSurface.forest?World.Terrain.Settings.waterLevel:-100,blocked=(x,z,r)=>{if(!OutsideUnavailable){if(World.Blocked(new Vector3((float)x,0,(float)z),(float)r))return true;if(travelBuckets.TryGetValue((TravelCell(x),TravelCell(z)),out var local))foreach(var c in local)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(InCave){foreach(var c in ActiveVaultWalls())if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(Indoors){foreach(var c in Interior.Colliders)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}return false;}};
+ NavWorld TravelWorld()=>new NavWorld{refreshObstacles=RefreshTravelObstacles,heightAt=movementSurface.height,waterAt=movementSurface.water,waterLevel=movementSurface.forest?World.Terrain.Settings.waterLevel:-100,blocked=(x,z,r)=>{if(!OutsideUnavailable){if(World.Blocked(new Vector3((float)x,0,(float)z),(float)r))return true;if(travelBuckets.TryGetValue((TravelCell(x),TravelCell(z)),out var local))foreach(var c in local)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(InCave){foreach(var c in ActiveVaultWalls())if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(Indoors){foreach(var c in Interior.Colliders)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}return false;}};
  PlayerTravelStep SteerClickTravel(double dt,double x,double z){if(WalkingTower&&(OutsideUnavailable||State.health<=0))CancelClickTravel();
  if(WalkingToPin&&(OutsideUnavailable||State.health<=0||Discovery.Target==null||
     Discovery.Target.x!=trackedPinX||Discovery.Target.z!=trackedPinZ))CancelClickTravel();
