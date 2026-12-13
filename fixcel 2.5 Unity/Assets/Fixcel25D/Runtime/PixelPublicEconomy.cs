@@ -29,7 +29,9 @@ namespace Fixcel25D {public partial class PixelGame {
   namingPet=petDraft=null;
   var rules=Content.Json<RanchRules>("ranch-rules.json");
   RestoreRanchCapture(rules,State.privateRanch);
-  PrivateRanch=new SourceRanchProduction(rules,State.privateRanch??new RanchProductionSave{lastDay=State.day});
+  PrivateRanch=SourceRanchProduction.RestorePrivate(rules,State.privateRanch,State.day);
+  foreach(var cage in occupiedCages)
+   PrivateRanch.NextId=Math.Max(PrivateRanch.NextId,int.Parse(cage.id.Substring(5))+1);
   SyncPrivatePens();
   PrivateRanch.Animals.RemoveAll(a=>a==null||PrivateRanch.Rule(a)==null||a.id==null||!a.id.StartsWith("ranch:")||!int.TryParse(a.id.Substring(6),out int n)||n<1||!PrivateRanch.Pens.Exists(p=>p.id==a.pen&&p.kind==PrivateRanch.Rule(a).pen));
  }
@@ -153,6 +155,14 @@ namespace Fixcel25D {public partial class PixelGame {
     int water=Bag.Add("clean_water",p.water);p.water-=water;taken+=water;
     if(taken>0)Save();
     Say(taken>0?"Đã rút "+taken+" phần về túi.":"Túi đầy hoặc máng không còn khẩu phần có thể lấy.");
+   }
+   int oldFeed=r.UnidentifiedFood(p);
+   if(oldFeed>0){
+    GUILayout.Label(oldFeed+" phần từ bản lưu cũ không rõ loại. Vật nuôi vẫn dùng được qua máng.");
+    if(near&&group.Count==0&&GUILayout.Button("Bỏ "+oldFeed+" phần không rõ loại · không hoàn lại")){
+     int discarded=r.DiscardOldFeed(p);
+     if(discarded>0){Save();Say("Đã dọn "+discarded+" phần cũ khỏi chuồng trống.");}
+    }
    }
    if(near&&p.manure>0&&GUILayout.Button("Dọn phân")){
     int n=Bag.Add("manure",p.manure);p.manure-=n;Save();Say(n>0?"Đã thu "+n+" phân.":"Túi đã đầy.");

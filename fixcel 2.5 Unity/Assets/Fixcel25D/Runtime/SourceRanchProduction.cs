@@ -10,6 +10,71 @@ namespace Fixcel25D {
  public sealed class SourceRanchProduction {
  public readonly List<RanchPenState> Pens=new List<RanchPenState>();public readonly List<RanchAnimalState> Animals=new List<RanchAnimalState>();public int LastDay=1,NextId=1;readonly RanchRules rules;
  public SourceRanchProduction(RanchRules rules,RanchProductionSave state){this.rules=rules;LastDay=state.lastDay;NextId=state.nextId;foreach(var p in state.pens??Array.Empty<RanchPenState>())Pens.Add(p.Copy());foreach(var a in state.animals??Array.Empty<RanchAnimalState>())Animals.Add(a.Copy());}
+ public static SourceRanchProduction RestorePrivate(RanchRules rules,RanchProductionSave save,int day){
+  var ranch=new SourceRanchProduction(rules,new RanchProductionSave{
+   lastDay=Math.Clamp(save?.lastDay??day,1,Math.Max(1,day)),
+   nextId=Math.Clamp(save?.nextId??1,1,100000000)
+  });
+  if(save==null)return ranch;
+  var foods=new HashSet<string>();
+  var goods=new HashSet<string>{"food","pheasant_material_2","duck_material_2","grass_seed","flax_seed","maple_seed","berry_seed"};
+  foreach(var rule in rules.species){foods.UnionWith(rule.food);goods.Add(rule.product);}
+  ItemStack[] Normalize(ItemStack[] rows,HashSet<string> allowed,int budget,int limit){
+   var kept=new Dictionary<string,int>();
+   foreach(var row in rows??Array.Empty<ItemStack>()){
+    if(budget<=0)break;
+    if(row==null||row.count<=0||!allowed.Contains(row.id))continue;
+    int before=Get(kept,row.id);
+    int amount=Math.Min(budget,Math.Min(row.count,limit-before));
+    kept[row.id]=before+amount;
+    budget-=amount;
+   }
+   return Rows(kept);
+  }
+  foreach(var src in save.pens??Array.Empty<RanchPenState>()){
+   if(ranch.Pens.Count>=128)break;
+   if(src==null||string.IsNullOrEmpty(src.id)||src.id.Length>=120||ranch.Pens.Exists(v=>v.id==src.id))continue;
+   var capacity=Array.Find(rules.pens,r=>r.id==src.kind);
+   if(capacity==null)continue;
+   int limit=capacity.capacity*3;
+   int food=Math.Clamp(src.food,0,limit);
+   // Live station coordinates and water access are restored by SyncPrivatePens.
+   ranch.Pens.Add(new RanchPenState{id=src.id,kind=src.kind,gateClosed=src.gateClosed,
+    lastRaidNight=Math.Clamp(src.lastRaidNight,-1,day),productionBlockedThrough=Math.Clamp(src.productionBlockedThrough,-1,100000000),
+    manure=Math.Clamp(src.manure,0,999),food=food,water=Math.Clamp(src.water,0,limit),
+    foodStocks=Normalize(src.foodStocks,foods,food,limit),products=Normalize(src.products,goods,int.MaxValue,50)});
+  }
+  double Stat(double value)=>double.IsFinite(value)?Clamp(value):0;
+  foreach(var src in save.animals??Array.Empty<RanchAnimalState>()){
+   if(ranch.Animals.Count>=128)break;
+   if(src?.id==null||!src.id.StartsWith("ranch:",StringComparison.Ordinal)||
+      !int.TryParse(src.id.Substring(6),out int n)||n<1||n>100000000||src.id!="ranch:"+n||
+      ranch.Animals.Exists(v=>v.id==src.id))continue;
+   var rule=ranch.Rule(src);
+   var pen=ranch.Pens.Find(v=>v.id==src.pen);
+   if(rule==null||pen==null||rule.pen!=pen.kind||ranch.Animals.FindAll(v=>v.pen==pen.id).Count>=ranch.Capacity(pen))continue;
+   var pet=src.Copy();
+   pet.name=string.IsNullOrWhiteSpace(src.name)?rule.name:src.name.Substring(0,Math.Min(32,src.name.Length));
+   pet.hunger=Stat(src.hunger);pet.thirst=Stat(src.thirst);pet.taming=Stat(src.taming);pet.friendship=Stat(src.friendship);
+   pet.born=Math.Clamp(src.born,-2,day);pet.lastBred=Math.Clamp(src.lastBred,-2,day);
+   pet.lastProduct=Math.Clamp(src.lastProduct,0,day);pet.neglected=Math.Clamp(src.neglected,0,100000000);
+   pet.productionBlockedThrough=Math.Clamp(src.productionBlockedThrough,-1,100000000);
+   ranch.Animals.Add(pet);
+   ranch.NextId=Math.Max(ranch.NextId,n+1);
+  }
+  return ranch;
+ }
+ public int UnidentifiedFood(RanchPenState p){
+  int known=0;
+  foreach(var item in p.foodStocks??Array.Empty<ItemStack>())known+=item.count;
+  return Math.Max(0,p.food-known);
+ }
+ public int DiscardOldFeed(RanchPenState p){
+  if(!Pens.Contains(p)||Animals.Exists(a=>a.pen==p.id))return 0;
+  int count=UnidentifiedFood(p);
+  p.food-=count;
+  return count;
+ }
  public RanchRule Rule(RanchAnimalState a)=>Array.Find(rules.species,r=>r.id==a.species);public int Capacity(RanchPenState p)=>Array.Find(rules.pens,r=>r.id==p.kind).capacity;static double Clamp(double n)=>Math.Max(0,Math.Min(100,n));
  static Dictionary<string,int> Map(ItemStack[] rows){var d=new Dictionary<string,int>();foreach(var r in rows??Array.Empty<ItemStack>())d[r.id]=r.count;return d;}static ItemStack[] Rows(Dictionary<string,int> d){var rows=new List<ItemStack>();foreach(var p in d)rows.Add(new ItemStack(p.Key,p.Value));return rows.ToArray();}static int Get(Dictionary<string,int> d,string id)=>d.TryGetValue(id,out int n)?n:0;
  List<string> Foods(RanchAnimalState a,List<RanchAnimalState> residents){var foods=new List<string>(Rule(a).food);int Count(string food)=>residents.FindAll(r=>Array.IndexOf(Rule(r).food,food)>=0).Count;for(int i=1;i<foods.Count;i++){string item=foods[i];int j=i;while(j>0&&Count(foods[j-1])>Count(item)){foods[j]=foods[j-1];j--;}foods[j]=item;}return foods;}

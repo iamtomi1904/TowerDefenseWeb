@@ -21,7 +21,9 @@ namespace Fixcel25D {
     if(!string.IsNullOrEmpty(id)&&id.Length<160)capturedWildlife.Add(id);
    foreach(var cage in saved?.carried??Array.Empty<CarriedRanchAnimal>()){
     if(occupiedCages.Count>=3)break;
-    if(cage==null||!FitsCage(cage.species)||string.IsNullOrEmpty(cage.source)||occupiedCages.Exists(c=>c.source==cage.source))continue;
+    if(cage?.id==null||!cage.id.StartsWith("cage:",StringComparison.Ordinal)||
+       !int.TryParse(cage.id.Substring(5),out int serial)||serial<1||serial>100000000||cage.id!="cage:"+serial||
+       !FitsCage(cage.species)||string.IsNullOrEmpty(cage.source)||occupiedCages.Exists(c=>c.id==cage.id||c.source==cage.source))continue;
     cage.taming=Math.Clamp(cage.taming,0,100);
     occupiedCages.Add(cage);capturedWildlife.Add(cage.source);
    }
