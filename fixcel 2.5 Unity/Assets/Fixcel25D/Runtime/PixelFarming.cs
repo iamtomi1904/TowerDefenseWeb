@@ -134,7 +134,12 @@ namespace Fixcel25D {public partial class PixelGame {
   var plot=Farm.At(point.x,point.z);
   bool shared=plot==null;
   if(shared)plot=PublicEconomy?.Work?.Farm?.At(point.x,point.z);
-  if(plot==null||Math.Abs(plot.y-point.y)>=1)return;
+  if(plot==null||Math.Abs(plot.y-point.y)>=1){
+   var b=StationAt(point);
+   if(b!=null&&(StationHealth(b)<100||PixelCrafting.Heated(b.kind)||Craft.Jobs.Exists(j=>j.station==b.uid)))
+    DrawWorkCard(mouse,Catalog.StationName(b.kind),StationSummary(b)+"\nB · Quản lý công trình",-1);
+   return;
+  }
   const float w=256,h=108;
   float x=mouse.x+w+22<Screen.width-255?mouse.x+16:mouse.x-w-16;
   x=Mathf.Clamp(x,4,Screen.width-w-4);

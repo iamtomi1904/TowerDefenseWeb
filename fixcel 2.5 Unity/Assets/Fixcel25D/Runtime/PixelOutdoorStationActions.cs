@@ -78,10 +78,59 @@ namespace Fixcel25D {
    RefreshStationLayout();
    return health<100?"Đã dỡ công trình · nhấn R để nhặt vật liệu thu hồi nếu có.":"Đã thu công trình vào túi.";
   }
+  PlacedStation focusedStation;
+  public PlacedStation StationAt(MotionPoint point){
+   PlacedStation result=null;
+   double best=double.PositiveInfinity;
+   foreach(var b in Craft.Stations){
+    if(!OutdoorBarrier(b)||!OverWork(point,b.kind,b.rotation,b.x,b.y,b.z,.15))continue;
+    double d=WebMath.Hypot(b.x-point.x,b.z-point.z);
+    if(d<best){result=b;best=d;}
+   }
+   return result;
+  }
+  string StationSummary(PlacedStation b){
+   string text="Độ bền "+StationHealth(b)+"%";
+   if(PixelCrafting.Heated(b.kind)){
+    double missing=Math.Ceiling(Craft.BurnSecondsNeeded(b)-b.fuel);
+    text+=$" · Lửa {Math.Ceiling(b.fuel)} giây";
+    if(missing>0)text+=" · Thiếu "+missing+" giây";
+   }
+   int count=0;
+   foreach(var job in Craft.Jobs)if(job.station==b.uid){
+    if(++count==1)text+="\n"+Catalog.Name(job.recipe)+$" · còn {job.remaining:0.0} giây chế tác";
+   }
+   if(count>1)text+=" · "+(count-1)+" đơn chờ";
+   return text;
+  }
+  void DrawFocusedStation(PlacedStation b){
+   GUILayout.Label(StationSummary(b),label);
+   if(StationHealth(b)<100&&WithinRepairReach(b,Position)&&GUILayout.Button("Sửa · 2 gỗ, 1 đá, 3 thể lực"))Say(RepairOutdoorStation(b));
+   if(!PixelCrafting.Heated(b.kind))return;
+   craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
+   if(Craft.FuelTarget(Position,craftFuel,b.uid)!=b){GUILayout.Label("Đến gần lò hơn để nạp nhiên liệu.");return;}
+   foreach(var fuel in craftFuel.fuels){
+    int stock=Bag.Count(fuel.id);
+    if(stock>0&&b.fuel<1800&&GUILayout.Button($"Nạp {fuel.label} (+{fuel.seconds} giây) · Có {stock}"))FuelStation(fuel.id,b.uid);
+   }
+  }
   void DrawOutdoorStationActions(){
    if(Time.time<messageUntil)GUILayout.Label(Message,label);
+   var selected=focusedStation;
+   if(selected!=null&&Craft.Stations.Contains(selected)&&OutdoorBarrier(selected)){
+    GUILayout.BeginVertical(GUI.skin.box);
+    GUILayout.Label("◆ "+Catalog.StationName(selected.kind)+$" ({selected.x:0}, {selected.z:0})",title);
+    DrawFocusedStation(selected);
+    if(WithinStationReach(selected,8))DrawStationButtons(selected);
+    else GUILayout.Label("Đến gần công trình để di chuyển hoặc thu dọn.");
+    GUILayout.EndVertical();
+   }
    foreach(var b in Craft.Stations.ToArray()){
-    if(!WithinStationReach(b,8))continue;
+    if(b==selected||!WithinStationReach(b,8))continue;
+    DrawStationButtons(b);
+   }
+  }
+  void DrawStationButtons(PlacedStation b){
     GUILayout.BeginHorizontal(GUI.skin.box);
     GUILayout.Label(Catalog.StationName(b.kind)+" · "+b.x+", "+b.z+" · "+StationHealth(b)+"%");
     if(GUILayout.Button("Di chuyển")){
@@ -97,7 +146,6 @@ namespace Fixcel25D {
      }else if(GUILayout.Button(StationHealth(b)<100?"Dỡ":"Thu vào túi"))pendingPack=b;
     }
     GUILayout.EndHorizontal();
-   }
   }
  }
 }

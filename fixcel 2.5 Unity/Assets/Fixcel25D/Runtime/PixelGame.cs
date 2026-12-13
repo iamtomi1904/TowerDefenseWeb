@@ -101,7 +101,12 @@ namespace Fixcel25D {
    Tab=tab;scroll=Vector2.zero;EndFitting();
    if(!Panel)return;
    if(tab=="Công trường"){
-    FocusConstruction(fromWorld&&!OutsideUnavailable&&PointerTerrain(out var cursor)?ProjectAt(cursor):null);
+    FocusConstruction(null);
+    focusedStation=pendingPack=null;
+    if(fromWorld&&!OutsideUnavailable&&PointerTerrain(out var cursor)){
+     focusedProject=ProjectAt(cursor);
+     if(focusedProject==null)focusedStation=StationAt(cursor);
+    }
    }
    if(tab=="Túi")MarkTutorialProgress("bag");
    if(tab=="Bản đồ"){CenterExpeditionMap();BeginMapWaystoneReveal();}
