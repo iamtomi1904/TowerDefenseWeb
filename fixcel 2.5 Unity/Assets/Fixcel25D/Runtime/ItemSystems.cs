@@ -100,17 +100,40 @@ namespace Fixcel25D {
         public PlacedStation JobStation(CraftJob job){
             if(string.IsNullOrEmpty(job.station))return null;
             var required=bag.Catalog.Recipe(job.recipe)?.station;
-            return Stations.Find(s=>!s.unavailable&&s.uid==job.station&&
-                (s.kind==required||required=="grinding_stone"&&s.kind=="windmill"));
+            foreach(var s in Stations)
+                if(!s.unavailable&&s.uid==job.station&&Supports(required,s))return s;
+            return null;
         }
+        readonly Dictionary<string,float> workBudget=new Dictionary<string,float>();
         public void Tick(float dt){
-            var budget=new Dictionary<string,float>();
-            foreach(var job in Jobs.ToArray()){
-                var recipe=bag.Catalog.Recipe(job.recipe);if(recipe==null)continue;PlacedStation station=null;if(!string.IsNullOrEmpty(job.station)){station=JobStation(job);if(station==null)continue;}
-                string key=string.IsNullOrEmpty(job.station)?"construction":job.station;float available=budget.TryGetValue(key,out var left)?left:dt;
-                float rate=CraftRate(station,job);float elapsed=Mathf.Min(available,Mathf.Max(0,job.remaining)/rate);if(station!=null&&Heated(station.kind)){var consumed=SourceStationFuel.Consume(station.fuel,elapsed);elapsed=(float)consumed.elapsed;station.fuel=(float)consumed.remaining;}
-                job.remaining-=elapsed*rate;budget[key]=available-elapsed;
-                var output=recipe.output??new[]{new Ingredient{id=job.recipe,count=recipe.count}};if(job.remaining<=.0001f&&(OutputLoot!=null||bag.CanReceive(output))){DeliverCraftOutput(job,output);Jobs.Remove(job);}
+            if(Jobs.Count==0||!float.IsFinite(dt)||dt<=0)return;
+            workBudget.Clear();
+            for(int i=0;i<Jobs.Count;i++){
+                var job=Jobs[i];
+                string key=string.IsNullOrEmpty(job.station)?"construction":job.station;
+                float available=workBudget.TryGetValue(key,out var left)?left:dt;
+                if(available<=0)continue;
+                var station=JobStation(job);
+                if(station==null&&!string.IsNullOrEmpty(job.station))continue;
+                float rate=CraftRate(station,job);
+                float elapsed=Mathf.Min(available,Mathf.Max(0,job.remaining)/rate);
+                if(station!=null&&Heated(station.kind)){
+                    var consumed=SourceStationFuel.Consume(station.fuel,elapsed);
+                    elapsed=(float)consumed.elapsed;
+                    station.fuel=(float)consumed.remaining;
+                }
+                job.remaining=Mathf.Max(0,job.remaining-elapsed*rate);
+                workBudget[key]=available-elapsed;
+                if(job.remaining>.0001f)continue;
+                var recipe=bag.Catalog.Recipe(job.recipe);
+                if(recipe==null)continue;
+                var output=recipe.output??new[]{new Ingredient{id=job.recipe,count=recipe.count}};
+                if(OutputLoot==null&&!bag.CanReceive(output)){
+                    workBudget[key]=0;
+                    continue;
+                }
+                DeliverCraftOutput(job,output);
+                Jobs.RemoveAt(i--);
             }
         }
         public string Cancel(CraftJob job){if(!Jobs.Contains(job))return "";if(!bag.CanReceive(job.paid))return "Dọn túi để nhận lại nguyên liệu.";foreach(var c in job.paid??Array.Empty<Ingredient>())bag.Add(c.id,c.count);Jobs.Remove(job);return "Đã hủy và hoàn nguyên liệu.";}
@@ -124,7 +147,7 @@ namespace Fixcel25D {
         public void RefreshJobOrigins(PlacedStation station){
             foreach(var job in Jobs)if(job.station==station.uid)BindOrigin(job,station);
         }
-        public void Restore(WorldSave save){Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill")))Stations.Add(s);
+        public void Restore(WorldSave save){receipts.Clear();Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill")))Stations.Add(s);
             if(save.craftJobs==null)return;
             foreach(var j in save.craftJobs){
                 if(j==null||string.IsNullOrEmpty(j.recipe)||!float.IsFinite(j.remaining)||j.remaining<0)continue;

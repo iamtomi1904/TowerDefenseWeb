@@ -511,13 +511,31 @@ namespace Fixcel25D {
    }
    return text.ToString();
   }
+  bool receiptView;
+  Vector2 receiptScroll;
+  readonly System.Collections.Generic.HashSet<string> activeCraftLines=new();
+  void DrawReceipts(){
+   receiptScroll=GUILayout.BeginScrollView(receiptScroll);
+   var rows=Craft.Receipts;
+   for(int i=rows.Count-1;i>=0;i--){
+    var r=rows[i];
+    string text=Catalog.Name(r.item)+" · Vào túi ×"+r.stored;
+    if(r.dropped>0){
+     string place=r.space=="outside"?"Ngoài trời":r.space=="memory:roots"?"Ký ức":r.space.StartsWith("cave:")?"Hang":"Trong nhà";
+     if(r.space.StartsWith("room:"))place=Array.Find(houseDoors.doors,d=>"room:"+d.id==r.space)?.label??place;
+     text+=$" · Rơi ×{r.dropped} · {place} ({r.origin.x:0.#}, {r.origin.z:0.#})";
+    }
+    GUILayout.Label(text,label);
+   }
+   GUILayout.EndScrollView();
+  }
   CraftJob DrawCraftJobs(){
    if(Craft.Jobs.Count==0)return null;
    CraftJob cancel=null;
    GUILayout.Label($"Đang chế tạo · {Craft.Jobs.Count}/32");
    queueScroll=GUILayout.BeginScrollView(queueScroll,GUILayout.Height(Mathf.Min(130,36*Craft.Jobs.Count+12)));
-   var occupied=new System.Collections.Generic.HashSet<string>();
-   foreach(var job in Craft.Jobs.ToArray()){
+   var occupied=activeCraftLines;occupied.Clear();
+   foreach(var job in Craft.Jobs){
     var station=Craft.JobStation(job);
     string status=!string.IsNullOrEmpty(job.station)&&station==null?"Thiếu trạm":
      !occupied.Add(job.station??"construction")?"Đang xếp hàng":
@@ -554,6 +572,10 @@ namespace Fixcel25D {
    }
   }
   void DrawCraft(){
+   if(Craft.Receipts.Count>0){
+    if(GUILayout.Button(receiptView?"Quay về chế tạo":"Thành phẩm gần đây · "+Craft.Receipts.Count))receiptView=!receiptView;
+    if(receiptView){DrawReceipts();return;}
+   }else receiptView=false;
    SyncInteriorCraftStations();
    craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");
    if(craftTarget!=null){

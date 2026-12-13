@@ -96,6 +96,7 @@ namespace Fixcel25D {
   const string WheelTab="Vòng Ấn Văn";
   void ToggleAdventurePanel(string tab){
    waitingForRune=false;
+   receiptView=false;
    if(craftTarget!=null)craftTarget=chosenFurnace=null;
    bool fromWorld=!Panel;
    Panel=!(Panel&&Tab==tab);
