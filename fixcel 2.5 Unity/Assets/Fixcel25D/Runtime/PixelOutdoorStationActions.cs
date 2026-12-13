@@ -105,6 +105,19 @@ namespace Fixcel25D {
   }
   void DrawFocusedStation(PlacedStation b){
    GUILayout.Label(StationSummary(b),label);
+   if(Array.Exists(Catalog.Data.recipes,r=>PixelCrafting.Supports(r.station,b))){
+    bool was=GUI.enabled;
+    bool ready=Craft.Near(b.kind,Position,b)==b;
+    GUI.enabled=was&&ready;
+    if(GUILayout.Button(ready?"Chế tạo tại đây":"Đến gần trạm trên cùng bậc để chế tạo")){
+     ToggleAdventurePanel("Chế tạo");
+     craftTarget=b;
+     chosenFurnace=PixelCrafting.Heated(b.kind)?b:null;
+     search="";
+     readyRecipesOnly=false;
+    }
+    GUI.enabled=was;
+   }
    if(StationHealth(b)<100&&WithinRepairReach(b,Position)&&GUILayout.Button("Sửa · 2 gỗ, 1 đá, 3 thể lực"))Say(RepairOutdoorStation(b));
    if(!PixelCrafting.Heated(b.kind))return;
    craftFuel??=Content.Json<StationFuelDefinitions>("station-fuel.json");

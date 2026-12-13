@@ -19,6 +19,29 @@ namespace Fixcel25D.Editor {public static class ConstructionWorkCheck {
   g.Bag.Add(data.fuels[0].id,1);
   g.Craft.LoadFuelAt(g.Position,data.fuels[0].id,true,data,target.uid);
   if(a.fuel!=0||b.fuel!=data.fuels[0].seconds)throw new Exception("Wrong furnace");
+  var catalog=new ItemCatalog();
+  var bag=new PixelInventory(catalog);
+  var queue=new PixelCrafting(bag);
+  a.item=b.item=Array.Find(catalog.Data.items,i=>i.stationId=="forge").id;
+  queue.Stations.Add(a);queue.Stations.Add(b);
+  var recipe=Array.Find(catalog.Data.recipes,r=>r.station=="forge"&&catalog.Rules.Gear(r.id)==null&&
+   !Array.Exists(catalog.Requirements.entries,e=>e.id==r.id&&e.requires?.Length>0));
+  foreach(var part in recipe.cost)bag.Add(part.id,3*part.count);
+  for(int i=0;i<2;i++){
+   string result=queue.Queue(recipe.id,g.Position,PixelCrafting.BaseOption(recipe),b);
+   if(queue.Jobs.Count!=i+1||queue.Jobs[i].station!=b.uid)throw new Exception("Directed batch "+result);
+  }
+  if(queue.Near("forge",g.Position)!=a)throw new Exception("Automatic load balancing");
+  var state=new WorldSave();queue.Capture(state);
+  var resumed=new PixelCrafting(bag);
+  resumed.Restore(JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(state)));
+  if(resumed.Jobs.Count!=2||resumed.Jobs.Exists(j=>j.station!=b.uid||j.x!=b.x))throw new Exception("Station binding lost");
+  b.unavailable=true;
+  int stock=bag.Count(recipe.cost[0].id);
+  queue.Queue(recipe.id,g.Position,PixelCrafting.BaseOption(recipe),b);
+  if(queue.Jobs.Count!=2||bag.Count(recipe.cost[0].id)!=stock)throw new Exception("Order silently rerouted");
+  b.unavailable=false;
+  Debug.Log("FIXCEL_TARGET_CRAFT_PASSED");
   g.Craft.Stations.Remove(a);g.Craft.Stations.Remove(b);
   Debug.Log("FIXCEL_SELECTED_FURNACE_PASSED");
   var save=new WorldSave{stations=new[]{station}};var round=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(save));var craft=new PixelCrafting(g.Bag);craft.Restore(round);if(craft.Stations.Count!=1||craft.Stations[0].uid!=key)throw new Exception("Completed structure reload");

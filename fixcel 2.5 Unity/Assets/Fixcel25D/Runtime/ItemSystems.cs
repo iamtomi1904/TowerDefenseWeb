@@ -61,21 +61,24 @@ namespace Fixcel25D {
         public Func<string,bool> RecipeAllowed;public Func<bool> Alive;public string Weather="clear";public GroundLoot OutputLoot;public Vector3 OutputPosition;public string ActiveRoom="";public readonly List<PlacedStation> Stations=new List<PlacedStation>();public readonly List<CraftJob> Jobs=new List<CraftJob>();readonly PixelInventory bag;
         public PixelCrafting(PixelInventory bag){this.bag=bag;}
         public static bool Heated(string id)=>id=="campfire"||id=="forge"||id=="kiln"||id=="clay_stove"||id=="glass_furnace";
-        public PlacedStation Near(string kind,Vector3 p){PlacedStation best=null;float load=float.PositiveInfinity;foreach(var s in Stations){if(s.unavailable||(s.room??"")!=(ActiveRoom??"")||s.kind!=kind&&!(kind=="grinding_stone"&&s.kind=="windmill"))continue;bool inside=!string.IsNullOrEmpty(ActiveRoom);if(WebMath.Hypot(s.x-p.x,s.z-p.z)>=(inside?4:5)||!inside&&Math.Abs(s.y-p.y)>=.65)continue;float queued=0;foreach(var job in Jobs)if(job.station==s.uid)queued+=job.remaining;if(best==null||queued<load||queued==load&&string.CompareOrdinal(s.uid,best.uid)<0){best=s;load=queued;}}return best;}
+        public static bool Supports(string kind,PlacedStation s)=>kind==s.kind||kind=="grinding_stone"&&s.kind=="windmill";
+        public PlacedStation Near(string kind,Vector3 p,PlacedStation target=null){PlacedStation best=null;float load=float.PositiveInfinity;foreach(var s in Stations){if((target!=null&&target!=s)||s.unavailable||(s.room??"")!=(ActiveRoom??"")||!Supports(kind,s))continue;bool inside=!string.IsNullOrEmpty(ActiveRoom);if(WebMath.Hypot(s.x-p.x,s.z-p.z)>=(inside?4:5)||!inside&&Math.Abs(s.y-p.y)>=.65)continue;float queued=0;foreach(var job in Jobs)if(job.station==s.uid)queued+=job.remaining;if(best==null||queued<load||queued==load&&string.CompareOrdinal(s.uid,best.uid)<0){best=s;load=queued;}}return best;}
         // Zero follows the web selection order. The last option explicitly selects the base cost.
         public static int BaseOption(Recipe recipe)=>(recipe.alternatives?.Length??0)+1;
         public static Ingredient[] IngredientsFor(Recipe recipe,int choice){
             if(choice==BaseOption(recipe))return recipe.cost;
             return choice>0&&choice<BaseOption(recipe)?recipe.alternatives[choice-1].cost:null;
         }
-        public string PrepareRecipe(string id,Vector3 p,out Recipe r,out PlacedStation station,out Ingredient[] cost,int alternative=0){
+        public string PrepareRecipe(string id,Vector3 p,out Recipe r,out PlacedStation station,out Ingredient[] cost,int alternative=0,PlacedStation target=null){
             r=bag.Catalog.Recipe(id);station=null;cost=r?.cost;
             if(r!=null&&alternative!=0){
                 cost=IngredientsFor(r,alternative);
                 if(cost==null)return "Không có cách chế tạo này.";
             }
             if(Alive!=null&&!Alive())return "Cần hồi sinh trước.";if(RecipeAllowed!=null&&!RecipeAllowed(id))return "Chưa học công thức này trong hành trình Khởi Nguyên.";if(r==null)return "Không có công thức chế tạo.";if(id!="stone_arrow"&&bag.Catalog.Rules.Gear(id)!=null&&(bag.Count(id)>0||Jobs.Exists(j=>j.recipe==id)))return "Đã có món này trong túi hoặc đang chế tạo.";if(Jobs.Count>=32)return "Hàng chế tạo đã đủ 32 công việc.";
-            station=r.station=="construction"?null:Near(r.station,p);if(r.station!="construction"&&station==null)return "Cần đứng cạnh "+bag.Catalog.StationName(r.station)+".";
+            if(target!=null&&(r.station=="construction"||!Supports(r.station,target)))return "Công thức không dùng trạm đã chọn.";
+            station=r.station=="construction"?null:Near(r.station,p,target);
+            if(target!=null&&station==null)return "Trạm đã chọn không còn trong tầm.";if(r.station!="construction"&&station==null)return "Cần đứng cạnh "+bag.Catalog.StationName(r.station)+".";
             var required=Array.Find(bag.Catalog.Requirements.entries,e=>e.id==id)?.requires;foreach(var kind in required??Array.Empty<string>())if(Near(kind,p)==null)return "Cần đe đặt cạnh lò rèn để chế món này.";
             if(alternative==0&&r.alternatives!=null)
                 foreach(var choice in r.alternatives)
@@ -84,8 +87,8 @@ namespace Fixcel25D {
         }
         public string OutputSpace=>string.IsNullOrEmpty(ActiveRoom)?"outside":
             ActiveRoom=="memory"?"memory:roots":ActiveRoom.StartsWith("cave:",StringComparison.Ordinal)?ActiveRoom:"room:"+ActiveRoom;
-        public string Queue(string id,Vector3 p,int alternative=0){
-            string blocked=PrepareRecipe(id,p,out var r,out var station,out var cost,alternative);
+        public string Queue(string id,Vector3 p,int alternative=0,PlacedStation target=null){
+            string blocked=PrepareRecipe(id,p,out var r,out var station,out var cost,alternative,target);
             if(blocked!=null)return blocked;
             if(!PayCraftCost(cost,p))return "Chưa đủ nguyên liệu.";
             Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
