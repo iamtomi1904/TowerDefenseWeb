@@ -67,12 +67,36 @@ namespace Fixcel25D {
    }
    if(HunterTrailKnown){var p=Point(270,300);if(p.x>=8&&p.y>=8&&p.x<=size-8&&p.y<=size-8){GUI.color=new Color(.20f,.13f,.09f);GUI.DrawTexture(new Rect(p.x-8,p.y-8,16,16),Texture2D.whiteTexture);GUI.color=new Color(1f,.72f,.35f);GUI.Label(new Rect(p.x-6,p.y-10,16,18),"!");GUI.color=previous;}}
    foreach(var pin in Discovery.Pins)Symbol(pin.x,pin.z,"pin");foreach(var home in houseDoors.doors)if(Housing.Owns(home.id))Symbol(home.centerX,home.centerZ,"home");var hero=InCave?caveReturn:Indoors?interiorReturn:Position;Symbol(hero.x,hero.z,"player");GUI.color=new Color(.09f,.16f,.15f);GUI.DrawTexture(new Rect(8,8,32,48),Texture2D.whiteTexture);GUI.color=new Color(.94f,.87f,.69f);GUI.Label(new Rect(17,10,24,24),"B");MapLine(new Vector2(24,27),new Vector2(24,50),GUI.color,2);MapLine(new Vector2(24,27),new Vector2(19,35),GUI.color,2);MapLine(new Vector2(24,27),new Vector2(29,35),GUI.color,2);int units=mapSpan>=768?100:mapSpan>=384?50:mapSpan>=192?25:10;float length=(float)(units/mapSpan*size);MapLine(new Vector2(20,size-20),new Vector2(20+length,size-20),GUI.color,2);GUI.Label(new Rect(20,size-43,90,24),units+" bước");GUI.color=previous;var moon=Content.Texture("map-ui/moon-phases.png");int phase=(Math.Max(1,State.day)-1)/2%4;if(moon)GUI.DrawTextureWithTexCoords(new Rect(size-34,8,24,24),moon,new Rect(phase*24f/moon.width,0,24f/moon.width,1));if(mapReveal!=null){float t=Time.unscaledTime-mapRevealStarted;if(t>=1)mapReveal=null;else if(t>=0&&Event.current.type==EventType.Repaint){double radius=t*60;var color=new Color(.5f,.83f,1,1-t);for(int i=0;i<48;i++){double a=i*Math.PI*2/48,b=(i+1)*Math.PI*2/48;MapLine(Point(mapReveal.x+Math.Cos(a)*radius,mapReveal.z+Math.Sin(a)*radius),Point(mapReveal.x+Math.Cos(b)*radius,mapReveal.z+Math.Sin(b)*radius),color,2);}}}GUI.EndClip();}
+  bool WalkingToPin=>travelAction=="map-pin"&&ClickTravelDestination.HasValue;
+  public bool WalkToTrackedPin(){
+   var pin=Discovery.Target;
+   if(pin==null||State.health<=0||OutsideUnavailable||!Discovery.Seen(pin.x,pin.z))return false;
+   BeginClickTravel(new MotionPoint(pin.x,World.Height((float)pin.x,(float)pin.z),pin.z),"map-pin");
+   travelNav.staged=true;
+   travelNav.waterAt=movementSurface.water;
+   var cells=new Dictionary<(int,int),bool>();
+   travelNav.explored=(x,z)=>{
+    var cell=((int)Math.Floor(x/8),(int)Math.Floor(z/8));
+    if(!cells.TryGetValue(cell,out bool known))cells[cell]=known=Discovery.Seen(x,z);
+    return known;
+   };
+   Panel=false;
+   Say("Đi tới "+pin.label+" · dùng phím di chuyển để dừng.");
+   return true;
+  }
   void DrawTrackedDestination(){
+   if(WalkingToPin&&GUILayout.Button("Dừng đi theo bản đồ"))CancelClickTravel();
    var target=Discovery.Target;
    if(target!=null){
     GUILayout.Label("Đang theo dõi · "+target.label,label);
     if(GUILayout.Button("Xem đích"))CenterMapAt(target.x,target.z);
-    if(GUILayout.Button("Xóa dấu chỉ đường"))Discovery.ClearTarget();
+    if(!OutsideUnavailable&&State.health>0&&Discovery.Seen(target.x,target.z)){
+     if(GUILayout.Button($"Đi tới đích · {WebMath.Hypot(target.x-Position.x,target.z-Position.z):0} bước"))WalkToTrackedPin();
+    }else GUILayout.Label("Cần khám phá điểm đến ngoài trời.");
+    if(GUILayout.Button("Xóa dấu chỉ đường")){
+     if(WalkingToPin)CancelClickTravel();
+     Discovery.ClearTarget();
+    }
    }
   }
   void DrawMapNavigation(){

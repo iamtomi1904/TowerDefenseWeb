@@ -1,4 +1,28 @@
 using System;using System.Collections.Generic;using System.Reflection;using UnityEngine;
 namespace Fixcel25D.Editor {public static class PointerTravelCheck {
+ public static void CheckAndBuild(){
+  var nav=new NavWorld{heightAt=(x,z)=>0,waterAt=(x,z)=>-1,blocked=(x,z,r)=>x>45-(r-.38)&&x<47+(r-.38)&&Math.Abs(z)<3+(r-.38),
+   explored=(x,z)=>Math.Abs(z)<8,staged=true};
+  var travel=new SourcePlayerTravel();
+  var pos=new MotionPoint(0,0,0);
+  travel.Begin(new MotionPoint(102,0,0));
+  bool arrived=false;
+  for(int i=0;i<1500;i++){
+   var step=travel.Step(.05,0,0,0,pos,"outside",nav,()=>0);
+   if(step.failed)throw new Exception("Map route failed");
+   if(step.arrived){arrived=true;break;}
+   pos.x+=step.x*.2;pos.z+=step.z*.2;
+   if(nav.blocked(pos.x,pos.z,.38)||!nav.explored(pos.x,pos.z))throw new Exception("Map route crossed obstacle");
+  }
+  if(!arrived||pos.x<99)throw new Exception("Long route incomplete");
+  travel.Begin(new MotionPoint(0,0,0));
+  travel.Step(.05,1,0,0,pos,"outside",nav);
+  if(travel.Destination.HasValue)throw new Exception("Manual cancellation");
+  nav.explored=(x,z)=>x>94&&Math.Abs(z)<4;
+  travel.Begin(new MotionPoint(0,0,0));
+  if(!travel.Step(.05,0,0,0,pos,"outside",nav,()=>0).failed)throw new Exception("Fog bypass");
+  Debug.Log("FIXCEL_MAP_WALK_PASSED");
+  ProjectSetup.Build();
+ }
  public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();game.PlaceMovement(0,0);var nodes=game.World.Data.resources;var placements=game.World.Data.placements;var a=new ResourceNode{id="chapter:pointer:a",item="wood",kind="nature_grass",tool="hand",space="outside",x=1,z=0,hits=3,count=1,days=1};var b=new ResourceNode{id="chapter:pointer:b",item="wood",kind="nature_grass",tool="hand",space="outside",x=2,z=0,hits=3,count=1,days=1};var far=new ResourceNode{id="chapter:pointer:far",item="wood",kind="nature_grass",tool="hand",space="outside",x=100,z=100,hits=3,count=1,days=1};game.World.Data.resources=new[]{a,b,far};var ps=new List<Placement>(placements);foreach(var n in game.World.Data.resources)ps.Add(new Placement{id=n.id,resource=n.id,kind=n.kind,x=n.x,y=(float)game.World.Terrain.Height(n.x,n.z),z=n.z});game.World.Data.placements=ps.ToArray();game.Held=null;float stamina=game.State.stamina;if(!game.SelectChapterPoint(new MotionPoint(2,0,0)))throw new Exception("Chapter pointed target missing");var states=(Dictionary<string,ResourceState>)typeof(PixelGame).GetField("resources",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(game);if(states.ContainsKey(a.id)||!states.TryGetValue(b.id,out var hit)||hit.hits!=1||game.State.stamina!=stamina-3)throw new Exception("Clicked resource replaced by player-nearest resource");var ray=new Ray(WorldCoordinates.ToUnity(new Vector3(2,40,0)),Vector3.down);if(!game.PickWorldRay(ray,out var picked)||picked.x!=2||picked.z!=0||Math.Abs(picked.y-Math.Max(game.World.Terrain.Height(2,0),game.World.Terrain.Water(2,0)))>1e-8)throw new Exception("Native terrain ray picker");if(!game.SelectChapterPoint(new MotionPoint(100,0,100))||!game.ClickTravelDestination.HasValue)throw new Exception("Far chapter click did not request approach");typeof(PixelGame).GetMethod("SteerClickTravel",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(game,new object[]{.05,.1,0d});if(game.ClickTravelDestination.HasValue)throw new Exception("Manual input did not cancel approach");game.World.Data.resources=nodes;game.World.Data.placements=placements;Debug.Log("FIXCEL_NATIVE_POINTER_TRAVEL_PASSED pointed-not-nearest terrain-ray far-approach manual-cancel");PreviewBuild.Run();}
 }}
