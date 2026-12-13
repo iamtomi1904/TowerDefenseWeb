@@ -82,7 +82,7 @@
 - Nội thất/vào nhà/hang/kho/nhà sở hữu đã có nhiều phần runtime; còn shell động cấp bốn, nhà công cộng/hang và các phần được liệt kê trong G06. Xây dựng/chăn nuôi mới vẫn đang tạm gác; phần nông trại đã nối theo các mục kế hoạch nhưng chưa tương đương đầy đủ.
 - Gameplay chiến đấu đã nối một phần: Slime rêu, Lươn Chúa, một số phép, cung với projectile/mesh bay, AI/săn động vật, câu cá và thao tác của một số landmark. Còn phần lớn mob/loài/boss, luật wildlife đầy đủ, kiểm tra trực tiếp cung/đạn và nghiệm thu UI/feedback; atlas hành động không đồng nghĩa mọi hành động đã có gameplay.
 - Đói/khát, buff/thức ăn, sửa đồ, fuel/nước chế tạo, recipe gate và một phần sức chứa/trang bị đã có runtime. Còn chuyển khóa recipe từ nhiệm vụ, luật sinh tồn/combat còn thiếu, phần UI và đối chiếu save/gameplay toàn bộ.
-- Lunar sap/relic đòi chỉ số/rune chưa chuyển nên vẫn khóa, không tự cho phép thu để vượt luật.
+- Nhựa liễu và bụi cổ vật dùng điều kiện Cân Bằng Mạch, Linh Lực, Bình Nguyệt và Ấn Nhãn theo từng loại. HUD hiển thị điều kiện ánh trăng còn thiếu khi đến gần. Bản đồ tính pha theo đêm trước lúc 00:00–05:59 và báo khung giờ thu nhựa liễu, cánh sen bạc. Xem PixelChapterHarvest.cs và SourceChapterHarvest.cs.
 
 ## Giới hạn bản đồ / hình ảnh
 

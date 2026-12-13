@@ -136,6 +136,7 @@ namespace Fixcel25D {
    GUI.Label(new Rect(22,87,w-16,21),"E/G Tương tác   R Nhặt   I Túi   C Chế tạo   M Bản đồ   F5 Lưu",hudText);
    if(!Application.isEditor)GUI.Label(new Rect(w-213,14,222,22),("F10 · "+DisplayLabel)+(Screen.fullScreen?"     F11 · Cửa sổ":"     F11 · Toàn màn hình"),hudText);
   }
+  string lunarPrompt;
   Placement promptTarget;
   float promptRefresh;
   Placement NearbyPrompt(){
@@ -143,6 +144,7 @@ namespace Fixcel25D {
    if(Event.current.type==EventType.Layout&&Time.unscaledTime>=promptRefresh){
     promptRefresh=Time.unscaledTime+.15f;
     promptTarget=World.Nearest(Position,6);
+    lunarPrompt=promptTarget==null?null:LunarHint(promptTarget);
    }
    return promptTarget;
   }
@@ -155,7 +157,12 @@ namespace Fixcel25D {
    GUILayout.EndArea();
    if(!Panel&&!OutsideUnavailable&&publicRanchView)publicRanchView.DrawNearbyName();
    DrawTargetBearing();DrawSpellAim();
-   DrawWildlifeForagePrompt();DrawTerrainForagePrompt();DrawFireflyPrompt();DrawGardenSoilControl();DrawFarmingControls();DrawStationPlacementStatus();DrawMemoryDream();DrawRootLampStatus();DrawRotBossHud();DrawGuardianHud();DrawCrystalCaveHint();DrawLakePrompt();DrawAlphaWolfPrompt();if(Time.time<messageUntil){GUILayout.BeginArea(new Rect(12,120,650,65),GUI.skin.box);GUILayout.Label(Message,label);GUILayout.EndArea();}var near=OutsideUnavailable?null:NearbyPrompt();if(near!=null){GUILayout.BeginArea(new Rect(Screen.width/2-180,Screen.height-115,360,30),GUI.skin.box);GUILayout.Label("E • "+(near.label??Catalog.Name(near.kind)));GUILayout.EndArea();}if(Indoors){GUILayout.BeginArea(new Rect(Screen.width/2-220,Screen.height-115,440,30),GUI.skin.box);GUILayout.Label(interiorDoor.label+(interiorDoor.profile=="cellar"?" · G gần cầu thang để trở lên":" · G ở vạch cửa để ra ngoài"));GUILayout.EndArea();}if(!Panel&&CurrentTutorial!=null){float tutorialWidth=Mathf.Min(343,Screen.width*.45f),tutorialY=Screen.width<850?150:12;GUILayout.BeginArea(new Rect(Screen.width-tutorialWidth-12,tutorialY,tutorialWidth,160),GUI.skin.box);GUILayout.Label(CurrentTutorial.title);GUILayout.Label(CurrentTutorial.text,label);if(GUILayout.Button("Đã hiểu · bước tiếp"))AcknowledgeTutorialStep();GUILayout.EndArea();}DrawConsumableStatus();DrawFogWarning();DrawFishingControls();if(Panel){
+   DrawWildlifeForagePrompt();DrawTerrainForagePrompt();DrawFireflyPrompt();DrawGardenSoilControl();DrawFarmingControls();DrawStationPlacementStatus();DrawMemoryDream();DrawRootLampStatus();DrawRotBossHud();DrawGuardianHud();DrawCrystalCaveHint();DrawLakePrompt();DrawAlphaWolfPrompt();if(Time.time<messageUntil){GUILayout.BeginArea(new Rect(12,120,650,65),GUI.skin.box);GUILayout.Label(Message,label);GUILayout.EndArea();}var near=OutsideUnavailable?null:NearbyPrompt();if(near!=null){float pw=Mathf.Min(Screen.width-24,lunarPrompt==null?360:530);
+    float ph=lunarPrompt==null?30:74;
+    GUILayout.BeginArea(new Rect((Screen.width-pw)/2,Screen.height-85-ph,pw,ph),GUI.skin.box);
+    GUILayout.Label("E • "+(near.label??Catalog.Name(near.kind)));
+    if(lunarPrompt!=null)GUILayout.Label(lunarPrompt,label);
+    GUILayout.EndArea();}if(Indoors){GUILayout.BeginArea(new Rect(Screen.width/2-220,Screen.height-115,440,30),GUI.skin.box);GUILayout.Label(interiorDoor.label+(interiorDoor.profile=="cellar"?" · G gần cầu thang để trở lên":" · G ở vạch cửa để ra ngoài"));GUILayout.EndArea();}if(!Panel&&CurrentTutorial!=null){float tutorialWidth=Mathf.Min(343,Screen.width*.45f),tutorialY=Screen.width<850?150:12;GUILayout.BeginArea(new Rect(Screen.width-tutorialWidth-12,tutorialY,tutorialWidth,160),GUI.skin.box);GUILayout.Label(CurrentTutorial.title);GUILayout.Label(CurrentTutorial.text,label);if(GUILayout.Button("Đã hiểu · bước tiếp"))AcknowledgeTutorialStep();GUILayout.EndArea();}DrawConsumableStatus();DrawFogWarning();DrawFishingControls();if(Panel){
     if(Tab==WheelTab)DrawRuneWheel();else DrawPanel();
    }
    editingField=Panel&&GUI.GetNameOfFocusedControl()=="AdventureText";

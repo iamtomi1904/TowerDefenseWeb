@@ -3,7 +3,19 @@ namespace Fixcel25D {
  public sealed class LunarHarvestContext {public bool hasMoonVial,hasSight;public double balance,mana;}
  public sealed class ChapterHarvestResult {public bool attempted,done,wear;public string text;public Ingredient[] drops;}
  public static class SourceLunarHarvest {
- static int Phase(int day,double hour)=>(Math.Max(1,Math.Max(0,day-(hour<6?1:0)))-1)/2%4;
+ public static int NextFullWindow(int day,double hour){
+  // The window after midnight belongs to the preceding evening.
+  if(hour<2&&Phase(day,hour)==3)return day-1;
+  for(int i=0;i<8&&Phase(day,22)!=3&&day<int.MaxValue;i++)day++;
+  return day;
+ }
+ public static string Calendar(int day,double hour){
+  string phase=Phase(day,hour) switch{0=>"Không trăng",1=>"Trăng non",2=>"Trăng khuyết",_=>"Trăng tròn"};
+  int evening=NextFullWindow(day,hour);
+  bool open=evening<day||evening==day&&hour>=22;
+  return phase+" · Sen bạc và nhựa liễu"+(open?" đang thu được đến 02:00.":" · 22:00 ngày "+evening+" đến 02:00 ngày "+(evening+1)+".");
+ }
+ public static int Phase(int day,double hour)=>(Math.Max(1,Math.Max(0,day-(hour<6?1:0)))-1)/2%4;
  public static string Block(string item,int day,double hour,string tool,LunarHarvestContext c){if(!(hour>=19||hour<5))return "Nguyên liệu ánh trăng chỉ thu được lúc 19:00–05:00.";if(item=="moon_blossom"){if(!(hour>=20||hour<4))return "Hoa Ánh Trăng chỉ mở cánh từ 20:00–04:00.";if(Phase(day,hour)==0)return "Đêm không trăng, hoa chưa tích đủ ánh sáng.";}if((item=="moon_blossom"||item=="moon_grass_fiber")&&tool!="moon_sickle")return "Cần cầm Liềm Nguyệt để cắt nhẹ, không nhổ rễ.";if(item=="white_pear"&&!string.IsNullOrEmpty(tool)&&(tool.Contains("axe")||tool.Contains("pick")||tool.Contains("sword")))return "Cất dụng cụ chặt/đập; rung nhẹ cây ba lần để hái Lê Trắng.";if(item=="moon_willow_sap"||item=="silver_lotus_petal"){if(!(hour>=22||hour<2)||Phase(day,hour)!=3)return "Chỉ thu lúc 22:00–02:00 trong đêm trăng tròn.";if(!c.hasMoonVial)return "Cần Bình Nguyệt đã chế tạo để giữ nguyên linh tính.";}if(item=="moon_willow_sap"){if(c.balance<20)return "Cân Bằng Mạch cần đạt 20; không khoét thân cây.";if(c.mana<4)return "Cần 4 Linh Lực để hứng nhựa mà không làm tổn thương liễu.";}if(item=="moon_relic_dust"&&!c.hasSight)return "Cần học Ấn Nhãn để nhận ra bụi bạc trên đá rời; không đập di tích.";if(item=="moon_stone"&&tool!="iron_pick"&&tool!="steel_pick")return "Cần cầm cuốc sắt để khai thác Đá Ánh Trăng.";return null;}
  public static bool Surface(ResourceNode n,double bed,double water)=>n.item=="silver_lotus_petal"?bed<water-.1:bed>water+.15;
  }
