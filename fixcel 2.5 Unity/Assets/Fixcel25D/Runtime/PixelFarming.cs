@@ -67,8 +67,8 @@ namespace Fixcel25D {public partial class PixelGame {
  public string InspectWork(MotionPoint point,out string heading,out float progress){
   progress=-1;heading=null;
   if(OutsideUnavailable||State.health<=0)return null;
-  foreach(var p in Construction.Projects){
-   if(!OverWork(point,p.kind,p.rotation,p.x,p.y,p.z,.4))continue;
+  var p=ProjectAt(point);
+  if(p!=null){
    heading=Construction.Definition(p.kind)?.name??"Công trình";
    if(p.phase>=p.phases.Length){progress=1;return "Chờ hoàn tất";}
    int total=0,missing=0;
@@ -82,7 +82,7 @@ namespace Fixcel25D {public partial class PixelGame {
    progress=total==0?1:Mathf.Clamp01((total-missing)/(float)total);
    string phase=p.phase==0?"Móng":p.phase==1?"Khung":"Mái";
    return $"{phase} · đợt {p.phase+1}/{p.phases.Length} · Vật liệu {total-missing}/{total}\n"+
-    (missing>0?"Còn thiếu "+needs:$"Đủ vật liệu · xây {p.work:0.0}/3 giây")+"\nT · Lãnh địa";
+    (missing>0?"Còn thiếu "+needs:$"Đủ vật liệu · xây {p.work:0.0}/3 giây")+"\nB · Xem công trình này";
   }
   string pen=InspectPen(point,PrivateRanch,false,out heading);
   return pen??InspectPen(point,PublicEconomy?.Ranch,true,out heading);

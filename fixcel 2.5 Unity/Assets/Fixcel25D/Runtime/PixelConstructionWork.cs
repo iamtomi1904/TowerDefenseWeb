@@ -37,7 +37,9 @@ namespace Fixcel25D {public partial class PixelGame {
   if(complete){if(upgrade>0)CompleteHouseUpgrade(home,upgrade);else if(p.kind=="house")CompleteBuiltHome(p);else {string key="structure-project-"+p.id.Substring(8);Craft.Stations.Add(new PlacedStation{id=key,uid=key,kind=p.kind,x=(float)p.x,y=(float)p.y,z=(float)p.z,rotation=p.rotation});}Construction.Projects.Remove(p);if(p.kind=="villager_home")RefreshResidentHousing();PresentPlacedPillars();}
   PresentConstruction();if(complete||p.phase!=phase)Save();return complete?upgrade>0?"Đã nâng nhà · nội thất và rương được giữ nguyên.":"Công trình đã hoàn thành.":"";
  }
- void TickConstructionHold(){if(heldConstruction==null)return;if(!Panel||!(Tab=="Công trường"||(Tab=="Lãnh địa"&&realmPage==2))||!Input.GetMouseButton(0)){heldConstruction=null;Save();return;}double now=Time.realtimeSinceStartupAsDouble;if(now-constructionHoldTime<.1)return;constructionHoldTime=now;var p=Construction.Projects.Find(p=>p.id==heldConstruction);int phase=p?.phase??-1;string text=WorkConstruction(heldConstruction,.1);if(text.Length>0||p==null||p.phase!=phase){heldConstruction=null;if(text.Length>0)Say(text);Save();}}
+ void TickConstructionHold(){
+  if(!Panel||!(Tab=="Công trường"||(Tab=="Lãnh địa"&&realmPage==2)))removalCandidate=null;
+  if(heldConstruction==null)return;if(!Panel||!(Tab=="Công trường"||(Tab=="Lãnh địa"&&realmPage==2))||!Input.GetMouseButton(0)){heldConstruction=null;Save();return;}double now=Time.realtimeSinceStartupAsDouble;if(now-constructionHoldTime<.1)return;constructionHoldTime=now;var p=Construction.Projects.Find(p=>p.id==heldConstruction);int phase=p?.phase??-1;string text=WorkConstruction(heldConstruction,.1);if(text.Length>0||p==null||p.phase!=phase){heldConstruction=null;if(text.Length>0)Say(text);Save();}}
  void DrawConstructionWorkButton(ConstructionProject p){bool was=GUI.enabled;GUI.enabled=was&&ReachConstruction(p)&&Construction.Needed(p).Length==0;if(GUILayout.RepeatButton(heldConstruction==p.id?"Đang thi công…":"Giữ để thi công")&&heldConstruction!=p.id){heldConstruction=p.id;constructionHoldTime=Time.realtimeSinceStartupAsDouble;}GUI.enabled=was;}
  }}
 

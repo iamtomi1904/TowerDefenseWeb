@@ -96,9 +96,13 @@ namespace Fixcel25D {
   const string WheelTab="Vòng Ấn Văn";
   void ToggleAdventurePanel(string tab){
    waitingForRune=false;
+   bool fromWorld=!Panel;
    Panel=!(Panel&&Tab==tab);
    Tab=tab;scroll=Vector2.zero;EndFitting();
    if(!Panel)return;
+   if(tab=="Công trường"){
+    FocusConstruction(fromWorld&&!OutsideUnavailable&&PointerTerrain(out var cursor)?ProjectAt(cursor):null);
+   }
    if(tab=="Túi")MarkTutorialProgress("bag");
    if(tab=="Bản đồ"){CenterExpeditionMap();BeginMapWaystoneReveal();}
   }
