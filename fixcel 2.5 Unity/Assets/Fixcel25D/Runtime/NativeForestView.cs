@@ -62,6 +62,18 @@ namespace Fixcel25D
             m.SetFloat("_Cutoff", (float)visual.alphaTest); m.SetInt("_ZWrite", 1);
             materials[visual.id] = m; return m;
         }
+        // Ground cover uses every generated prop, including those hidden by gameplay.
+        internal bool HasGroundProp(Vector2Int key,double x,double z)
+        {
+            if(!chunks.TryGetValue(key,out var chunk))
+                throw new InvalidOperationException("Stream forest before terrain "+key);
+            foreach(var prop in chunk.props)
+            {
+                double dx=prop.x-x,dz=prop.z-z,r=Math.Max(.75,prop.spacing*.3);
+                if(dx*dx+dz*dz<r*r)return true;
+            }
+            return false;
+        }
         public void Stream(Vector3 webPosition, HashSet<string> hidden, bool force = false, int radius = 2)
         {
             var center = new Vector2Int(Mathf.FloorToInt(webPosition.x / ChunkSize), Mathf.FloorToInt(webPosition.z / ChunkSize));

@@ -57,6 +57,24 @@ namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
    Array.Sort(times);
    Debug.Log($"FIXCEL_BENCH site={site} lite={PixelPresentation.Lite} resolution={target.width}x{target.height} panel={game.Panel} fps={times.Length/elapsed:F1} renderMedianMs={times[15]:F1} renderP95Ms={times[28]:F1} rgb={ColorUtility.ToHtmlStringRGB(pixel.GetPixel(0,0))}");
   }
+  // Sweep over two terrain boundaries and back, independent of input and monitor refresh.
+  var origin=game.Position;
+  int reusedBefore=game.World.TerrainReuseCount;
+  var route=new double[360];
+  double routeStart=Time.realtimeSinceStartupAsDouble,lastFrame=routeStart;
+  for(int i=0;i<route.Length;i++){
+   float offset=Mathf.Min(i+1,route.Length-1-i)*.35f;
+   game.PlaceMovement(origin.x+offset,origin.z);
+   yield return null;
+   camera.Render();
+   if(i==route.Length-1)ReadCenter();
+   double now=Time.realtimeSinceStartupAsDouble;
+   route[i]=(now-lastFrame)*1000;
+   lastFrame=now;
+  }
+  Array.Sort(route);
+  int reused=game.World.TerrainReuseCount-reusedBefore;
+  Debug.Log($"FIXCEL_BENCH_ROUTE fps={route.Length/(lastFrame-routeStart):F1} p95Ms={route[341]:F1} worstMs={route[359]:F1} reused={reused} slow={Array.FindAll(route,ms=>ms>50).Length}");
   camera.targetTexture=null;
   target.Release();
   Destroy(target);
