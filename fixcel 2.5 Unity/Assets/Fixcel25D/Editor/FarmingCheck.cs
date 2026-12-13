@@ -28,6 +28,22 @@ namespace Fixcel25D.Editor {public static class FarmingCheck {
   if(!g.PlotAdvice(b).Contains("Đất khô"))throw new Exception("Dry plot");
   b.growth=1;
   if(!g.PlotAdvice(b).Contains("Đã chín"))throw new Exception("Ripe plot");
+  var site=new ConstructionProject{id="test",kind="large_barn",rotation=1,x=pos.x,y=pos.y,z=pos.z,
+   phases=new[]{new ConstructionPhase{items=new[]{new Ingredient{id="wood",count=4}}}},
+   delivered=new[]{new Ingredient{id="wood",count=1}}};
+  g.Construction.Projects.Add(site);
+  var point=new MotionPoint(pos.x,pos.y,pos.z);
+  string info=g.InspectWork(point,out _,out float progress);
+  if(info==null||!info.Contains("1/4")||progress!=.25f)throw new Exception("Construction materials "+info);
+  g.Construction.Projects.Remove(site);
+  var pen=new RanchPenState{id="test-pen",kind="large_barn",x=pos.x,y=pos.y,z=pos.z,manure=2};
+  g.PrivateRanch.Pens.Add(pen);
+  info=g.InspectWork(point,out _,out _);
+  if(info==null||!info.Contains("2 phân chuồng"))throw new Exception("Pen inspection");
+  point.y+=2;
+  if(g.InspectWork(point,out _,out _)!=null)throw new Exception("Work on wrong elevation");
+  g.PrivateRanch.Pens.Remove(pen);
+  Debug.Log("FIXCEL_WORK_INSPECTION_PASSED");
   Debug.Log("FIXCEL_TARGET_FARM_PASSED");
   ProjectSetup.Build();
  }

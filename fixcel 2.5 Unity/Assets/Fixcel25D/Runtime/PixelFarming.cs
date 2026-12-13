@@ -57,14 +57,84 @@ namespace Fixcel25D {public partial class PixelGame {
   if(plot.water<=.15)return "Đất khô · cây đang dừng lớn";
   return (plot.water<=.5?"Chậm · ":"")+"Còn ~"+Math.Ceiling(Farm.Remaining(plot)/50d)+" giờ khi đủ điều kiện";
  }
+ readonly System.Collections.Generic.Dictionary<(string,int),BuildingFootprint> inspectionSizes=new();
+ bool OverWork(MotionPoint point,string kind,int rotation,double x,double y,double z,double margin){
+  if(Math.Abs(point.y-y)>=1)return false;
+  if(!inspectionSizes.TryGetValue((kind,rotation),out var size))
+   inspectionSizes[(kind,rotation)]=size=SourceBuildingFootprints.Get(kind,rotation);
+  return WebMath.Hypot(Math.Max(0,Math.Abs(point.x-x)-size.width/2),Math.Max(0,Math.Abs(point.z-z)-size.depth/2))<margin;
+ }
+ public string InspectWork(MotionPoint point,out string heading,out float progress){
+  progress=-1;heading=null;
+  if(OutsideUnavailable||State.health<=0)return null;
+  foreach(var p in Construction.Projects){
+   if(!OverWork(point,p.kind,p.rotation,p.x,p.y,p.z,.4))continue;
+   heading=Construction.Definition(p.kind)?.name??"Công trình";
+   if(p.phase>=p.phases.Length){progress=1;return "Chờ hoàn tất";}
+   int total=0,missing=0;
+   foreach(var row in p.phases[p.phase].items)total+=row.count;
+   string needs="";
+   foreach(var row in Construction.Needed(p)){
+    if(row.count<=0)continue;
+    missing+=row.count;
+    needs+=(needs.Length==0?"":", ")+row.count+" "+Catalog.Name(row.id);
+   }
+   progress=total==0?1:Mathf.Clamp01((total-missing)/(float)total);
+   string phase=p.phase==0?"Móng":p.phase==1?"Khung":"Mái";
+   return $"{phase} · đợt {p.phase+1}/{p.phases.Length} · Vật liệu {total-missing}/{total}\n"+
+    (missing>0?"Còn thiếu "+needs:$"Đủ vật liệu · xây {p.work:0.0}/3 giây")+"\nT · Lãnh địa";
+  }
+  string pen=InspectPen(point,PrivateRanch,false,out heading);
+  return pen??InspectPen(point,PublicEconomy?.Ranch,true,out heading);
+ }
+ string InspectPen(MotionPoint point,SourceRanchProduction herd,bool shared,out string heading){
+  heading=null;
+  if(herd==null)return null;
+  foreach(var p in herd.Pens){
+   if(!OverWork(point,p.kind,p.rotation,p.x,p.y,p.z,.3))continue;
+   heading=p.kind=="large_barn"?"Chuồng lớn":p.kind=="small_hutch"?"Chuồng thú nhỏ":"Chuồng gia cầm";
+   if(shared)heading+=" · Bến Lau";
+   int n=0;double food=0,water=0,bond=0;
+   foreach(var a in herd.Animals)if(a.pen==p.id){n++;food+=a.hunger;water+=a.thirst;bond+=a.friendship;}
+   string text=$"{n}/{herd.Capacity(p)} vật nuôi · "+(p.gateClosed?"Cổng đóng":"Cổng mở")+
+    $"\nMáng · {p.food} thức ăn · {p.water} nước";
+   if(n>0)text+=$"\nTB · No {food/n:0} · Nước {water/n:0} · Thân thiện {bond/n:0}";
+   string goods="";
+   foreach(var item in p.products??Array.Empty<ItemStack>())if(item.count>0)
+    goods+=(goods.Length==0?"":", ")+item.count+" "+Catalog.Name(item.id);
+   text+=goods.Length==0?"\nChưa có sản phẩm chờ thu":"\nChờ thu · "+goods;
+   if(p.manure>0)text+="\n"+p.manure+" phân chuồng";
+   return text;
+  }
+  return null;
+ }
+ GUIStyle workBody;
+ void DrawWorkCard(Vector2 mouse,string heading,string text,float progress){
+  workBody??=new GUIStyle(hudText){wordWrap=true};
+  const float width=280;
+  float height=workBody.CalcHeight(new GUIContent(text),width-20)+40;
+  float left=Mathf.Clamp(mouse.x+width+18>Screen.width?mouse.x-width-14:mouse.x+14,4,Screen.width-width-4);
+  float top=Mathf.Clamp(mouse.y-height-8,4,Screen.height-height-4);
+  var gold=new Color32(236,195,113,255);
+  HudFill(new Rect(left,top,width,height),new Color(.035f,.105f,.095f,.97f));
+  HudFill(new Rect(left,top,width,2),gold);
+  GUI.Label(new Rect(left+10,top+4,width-20,22),heading,hudHeading);
+  GUI.Label(new Rect(left+10,top+26,width-20,height-38),text,workBody);
+  if(progress>=0){
+   HudFill(new Rect(left+10,top+height-9,width-20,4),new Color(.18f,.26f,.24f));
+   HudFill(new Rect(left+10,top+height-9,(width-20)*progress,4),gold);
+  }
+ }
  void DrawGardenInspection(){
-  if(!farming||Event.current.type!=EventType.Repaint||hudText==null||FarmingControlsUnderPointer())return;
+  if(StationAiming||Event.current.type!=EventType.Repaint||hudText==null||FarmingControlsUnderPointer())return;
   var mouse=Event.current.mousePosition;
   if(mouse.x<0||mouse.x>=Screen.width||mouse.y<0||mouse.y>=Screen.height||!PointerTerrain(out var point))return;
+  var report=InspectWork(point,out var heading,out float progress);
+  if(report!=null){DrawWorkCard(mouse,heading,report,progress);return;}
   var plot=Farm.At(point.x,point.z);
   bool shared=plot==null;
   if(shared)plot=PublicEconomy?.Work?.Farm?.At(point.x,point.z);
-  if(plot==null)return;
+  if(plot==null||Math.Abs(plot.y-point.y)>=1)return;
   const float w=256,h=108;
   float x=mouse.x+w+22<Screen.width-255?mouse.x+16:mouse.x-w-16;
   x=Mathf.Clamp(x,4,Screen.width-w-4);
