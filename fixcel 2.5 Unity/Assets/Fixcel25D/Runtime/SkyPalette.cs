@@ -10,6 +10,7 @@ namespace Fixcel25D {
  }
  public sealed class WorldClock {
   public const double DaySeconds=1200;
+  public static float ValidRate(float value)=>value==.5f||value==2f?value:1f;
   double elapsed;
   public WorldClock(int day,double hour){elapsed=((Math.Max(1,day)-1)*24+hour-8)/24*DaySeconds;}
   public static WorldClock Restore(WorldSave save){var clock=new WorldClock(save.day,save.hour);if(!double.IsNaN(save.elapsed)&&!double.IsInfinity(save.elapsed)&&save.elapsed>=0&&save.elapsed<=1e10){double hours=8+save.elapsed/DaySeconds*24;if(1+(int)Math.Floor(hours/24)==save.day&&Math.Abs(hours%24-save.hour)<.00001)clock.elapsed=save.elapsed;}return clock;}

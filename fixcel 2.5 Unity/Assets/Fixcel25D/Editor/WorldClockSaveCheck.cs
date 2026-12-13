@@ -1,6 +1,25 @@
 using System;using System.IO;using UnityEngine;
 namespace Fixcel25D.Editor {public static class WorldClockSaveCheck {
  static void Need(bool ok,string message){if(!ok)throw new Exception(message);}
+ public static void CheckAndBuild(){
+  Run();
+  Need(WorldClock.ValidRate(float.NaN)==1&&WorldClock.ValidRate(4)==1,"Invalid speed");
+  var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+  var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+  var clock=(WorldClock)typeof(PixelGame).GetField("clock",flags).GetValue(g);
+  var rate=typeof(PixelGame).GetField("dayRate",flags);
+  var advance=typeof(PixelGame).GetMethod("AdvanceWorldTime",flags);
+  foreach(float speed in new[]{.5f,1f,2f}){
+   clock.SetTime(12,23.5);
+   rate.SetValue(g,WorldClock.ValidRate(speed));
+   advance.Invoke(g,new object[]{50d/speed});
+   Need(g.State.day==13&&Math.Abs(g.State.hour-.5)<.0001,"Midnight at "+speed);
+   var save=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(g.State));
+   Need(Math.Abs(WorldClock.Restore(save).Elapsed-clock.Elapsed)<1e-8,"Rate changed save");
+  }
+  Debug.Log("FIXCEL_DAY_RATE_PASSED");
+  ProjectSetup.Build();
+ }
  public static void Run(){
   int cases=0;double max=0;
   foreach(double start in new[]{0,.016666667,799.99999,800,1199.9,12345.678901,999999.123456}){

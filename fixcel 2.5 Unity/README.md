@@ -37,6 +37,8 @@ Project không yêu cầu gói trả phí. Dùng Unity Personal nếu tài chín
 
 ## Điều khiển
 
+Trong menu chính hoặc tab Menu, chọn nhịp ngày đêm 40, 20 (mặc định) hoặc 10 phút mỗi ngày. Thiết lập dùng chung trên máy. Đồng hồ, mùa vụ, kho thực phẩm và lịch làm việc theo nhịp này. Chế tạo, thể lực và thời gian hồi chiêu giữ nhịp chơi bình thường.
+
 WASD/mũi tên: di chuyển; Shift: chạy; Space: nhảy; vào nước sâu: bơi; E/G: tương tác; chuột trái: thu thập/animation công cụ; X khi di chuyển: né (20 thể lực, 0,22 giây, hồi 3 giây); I: túi; C: chế tạo; M: địa danh; 1–9: hotbar; K: nhật ký; B: công trường; F: uống nước; Q: đổi công cụ/vũ khí; giữ Z 0,25 giây: ghép hai ấn; chạm Z: dùng lại phép gần nhất (Cầu Rễ mở xem trước; di chuột xoay/đổi chiều dài, chuột trái xác nhận, Esc/chuột phải hủy); F5: lưu; Esc: menu. Con lăn: zoom, không xoay góc nhìn.
 
 Trong **Mode test 999**, nhấn M → **Toàn rừng · xem thử** để xem bản đồ toàn cảnh của seed hiện tại; khung được tính từ bounds trong `maps.json`, không cập nhật khám phá hoặc ghi bản lưu.
