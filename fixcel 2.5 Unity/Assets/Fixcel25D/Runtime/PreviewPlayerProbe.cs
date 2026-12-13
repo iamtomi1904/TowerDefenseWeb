@@ -20,8 +20,7 @@ namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
   var pixel=new Texture2D(1,1,TextureFormat.RGBA32,false);
   camera.enabled=false;
   camera.targetTexture=target;
-  void Render(){
-   camera.Render();
+  void ReadCenter(){
    var old=RenderTexture.active;
    RenderTexture.active=target;
    pixel.ReadPixels(new Rect(target.width/2,target.height/2,1,1),0,0,false);
@@ -29,12 +28,28 @@ namespace Fixcel25D{public sealed class PreviewPlayerProbe:MonoBehaviour{
   }
   foreach(string site in new[]{"spawn","L03","L04"}){
    if(site!="spawn")game.Teleport(Array.Find(game.World.Sites,s=>s.code==site));
-   for(int i=0;i<8;i++){Render();yield return null;}
+   for(int i=0;i<8;i++){camera.Render();yield return null;}
+   ReadCenter();
+   // Render every frame, synchronize once at the end instead of stalling the GPU per frame.
+   const int frames=90;
+   var intervals=new double[frames];
+   double first=Time.realtimeSinceStartupAsDouble,previous=first;
+   for(int i=0;i<frames;i++){
+    camera.Render();
+    yield return null;
+    if(i==frames-1)ReadCenter();
+    double now=Time.realtimeSinceStartupAsDouble;
+    intervals[i]=(now-previous)*1000;
+    previous=now;
+   }
+   Array.Sort(intervals);
+   Debug.Log($"FIXCEL_BENCH_STREAM site={site} fps={frames/(previous-first):F1} medianMs={intervals[45]:F1} p95Ms={intervals[85]:F1}");
    var times=new double[30];
    double start=Time.realtimeSinceStartupAsDouble;
    for(int i=0;i<times.Length;i++){
     double before=Time.realtimeSinceStartupAsDouble;
-    Render();
+    camera.Render();
+    ReadCenter();
     times[i]=(Time.realtimeSinceStartupAsDouble-before)*1000;
     yield return null;
    }

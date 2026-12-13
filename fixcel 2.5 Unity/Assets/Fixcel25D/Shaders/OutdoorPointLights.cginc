@@ -6,7 +6,9 @@ int _FixcelTowerRelicPointCount;float4 _FixcelTowerRelicPointPosition[3],_Fixcel
 int _FixcelOutdoorPointCount;float4 _FixcelOutdoorPointPosition[3],_FixcelOutdoorPointColor[3];
 int _FixcelStationPointCount;float4 _FixcelStationPointPosition[8],_FixcelStationPointColor[8];
 float _FixcelSpellLightActive;float4 _FixcelSpellLightPosition,_FixcelSpellLightColor;
-float SourcePointAttenuation(float distance,float cutoff,float decay){float falloff=1./max(pow(distance,decay),.01);if(cutoff>0){float d=distance/cutoff;float window=saturate(1.-d*d*d*d);falloff*=window*window;}return falloff;}
+float SourcePointAttenuation(float distance,float cutoff,float decay){
+ [branch] if(cutoff>0 && distance>=cutoff)return 0.;
+ float falloff=1./max(decay==2.?distance*distance:pow(distance,decay),.01);if(cutoff>0){float d=distance/cutoff;float window=saturate(1.-d*d*d*d);falloff*=window*window;}return falloff;}
 float _FixcelInteriorPointCount;
 float4 _FixcelInteriorPointPosition[8],_FixcelInteriorPointColor[8];
 float3 SourceInteriorLambert(float3 world,float3 normal){float3 result=0;[unroll]for(int j=0;j<8;j++){if(j>=_FixcelInteriorPointCount)break;float3 delta=_FixcelInteriorPointPosition[j].xyz-world;float d=length(delta);result+=saturate(dot(normal,delta/max(d,1e-10)))*_FixcelInteriorPointColor[j].rgb*SourcePointAttenuation(d,_FixcelInteriorPointPosition[j].w,_FixcelInteriorPointColor[j].w);}return result*.3183098861837907;}

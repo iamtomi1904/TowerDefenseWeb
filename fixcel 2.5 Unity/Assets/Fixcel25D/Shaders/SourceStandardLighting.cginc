@@ -28,6 +28,10 @@ float3 SourceStandardLighting(float3 diffuse,float roughness,float metalness,flo
  PhysicalMaterial material=SourceStandardMaterial(diffuse,roughness,metalness,normal,view);
  float3 color=SourceStandardSingleLight(material,normal,view,_FixcelSunDirection,lerp(_FixcelSunColor*_FixcelSunIntensity,_FixcelFillColor*_FixcelFillIntensity,fill))*lerp(1,saturate(sunShadow),1-step(.5,fill));
  float3 hemi=lerp(_FixcelHemiGround,_FixcelHemiSky,normal.y*.5+.5)*_FixcelHemiIntensity;color+=SourceStandardIndirect(material,normal,view,hemi);
+ // Uniform branch avoids evaluating local light arrays in unlit areas.
+ [branch] if(_FixcelOutdoorPointCount>0 || _FixcelLakeFillActive>.5 || _FixcelInteriorPointCount>0 ||
+             _FixcelStationPointCount>0 || _FixcelSpellLightActive>.5 || _FixcelBeaconLightActive>.5 ||
+             _FixcelTowerRelicPointCount>0){
  [unroll]for(int i=0;i<3;i++){if(i>=_FixcelOutdoorPointCount)break;float3 delta=_FixcelOutdoorPointPosition[i].xyz-world;float d=length(delta);float3 lightColor=_FixcelOutdoorPointColor[i].rgb*SourcePointAttenuation(d,_FixcelOutdoorPointPosition[i].w,_FixcelOutdoorPointColor[i].w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
  if(_FixcelLakeFillActive>.5){float3 delta=_FixcelLakeFillPosition.xyz-world;float d=length(delta);float3 lightColor=_FixcelLakeFillColor.rgb*SourcePointAttenuation(d,_FixcelLakeFillPosition.w,_FixcelLakeFillColor.w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
  [unroll]for(int j=0;j<8;j++){if(j>=_FixcelInteriorPointCount)break;float3 delta=_FixcelInteriorPointPosition[j].xyz-world;float d=length(delta);float3 lightColor=_FixcelInteriorPointColor[j].rgb*SourcePointAttenuation(d,_FixcelInteriorPointPosition[j].w,_FixcelInteriorPointColor[j].w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
@@ -35,6 +39,7 @@ float3 SourceStandardLighting(float3 diffuse,float roughness,float metalness,flo
  if(_FixcelSpellLightActive>.5){float3 delta=_FixcelSpellLightPosition.xyz-world;float d=length(delta);float3 lightColor=_FixcelSpellLightColor.rgb*SourcePointAttenuation(d,_FixcelSpellLightPosition.w,_FixcelSpellLightColor.w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
  if(_FixcelBeaconLightActive>.5&&fill<.5){float3 delta=_FixcelBeaconLightPosition.xyz-world;float d=length(delta);float3 lightColor=_FixcelBeaconLightColor.rgb*SourcePointAttenuation(d,_FixcelBeaconLightPosition.w,_FixcelBeaconLightColor.w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
  [unroll]for(int r=0;r<3;r++){if(r>=_FixcelTowerRelicPointCount)break;float3 delta=_FixcelTowerRelicPointPosition[r].xyz-world;float d=length(delta);float3 lightColor=_FixcelTowerRelicPointColor[r].rgb*SourcePointAttenuation(d,_FixcelTowerRelicPointPosition[r].w,_FixcelTowerRelicPointColor[r].w);color+=SourceStandardSingleLight(material,normal,view,delta/max(d,1e-10),lightColor);}
+ }
  // Stylized moonlight fill: retain color readability without washing out authored emissive landmarks.
  color+=material.diffuseContribution*(saturate(_FixcelNight)*.68);
  return color;
