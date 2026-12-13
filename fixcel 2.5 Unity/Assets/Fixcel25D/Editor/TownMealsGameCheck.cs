@@ -13,12 +13,30 @@ namespace Fixcel25D.Editor{public static class TownMealsGameCheck{public static 
    typeof(PixelGame).GetMethod("AdvanceSleepingVillage",flags).Invoke(g,new object[]{start,hour,dawn});
    if(g.State.day!=dawn||g.State.hour!=6)throw new Exception("Wake time");
   }
+  var exposed=new PlacedStation{kind="workbench",uid="sleep-outside"};
+  var sheltered=new PlacedStation{kind="workbench",room="test",uid="sleep-inside"};
+  var path=new PlacedStation{kind="stone_path",uid="sleep-path"};
+  var worn=new PlacedStation{kind="workbench",uid="sleep-worn",condition=11};
+  g.Craft.Stations.AddRange(new[]{exposed,sheltered,path,worn});
+  g.State.weather="rain";
   Sleep(1,17.75,2);
+  if(exposed.condition!=98||exposed.weatherWearDay!=1||worn.condition!=10||sheltered.condition!=100||path.condition!=100)
+   throw new Exception("Rain wear during sleep");
   if(g.Settlement.Meals.State.lastDay!=1||g.Settlement.Meals.State.fed!=2)throw new Exception("Skipped dinner");
   int stock=g.Settlement.Stored("wheat_bread");
   Sleep(2,5.5,2);
   if(g.Settlement.Stored("wheat_bread")!=stock)throw new Exception("Duplicate dinner");
+  if(exposed.condition!=98)throw new Exception("Premature dawn wear");
+  g.State.weather="snow";
+  g.TickPublicEconomy(.01);
+  g.TickPublicEconomy(.01);
+  if(exposed.condition!=96||exposed.weatherWearDay!=2)throw new Exception("Snow wear at dawn");
   Sleep(2,6,3);
+  if(exposed.condition!=96||worn.condition!=10)throw new Exception("Duplicate snow wear");
+  g.State.weather="clear";
+  g.TickPublicEconomy(.01);
+  if(exposed.condition!=96)throw new Exception("Clear sky wear");
+  Debug.Log("FIXCEL_SLEEP_WEATHER_PASSED");
   if(g.Settlement.Meals.State.lastDay!=2)throw new Exception("Full day rest");
   Debug.Log("FIXCEL_SLEEP_MEALS_PASSED");
   ProjectSetup.Build();

@@ -34,7 +34,7 @@ namespace Fixcel25D {public partial class PixelGame {
   int phase=p.phase;double before=p.work;
   bool complete=Construction.Work(p,Math.Min(.1,dt));
   if(complete||p.work>before||p.phase!=phase)BeginPanelWork("build",p.x,p.z);
-  if(complete){if(upgrade>0)CompleteHouseUpgrade(home,upgrade);else if(p.kind=="house")CompleteBuiltHome(p);else {string key="structure-project-"+p.id.Substring(8);Craft.Stations.Add(new PlacedStation{id=key,uid=key,kind=p.kind,x=(float)p.x,y=(float)p.y,z=(float)p.z,rotation=p.rotation});}Construction.Projects.Remove(p);if(p.kind=="villager_home")RefreshResidentHousing();PresentPlacedPillars();}
+  if(complete){if(upgrade>0)CompleteHouseUpgrade(home,upgrade);else if(p.kind=="house")CompleteBuiltHome(p);else {string key="structure-project-"+p.id.Substring(8);InvalidateOutdoorWear();Craft.Stations.Add(new PlacedStation{id=key,uid=key,kind=p.kind,x=(float)p.x,y=(float)p.y,z=(float)p.z,rotation=p.rotation});}Construction.Projects.Remove(p);if(p.kind=="villager_home")RefreshResidentHousing();PresentPlacedPillars();}
   PresentConstruction();if(complete||p.phase!=phase)Save();return complete?upgrade>0?"Đã nâng nhà · nội thất và rương được giữ nguyên.":"Công trình đã hoàn thành.":"";
  }
  void TickConstructionHold(){

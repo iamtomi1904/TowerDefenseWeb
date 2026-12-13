@@ -111,6 +111,8 @@ namespace Fixcel25D {
    return Catalog.StationName(b.kind);
   }
   int wearCheckedDay=-1,wearStationCount,wearHouseCount;
+  // Replacing a station can keep the count unchanged between two simulation steps.
+  void InvalidateOutdoorWear(){wearCheckedDay=-1;}
   void WeatherOutdoorStations(){
    if(State.hour<6||(State.weather!="rain"&&State.weather!="snow"))return;
    if(wearCheckedDay==State.day&&wearStationCount==Craft.Stations.Count&&wearHouseCount==houseDoors.doors.Length)return;

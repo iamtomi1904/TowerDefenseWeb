@@ -147,7 +147,11 @@ namespace Fixcel25D {
         public void RefreshJobOrigins(PlacedStation station){
             foreach(var job in Jobs)if(job.station==station.uid)BindOrigin(job,station);
         }
-        public void Restore(WorldSave save){receipts.Clear();Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill")))Stations.Add(s);
+        public void Restore(WorldSave save){receipts.Clear();Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill"))){
+            s.condition=s.condition<=0?100:Math.Clamp(s.condition,10,100);
+            s.weatherWearDay=Math.Clamp(s.weatherWearDay,0,Math.Max(0,save.day));
+            Stations.Add(s);
+        }
             if(save.craftJobs==null)return;
             foreach(var j in save.craftJobs){
                 if(j==null||string.IsNullOrEmpty(j.recipe)||!float.IsFinite(j.remaining)||j.remaining<0)continue;

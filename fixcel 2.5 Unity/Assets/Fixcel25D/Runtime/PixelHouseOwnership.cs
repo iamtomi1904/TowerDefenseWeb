@@ -23,6 +23,7 @@ namespace Fixcel25D {
      double step=(next-t)*WorldClock.DaySeconds/24;
      State.day=startDay+(int)(t/24);
      State.hour=(float)(t%24);
+     WeatherOutdoorStations();
      ServeSettlementMeals();
      PublicEconomy?.Update(step,State.day,State.hour,State.weather=="rain",State.seed,World.Terrain.Habitat);
      UpdatePrivateRanch();

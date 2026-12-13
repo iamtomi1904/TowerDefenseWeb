@@ -62,7 +62,7 @@ namespace Fixcel25D {public partial class PixelGame {
  bool HasPrivateTrough(RanchPenState p)=>Craft.Stations.Exists(b=>b.kind=="feed_trough"&&!b.unavailable&&string.IsNullOrEmpty(b.room)&&WebMath.Hypot(b.x-p.x,b.z-p.z)<12&&Math.Abs(b.y-p.y)<.9);
  void UpdatePrivateRanch(){
   if(ranchStationCount!=Craft.Stations.Count||State.day>PrivateRanch.LastDay)SyncPrivatePens();
-  WeatherOutdoorStations();UpdateRaidTargets();
+  UpdateRaidTargets();
   if(PrivateRanch.LastDay<State.day)AdvancePrivateRanch();
  }
  int AvailableRanchers=>Settlement.Level>0&&Settlement.Meals.WorkAllowed(State.day)
@@ -205,7 +205,7 @@ namespace Fixcel25D {public partial class PixelGame {
    GUILayout.EndVertical();
   }
  }
- public void TickPublicEconomy(double dt){if(PublicEconomy==null)return;PublicEconomy.Update(dt,State.day,State.hour,State.weather=="rain",State.seed,World.Terrain.Habitat);publicFarmView.Present();UpdatePrivateRanch();publicRanchView.Present(clock.Elapsed);}
+ public void TickPublicEconomy(double dt){WeatherOutdoorStations();if(PublicEconomy==null)return;PublicEconomy.Update(dt,State.day,State.hour,State.weather=="rain",State.seed,World.Terrain.Habitat);publicFarmView.Present();UpdatePrivateRanch();publicRanchView.Present(clock.Elapsed);}
  public void CapturePublicEconomy(){if(PrivateRanch!=null)State.privateRanch=SaveRanchCapture(PrivateRanch.Snapshot());if(PublicEconomy!=null)State.publicEconomy=PublicEconomy.Snapshot();}
 }}
 
