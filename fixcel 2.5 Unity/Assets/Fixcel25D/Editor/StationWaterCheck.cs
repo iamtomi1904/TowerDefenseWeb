@@ -18,7 +18,24 @@ namespace Fixcel25D.Editor {
    string result=craft.Queue(recipe.id,Vector3.zero,PixelCrafting.BaseOption(recipe));
    if(craft.Jobs.Count!=1||craft.Jobs[0].paidWater.Length!=2)throw new Exception("Split water payment "+result);
    var save=new WorldSave();craft.Capture(save);
-   craft.Restore(JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(save)));
+   float remaining=save.craftJobs[0].remaining;
+   craft.Jobs[0].remaining=0;
+   craft.Jobs[0].paid[0].count=99;
+   craft.Jobs[0].paidWater[0].count=99;
+   craft.Stations[0].water=15;
+   if(save.craftJobs[0].remaining!=remaining||save.craftJobs[0].paid[0].count==99||
+      save.craftJobs[0].paidWater[0].count==99||save.stations[0].water==15)
+    throw new Exception("Craft snapshot changed after capture");
+   save.craftJobs=new[]{save.craftJobs[0],save.craftJobs[0]};
+   save.stations=new[]{save.stations[0],save.stations[1],save.stations[0]};
+   var checkpoint=JsonUtility.FromJson<WorldSave>(JsonUtility.ToJson(save));
+   craft.Restore(checkpoint);
+   if(craft.Jobs.Count!=1||craft.Stations.Count!=2)throw new Exception("Duplicate craft records");
+   craft.Jobs[0].remaining=0;
+   craft.Stations[0].water=15;
+   craft.Restore(checkpoint);
+   if(craft.Jobs[0].remaining!=remaining||craft.Stations[0].water==15)throw new Exception("Craft checkpoint mutated");
+   Debug.Log("FIXCEL_CRAFT_CHECKPOINT_PASSED");
    var first=craft.Stations[0];var second=craft.Stations[1];
    first.water=19;
    second.water=7;second.waterType="rain_water";

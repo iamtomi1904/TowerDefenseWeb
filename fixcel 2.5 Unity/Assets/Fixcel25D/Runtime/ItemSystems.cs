@@ -59,8 +59,15 @@ namespace Fixcel25D {
         public void Restore(WorldSave save){Array.Clear(Slots,0,Capacity);Array.Clear(Hotbar,0,9);equipment.Clear();Progress=EquipmentRules.Restore(save.progress);nextGearId=Math.Max(2,save.nextGearId);foreach(var s in save.bagSlots??Array.Empty<InventorySlot>())if(s!=null&&s.uid!=null&&s.uid.StartsWith("gear-")&&long.TryParse(s.uid.Substring(5),out var n)&&n<long.MaxValue)nextGearId=Math.Max(nextGearId,n+1);var remap=new Dictionary<string,string>();if(save.bagSlots!=null&&save.bagSlots.Length>0){var ids=new HashSet<string>();for(int i=0;i<Math.Min(Capacity,save.bagSlots.Length);i++){var s=save.bagSlots[i];var def=s==null?null:Catalog.Item(s.item);if(def==null||s.count<=0||string.IsNullOrEmpty(s.uid)||!ids.Add(s.uid))continue;bool gear=IsGear(s);Slots[i]=s.Copy();if(gear&&!System.Text.RegularExpressions.Regex.IsMatch(s.uid,@"^gear-\d+$")){Slots[i].uid=NewGearUid();remap[s.uid]=Slots[i].uid;}Slots[i].count=Math.Min(s.count,gear?1:Catalog.Rules.Stack(s.item));Slots[i].durability=gear?Math.Max(0,Math.Min(s.durability,def.durability)):0;}}else if(save.inventory!=null)foreach(var s in save.inventory)Add(s.id,s.count);string Remap(string uid)=>uid!=null&&remap.TryGetValue(uid,out var mapped)?mapped:uid;if(save.hotbar!=null)for(int i=0;i<Math.Min(9,save.hotbar.Length);i++)Bind(i,Remap(save.hotbar[i]));if(save.equipment!=null)foreach(var e in save.equipment){string uid=Remap(e.uid);var item=Find(uid);var rule=!IsGear(item)?null:Catalog.Rules.Gear(item.item);if(rule!=null&&(rule.slot==e.slot||rule.slot=="tool"&&e.slot=="weapon")&&Progress.level>=EquipmentRules.UnlockLevel(rule.slot))equipment[rule.slot]=uid;}}
     }
     [Serializable]public sealed class VatPayment {public string uid,type;public int count;[NonSerialized]public PlacedStation source;}
-    [Serializable]public sealed class CraftJob {public VatPayment[] paidWater;public string id,recipe,station,space;public float remaining,x,y,z;public bool hasOrigin;public Ingredient[] paid;}
-    [Serializable]public sealed class PlacedStation {public int condition=100,weatherWearDay;public string id,uid,item,kind,room,waterType;public int water,rotation;public bool gateOpen;public bool wellInitialized;public int wellWaterDay,wellWaterRemaining,canalWater,irrigationDay;public float x,y,z,fuel;public bool unavailable;}
+    [Serializable]public sealed class CraftJob {
+        public CraftJob Copy(){
+            var copy=(CraftJob)MemberwiseClone();
+            copy.paid=paid==null?null:Array.ConvertAll(paid,i=>new Ingredient{id=i.id,count=i.count});
+            copy.paidWater=paidWater==null?null:Array.ConvertAll(paidWater,w=>w==null?null:new VatPayment{uid=w.uid,type=w.type,count=w.count});
+            return copy;
+        }
+        public VatPayment[] paidWater;public string id,recipe,station,space;public float remaining,x,y,z;public bool hasOrigin;public Ingredient[] paid;}
+    [Serializable]public sealed class PlacedStation {public PlacedStation Copy()=>(PlacedStation)MemberwiseClone();public int condition=100,weatherWearDay;public string id,uid,item,kind,room,waterType;public int water,rotation;public bool gateOpen;public bool wellInitialized;public int wellWaterDay,wellWaterRemaining,canalWater,irrigationDay;public float x,y,z,fuel;public bool unavailable;}
     public sealed partial class PixelCrafting {
         public Func<string,bool> RecipeAllowed;public Func<bool> Alive;public string Weather="clear";public GroundLoot OutputLoot;public Vector3 OutputPosition;public string ActiveRoom="";public readonly List<PlacedStation> Stations=new List<PlacedStation>();public readonly List<CraftJob> Jobs=new List<CraftJob>();readonly PixelInventory bag;
         public PixelCrafting(PixelInventory bag){this.bag=bag;}
@@ -140,7 +147,7 @@ namespace Fixcel25D {
                 Jobs.RemoveAt(i--);
             }
         }
-        public void Capture(WorldSave save){save.stations=Stations.ToArray();save.craftJobs=Jobs.ToArray();}
+        public void Capture(WorldSave save){save.stations=Stations.ConvertAll(s=>s.Copy()).ToArray();save.craftJobs=Jobs.ConvertAll(j=>j.Copy()).ToArray();}
         bool ValidProjectStation(PlacedStation s)=>s.id==s.uid&&s.uid.StartsWith("structure-project-",StringComparison.Ordinal)&&long.TryParse(s.uid.Substring(18),out long n)&&n>0&&float.IsFinite(s.x)&&float.IsFinite(s.y)&&float.IsFinite(s.z)&&Array.Exists(bag.Catalog.Data.items,i=>i.stationId==s.kind);
         public static void BindOrigin(CraftJob job,PlacedStation station){
             job.x=station.x;job.y=station.y;job.z=station.z;
@@ -150,14 +157,19 @@ namespace Fixcel25D {
         public void RefreshJobOrigins(PlacedStation station){
             foreach(var job in Jobs)if(job.station==station.uid)BindOrigin(job,station);
         }
-        public void Restore(WorldSave save){receipts.Clear();Stations.Clear();Jobs.Clear();if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill"))){
-            s.condition=s.condition<=0?100:Math.Clamp(s.condition,10,100);
-            s.weatherWearDay=Math.Clamp(s.weatherWearDay,0,Math.Max(0,save.day));
-            Stations.Add(s);
+        public void Restore(WorldSave save){receipts.Clear();Stations.Clear();Jobs.Clear();var loadedStations=new HashSet<string>(StringComparer.Ordinal);if(save.stations!=null)foreach(var s in save.stations)if(s!=null&&!string.IsNullOrEmpty(s.uid)&&(string.IsNullOrEmpty(s.room)?(bag.Catalog.Item(s.item)?.stationId==s.kind||ValidProjectStation(s)):s.room.Length<=180&&s.uid.StartsWith(s.room+":interior:object:",StringComparison.Ordinal)&&(Array.Exists(bag.Catalog.Data.stations,d=>d.id==s.kind)||s.kind=="windmill"))){
+            if(!loadedStations.Add(s.uid))continue;
+            var restored=s.Copy();
+            restored.condition=s.condition<=0?100:Math.Clamp(s.condition,10,100);
+            restored.weatherWearDay=Math.Clamp(s.weatherWearDay,0,Math.Max(0,save.day));
+            Stations.Add(restored);
         }
             if(save.craftJobs==null)return;
-            foreach(var j in save.craftJobs){
-                if(j==null||string.IsNullOrEmpty(j.recipe)||!float.IsFinite(j.remaining)||j.remaining<0)continue;
+            var loadedIds=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var saved in save.craftJobs){
+                if(saved==null||saved.paid!=null&&Array.Exists(saved.paid,c=>c==null||string.IsNullOrEmpty(c.id)||c.count<0))continue;
+                var j=saved.Copy();
+                if(string.IsNullOrEmpty(j.recipe)||!float.IsFinite(j.remaining)||j.remaining<0)continue;
                 var r=bag.Catalog.Recipe(j.recipe);
                 if(r==null)continue;
                 if(!string.IsNullOrEmpty(j.station)){
@@ -166,7 +178,8 @@ namespace Fixcel25D {
                     // Keep paid orders cancellable when the original furniture is missing.
                     else if(j.paid==null||j.paid.Length==0)continue;
                 }else if(r.station!="construction")continue;
-                Jobs.Add(j);
+                if(string.IsNullOrEmpty(j.id))j.id=Guid.NewGuid().ToString("N");
+                if(loadedIds.Add(j.id))Jobs.Add(j);
             }
         }
     }
