@@ -5,7 +5,7 @@ namespace Fixcel25D {
  public partial class PixelGame:MonoBehaviour {
   public NativeGroundLoot Loot;public PixelWorld World;public PixelCharacter Hero;public WorldSave State;[NonSerialized]public PixelInventory Bag;[NonSerialized]public PixelCrafting Craft;[NonSerialized]public ItemCatalog Catalog;public int Slot=-1;public bool TestMode,Panel;public string Message="",Tab="Túi";public Rules Rules;public string Held;
   readonly Dictionary<string,ResourceState> resources=new Dictionary<string,ResourceState>();NatureList nature;WorldClock clock;WorldWeather weather;Camera menuCamera;float autosave,messageUntil;public string ForcedAction="idle";public bool Running=>World!=null;public Vector3 Position=>Hero?WorldCoordinates.ToWeb(Hero.transform.position):Vector3.zero;
-  void Awake(){Application.targetFrameRate=60;QualitySettings.antiAliasing=0;EnsureCoreData();EnsureMenuCamera();}
+  void Awake(){Application.targetFrameRate=60;QualitySettings.antiAliasing=0;InitializePerformance();EnsureCoreData();EnsureMenuCamera();}
   void EnsureCoreData(){if(Catalog==null)Catalog=new ItemCatalog();if(Rules==null)Rules=Content.Json<Rules>("rules.json");if(nature==null)nature=Content.Json<NatureList>("nature.json");}
   [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void RecoverEditorPlaySession(){
    // Unity can keep scene objects alive between Play sessions when Enter Play

@@ -4,14 +4,18 @@
 #include "SourceLambert.cginc"
 #include "OutdoorPointLights.cginc"
 sampler2D _SourceDfg;
+float _FixcelLite;
 PhysicalMaterial SourceStandardMaterial(float3 diffuse,float roughness,float metalness,float3 normal,float3 view){
  PhysicalMaterial material=(PhysicalMaterial)0;
  material.diffuseColor=diffuse;material.diffuseContribution=diffuse*(1-metalness);material.metalness=metalness;material.roughness=clamp(roughness,.045,1);material.specularColor=float3(.04,.04,.04);material.specularColorBlended=lerp(material.specularColor,diffuse,metalness);material.specularF90=1;
+ if(_FixcelLite>.5)return material;
  material.dfg=tex2D(_SourceDfg,float2(material.roughness,saturate(dot(normal,view)))).rg;
  float EssMs=material.dfg.x+material.dfg.y;material.multiScatteringCompensation=1+material.specularColorBlended*(1/EssMs-1);
  return material;
 }
 float3 SourceStandardSingleLight(PhysicalMaterial material,float3 normal,float3 view,float3 direction,float3 color){
+ [branch] if(_FixcelLite>.5)
+  return lerp(material.diffuseContribution,material.diffuseColor,.8)*color*(.318309886*saturate(dot(normal,direction)));
  ReflectedLight reflected=(ReflectedLight)0;IncidentLight light;light.direction=direction;light.color=color;light.visible=true;RE_Direct_Physical(light,0,normal,view,normal,material,reflected);return reflected.directDiffuse+reflected.directSpecular;
 }
 float3 SourceStandardIndirect(PhysicalMaterial material,float3 normal,float3 view,float3 irradiance){

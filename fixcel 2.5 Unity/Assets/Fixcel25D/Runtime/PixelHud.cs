@@ -15,7 +15,50 @@ namespace Fixcel25D {
   int displayFrames,displayFps;
   float displayTime;
   GUIStyle hudText,hudHeading;
+  const string LiteKey="fixcel.display.lite";
+  int nativeWidth,nativeHeight;
+  bool lite;
+  void InitializePerformance(){
+   if(Application.isEditor||Application.isBatchMode)return;
+   nativeWidth=Display.main.systemWidth;
+   nativeHeight=Display.main.systemHeight;
+   bool integrated=SystemInfo.graphicsDeviceName.IndexOf("Intel",StringComparison.OrdinalIgnoreCase)>=0;
+   lite=PlayerPrefs.GetInt(LiteKey,integrated?1:0)==1;
+   ApplyPerformance();
+   if(Screen.fullScreen)ResizeDisplay(true);
+  }
+  void ApplyPerformance(){
+   QualitySettings.vSyncCount=0;
+   Shader.SetGlobalFloat("_FixcelLite",lite?1:0);
+   PixelPresentation.Lite=lite;
+  }
+  void SwitchPerformance(){
+   lite=!lite;
+   playSampleTime=worstFrame=0;playSampleFrames=slowFrames=0;
+   PlayerPrefs.SetInt(LiteKey,lite?1:0);
+   PlayerPrefs.Save();
+   ApplyPerformance();
+   ResizeDisplay(Screen.fullScreen);
+  }
+  float playSampleTime,worstFrame;
+  int playSampleFrames,slowFrames;
+  void RecordFrameTime(){
+   if(Application.isEditor||!Running||Panel||!Application.isFocused){
+    playSampleTime=worstFrame=0;playSampleFrames=slowFrames=0;
+    return;
+   }
+   float seconds=Time.unscaledDeltaTime;
+   playSampleTime+=seconds;
+   playSampleFrames++;
+   worstFrame=Mathf.Max(worstFrame,seconds);
+   if(seconds>.05f)slowFrames++;
+   if(playSampleTime<15)return;
+   Debug.Log($"FIXCEL_PERF lite={lite} size={Screen.width}x{Screen.height} fps={playSampleFrames/playSampleTime:F1} worstMs={worstFrame*1000:F0} over50ms={slowFrames}/{playSampleFrames}");
+   playSampleTime=worstFrame=0;playSampleFrames=slowFrames=0;
+  }
   void UpdateDisplay(){
+   RecordFrameTime();
+   if(!Application.isEditor&&Input.GetKeyDown(KeyCode.F10))SwitchPerformance();
    if(Input.GetKeyDown(KeyCode.F11))ToggleDisplay();
    displayTime+=Time.unscaledDeltaTime;
    displayFrames++;
@@ -24,12 +67,14 @@ namespace Fixcel25D {
     displayTime=0;displayFrames=0;
    }
   }
-  static void ToggleDisplay(){
-   if(Application.isEditor)return;
-   var monitor=Screen.currentResolution;
-   bool full=!Screen.fullScreen;
+  void ToggleDisplay(){
+   if(!Application.isEditor)ResizeDisplay(!Screen.fullScreen);
+  }
+  void ResizeDisplay(bool full){
+   if(nativeWidth<=0||nativeHeight<=0)return;
    float scale=full?1f:.83f;
-   Screen.SetResolution(Mathf.RoundToInt(monitor.width*scale),Mathf.RoundToInt(monitor.height*scale),
+   if(lite)scale=Mathf.Min(scale,720f/nativeHeight);
+   Screen.SetResolution(Mathf.RoundToInt(nativeWidth*scale),Mathf.RoundToInt(nativeHeight*scale),
     full?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
   }
   static void HudFill(Rect rect,Color color){
@@ -62,7 +107,7 @@ namespace Fixcel25D {
    Gauge(1,1,"Nước",State.thirst,100,new Color32(98,224,215,255));
    GUI.Label(new Rect(22+2*step,62,step,22),State.bodyTemperature.ToString("0.0")+" °C",hudHeading);
    GUI.Label(new Rect(22,87,w-16,21),"E/G Tương tác   R Nhặt   I Túi   C Chế tạo   M Bản đồ   F5 Lưu",hudText);
-   if(!Application.isEditor)GUI.Label(new Rect(w-112,14,120,22),Screen.fullScreen?"F11  Cửa sổ":"F11  Toàn màn hình",hudText);
+   if(!Application.isEditor)GUI.Label(new Rect(w-213,14,222,22),(lite?"F10 · Nhẹ":"F10 · Gốc")+(Screen.fullScreen?"     F11 · Cửa sổ":"     F11 · Toàn màn hình"),hudText);
   }
   void OnGUI(){if(title==null){title=new GUIStyle(GUI.skin.label){fontSize=25,wordWrap=true};label=new GUIStyle(GUI.skin.label){wordWrap=true};}GUI.backgroundColor=new Color(.22f,.36f,.29f);GUI.contentColor=new Color(.95f,.92f,.78f);if(!Running||State==null||Bag==null||Catalog==null||World==null){DrawMenu();return;}if(InDream){DrawMemoryDream();return;}
    DrawSurvivalHud();
@@ -84,6 +129,7 @@ namespace Fixcel25D {
   void EnsureMenuSaveCache(){if(menuSaveCacheReady)return;for(int i=0;i<3;i++){menuSlotStamps[i]=Saves.SlotStamp(i);menuSaveCache[i]=Saves.Load(i);menuSaveFiles[i]=Saves.HasFiles(i);}menuSaveCacheReady=true;}
   void InvalidateMenuSaveCache(){menuSaveCacheReady=false;}
   void DrawMenu(){
+   if(!Application.isEditor&&GUI.Button(new Rect(Screen.width-414,3,210,29),lite?"F10 · Đồ họa nhẹ":"F10 · Đồ họa gốc"))SwitchPerformance();
    if(!Application.isEditor&&GUI.Button(new Rect(Screen.width-196,3,184,29),Screen.fullScreen?"F11 · Về cửa sổ":"F11 · Toàn màn hình"))ToggleDisplay();
    EnsureMenuSaveCache();float w=Mathf.Min(760,Screen.width-40);GUILayout.BeginArea(new Rect((Screen.width-w)/2,35,w,Screen.height-70),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN",title);menuScroll=GUILayout.BeginScrollView(menuScroll);
    if(!string.IsNullOrEmpty(menuError))GUILayout.Label(menuError,label);
