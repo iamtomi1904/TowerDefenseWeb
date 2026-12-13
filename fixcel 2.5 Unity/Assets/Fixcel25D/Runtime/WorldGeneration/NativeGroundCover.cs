@@ -2,6 +2,12 @@ using System;using System.Collections.Generic;using UnityEngine;using static Fix
 namespace Fixcel25D.WorldGeneration {
  [Serializable] public sealed class GroundCoverItem{public double x,y,z,angle,scale;public string kind;}
  public static class NativeGroundCover {
+  // Keep web generation deterministic. Cull submerged grass before batching the visible mesh.
+  public static List<GroundCoverItem> DryCover(NativeTerrainField field,int cx,int cz,int cols,Func<double,double,bool> exclude=null){
+   var cover=Generate(field,cx,cz,cols,exclude);
+   cover.RemoveAll(p=>p.y-.015<=field.Water(p.x,p.z)+.12);
+   return cover;
+  }
   public static List<GroundCoverItem> Generate(NativeTerrainField field,int cx,int cz,int cols,Func<double,double,bool> exclude=null){var items=new List<GroundCoverItem>();double ts=field.Settings.tileSize;for(int dz=0;dz<cols;dz++)for(int dx=0;dx<cols;dx++){int gx=cx*cols+dx,gz=cz*cols+dz;var rng=new ForestRandom(unchecked(field.Seed^gx*73856093^gz*19349663^0x5a712));double x=(gx+.25+rng.Next()*.5)*ts,z=(gz+.25+rng.Next()*.5)*ts,y=field.Height(x,z);if(Hypot(x,z)<14||exclude!=null&&exclude(x,z)||y<=field.Settings.waterLevel+.12)continue;var h=field.Habitat(x,z);if(h.slope>.5||Array.IndexOf(new[]{"sand","gravel","granite","limestone","rocky","marsh"},h.soil)>=0)continue;if(Math.Abs(field.Height(x+.6,z)-y)>.08||Math.Abs(field.Height(x-.6,z)-y)>.08||Math.Abs(field.Height(x,z+.6)-y)>.08||Math.Abs(field.Height(x,z-.6)-y)>.08)continue;double humus=field.Surface(x,z,y).humus,chance=(.12+h.canopy*.25+h.moisture*.14)*(.65+humus*.7);if(rng.Next()>chance)continue;items.Add(new GroundCoverItem{x=x,y=y+.015,z=z,angle=rng.Next()*Math.PI*2,scale=.75+rng.Next()*.5,kind=h.canopy>.5&&rng.Next()<.35+humus*.45?"leaves":"grass"});if(items.Count>=96)return items;}return items;}
   static Color Hex(string s){ColorUtility.TryParseHtmlString(s,out var c);return c.linear;}
   public static Mesh Build(List<GroundCoverItem> items){var positions=new List<Vector3>();var colors=new List<Color>();var motion=new List<Vector2>();var dark=Hex("#547a32");var light=Hex("#94b65a");var leaf=Hex("#a38b52");

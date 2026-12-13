@@ -8,11 +8,24 @@ namespace Fixcel25D.Editor {
   TerrainMeshParity.Run();
   WaterParity.Run();
   FallsParity.Run();
+  UnderstoryParity.Run();
+  SilverStagParity.Run();
   Run();
   ProjectSetup.Build();
  }
  static void CheckRiverTravel(PixelGame game){
   var terrain=game.World.Terrain;
+  int cover=0;
+  const int cols=14;
+  for(int cx=5;cx<=12;cx++)for(int cz=-10;cz<=-7;cz++){
+   foreach(var plant in WorldGeneration.NativeGroundCover.DryCover(terrain,cx,cz,cols)){
+    if(terrain.Height(plant.x,plant.z)<=terrain.Water(plant.x,plant.z)+.12)
+     throw new Exception("Submerged ground cover at "+plant.x+","+plant.z);
+    cover++;
+   }
+  }
+  if(cover==0)throw new Exception("No riverbank plants sampled");
+  Debug.Log("FIXCEL_DRY_COVER_PASSED plants="+cover);
   game.TeleportTo(224,-236);
   game.BeginClickTravel(new MotionPoint(230,terrain.Water(230,-236),-236));
   var field=typeof(PixelGame).GetField("travelNav",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
