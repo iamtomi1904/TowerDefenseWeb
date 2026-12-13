@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace Fixcel25D {
  [ExecuteAlways,RequireComponent(typeof(Camera))] public sealed class PixelPresentation:MonoBehaviour {
-  public static bool Lite;
+  public static bool Lite, LowPower;
   public bool Bloom=true,Memory;Material material;
   void OnPreRender(){Shader.SetGlobalFloat("_FixcelLinearOutput",1);}
   void OnPostRender(){Shader.SetGlobalFloat("_FixcelLinearOutput",0);}

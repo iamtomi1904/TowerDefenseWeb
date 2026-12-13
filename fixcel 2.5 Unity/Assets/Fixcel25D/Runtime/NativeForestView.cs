@@ -157,10 +157,13 @@ namespace Fixcel25D
                 mesh.SetVertices(b.vertices);var normals=new Vector3[b.vertices.Count];Array.Fill(normals,-PixelWorld.ViewForward);mesh.normals=normals; mesh.SetUVs(0, b.uv);mesh.SetUVs(1,b.emission);mesh.SetUVs(2,b.normalUv);mesh.SetUVs(3,b.anchors);mesh.SetUVs(4,b.shape); mesh.SetColors(b.colors); mesh.SetTriangles(b.triangles, 0); mesh.RecalculateBounds();
                 var go = new GameObject(pair.Key); go.transform.SetParent(chunk.root.transform, false); go.AddComponent<MeshFilter>().sharedMesh = mesh; go.AddComponent<MeshRenderer>().sharedMaterial = Material(Generator.Definition.Visual(pair.Key));
                 var shadow = new GameObject(pair.Key + " shadow"); shadow.transform.SetParent(chunk.root.transform, false);
-                var shadowMesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
-                shadowMesh.SetVertices(b.vertices); shadowMesh.SetUVs(0, b.uv); shadowMesh.SetUVs(1, b.anchors); shadowMesh.SetTriangles(b.triangles, 0); shadowMesh.RecalculateBounds();
-                var bounds = shadowMesh.bounds; bounds.Expand(2 * Mathf.Sqrt(19) * b.maxCardRadius + .1f); shadowMesh.bounds = bounds;
-                shadow.AddComponent<MeshFilter>().sharedMesh = shadowMesh; shadow.AddComponent<MeshRenderer>().sharedMaterial = ShadowMaterial(Generator.Definition.Visual(pair.Key)); chunk.shadows.Add(shadow);
+                // The card already stores its ground anchor in UV3. Only the projected bounds differ.
+                shadow.AddComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = shadow.AddComponent<MeshRenderer>();
+                var bounds = mesh.bounds;
+                bounds.Expand(2 * Mathf.Sqrt(19) * b.maxCardRadius + .1f);
+                renderer.localBounds = bounds;
+                renderer.sharedMaterial = ShadowMaterial(Generator.Definition.Visual(pair.Key)); chunk.shadows.Add(shadow);
             }
         }
         Material ShadowMaterial(ForestVisual visual)
@@ -184,7 +187,7 @@ namespace Fixcel25D
             Shader.SetGlobalVector("_FixcelShadowSlope", new Vector4(slope.x, slope.y, 0, 0)); Shader.SetGlobalVector("_FixcelShadowFocus", WorldCoordinates.ToUnity(webPosition)); Shader.SetGlobalFloat("_FixcelShadowOpacity", opacity);
             foreach (var entry in chunks)
             {
-                bool visible = opacity > .005f && Vector2.Distance(new Vector2((entry.Key.x + .5f) * ChunkSize, (entry.Key.y + .5f) * ChunkSize), new Vector2(webPosition.x, webPosition.z)) <= ChunkSize * 1.7f;
+                bool visible = !PixelPresentation.LowPower && opacity > .005f && Vector2.Distance(new Vector2((entry.Key.x + .5f) * ChunkSize, (entry.Key.y + .5f) * ChunkSize), new Vector2(webPosition.x, webPosition.z)) <= ChunkSize * 1.7f;
                 if (entry.Value.shadowsVisible == visible) continue;
                 entry.Value.shadowsVisible = visible;
                 foreach (var shadow in entry.Value.shadows) if (shadow) shadow.SetActive(visible);
@@ -217,7 +220,15 @@ namespace Fixcel25D
               }
         }
         void Remove(Chunk chunk) { foreach (var p in chunk.props) { Props.Remove(p.id); liveColliderRadii.Remove(p.id); } ReleaseGeometry(chunk.root); }
-        void ReleaseGeometry(GameObject root) { if (!root) return; foreach (var f in root.GetComponentsInChildren<MeshFilter>()) if (f.sharedMesh) RuntimeObjects.Release(f.sharedMesh); RuntimeObjects.Release(root); }
+        void ReleaseGeometry(GameObject root)
+        {
+            if (!root) return;
+            var meshes = new HashSet<Mesh>();
+            foreach (var filter in root.GetComponentsInChildren<MeshFilter>(true))
+                if (filter.sharedMesh) meshes.Add(filter.sharedMesh);
+            foreach (var mesh in meshes) RuntimeObjects.Release(mesh);
+            RuntimeObjects.Release(root);
+        }
         void OnDestroy() { foreach (var chunk in chunks.Values) ReleaseGeometry(chunk.root); foreach (var material in materials.Values) RuntimeObjects.Release(material); foreach (var material in shadowMaterials.Values) RuntimeObjects.Release(material); }
     }
 }

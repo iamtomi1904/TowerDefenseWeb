@@ -33,9 +33,31 @@ namespace Fixcel25D {
    QualitySettings.vSyncCount=0;
    if(lite)Shader.EnableKeyword("FIXCEL_LITE");else Shader.DisableKeyword("FIXCEL_LITE");
    PixelPresentation.Lite=lite;
+   PixelPresentation.LowPower=displayPreset==2;
+   sampleSeconds=0;
+   sampleFrames=0;
 
   }
+  bool manualDisplay;
+  float sampleSeconds;
+  int sampleFrames;
+  void AdaptPerformance(){
+   if(manualDisplay||displayPreset==2||Application.isBatchMode)return;
+   sampleSeconds+=Time.unscaledDeltaTime;
+   sampleFrames++;
+   if(sampleSeconds<4)return;
+   float fps=sampleFrames/sampleSeconds;
+   sampleFrames=0;
+   sampleSeconds=0;
+   if(fps>=22)return;
+   // Only adjust this session. An explicit F10 selection takes precedence.
+   displayPreset=fps<14?2:displayPreset+1;
+   ApplyPerformance();
+   if(Screen.height>(displayPreset==2?540:720))ResizeDisplay(Screen.fullScreen);
+   Debug.Log($"FIXCEL_AUTO fps={fps:F1} preset={displayPreset}");
+  }
   void SwitchPerformance(){
+   manualDisplay=true;
    displayPreset=(displayPreset+1)%3;
    playSampleTime=worstFrame=0;playSampleFrames=slowFrames=0;
    PlayerPrefs.SetInt(LiteKey,displayPreset);
@@ -47,9 +69,11 @@ namespace Fixcel25D {
   int playSampleFrames,slowFrames;
   void RecordFrameTime(){
    if(Application.isEditor||!Running||Panel||!Application.isFocused){
+    sampleSeconds=0;sampleFrames=0;
     playSampleTime=worstFrame=0;playSampleFrames=slowFrames=0;
     return;
    }
+   AdaptPerformance();
    float seconds=Time.unscaledDeltaTime;
    playSampleTime+=seconds;
    playSampleFrames++;

@@ -6,7 +6,7 @@ Shader "Fixcel25D/ForestShadow" {
  #pragma fragment frag
  #include "UnityCG.cginc"
  sampler2D _MainTex;float2 _FixcelShadowSlope;float3 _FixcelShadowFocus;float _FixcelShadowOpacity;
- struct a {float4 vertex:POSITION;float2 uv:TEXCOORD0;float3 anchor:TEXCOORD1;};
+ struct a {float4 vertex:POSITION;float2 uv:TEXCOORD0;float3 anchor:TEXCOORD3;};
  struct v {float4 pos:SV_POSITION;float2 uv:TEXCOORD0;};
  v vert(a i){v o;float3 card=mul(unity_ObjectToWorld,i.vertex).xyz;float3 anchor=mul(unity_ObjectToWorld,float4(i.anchor,1)).xyz;float h=card.y-anchor.y;
  float3 projected=float3(card.x-_FixcelShadowSlope.x*h,anchor.y+.045,card.z+_FixcelShadowSlope.y*h);o.pos=mul(UNITY_MATRIX_VP,float4(projected,1));o.uv=i.uv;
