@@ -66,7 +66,11 @@ namespace Fixcel25D {
   }
   void OnGUI(){if(title==null){title=new GUIStyle(GUI.skin.label){fontSize=25,wordWrap=true};label=new GUIStyle(GUI.skin.label){wordWrap=true};}GUI.backgroundColor=new Color(.22f,.36f,.29f);GUI.contentColor=new Color(.95f,.92f,.78f);if(!Running||State==null||Bag==null||Catalog==null||World==null){DrawMenu();return;}if(InDream){DrawMemoryDream();return;}
    DrawSurvivalHud();
-   GUILayout.BeginArea(new Rect(12,Screen.height-78,Mathf.Min(1000,Screen.width-24),66),GUI.skin.box);DrawQuickSlots(false);GUILayout.Label((TestMode?"TEST 999 • không lưu · ":"")+(Catalog.Name(Held)??"Tay không")+" · "+DodgeStatus()+" · Q đổi tay · Z dùng phép");GUILayout.EndArea();
+   GUILayout.BeginArea(QuickDockRect,GUI.skin.box);
+   quickHover=null;
+   DrawQuickSlots(false);
+   GUILayout.Label((TestMode?"TEST 999 · ":"")+(quickHover??((Catalog.Name(Held)??"Tay không")+" · "+DodgeStatus()+" · Q đổi tay · Z dùng phép")));
+   GUILayout.EndArea();
    if(!Panel&&!OutsideUnavailable&&publicRanchView)publicRanchView.DrawNearbyName();
    DrawTargetBearing();DrawSpellAim();
    DrawWildlifeForagePrompt();DrawTerrainForagePrompt();DrawFireflyPrompt();DrawGardenSoilControl();DrawFarmingControls();DrawStationPlacementStatus();DrawMemoryDream();DrawRootLampStatus();DrawRotBossHud();DrawGuardianHud();DrawCrystalCaveHint();DrawLakePrompt();DrawAlphaWolfPrompt();if(Time.time<messageUntil){GUILayout.BeginArea(new Rect(12,120,650,65),GUI.skin.box);GUILayout.Label(Message,label);GUILayout.EndArea();}var near=OutsideUnavailable?null:World.Nearest(Position,6);if(near!=null){GUILayout.BeginArea(new Rect(Screen.width/2-180,Screen.height-115,360,30),GUI.skin.box);GUILayout.Label("E • "+(near.label??Catalog.Name(near.kind)));GUILayout.EndArea();}if(Indoors){GUILayout.BeginArea(new Rect(Screen.width/2-220,Screen.height-115,440,30),GUI.skin.box);GUILayout.Label(interiorDoor.label+(interiorDoor.profile=="cellar"?" · G gần cầu thang để trở lên":" · G ở vạch cửa để ra ngoài"));GUILayout.EndArea();}if(!Panel&&CurrentTutorial!=null){float tutorialWidth=Mathf.Min(343,Screen.width*.45f),tutorialY=Screen.width<1010?150:12;GUILayout.BeginArea(new Rect(Screen.width-tutorialWidth-12,tutorialY,tutorialWidth,160),GUI.skin.box);GUILayout.Label(CurrentTutorial.title);GUILayout.Label(CurrentTutorial.text,label);if(GUILayout.Button("Đã hiểu · bước tiếp"))AcknowledgeTutorialStep();GUILayout.EndArea();}DrawConsumableStatus();DrawFogWarning();DrawFishingControls();if(Panel){
@@ -150,7 +154,28 @@ namespace Fixcel25D {
   Vector2 dragStart;
   bool draggingItem;
   Rect bagViewport;
-  bool OverQuickDock()=>Input.mousePosition.y>=12&&Input.mousePosition.y<=78&&Input.mousePosition.x>=12&&Input.mousePosition.x<=12+Mathf.Min(1000,Screen.width-24);
+  string quickHover;
+  GUIStyle slotNumber;
+  static Rect QuickDockRect{
+   get{
+    float width=Mathf.Min(590,Screen.width-24);
+    return new Rect((Screen.width-width)*.5f,Screen.height-78,width,66);
+   }
+  }
+  bool OverQuickDock(){
+   var mouse=Input.mousePosition;
+   var point=new Vector2(mouse.x,Screen.height-mouse.y);
+   if(QuickDockRect.Contains(point)||new Rect(12,10,Mathf.Min(465,Screen.width-24),101).Contains(point))return true;
+   if(Panel||CurrentTutorial==null)return false;
+   float width=Mathf.Min(343,Screen.width*.45f);
+   return new Rect(Screen.width-width-12,Screen.width<1010?150:12,width,160).Contains(point);
+  }
+  void QuickNumber(Rect rect,string text){
+   if(slotNumber==null)slotNumber=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,fontSize=11,fontStyle=FontStyle.Bold,padding=new RectOffset()};
+   HudFill(rect,new Color(.035f,.08f,.075f,.92f));
+   GUI.Label(rect,text,slotNumber);
+  }
+
   void CancelBagDrag(){
    if(dragControl!=0&&GUIUtility.hotControl==dragControl)GUIUtility.hotControl=0;
    dragControl=0;dragUid=null;draggingItem=false;
@@ -182,8 +207,20 @@ namespace Fixcel25D {
     if(hover&&((e.type==EventType.MouseDown&&e.button==1)||(e.type==EventType.KeyDown&&e.keyCode==KeyCode.Delete))){
      BindQuickSlot(i,null);e.Use();
     }
-    if(Panel&&!inBag)GUI.Box(rect,text);
-    else if(GUI.Button(rect,text))ActivateHotbar(i);
+    if(hover&&item!=null)quickHover=text+"   ·   Chuột phải để bỏ gán";
+    var icon=item==null?null:Content.Texture(Content.Art(item.item)?.icon);
+    string caption=icon?"":text;
+    if(Panel&&!inBag)GUI.Box(rect,caption);
+    else if(GUI.Button(rect,caption))ActivateHotbar(i);
+    if(e.type==EventType.Repaint&&icon){
+     GUI.DrawTexture(new Rect(rect.x+2,rect.y+1,rect.width-4,rect.height-2),icon,ScaleMode.ScaleToFit);
+     QuickNumber(new Rect(rect.x+1,rect.y+1,13,14),(i+1).ToString());
+     if(item.count>1){
+      float width=Mathf.Min(rect.width,7*item.count.ToString().Length+6);
+      QuickNumber(new Rect(rect.xMax-width,rect.yMax-15,width,14),item.count.ToString());
+     }
+     if(Held==item.item||hover)HudFill(new Rect(rect.x,rect.yMax-2,rect.width,2),new Color32(248,201,105,255));
+    }
    }
    GUILayout.EndHorizontal();
   }
