@@ -50,12 +50,40 @@ namespace Fixcel25D {
     State.trackedBounty=null;State.trackedBountyDay=0;
    }
    StoreInterior();Save();Say(text);return text;}
-  public string BuyCurrentVillageOffer(string id){var npc=CurrentVillageService();if(npc==null)return "Đến gần quầy đang mở để mua hàng.";string text=Housing.BuyVillageOffer(villageCommerce,Bag,State.day,npc.service,id,PrivateRanch);StoreInterior();Save();Say(text);return text;}
+  void DrawLivestockOffer(VillageOffer offer){
+   var ranch=PrivateRanch;
+   bool chicken=offer.id=="chicken";
+   string kind=chicken?"poultry_coop":"large_barn";
+   string type=chicken?"chuồng gia cầm":"chuồng lớn";
+   int bought=Housing.TradeCount(State.day,offer.service,offer.id);
+   GUILayout.BeginVertical(GUI.skin.box);
+   GUILayout.Label($"{offer.label} · {offer.price} đồng · Đã mua {bought}/{offer.limit} hôm nay");
+   bool any=false;
+   foreach(var pen in ranch.Pens){
+    if(pen.kind!=kind)continue;
+    any=true;
+    int room=ranch.Capacity(pen);
+    foreach(var animal in ranch.Animals)if(animal.pen==pen.id)room--;
+    GUILayout.BeginHorizontal();
+    GUILayout.Label($"({pen.x:0}, {pen.z:0}) · Còn {room} chỗ · Thức ăn {pen.food} · Nước {pen.water}");
+    string reason=room<=0?"Chuồng đầy":bought+offer.amount>offer.limit?"Hết lượt":Housing.Wallet<offer.price?"Thiếu tiền":
+     ranch.Animals.Count>=128?"Đủ 128 con":null;
+    bool enabled=GUI.enabled;
+    GUI.enabled=enabled&&reason==null;
+    bool buy=GUILayout.Button(reason??"Mua về đây",GUILayout.Width(112));
+    GUI.enabled=enabled;
+    GUILayout.EndHorizontal();
+    if(buy)BuyCurrentVillageOffer(offer.id,pen.id);
+   }
+   if(!any)GUILayout.Label("Xây "+type+" trước khi mua.");
+   GUILayout.EndVertical();
+  }
+  public string BuyCurrentVillageOffer(string id,string penId=null){var npc=CurrentVillageService();if(npc==null)return "Đến gần quầy đang mở để mua hàng.";string text=Housing.BuyVillageOffer(villageCommerce,Bag,State.day,npc.service,id,PrivateRanch,penId);StoreInterior();Save();Say(text);return text;}
   public string TradeCurrentTownOffer(string id,bool buy){var npc=CurrentVillageService();if(npc==null||npc.role!="merchant")return "Đến gần thương nhân đang mở cửa.";string text=Housing.TradeTownOffer(npc.tradeOffers,Bag,State.day,npc.town,id,buy);StoreInterior();Save();Say(text);return text;}
   void DrawVillageCommerce(){var npc=CurrentVillageService();if(npc==null){GUILayout.Label("Đến gần quầy đang mở rồi nhấn E/G.");return;}GUILayout.Label(npc.name,title);GUILayout.Label("Ngày "+State.day+" • "+Housing.Wallet+" đồng • Uy tín "+Housing.Reputation);DrawSettlementInvitation(npc);scroll=GUILayout.BeginScrollView(scroll);DrawVillageSideQuests(npc);DrawFarmMarket();if(npc.service=="medicine")DrawClinicControls();if(npc.service=="warehouse"){DrawPublicStock();DrawSettlementStock();}if(npc.role=="smith"){GUILayout.Label("Đơn thợ rèn · 5 ván gỗ + 2 nấm chín → 40 đồng + 10 uy tín");bool enabled=GUI.enabled;GUI.enabled=enabled&&!Housing.SmithOrderClaimed(State.day,npc.id);if(GUILayout.Button(Housing.SmithOrderClaimed(State.day,npc.id)?"Đơn hôm nay đã hoàn thành":"Giao đơn hàng thợ rèn"))ClaimCurrentSmithOrder();GUI.enabled=enabled;}if(npc.service=="bounty"){
    GUILayout.Label($"Đơn ngày {State.day} · làm mới lúc 00:00",label);
    foreach(var b in villageCommerce.bounties)DrawBounty(b,true);
-  }else{foreach(var o in villageCommerce.offers){if(o.service!=npc.service)continue;GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label(o.label+" ×"+o.amount+" • "+o.price+" đồng • Đã mua "+Housing.TradeCount(State.day,npc.service,o.id)+"/"+o.limit);if(GUILayout.Button("Mua",GUILayout.Width(90)))BuyCurrentVillageOffer(o.id);GUILayout.EndHorizontal();}}if(npc.role=="merchant"){GUILayout.Label("Trao đổi nguyên liệu · mỗi loại tối đa 50/ngày cho từng chiều");foreach(var o in npc.tradeOffers??Array.Empty<TownTradeOffer>()){GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label(Catalog.Name(o.id)+" · "+o.special);if(GUILayout.Button("Bán 5 · "+o.sell+" đồng"))TradeCurrentTownOffer(o.id,false);if(GUILayout.Button("Mua 5 · "+o.buy+" đồng"))TradeCurrentTownOffer(o.id,true);GUILayout.EndHorizontal();}}GUILayout.EndScrollView();}
+  }else{foreach(var o in villageCommerce.offers){if(o.service!=npc.service)continue;if(o.kind=="livestock"){DrawLivestockOffer(o);continue;}GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label(o.label+" ×"+o.amount+" • "+o.price+" đồng • Đã mua "+Housing.TradeCount(State.day,npc.service,o.id)+"/"+o.limit);if(GUILayout.Button("Mua",GUILayout.Width(90)))BuyCurrentVillageOffer(o.id);GUILayout.EndHorizontal();}}if(npc.role=="merchant"){GUILayout.Label("Trao đổi nguyên liệu · mỗi loại tối đa 50/ngày cho từng chiều");foreach(var o in npc.tradeOffers??Array.Empty<TownTradeOffer>()){GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label(Catalog.Name(o.id)+" · "+o.special);if(GUILayout.Button("Bán 5 · "+o.sell+" đồng"))TradeCurrentTownOffer(o.id,false);if(GUILayout.Button("Mua 5 · "+o.buy+" đồng"))TradeCurrentTownOffer(o.id,true);GUILayout.EndHorizontal();}}GUILayout.EndScrollView();}
  }
 }
 
