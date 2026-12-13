@@ -2,11 +2,16 @@ using System;using System.Collections.Generic;using UnityEngine;
 namespace Fixcel25D {public partial class PixelGame {
  public SourceFarming Farm{get;private set;}bool farming;string farmSeed;NativeFarmView farmView;Vector2 farmScroll;readonly System.Collections.Generic.List<WildlifeCropTarget> grazingCandidates=new System.Collections.Generic.List<WildlifeCropTarget>();FishFarmContext grazingContext;double grazingCacheTime=-1;int grazingCacheDay=-1;
  FarmingDefinitions farmingDefinitions;
- void InitializeFarming(){publicFarmLand=null;Farm=new SourceFarming(farmingDefinitions=Content.Json<FarmingDefinitions>("farming.json"));Farm.Restore(State.growPlots);villageCrops=Farm.VillageCrops();villageCropIndex=0;CaptureFarming();SetGarden(false);farmView=World.gameObject.AddComponent<NativeFarmView>();farmView.Initialize(this);if(FishView)FishView.FarmContext=WildlifeFarmContext;}
+ void InitializeFarming(){crystalFields=new CrystalFields(World.Data.resources);grazingContext=null;grazingCandidates.Clear();publicFarmLand=null;Farm=new SourceFarming(farmingDefinitions=Content.Json<FarmingDefinitions>("farming.json"));Farm.Restore(State.growPlots);villageCrops=Farm.VillageCrops();villageCropIndex=0;CaptureFarming();SetGarden(false);farmView=World.gameObject.AddComponent<NativeFarmView>();farmView.Initialize(this);if(FishView)FishView.FarmContext=WildlifeFarmContext;}
  FishFarmContext WildlifeFarmContext(){if(grazingContext==null||grazingCacheDay!=State.day||clock.Elapsed-grazingCacheTime>=1){grazingCandidates.Clear();void Add(string prefix,SourceFarming model){if(model==null)return;foreach(var p in model.Plots.Values)if(p!=null&&!string.IsNullOrEmpty(p.seed)&&p.growth>=.5&&p.lastGrazeDay<State.day&&Array.IndexOf(new[]{"carrot_seed","wheat_seed","berry_seed","grass_seed"},p.seed)>=0)grazingCandidates.Add(new WildlifeCropTarget{id=prefix+p.id,x=p.x,y=p.y,z=p.z});}Add("player:",Farm);Add("public:",PublicEconomy?.Work?.Farm);grazingContext=new FishFarmContext{targets=raidPens,Raid=RaidPrivatePen,day=State.day,crops=grazingCandidates.ToArray(),Graze=GrazeWildlifeCrop};grazingCacheTime=clock.Elapsed;grazingCacheDay=State.day;}UpdateRanchBait(grazingContext);return grazingContext;}
  bool GrazeWildlifeCrop(string targetId,int day){if(string.IsNullOrEmpty(targetId))return false;bool isPublic=targetId.StartsWith("public:",StringComparison.Ordinal);string id=targetId.Substring(7);var model=isPublic?PublicEconomy?.Work?.Farm:Farm;if(model==null||!model.Plots.TryGetValue(id,out var plot)||!model.Graze(plot,day))return false;if(!isPublic&&plot.owner=="village")Settlement?.FarmNotice(day,"crop-grazing","Thỏ hoặc lợn rừng đã ăn một luống không được chắn. Dựng hàng rào và đóng cổng để bảo vệ ruộng.");if(isPublic)publicFarmView?.Present();else farmView?.Present();CaptureFarming();CapturePublicEconomy();return true;}
  void CaptureFarming(){if(Farm!=null)State.growPlots=new List<GrowPlot>(Farm.Plots.Values).ToArray();}
- double CropGrowthFactor(double x,double z){var valley=Array.Find(World.Sites,s=>s.code=="L04");bool crystal=valley!=null&&WebMath.Hypot(x-valley.x,z-valley.z)<=12;foreach(var n in World.Data.resources)if(n.space=="outside"&&(n.item=="lam_crystal"||n.item=="lam_crystal_shard")&&WebMath.Hypot(n.x-x,n.z-z)<=12&&SourceChapterResourceTime.Available(n,resources.TryGetValue(n.id,out var resourceState)?resourceState:null,State.day,State.hour)){crystal=true;break;}bool village=WithinVillagePillar(x,z);return (crystal?1.2:1)*(village?(LeyBalance.Value>70?1.2:LeyBalance.Value<30?.8:1):1);}
+ CrystalFields crystalFields;
+ double CropGrowthFactor(double x,double z){
+  var valley=Array.Find(World.Sites,s=>s.code=="L04");
+  bool crystal=(valley!=null&&WebMath.Hypot(x-valley.x,z-valley.z)<=12)
+   ||crystalFields.Near(x,z,resources,State.day,State.hour);
+  bool village=WithinVillagePillar(x,z);return (crystal?1.2:1)*(village?(LeyBalance.Value>70?1.2:LeyBalance.Value<30?.8:1):1);}
  void TickFarming(double dt){PresentConstruction();TickPublicEconomy(dt);TickConstructionHauling();AdvanceFarmPlots(dt);farmView.Present();}
  void AdvanceFarmPlots(double dt){TickSettlementWater();var installations=Craft.Stations.FindAll(s=>string.IsNullOrEmpty(s.room)&&!s.unavailable);bool carriers=Settlement.Level>0&&Settlement.Meals.WorkAllowed(State.day)&&Settlement.Residents.Exists(r=>r.health>25&&r.stamina>=10&&(r.role=="farmer"||r.role=="rancher"||r.role=="processor"));SourceFarmInfrastructure.Apply(Farm,installations,State.day,State.hour,carriers?(Func<int>)(()=>Settlement.Stored("clean_water")):null,carriers?(Action<int>)(n=>Settlement.SetStock("clean_water",n,State.day)):null);if(Settlement.Meals.WorkAllowed(State.day))Settlement.WorkFarm(State.day,State.hour,Farm,State.seed,p=>FarmLandProblem(p.x,p.y,p.z)==null,TownWorkEfficiency);Farm.Update(dt,State.weather=="rain",World.Terrain.Habitat,CropGrowthFactor);}
  GrowPlot RipePlot(){foreach(var p in Farm.Plots.Values)if(p.growth>=1&&!string.IsNullOrEmpty(p.seed)&&WebMath.Hypot(p.x-Position.x,p.z-Position.z)<4.5)return p;return null;}
@@ -170,6 +175,32 @@ namespace Fixcel25D {public partial class PixelGame {
  if(GUILayout.Button("Xới / kiểm tra luống"))SetGarden(true);
  foreach(var d in farmingDefinitions.crops)if(Bag.Count(d.id)>0&&GUILayout.Button((farmSeed==d.id?"✓ ":"")+d.name+" ×"+Bag.Count(d.id)))SetGarden(true,d.id,village:orderVillageFarm);GUILayout.EndScrollView();}GUILayout.EndArea();}
  }}
-
-
-
+namespace Fixcel25D {
+ // Index locations only. Harvest state and respawn time remain live during sleep.
+ public sealed class CrystalFields {
+  const int Radius=12;
+  readonly Dictionary<(int,int),List<ResourceNode>> cells=new Dictionary<(int,int),List<ResourceNode>>();
+  static int Cell(double value)=>(int)Math.Floor(value/Radius);
+  public CrystalFields(ResourceNode[] nodes){
+   foreach(var node in nodes){
+    if(node.space!="outside"||(node.item!="lam_crystal"&&node.item!="lam_crystal_shard"))continue;
+    var key=(Cell(node.x),Cell(node.z));
+    if(!cells.TryGetValue(key,out var list))cells[key]=list=new List<ResourceNode>();
+    list.Add(node);
+   }
+  }
+  public bool Near(double x,double z,Dictionary<string,ResourceState> resources,int day,double hour){
+   int cx=Cell(x),cz=Cell(z);
+   for(int i=cx-1;i<=cx+1;i++)for(int j=cz-1;j<=cz+1;j++){
+    if(!cells.TryGetValue((i,j),out var nodes))continue;
+    foreach(var node in nodes){
+     double dx=node.x-x,dz=node.z-z;
+     if(dx*dx+dz*dz>Radius*Radius)continue;
+     resources.TryGetValue(node.id,out var state);
+     if(SourceChapterResourceTime.Available(node,state,day,hour))return true;
+    }
+   }
+   return false;
+  }
+ }
+}

@@ -3,6 +3,30 @@ namespace Fixcel25D.Editor {public static class FarmingCheck {
  public static void CheckAndBuild(){
   RuntimeSmoke.Run();
   var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+  var states=new System.Collections.Generic.Dictionary<string,ResourceState>();
+  var fields=new CrystalFields(new[]{
+   new ResourceNode{id="test",item="lam_crystal_shard",space="outside",x=-12,z=-12},
+   new ResourceNode{id="cave",item="lam_crystal",space="cave",x=0,z=-12}});
+  if(!fields.Near(0,-12,states,1,12)||fields.Near(.01,-12,states,1,12))
+   throw new Exception("Crystal influence boundary");
+  states["test"]=new ResourceState{id="test",chapterTime=true,readyDay=3};
+  if(fields.Near(-12,-12,states,2,23)||!fields.Near(-12,-12,states,3,1))
+   throw new Exception("Crystal respawn");
+  var nodes=g.World.Data.resources;
+  var index=new CrystalFields(nodes);
+  int checks=0;
+  foreach(var n in nodes){
+   if(n.space!="outside"||(n.item!="lam_crystal"&&n.item!="lam_crystal_shard"))continue;
+   foreach(double offset in new[]{0d,12d,-12.01,30d}){
+    double x=n.x+offset,z=n.z;
+    bool expected=Array.Exists(nodes,r=>r.space=="outside"&&(r.item=="lam_crystal"||r.item=="lam_crystal_shard")&&
+     Math.Sqrt((r.x-x)*(r.x-x)+(r.z-z)*(r.z-z))<=12&&SourceChapterResourceTime.Available(r,null,1,12));
+    if(expected!=index.Near(x,z,states,1,12))throw new Exception("Crystal proximity "+n.id);
+    checks++;
+   }
+   if(checks>=200)break;
+  }
+  Debug.Log("FIXCEL_CRYSTAL_FIELDS_PASSED samples="+checks+" nodes="+nodes.Length);
   var pos=g.Position;
   var a=g.Farm.Prepare(pos.x,pos.y,pos.z);
   var b=g.Farm.Prepare(pos.x+2,pos.y,pos.z);
