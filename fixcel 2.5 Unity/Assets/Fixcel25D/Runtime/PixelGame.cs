@@ -173,7 +173,7 @@ namespace Fixcel25D {
   public void ReturnMenu(){if(TrySaveWorld())CloseWorldToMenu();}
   void CloseWorldToMenu(){chosenSlot=-1;replaceConfirm=false;InvalidateMenuSaveCache();if(InDream)DisposeMemoryDream();if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();ReleaseWorld(World);if(Hero)RuntimeObjects.Release(Hero.gameObject);World=null;Hero=null;if(menuCamera)menuCamera.enabled=true;Shader.SetGlobalFloat("_FixcelNight",0);}
   void RestoreResources(){float now=State.day*24+State.hour;bool changed=false;foreach(var r in resources.Values){if(r.ready<=0&&!r.permanent)continue;var node=Array.Find(World.Data.resources,n=>n.id==r.id);if(node!=null?!SourceChapterResourceTime.Visible(node,r,State.day,State.hour):r.natureTime?!SourceNatureHarvest.Regrown(r,State.day,Movement.position):r.ready>now)changed|=World.Hidden.Add(r.id);else {r.ready=0;r.readyDay=0;r.chapterTime=false;r.natureTime=false;r.permanent=false;r.hits=0;changed|=World.Hidden.Remove(r.id);}}if(changed)World.Refresh(Position,true);}
-  public void Teleport(Site site)=>TeleportTo(site.x+5,site.z+7);public void TeleportTo(float x,float z){if(InDream)MemoryDream.Leave(false);if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();PlaceMovement(x,z);RestoreOutdoorPresentation();Panel=false;}
+  public void Teleport(Site site)=>TeleportTo(site.x+5,site.z+7);public void TeleportTo(float x,float z){ResetTravelActions();if(InDream)MemoryDream.Leave(false);if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();PlaceMovement(x,z);RestoreOutdoorPresentation();Panel=false;}
   void CollectGroundItem(GroundLootItem item,string space,bool saveImmediately=true){
    if(State.health<=0){Say("Cần hồi sinh trước khi nhặt.");return;}
    bool quest=!string.IsNullOrEmpty(item.quest);

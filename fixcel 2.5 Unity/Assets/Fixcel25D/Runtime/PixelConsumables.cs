@@ -28,13 +28,8 @@ namespace Fixcel25D {
    Movement.isSprinting=Movement.usingTool=false;
    dodgeRemaining=0;
   }
-  public void RespawnAtBeacon(){if(State.health>0)return;if(Fishing.Cast!=null)CancelCurrentFishing();MossCombat?.Reset();
-   wildlifeSwing.Reset();
-   bowAction.Reset();
-   eelSwing=eelWait=0;
-   OffensiveSpells?.Projectiles.Clear();
-   if(boltView)boltView.Present(0);
-   if(arrowView)arrowView.Present();
+  public void RespawnAtBeacon(){if(State.health>0)return;ResetTravelActions();
+   eelWait=0;
    spellBursts?.Clear();
    castRunes?.Clear();
    actionImpact?.Clear();
