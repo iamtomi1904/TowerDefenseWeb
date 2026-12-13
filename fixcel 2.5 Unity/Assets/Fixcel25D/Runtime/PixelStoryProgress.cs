@@ -351,7 +351,7 @@ namespace Fixcel25D {
      ResourceNode nearest=null;
      double best=double.MaxValue;
      foreach(var node in journalLotus){
-      resources.TryGetValue(node.id,out var state);
+      var state=ChapterState(node);
       if(!SourceChapterResourceTime.Visible(node,state,State.day,State.hour))continue;
       double distance=WebMath.Hypot(player.x-node.x,player.z-node.z);
       if(distance<best){best=distance;nearest=node;}

@@ -184,12 +184,28 @@ namespace Fixcel25D {
   public void ReturnMenu(){if(TrySaveWorld())CloseWorldToMenu();}
   void CloseWorldToMenu(){chosenSlot=-1;replaceConfirm=false;InvalidateMenuSaveCache();if(InDream)DisposeMemoryDream();if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();ReleaseWorld(World);if(Hero)RuntimeObjects.Release(Hero.gameObject);World=null;Hero=null;if(menuCamera)menuCamera.enabled=true;Shader.SetGlobalFloat("_FixcelNight",0);}
   ResourceNode[] indexedNodes;
+  Placement[] indexedResourcePlacements;
+  readonly System.Collections.Generic.Dictionary<string,string> chapterPlacementIds=new();
+  // Save keys and World.Hidden refer to placements, targeting uses resource IDs.
+  ResourceState ChapterState(ResourceNode node){
+   ChapterNode(node.id);
+   string key=chapterPlacementIds.TryGetValue(node.id,out var placement)?placement:node.id;
+   resources.TryGetValue(key,out var state);
+   return state;
+  }
   readonly System.Collections.Generic.Dictionary<string,ResourceNode> nodeLookup=new System.Collections.Generic.Dictionary<string,ResourceNode>();
   ResourceNode ChapterNode(string id){
    var nodes=World.Data.resources;
-   if(indexedNodes!=nodes){
+   if(indexedNodes!=nodes||indexedResourcePlacements!=World.Data.placements){
+    chapterPlacementIds.Clear();
     nodeLookup.Clear();
     foreach(var node in nodes)if(node?.id!=null&&!nodeLookup.ContainsKey(node.id))nodeLookup.Add(node.id,node);
+    indexedResourcePlacements=World.Data.placements;
+    foreach(var point in indexedResourcePlacements){
+     if(point?.resource==null||point.id==null||point.id==point.resource||!nodeLookup.TryGetValue(point.resource,out var source))continue;
+     if(!chapterPlacementIds.ContainsKey(source.id))chapterPlacementIds.Add(source.id,point.id);
+     if(!nodeLookup.ContainsKey(point.id))nodeLookup.Add(point.id,source);
+    }
     indexedNodes=nodes;
    }
    return id!=null&&nodeLookup.TryGetValue(id,out var found)?found:null;

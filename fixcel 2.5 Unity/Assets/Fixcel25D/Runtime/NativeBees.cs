@@ -6,5 +6,5 @@ namespace Fixcel25D {public sealed class NativeBees:MonoBehaviour {
  void Add(double x,double y,double z,int i,bool angry){if(Count>=24)return;double a=time*(angry?5:1.6)+i*2.399,r=angry?.65:.6+i%3*.27;var center=WorldCoordinates.ToUnity(new Vector3((float)(x+Math.Sin(a)*r),(float)(y+Math.Sin(a*1.3+i)*.2),(float)(z+Math.Cos(a)*r)));var right=game.World.Camera.transform.right;var up=game.World.Camera.transform.up;int frame=(int)Math.Floor(time*10)%4;for(int j=0;j<4;j++){vertices[Count*4+j]=center+(right*(j/2-.5f)+up*(j%2-.5f))*.85f*.85f;uv[Count*4+j]=new Vector2((j/2+frame)/4f,j%2);}Count++;}
  void OnDestroy(){RuntimeObjects.Release(mesh);RuntimeObjects.Release(material);}
  }
- public partial class PixelGame {public bool ResourceAvailable(ResourceNode node)=>SourceChapterResourceTime.Available(node,resources.TryGetValue(node.id,out var s)?s:null,State.day,State.hour);}
+ public partial class PixelGame {public bool ResourceAvailable(ResourceNode node)=>SourceChapterResourceTime.Available(node,ChapterState(node),State.day,State.hour);}
 }
