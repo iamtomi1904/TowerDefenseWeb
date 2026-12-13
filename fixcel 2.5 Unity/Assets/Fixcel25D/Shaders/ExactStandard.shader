@@ -3,6 +3,7 @@ Shader "Fixcel25D/ExactStandard" {Properties {_BorderSeal("Original border seal"
 #pragma multi_compile_fwdbase
 #pragma vertex vert
 #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
 #include "ExactStandardPass.cginc"
 ENDCG}} Fallback "VertexLit"}
 

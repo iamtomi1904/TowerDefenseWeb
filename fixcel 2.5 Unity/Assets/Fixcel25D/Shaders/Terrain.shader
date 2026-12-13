@@ -3,6 +3,7 @@ Shader "Fixcel25D/Terrain" {
  SubShader {Tags {"RenderType"="Opaque"} Pass {Tags {"LightMode"="ForwardBase"} CGPROGRAM
  #pragma vertex vert
  #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
  #pragma target 3.0
  #pragma multi_compile_fwdbase
  #include "UnityCG.cginc"

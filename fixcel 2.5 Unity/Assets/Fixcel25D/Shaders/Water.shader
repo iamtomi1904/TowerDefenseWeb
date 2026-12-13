@@ -1,6 +1,7 @@
 Shader "Fixcel25D/Water" {Properties {_LocalWater("Local diverted surface",Float)=0 _MainTex("Original water pattern",2D)="white"{} _SourceDfg("Original DFG",2D)="white"{}} SubShader {Tags {"Queue"="Transparent" "RenderType"="Transparent"} Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Off Pass {CGPROGRAM
 #pragma vertex vert
 #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
 #pragma target 3.0
 #include "UnityCG.cginc"
  #include "DisplayOutput.cginc"

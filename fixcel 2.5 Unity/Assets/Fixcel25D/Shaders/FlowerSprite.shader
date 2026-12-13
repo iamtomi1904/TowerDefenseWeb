@@ -6,6 +6,7 @@ Shader "Fixcel25D/FlowerSprite" {
    #pragma multi_compile_fwdbase
    #pragma vertex vert
    #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
    #include "UnityCG.cginc"
    #include "DisplayOutput.cginc"
    #include "WeatherAtmosphere.cginc"

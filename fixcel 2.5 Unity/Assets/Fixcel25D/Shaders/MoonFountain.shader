@@ -2,6 +2,7 @@ Shader "Fixcel25D/MoonFountain" {Properties {_SourceInstancedAnchor("Per-card an
 #pragma target 3.0
 #pragma vertex vert
 #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
 #define FIXCEL_MOON_FOUNTAIN
 #include "ExactStandardPass.cginc"
 ENDCG}}}

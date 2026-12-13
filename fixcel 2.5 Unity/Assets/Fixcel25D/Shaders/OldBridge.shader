@@ -2,6 +2,7 @@ Shader "Fixcel25D/OldBridge" {Properties {_DeckHeight("Original deck",Float)=1.7
 #pragma target 3.0
 #pragma vertex vert
 #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
 #define FIXCEL_HORIZONTAL_DECK
 #include "ExactStandardPass.cginc"
 ENDCG}}}

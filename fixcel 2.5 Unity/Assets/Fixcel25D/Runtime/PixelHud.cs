@@ -29,7 +29,7 @@ namespace Fixcel25D {
   }
   void ApplyPerformance(){
    QualitySettings.vSyncCount=0;
-   Shader.SetGlobalFloat("_FixcelLite",lite?1:0);
+   if(lite)Shader.EnableKeyword("FIXCEL_LITE");else Shader.DisableKeyword("FIXCEL_LITE");
    PixelPresentation.Lite=lite;
   }
   void SwitchPerformance(){

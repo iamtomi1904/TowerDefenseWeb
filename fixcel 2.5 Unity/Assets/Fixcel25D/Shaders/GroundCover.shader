@@ -1,6 +1,7 @@
 Shader "Fixcel25D/GroundCover" {Properties {_SourceDfg("Original DFG",2D)="white"{}} SubShader { Tags {"RenderType"="Opaque"} Cull Off Pass { CGPROGRAM
  #pragma vertex vert
  #pragma fragment frag
+#pragma multi_compile_fragment __ FIXCEL_LITE
  #pragma target 3.0
  #pragma multi_compile_fwdbase
  #include "UnityCG.cginc"
