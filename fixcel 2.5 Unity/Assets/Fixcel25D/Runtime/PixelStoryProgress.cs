@@ -10,6 +10,21 @@ namespace Fixcel25D {
    Include("main:01_ember","stele","ember");Include("main:02_village","elder");Include("main:03_roof","roof");Include("main:04_spirits","spirits");Include("main:05_circle","circle");Include("main:06_shards");Include("main:07_charter","charter");Include("main:08_rot","rot");Include("main:09_dream","dream");Include("main:10_heart","heart");Include("main:11_second_light","second_light");
    var shards=completed.Contains("main:06_shards")?new[]{1,2,3}:Array.Empty<int>();return new QuestProgressSave{completed=new List<string>(completed).ToArray(),events=events.ToArray(),shards=shards,sideDone=state?.chapterUnlocks?.sideDone??Array.Empty<string>()};
   }
+  void RestoreMapClues(){
+   var u=State.chapterUnlocks;
+   var hints=new List<string>(u.hints??Array.Empty<string>());
+   void Mark(params string[] codes){
+    foreach(var code in codes){
+     var site=Array.Find(World.Sites,s=>s.code==code);
+     if(site!=null&&!hints.Contains(site.id))hints.Add(site.id);
+    }
+   }
+   if(StoryProgress.Completed.Contains("main:02_village"))Mark("L04","L06","L17");
+   if(StoryProgress.Events.Contains("circle")||StoryProgress.Completed.Contains("main:05_circle"))Mark("L07","L08","L12b");
+   if(State.summitSurveyed)Mark("L15","L13b","L21");
+   if(State.hunterTrail)Mark("L14");
+   u.hints=hints.ToArray();
+  }
   // Recover one-shot events from persistent world state, then let the normal
   // dependency graph decide what can complete. Never replay a claimed payout.
   void ReconcileLoadedChapter(){
@@ -21,6 +36,7 @@ namespace Fixcel25D {
    if(plant!=null&&plant.awake&&plant.wateredDays.Length==3&&
       Array.TrueForAll(plant.wateredDays,day=>day<=State.day))StoryProgress.Mark("second_light");
    AdvanceStoryProgress();
+   RestoreMapClues();
    if(StoryProgress.Completed.Contains("main:11_second_light")){
     State.realmLevel=Math.Max(2,State.realmLevel);
     Settlement.Level=Math.Max(Settlement.Level,State.realmLevel);
@@ -40,7 +56,7 @@ namespace Fixcel25D {
   public void AcknowledgeTutorialStep(){if(CurrentTutorial==null)return;tutorialDone.Add(CurrentTutorial.id);AdvanceStoryProgress();Save();}
   public string[] AdvanceStoryProgress(){if(StoryProgress==null)return Array.Empty<string>();bool owns=false;foreach(var door in houseDoors.doors)owns|=Housing.Owns(door.id);var all=new List<string>();for(int pass=0;pass<3;pass++){UpdateCharterCondition();var added=StoryProgress.Reconcile(CurrentTutorial==null,owns,RewardStoryMain);SyncStoryUnlocks();all.AddRange(added);if(added.Length==0)break;}InviteRescuedHunter();CaptureStoryProgress();return all.ToArray();}
   void AddUnlock(ref string[] values,string id){var set=new List<string>(values??Array.Empty<string>());if(!set.Contains(id))set.Add(id);values=set.ToArray();}
-  void RewardStoryMain(string id){if(!Housing.ClaimStoryReward(id))return;var unlock=State.chapterUnlocks;if(id=="main:02_village"){Housing.Reputation=Math.Min(100,Housing.Reputation+5);foreach(var code in new[]{"L04","L06","L17"}){var site=Array.Find(World.Sites,s=>s.code==code);if(site!=null)AddUnlock(ref unlock.hints,site.id);}}if(id=="main:03_roof"){Housing.Wallet=Math.Min(100000000,Housing.Wallet+20);AddUnlock(ref unlock.blueprints,"fence");}if(id=="main:04_spirits"){GiveStoryResource("seal_light",3);GiveStoryResource("seal_grow",3);}if(id=="main:10_heart"&&!Array.Exists(Bag.Slots,s=>s?.item=="root_staff"&&Bag.IsGear(s))){var gear=Bag.CreateCraftedGear("root_staff");if(Bag.Add(gear.id,1,gear.durability,gear.uid)==1)Bag.Equip(gear.uid);else Loot.Model.SpawnGear(gear,Position.x,Position.y,Position.z,CurrentLootSpace);}if(id=="main:11_second_light")State.realmLevel=Math.Max(2,State.realmLevel);Say("Nhật ký cập nhật · "+id);}
+  void RewardStoryMain(string id){if(id=="main:02_village")RestoreMapClues();if(!Housing.ClaimStoryReward(id))return;var unlock=State.chapterUnlocks;if(id=="main:02_village"){Housing.Reputation=Math.Min(100,Housing.Reputation+5);}if(id=="main:03_roof"){Housing.Wallet=Math.Min(100000000,Housing.Wallet+20);AddUnlock(ref unlock.blueprints,"fence");}if(id=="main:04_spirits"){GiveStoryResource("seal_light",3);GiveStoryResource("seal_grow",3);}if(id=="main:10_heart"&&!Array.Exists(Bag.Slots,s=>s?.item=="root_staff"&&Bag.IsGear(s))){var gear=Bag.CreateCraftedGear("root_staff");if(Bag.Add(gear.id,1,gear.durability,gear.uid)==1)Bag.Equip(gear.uid);else Loot.Model.SpawnGear(gear,Position.x,Position.y,Position.z,CurrentLootSpace);}if(id=="main:11_second_light")State.realmLevel=Math.Max(2,State.realmLevel);Say("Nhật ký cập nhật · "+id);}
   void GiveStoryResource(string id,int amount){int n=Bag.Add(id,amount);if(n<amount)Loot.Model.Spawn(new[]{new Ingredient{id=id,count=amount-n}},Position.x,Position.y,Position.z,CurrentLootSpace);}
   void SyncStoryUnlocks(){Shader.SetGlobalFloat("_FixcelEastGateOpen",StoryProgress.Completed.Contains("main:11_second_light")?1:0);var s=StoryProgress;var u=State.chapterUnlocks;bool HasRune(string id)=>Array.IndexOf(u.runes??Array.Empty<string>(),id)>=0;void Rune(string id)=>AddUnlock(ref u.runes,id);void Spell(string id)=>AddUnlock(ref u.spells,id);void Recipe(string id)=>AddUnlock(ref u.recipes,id);if(s.Completed.Contains("main:01_ember"))Rune("hoa");if(s.Completed.Contains("main:03_roof"))AddUnlock(ref u.blueprints,"fence");if(s.Completed.Contains("main:04_spirits")){u.magicTier=Math.Max(1,u.magicTier);Rune("mam");Spell("light");Spell("grow");AddUnlock(ref u.blueprints,"rune_bench");foreach(var id in new[]{"rune_bench","seal_light","seal_grow","rot_antidote"})Recipe(id);if(Array.IndexOf(u.solvedPuzzles??Array.Empty<string>(),"mural")>=0)Rune("re");}if(s.Completed.Contains("main:05_circle"))Rune("mon");if(s.Shards.Contains(1))Rune("thach");if(s.Shards.Contains(2))Rune("thuy");if(s.Shards.Contains(3))Rune("phong");if(s.SideDone.Contains("side:floating"))Rune("phong");if(HasRune("mam")&&HasRune("thach"))Spell("shield");if(HasRune("re")&&HasRune("thach"))Spell("bind");if(s.Completed.Contains("main:08_rot")||HasRune("hoa")&&HasRune("phong"))Spell("bolt");if(s.Completed.Contains("main:09_dream")||s.SideDone.Contains("side:whisper")){Rune("nhan");Spell("sight");}if(s.Completed.Contains("main:10_heart")){u.magicTier=Math.Max(2,u.magicTier);Recipe("root_staff");}if(s.Completed.Contains("main:11_second_light"))Spell("gate");if(s.SideDone.Contains("side:bridge"))Spell("root_bridge");if(s.SideDone.Contains("side:herbs"))Recipe("mana_potion");if(s.SideDone.Contains("side:moon_lotus"))Recipe("lotus_soup");if(s.SideDone.Contains("side:alpha_wolf"))Recipe("white_wolf_coat");if(s.SideDone.Contains("side:fireflies"))Recipe("furn_firefly_jar");SyncConsumableRank();SyncMagicUnlocks();}
   bool AtStoryBeacon()=>Running&&!OutsideUnavailable&&State.health>0&&WebMath.Hypot(Position.x,Position.z)<7;

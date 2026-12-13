@@ -24,7 +24,7 @@ namespace Fixcel25D.Editor {
   g.CompleteStorySide("side:floating");
   if(g.Bag.ResourceCount("lam_crystal")!=crystals+3)throw new Exception("Repeated floating reward");
   Debug.Log("FIXCEL_SIDE_RECONCILE_PASSED");
-  var chapter=new WorldSave{seed=20261125,hero="lam",day=5,hour=8,elapsed=4800,
+  var chapter=new WorldSave{seed=20261125,hero="lam",day=5,summitSurveyed=true,hunterTrail=true,hour=8,elapsed=4800,
    tutorialDone=Array.ConvertAll(g.StoryProgress.Definitions.tutorial,q=>q.id),
    originPlant=new OriginPlantSave{x=25,z=26,plantedDay=1,awake=true,wateredDays=new[]{1,3,4}},
    questProgress=new QuestProgressSave{events=new[]{"stele","ember","elder","roof","dream","heart"},shards=new[]{1,2,3}},
@@ -34,6 +34,11 @@ namespace Fixcel25D.Editor {
   if(!g.StoryProgress.Completed.Contains("main:10_heart")||!g.StoryProgress.Events.Contains("second_light")||
      g.StoryProgress.Completed.Contains("main:11_second_light")||g.Magic.Known.Contains("gate"))
    throw new Exception("Awake seed must still require charter");
+  foreach(var code in new[]{"L04","L06","L17","L07","L08","L12b","L15","L13b","L21","L14"}){
+   var site=Array.Find(g.World.Sites,s=>s.code==code);
+   if(site==null||Array.FindAll(g.State.chapterUnlocks.hints,h=>h==site.id).Length!=1)
+    throw new Exception("Missing or repeated story hint "+code);
+  }
   if(g.Housing.Wallet!=37||g.Housing.Reputation!=12||g.Bag.ResourceCount("seal_light")!=0)
    throw new Exception("Repeated main rewards");
   g.StoryProgress.Mark("charter");
