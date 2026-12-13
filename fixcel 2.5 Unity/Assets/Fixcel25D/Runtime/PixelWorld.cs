@@ -95,6 +95,22 @@ namespace Fixcel25D {
    ReleaseTerrain(spareTerrain[oldest]);
    spareTerrain.Remove(oldest);
   }
+  public void RefreshRiverTerrain(double x,double z,double halfWidth,double halfDepth){
+   double tile=Terrain.Settings.tileSize;
+   int Cell(double v)=>(int)System.Math.Floor(v/(Chunk*tile));
+   for(int ix=Cell(x-halfWidth-tile);ix<=Cell(x+halfWidth+tile);ix++)
+    for(int iz=Cell(z-halfDepth-tile);iz<=Cell(z+halfDepth+tile);iz++){
+     var key=new Vector2Int(ix,iz);
+     if(spareTerrain.Remove(key,out var cached)){
+      retirementOrder.Remove(key);
+      ReleaseTerrain(cached);
+     }
+     if(!chunks.TryGetValue(key,out var active))continue;
+     chunks[key]=MakeChunk(key);
+     active.SetActive(false);
+     ReleaseTerrain(active);
+    }
+  }
   GameObject MakeChunk(Vector2Int key){var go=new GameObject("Terrain "+key);go.transform.SetParent(transform);NativeTerrainMesh.Build(Terrain,key.x,key.y,Chunk,go.transform,groundMaterial,waterMaterial);var cover=NativeGroundCover.Generate(Terrain,key.x,key.y,Chunk,(x,z)=>Forest.HasGroundProp(key,x,z));if(cover.Count>0){var g=new GameObject("Original ground cover");g.transform.SetParent(go.transform,false);g.AddComponent<MeshFilter>().sharedMesh=NativeGroundCover.Build(cover);g.AddComponent<MeshRenderer>().sharedMaterial=coverMaterial;}var shores=NativeWaterDetail.Shores(Terrain,key.x,key.y,Chunk);if(shores.Count>0){var g=new GameObject("Original shore ripples");g.transform.SetParent(go.transform,false);g.AddComponent<MeshFilter>().sharedMesh=NativeWaterDetail.ShoreMesh(shores,Terrain.Settings.waterLevel);g.AddComponent<MeshRenderer>().sharedMaterial=shoreMaterial;}var leaves=NativeWaterDetail.Leaves(Terrain,key.x,key.y,Chunk);if(leaves.Count>0){var g=new GameObject("Original floating lily batch");g.transform.SetParent(go.transform,false);g.AddComponent<MeshFilter>().sharedMesh=NativeWaterDetail.LeafMesh(leaves,Terrain.Settings.waterLevel,waterVisual);g.AddComponent<MeshRenderer>().sharedMaterial=lilyMaterial;}return go;}
   public Placement Nearest(Vector3 p,float radius=5){Placement best=null;float distance=radius;
    void Check(Placement o){
