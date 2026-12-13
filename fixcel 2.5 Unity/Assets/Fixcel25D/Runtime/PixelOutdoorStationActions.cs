@@ -126,6 +126,7 @@ namespace Fixcel25D {
     int stock=Bag.Count(fuel.id);
     if(stock>0&&b.fuel<1800&&GUILayout.Button($"Nạp {fuel.label} (+{fuel.seconds} giây) · Có {stock}"))FuelStation(fuel.id,b.uid);
    }
+   DrawQueueFuel(b);
   }
   void DrawOutdoorStationActions(){
    if(Time.time<messageUntil)GUILayout.Label(Message,label);

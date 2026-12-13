@@ -503,7 +503,7 @@ namespace Fixcel25D {
    PlacedStation first=null,next=null;
    bool after=false;
    foreach(var s in Craft.Stations){
-    if(s.unavailable||(s.room??"")!=(Craft.ActiveRoom??"")||Array.IndexOf(craftFuel.heatStations,s.kind)<0||WebMath.Hypot(s.x-pos.x,s.z-pos.z)>=5)continue;
+    if(!Craft.ReachableFurnace(s,pos,craftFuel))continue;
     first??=s;
     if(after){next=s;break;}
     after=s==target;
@@ -521,6 +521,7 @@ namespace Fixcel25D {
    }
    GUI.enabled=enabled;
    GUILayout.EndHorizontal();
+   DrawQueueFuel(target);
   }
   Vector2 queueScroll;
   bool readyRecipesOnly;
@@ -541,7 +542,7 @@ namespace Fixcel25D {
   }
   bool receiptView;
   Vector2 receiptScroll;
-  readonly System.Collections.Generic.HashSet<string> activeCraftLines=new();
+  readonly System.Collections.Generic.Dictionary<string,double> activeCraftLines=new();
   void DrawReceipts(){
    receiptScroll=GUILayout.BeginScrollView(receiptScroll);
    var rows=Craft.Receipts;
@@ -565,9 +566,16 @@ namespace Fixcel25D {
    var occupied=activeCraftLines;occupied.Clear();
    foreach(var job in Craft.Jobs){
     var station=Craft.JobStation(job);
-    string status=!string.IsNullOrEmpty(job.station)&&station==null?"Thiếu trạm":
-     !occupied.Add(job.station??"construction")?"Đang xếp hàng":
-     station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0?"Hết nhiên liệu":"Đang làm";
+    string key=string.IsNullOrEmpty(job.station)?"construction":job.station;
+    string status="Thiếu trạm";
+    if(station!=null||string.IsNullOrEmpty(job.station)){
+     bool queued=occupied.TryGetValue(key,out double wait);
+     double finish=wait+Craft.JobSeconds(station,job);
+     occupied[key]=finish;
+     double missing=station!=null&&PixelCrafting.Heated(station.kind)?finish-station.fuel:0;
+     status=queued?"Đang xếp hàng":missing>0&&station.fuel<=0?"Hết nhiên liệu":"Đang làm";
+     status+=missing>0?$" · thiếu {Math.Ceiling(missing)}s đốt":$" · xong sau {finish:0.0}s";
+    }
     GUILayout.BeginHorizontal();
     string location="";
     if(station!=null){
@@ -575,7 +583,7 @@ namespace Fixcel25D {
      string room=string.IsNullOrEmpty(station.room)?"Ngoài trời":door?.label??"Trong nhà";
      location=$" · {Catalog.StationName(station.kind)} · {room} ({station.x:0.#}, {station.z:0.#})";
     }
-    GUILayout.Label($"{Catalog.Name(job.recipe)} · {status} · {job.remaining:0.0}s{location}",label);
+    GUILayout.Label($"{Catalog.Name(job.recipe)} · {status}{location}",label);
     if(GUILayout.Button("Hủy",GUILayout.Width(80)))cancel=job;
     GUILayout.EndHorizontal();
    }
