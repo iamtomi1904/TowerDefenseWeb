@@ -146,7 +146,7 @@ namespace Fixcel25D {
    }
    return false;
   }
-  void Update(){if(!Running||State==null||Bag==null||Catalog==null||World==null)return;if(Panel||OutsideUnavailable||State.health<=0)CancelWaystoneInput();TickPanelWork();TickConstructionHold();if(OutsideUnavailable||State.health<=0)summitListening=new SourceSummitListening();if(State.health<=0){CancelSpellAim();CancelRootBridgePlacement();return;}
+  void Update(){UpdateDisplay();if(!Running||State==null||Bag==null||Catalog==null||World==null)return;if(Panel||OutsideUnavailable||State.health<=0)CancelWaystoneInput();TickPanelWork();TickConstructionHold();if(OutsideUnavailable||State.health<=0)summitListening=new SourceSummitListening();if(State.health<=0){CancelSpellAim();CancelRootBridgePlacement();return;}
    if(SpellAiming){
     if(Panel||InDream||aimSpace!=CurrentLootSpace)CancelSpellAim();
     else if(Input.GetKeyDown(KeyCode.Escape)||Input.GetMouseButtonDown(1)||Input.GetKeyDown(KeyCode.Z)){CancelSpellAim();return;}
@@ -172,7 +172,18 @@ namespace Fixcel25D {
   void OnApplicationPause(bool paused){if(paused)Save();}
   public void ReturnMenu(){if(TrySaveWorld())CloseWorldToMenu();}
   void CloseWorldToMenu(){chosenSlot=-1;replaceConfirm=false;InvalidateMenuSaveCache();if(InDream)DisposeMemoryDream();if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();ReleaseWorld(World);if(Hero)RuntimeObjects.Release(Hero.gameObject);World=null;Hero=null;if(menuCamera)menuCamera.enabled=true;Shader.SetGlobalFloat("_FixcelNight",0);}
-  void RestoreResources(){float now=State.day*24+State.hour;bool changed=false;foreach(var r in resources.Values){if(r.ready<=0&&!r.permanent)continue;var node=Array.Find(World.Data.resources,n=>n.id==r.id);if(node!=null?!SourceChapterResourceTime.Visible(node,r,State.day,State.hour):r.natureTime?!SourceNatureHarvest.Regrown(r,State.day,Movement.position):r.ready>now)changed|=World.Hidden.Add(r.id);else {r.ready=0;r.readyDay=0;r.chapterTime=false;r.natureTime=false;r.permanent=false;r.hits=0;changed|=World.Hidden.Remove(r.id);}}if(changed)World.Refresh(Position,true);}
+  ResourceNode[] indexedNodes;
+  readonly System.Collections.Generic.Dictionary<string,ResourceNode> nodeLookup=new System.Collections.Generic.Dictionary<string,ResourceNode>();
+  ResourceNode ChapterNode(string id){
+   var nodes=World.Data.resources;
+   if(indexedNodes!=nodes){
+    nodeLookup.Clear();
+    foreach(var node in nodes)if(node?.id!=null&&!nodeLookup.ContainsKey(node.id))nodeLookup.Add(node.id,node);
+    indexedNodes=nodes;
+   }
+   return id!=null&&nodeLookup.TryGetValue(id,out var found)?found:null;
+  }
+  void RestoreResources(){float now=State.day*24+State.hour;bool changed=false;foreach(var r in resources.Values){if(r.ready<=0&&!r.permanent)continue;var node=ChapterNode(r.id);if(node!=null?!SourceChapterResourceTime.Visible(node,r,State.day,State.hour):r.natureTime?!SourceNatureHarvest.Regrown(r,State.day,Movement.position):r.ready>now)changed|=World.Hidden.Add(r.id);else {r.ready=0;r.readyDay=0;r.chapterTime=false;r.natureTime=false;r.permanent=false;r.hits=0;changed|=World.Hidden.Remove(r.id);}}if(changed)World.Refresh(Position,true);}
   public void Teleport(Site site)=>TeleportTo(site.x+5,site.z+7);public void TeleportTo(float x,float z){ResetTravelActions();if(InDream)MemoryDream.Leave(false);if(InCave)DisposeCrystalCave();if(Indoors)DisposeInterior();PlaceMovement(x,z);RestoreOutdoorPresentation();Panel=false;}
   void CollectGroundItem(GroundLootItem item,string space,bool saveImmediately=true){
    if(State.health<=0){Say("Cần hồi sinh trước khi nhặt.");return;}
@@ -197,7 +208,7 @@ namespace Fixcel25D {
    CollectGroundItem(item,CurrentLootSpace,false);
   }
   void Interact(){selectedVillageNpc=null;if(CatchFirefly())return;if(TryUsePlacedGate())return;if(InteractCrystalCave())return;if(OpenDiaryChestPanel()||OpenBorderVision()||OpenCouncilMemory())return;if(TryUseLandmark())return;if(TryUseWorldSite())return;if(OpenLakeMirror())return;if(OpenStoneCircle())return;if(OpenTowerPuzzle())return;if(OpenSpiritBells())return;if(TryOpenVillageDialogue())return;if(TryOpenStoryInteraction())return;if(TryOpenVillageCommerce())return;if(TryOpenSettlementNpc())return;if(ToggleInterior())return;var o=World.Nearest(Position,7);if(o==null){Say("Đến gần vật thể rồi nhấn E hoặc G.");return;}if(!string.IsNullOrEmpty(o.resource)){Harvest();return;}if(!string.IsNullOrEmpty(o.site)){var site=Array.Find(World.Sites,s=>s.code==o.site);if(site!=null){Say(site.name);}return;}if(!string.IsNullOrEmpty(o.building)){string name=o.building.Replace('_',' ');Say("Công trình: "+name+". Đến sát cửa rồi nhấn E/G để vào.");}}
-  void Harvest(Placement selected=null){if(OutsideUnavailable)return;var o=selected??World.Nearest(Position,5);if(o==null||string.IsNullOrEmpty(o.resource))return;var node=Array.Find(World.Data.resources,n=>n.id==o.resource);if(node!=null){HarvestChapterNode(node,o);return;}BeginNatureHarvest(o);}
+  void Harvest(Placement selected=null){if(OutsideUnavailable)return;var o=selected??World.Nearest(Position,5);if(o==null||string.IsNullOrEmpty(o.resource))return;var node=ChapterNode(o.resource);if(node!=null){HarvestChapterNode(node,o);return;}BeginNatureHarvest(o);}
 
  }
  public static class LunarRules {

@@ -19,7 +19,26 @@ namespace Fixcel25D
         readonly Dictionary<string, double> colliderRadii = new Dictionary<string, double>();
         Vector2Int last = new Vector2Int(int.MinValue, int.MinValue);
         const int ChunkSize = 28; int lastRadius=-1;
-        sealed class Chunk { public GameObject root; public List<GeneratedProp> props; public readonly List<GameObject> shadows = new List<GameObject>(); }
+        sealed class Chunk {
+            public bool shadowsVisible = true;
+            public float minX=float.PositiveInfinity,minZ=float.PositiveInfinity;
+            public float maxX=float.NegativeInfinity,maxZ=float.NegativeInfinity;
+            public void Include(Placement prop,float radius)
+            {
+                if(radius<=0)return;
+                minX=Math.Min(minX,prop.x-radius);
+                maxX=Math.Max(maxX,prop.x+radius);
+                minZ=Math.Min(minZ,prop.z-radius);
+                maxZ=Math.Max(maxZ,prop.z+radius);
+            }
+            public readonly HashSet<string> suppressed = new HashSet<string>();
+            public bool VisibilityChanged(HashSet<string> hidden)
+            {
+                foreach (var prop in props)
+                    if (hidden.Contains(prop.id) != suppressed.Contains(prop.id)) return true;
+                return false;
+            }
+            public GameObject root; public List<GeneratedProp> props; public readonly List<GameObject> shadows = new List<GameObject>(); }
         sealed class Batch
         {
             public readonly List<Vector3> vertices = new List<Vector3>();
@@ -64,10 +83,11 @@ namespace Fixcel25D
                         if (Generator.Excluded(p.x, p.z)) continue;
                         Props[p.id] = new Placement { id = p.id, kind = p.kind, resource = p.kind, precise=true,preciseX=p.x,preciseY=p.y,preciseZ=p.z,x = (float)p.x, y = (float)p.y, z = (float)p.z };
                         liveColliderRadii[p.id] = (float)(colliderRadii[p.kind] * p.scale);
+                        chunk.Include(Props[p.id],liveColliderRadii[p.id]);
                     }
                     Build(chunk, key, hidden);
                 }
-                else if (force) { ReleaseGeometry(chunk.root); Build(chunk, key, hidden); }
+                else if (force && chunk.VisibilityChanged(hidden)) { ReleaseGeometry(chunk.root); Build(chunk, key, hidden); }
             }
         }
         static readonly Color SnowTint = ParseLinear("#dbe6f0"), DryTint = ParseLinear("#dbc28a");
@@ -86,6 +106,10 @@ namespace Fixcel25D
         {
             chunk.root = new GameObject("Forest " + key.x + "," + key.y); chunk.root.transform.SetParent(transform, false);
             chunk.shadows.Clear();
+            chunk.shadowsVisible = true;
+            chunk.suppressed.Clear();
+            foreach (var prop in chunk.props)
+                if (hidden.Contains(prop.id)) chunk.suppressed.Add(prop.id);
             var batches = new Dictionary<string, Batch>();
             foreach (var p in chunk.props)
             {
@@ -140,17 +164,24 @@ namespace Fixcel25D
             foreach (var entry in chunks)
             {
                 bool visible = opacity > .005f && Vector2.Distance(new Vector2((entry.Key.x + .5f) * ChunkSize, (entry.Key.y + .5f) * ChunkSize), new Vector2(webPosition.x, webPosition.z)) <= ChunkSize * 1.7f;
+                if (entry.Value.shadowsVisible == visible) continue;
+                entry.Value.shadowsVisible = visible;
                 foreach (var shadow in entry.Value.shadows) if (shadow) shadow.SetActive(visible);
             }
         }
         public bool Blocked(Vector3 webPosition, float playerRadius, HashSet<string> hidden)
         {
-            foreach (var p in Props.Values)
+            foreach (var chunk in chunks.Values)
             {
-                if (hidden.Contains(p.id) || !liveColliderRadii.TryGetValue(p.id, out var propRadius) || propRadius <= 0) continue;
-                // Colliders scale with the gameplay instance, not the render-only canopy width variation.
-                double radius = playerRadius + propRadius, dx = webPosition.x - p.x, dz = webPosition.z - p.z;
-                if (dx * dx + dz * dz < radius * radius) return true;
+                if (webPosition.x+playerRadius<chunk.minX || webPosition.x-playerRadius>chunk.maxX ||
+                    webPosition.z+playerRadius<chunk.minZ || webPosition.z-playerRadius>chunk.maxZ) continue;
+                foreach (var prop in chunk.props)
+                {
+                    if (!liveColliderRadii.TryGetValue(prop.id,out var propRadius) || propRadius<=0 || hidden.Contains(prop.id)) continue;
+                    var p=Props[prop.id];
+                    double radius=playerRadius+propRadius, dx=webPosition.x-p.x, dz=webPosition.z-p.z;
+                    if (dx*dx+dz*dz<radius*radius) return true;
+                }
             }
             return false;
         }

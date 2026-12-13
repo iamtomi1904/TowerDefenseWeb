@@ -12,8 +12,60 @@ namespace Fixcel25D {
 #endif
    }
   }
+  int displayFrames,displayFps;
+  float displayTime;
+  GUIStyle hudText,hudHeading;
+  void UpdateDisplay(){
+   if(Input.GetKeyDown(KeyCode.F11))ToggleDisplay();
+   displayTime+=Time.unscaledDeltaTime;
+   displayFrames++;
+   if(displayTime>=.5f){
+    displayFps=Mathf.RoundToInt(displayFrames/displayTime);
+    displayTime=0;displayFrames=0;
+   }
+  }
+  static void ToggleDisplay(){
+   if(Application.isEditor)return;
+   var monitor=Screen.currentResolution;
+   bool full=!Screen.fullScreen;
+   float scale=full?1f:.83f;
+   Screen.SetResolution(Mathf.RoundToInt(monitor.width*scale),Mathf.RoundToInt(monitor.height*scale),
+    full?FullScreenMode.FullScreenWindow:FullScreenMode.Windowed);
+  }
+  static void HudFill(Rect rect,Color color){
+   var old=GUI.color;
+   GUI.color=color;
+   GUI.DrawTexture(rect,Texture2D.whiteTexture);
+   GUI.color=old;
+  }
+  void DrawSurvivalHud(){
+   if(Event.current.type!=EventType.Repaint)return;
+   if(hudText==null){
+    hudText=new GUIStyle(GUI.skin.label){fontSize=12,alignment=TextAnchor.MiddleLeft,wordWrap=false};
+    hudHeading=new GUIStyle(hudText){fontSize=14,fontStyle=FontStyle.Bold};
+   }
+   float w=Mathf.Min(465,Screen.width-24),step=(w-16)/3;
+   HudFill(new Rect(12,10,w,101),new Color(.035f,.105f,.095f,.94f));
+   HudFill(new Rect(12,10,w,2),new Color32(211,177,105,255));
+   int minutes=Mathf.FloorToInt(State.hour*60);
+   GUI.Label(new Rect(22,14,w-115,22),$"Ngày {State.day}    {minutes/60:00}:{minutes%60:00}    ·    {displayFps} FPS",hudHeading);
+   void Gauge(int column,int row,string name,float value,float max,Color tint){
+    float x=22+column*step,y=37+row*24;
+    GUI.Label(new Rect(x,y,step-6,17),name+"  "+Mathf.CeilToInt(value),hudText);
+    HudFill(new Rect(x,y+17,step-8,5),new Color(.18f,.26f,.24f));
+    HudFill(new Rect(x,y+17,(step-8)*Mathf.Clamp01(value/max),5),tint);
+   }
+   Gauge(0,0,"Máu",State.health,100,new Color32(246,115,98,255));
+   Gauge(1,0,"Thể lực",State.stamina,100,new Color32(147,215,116,255));
+   Gauge(2,0,"Nguyên khí",State.mana,MaxMana,new Color32(118,201,247,255));
+   Gauge(0,1,"No",State.hunger,100,new Color32(248,190,96,255));
+   Gauge(1,1,"Nước",State.thirst,100,new Color32(98,224,215,255));
+   GUI.Label(new Rect(22+2*step,62,step,22),State.bodyTemperature.ToString("0.0")+" °C",hudHeading);
+   GUI.Label(new Rect(22,87,w-16,21),"E/G Tương tác   R Nhặt   I Túi   C Chế tạo   M Bản đồ   F5 Lưu",hudText);
+   if(!Application.isEditor)GUI.Label(new Rect(w-112,14,120,22),Screen.fullScreen?"F11  Cửa sổ":"F11  Toàn màn hình",hudText);
+  }
   void OnGUI(){if(title==null){title=new GUIStyle(GUI.skin.label){fontSize=25,wordWrap=true};label=new GUIStyle(GUI.skin.label){wordWrap=true};}GUI.backgroundColor=new Color(.22f,.36f,.29f);GUI.contentColor=new Color(.95f,.92f,.78f);if(!Running||State==null||Bag==null||Catalog==null||World==null){DrawMenu();return;}if(InDream){DrawMemoryDream();return;}
-   float statusWidth=Mathf.Min(640,Screen.width*.52f),statusHeight=Screen.width<1000?132:105;GUILayout.BeginArea(new Rect(12,10,statusWidth,statusHeight),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN • UNITY 2,5D",title);GUILayout.Label("Ngày "+State.day+"  "+((int)State.hour).ToString("00")+":"+((int)((State.hour%1)*60)).ToString("00")+"    Máu "+(int)State.health+"   No "+(int)State.hunger+"   Nước "+(int)State.thirst+"   Thể lực "+(int)State.stamina);GUILayout.Label("WASD: đi • Shift: chạy • Space: nhảy • E/G: tương tác • R: nhặt • I: túi • C: chế tạo • M: bản đồ • F5: lưu");GUILayout.EndArea();
+   DrawSurvivalHud();
    GUILayout.BeginArea(new Rect(12,Screen.height-78,Mathf.Min(1000,Screen.width-24),66),GUI.skin.box);DrawQuickSlots(false);GUILayout.Label((TestMode?"TEST 999 • không lưu · ":"")+(Catalog.Name(Held)??"Tay không")+" · "+DodgeStatus()+" · Q đổi tay · Z dùng phép");GUILayout.EndArea();
    if(!Panel&&!OutsideUnavailable&&publicRanchView)publicRanchView.DrawNearbyName();
    DrawTargetBearing();DrawSpellAim();
@@ -27,7 +79,9 @@ namespace Fixcel25D {
   Vector2 menuScroll;
   void EnsureMenuSaveCache(){if(menuSaveCacheReady)return;for(int i=0;i<3;i++){menuSlotStamps[i]=Saves.SlotStamp(i);menuSaveCache[i]=Saves.Load(i);menuSaveFiles[i]=Saves.HasFiles(i);}menuSaveCacheReady=true;}
   void InvalidateMenuSaveCache(){menuSaveCacheReady=false;}
-  void DrawMenu(){EnsureMenuSaveCache();float w=Mathf.Min(760,Screen.width-40);GUILayout.BeginArea(new Rect((Screen.width-w)/2,35,w,Screen.height-70),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN",title);menuScroll=GUILayout.BeginScrollView(menuScroll);
+  void DrawMenu(){
+   if(!Application.isEditor&&GUI.Button(new Rect(Screen.width-196,3,184,29),Screen.fullScreen?"F11 · Về cửa sổ":"F11 · Toàn màn hình"))ToggleDisplay();
+   EnsureMenuSaveCache();float w=Mathf.Min(760,Screen.width-40);GUILayout.BeginArea(new Rect((Screen.width-w)/2,35,w,Screen.height-70),GUI.skin.box);GUILayout.Label("RỪNG KHỞI NGUYÊN",title);menuScroll=GUILayout.BeginScrollView(menuScroll);
    if(!string.IsNullOrEmpty(menuError))GUILayout.Label(menuError,label);
    GUILayout.Label("Chọn một trong ba ô lưu để tiếp tục hoặc bắt đầu hành trình mới.");GUILayout.Space(12);for(int i=0;i<3;i++){int n=i;var saved=menuSaveCache[i];bool occupied=menuSaveFiles[i];string status=saved!=null?(saved.recoverySource!=null?"Phục hồi · ":saved.name+" · ")+(saved.hero=="lam"?"Lam Nhi":"Phong Du")+" · ngày "+saved.day+" · "+saved.seed:occupied?"Bản lưu không đọc được":"Trống";GUILayout.BeginHorizontal(GUI.skin.box);GUILayout.Label("Thế giới "+(i+1)+" • "+status,GUILayout.Width(w*.53f));GUI.enabled=saved!=null;if(GUILayout.Button(saved?.recoverySource!=null?"Phục hồi":"Chơi tiếp")){
     ContinueWorld(n,saved,menuSlotStamps[n]);
