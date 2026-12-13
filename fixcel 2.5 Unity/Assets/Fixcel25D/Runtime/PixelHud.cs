@@ -651,11 +651,13 @@ namespace Fixcel25D {
     GUILayout.BeginHorizontal();
     GUILayout.Label($"{name} ×{Math.Max(1,recipe.count)} · {stationName} · {recipe.seconds:0.#}s",label);
     bool enabled=GUI.enabled;
-    GUI.enabled=enabled&&blocked==null;
-    if(GUILayout.Button("Chế tạo",GUILayout.Width(108))){requested=recipe.id;requestedChoice=choice;}
+    int orders=blocked==null?1:0;
+    if(orders>0&&craftBatch>1)orders=Craft.PreviewBatch(recipe,Position,choice,craftBatch,out cost);
+    GUI.enabled=enabled&&orders>0;
+    if(GUILayout.Button(craftBatch>1?$"Chế {orders}/{craftBatch}":"Chế tạo",GUILayout.Width(108))){requested=recipe.id;requestedChoice=choice;}
     GUI.enabled=enabled;
     GUILayout.EndHorizontal();
-    GUILayout.Label((craftBatch>1?"Mỗi lần · ":"")+CraftMaterials(cost),label);
+    GUILayout.Label((craftBatch>1&&orders>0?$"Tổng {orders} đơn · ":"")+CraftMaterials(cost),label);
     DrawIngredientOptions(recipe,choice);
     if(blocked!=null)GUILayout.Label(blocked,label);
     else if(station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0)

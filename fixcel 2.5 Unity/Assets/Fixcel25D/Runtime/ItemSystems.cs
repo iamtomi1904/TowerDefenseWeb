@@ -102,7 +102,7 @@ namespace Fixcel25D {
             string blocked=PrepareRecipe(id,p,out var r,out var station,out var cost,alternative,target);
             if(blocked!=null)return blocked;
             if(!PayCraftCost(cost,p,out var paidWater))return "Chưa đủ nguyên liệu.";
-            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,paidWater=paidWater,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
+            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=Array.ConvertAll(cost??Array.Empty<Ingredient>(),part=>new Ingredient{id=part.id,count=part.count}),paidWater=paidWater,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
         }
         float CraftRate(PlacedStation station,CraftJob job){
             if(station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room))return 1.5f;

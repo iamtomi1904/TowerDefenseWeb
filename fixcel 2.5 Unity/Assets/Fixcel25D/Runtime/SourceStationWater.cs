@@ -5,6 +5,50 @@ namespace Fixcel25D {
   public string FillWaterAt(Vector3 p,bool alive,string weather,Func<double,double,double> height,Func<double,double,double> water,Func<double,double,string> kind,string uid=null){if(!alive||!string.IsNullOrEmpty(ActiveRoom))return "Cần bể ngâm đặt gần bờ nước ngoài trời.";var vats=NearbyWaterVats(p);var vat=uid==null?(vats.Count==0?null:vats[0]):vats.Find(v=>v.uid==uid);
    if(vat==null)return "Cần đứng gần bể ngâm sợi đã xây.";
    bool source=false;for(int i=0;i<16;i++){double a=i/16d*Math.PI*2,x=vat.x+Math.Cos(a)*4.5,z=vat.z+Math.Sin(a)*4.5,w=water(x,z);if(height(x,z)<=w+.05&&Math.Abs(vat.y-w)<=1.5){source=true;break;}}if(!source&&weather!="rain")return "Bể phải đặt cách bờ nước tối đa 4–5 bước, hoặc hứng khi trời mưa.";string type=weather=="rain"?"rain_water":kind(vat.x,vat.z)=="stream"&&vat.x< -110?"spring_water":"stream_water";if(vat.water>0&&(vat.waterType??"stream_water")!=type)return "Bể còn nước khác · dùng hết trước khi đổi nguồn.";vat.waterType=type;vat.water=20;return "Đã lấy "+bag.Catalog.Name(type)+" vào bể · 20 phần nguyên liệu, dùng tại các trạm gần bể.";}
+  // Called after PrepareRecipe has validated the first order and station.
+  public int PreviewBatch(Recipe recipe,Vector3 position,int choice,int requested,out Ingredient[] total){
+   int limit=Math.Min(requested,32-Jobs.Count);
+   if(recipe.id!="stone_arrow"&&bag.Catalog.Rules.Gear(recipe.id)!=null)limit=Math.Min(limit,1);
+   var available=new Dictionary<string,int>();
+   var spent=new Dictionary<string,int>();
+   var needed=new Dictionary<string,int>();
+   List<PlacedStation> vats=null;
+   bool Plan(Ingredient[] cost){
+    if(cost==null)return false;
+    needed.Clear();
+    foreach(var part in cost){
+     if(!available.TryGetValue(part.id,out int stock)){
+      stock=part.id=="stone_arrow"?bag.ResourceCount(part.id):bag.Count(part.id);
+      if(VatWater(part.id)){
+       vats??=NearbyWaterVats(position);
+       foreach(var vat in vats)if((vat.waterType??"stream_water")==part.id)stock+=Math.Max(0,vat.water);
+      }
+      available[part.id]=stock;
+     }
+     needed.TryGetValue(part.id,out int n);
+     if(part.count>stock-n)return false;
+     needed[part.id]=n+part.count;
+    }
+    foreach(var part in needed){
+     available[part.Key]-=part.Value;
+     spent.TryGetValue(part.Key,out int count);
+     spent[part.Key]=count+part.Value;
+    }
+    return true;
+   }
+   int orders=0;
+   while(orders<limit){
+    bool ok=false;
+    if(choice==0&&recipe.alternatives!=null)
+     foreach(var option in recipe.alternatives)if(Plan(option.cost)){ok=true;break;}
+    if(!ok&&!Plan(choice==0?recipe.cost:IngredientsFor(recipe,choice)))break;
+    orders++;
+   }
+   total=new Ingredient[spent.Count];
+   int i=0;
+   foreach(var pair in spent)total[i++]=new Ingredient{id=pair.Key,count=pair.Value};
+   return orders;
+  }
   static bool VatWater(string id)=>id=="stream_water"||id=="spring_water"||id=="rain_water";
   static bool UsesVat(Ingredient[] cost){
    if(cost!=null)foreach(var item in cost)if(VatWater(item.id))return true;
