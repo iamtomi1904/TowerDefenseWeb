@@ -4,6 +4,8 @@ namespace Fixcel25D.Editor {
  [Serializable]public sealed class DamWaterCases {public DamWaterCase[] cases;}
  public static class BeaverDamCheck {
  public static void VerifyMapAndBuild(){
+  NavigationCheck.Run();
+  VillageMotionCheck.Run();
   TerrainParity.Run();
   TerrainMeshParity.Run();
   WaterParity.Run();

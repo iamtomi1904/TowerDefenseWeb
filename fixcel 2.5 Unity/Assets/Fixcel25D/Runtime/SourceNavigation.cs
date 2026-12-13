@@ -14,6 +14,14 @@ namespace Fixcel25D {
   public Action refreshObstacles;
   public Func<double,double,bool> explored;
   public Func<double,double,double> waterAt;
+  // Use the live deck elevation for both route search and each walking step.
+  public static NavWorld Walking(Func<double,double,double> height,Func<double,double,double> water,
+   Func<double,double,double,bool> obstacle,Func<double,double,bool> preferred=null){
+   return new NavWorld{
+    heightAt=height,waterAt=water,preferred=preferred,
+    blocked=(x,z,r)=>height(x,z)<=water(x,z)||obstacle(x,z,r)
+   };
+  }
  }
  public static class SourceNavigation {
   sealed class Node {public NavPoint p;public double g,f;public Node parent;}

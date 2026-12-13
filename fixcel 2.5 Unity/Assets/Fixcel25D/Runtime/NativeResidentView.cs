@@ -37,12 +37,8 @@ namespace Fixcel25D {
    data=Content.Json<ResidentVisualData>("resident-visuals.json");
    roads=new VillageRoadGrid();
    roads.Add(Content.Json<VillageRoadData>("village-streets-"+game.State.seed+".json").points);
-   nav=new NavWorld{
-    heightAt=(x,z)=>game.World.Terrain.Height(x,z),
-    waterLevel=game.World.Terrain.Settings.waterLevel,
-    blocked=NavigationBlocked,
-    preferred=(x,z)=>roads.Contains(x,game.World.Terrain.Height(x,z),z)
-   };
+   nav=NavWorld.Walking(game.World.Terrain.Height,game.World.Terrain.Water,NavigationBlocked,
+    (x,z)=>roads.Contains(x,game.World.Terrain.Height(x,z),z));
    lastTime=game.World.Exact.RealmArtTime;
    var l03=Array.Find(game.World.Exact.Reference.sites,s=>s.id=="L03");
    foreach(var p in data.placements)if(p.seed==game.State.seed){
