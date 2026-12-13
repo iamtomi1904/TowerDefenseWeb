@@ -10,6 +10,22 @@ namespace Fixcel25D {
    Include("main:01_ember","stele","ember");Include("main:02_village","elder");Include("main:03_roof","roof");Include("main:04_spirits","spirits");Include("main:05_circle","circle");Include("main:06_shards");Include("main:07_charter","charter");Include("main:08_rot","rot");Include("main:09_dream","dream");Include("main:10_heart","heart");Include("main:11_second_light","second_light");
    var shards=completed.Contains("main:06_shards")?new[]{1,2,3}:Array.Empty<int>();return new QuestProgressSave{completed=new List<string>(completed).ToArray(),events=events.ToArray(),shards=shards,sideDone=state?.chapterUnlocks?.sideDone??Array.Empty<string>()};
   }
+  // Recover one-shot events from persistent world state, then let the normal
+  // dependency graph decide what can complete. Never replay a claimed payout.
+  void ReconcileLoadedChapter(){
+   foreach(var id in StoryProgress.Completed)Housing.ClaimStoryReward(id);
+   var solved=State.chapterUnlocks.solvedPuzzles??Array.Empty<string>();
+   if(Array.IndexOf(solved,"bells")>=0)StoryProgress.Mark("spirits");
+   if(Array.IndexOf(solved,"circle")>=0)StoryProgress.Mark("circle");
+   var plant=State.originPlant;
+   if(plant!=null&&plant.awake&&plant.wateredDays.Length==3&&
+      Array.TrueForAll(plant.wateredDays,day=>day<=State.day))StoryProgress.Mark("second_light");
+   AdvanceStoryProgress();
+   if(StoryProgress.Completed.Contains("main:11_second_light")){
+    State.realmLevel=Math.Max(2,State.realmLevel);
+    Settlement.Level=Math.Max(Settlement.Level,State.realmLevel);
+   }
+  }
   ResourceNode[] journalLotus;
   void InitializeStoryProgress(){journalLotus=null;InitializeSettlement();NormalizeWhispers();LeyBalance=new SourceLeyBalance();LeyBalance.Restore(State.leyBalance);StoryProgress=new SourceQuestProgress(Content.Json<StoryProgressDefinitions>("story-progress.json"));StoryProgress.Restore(State.questProgress??MigrateLegacyQuestProgress(State));tutorialDone.Clear();foreach(var id in State.tutorialDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.tutorial,s=>s.id==id))tutorialDone.Add(id);State.chapterUnlocks??=new ChapterUnlockState();foreach(var id in State.chapterUnlocks.sideDone??Array.Empty<string>())if(Array.Exists(StoryProgress.Definitions.side,s=>s.id==id))StoryProgress.SideDone.Add(id);
    // Older saves may retain only the reward ledger or only the journal.
