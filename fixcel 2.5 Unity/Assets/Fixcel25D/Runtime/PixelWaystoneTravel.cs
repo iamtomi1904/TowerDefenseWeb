@@ -34,10 +34,21 @@ namespace Fixcel25D {
   }
   public bool SelectWaystoneDestination(string id,bool track=false){
    if(id==null||!Waystones.Activated.TryGetValue(id,out var stone))return false;
-   if(track&&!Discovery.Track(stone.x,stone.z,WaystoneName(stone)))return false;
+   if(track&&!Discovery.TrackWaystone(stone,WaystoneName(stone)))return false;
    CancelWaystoneInput();
    waystoneDestination=id;
    return true;
+  }
+  void RestoreTrackedWaystone(){
+   var t=Discovery?.Target;
+   if(t==null)return;
+   if(t.kind=="waystone"){
+    if(!SelectWaystoneDestination(t.id,true))Discovery.ClearTarget();
+   }else if(t.kind=="landmark"&&t.label.StartsWith("Trụ ",StringComparison.Ordinal)){
+    // Older maps stored the coordinates but omitted the waystone id.
+    foreach(var site in Waystones.Activated.Values)
+     if(site.x==t.x&&site.z==t.z){SelectWaystoneDestination(site.id,true);break;}
+   }
   }
   void DrawWaystoneMapList(){
    if(Waystones.Activated.Count==0)return;
@@ -78,7 +89,7 @@ namespace Fixcel25D {
    if(target==null)return false;
    spellBursts.Emit("gate",12,2.5f,4.2f,Position+Vector3.up*1.9f,1);
    CancelClickTravel();
-   if(Discovery.Target?.kind=="landmark"&&Discovery.Target.x==target.x&&Discovery.Target.z==target.z)Discovery.ClearTarget();
+   if(Discovery.Target?.kind=="waystone"&&Discovery.Target.id==target.id)Discovery.ClearTarget();
    TeleportTo((float)target.x,(float)(target.z+3.4));
    spellBursts.Emit("gate",12,2.5f,4.2f,Position+Vector3.up*1.9f,1);
    Save();Say("Đã đến "+WaystoneName(target)+" · hồi chiêu 180 giây.");return true;

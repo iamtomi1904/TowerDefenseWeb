@@ -30,6 +30,23 @@ namespace Fixcel25D {
    }
    return true;
   }
+  public bool TrackWaystone(WaystoneSite site,string label){
+   if(site==null||site.kind!="waystone"||string.IsNullOrEmpty(site.id)||site.id.Length>=100)return false;
+   if(!Track(site.x,site.z,label))return false;
+   Target.kind="waystone";
+   Target.id=site.id;
+   return true;
+  }
+  public bool RenamePin(string id,string name){
+   var pin=Pins.Find(p=>p.id==id);
+   if(pin==null||string.IsNullOrWhiteSpace(name))return false;
+   name=name.Trim();
+   if(name.Length>80||name.IndexOfAny(new[]{'<','>','\r','\n'})>=0)return false;
+   pin.label=name;
+   if(Target?.kind=="pin"&&Target.id==id)Target.label=name;
+   Revision++;
+   return true;
+  }
   string UniquePinId(){
    int index=Pins.Count;
    string id;
@@ -44,7 +61,8 @@ namespace Fixcel25D {
    if(string.IsNullOrEmpty(pin.id)||Pins.Exists(other=>other.id==pin.id))pin.id=UniquePinId();
    Pins.Add(pin);
   }}
-  if(ValidPin(s.target))Track(s.target.x,s.target.z,s.target.label,s.target.kind=="pin"?s.target.id:null);
+  if(ValidPin(s.target)&&s.target.kind=="waystone")Target=s.target.Copy();
+  else if(ValidPin(s.target))Track(s.target.x,s.target.z,s.target.label,s.target.kind=="pin"?s.target.id:null);
   int poiCount=0;foreach(var p in s.poi??Array.Empty<MapPin>()){if(poiCount++>=50000)break;if(ValidPin(p))Poi[p.id]=p.Copy();}}
  }
 }

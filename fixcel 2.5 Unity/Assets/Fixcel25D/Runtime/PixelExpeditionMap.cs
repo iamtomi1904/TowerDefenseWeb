@@ -14,7 +14,7 @@ namespace Fixcel25D {
   void CenterMapAtSite(string code){var site=Array.Find(World.Sites,s=>s.code==code);if(site!=null)CenterMapAt(site.x,site.z);}
   static byte[] CreateFullMapMask(){var mask=new byte[512];for(int i=0;i<mask.Length;i++)mask[i]=255;return mask;}
   public string[] DiscoveredSites=>new List<string>(discoveredSites).ToArray();
-  void InitializeExpeditionMap(){ResetJournalView();DisposeMapTiles();mapConfig=Content.Json<MapConfiguration>("map-config.json");mapBuildings=Content.Json<MapBuildings>("map-buildings-"+State.seed+".json");mapDistricts=Content.Json<MapDistricts>("map-districts.json");discoveredSites.Clear();mapShownWaystones.Clear();mapDistrictLabels.Clear();mapReveal=null;outdoorDiscoveryWait=0;foreach(var id in State.discoveredSites??Array.Empty<string>())if(Array.Exists(World.Sites,s=>s.id==id))discoveredSites.Add(id);mapFullPreview=false;mapSpan=192;CenterExpeditionMap();}
+  void InitializeExpeditionMap(){editingPin=null;ResetJournalView();DisposeMapTiles();mapConfig=Content.Json<MapConfiguration>("map-config.json");mapBuildings=Content.Json<MapBuildings>("map-buildings-"+State.seed+".json");mapDistricts=Content.Json<MapDistricts>("map-districts.json");discoveredSites.Clear();mapShownWaystones.Clear();mapDistrictLabels.Clear();mapReveal=null;outdoorDiscoveryWait=0;foreach(var id in State.discoveredSites??Array.Empty<string>())if(Array.Exists(World.Sites,s=>s.id==id))discoveredSites.Add(id);mapFullPreview=false;mapSpan=192;CenterExpeditionMap();}
   void DisposeMapTiles(){foreach(var tile in mapTiles.Values)RuntimeObjects.Release(tile.texture);mapTiles.Clear();RuntimeObjects.Release(grayLandmarkIcons);grayLandmarkIcons=null;}
   Texture2D GrayscaleMapIcons(Texture2D source){if(!source)return null;if(grayLandmarkIcons)return grayLandmarkIcons;var input=source.GetPixels32();for(int i=0;i<input.Length;i++){var p=input[i];byte gray=(byte)Mathf.Clamp(Mathf.RoundToInt(p.r*.2126f+p.g*.7152f+p.b*.0722f),0,255);input[i]=new Color32(gray,gray,gray,p.a);}grayLandmarkIcons=new Texture2D(source.width,source.height,TextureFormat.RGBA32,false){name="Grayscale discovered-place map icons",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};grayLandmarkIcons.SetPixels32(input);grayLandmarkIcons.Apply(false,true);return grayLandmarkIcons;}
   void ShowFullMapPreview(){var bounds=World?.Info;if(bounds==null||bounds.width<=0||bounds.height<=0||bounds.tile<=0){mapX=0;mapZ=0;mapSpan=1440;return;}double width=bounds.width*bounds.tile,height=bounds.height*bounds.tile;mapX=bounds.minX+width*.5;mapZ=bounds.minZ+height*.5;mapSpan=Math.Max(width,height);}
@@ -25,7 +25,16 @@ namespace Fixcel25D {
   Texture2D MapRegion(int rx,int rz){byte[] bytes;int revision;if(mapFullPreview&&TestMode){bytes=FullMapMask;revision=int.MinValue;}else if(!Discovery.Region(rx,rz,out bytes,out revision))return null;string key=rx+","+rz;if(mapTiles.TryGetValue(key,out var tile)&&tile.revision==revision)return tile.texture;if(Event.current!=null&&Event.current.type!=EventType.Repaint)return tile?.texture;if(tile==null){if(mapTiles.Count>=64){string first=null;foreach(var pair in mapTiles){first=pair.Key;break;}RuntimeObjects.Release(mapTiles[first].texture);mapTiles.Remove(first);}tile=new MapTile{texture=new Texture2D(64,64,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp}};mapTiles[key]=tile;}tile.rx=rx;tile.rz=rz;tile.mask=(byte[])bytes.Clone();tile.raster=new Color32[4096];tile.cursor=0;for(int i=0;i<4096;i++)if((bytes[i>>3]&(1<<(i&7)))!=0)tile.raster[i]=new Color32(83,123,70,255);UploadMapTile(tile);tile.revision=revision;return tile.texture;}
   static void UploadMapTile(MapTile tile){var flipped=new Color32[4096];for(int z=0;z<64;z++)Array.Copy(tile.raster,z*64,flipped,(63-z)*64,64);tile.texture.SetPixels32(flipped);tile.texture.Apply(false,false);}
   void TickMapBuilder(){if(!Running||mapConfig==null)return;long start=System.Diagnostics.Stopwatch.GetTimestamp();bool preview=mapFullPreview&&TestMode;double budget=System.Diagnostics.Stopwatch.Frequency*(preview ? .01 : .002);int built=0,limit=preview ? 512 : 96;foreach(var tile in mapTiles.Values){bool dirty=false;while(tile.cursor<4096){int i=tile.cursor++;if((tile.mask[i>>3]&(1<<(i&7)))!=0){tile.raster[i]=SourceMapRaster.Sample(i,tile.rx,tile.rz,World.Terrain,mapConfig);dirty=true;built++;}if(built>=limit||System.Diagnostics.Stopwatch.GetTimestamp()-start>=budget){if(dirty)UploadMapTile(tile);return;}}if(dirty)UploadMapTile(tile);}}
-  public bool AddExplorationPin(double x,double z){bool accepted=Discovery.AddPin(Math.Floor(x+.5),Math.Floor(z+.5));if(accepted)Save();return accepted;}
+  string editingPin,pinDraft;
+  public bool AddExplorationPin(double x,double z){
+   if(!Discovery.AddPin(Math.Floor(x+.5),Math.Floor(z+.5))){
+    Say(Discovery.Pins.Count>=32?"Đã đủ 32 ghim. Xóa một ghim để thêm mới.":"Chỉ ghim được vùng đã khám phá.");
+    return false;
+   }
+   Save();
+   return true;
+  }
+  void EndPinEdit(){editingPin=null;GUI.FocusControl(null);editingField=false;}
   public bool RemoveExplorationPin(string id){bool accepted=Discovery.RemovePin(id);if(accepted)Save();return accepted;}
   void MapLine(Vector2 a,Vector2 b,Color color,float width){var old=GUI.matrix;var tint=GUI.color;GUI.color=color;var delta=b-a;GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg,a);GUI.DrawTexture(new Rect(a.x,a.y-width*.5f,delta.magnitude,width),Texture2D.whiteTexture);GUI.matrix=old;GUI.color=tint;}
   void DrawMapDistrictLabel(string text,float x,float y,float size){if(size<2||mapDistrictLabelStyle==null)return;var measured=mapDistrictLabelStyle.CalcSize(new GUIContent(text));float width=Math.Min(150,Mathf.Ceil(measured.x)+8);if(x-width*.5f<0||x+width*.5f>size||y<0||y+13>size)return;foreach(var old in mapDistrictLabels)if(Math.Abs(old.x-x)<(old.z+width)/2+3&&Math.Abs(old.y-y)<16)return;mapDistrictLabels.Add(new Vector3(x,y,width));var rect=new Rect(x-width*.5f,y,width,13);var tint=GUI.color;GUI.color=new Color(.08f,.16f,.13f,.92f);GUI.DrawTexture(rect,Texture2D.whiteTexture);GUI.color=new Color(.9f,.87f,.76f);GUI.Label(rect,text,mapDistrictLabelStyle);GUI.color=tint;}
@@ -33,7 +42,7 @@ namespace Fixcel25D {
    if(e.type==EventType.MouseDrag&&mapDragging){var delta=point-mapDragStart;if(delta.magnitude>4)mapMoved=true;if(mapMoved){mapX=mapDragX-delta.x/area.width*mapSpan;mapZ=mapDragZ-delta.y/area.height*mapSpan;}e.Use();}
    if(e.type==EventType.MouseUp&&mapDragging){if(!mapMoved&&mapPins&&area.Contains(point))AddExplorationPin(mapX+(point.x-area.x)/area.width*mapSpan-mapSpan/2,mapZ+(point.y-area.y)/area.height*mapSpan-mapSpan/2);mapDragging=false;e.Use();}
    if(e.type==EventType.ScrollWheel&&area.Contains(point)){var view=SourceMapRaster.Zoom(mapX,mapZ,mapSpan,mapSpan*(e.delta.y>0?1.25:.8),(point.x-area.x)/area.width,(point.y-area.y)/area.height);mapX=view.x;mapZ=view.z;mapSpan=view.span;e.Use();}
-   if(e.type==EventType.KeyDown){bool used=true;double d=mapSpan*.2;if(e.keyCode==KeyCode.LeftArrow)mapX-=d;else if(e.keyCode==KeyCode.RightArrow)mapX+=d;else if(e.keyCode==KeyCode.UpArrow)mapZ-=d;else if(e.keyCode==KeyCode.DownArrow)mapZ+=d;else if(e.keyCode==KeyCode.Home){mapFullPreview=false;CenterExpeditionMap();}else if(e.keyCode==KeyCode.Equals||e.keyCode==KeyCode.Plus||e.keyCode==KeyCode.KeypadPlus)mapSpan=SourceMapRaster.Zoom(mapX,mapZ,mapSpan,mapSpan*.8,.5,.5).span;else if(e.keyCode==KeyCode.Minus||e.keyCode==KeyCode.KeypadMinus)mapSpan=SourceMapRaster.Zoom(mapX,mapZ,mapSpan,mapSpan*1.25,.5,.5).span;else used=false;if(used)e.Use();}}
+   if(e.type==EventType.KeyDown&&!editingField){bool used=true;double d=mapSpan*.2;if(e.keyCode==KeyCode.LeftArrow)mapX-=d;else if(e.keyCode==KeyCode.RightArrow)mapX+=d;else if(e.keyCode==KeyCode.UpArrow)mapZ-=d;else if(e.keyCode==KeyCode.DownArrow)mapZ+=d;else if(e.keyCode==KeyCode.Home){mapFullPreview=false;CenterExpeditionMap();}else if(e.keyCode==KeyCode.Equals||e.keyCode==KeyCode.Plus||e.keyCode==KeyCode.KeypadPlus)mapSpan=SourceMapRaster.Zoom(mapX,mapZ,mapSpan,mapSpan*.8,.5,.5).span;else if(e.keyCode==KeyCode.Minus||e.keyCode==KeyCode.KeypadMinus)mapSpan=SourceMapRaster.Zoom(mapX,mapZ,mapSpan,mapSpan*1.25,.5,.5).span;else used=false;if(used)e.Use();}}
   void DrawMapCanvas(Rect area){MapInput(area);if(mapDistrictLabelStyle==null)mapDistrictLabelStyle=new GUIStyle(GUI.skin.label){fontSize=10,alignment=TextAnchor.MiddleCenter,wordWrap=false,padding=new RectOffset(0,0,0,0)};GUI.BeginClip(area);float size=area.width,scale=(float)(size/mapSpan);double minX=mapX-mapSpan/2,minZ=mapZ-mapSpan/2;Vector2 Point(double x,double z)=>new Vector2((float)((x-minX)*scale),(float)((z-minZ)*scale));var previous=GUI.color;GUI.color=new Color(17/255f,31/255f,32/255f);GUI.DrawTexture(new Rect(0,0,size,size),Texture2D.whiteTexture);GUI.color=previous;
    for(int rz=(int)Math.Floor(minZ/512);rz<=Math.Floor((minZ+mapSpan)/512);rz++)for(int rx=(int)Math.Floor(minX/512);rx<=Math.Floor((minX+mapSpan)/512);rx++){var texture=MapRegion(rx,rz);if(texture){var point=Point(rx*512d,rz*512d);GUI.DrawTexture(new Rect(point.x,point.y,512*scale,512*scale),texture,ScaleMode.StretchToFill,true);}}
    void Symbol(double x,double z,string kind,bool force=false){if(!force&&!MapSeen(x,z))return;var p=Point(x,z);if(p.x<8||p.y<8||p.x>size-8||p.y>size-8)return;var texture=Content.Texture("map-ui/"+kind+".png")??Content.Texture("map-ui/landmark.png");if(texture)GUI.DrawTexture(new Rect(p.x-8,p.y-9,16,18),texture);}
@@ -68,13 +77,26 @@ namespace Fixcel25D {
   }
   void DrawMapNavigation(){
    DrawWaystoneMapList();
-   GUILayout.Label("Ghim · chọn để đi theo");
+   GUILayout.Label($"Ghim · {Discovery.Pins.Count}/32");
    foreach(var pin in Discovery.Pins.ToArray()){
+    if(editingPin==pin.id){
+     GUI.SetNextControlName("AdventureText");
+     pinDraft=GUILayout.TextField(pinDraft,80);
+     GUILayout.BeginHorizontal();
+     if(GUILayout.Button("Lưu tên")){
+      if(Discovery.RenamePin(pin.id,pinDraft)){EndPinEdit();Save();}
+      else Say("Nhập tên ghim, không dùng dấu < hoặc >.");
+     }
+     if(GUILayout.Button("Hủy"))EndPinEdit();
+     GUILayout.EndHorizontal();
+     continue;
+    }
     GUILayout.BeginHorizontal();
     if(GUILayout.Button(pin.label+" ("+pin.x+", "+pin.z+")")){
      Discovery.Track(pin.x,pin.z,pin.label,pin.id);
      CenterMapAt(pin.x,pin.z);
     }
+    if(GUILayout.Button("Sửa",GUILayout.Width(46))){editingPin=pin.id;pinDraft=pin.label;}
     if(GUILayout.Button("×",GUILayout.Width(30)))RemoveExplorationPin(pin.id);
     GUILayout.EndHorizontal();
    }
