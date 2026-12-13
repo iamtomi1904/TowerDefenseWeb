@@ -12,9 +12,43 @@ namespace Fixcel25D {
     ?null:"Đứng gần giường để ngủ.";
   }
 
+  bool simulatingSleep;
+  // Use half-open intervals so waking at 06:00 never consumes the first work shift twice.
+  void AdvanceSleepingVillage(int startDay,double startHour,int dawnDay){
+   double end=(dawnDay-startDay)*24+6;
+   simulatingSleep=true;
+   try{
+    for(double t=startHour;t<end;){
+     double next=Math.Min(end,Math.Floor(t)+1);
+     double step=(next-t)*WorldClock.DaySeconds/24;
+     State.day=startDay+(int)(t/24);
+     State.hour=(float)(t%24);
+     ServeSettlementMeals();
+     PublicEconomy?.Update(step,State.day,State.hour,State.weather=="rain",State.seed,World.Terrain.Habitat);
+     UpdatePrivateRanch();
+     AdvancePantry(step);
+     TickConstructionHauling();
+     TickSettlementIndustry(step);
+     AdvanceFarmPlots(step);
+     t=next;
+    }
+    clock.Capture(State);
+    UpdatePrivateRanch();
+    FinishSettlementDay();
+   }finally{
+    clock.Capture(State);
+    simulatingSleep=false;
+   }
+   PresentConstruction();
+   farmView.Present();
+   publicFarmView.Present();
+   publicRanchView.Present(clock.Elapsed);
+  }
+
   public bool SleepUntilDawn(){
    var problem=BedRestProblem();
    if(problem!=null){Say(problem);return false;}
+   int startDay=clock.Day;double startHour=clock.Hour;
    int dawnDay=clock.Day+(clock.Hour>=6?1:0);
    double seconds=(6-clock.Hour+(dawnDay-clock.Day)*24)*WorldClock.DaySeconds/24;
    clock.SetTime(dawnDay,6);
@@ -28,8 +62,7 @@ namespace Fixcel25D {
    Craft.OutputPosition=Position;
    Craft.Weather=State.weather;
    Craft.Tick((float)seconds);
-   TickFarming(seconds);
-   TickSettlementFood(seconds);
+   AdvanceSleepingVillage(startDay,startHour,dawnDay);
    Panel=false;
    Say("Đã nghỉ đến 06:00 · hồi tối đa 20 máu. Hãy ăn uống sau khi thức dậy.");
    Save();

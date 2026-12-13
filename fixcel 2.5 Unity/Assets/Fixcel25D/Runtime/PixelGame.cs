@@ -171,7 +171,7 @@ namespace Fixcel25D {
   void Animate(string action){ForcedAction=action;Movement?.BeginAction(action);if(Movement!=null)PresentMovement();}
   public void Say(string s){Message=s;messageUntil=Time.time+8;}
   public void SetTestHour(int hour){if(!TestMode||clock==null)return;clock.SetTime(State.day,hour);clock.Capture(State);World.Forest.UpdateLighting(State.hour,Position);World.Exact.UpdateEffects(State.hour,0,State.day,clock.Elapsed);World.Sky.UpdateSky(State.hour,0,World.WeatherView.CloudBlend,State.weather);World.SilverLake.UpdateView(0,Position,State.hour);World.MoonPetals.UpdateView(0,Position,State.hour);Say("Giờ test: "+hour.ToString("00")+":00 · không lưu.");}
-  public void Save(){TrySaveWorld();}
+  public void Save(){if(!simulatingSleep)TrySaveWorld();}
   bool TrySaveWorld(){
    if(!Running||TestMode||initializingWorld||Slot<0)return true;
    try{return CaptureAndWriteWorld();}
