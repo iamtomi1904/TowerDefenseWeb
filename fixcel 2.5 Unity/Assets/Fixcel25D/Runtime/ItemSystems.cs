@@ -55,7 +55,8 @@ namespace Fixcel25D {
         public void Capture(WorldSave save){var slots=new List<InventorySlot>();foreach(var s in Slots)slots.Add(s?.Copy());save.bagSlots=slots.ToArray();save.hotbar=(string[])Hotbar.Clone();save.progress=Progress.Copy();save.nextGearId=nextGearId;var eq=new List<EquipmentBinding>();foreach(var e in equipment)eq.Add(new EquipmentBinding{slot=e.Key,uid=e.Value});save.equipment=eq.ToArray();var legacy=new List<ItemStack>();foreach(var s in Slots)if(s!=null)legacy.Add(new ItemStack(s.item,s.count));save.inventory=legacy.ToArray();}
         public void Restore(WorldSave save){Array.Clear(Slots,0,Capacity);Array.Clear(Hotbar,0,9);equipment.Clear();Progress=EquipmentRules.Restore(save.progress);nextGearId=Math.Max(2,save.nextGearId);foreach(var s in save.bagSlots??Array.Empty<InventorySlot>())if(s!=null&&s.uid!=null&&s.uid.StartsWith("gear-")&&long.TryParse(s.uid.Substring(5),out var n)&&n<long.MaxValue)nextGearId=Math.Max(nextGearId,n+1);var remap=new Dictionary<string,string>();if(save.bagSlots!=null&&save.bagSlots.Length>0){var ids=new HashSet<string>();for(int i=0;i<Math.Min(Capacity,save.bagSlots.Length);i++){var s=save.bagSlots[i];var def=s==null?null:Catalog.Item(s.item);if(def==null||s.count<=0||string.IsNullOrEmpty(s.uid)||!ids.Add(s.uid))continue;bool gear=IsGear(s);Slots[i]=s.Copy();if(gear&&!System.Text.RegularExpressions.Regex.IsMatch(s.uid,@"^gear-\d+$")){Slots[i].uid=NewGearUid();remap[s.uid]=Slots[i].uid;}Slots[i].count=Math.Min(s.count,gear?1:Catalog.Rules.Stack(s.item));Slots[i].durability=gear?Math.Max(0,Math.Min(s.durability,def.durability)):0;}}else if(save.inventory!=null)foreach(var s in save.inventory)Add(s.id,s.count);string Remap(string uid)=>uid!=null&&remap.TryGetValue(uid,out var mapped)?mapped:uid;if(save.hotbar!=null)for(int i=0;i<Math.Min(9,save.hotbar.Length);i++)Bind(i,Remap(save.hotbar[i]));if(save.equipment!=null)foreach(var e in save.equipment){string uid=Remap(e.uid);var item=Find(uid);var rule=!IsGear(item)?null:Catalog.Rules.Gear(item.item);if(rule!=null&&(rule.slot==e.slot||rule.slot=="tool"&&e.slot=="weapon")&&Progress.level>=EquipmentRules.UnlockLevel(rule.slot))equipment[rule.slot]=uid;}}
     }
-    [Serializable]public sealed class CraftJob {public string id,recipe,station,space;public float remaining,x,y,z;public bool hasOrigin;public Ingredient[] paid;}
+    [Serializable]public sealed class VatPayment {public string uid,type;public int count;[NonSerialized]public PlacedStation source;}
+    [Serializable]public sealed class CraftJob {public VatPayment[] paidWater;public string id,recipe,station,space;public float remaining,x,y,z;public bool hasOrigin;public Ingredient[] paid;}
     [Serializable]public sealed class PlacedStation {public int condition=100,weatherWearDay;public string id,uid,item,kind,room,waterType;public int water,rotation;public bool gateOpen;public bool wellInitialized;public int wellWaterDay,wellWaterRemaining,canalWater,irrigationDay;public float x,y,z,fuel;public bool unavailable;}
     public sealed partial class PixelCrafting {
         public Func<string,bool> RecipeAllowed;public Func<bool> Alive;public string Weather="clear";public GroundLoot OutputLoot;public Vector3 OutputPosition;public string ActiveRoom="";public readonly List<PlacedStation> Stations=new List<PlacedStation>();public readonly List<CraftJob> Jobs=new List<CraftJob>();readonly PixelInventory bag;
@@ -90,8 +91,8 @@ namespace Fixcel25D {
         public string Queue(string id,Vector3 p,int alternative=0,PlacedStation target=null){
             string blocked=PrepareRecipe(id,p,out var r,out var station,out var cost,alternative,target);
             if(blocked!=null)return blocked;
-            if(!PayCraftCost(cost,p))return "Chưa đủ nguyên liệu.";
-            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
+            if(!PayCraftCost(cost,p,out var paidWater))return "Chưa đủ nguyên liệu.";
+            Jobs.Add(new CraftJob{id=Guid.NewGuid().ToString("N"),recipe=id,station=station?.uid,remaining=Mathf.Max(.1f,r.seconds),paid=cost,paidWater=paidWater,space=OutputSpace,x=station?.x??p.x,y=station?.y??p.y,z=station?.z??p.z,hasOrigin=true});return "Đang chế tạo "+bag.Catalog.Name(id)+".";
         }
         float CraftRate(PlacedStation station,CraftJob job){
             if(station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room))return 1.5f;
@@ -136,7 +137,6 @@ namespace Fixcel25D {
                 Jobs.RemoveAt(i--);
             }
         }
-        public string Cancel(CraftJob job){if(!Jobs.Contains(job))return "";if(!bag.CanReceive(job.paid))return "Dọn túi để nhận lại nguyên liệu.";foreach(var c in job.paid??Array.Empty<Ingredient>())bag.Add(c.id,c.count);Jobs.Remove(job);return "Đã hủy và hoàn nguyên liệu.";}
         public void Capture(WorldSave save){save.stations=Stations.ToArray();save.craftJobs=Jobs.ToArray();}
         bool ValidProjectStation(PlacedStation s)=>s.id==s.uid&&s.uid.StartsWith("structure-project-",StringComparison.Ordinal)&&long.TryParse(s.uid.Substring(18),out long n)&&n>0&&float.IsFinite(s.x)&&float.IsFinite(s.y)&&float.IsFinite(s.z)&&Array.Exists(bag.Catalog.Data.items,i=>i.stationId==s.kind);
         public static void BindOrigin(CraftJob job,PlacedStation station){
