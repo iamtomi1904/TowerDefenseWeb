@@ -7,7 +7,7 @@ namespace Fixcel25D{public partial class PixelGame{
  }
  string GateHint(){
   var point=GateDestination(out var id);
-  string name=id==null?"Đèn Hiệu":id=="waystone:silver-falls"?"Trụ Thác Tơ Bạc":"Trụ dịch chuyển";
+  string name=id==null?"Đèn Hiệu":WaystoneName(Waystones.Activated[id]);
   return $"Cửa Lam → {name} ({point.x:0.#}, {point.z:0.#}) · tính từ vị trí ngoài trời gần nhất";
  }
  void ResetTravelActions(){

@@ -16,6 +16,39 @@ namespace Fixcel25D {
    &&Waystones.Activated.Count>1&&Waystones.Activated.ContainsKey(site.id);
   bool WaystoneControlsUnderPointer()=>TravelArea.Contains(TravelPointerPosition)&&TravelVisible(landmarkView.Nearby());
 
+  string WaystoneName(WaystoneSite stone){
+   if(stone.id=="waystone:silver-falls")return "Trụ Thác Tơ Bạc";
+   Site nearest=null;
+   double best=120;
+   foreach(var site in World.Sites){
+    if(!discoveredSites.Contains(site.id)||string.IsNullOrEmpty(site.name))continue;
+    double d=WebMath.Hypot(stone.x-site.x,stone.z-site.z);
+    if(d<best){nearest=site;best=d;}
+   }
+   return nearest==null?"Trụ dịch chuyển":"Trụ gần "+nearest.name;
+  }
+  string WaystoneLabel(WaystoneSite stone){
+   var p=InCave?caveReturn:Indoors?interiorReturn:Position;
+   double distance=WebMath.Hypot(stone.x-p.x,stone.z-p.z);
+   return $"{WaystoneName(stone)} · {distance:0} bước\n({stone.x:0}, {stone.z:0})"+(Waystones.RespawnId==stone.id?" · Hồi sinh":"");
+  }
+  public bool SelectWaystoneDestination(string id,bool track=false){
+   if(id==null||!Waystones.Activated.TryGetValue(id,out var stone))return false;
+   if(track&&!Discovery.Track(stone.x,stone.z,WaystoneName(stone)))return false;
+   CancelWaystoneInput();
+   waystoneDestination=id;
+   return true;
+  }
+  void DrawWaystoneMapList(){
+   if(Waystones.Activated.Count==0)return;
+   GUILayout.Label($"Trụ đã mở · {Waystones.Activated.Count}",label);
+   GUILayout.Label("Chọn để định vị. Giữ T tại trụ khác để dịch chuyển.",label);
+   foreach(var stone in Waystones.Activated.Values){
+    if(GUILayout.Button((stone.id==waystoneDestination?"✓ ":"")+WaystoneLabel(stone))&&SelectWaystoneDestination(stone.id,true))
+     CenterMapAt(stone.x,stone.z);
+   }
+   GUILayout.Space(8);
+  }
   void CancelWaystoneInput(){
    travelKey=travelPointer=false;
    waystoneHold.Tick(0,false,null,0,0,false,false);
@@ -45,9 +78,10 @@ namespace Fixcel25D {
    if(target==null)return false;
    spellBursts.Emit("gate",12,2.5f,4.2f,Position+Vector3.up*1.9f,1);
    CancelClickTravel();
+   if(Discovery.Target?.kind=="landmark"&&Discovery.Target.x==target.x&&Discovery.Target.z==target.z)Discovery.ClearTarget();
    TeleportTo((float)target.x,(float)(target.z+3.4));
    spellBursts.Emit("gate",12,2.5f,4.2f,Position+Vector3.up*1.9f,1);
-   Save();Say("Đã dịch chuyển · hồi chiêu 180 giây.");return true;
+   Save();Say("Đã đến "+WaystoneName(target)+" · hồi chiêu 180 giây.");return true;
   }
   void DrawWaystoneTravel(){
    if(OutsideUnavailable||Panel||State.health<=0)return;
@@ -60,10 +94,8 @@ namespace Fixcel25D {
    foreach(var site in Waystones.Activated.Values){
     if(site.id==origin.id)continue;
     if(waystoneDestination==null||waystoneDestination==origin.id||!Waystones.Activated.ContainsKey(waystoneDestination))waystoneDestination=site.id;
-    var name=site.id=="waystone:silver-falls"?"Thác Tơ Bạc":"Trụ";
-    if(GUILayout.Button((site.id==waystoneDestination?"✓ ":"")+name+" · "+Math.Round(site.x)+", "+Math.Round(site.z))&&site.id!=waystoneDestination){
-     CancelWaystoneInput();waystoneDestination=site.id;
-    }
+    if(GUILayout.Button((site.id==waystoneDestination?"✓ ":"")+WaystoneLabel(site))&&site.id!=waystoneDestination)
+     SelectWaystoneDestination(site.id);
    }
    GUILayout.EndScrollView();GUILayout.EndArea();
    var button=TravelButton;
