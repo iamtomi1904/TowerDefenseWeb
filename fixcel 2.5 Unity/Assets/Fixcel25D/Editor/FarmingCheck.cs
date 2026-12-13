@@ -20,6 +20,14 @@ namespace Fixcel25D.Editor {public static class FarmingCheck {
   g.TendPlot(b.x,b.z,"compost");
   g.TendPlot(b.x,b.z,"compost");
   if(!b.fertilized||g.Bag.Count("compost")!=compost-1)throw new Exception("Targeted compost");
+  b.seed="carrot_seed";b.growth=.5;b.frozen=true;
+  if(!g.PlotAdvice(b).Contains("Đóng băng"))throw new Exception("Frozen plot");
+  b.frozen=false;b.shadeBlocked=true;
+  if(!g.PlotAdvice(b).Contains("bóng cây"))throw new Exception("Shade plot");
+  b.shadeBlocked=false;b.water=.15;
+  if(!g.PlotAdvice(b).Contains("Đất khô"))throw new Exception("Dry plot");
+  b.growth=1;
+  if(!g.PlotAdvice(b).Contains("Đã chín"))throw new Exception("Ripe plot");
   Debug.Log("FIXCEL_TARGET_FARM_PASSED");
   ProjectSetup.Build();
  }

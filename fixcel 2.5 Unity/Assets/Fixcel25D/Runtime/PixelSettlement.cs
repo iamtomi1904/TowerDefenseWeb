@@ -103,14 +103,13 @@ namespace Fixcel25D{public partial class PixelGame{
   if(p.withered)text+=" · Đã héo";
   else if(crop!=null){
    text+=" · "+(p.established&&p.growth<1?"Đang hồi quả/nhựa":FarmStages[SourceFarming.Stage(p.growth)])+" "+p.growth.ToString("P0");
-   if(p.growth<1)text+=" · Còn khoảng "+Math.Ceiling(Farm.Remaining(p)/50d)+" giờ khi đủ ẩm";
+   if(p.growth<1)text+=" · "+PlotAdvice(p);
   }
   text+=" · Ẩm "+p.water.ToString("P0");
   if(p.fertilized)text+=p.fertilizer=="rich"?" · Phân giàu đạm":" · Phân ủ";
   if(p.raised)text+=" · Luống gỗ";
   if(p.covered)text+=" · Có mái che";
-  if(p.frozen)text+=" · Đóng băng";
-  if(p.shadeBlocked)text+=" · Nấm thiếu bóng râm";
+
   return text;
  }
  void DrawRealmPlots(){

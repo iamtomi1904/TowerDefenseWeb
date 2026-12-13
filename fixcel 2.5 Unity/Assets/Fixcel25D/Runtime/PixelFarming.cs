@@ -47,7 +47,47 @@ namespace Fixcel25D {public partial class PixelGame {
  if(careTool!=null&&Farm.At(p.x,p.z)==null){Say("Bấm vào luống đã xới.");return true;}
  p.x=(float)(Math.Floor(p.x/2)*2+1);p.z=(float)(Math.Floor(p.z/2)*2+1);
  if(WebMath.Hypot(p.x-Position.x,p.z-Position.z)>4.5)BeginClickTravel(new MotionPoint(p.x,p.y,p.z),"farm");else{CancelClickTravel();Say(UseGarden(p.x,p.z));}return true;}
- void DrawFarmingControls(){if(Panel||OutsideUnavailable||State.health<=0)return;GUILayout.BeginArea(new Rect(Screen.width-255,190,240,farming?Math.Min(420,Screen.height-280):40),GUI.skin.box);if(GUILayout.Button(farming?"V · Rời làm vườn":"V · Làm vườn"))SetGarden(!farming);if(farming){farmScroll=GUILayout.BeginScrollView(farmScroll);GUILayout.Label(careTool!=null?"Bấm từng luống để chăm":"Bấm đất để xới/gieo/thu hoạch");DrawFarmAssignment();if(GUILayout.Button("Tưới ngay luống khô nhất"))Say(WaterFarm());
+ public string PlotAdvice(GrowPlot plot){
+  if(plot.pendingTill)return "Chờ xới · "+(Farm.Definition(plot.preferredSeed)?.name??"Chưa chọn giống");
+  if(plot.withered)return "Dọn cây héo để gieo lại";
+  if(string.IsNullOrEmpty(plot.seed))return "Luống trống · chờ gieo";
+  if(plot.growth>=1)return "Đã chín · sẵn sàng thu hoạch";
+  if(plot.frozen)return "Đóng băng · cần mái che";
+  if(plot.shadeBlocked)return "Nấm cần bóng cây hoặc mái che";
+  if(plot.water<=.15)return "Đất khô · cây đang dừng lớn";
+  return (plot.water<=.5?"Chậm · ":"")+"Còn ~"+Math.Ceiling(Farm.Remaining(plot)/50d)+" giờ khi đủ điều kiện";
+ }
+ void DrawGardenInspection(){
+  if(!farming||Event.current.type!=EventType.Repaint||hudText==null||FarmingControlsUnderPointer())return;
+  var mouse=Event.current.mousePosition;
+  if(mouse.x<0||mouse.x>=Screen.width||mouse.y<0||mouse.y>=Screen.height||!PointerTerrain(out var point))return;
+  var plot=Farm.At(point.x,point.z);
+  bool shared=plot==null;
+  if(shared)plot=PublicEconomy?.Work?.Farm?.At(point.x,point.z);
+  if(plot==null)return;
+  const float w=256,h=108;
+  float x=mouse.x+w+22<Screen.width-255?mouse.x+16:mouse.x-w-16;
+  x=Mathf.Clamp(x,4,Screen.width-w-4);
+  float y=Mathf.Clamp(mouse.y-h-12,4,Screen.height-h-4);
+  if(y+h>mouse.y&&mouse.y+h+16<Screen.height)y=mouse.y+12;
+  var gold=new Color32(236,195,113,255);
+  HudFill(new Rect(x,y,w,h),new Color(.035f,.105f,.095f,.97f));
+  HudFill(new Rect(x,y,w,2),gold);
+  string owner=shared?"Bến Lau · công cộng":plot.owner=="village"?"Giao cho làng":"Sân nhà";
+  var crop=Farm.Definition(plot.seed);
+  GUI.Label(new Rect(x+9,y+4,w-18,21),(crop?.name??"Ô ruộng")+" · "+owner,hudHeading);
+  float growth=Mathf.Clamp01((float)plot.growth),water=Mathf.Clamp01((float)plot.water);
+  string stage=crop==null?"Chưa gieo":FarmStages[SourceFarming.Stage(plot.growth)]+" "+growth.ToString("P0");
+  GUI.Label(new Rect(x+9,y+25,w-18,18),stage+"    ·    Ẩm "+water.ToString("P0"),hudText);
+  HudFill(new Rect(x+9,y+46,w-18,5),new Color(.18f,.26f,.24f));
+  HudFill(new Rect(x+9,y+46,(w-18)*growth,5),gold);
+  HudFill(new Rect(x+9,y+55,w-18,4),new Color(.18f,.26f,.24f));
+  HudFill(new Rect(x+9,y+55,(w-18)*water,4),new Color32(107,211,234,255));
+  string feed=!plot.fertilized?"Chưa bón phân":plot.fertilizer=="rich"?"Phân giàu đạm":"Phân ủ";
+  GUI.Label(new Rect(x+9,y+62,w-18,20),feed+(plot.covered?" · Có mái che":"")+(plot.raised?" · Luống gỗ":""),hudText);
+  GUI.Label(new Rect(x+9,y+82,w-18,21),PlotAdvice(plot),hudText);
+ }
+ void DrawFarmingControls(){if(Panel||OutsideUnavailable||State.health<=0)return;DrawGardenInspection();GUILayout.BeginArea(new Rect(Screen.width-255,190,240,farming?Math.Min(420,Screen.height-280):40),GUI.skin.box);if(GUILayout.Button(farming?"V · Rời làm vườn":"V · Làm vườn"))SetGarden(!farming);if(farming){farmScroll=GUILayout.BeginScrollView(farmScroll);GUILayout.Label(careTool!=null?"Bấm từng luống để chăm":"Bấm đất để xới/gieo/thu hoạch");DrawFarmAssignment();if(GUILayout.Button("Tưới ngay luống khô nhất"))Say(WaterFarm());
  CareButton("water","Tưới theo ô");
  if(Bag.Count("compost")>0)CareButton("compost","Bón phân ủ theo ô");
  if(Bag.Count("rich_compost")>0)CareButton("rich_compost","Bón phân giàu đạm theo ô");
