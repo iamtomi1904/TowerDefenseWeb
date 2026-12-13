@@ -3,14 +3,26 @@ namespace Fixcel25D.Editor {public static class TownFlowerReview {public static 
  RuntimeSmoke.Run();
  var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
  var flowers=game.World.Flowers;
- var field=Content.Json<Fixcel25D.WorldGeneration.FlowerFieldData>("flower-fields.json").fields[0];
+ var fields=Content.Json<Fixcel25D.WorldGeneration.FlowerFieldData>("flower-fields.json").fields;
+ var field=Array.Find(fields,f=>f.code=="L04");
  var pos=new Vector3((float)field.cx,0,(float)field.cz);
  flowers.Stream(pos,true);
- var before=flowers.GetComponentsInChildren<MeshFilter>();
+ MeshFilter[] FlowerMeshes()=>Array.FindAll(flowers.GetComponentsInChildren<MeshFilter>(),
+    mesh=>mesh.transform.parent&&mesh.transform.parent.name.StartsWith("Native flowers "));
+ var before=FlowerMeshes();
  if(before.Length==0)throw new Exception("No flower meshes in reference meadow");
+ var sample=Content.Texture(Content.Art(field.species[0].id).path);
+ Debug.Log($"FIXCEL_FLOWER_TEXTURE {sample.format} {sample.graphicsFormat} {sample.width} {before[0].name}");
+ int pages=0,quads=0;
+ foreach(var mesh in before){
+  quads+=mesh.sharedMesh.vertexCount/4;
+  if(mesh.name=="meadow-page")pages++;
+ }
+ Debug.Log($"FIXCEL_MEADOW pages={pages} quads={quads} meshes={before.Length}");
+ if(pages==0||before.Length>=133||quads!=6512)throw new Exception("L04 flower batching or density regression");
  var ids=Array.ConvertAll(before,f=>f.GetEntityId());
  flowers.Stream(pos+Vector3.right*.01f,true);
- var after=flowers.GetComponentsInChildren<MeshFilter>();
+ var after=FlowerMeshes();
  int reused=Array.FindAll(after,f=>Array.IndexOf(ids,f.GetEntityId())>=0).Length;
  if(reused<before.Length*.8)throw new Exception("Unexpected mesh churn");
  var check=flowers.SitesChanged;

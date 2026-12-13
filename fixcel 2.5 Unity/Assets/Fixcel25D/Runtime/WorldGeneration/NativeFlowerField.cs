@@ -31,7 +31,7 @@ namespace Fixcel25D.WorldGeneration
         readonly Dictionary<string,Material> materials=new Dictionary<string,Material>();
         public Func<double,double,bool> Occupied; public Func<bool> SitesChanged; public Func<string> PlacementStateKey; string placementStateKey; bool hasPlacementStateKey,lotusBloom=true,hasLotusBloom;
         Vector2Int last=new Vector2Int(int.MinValue,int.MinValue); Vector3 lastPlayer=new Vector3(float.PositiveInfinity,0,float.PositiveInfinity); int lastRadius=-1; float refreshClock;
-        sealed class Batch { public readonly List<Vector3> vertices=new List<Vector3>(),normals=new List<Vector3>(); public readonly List<Vector4> tangents=new List<Vector4>(); public readonly List<Vector2> uv=new List<Vector2>(),phase=new List<Vector2>(); public readonly List<Color> colors=new List<Color>(); public readonly List<int> triangles=new List<int>(); }
+        sealed class Batch { public readonly List<Vector3> vertices=new List<Vector3>(),normals=new List<Vector3>(); public readonly List<Vector4> tangents=new List<Vector4>(); public readonly List<Vector2> uv=new List<Vector2>(); public readonly List<Vector4> phase=new List<Vector4>(); public readonly List<Color> colors=new List<Color>(); public readonly List<int> triangles=new List<int>(); }
 
         public void Initialize(PixelWorld owner)
         {
@@ -144,22 +144,61 @@ namespace Fixcel25D.WorldGeneration
             var selected=new HashSet<CandidateKey>();foreach(var entry in ranked)selected.Add(entry.candidate);selectedByField[spec.code]=selected;return selected;
         }
 
+        // Keep the source UVs for wind and glints. Pack only equal-size, unlit-map sprites.
+        const string MeadowPage="meadow-page";
+        readonly Dictionary<string,int> meadowSlots=new Dictionary<string,int>();
+        Texture2D meadowPage;
+        int MeadowSlot(Art art)
+        {
+            if(meadowSlots.TryGetValue(art.id,out int slot))return slot;
+            slot=-1;
+            if(art.width==320&&art.height==320&&SystemInfo.maxTextureSize>=1280&&
+               (SystemInfo.copyTextureSupport&UnityEngine.Rendering.CopyTextureSupport.Basic)!=0)
+            {
+                var source=Content.Texture(art.path);
+                if(source&&source.width==320&&source.height==320&&(source.format==TextureFormat.RGBA32||source.format==TextureFormat.ARGB32)&&
+                   !Content.Texture(art.normal,true)&&!Content.Texture(art.glow))
+                {
+                    if(!meadowPage)
+                    {
+                        meadowPage=new Texture2D(1280,1280,source.format,false,false)
+                        {name=MeadowPage,filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+                        meadowPage.Apply(false,true);
+                        var m=new Material(Shader.Find("Fixcel25D/FlowerSprite")){mainTexture=meadowPage};
+                        m.SetTexture("_GlowTex",Texture2D.blackTexture);
+                        m.SetTexture("_SourceDfg",SourceStandardTextures.Dfg);
+                        materials.Add(MeadowPage,m);
+                    }
+                    if(source.graphicsFormat==meadowPage.graphicsFormat&&pageCount<16)
+                    {
+                        slot=pageCount++;
+                        Graphics.CopyTexture(source,0,0,0,0,320,320,meadowPage,0,0,slot%4*320,slot/4*320);
+                    }
+                }
+            }
+            meadowSlots.Add(art.id,slot);
+            return slot;
+        }
+        int pageCount;
+
         GameObject RenderChunk(Vector2Int key,List<FlowerPoint> points)
         {
             var groups=new Dictionary<string,Batch>();var rotation=Quaternion.LookRotation(PixelWorld.ViewForward,Vector3.up);
             foreach(var point in points)
             {
-                var data=point.field.species[point.species];string artId=ArtId(point);var art=Content.Art(artId);if(!groups.TryGetValue(artId,out var batch))groups[artId]=batch=new Batch();
+                var data=point.field.species[point.species];string artId=ArtId(point);var art=Content.Art(artId);int slot=MeadowSlot(art);
+                string group=slot<0?artId:MeadowPage;
+                if(!groups.TryGetValue(group,out var batch))groups[group]=batch=new Batch();
                 double width=point.scale,height=point.scale*art.height/Math.Max(1,art.width),bottom=-height*(1-art.foot),top=height*art.foot;Color tint=Color.white;if(!string.IsNullOrEmpty(data.tint))ColorUtility.TryParseHtmlString(data.tint,out tint);
                 var origin=WorldCoordinates.ToUnity(new Vector3((float)point.x,(float)point.y,(float)point.z));int n=batch.vertices.Count;
                 batch.vertices.Add(origin+rotation*new Vector3((float)-width*.5f,(float)bottom,0));batch.vertices.Add(origin+rotation*new Vector3((float)width*.5f,(float)bottom,0));batch.vertices.Add(origin+rotation*new Vector3((float)-width*.5f,(float)top,0));batch.vertices.Add(origin+rotation*new Vector3((float)width*.5f,(float)top,0));Vector3 normal=rotation*Vector3.back,tangent=rotation*Vector3.right;for(int i=0;i<4;i++){batch.normals.Add(normal);batch.tangents.Add(new Vector4(tangent.x,tangent.y,tangent.z,-1));}
-                batch.uv.AddRange(new[]{new Vector2(0,0),new Vector2(1,0),new Vector2(0,1),new Vector2(1,1)});for(int i=0;i<4;i++){batch.colors.Add(tint);batch.phase.Add(new Vector2((float)point.phase,point.sparkle?1:0));}batch.triangles.AddRange(new[]{n,n+2,n+1,n+2,n+3,n+1});
+                batch.uv.AddRange(new[]{new Vector2(0,0),new Vector2(1,0),new Vector2(0,1),new Vector2(1,1)});for(int i=0;i<4;i++){batch.colors.Add(tint);batch.phase.Add(new Vector4((float)point.phase,point.sparkle?1:0,slot,0));}batch.triangles.AddRange(new[]{n,n+2,n+1,n+2,n+3,n+1});
             }
             var root=new GameObject("Native flowers "+key.x+","+key.y);root.transform.SetParent(transform,false);
             foreach(var pair in groups)
             {
                 var mesh=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};mesh.SetVertices(pair.Value.vertices);mesh.SetNormals(pair.Value.normals);mesh.SetTangents(pair.Value.tangents);mesh.SetUVs(0,pair.Value.uv);mesh.SetUVs(1,pair.Value.phase);mesh.SetColors(pair.Value.colors);mesh.SetTriangles(pair.Value.triangles,0);mesh.RecalculateBounds();
-                var art=Content.Art(pair.Key);var go=new GameObject(pair.Key);go.transform.SetParent(root.transform,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;go.AddComponent<MeshRenderer>().sharedMaterial=Material(art);
+                var go=new GameObject(pair.Key);go.transform.SetParent(root.transform,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;go.AddComponent<MeshRenderer>().sharedMaterial=pair.Key==MeadowPage?materials[MeadowPage]:Material(Content.Art(pair.Key));
             }
             return root;
         }
@@ -226,6 +265,6 @@ namespace Fixcel25D.WorldGeneration
         double NoiseAt(double x,double z)=>Clamp(.5+noise.Sample(x,z)*.68);
         static double Hash(int seed,int x,int z,int salt)=>Hash32(seed,x,z,unchecked(salt+197))/4294967296.0;
         static void ReleaseChunk(GameObject root){if(!root)return;foreach(var filter in root.GetComponentsInChildren<MeshFilter>())if(filter.sharedMesh)RuntimeObjects.Release(filter.sharedMesh);RuntimeObjects.Release(root);}
-        void OnDestroy(){foreach(var root in chunks.Values)ReleaseChunk(root);foreach(var m in materials.Values)RuntimeObjects.Release(m);chunks.Clear();samples.Clear();signatures.Clear();selectedByField.Clear();materials.Clear();}
+        void OnDestroy(){if(meadowPage)RuntimeObjects.Release(meadowPage);foreach(var root in chunks.Values)ReleaseChunk(root);foreach(var m in materials.Values)RuntimeObjects.Release(m);chunks.Clear();samples.Clear();signatures.Clear();selectedByField.Clear();materials.Clear();}
     }
 }
