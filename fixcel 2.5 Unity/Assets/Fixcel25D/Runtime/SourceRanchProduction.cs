@@ -64,6 +64,30 @@ namespace Fixcel25D {
   }
   return ranch;
  }
+ public string TransferIssue(RanchAnimalState a,RanchPenState from,RanchPenState to,bool nearby){
+  if(a==null||from==null||to==null||!Animals.Contains(a)||!Pens.Contains(from)||!Pens.Contains(to)||a.pen!=from.id)
+   return "Không tìm thấy vật nuôi hoặc chuồng.";
+  if(from.id==to.id)return "Vật nuôi đã ở chuồng này.";
+  if(a.taming<100)return "Thuần hóa đủ 100% trước khi chuyển.";
+  double distance=WebMath.Hypot(from.x-to.x,from.z-to.z);
+  if(Math.Abs(from.y-to.y)>=1||distance>24)return "Chọn hai chuồng cạnh nhau, cùng tầng đất.";
+  if(distance>=20)return "Di chuyển hai chuồng cách nhau dưới 20 bước để có thể đứng gần cả hai.";
+  if(!nearby)return "Đứng cách mỗi chuồng dưới 10 bước và cùng tầng đất.";
+  if(from.gateClosed||to.gateClosed)return "Mở cổng cả hai chuồng trước khi chuyển.";
+  var rule=Rule(a);
+  if(rule==null||to.kind!=rule.pen)return "Chuồng không phù hợp với loài này.";
+  if(rule.water&&!to.nearWater)return "Loài này cần chuồng cạnh bờ nước.";
+  int room=Capacity(to);
+  foreach(var other in Animals)if(other.pen==to.id&&--room<=0)return "Chuồng đích đã đầy.";
+  return null;
+ }
+ public string Transfer(RanchAnimalState a,RanchPenState from,RanchPenState to,bool nearby){
+  var issue=TransferIssue(a,from,to,nearby);
+  if(issue!=null)return issue;
+  a.productionBlockedThrough=Math.Max(a.productionBlockedThrough,from.productionBlockedThrough);
+  a.pen=to.id;
+  return null;
+ }
  public int UnidentifiedFood(RanchPenState p){
   int known=0;
   foreach(var item in p.foodStocks??Array.Empty<ItemStack>())known+=item.count;

@@ -26,7 +26,7 @@ namespace Fixcel25D {public partial class PixelGame {
   GUILayout.EndHorizontal();
  }
  void InitializePrivateRanch(){
-  namingPet=petDraft=null;
+  movingPet=namingPet=petDraft=null;
   var rules=Content.Json<RanchRules>("ranch-rules.json");
   RestoreRanchCapture(rules,State.privateRanch);
   PrivateRanch=SourceRanchProduction.RestorePrivate(rules,State.privateRanch,State.day);
@@ -103,16 +103,27 @@ namespace Fixcel25D {public partial class PixelGame {
   if(received>0||filled>0)Settlement.FarmNotice(State.day,"ranch-care","Chăn nuôi · nạp "+filled+" phần thức ăn và nước · nhập kho "+received+" sản phẩm và phân.");
  }
  bool NearPrivatePen(RanchPenState p)=>!OutsideUnavailable&&State.health>0&&WebMath.Hypot(p.x-Position.x,p.z-Position.z)<10&&Math.Abs(p.y-Position.y)<1.5;
- string MovePrivateAnimal(RanchAnimalState a,RanchPenState from,RanchPenState to){
-  if(!NearPrivatePen(from)||!NearPrivatePen(to))return "Đứng gần cả hai chuồng để chuyển vật nuôi.";
-  if(a.taming<100)return "Thuần hóa vật nuôi trước khi chuyển.";
-  if(from.gateClosed||to.gateClosed)return "Mở cổng cả hai chuồng trước khi chuyển.";
-  var rule=PrivateRanch.Rule(a);
-  if(to.kind!=rule.pen||rule.water&&!to.nearWater)return "Chuồng không phù hợp hoặc thiếu bờ nước.";
-  if(Math.Abs(from.y-to.y)>=1||WebMath.Hypot(from.x-to.x,from.z-to.z)>24)return "Chọn hai chuồng cạnh nhau, cùng tầng đất.";
-  if(PrivateRanch.Animals.FindAll(b=>b.pen==to.id).Count>=PrivateRanch.Capacity(to))return "Chuồng đích đã đầy.";
-  a.productionBlockedThrough=Math.Max(a.productionBlockedThrough,from.productionBlockedThrough);
-  a.pen=to.id;Save();return "Đã chuyển "+a.name+" sang chuồng mới.";
+ string movingPet;
+ void DrawTransferTargets(RanchAnimalState animal,RanchPenState source){
+  var ranch=PrivateRanch;
+  bool found=false;
+  foreach(var dest in ranch.Pens){
+   if(dest==source||dest.kind!=source.kind)continue;
+   found=true;
+   int used=0;
+   foreach(var other in ranch.Animals)if(other.pen==dest.id)used++;
+   string reason=ranch.TransferIssue(animal,source,dest,NearPrivatePen(source)&&NearPrivatePen(dest));
+   GUILayout.BeginVertical(GUI.skin.box);
+   GUILayout.Label($"Chuồng ({dest.x:0}, {dest.z:0}) · {used}/{ranch.Capacity(dest)} con · {(dest.gateClosed?"Cổng đóng":"Cổng mở")}");
+   if(reason!=null)GUILayout.Label(reason,label);
+   else if(GUILayout.Button("Chuyển "+animal.name+" đến đây")){
+    string error=ranch.Transfer(animal,source,dest,NearPrivatePen(source)&&NearPrivatePen(dest));
+    if(error==null){movingPet=null;Save();}
+    Say(error??$"Đã chuyển {animal.name} đến ({dest.x:0}, {dest.z:0}).");
+   }
+   GUILayout.EndVertical();
+  }
+  if(!found)GUILayout.Label("Cần thêm một chuồng cùng loại để chuyển vật nuôi.",label);
  }
  void DrawPrivateRanch(){
   var r=PrivateRanch;
@@ -181,10 +192,7 @@ namespace Fixcel25D {public partial class PixelGame {
     string action=GUILayout.Button("Cho ăn")?"feed":null;
     if(GUILayout.Button("Cho uống"))action="water";
     if(GUILayout.Button("Nhân giống"))action="breed";
-    if(!p.gateClosed)foreach(var dest in r.Pens){
-     if(dest==p||dest.kind!=p.kind||!NearPrivatePen(dest))continue;
-     if(GUILayout.Button("Chuyển tới "+Math.Round(dest.x)+", "+Math.Round(dest.z)))Say(MovePrivateAnimal(a,p,dest));
-    }
+    if(GUILayout.Button(movingPet==a.id?"Đóng danh sách":"Chuyển chuồng"))movingPet=movingPet==a.id?null:a.id;
     if(action!=null){
      double hunger=a.hunger,taming=a.taming;
      Say(r.CareFor(a,action,State.day,Bag));
@@ -192,6 +200,7 @@ namespace Fixcel25D {public partial class PixelGame {
      Save();
     }
     GUILayout.EndHorizontal();
+    if(movingPet==a.id)DrawTransferTargets(a,p);
    }
    GUILayout.EndVertical();
   }

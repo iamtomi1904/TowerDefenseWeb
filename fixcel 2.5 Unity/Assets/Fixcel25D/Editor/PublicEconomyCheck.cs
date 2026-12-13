@@ -37,7 +37,28 @@ public static void CheckRanchRestore(){
   throw new Exception("Full pen fallback charged");
  var loaded=SourceRanchProduction.RestorePrivate(rules,JsonUtility.FromJson<RanchProductionSave>(JsonUtility.ToJson(ranch.Snapshot())),3);
  if(loaded.Animals.Count!=6||loaded.Animals.Exists(a=>a.pen!="coop2"))throw new Exception("Delivery lost on reload");
- Debug.Log("FIXCEL_RANCH_RESTORE_PASSED delivery and full pen");
+ var from=loaded.Pens.Find(v=>v.id=="coop2");
+ var to=loaded.Pens.Find(v=>v.id=="coop");
+ var duck=loaded.Animals[0];
+ duck.species="animal_duck";duck.name="Mây";duck.hunger=74;duck.friendship=62;
+ from.productionBlockedThrough=6;
+ bool Move(bool near=true)=>loaded.Transfer(duck,from,to,near)==null;
+ if(Move())throw new Exception("Closed gate");
+ from.gateClosed=to.gateClosed=false;
+ if(Move())throw new Exception("Dry bank");
+ to.nearWater=true;
+ if(Move(false))throw new Exception("Out of reach");
+ to.y=1;
+ if(Move())throw new Exception("Different terrain");
+ to.y=0;duck.taming=99;
+ if(Move())throw new Exception("Untamed");
+ duck.taming=100;
+ if(duck.pen!=from.id||!Move()||Move())throw new Exception("Transfer or duplicate");
+ var after=SourceRanchProduction.RestorePrivate(rules,JsonUtility.FromJson<RanchProductionSave>(JsonUtility.ToJson(loaded.Snapshot())),3);
+ var moved=after.Animals.Find(a=>a.id==duck.id);
+ if(moved.pen!=to.id||moved.name!="Mây"||moved.hunger!=74||moved.friendship!=62||moved.productionBlockedThrough!=6||after.Animals.Count!=6)
+  throw new Exception("Transfer progress lost");
+ Debug.Log("FIXCEL_RANCH_RESTORE_PASSED delivery, full pen, transfer and reload");
 }
 public static void CheckAndBuild(){CheckRanchRestore();ProjectSetup.Build();}
 public static void Run(){CheckRanchRestore();RuntimeSmoke.Run();var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();if(g.PublicEconomy.Work.Farm.Plots.Count!=398||g.PublicFarmReplacedMeshCount!=1527||g.PublicEconomy.Work.Residents.Count!=22)throw new Exception("Public economy source data not connected");g.PlaceMovement(-80,0);g.State.day=1;g.State.hour=8;foreach(var p in g.PublicEconomy.Work.Farm.Plots.Values)p.growth=1;g.TickPublicEconomy(.05);if(g.PublicFarmVisibleCount<100)throw new Exception("Live public farm renderer missing");bool harvested=false;foreach(var p in g.PublicEconomy.Work.Farm.Plots.Values)if(p.cycle>0)harvested=true;if(!harvested||g.PublicEconomy.Work.Work.Hour!=8)throw new Exception("Public farmers not harvesting");if(g.Farm.Plots.Count!=0)throw new Exception("Public farms leaked into player plots");g.CapturePublicEconomy();string json=JsonUtility.ToJson(g.State);var saved=JsonUtility.FromJson<WorldSave>(json);if(saved.publicEconomy?.work.plots.Length!=398||saved.publicEconomy.work.farmWorkHour!=8||saved.publicEconomy.ranch.animals.Length!=g.PublicEconomy.Ranch.Animals.Count)throw new Exception("WorldSave public economy missing");var restored=new SourcePublicEconomy(Content.Json<FarmingDefinitions>("farming.json"),Content.Json<FoodShelves>("food-shelf.json"),Content.Json<RanchRules>("ranch-rules.json"),Content.Json<IndustryDefinitions>("town-industry.json"),saved.publicEconomy);if(restored.Work.Farm.Plots.Count!=398||restored.Work.Work.Hour!=8)throw new Exception("Public economy restore failed");int stock=restored.Work.Stock["clean_water"];restored.Update(0,1,8,false,g.State.seed,g.World.Terrain.Habitat);if(restored.Work.Stock["clean_water"]!=stock)throw new Exception("Repeated hourly work after reload");Debug.Log("FIXCEL_NATIVE_PUBLIC_ECONOMY_PASSED source-398plots 1527-static-replaced live-render public-harvest isolated-stock world-save hourly-resume");PreviewBuild.Run();}
