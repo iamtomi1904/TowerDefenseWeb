@@ -100,7 +100,7 @@ namespace Fixcel25D {
    void Check(Placement o){
     if(Mathf.Abs(o.x-p.x)>=distance||Mathf.Abs(o.z-p.z)>=distance)return;
     if(Hidden.Contains(o.id)||string.IsNullOrEmpty(o.resource)&&string.IsNullOrEmpty(o.site)&&string.IsNullOrEmpty(o.building))return;float d=Vector2.Distance(new Vector2(p.x,p.z),new Vector2(o.x,o.z));if(d<distance){distance=d;best=o;}}
-   foreach(var o in Data.placements)Check(o);foreach(var o in Forest.Props.Values)Check(o);return best;}
+   foreach(var o in Data.placements)Check(o);Forest.FindNearby(p,ref distance,ref best,Hidden);return best;}
   public bool Blocked(Vector3 p,float radius)=>Exact.Blocked(p,radius)||Forest.Blocked(p,radius,Hidden);
 
   public void Follow(Vector3 player,float dt=0){var focus=WorldCoordinates.ToUnity(player);Shader.SetGlobalVector("_FixcelFocusHero",new Vector4(focus.x,focus.y,focus.z,1));Shader.SetGlobalFloat("_FixcelRiverTime",Time.time);waterPlane.transform.position=WorldCoordinates.ToUnity(new Vector3(player.x,(float)Terrain.Settings.waterLevel+Mathf.Sin(Time.time*1.4f)*.03f,player.z));Camera.orthographicSize=Mathf.Clamp(Camera.orthographicSize-Input.mouseScrollDelta.y*1.2f,7.5f,(float)MapStreaming.MaxZoom(Camera.aspect));cameraFollow.Advance(player,dt);Camera.transform.position=WorldCoordinates.ToUnity(cameraFollow.Eye);Camera.transform.LookAt(WorldCoordinates.ToUnity(cameraFollow.Target));Exact.FaceBuildings(WorldCoordinates.ToWeb(Camera.transform.position));var shake=cameraFollow.AdvanceImpact(dt);Camera.transform.position+=Camera.transform.rotation*new Vector3(shake.x,shake.y,0);}

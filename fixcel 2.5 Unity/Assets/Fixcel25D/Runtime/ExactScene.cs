@@ -248,14 +248,55 @@ namespace Fixcel25D
             }
             return root;
         }
+        // Every bucket includes the neighboring margin for a movement tick.
+        // Populate in source order because resolving overlapping circles is sequential.
+        const int CellWidth=16, Margin=8;
+        WebCollider[] indexedColliders;
+        readonly Dictionary<Vector2Int,List<MotionCircle>> collisionCells=new();
+        static int Cell(double v)=>(int)Math.Floor(v/CellWidth);
+        List<MotionCircle> LocalCircles(double x,double z)
+        {
+            var source=Reference.colliders;
+            if(indexedColliders!=source)
+            {
+                collisionCells.Clear();
+                foreach(var c in source)
+                {
+                    var circle=new MotionCircle{x=c.x,z=c.z,radius=c.radius};
+                    double extent=c.radius+Margin;
+                    for(int i=Cell(c.x-extent);i<=Cell(c.x+extent);i++)
+                    for(int j=Cell(c.z-extent);j<=Cell(c.z+extent);j++)
+                    {
+                        var key=new Vector2Int(i,j);
+                        if(!collisionCells.TryGetValue(key,out var list))collisionCells[key]=list=new List<MotionCircle>();
+                        list.Add(circle);
+                    }
+                }
+                indexedColliders=source;
+            }
+            collisionCells.TryGetValue(new Vector2Int(Cell(x),Cell(z)),out var nearby);
+            return nearby;
+        }
+        public void AppendMovementCircles(double x,double z,List<MotionCircle> result)
+        {
+            var nearby=LocalCircles(x,z);
+            if(nearby!=null)result.AddRange(nearby);
+        }
         public bool Blocked(Vector3 webPosition, float radius)
         {
             if (Reference?.colliders == null) return false;
-            foreach (var c in Reference.colliders)
+            bool Touches(float x,float z,float r)
             {
-                float dx = webPosition.x - c.x, dz = webPosition.z - c.z, sum = radius + c.radius;
-                if (dx * dx + dz * dz < sum * sum) return true;
+                float dx=webPosition.x-x,dz=webPosition.z-z,sum=radius+r;
+                return dx*dx+dz*dz<sum*sum;
             }
+            if(radius>Margin)
+            {
+                foreach(var c in Reference.colliders)if(Touches(c.x,c.z,c.radius))return true;
+                return false;
+            }
+            var nearby=LocalCircles(webPosition.x,webPosition.z);
+            if(nearby!=null)foreach(var c in nearby)if(Touches((float)c.x,(float)c.z,(float)c.radius))return true;
             return false;
         }
         public (int meshes, int vertices, float maxError) ValidateDimensions(float tolerance = .0005f)

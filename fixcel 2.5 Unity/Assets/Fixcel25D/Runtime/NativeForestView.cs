@@ -20,11 +20,16 @@ namespace Fixcel25D
         Vector2Int last = new Vector2Int(int.MinValue, int.MinValue);
         const int ChunkSize = 28; int lastRadius=-1;
         sealed class Chunk {
+            public readonly List<Placement> nearbyProps=new();
+            public float left=float.PositiveInfinity,right=float.NegativeInfinity,back=float.PositiveInfinity,front=float.NegativeInfinity;
             public bool shadowsVisible = true;
             public float minX=float.PositiveInfinity,minZ=float.PositiveInfinity;
             public float maxX=float.NegativeInfinity,maxZ=float.NegativeInfinity;
             public void Include(Placement prop,float radius)
             {
+                nearbyProps.Add(prop);
+                left=Math.Min(left,prop.x);right=Math.Max(right,prop.x);
+                back=Math.Min(back,prop.z);front=Math.Max(front,prop.z);
                 if(radius<=0)return;
                 minX=Math.Min(minX,prop.x-radius);
                 maxX=Math.Max(maxX,prop.x+radius);
@@ -191,6 +196,22 @@ namespace Fixcel25D
                 if (entry.Value.shadowsVisible == visible) continue;
                 entry.Value.shadowsVisible = visible;
                 foreach (var shadow in entry.Value.shadows) if (shadow) shadow.SetActive(visible);
+            }
+        }
+        public void FindNearby(Vector3 pos,ref float distance,ref Placement best,HashSet<string> hidden)
+        {
+            foreach(var chunk in chunks.Values)
+            {
+                if(pos.x+distance<chunk.left||pos.x-distance>chunk.right||
+                   pos.z+distance<chunk.back||pos.z-distance>chunk.front)continue;
+                foreach(var prop in chunk.nearbyProps)
+                {
+                    float dx=pos.x-prop.x,dz=pos.z-prop.z;
+                    float squared=dx*dx+dz*dz;
+                    if(squared>=distance*distance||hidden.Contains(prop.id)||string.IsNullOrEmpty(prop.resource))continue;
+                    distance=Mathf.Sqrt(squared);
+                    best=prop;
+                }
             }
         }
         public bool Blocked(Vector3 webPosition, float playerRadius, HashSet<string> hidden)

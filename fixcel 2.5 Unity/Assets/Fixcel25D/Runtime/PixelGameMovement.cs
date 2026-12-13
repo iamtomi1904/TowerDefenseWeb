@@ -51,7 +51,7 @@ namespace Fixcel25D {
   }
   public void StepMovement(double dt,double inputX,double inputZ,bool sprint,bool jump) {
    movementColliders.Clear();if(InDream){}else if(InCave){foreach(var c in ActiveVaultWalls())movementColliders.Add(new MotionCircle{x=c.x,z=c.z,radius=c.radius});}else if(Indoors)movementColliders.AddRange(Interior.Colliders);else {AppendPlacedPillarColliders(movementColliders);World.Forest.AppendNearbyColliders(Movement.position.x,Movement.position.z,movementColliders,World.Hidden);AppendStoryWorldColliders(movementColliders,Movement.position.x,Movement.position.z);
-   if(landmarkView!=null)foreach(var site in landmarkView.Sites)movementColliders.Add(new MotionCircle{x=site.x,z=site.z,radius=site.kind=="well"?1.4:.85});foreach(var c in World.Exact.Reference.colliders)movementColliders.Add(new MotionCircle{x=c.x,z=c.z,radius=c.radius});}
+   if(landmarkView!=null)foreach(var site in landmarkView.Sites)movementColliders.Add(new MotionCircle{x=site.x,z=site.z,radius=site.kind=="well"?1.4:.85});World.Exact.AppendMovementCircles(Movement.position.x,Movement.position.z,movementColliders);}
    Movement.movementFactor=(!InDream&&dodgeRemaining>0?2.6:1)*Bag.Stats.moveFactor*(rotMud>0?.6:1)*SurvivalMovementFactor*(!OutsideUnavailable&&Movement.grounded&&!Movement.isSwimming&&(playerRoads.Contains(Position.x,Position.y,Position.z)||OnPlacedRoad(Position))?1.2:1);sprint&=CanSprintNeeds;
    Movement.swimExhausted=State.stamina<=1;Movement.usingTool=Fishing?.Cast!=null;
    Movement.Tick(dt,inputX,inputZ,Math.PI/4,sprint,jump,movementSurface,movementColliders);

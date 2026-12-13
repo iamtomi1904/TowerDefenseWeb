@@ -24,6 +24,28 @@ namespace Fixcel25D.Editor {public static class PointerTravelCheck {
   Debug.Log("FIXCEL_MAP_WALK_PASSED");
   RuntimeSmoke.Run();
   var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+  var exact=g.World.Exact;
+  var all=exact.Reference.colliders;
+  var localCircles=new List<MotionCircle>();
+  int probes=0,totalNearby=0;
+  for(int index=0;index<all.Length;index+=Math.Max(1,all.Length/256)){
+   var c=all[index];
+   var probePosition=new Vector3(c.x+c.radius+.25f,0,c.z);
+   localCircles.Clear();
+   exact.AppendMovementCircles(probePosition.x,probePosition.z,localCircles);
+   int cursor=0;
+   bool blocked=false;
+   foreach(var item in all){
+    float dx=probePosition.x-item.x,dz=probePosition.z-item.z,reach=item.radius+.4f;
+    blocked|=dx*dx+dz*dz<reach*reach;
+    if(Math.Abs(dx)>item.radius+6||Math.Abs(dz)>item.radius+6)continue;
+    while(cursor<localCircles.Count&&(localCircles[cursor].x!=item.x||localCircles[cursor].z!=item.z||localCircles[cursor].radius!=item.radius))cursor++;
+    if(cursor++>=localCircles.Count)throw new Exception("Missing local collision "+index);
+   }
+   if(exact.Blocked(probePosition,.4f)!=blocked)throw new Exception("Collision mismatch "+index);
+   probes++;totalNearby+=localCircles.Count;
+  }
+  Debug.Log($"FIXCEL_COLLISION_PASSED probes={probes} all={all.Length} nearby={totalNearby/Math.Max(1,probes)}");
   var start=g.Position;
   double x=start.x+12,z=start.z;
   g.Discovery.Reveal(start.x,start.z,28);
