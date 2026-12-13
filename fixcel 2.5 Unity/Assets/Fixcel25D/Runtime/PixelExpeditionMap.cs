@@ -73,13 +73,55 @@ namespace Fixcel25D {
     if(site.code=="L15"&&WebMath.Hypot(pin.x-site.x,pin.z-site.z)<.5)return 5;
    return 3;
   }
-  bool WalkingToPin=>travelAction=="map-pin"&&ClickTravelDestination.HasValue;
+  bool WalkingTower=>ClickTravelDestination.HasValue&&(travelAction=="tower-up"||travelAction=="tower-down");
+  int NearbyTread(){
+   if(OutsideUnavailable||State.health<=0||movementTower==null)return -1;
+   var d=movementTower.Data;
+   if(WebMath.Hypot(Position.x-d.x,Position.z-d.z)>11)return -1;
+   double ground=World.Terrain.GroundHeight(d.x,d.z);
+   int nearest=-1;double best=double.PositiveInfinity;
+   for(int i=0;i<d.steps.Length;i++){
+    var t=d.steps[i];
+    double gap=WebMath.Hypot(Position.x-t.x,Position.z-t.z);
+    if(gap>(i==0?2.8:1.65)||Math.Abs(Position.y-ground-t.rise)>.52||gap>=best)continue;
+    nearest=i;best=gap;
+   }
+   return nearest;
+  }
+  public bool FollowTowerStairs(bool up){
+   int start=NearbyTread();
+   if(start<0)return false;
+   var d=movementTower.Data;
+   int end=up?d.steps.Length-1:0;
+   if(start==end)return false;
+   var path=new List<NavPoint>();
+   for(int i=start;;i+=up?1:-1){
+    var t=d.steps[i];
+    path.Add(new NavPoint(t.x,t.z));
+    if(i==end)break;
+   }
+   var last=d.steps[end];
+   travelAction=up?"tower-up":"tower-down";
+   travelNav=TravelWorld();
+   playerTravel.BeginRoute(new MotionPoint(last.x,World.Terrain.GroundHeight(d.x,d.z)+last.rise,last.z),path,CurrentLootSpace);
+   Panel=false;
+   Say(up?"Đang lên Tháp Canh Đổ · WASD để dừng":"Đang xuống chân tháp · WASD để dừng");
+   return true;
+  }
+  bool WalkingToPin=>(travelAction=="map-pin"||travelAction=="tower-entry")&&ClickTravelDestination.HasValue;
+  bool IsTowerPin(MapPin pin)=>pin!=null&&WebMath.Hypot(pin.x-movementTower.Data.x,pin.z-movementTower.Data.z)<.5;
   public bool WalkToTrackedPin(){
    var pin=Discovery.Target;
    if(pin==null||State.health<=0||OutsideUnavailable||!Discovery.Seen(pin.x,pin.z))return false;
-   BeginClickTravel(new MotionPoint(pin.x,World.Height((float)pin.x,(float)pin.z),pin.z),"map-pin");
+   bool tower=IsTowerPin(pin);
+   if(tower&&AtTowerSummit()){Panel=false;Say("Đã ở đỉnh Tháp Canh Đổ.");return true;}
+   if(tower&&NearbyTread()>=0)return FollowTowerStairs(true);
+   var foot=movementTower.Data.steps[0];
+   double x=tower?foot.x:pin.x,z=tower?foot.z:pin.z;
+   if(!Discovery.Seen(x,z)){Say("Cần khám phá chân tháp trước.");return false;}
+   BeginClickTravel(new MotionPoint(x,World.Height((float)x,(float)z),z),tower?"tower-entry":"map-pin");
    travelNav.staged=true;
-   travelNav.arrivalRadius=MapArrivalRadius(pin);
+   travelNav.arrivalRadius=tower?1.65:MapArrivalRadius(pin);
    travelNav.waterAt=movementSurface.water;
    var cells=new Dictionary<(int,int),bool>();
    travelNav.explored=(x,z)=>{
@@ -92,6 +134,13 @@ namespace Fixcel25D {
    return true;
   }
   void DrawTrackedDestination(){
+   int tread=NearbyTread();
+   if(WalkingTower){
+    if(GUILayout.Button("Dừng đi cầu thang"))CancelClickTravel();
+   }else if(tread>=0){
+    if(tread<movementTower.Data.steps.Length-1&&GUILayout.Button("Lên tháp · Thiên Cầu"))FollowTowerStairs(true);
+    if(tread>0&&GUILayout.Button("Xuống chân tháp"))FollowTowerStairs(false);
+   }
    if(WalkingToPin&&GUILayout.Button("Dừng đi theo bản đồ"))CancelClickTravel();
    var target=Discovery.Target;
    if(target!=null){
@@ -140,8 +189,8 @@ namespace Fixcel25D {
    double dx=target.x-p.x,dz=target.z-p.z;
    double remaining=WebMath.Hypot(dx,dz);
    int distance=(int)Math.Ceiling(remaining);
-   bool atGoal=remaining<MapArrivalRadius(target);
-   if(WalkingToPin&&playerTravel.NextTurn(Movement.position) is NavPoint turn){
+   bool atGoal=IsTowerPin(target)?AtTowerSummit():remaining<MapArrivalRadius(target);
+   if((WalkingToPin||WalkingTower)&&playerTravel.NextTurn(Movement.position) is NavPoint turn){
     dx=turn.x-p.x;dz=turn.z-p.z;
    }
    // Project a horizontal vector through the same camera as the terrain, ignoring elevation.

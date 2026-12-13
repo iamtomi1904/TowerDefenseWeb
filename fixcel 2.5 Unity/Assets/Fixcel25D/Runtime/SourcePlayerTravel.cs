@@ -22,8 +22,8 @@ namespace Fixcel25D {
   route.AddRange(points);
   key=DestinationKey(space,target);
  }
- public void Pause(){key="";jobs.Clear();}
- public void Cancel(){Destination=null;Pause();route.Clear();}
+ public void Pause(){if(!followingSurvey)key="";jobs.Clear();}
+ public void Cancel(){followingSurvey=false;Destination=null;Pause();route.Clear();}
  public PlayerTravelStep Step(double dt,double inputX,double inputZ,double yaw,MotionPoint position,string space,NavWorld world,Func<double> now=null){var result=new PlayerTravelStep{x=inputX,z=inputZ};jumpWait=Math.Max(0,jumpWait-dt);if(inputX*inputX+inputZ*inputZ>.001)Cancel();if(!Destination.HasValue){Pause();return result;}if(dt<=0)return result;var target=Destination.Value;result.target=target;
   double arrival=world.arrivalRadius;
   if(world.staged&&WebMath.Hypot(target.x-position.x,target.z-position.z)<arrival){

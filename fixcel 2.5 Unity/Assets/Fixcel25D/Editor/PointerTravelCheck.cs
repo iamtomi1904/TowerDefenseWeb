@@ -52,6 +52,24 @@ namespace Fixcel25D.Editor {public static class PointerTravelCheck {
   var gap=WebMath.Hypot(g.Position.x-tree.x,g.Position.z-tree.z);
   if(!reached||gap>=5||gap<2.5+g.Movement.definition.colliderRadius)throw new Exception("L15 stopping distance "+gap);
   Debug.Log("FIXCEL_L15_APPROACH_PASSED gap="+gap);
+  var tower=Content.Json<TowerTraversalData>("tower-traversal.json");
+  var foot=tower.steps[0];
+  g.TeleportTo((float)foot.x+4,(float)foot.z+4);
+  g.Discovery.Reveal(tower.x,tower.z,32);
+  g.Discovery.Track(tower.x,tower.z,"Tháp Canh Đổ");
+  foreach(bool up in new[]{true,false}){
+   if(!(up?g.WalkToTrackedPin():g.FollowTowerStairs(false)))throw new Exception("Cannot start tower route "+up+" "+g.Position);
+   reached=false;
+   for(int i=0;i<600;i++){
+    var step=(PlayerTravelStep)steer.Invoke(g,new object[]{.05,0d,0d});
+    if(step.failed)break;
+    if(step.arrived){reached=true;break;}
+    g.StepMovement(.05,step.x,step.z,false,step.jump);
+   }
+   if(!reached||(up?!g.AtTowerSummit():WebMath.Hypot(g.Position.x-foot.x,g.Position.z-foot.z)>.5))
+    throw new Exception("Tower walk failed up="+up+" pos="+g.Position);
+   Debug.Log("FIXCEL_TOWER_WALK_PASSED up="+up+" pos="+g.Position);
+  }
   ProjectSetup.Build();
  }
  public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();game.PlaceMovement(0,0);var nodes=game.World.Data.resources;var placements=game.World.Data.placements;var a=new ResourceNode{id="chapter:pointer:a",item="wood",kind="nature_grass",tool="hand",space="outside",x=1,z=0,hits=3,count=1,days=1};var b=new ResourceNode{id="chapter:pointer:b",item="wood",kind="nature_grass",tool="hand",space="outside",x=2,z=0,hits=3,count=1,days=1};var far=new ResourceNode{id="chapter:pointer:far",item="wood",kind="nature_grass",tool="hand",space="outside",x=100,z=100,hits=3,count=1,days=1};game.World.Data.resources=new[]{a,b,far};var ps=new List<Placement>(placements);foreach(var n in game.World.Data.resources)ps.Add(new Placement{id=n.id,resource=n.id,kind=n.kind,x=n.x,y=(float)game.World.Terrain.Height(n.x,n.z),z=n.z});game.World.Data.placements=ps.ToArray();game.Held=null;float stamina=game.State.stamina;if(!game.SelectChapterPoint(new MotionPoint(2,0,0)))throw new Exception("Chapter pointed target missing");var states=(Dictionary<string,ResourceState>)typeof(PixelGame).GetField("resources",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(game);if(states.ContainsKey(a.id)||!states.TryGetValue(b.id,out var hit)||hit.hits!=1||game.State.stamina!=stamina-3)throw new Exception("Clicked resource replaced by player-nearest resource");var ray=new Ray(WorldCoordinates.ToUnity(new Vector3(2,40,0)),Vector3.down);if(!game.PickWorldRay(ray,out var picked)||picked.x!=2||picked.z!=0||Math.Abs(picked.y-Math.Max(game.World.Terrain.Height(2,0),game.World.Terrain.Water(2,0)))>1e-8)throw new Exception("Native terrain ray picker");if(!game.SelectChapterPoint(new MotionPoint(100,0,100))||!game.ClickTravelDestination.HasValue)throw new Exception("Far chapter click did not request approach");typeof(PixelGame).GetMethod("SteerClickTravel",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(game,new object[]{.05,.1,0d});if(game.ClickTravelDestination.HasValue)throw new Exception("Manual input did not cancel approach");game.World.Data.resources=nodes;game.World.Data.placements=placements;Debug.Log("FIXCEL_NATIVE_POINTER_TRAVEL_PASSED pointed-not-nearest terrain-ray far-approach manual-cancel");PreviewBuild.Run();}
