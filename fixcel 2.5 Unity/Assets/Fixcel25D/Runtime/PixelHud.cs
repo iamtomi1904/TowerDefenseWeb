@@ -353,7 +353,7 @@ namespace Fixcel25D {
    queueScroll=GUILayout.BeginScrollView(queueScroll,GUILayout.Height(Mathf.Min(130,36*Craft.Jobs.Count+12)));
    var occupied=new System.Collections.Generic.HashSet<string>();
    foreach(var job in Craft.Jobs.ToArray()){
-    var station=Craft.Stations.Find(s=>s.uid==job.station);
+    var station=Craft.JobStation(job);
     string status=!string.IsNullOrEmpty(job.station)&&station==null?"Thiếu trạm":
      !occupied.Add(job.station??"construction")?"Đang xếp hàng":
      station!=null&&PixelCrafting.Heated(station.kind)&&station.fuel<=0?"Hết nhiên liệu":"Đang làm";

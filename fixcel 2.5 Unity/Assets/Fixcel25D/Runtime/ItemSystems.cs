@@ -94,10 +94,16 @@ namespace Fixcel25D {
             if(station!=null&&station.kind=="windmill"&&string.IsNullOrEmpty(station.room))return 1.5f;
             return job.space=="outside"&&station?.kind=="campfire"&&Weather=="rain"?.5f:1;
         }
+        public PlacedStation JobStation(CraftJob job){
+            if(string.IsNullOrEmpty(job.station))return null;
+            var required=bag.Catalog.Recipe(job.recipe)?.station;
+            return Stations.Find(s=>!s.unavailable&&s.uid==job.station&&
+                (s.kind==required||required=="grinding_stone"&&s.kind=="windmill"));
+        }
         public void Tick(float dt){
             var budget=new Dictionary<string,float>();
             foreach(var job in Jobs.ToArray()){
-                var recipe=bag.Catalog.Recipe(job.recipe);if(recipe==null)continue;PlacedStation station=null;if(!string.IsNullOrEmpty(job.station)){station=Stations.Find(s=>s.uid==job.station);if(station==null)continue;}
+                var recipe=bag.Catalog.Recipe(job.recipe);if(recipe==null)continue;PlacedStation station=null;if(!string.IsNullOrEmpty(job.station)){station=JobStation(job);if(station==null)continue;}
                 string key=string.IsNullOrEmpty(job.station)?"construction":job.station;float available=budget.TryGetValue(key,out var left)?left:dt;
                 float rate=CraftRate(station,job);float elapsed=Mathf.Min(available,Mathf.Max(0,job.remaining)/rate);if(station!=null&&Heated(station.kind)){var consumed=SourceStationFuel.Consume(station.fuel,elapsed);elapsed=(float)consumed.elapsed;station.fuel=(float)consumed.remaining;}
                 job.remaining-=elapsed*rate;budget[key]=available-elapsed;
@@ -122,9 +128,10 @@ namespace Fixcel25D {
                 var r=bag.Catalog.Recipe(j.recipe);
                 if(r==null)continue;
                 if(!string.IsNullOrEmpty(j.station)){
-                    var station=Stations.Find(s=>s.uid==j.station&&(s.kind==r.station||r.station=="grinding_stone"&&s.kind=="windmill"));
-                    if(station==null)continue;
-                    BindOrigin(j,station);
+                    var station=JobStation(j);
+                    if(station!=null)BindOrigin(j,station);
+                    // Keep paid orders cancellable when the original furniture is missing.
+                    else if(j.paid==null||j.paid.Length==0)continue;
                 }else if(r.station!="construction")continue;
                 Jobs.Add(j);
             }
