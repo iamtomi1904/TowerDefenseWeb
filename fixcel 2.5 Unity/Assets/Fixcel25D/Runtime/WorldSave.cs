@@ -21,7 +21,20 @@ namespace Fixcel25D {
  public static class Saves {
   const long MaxSaveBytes=64L*1024*1024;
   const int CurrentVersion=2;
-  public static string Root=>Path.Combine(Application.persistentDataPath,"Fixcel25D","worlds");
+#if UNITY_EDITOR
+  static string isolatedRoot;
+  public static void WithTemporaryWorlds(Action run){
+   if(isolatedRoot!=null)throw new InvalidOperationException("Nested save sandbox");
+   var folder=Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),"FixcelWorlds-"+Guid.NewGuid().ToString("N")));
+   isolatedRoot=folder.FullName;
+   try{run();}
+   finally{isolatedRoot=null;folder.Delete(true);}
+  }
+  public static string Root=>isolatedRoot??DefaultRoot;
+#else
+  public static string Root=>DefaultRoot;
+#endif
+  static string DefaultRoot=>Path.Combine(Application.persistentDataPath,"Fixcel25D","worlds");
   public static string FileName(int slot){if(slot<0||slot>2)throw new ArgumentOutOfRangeException(nameof(slot));return Path.Combine(Root,"world-"+(slot+1)+".json");}
   // Compare the same four candidates shown by the menu immediately before committing.
   public static string SlotStamp(int slot){
