@@ -22,6 +22,22 @@ namespace Fixcel25D.Editor {public static class PointerTravelCheck {
   travel.Begin(new MotionPoint(0,0,0));
   if(!travel.Step(.05,0,0,0,pos,"outside",nav,()=>0).failed)throw new Exception("Fog bypass");
   Debug.Log("FIXCEL_MAP_WALK_PASSED");
+  RuntimeSmoke.Run();
+  var g=UnityEngine.Object.FindAnyObjectByType<PixelGame>();
+  var start=g.Position;
+  double x=start.x+12,z=start.z;
+  g.Discovery.Reveal(start.x,start.z,28);
+  if(!g.Discovery.Track(x,z,"Điểm thử")||!g.WalkToTrackedPin())throw new Exception("Map pin unavailable");
+  var steer=typeof(PixelGame).GetMethod("SteerClickTravel",BindingFlags.NonPublic|BindingFlags.Instance);
+  bool reached=false;
+  for(int i=0;i<800;i++){
+   var step=(PlayerTravelStep)steer.Invoke(g,new object[]{.05,0d,0d});
+   if(step.failed)throw new Exception("Spawn route blocked at "+g.Position+" target "+x+","+z);
+   if(step.arrived){reached=true;break;}
+   g.StepMovement(.05,step.x,step.z,false,step.jump);
+  }
+  if(!reached||WebMath.Hypot(g.Position.x-x,g.Position.z-z)>=3)throw new Exception("Spawn walk incomplete "+g.Position);
+  Debug.Log("FIXCEL_WORLD_WALK_PASSED "+start+" -> "+g.Position);
   ProjectSetup.Build();
  }
  public static void Run(){RuntimeSmoke.Run();var game=UnityEngine.Object.FindAnyObjectByType<PixelGame>();game.PlaceMovement(0,0);var nodes=game.World.Data.resources;var placements=game.World.Data.placements;var a=new ResourceNode{id="chapter:pointer:a",item="wood",kind="nature_grass",tool="hand",space="outside",x=1,z=0,hits=3,count=1,days=1};var b=new ResourceNode{id="chapter:pointer:b",item="wood",kind="nature_grass",tool="hand",space="outside",x=2,z=0,hits=3,count=1,days=1};var far=new ResourceNode{id="chapter:pointer:far",item="wood",kind="nature_grass",tool="hand",space="outside",x=100,z=100,hits=3,count=1,days=1};game.World.Data.resources=new[]{a,b,far};var ps=new List<Placement>(placements);foreach(var n in game.World.Data.resources)ps.Add(new Placement{id=n.id,resource=n.id,kind=n.kind,x=n.x,y=(float)game.World.Terrain.Height(n.x,n.z),z=n.z});game.World.Data.placements=ps.ToArray();game.Held=null;float stamina=game.State.stamina;if(!game.SelectChapterPoint(new MotionPoint(2,0,0)))throw new Exception("Chapter pointed target missing");var states=(Dictionary<string,ResourceState>)typeof(PixelGame).GetField("resources",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(game);if(states.ContainsKey(a.id)||!states.TryGetValue(b.id,out var hit)||hit.hits!=1||game.State.stamina!=stamina-3)throw new Exception("Clicked resource replaced by player-nearest resource");var ray=new Ray(WorldCoordinates.ToUnity(new Vector3(2,40,0)),Vector3.down);if(!game.PickWorldRay(ray,out var picked)||picked.x!=2||picked.z!=0||Math.Abs(picked.y-Math.Max(game.World.Terrain.Height(2,0),game.World.Terrain.Water(2,0)))>1e-8)throw new Exception("Native terrain ray picker");if(!game.SelectChapterPoint(new MotionPoint(100,0,100))||!game.ClickTravelDestination.HasValue)throw new Exception("Far chapter click did not request approach");typeof(PixelGame).GetMethod("SteerClickTravel",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(game,new object[]{.05,.1,0d});if(game.ClickTravelDestination.HasValue)throw new Exception("Manual input did not cancel approach");game.World.Data.resources=nodes;game.World.Data.placements=placements;Debug.Log("FIXCEL_NATIVE_POINTER_TRAVEL_PASSED pointed-not-nearest terrain-ray far-approach manual-cancel");PreviewBuild.Run();}

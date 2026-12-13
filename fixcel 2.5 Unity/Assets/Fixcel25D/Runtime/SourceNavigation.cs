@@ -9,6 +9,7 @@ namespace Fixcel25D {
   public Func<double,double,bool> preferred;
   public double waterLevel;
   public bool staged;
+  public Action refreshObstacles;
   public Func<double,double,bool> explored;
   public Func<double,double,double> waterAt;
  }

@@ -132,11 +132,14 @@ namespace Fixcel25D {
    var p=Position;
    double dx=target.x-p.x,dz=target.z-p.z;
    int distance=(int)Math.Ceiling(WebMath.Hypot(dx,dz));
+   if(WalkingToPin&&playerTravel.NextTurn(Movement.position) is NavPoint turn){
+    dx=turn.x-p.x;dz=turn.z-p.z;
+   }
    // Project a horizontal vector through the same camera as the terrain, ignoring elevation.
    var local=World.Camera.transform.InverseTransformDirection(WorldCoordinates.ToUnity(new Vector3((float)dx,0,(float)dz)));
    var dir=new Vector2(local.x,-local.y).normalized;
    float width=Mathf.Min(310,Screen.width*.43f);
-   var rect=new Rect(Screen.width-width-12,12,width,48);
+   var rect=new Rect(Screen.width-width-12,CurrentTutorial!=null&&Screen.width>=850?175:12,width,48);
    var center=new Vector2(rect.x+23,rect.center.y);
    var tint=GUI.color;
    GUI.color=new Color(.035f,.095f,.085f,.88f);
@@ -155,7 +158,7 @@ namespace Fixcel25D {
    }
    bearingLabel??=new GUIStyle(GUI.skin.label){richText=false,wordWrap=false,clipping=TextClipping.Clip};
    GUI.Label(new Rect(rect.x+44,rect.y+2,width-48,22),target.label,bearingLabel);
-   GUI.Label(new Rect(rect.x+44,rect.y+22,width-48,22),(distance<=3?"Gần đích":distance+" bước")+" · M mở bản đồ",bearingLabel);
+   GUI.Label(new Rect(rect.x+44,rect.y+22,width-48,22),(distance<=3?"Gần đích":distance+" bước")+(WalkingToPin?(playerTravel.Planning?" · Đang tìm đường":" · Đang đi · WASD dừng"):" · M mở bản đồ"),bearingLabel);
   }
   bool showSurfaceInCave;
   readonly HashSet<int> exploredCave=new HashSet<int>();

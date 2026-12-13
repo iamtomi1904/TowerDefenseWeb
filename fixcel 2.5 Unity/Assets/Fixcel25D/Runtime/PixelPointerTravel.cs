@@ -3,9 +3,30 @@ namespace Fixcel25D {public partial class PixelGame {
  SourcePlayerTravel playerTravel=new SourcePlayerTravel();public MotionPoint? ClickTravelDestination=>playerTravel?.Destination;NavWorld travelNav;string travelAction="ground";readonly List<MotionCircle> travelPlaced=new List<MotionCircle>();
  public bool PickWorldRay(Ray ray,out MotionPoint point){var origin=WorldCoordinates.ToWeb(ray.origin);var direction=WorldCoordinates.ToWeb(ray.direction);return SourceTerrainPicking.Pick(new MotionPoint(origin.x,origin.y,origin.z),new MotionPoint(direction.x,direction.y,direction.z),World.Terrain.Settings.tileSize,movementSurface.height,movementSurface.water,!Indoors,out point);}
  bool PointerTerrain(out MotionPoint point)=>PickWorldRay(World.Camera.ScreenPointToRay(Input.mousePosition),out point);
- public void BeginClickTravel(MotionPoint point,string action="ground"){playerTravel.Begin(point);travelAction=action;travelPlaced.Clear();if(!OutsideUnavailable)AppendPlacedPillarColliders(travelPlaced);travelNav=TravelWorld();}
+ public void BeginClickTravel(MotionPoint point,string action="ground"){playerTravel.Begin(point);travelAction=action;travelNav=TravelWorld();}
  void CancelClickTravel()=>playerTravel?.Cancel();
- NavWorld TravelWorld()=>new NavWorld{heightAt=movementSurface.height,waterLevel=movementSurface.forest?World.Terrain.Settings.waterLevel:-100,blocked=(x,z,r)=>{if(!OutsideUnavailable){if(World.Blocked(new Vector3((float)x,0,(float)z),(float)r))return true;foreach(var c in travelPlaced)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(InCave){foreach(var c in ActiveVaultWalls())if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(Indoors){foreach(var c in Interior.Colliders)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}return false;}};
+ readonly Dictionary<(int,int),List<MotionCircle>> travelBuckets=new();
+ static int TravelCell(double value)=>(int)Math.Floor(value/4);
+ void RefreshTravelObstacles(){
+  travelBuckets.Clear();
+  travelPlaced.Clear();
+  if(OutsideUnavailable)return;
+  AppendPlacedPillarColliders(travelPlaced);
+  var pos=Movement.position;
+  AppendStoryWorldColliders(travelPlaced,pos.x,pos.z,66);
+  if(landmarkView!=null)foreach(var site in landmarkView.Sites)
+   travelPlaced.Add(new MotionCircle{x=site.x,z=site.z,radius=site.kind=="well"?1.4:.85});
+  foreach(var c in travelPlaced){
+   // Include the largest navigation clearance in neighbouring cell lookups.
+   double extent=c.radius+1;
+   for(int x=TravelCell(c.x-extent);x<=TravelCell(c.x+extent);x++)
+    for(int z=TravelCell(c.z-extent);z<=TravelCell(c.z+extent);z++){
+     if(!travelBuckets.TryGetValue((x,z),out var list))travelBuckets[(x,z)]=list=new List<MotionCircle>();
+     list.Add(c);
+    }
+  }
+ }
+ NavWorld TravelWorld()=>new NavWorld{refreshObstacles=RefreshTravelObstacles,heightAt=movementSurface.height,waterLevel=movementSurface.forest?World.Terrain.Settings.waterLevel:-100,blocked=(x,z,r)=>{if(!OutsideUnavailable){if(World.Blocked(new Vector3((float)x,0,(float)z),(float)r))return true;if(travelBuckets.TryGetValue((TravelCell(x),TravelCell(z)),out var local))foreach(var c in local)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(InCave){foreach(var c in ActiveVaultWalls())if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}else if(Indoors){foreach(var c in Interior.Colliders)if(WebMath.Hypot(c.x-x,c.z-z)<r+c.radius)return true;}return false;}};
  PlayerTravelStep SteerClickTravel(double dt,double x,double z){if(WalkingToPin&&(OutsideUnavailable||State.health<=0||Discovery.Target==null||
     Discovery.Target.x!=ClickTravelDestination.Value.x||Discovery.Target.z!=ClickTravelDestination.Value.z))CancelClickTravel();
  var result=playerTravel.Step(dt,x,z,Math.PI/4,Movement.position,CurrentLootSpace,travelNav);if(result.failed)Say("Chưa tìm được lối đến đó. Chọn điểm ở phía lối đi hoặc gần hơn.");if(result.arrived){
